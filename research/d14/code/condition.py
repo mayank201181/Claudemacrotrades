@@ -32,15 +32,15 @@ TFF['HOME_EUR']='099741'
 TFF['CADREF']=TFF['CAD=X']
 DEFAULT = {
     1:'ZT=F ZN=F EURUSD=X', 2:'^SOX ^NDX ^KS11 ^TWII ^HSCE CNH=X KRW=X TWD=X',
-    3:'ZS=F ZM=F ZC=F BRL=X', 4:'^SOX ^GSPC SMH ^KS11 ^TWII KRW=X TWD=X ^N225 RSP',
+    3:'ZS=F ZM=F ZC=F BRL=X', 4:'^SOX ^GSPC SMH_ADJ ^KS11 ^TWII KRW=X TWDREF ^N225 ^SPXEW RSP',
     5:'^GSPC ^VIX', 6:'KRW=X TWDREF THB=X SGD=X MYR=X IDR=X PHP=X INR=X',
     7:'CNH=X EURCNH CNHJPY SGDCNH', 8:'ZT=F ZN=F ^GSPC DX-Y.NYB',9:'2y 5y 7y',10:'AUD=X',11:'JPY=X',12:'GC=F'}
 FIRST = {1:'2007',2:'2017',3:'2018',4:'1995',5:'1990',6:'2005',7:'2015',
          8:'2005',9:'2003',10:'2005',11:'2003',12:'1990'}
-HORIZONS = {1:(0,1),4:(5,20),5:(5,10),6:(5,20),7:(5,20),8:(0,1),9:(0,1),12:(5,20)}
-EPISODES = {4,5,6,7,12}
-ASIA = set('^KS11 ^TWII ^HSCE ^N225 ^AXJO ^HSI ^STI ^JKSE ^KLSE ^NSEI ^SET.BK KRW=X TWD=X'.split())
-US_CLOSE = set('^GSPC ^NDX ^SOX ^DJI ^RUT ^VIX RSP SMH CNH=X EURUSD=X BTC-USD EURCNH CNHJPY SGDCNH'.split())
+HORIZONS = {1:(0,1),4:(5,20),5:(5,10),6:(5,20),7:(0,1,2,4,19),8:(0,1),9:(0,1),12:(5,20)}
+EPISODES = {4,5,6,12}
+ASIA = set('^KS11 ^TWII ^HSCE ^N225 ^AXJO ^HSI ^STI ^JKSE ^KLSE ^NSEI ^SET.BK KRW=X TWD=X TWDREF'.split())
+US_CLOSE = set('^GSPC ^NDX ^SOX ^DJI ^RUT ^VIX RSP ^SPXEW SMH SMH_ADJ CNH=X EURUSD=X BTC-USD EURCNH CNHJPY SGDCNH'.split())
 YIELDS = {'2y','3y','5y','7y','10y'}
 
 
@@ -53,7 +53,8 @@ def market(asset):
     x = price(asset).astype(float).rename('close')
     assert x.index.is_monotonic_increasing and x.index.is_unique
     is_rate = asset in YIELDS
-    pre = panel(x,TFF.get(asset),asset not in US_CLOSE)
+    symbol=asset.removeprefix('LIVE_').removeprefix('LEGACY_')
+    pre = panel(x,TFF.get(symbol),symbol not in US_CLOSE and not is_rate)
     if is_rate:
         for k,n in [('week',5),('month',21)]:
             pre[k] = (x.diff(n)*100).where(x.rolling(n+1).count()==n+1)
@@ -72,7 +73,14 @@ def groups(topic, pool, event):
         pool = unique
         label = 'paired statements after a hike, by bank'
         event = event[event.group.ne('baseline')]
-    elif topic in (6,12):
+    elif topic==6:
+        ledger = pd.read_csv(OUT/'06_formation.csv',parse_dates=['date'])
+        view = ledger[ledger.asset.eq(event.asset.iloc[0]) & ledger.valid &
+                      ledger.group.isin(['strong','weak']) & ledger.month.lt('2026-12')].set_index('date')
+        assert not len(view.index.difference(pool.index))
+        pool = pool.loc[view.index].assign(side=view.group)
+        label = 'valid complete month ends in strongest or weakest third'
+    elif topic==12:
         pool = pool.groupby(pool.index.to_period('M'),sort=True).tail(1)
         pool = pool[pool.index.to_period('M') < CUT.to_period('M')]
         label = 'all completed month ends'
@@ -84,6 +92,9 @@ def groups(topic, pool, event):
     for key,q in event.groupby('group',sort=True):
         if key not in ('no survey','baseline'):
             side, name = pool, label
+            if topic==6:
+                side = pool[pool.side.eq(key)]
+                name = 'valid completed months in the same third'
             if topic==2 and key=='start_shut':
                 closed = pd.date_range(FIRST[2], CUT).difference(price('^NDX').index)
                 slots = np.unique(pool.index.searchsorted(closed))
@@ -154,12 +165,19 @@ def book(topic, events, asset):
     ev = ev.sort_index()
     # For signals observed on the last mark take the setup just before that signal.
     target_date = pre.index[-2 if signal and pre.index[-1] in ev.index else -1]
+    if topic==4:
+        # A local Asian mark can already exist on 25 Dec. Keep the comparison pre-signal.
+        latest = ev[ev.source_date.eq(events.date.max())]
+        if len(latest) and events.date.max()==pd.Timestamp('2026-12-24'):
+            target_date = latest.state_date.iloc[0]
     target = pre.loc[target_date]
     targetrow = dict(asset=asset,as_of=target_date,unit=unit,**target.to_dict())
     windows = {}
     for i in h:
         end = f'+{i} local closes' if signal else ('D0 close' if not i else f'D0 +{i} local closes')
         start = 'qualifying close' if signal else 'previous close'
+        if topic==7 and i>2:
+            end += f' ({i+1} sessions, background, not caused by the event)'
         windows['d'+str(i)] = f'{start} to {end} ({unit})'
     rows, neighbours = [],[]
     for group,subset,control,label in groups(topic,base,ev):
@@ -176,7 +194,7 @@ def book(topic, events, asset):
         eligible = subset[subset[list(windows)].notna().all(axis=1) & (subset.index<target_date)]
         if not eligible.empty:
             # Scale rare guidance changes against the same bank's entire paired statement book.
-            scale = control if topic==10 else None
+            scale = control if topic in (6,10,12) else None
             close = nearest(eligible,target,scale=scale).copy()
             close['comparison'] = group
             close['rank'] = np.arange(1,len(close)+1)

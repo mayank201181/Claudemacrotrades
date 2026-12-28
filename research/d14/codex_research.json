@@ -50,6 +50,42 @@
     "why_rejected": "Six of 14 threats, suspensions or cancellations saw soybeans close lower at D0 against 1,080/2,255 normally. Three of those six had fully recovered by +2."
   },
   {
+    "topic": 6,
+    "headline": "Weak Asian currencies beat the leading third in 12/25 wide months over the next 20 reference fixes. The median relative return was −0.62 percentage points.",
+    "n": 25,
+    "base_rate": "124/247 valid month ends from January 2005 to November 2026, median +0.04 points. At five fixes 11/25 versus 128/250.",
+    "caveat": "Nine selected months in 2008–09. Spot only. Eleven incomplete formation months. December to the 24th was 0.54 points wide versus a 3.78-point cutoff.",
+    "assets": [
+      "KRW",
+      "TWD",
+      "THB",
+      "SGD",
+      "MYR",
+      "IDR",
+      "PHP",
+      "INR"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The apparent IDR/PHP versus KRW/THB split depends on the start date. USDKRW and USDTHB were both up since 30 Nov and the cross-section was far below the qualifying spread."
+  },
+  {
+    "topic": 7,
+    "headline": "USDCNH rose over 20 New York closes after 1/13 first CFETS one-year highs, but 26/55 repeats. The 18 Dec reading was a repeat.",
+    "n": 13,
+    "base_rate": "280/602 comparable basket dates, from 17:00 New York on the observation date to the twentieth later close. At five closes, 7/13 first highs versus 312/614.",
+    "caveat": "Background, not caused by the event. Reconstructed weeks and reporting lags. Basket last observed 18 Dec at 106.19. FX through 24 Dec. Fixes through 25 Dec.",
+    "assets": [
+      "CFETS RMB index",
+      "USDCNY fixing",
+      "USDCNH",
+      "EURCNH",
+      "CNHJPY",
+      "SGDCNH"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "The next three fixings averaged above estimate after 15/15 complete 2026 highs, but also on all 35 comparable dates. Median +269 pips versus +380, offering no evidence of stronger resistance at a high."
+  },
+  {
     "topic": 8,
     "headline": "THIN · TU retained the 14:00–14:30 New York sign through the next 15:00 in 6/6 measurable December-hike minutes releases.",
     "n": 6,
@@ -63,6 +99,39 @@
     ],
     "as_of": "2026-12-24",
     "why_rejected": "Hike minutes scored more hawkish in 19/21 versus the Chair’s full remarks. Against the opening alone 10/21 were hawkish versus 45/94 for all paired texts."
+  },
+  {
+    "topic": 9,
+    "headline": "All 13 two-year sales on 26–31 Dec stopped above the prior Treasury par close, median +4.5 bp. Just 3/13 sale-day closes were above the stop.",
+    "n": 13,
+    "base_rate": "160/287 above prior close, median +0.4 bp. 85/287 par closes above the stop, 2003–Nov 2026.",
+    "caveat": "THIN. Rounding can erase the smallest gap. A true when-issued yield was unavailable. 28 Dec 2026 two-year cutoff is 11:30 New York.",
+    "assets": [
+      "US 2y",
+      "US 5y",
+      "US 7y",
+      "TU",
+      "TY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The apparent 13/13 auction tail uses yesterday’s close. Against an estimated pre-bid level only 8/12 stopped higher, versus 161/274 overall."
+  },
+  {
+    "topic": 10,
+    "headline": "After a hike, 11/12 holds dropping tightening language saw front-end yields fall by the first responsive close. Median −5.58 bp.",
+    "n": 12,
+    "base_rate": "149/249 down, median −1.26 bp. From the prior close through +2 the sample median was −2 bp versus −1 bp over 245 comparable holds.",
+    "caveat": "Seven banks. No annual plans. The current Korean text is unverified. Two Canadian cases share one later cut.",
+    "assets": [
+      "Domestic 2y",
+      "KTB 3y",
+      "KRW",
+      "KOSPI",
+      "Local FX",
+      "Home equities"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A blanket end to tightening misses the difference between holds and hikes. After 0/12 holds but 4/5 resolved simultaneous hikes the next move was another hike."
   },
   {
     "topic": 11,

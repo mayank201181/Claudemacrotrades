@@ -1,0 +1,9 @@
+asset,source,clock,first,last,prints,null_rows,2026-12-22,2026-12-23,2026-12-24,2026-12-25,notes
+BoK base,https://raw.githubusercontent.com/vx1224/kr-finance-data/a932b2435606de7aabf80505313fc54eeb25b149/data/rates/base_rate.csv,ECOS calendar day,2000-01-01,2026-12-23,9853,0,3.25,3.25,absent,absent,
+BoE 2y,ukglc.zip + uknew.zip nominal spot curve 2y,local observation date,1995-01-03,2026-12-17,8078,261,absent,absent,absent,absent,
+BoK 3y,https://raw.githubusercontent.com/vx1224/kr-finance-data/a932b2435606de7aabf80505313fc54eeb25b149/data/rates/ktb_3y.csv,local observation date,2000-01-04,2026-12-24,6678,0,3.475,3.463,3.456,absent,
+Fed 2y,US Treasury daily CMT 2y,local observation date,1990-01-02,2026-12-24,9251,1,4.85,4.86,4.85,absent,
+RBA 2y,f2hist.xls + f2.csv FCMYGBAG2D,local observation date,1995-01-03,2026-12-16,7981,99,absent,absent,absent,absent,
+BoC 2y,https://raw.githubusercontent.com/sanderdayan1982/g8-macro-pipeline/5e29d949d64e97e71ffcde72062023328436c398/data/CAD_NOM_2Y.csv,local observation date,2001-01-02,2026-12-15,6489,0,absent,absent,absent,absent,
+ECB 2y,https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?format=csvdata,local observation date,2004-09-06,2026-12-23,5702,0,3.0002737,3.026665,absent,absent,
+RBI 2y,https://raw.githubusercontent.com/khatuaryan10-ops/gsec-duration-engine/037207735d9f621cf0cdf5bebef6a570bba57f9f/data/A_key_rates.csv (fitted 2y via published CCIL Nelson–Siegel parameters),local observation date,2024-04-02,2026-11-19,630,1,absent,absent,absent,absent,

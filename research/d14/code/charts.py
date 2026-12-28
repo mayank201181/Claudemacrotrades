@@ -205,8 +205,92 @@ def farms():
     finish(fig,3)
 
 
+def auctions():
+    q=pd.read_csv(D/'09_marks.csv')
+    all2=q[q.asset.eq('2y')]
+    t=all2[all2.group.eq('festive')].copy().sort_values('date')
+    assert len(t)==13 and t.stop_minus_prior_bp.gt(0).all()
+    assert all2.stop_minus_prior_bp.gt(0).sum()==160
+    fig=page(9,'US auctions','All 13 two-year stops exceeded the prior close',
+             'Basis points above the previous two-year Treasury par close   •   Sales on 26–31 Dec, 2003–25',
+             ['All 287 two-year sales to Nov 2026   •   160 stops above the prior close. Median +0.4 bp against +4.5 bp after Christmas.',
+              'Treasury and Fiscal Data archives. The stop less prior close includes overnight repricing. No when-issued quote.'],.43)
+    ax=fig.add_axes([.09,.212,.85,.45])
+    x=np.arange(len(t))
+    ax.set_xticks(x,pd.to_datetime(t.date).dt.strftime('%Y'),fontsize=9.3)
+    ax.set_xlim(-.55,len(t)-.45)
+    ax.set_yticks([-6,-3,0,3,6,9])
+    ax.set_ylim(-6.5,10.1)
+    ax.tick_params(length=0,pad=6)
+    ax.grid(axis='y',color=GRID)
+    ax.axhline(0,color=NAVY,lw=.9)
+    ax.bar(x,t.stop_minus_prior_bp,width=.58,color=TEAL,zorder=2)
+    ax.scatter(x,t.d0,s=47,color=AMBER,zorder=4,edgecolor=BG,linewidth=.8)
+    ax.axhline(all2.stop_minus_prior_bp.median(),ls='--',color=GREY,lw=1,zorder=3)
+    for pos,legend,c in [(.09,'■   Auction stop',TEAL),(.33,'●   Auction-day par close',AMBER),(.65,'– –   All-sale median stop',GREY)]:
+        fig.text(pos,.71,legend,color=c,weight='bold',size=10)
+    finish(fig,9)
+
+
+def guidance():
+    r=pd.read_csv(D/'10_responses.csv')
+    d=r[r.leg.eq('yield') & r.group.eq('hold')].copy().sort_values('date')
+    controls=r[r.leg.eq('yield') & r.type.eq('hold')].d0.dropna()
+    assert d.d0.lt(0).sum()==11 and len(controls)==249 and controls.lt(0).sum()==149
+    fig=page(10,'Central bank guidance','Yields fell on 11 of 12 holds that dropped the tightening bias',
+             'Local two-year yield, Korea three-year   •   Last close before the statement to first responsive close, bp',
+             ['2005–24 Dec 2026   •   Median −5.58 bp vs −1.26 bp across 249 comparable holds after a hike. The 2011 wording is ambiguous.',
+              'Central bank, Treasury, ECOS and CCIL curve archives. Seven banks screened. No annual plans in the sample.'],1.2)
+    ax=fig.add_axes([.225,.196,.6,.49])
+    ax.set_xlim(-15,7)
+    ax.set_ylim(-.55,len(d)-.45)
+    ax.set_xticks([-15,-10,-5,0,5])
+    ax.set_yticks(np.arange(len(d)),[f'{x.bank}    {pd.Timestamp(x.date):%d %b %Y}' for x in d.iloc[::-1].itertuples()])
+    ax.tick_params(length=0,pad=6,labelsize=9.6)
+    ax.grid(axis='x',color=GRID)
+    ax.axvline(0,color=GREY,lw=.9)
+    ax.axvline(controls.median(),ls='--',color=GREY,lw=1)
+    for i,x in enumerate(d.iloc[::-1].itertuples()):
+        color=TEAL if x.d0<0 else AMBER
+        ax.barh(i,x.d0,height=.52,color=color,zorder=2)
+        fig.text(.91,.196+.49*(i+.55)/(len(d)+.1),f'{x.d0:+.2f}',color=color,weight='bold',va='center',ha='right',size=10.1)
+    for pos,t,ha in [(.04,'Hold date','left'),(.225,'Change in basis points','left'),(.545,'– –   All-hold median','left'),(.91,'D0','right')]:
+        fig.text(pos,.71,t,ha=ha,size=10.2,weight='bold',color=GREY)
+    finish(fig,10)
+
+
+def asian():
+    q=pd.read_csv(D/'06_comparison.csv')
+    x=q[q.scope=='all'].set_index(['metric','h'])
+    rows=[]
+    for h in (5,20):
+        for key,k in [('strong','Leaders'),('weak','Laggards'),('closure','Laggards less leaders')]:
+            r=x.loc[(key,h)]
+            rows.append((f'{h:2}    /   {k}',r['median'],f'({int(r.n)})',r.base_median,f'({int(r.base_n)})'))
+    comparison(6,'Asian FX dispersion','The leaders kept gaining after the widest months',
+               'Median local currency return vs USD   •   Last monthly reference fix to 5 or 20 fixes later   •   2005–Nov 2026',
+               ['Top decile of the spread between the three strongest and three weakest currencies. Differences in percentage points.',
+                'ECB and H.10 fixes, plus a TWD hourly extension. Spot only. Counts in brackets. Missing legs invalidate the basket.'],
+               rows,limits=(-.75,.75),precision=2,labels=('Fixes   /   Basket','Median return','Wide (n)','All (n)'))
+
+
+def renminbi():
+    q=pd.read_csv(D/'07_matched.csv').set_index(['sample','metric'])
+    rows=[]
+    for h,key in [(3,'d2'),(5,'d4'),(20,'d19')]:
+        for group,label in [('episode','First high'),('repeat','Repeat high')]:
+            r=q.loc[(group,'CNH=X '+key)]
+            rows.append((f'{h:2}   /   {label}',100*r.positive/r.n,f'({int(r.positive)}/{int(r.n)})',
+                         100*r.base_positive/r.base_n,f'({int(r.base_positive)}/{int(r.base_n)})'))
+    comparison(7,'CFETS basket highs','USDCNH rarely rose over 20 sessions after a first high',
+               'From 17:00 New York on the basket observation date to the 3rd, 5th or 20th later close   •   Through 24 Dec 2026',
+               ['First high follows a gap over 28 days. Basket highs before 2026 partly reconstructed. The 18 Dec 2026 reading was a repeat.',
+                'CFETS and parity archives, OANDA and Yahoo. Five and twenty sessions are background, not caused by the event.'],
+               rows,limits=(0,65),labels=('Sessions   /   Print','USDCNH positive','High','All prints'))
+
+
 if __name__=='__main__':
-    dispatch={1:claims,2:restrictions,3:farms,8:minutes,11:deals}
+    dispatch={1:claims,2:restrictions,3:farms,6:asian,7:renminbi,8:minutes,9:auctions,10:guidance,11:deals}
     parser=argparse.ArgumentParser()
     parser.add_argument('topics',type=int,nargs='*')
     for k in (parser.parse_args().topics or dispatch):

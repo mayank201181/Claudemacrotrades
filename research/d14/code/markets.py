@@ -55,8 +55,46 @@ def twd():
     return out
 
 
+SMH_URL = ('https://query1.finance.yahoo.com/v8/finance/chart/SMH?period1=946684800'
+           '&period2=1798243200&interval=1d&events=div%2Csplits%2CcapitalGains')
+
+
+@lru_cache(None)
+def smh():
+    """Distribution-adjusted SMH closes matched one to one to venue daily prices."""
+    raw = json.loads(get(SMH_URL,'smh_corporate_actions'))['chart']['result'][0]
+    idx = pd.to_datetime(raw['timestamp'],unit='s',utc=True).tz_convert('America/New_York').tz_localize(None).normalize()
+    x = pd.Series(raw['indicators']['adjclose'][0]['adjclose'],index=idx).loc[:CUT]
+    close = pd.Series(raw['indicators']['quote'][0]['close'],index=idx).loc[:CUT]
+    assert close.equals(yahoo('SMH').close)
+    audit('SMH adj',x,SMH_URL,'US trading date','smh_adj','Yahoo adjusted closes incl 21 Dec 2026 distribution')
+    return x
+
+
+@lru_cache(None)
+def move_matched():
+    """MOVE observation grid. Require both US par and SPX sessions, plus every other quoted date."""
+    raw = yahoo('^MOVE').close
+    expected = treasury().index.intersection(yahoo('^GSPC').index)
+    expected = expected[expected>=raw.index[0]]
+    full = expected.union(raw.index[raw.notna()]).sort_values()
+    q = raw.reindex(full)
+    audit('MOVE on joint sessions',q,'Yahoo ^MOVE, Treasury par and S&P 500 calendars',
+          'joint session dates plus other prints','MOVE_joint',
+          'All reported values kept. Missing on a joint US cash and UST day is unknown.')
+    return q
+
+
 @lru_cache(None)
 def price(ticker):
+    if ticker.startswith(('LIVE_','LEGACY_')):
+        from long_panel import live, early
+        prefix, code = ticker.split('_',1)
+        return live(code) if prefix=='LIVE' else early(code)
+    if ticker=='SMH_ADJ':
+        return smh()
+    if ticker=='MOVE_JOINT':
+        return move_matched()
     if ticker in ('TWDREF','CADREF'):
         return noon(ticker[:3])
     if ticker.startswith('HOME_'):

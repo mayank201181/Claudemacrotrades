@@ -1,0 +1,44 @@
+observation,announcement,days,leg,type,direction,measure
+2021-05-14,2021-05-28,14,same year,remarks,resist,Regulators flag one-way bets
+2021-05-14,2021-05-31,17,same year,FX deposit,resist,FX deposit reserve 5 to 7 percent
+2021-05-14,2021-05-31,17,same year,remarks,resist,Officials push back on strong yuan
+2021-05-14,2021-06-10,27,same year,remarks,neutral,Regulator expects two-way moves
+2021-05-28,2021-05-28,0,same year,remarks,resist,Regulators flag one-way bets
+2021-05-28,2021-05-31,3,same year,FX deposit,resist,FX deposit reserve 5 to 7 percent
+2021-05-28,2021-05-31,3,same year,remarks,resist,Officials push back on strong yuan
+2021-05-28,2021-06-10,13,same year,remarks,neutral,Regulator expects two-way moves
+2021-05-28,2021-06-16,19,same year,remarks,resist,Market framework warns firms against appreciation bets
+2021-05-31,2021-05-31,0,same year,FX deposit,resist,FX deposit reserve 5 to 7 percent
+2021-05-31,2021-05-31,0,same year,remarks,resist,Officials push back on strong yuan
+2021-05-31,2021-06-10,10,same year,remarks,neutral,Regulator expects two-way moves
+2021-05-31,2021-06-16,16,same year,remarks,resist,Market framework warns firms against appreciation bets
+2021-09-24,2021-10-22,28,same year,remarks,neutral,Regulator signals possible volatility response
+2021-09-30,2021-10-22,22,same year,remarks,neutral,Regulator signals possible volatility response
+2021-10-08,2021-10-22,14,same year,remarks,neutral,Regulator signals possible volatility response
+2021-10-15,2021-10-22,7,same year,remarks,neutral,Regulator signals possible volatility response
+2021-10-22,2021-10-22,0,same year,remarks,neutral,Regulator signals possible volatility response
+2021-11-12,2021-12-09,27,same year,FX deposit,resist,FX deposit reserve 7 to 9 percent
+2021-11-19,2021-12-09,20,same year,FX deposit,resist,FX deposit reserve 7 to 9 percent
+2021-11-26,2021-12-09,13,same year,FX deposit,resist,FX deposit reserve 7 to 9 percent
+2021-11-30,2021-12-09,9,same year,FX deposit,resist,FX deposit reserve 7 to 9 percent
+2021-12-10,2021-12-31,21,same year,weights,neutral,"24 currencies, USD weight 19.8800 percent"
+2024-12-20,2024-12-31,11,same year,weights,neutral,"25 currencies, USD weight 18.9030 percent"
+2024-12-31,2024-12-31,0,same year,weights,neutral,"25 currencies, USD weight 18.9030 percent"
+2026-03-20,2026-04-17,28,same year,guidance,resist,Smoothing via fixing volatility reported
+2026-03-27,2026-04-17,21,same year,guidance,resist,Smoothing via fixing volatility reported
+2026-03-31,2026-04-17,17,same year,guidance,resist,Smoothing via fixing volatility reported
+2026-06-18,2026-07-15,27,same year,remarks,neutral,PBoC signals two-way moves
+2026-06-26,2026-07-15,19,same year,remarks,neutral,PBoC signals two-way moves
+2026-06-26,2026-07-17,21,same year,remarks,neutral,Regulator flags cross-border financing package
+2026-06-30,2026-07-15,15,same year,remarks,neutral,PBoC signals two-way moves
+2026-06-30,2026-07-17,17,same year,remarks,neutral,Regulator flags cross-border financing package
+2026-07-03,2026-07-15,12,same year,remarks,neutral,PBoC signals two-way moves
+2026-07-03,2026-07-17,14,same year,remarks,neutral,Regulator flags cross-border financing package
+2026-10-09,2026-11-03,25,same year,FX deposit,resist,FX deposit reserve 4 to 6 percent
+2026-10-16,2026-11-03,18,same year,FX deposit,resist,FX deposit reserve 4 to 6 percent
+2026-10-30,2026-11-03,4,same year,FX deposit,resist,FX deposit reserve 4 to 6 percent
+2026-11-13,2026-12-10,27,same year,remarks,neutral,Central Economic Work Conference stresses broad currency stability
+2026-11-20,2026-12-10,20,same year,remarks,neutral,Central Economic Work Conference stresses broad currency stability
+2026-11-27,2026-12-10,13,same year,remarks,neutral,Central Economic Work Conference stresses broad currency stability
+2026-11-30,2026-12-10,10,same year,remarks,neutral,Central Economic Work Conference stresses broad currency stability
+2026-12-04,2026-12-10,6,same year,remarks,neutral,Central Economic Work Conference stresses broad currency stability

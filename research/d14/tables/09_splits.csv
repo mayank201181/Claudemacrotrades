@@ -1,0 +1,343 @@
+group,reference,asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+combined,all sales,2y,all,d0,previous close to D0 close (bp),0,13,11,4,287,121,0,,,
+combined,all sales,2y,all,d1,previous close to D0 +1 local closes (bp),0,13,8,3,287,123,0,,,
+combined,all sales,2y,week > 0,d0,previous close to D0 close (bp),0,7,7,4,287,121,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.00236768714
+combined,all sales,2y,week > 0,d1,previous close to D0 +1 local closes (bp),0,7,5,3,287,123,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.126583554
+combined,all sales,2y,week <= 0,d0,previous close to D0 close (bp),0,6,4,3.5,287,121,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.210389643
+combined,all sales,2y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,6,3,2,287,123,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.514760006
+combined,all sales,2y,month > 0,d0,previous close to D0 close (bp),0,9,9,4,287,121,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.000420853809
+combined,all sales,2y,month > 0,d1,previous close to D0 +1 local closes (bp),0,9,7,4,287,123,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0375577578
+combined,all sales,2y,month <= 0,d0,previous close to D0 close (bp),0,4,2,0.5,287,121,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.561761999
+combined,all sales,2y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,-0.5,287,123,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.426488963
+combined,all sales,2y,ma50 > 0,d0,previous close to D0 close (bp),0,7,7,4,287,121,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.00236768714
+combined,all sales,2y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,7,6,4,287,123,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0274411901
+combined,all sales,2y,ma50 <= 0,d0,previous close to D0 close (bp),0,6,4,1,287,121,0,THIN,2005-12-29 2006-12-27 2007-12-26 2020-12-28 2022-12-27 2023-12-26,0.210389643
+combined,all sales,2y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,6,2,0,287,123,0,THIN,2005-12-29 2006-12-27 2007-12-26 2020-12-28 2022-12-27 2023-12-26,0.485239994
+combined,all sales,2y,ma200 > 0,d0,previous close to D0 close (bp),0,8,8,3,287,121,0,THIN,2004-12-29 2005-12-29 2009-12-28 2015-12-28 2016-12-27 2017-12-26 2021-12-27 2022-12-27,0.000998223498
+combined,all sales,2y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,8,6,3.5,287,123,0,THIN,2004-12-29 2005-12-29 2009-12-28 2015-12-28 2016-12-27 2017-12-26 2021-12-27 2022-12-27,0.0699307747
+combined,all sales,2y,ma200 <= 0,d0,previous close to D0 close (bp),0,4,2,3,287,121,0,THIN,2006-12-27 2007-12-26 2020-12-28 2023-12-26,0.561761999
+combined,all sales,2y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,-0.5,287,123,0,THIN,2006-12-27 2007-12-26 2020-12-28 2023-12-26,0.426488963
+combined,all sales,2y,y2w > 0,d0,previous close to D0 close (bp),0,7,7,4,287,121,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.00236768714
+combined,all sales,2y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,7,5,3,287,123,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.126583554
+combined,all sales,2y,y2w <= 0,d0,previous close to D0 close (bp),0,6,4,3.5,287,121,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.210389643
+combined,all sales,2y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,6,3,2,287,123,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.514760006
+combined,all sales,2y,y2m > 0,d0,previous close to D0 close (bp),0,9,9,4,287,121,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.000420853809
+combined,all sales,2y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,9,7,4,287,123,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0375577578
+combined,all sales,2y,y2m <= 0,d0,previous close to D0 close (bp),0,4,2,0.5,287,121,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.561761999
+combined,all sales,2y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,-0.5,287,123,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.426488963
+combined,all sales,2y,rv > 1,d0,previous close to D0 close (bp),0,6,5,5.5,287,121,0,THIN,2006-12-27 2007-12-26 2009-12-28 2015-12-28 2021-12-27 2023-12-26,0.0518428233
+combined,all sales,2y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,6,4,4.5,287,123,0,THIN,2006-12-27 2007-12-26 2009-12-28 2015-12-28 2021-12-27 2023-12-26,0.221004853
+combined,all sales,2y,rv <= 1,d0,previous close to D0 close (bp),0,6,5,1,287,121,0,THIN,2004-12-29 2005-12-29 2016-12-27 2017-12-26 2020-12-28 2022-12-27,0.0518428233
+combined,all sales,2y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,6,3,1,287,123,0,THIN,2004-12-29 2005-12-29 2016-12-27 2017-12-26 2020-12-28 2022-12-27,0.514760006
+combined,all sales,2y,net > 0,d0,previous close to D0 close (bp),0,5,5,4,287,121,0,THIN,2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0133204031
+combined,all sales,2y,net > 0,d1,previous close to D0 +1 local closes (bp),0,5,4,4,287,123,0,THIN,2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.110846671
+combined,all sales,2y,net <= 0,d0,previous close to D0 close (bp),0,3,1,0,287,121,0,THIN,2020-12-28 2022-12-27 2023-12-26,0.616632141
+combined,all sales,2y,net <= 0,d1,previous close to D0 +1 local closes (bp),0,3,0,-1,287,123,0,THIN,2020-12-28 2022-12-27 2023-12-26,0.186588921
+combined,all sales,2y,pctile > 50,d0,previous close to D0 close (bp),0,2,1,2.5,287,121,0,THIN,2020-12-28 2021-12-27,0.665456665
+combined,all sales,2y,pctile > 50,d1,previous close to D0 +1 local closes (bp),0,2,1,1,287,123,0,THIN,2020-12-28 2021-12-27,0.673469388
+combined,all sales,2y,pctile <= 50,d0,previous close to D0 close (bp),0,5,4,1,287,121,0,THIN,2015-12-28 2016-12-27 2017-12-26 2022-12-27 2023-12-26,0.104691763
+combined,all sales,2y,pctile <= 50,d1,previous close to D0 +1 local closes (bp),0,5,2,0,287,123,0,THIN,2015-12-28 2016-12-27 2017-12-26 2022-12-27 2023-12-26,0.63211757
+combined,all sales,2y,change > 0,d0,previous close to D0 close (bp),0,3,2,1,287,121,0,THIN,2017-12-26 2021-12-27 2023-12-26,0.383367859
+combined,all sales,2y,change > 0,d1,previous close to D0 +1 local closes (bp),0,3,1,-2,287,123,0,THIN,2017-12-26 2021-12-27 2023-12-26,0.606413994
+combined,all sales,2y,change <= 0,d0,previous close to D0 close (bp),0,5,4,2,287,121,0,THIN,2010-12-27 2015-12-28 2016-12-27 2020-12-28 2022-12-27,0.104691763
+combined,all sales,2y,change <= 0,d1,previous close to D0 +1 local closes (bp),0,5,3,4,287,123,0,THIN,2010-12-27 2015-12-28 2016-12-27 2020-12-28 2022-12-27,0.36788243
+festive,all sales,2y,all,d0,previous close to D0 close (bp),0,13,11,4,287,121,0,,,
+festive,all sales,2y,all,d1,previous close to D0 +1 local closes (bp),0,13,8,3,287,123,0,,,
+festive,all sales,2y,week > 0,d0,previous close to D0 close (bp),0,7,7,4,287,121,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.00236768714
+festive,all sales,2y,week > 0,d1,previous close to D0 +1 local closes (bp),0,7,5,3,287,123,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.126583554
+festive,all sales,2y,week <= 0,d0,previous close to D0 close (bp),0,6,4,3.5,287,121,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.210389643
+festive,all sales,2y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,6,3,2,287,123,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.514760006
+festive,all sales,2y,month > 0,d0,previous close to D0 close (bp),0,9,9,4,287,121,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.000420853809
+festive,all sales,2y,month > 0,d1,previous close to D0 +1 local closes (bp),0,9,7,4,287,123,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0375577578
+festive,all sales,2y,month <= 0,d0,previous close to D0 close (bp),0,4,2,0.5,287,121,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.561761999
+festive,all sales,2y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,-0.5,287,123,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.426488963
+festive,all sales,2y,ma50 > 0,d0,previous close to D0 close (bp),0,7,7,4,287,121,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.00236768714
+festive,all sales,2y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,7,6,4,287,123,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0274411901
+festive,all sales,2y,ma50 <= 0,d0,previous close to D0 close (bp),0,6,4,1,287,121,0,THIN,2005-12-29 2006-12-27 2007-12-26 2020-12-28 2022-12-27 2023-12-26,0.210389643
+festive,all sales,2y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,6,2,0,287,123,0,THIN,2005-12-29 2006-12-27 2007-12-26 2020-12-28 2022-12-27 2023-12-26,0.485239994
+festive,all sales,2y,ma200 > 0,d0,previous close to D0 close (bp),0,8,8,3,287,121,0,THIN,2004-12-29 2005-12-29 2009-12-28 2015-12-28 2016-12-27 2017-12-26 2021-12-27 2022-12-27,0.000998223498
+festive,all sales,2y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,8,6,3.5,287,123,0,THIN,2004-12-29 2005-12-29 2009-12-28 2015-12-28 2016-12-27 2017-12-26 2021-12-27 2022-12-27,0.0699307747
+festive,all sales,2y,ma200 <= 0,d0,previous close to D0 close (bp),0,4,2,3,287,121,0,THIN,2006-12-27 2007-12-26 2020-12-28 2023-12-26,0.561761999
+festive,all sales,2y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,-0.5,287,123,0,THIN,2006-12-27 2007-12-26 2020-12-28 2023-12-26,0.426488963
+festive,all sales,2y,y2w > 0,d0,previous close to D0 close (bp),0,7,7,4,287,121,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.00236768714
+festive,all sales,2y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,7,5,3,287,123,0,THIN,2004-12-29 2009-12-28 2010-12-27 2015-12-28 2017-12-26 2021-12-27 2022-12-27,0.126583554
+festive,all sales,2y,y2w <= 0,d0,previous close to D0 close (bp),0,6,4,3.5,287,121,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.210389643
+festive,all sales,2y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,6,3,2,287,123,0,THIN,2005-12-29 2006-12-27 2007-12-26 2016-12-27 2020-12-28 2023-12-26,0.514760006
+festive,all sales,2y,y2m > 0,d0,previous close to D0 close (bp),0,9,9,4,287,121,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.000420853809
+festive,all sales,2y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,9,7,4,287,123,0,THIN,2004-12-29 2005-12-29 2007-12-26 2009-12-28 2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0375577578
+festive,all sales,2y,y2m <= 0,d0,previous close to D0 close (bp),0,4,2,0.5,287,121,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.561761999
+festive,all sales,2y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,-0.5,287,123,0,THIN,2006-12-27 2020-12-28 2022-12-27 2023-12-26,0.426488963
+festive,all sales,2y,rv > 1,d0,previous close to D0 close (bp),0,6,5,5.5,287,121,0,THIN,2006-12-27 2007-12-26 2009-12-28 2015-12-28 2021-12-27 2023-12-26,0.0518428233
+festive,all sales,2y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,6,4,4.5,287,123,0,THIN,2006-12-27 2007-12-26 2009-12-28 2015-12-28 2021-12-27 2023-12-26,0.221004853
+festive,all sales,2y,rv <= 1,d0,previous close to D0 close (bp),0,6,5,1,287,121,0,THIN,2004-12-29 2005-12-29 2016-12-27 2017-12-26 2020-12-28 2022-12-27,0.0518428233
+festive,all sales,2y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,6,3,1,287,123,0,THIN,2004-12-29 2005-12-29 2016-12-27 2017-12-26 2020-12-28 2022-12-27,0.514760006
+festive,all sales,2y,net > 0,d0,previous close to D0 close (bp),0,5,5,4,287,121,0,THIN,2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.0133204031
+festive,all sales,2y,net > 0,d1,previous close to D0 +1 local closes (bp),0,5,4,4,287,123,0,THIN,2010-12-27 2015-12-28 2016-12-27 2017-12-26 2021-12-27,0.110846671
+festive,all sales,2y,net <= 0,d0,previous close to D0 close (bp),0,3,1,0,287,121,0,THIN,2020-12-28 2022-12-27 2023-12-26,0.616632141
+festive,all sales,2y,net <= 0,d1,previous close to D0 +1 local closes (bp),0,3,0,-1,287,123,0,THIN,2020-12-28 2022-12-27 2023-12-26,0.186588921
+festive,all sales,2y,pctile > 50,d0,previous close to D0 close (bp),0,2,1,2.5,287,121,0,THIN,2020-12-28 2021-12-27,0.665456665
+festive,all sales,2y,pctile > 50,d1,previous close to D0 +1 local closes (bp),0,2,1,1,287,123,0,THIN,2020-12-28 2021-12-27,0.673469388
+festive,all sales,2y,pctile <= 50,d0,previous close to D0 close (bp),0,5,4,1,287,121,0,THIN,2015-12-28 2016-12-27 2017-12-26 2022-12-27 2023-12-26,0.104691763
+festive,all sales,2y,pctile <= 50,d1,previous close to D0 +1 local closes (bp),0,5,2,0,287,123,0,THIN,2015-12-28 2016-12-27 2017-12-26 2022-12-27 2023-12-26,0.63211757
+festive,all sales,2y,change > 0,d0,previous close to D0 close (bp),0,3,2,1,287,121,0,THIN,2017-12-26 2021-12-27 2023-12-26,0.383367859
+festive,all sales,2y,change > 0,d1,previous close to D0 +1 local closes (bp),0,3,1,-2,287,123,0,THIN,2017-12-26 2021-12-27 2023-12-26,0.606413994
+festive,all sales,2y,change <= 0,d0,previous close to D0 close (bp),0,5,4,2,287,121,0,THIN,2010-12-27 2015-12-28 2016-12-27 2020-12-28 2022-12-27,0.104691763
+festive,all sales,2y,change <= 0,d1,previous close to D0 +1 local closes (bp),0,5,3,4,287,123,0,THIN,2010-12-27 2015-12-28 2016-12-27 2020-12-28 2022-12-27,0.36788243
+ordinary,all sales,2y,all,d0,previous close to D0 close (bp),0,274,110,0,287,121,0,,,
+ordinary,all sales,2y,all,d1,previous close to D0 +1 local closes (bp),0,274,115,0,287,123,0,,,
+ordinary,all sales,2y,week > 0,d0,previous close to D0 close (bp),0,153,60,0,287,121,0,,,
+ordinary,all sales,2y,week > 0,d1,previous close to D0 +1 local closes (bp),0,153,65,0,287,123,0,,,
+ordinary,all sales,2y,week <= 0,d0,previous close to D0 close (bp),0,121,50,0,287,121,0,,,
+ordinary,all sales,2y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,121,50,0,287,123,0,,,
+ordinary,all sales,2y,month > 0,d0,previous close to D0 close (bp),0,139,60,0,287,121,0,,,
+ordinary,all sales,2y,month > 0,d1,previous close to D0 +1 local closes (bp),0,139,61,0,287,123,0,,,
+ordinary,all sales,2y,month <= 0,d0,previous close to D0 close (bp),0,134,49,0,287,121,0,,,
+ordinary,all sales,2y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,134,53,-1,287,123,0,,,
+ordinary,all sales,2y,ma50 > 0,d0,previous close to D0 close (bp),0,160,68,0,287,121,0,,,
+ordinary,all sales,2y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,160,71,0,287,123,0,,,
+ordinary,all sales,2y,ma50 <= 0,d0,previous close to D0 close (bp),0,112,41,0,287,121,0,,,
+ordinary,all sales,2y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,112,43,-1,287,123,0,,,
+ordinary,all sales,2y,ma200 > 0,d0,previous close to D0 close (bp),0,153,69,0,287,121,0,,,
+ordinary,all sales,2y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,153,73,0,287,123,0,,,
+ordinary,all sales,2y,ma200 <= 0,d0,previous close to D0 close (bp),0,112,37,0,287,121,0,,,
+ordinary,all sales,2y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,112,38,-0.5,287,123,0,,,
+ordinary,all sales,2y,y2w > 0,d0,previous close to D0 close (bp),0,153,60,0,287,121,0,,,
+ordinary,all sales,2y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,153,65,0,287,123,0,,,
+ordinary,all sales,2y,y2w <= 0,d0,previous close to D0 close (bp),0,121,50,0,287,121,0,,,
+ordinary,all sales,2y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,121,50,0,287,123,0,,,
+ordinary,all sales,2y,y2m > 0,d0,previous close to D0 close (bp),0,139,60,0,287,121,0,,,
+ordinary,all sales,2y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,139,61,0,287,123,0,,,
+ordinary,all sales,2y,y2m <= 0,d0,previous close to D0 close (bp),0,134,49,0,287,121,0,,,
+ordinary,all sales,2y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,134,53,-1,287,123,0,,,
+ordinary,all sales,2y,rv > 1,d0,previous close to D0 close (bp),0,123,47,-1,287,121,0,,,
+ordinary,all sales,2y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,123,53,0,287,123,0,,,
+ordinary,all sales,2y,rv <= 1,d0,previous close to D0 close (bp),0,139,59,0,287,121,0,,,
+ordinary,all sales,2y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,139,56,0,287,123,0,,,
+ordinary,all sales,2y,net > 0,d0,previous close to D0 close (bp),0,79,39,0,287,121,0,,,
+ordinary,all sales,2y,net > 0,d1,previous close to D0 +1 local closes (bp),0,79,37,0,287,123,0,,,
+ordinary,all sales,2y,net <= 0,d0,previous close to D0 close (bp),0,107,30,-1,287,121,0,,,
+ordinary,all sales,2y,net <= 0,d1,previous close to D0 +1 local closes (bp),0,107,34,-1,287,123,0,,,
+ordinary,all sales,2y,pctile > 50,d0,previous close to D0 close (bp),0,63,25,0,287,121,0,,,
+ordinary,all sales,2y,pctile > 50,d1,previous close to D0 +1 local closes (bp),0,63,31,0,287,123,0,,,
+ordinary,all sales,2y,pctile <= 50,d0,previous close to D0 close (bp),0,112,38,-1,287,121,0,,,
+ordinary,all sales,2y,pctile <= 50,d1,previous close to D0 +1 local closes (bp),0,112,36,-1,287,123,0,,,
+ordinary,all sales,2y,change > 0,d0,previous close to D0 close (bp),0,96,33,0,287,121,0,,,
+ordinary,all sales,2y,change > 0,d1,previous close to D0 +1 local closes (bp),0,96,34,-1,287,123,0,,,
+ordinary,all sales,2y,change <= 0,d0,previous close to D0 close (bp),0,89,35,0,287,121,0,,,
+ordinary,all sales,2y,change <= 0,d1,previous close to D0 +1 local closes (bp),0,89,37,0,287,123,0,,,
+combined,all sales,5y,all,d0,previous close to D0 close (bp),0,12,7,1,283,136,0,,,
+combined,all sales,5y,all,d1,previous close to D0 +1 local closes (bp),0,12,4,-0.5,283,116,-1,,,
+combined,all sales,5y,week > 0,d0,previous close to D0 close (bp),0,9,5,1,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.452268807
+combined,all sales,5y,week > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.457908395
+combined,all sales,5y,week <= 0,d0,previous close to D0 close (bp),0,3,2,1,283,136,0,THIN,2018-12-26 2020-12-28 2023-12-27,0.470862738
+combined,all sales,5y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,3,1,0,283,116,-1,THIN,2018-12-26 2020-12-28 2023-12-27,0.633695853
+combined,all sales,5y,month > 0,d0,previous close to D0 close (bp),0,8,4,1.5,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2022-12-28,0.593445312
+combined,all sales,5y,month > 0,d1,previous close to D0 +1 local closes (bp),0,8,2,-1.5,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2022-12-28,0.295060218
+combined,all sales,5y,month <= 0,d0,previous close to D0 close (bp),0,4,3,1,283,136,0,THIN,2018-12-26 2020-12-28 2021-12-28 2023-12-27,0.283928867
+combined,all sales,5y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,1,283,116,-1,THIN,2018-12-26 2020-12-28 2021-12-28 2023-12-27,0.541823268
+combined,all sales,5y,ma50 > 0,d0,previous close to D0 close (bp),0,7,4,1,283,136,0,THIN,2006-12-28 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.457550921
+combined,all sales,5y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,7,3,-1,283,116,-1,THIN,2006-12-28 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.601453179
+combined,all sales,5y,ma50 <= 0,d0,previous close to D0 close (bp),0,5,3,1,283,136,0,THIN,2007-12-27 2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.463596757
+combined,all sales,5y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,5,1,0,283,116,-1,THIN,2007-12-27 2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.320076883
+combined,all sales,5y,ma200 > 0,d0,previous close to D0 close (bp),0,7,4,1,283,136,0,THIN,2009-12-29 2015-12-29 2016-12-28 2017-12-27 2020-12-28 2021-12-28 2022-12-28,0.457550921
+combined,all sales,5y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,7,2,0,283,116,-1,THIN,2009-12-29 2015-12-29 2016-12-28 2017-12-27 2020-12-28 2021-12-28 2022-12-28,0.398546821
+combined,all sales,5y,ma200 <= 0,d0,previous close to D0 close (bp),0,4,2,-1.5,283,136,0,THIN,2006-12-28 2007-12-27 2018-12-26 2023-12-27,0.657796608
+combined,all sales,5y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,-2,283,116,-1,THIN,2006-12-28 2007-12-27 2018-12-26 2023-12-27,0.541823268
+combined,all sales,5y,y2w > 0,d0,previous close to D0 close (bp),0,9,5,1,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.452268807
+combined,all sales,5y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.457908395
+combined,all sales,5y,y2w <= 0,d0,previous close to D0 close (bp),0,3,2,1,283,136,0,THIN,2018-12-26 2020-12-28 2023-12-27,0.470862738
+combined,all sales,5y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,3,1,0,283,116,-1,THIN,2018-12-26 2020-12-28 2023-12-27,0.633695853
+combined,all sales,5y,y2m > 0,d0,previous close to D0 close (bp),0,8,4,0.5,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.593445312
+combined,all sales,5y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,8,3,-1.5,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.571024494
+combined,all sales,5y,y2m <= 0,d0,previous close to D0 close (bp),0,4,3,2,283,136,0,THIN,2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.283928867
+combined,all sales,5y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,0,283,116,-1,THIN,2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.458176732
+combined,all sales,5y,rv > 1,d0,previous close to D0 close (bp),0,6,4,2,283,136,0,THIN,2006-12-28 2007-12-27 2015-12-29 2021-12-28 2022-12-28 2023-12-27,0.308053884
+combined,all sales,5y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,6,3,1.5,283,116,-1,THIN,2006-12-28 2007-12-27 2015-12-29 2021-12-28 2022-12-28 2023-12-27,0.47618924
+combined,all sales,5y,rv <= 1,d0,previous close to D0 close (bp),0,5,2,0,283,136,0,THIN,2009-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28,0.536403243
+combined,all sales,5y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,5,1,-1,283,116,-1,THIN,2009-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28,0.320076883
+combined,all sales,5y,net > 0,d0,previous close to D0 close (bp),0,1,1,10,283,136,0,THIN,2010-12-28,0.480565371
+combined,all sales,5y,net > 0,d1,previous close to D0 +1 local closes (bp),0,1,0,-5,283,116,-1,THIN,2010-12-28,0.590106007
+combined,all sales,5y,net <= 0,d0,previous close to D0 close (bp),0,8,5,1,283,136,0,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28 2021-12-28 2022-12-28 2023-12-27,0.321656529
+combined,all sales,5y,net <= 0,d1,previous close to D0 +1 local closes (bp),0,8,3,0,283,116,-1,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28 2021-12-28 2022-12-28 2023-12-27,0.571024494
+combined,all sales,5y,pctile > 50,d0,previous close to D0 close (bp),0,2,2,1,283,136,0,THIN,2020-12-28 2021-12-28,0.230943076
+combined,all sales,5y,pctile > 50,d1,previous close to D0 +1 local closes (bp),0,2,1,1.5,283,116,-1,THIN,2020-12-28 2021-12-28,0.6517749
+combined,all sales,5y,pctile <= 50,d0,previous close to D0 close (bp),0,6,3,2.22044605e-14,283,136,0,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2022-12-28 2023-12-27,0.61913963
+combined,all sales,5y,pctile <= 50,d1,previous close to D0 +1 local closes (bp),0,6,2,-1,283,116,-1,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2022-12-28 2023-12-27,0.52381076
+combined,all sales,5y,change > 0,d0,previous close to D0 close (bp),0,5,3,1,283,136,0,THIN,2010-12-28 2015-12-29 2016-12-28 2020-12-28 2023-12-27,0.463596757
+combined,all sales,5y,change > 0,d1,previous close to D0 +1 local closes (bp),0,5,1,-5,283,116,-1,THIN,2010-12-28 2015-12-29 2016-12-28 2020-12-28 2023-12-27,0.320076883
+combined,all sales,5y,change <= 0,d0,previous close to D0 close (bp),0,4,3,2,283,136,0,THIN,2017-12-27 2018-12-26 2021-12-28 2022-12-28,0.283928867
+combined,all sales,5y,change <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,1,283,116,-1,THIN,2017-12-27 2018-12-26 2021-12-28 2022-12-28,0.541823268
+festive,all sales,5y,all,d0,previous close to D0 close (bp),0,12,7,1,283,136,0,,,
+festive,all sales,5y,all,d1,previous close to D0 +1 local closes (bp),0,12,4,-0.5,283,116,-1,,,
+festive,all sales,5y,week > 0,d0,previous close to D0 close (bp),0,9,5,1,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.452268807
+festive,all sales,5y,week > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.457908395
+festive,all sales,5y,week <= 0,d0,previous close to D0 close (bp),0,3,2,1,283,136,0,THIN,2018-12-26 2020-12-28 2023-12-27,0.470862738
+festive,all sales,5y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,3,1,0,283,116,-1,THIN,2018-12-26 2020-12-28 2023-12-27,0.633695853
+festive,all sales,5y,month > 0,d0,previous close to D0 close (bp),0,8,4,1.5,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2022-12-28,0.593445312
+festive,all sales,5y,month > 0,d1,previous close to D0 +1 local closes (bp),0,8,2,-1.5,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2022-12-28,0.295060218
+festive,all sales,5y,month <= 0,d0,previous close to D0 close (bp),0,4,3,1,283,136,0,THIN,2018-12-26 2020-12-28 2021-12-28 2023-12-27,0.283928867
+festive,all sales,5y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,1,283,116,-1,THIN,2018-12-26 2020-12-28 2021-12-28 2023-12-27,0.541823268
+festive,all sales,5y,ma50 > 0,d0,previous close to D0 close (bp),0,7,4,1,283,136,0,THIN,2006-12-28 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.457550921
+festive,all sales,5y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,7,3,-1,283,116,-1,THIN,2006-12-28 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.601453179
+festive,all sales,5y,ma50 <= 0,d0,previous close to D0 close (bp),0,5,3,1,283,136,0,THIN,2007-12-27 2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.463596757
+festive,all sales,5y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,5,1,0,283,116,-1,THIN,2007-12-27 2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.320076883
+festive,all sales,5y,ma200 > 0,d0,previous close to D0 close (bp),0,7,4,1,283,136,0,THIN,2009-12-29 2015-12-29 2016-12-28 2017-12-27 2020-12-28 2021-12-28 2022-12-28,0.457550921
+festive,all sales,5y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,7,2,0,283,116,-1,THIN,2009-12-29 2015-12-29 2016-12-28 2017-12-27 2020-12-28 2021-12-28 2022-12-28,0.398546821
+festive,all sales,5y,ma200 <= 0,d0,previous close to D0 close (bp),0,4,2,-1.5,283,136,0,THIN,2006-12-28 2007-12-27 2018-12-26 2023-12-27,0.657796608
+festive,all sales,5y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,-2,283,116,-1,THIN,2006-12-28 2007-12-27 2018-12-26 2023-12-27,0.541823268
+festive,all sales,5y,y2w > 0,d0,previous close to D0 close (bp),0,9,5,1,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.452268807
+festive,all sales,5y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28 2022-12-28,0.457908395
+festive,all sales,5y,y2w <= 0,d0,previous close to D0 close (bp),0,3,2,1,283,136,0,THIN,2018-12-26 2020-12-28 2023-12-27,0.470862738
+festive,all sales,5y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,3,1,0,283,116,-1,THIN,2018-12-26 2020-12-28 2023-12-27,0.633695853
+festive,all sales,5y,y2m > 0,d0,previous close to D0 close (bp),0,8,4,0.5,283,136,0,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.593445312
+festive,all sales,5y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,8,3,-1.5,283,116,-1,THIN,2006-12-28 2007-12-27 2009-12-29 2010-12-28 2015-12-29 2016-12-28 2017-12-27 2021-12-28,0.571024494
+festive,all sales,5y,y2m <= 0,d0,previous close to D0 close (bp),0,4,3,2,283,136,0,THIN,2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.283928867
+festive,all sales,5y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,4,1,0,283,116,-1,THIN,2018-12-26 2020-12-28 2022-12-28 2023-12-27,0.458176732
+festive,all sales,5y,rv > 1,d0,previous close to D0 close (bp),0,6,4,2,283,136,0,THIN,2006-12-28 2007-12-27 2015-12-29 2021-12-28 2022-12-28 2023-12-27,0.308053884
+festive,all sales,5y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,6,3,1.5,283,116,-1,THIN,2006-12-28 2007-12-27 2015-12-29 2021-12-28 2022-12-28 2023-12-27,0.47618924
+festive,all sales,5y,rv <= 1,d0,previous close to D0 close (bp),0,5,2,0,283,136,0,THIN,2009-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28,0.536403243
+festive,all sales,5y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,5,1,-1,283,116,-1,THIN,2009-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28,0.320076883
+festive,all sales,5y,net > 0,d0,previous close to D0 close (bp),0,1,1,10,283,136,0,THIN,2010-12-28,0.480565371
+festive,all sales,5y,net > 0,d1,previous close to D0 +1 local closes (bp),0,1,0,-5,283,116,-1,THIN,2010-12-28,0.590106007
+festive,all sales,5y,net <= 0,d0,previous close to D0 close (bp),0,8,5,1,283,136,0,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28 2021-12-28 2022-12-28 2023-12-27,0.321656529
+festive,all sales,5y,net <= 0,d1,previous close to D0 +1 local closes (bp),0,8,3,0,283,116,-1,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2020-12-28 2021-12-28 2022-12-28 2023-12-27,0.571024494
+festive,all sales,5y,pctile > 50,d0,previous close to D0 close (bp),0,2,2,1,283,136,0,THIN,2020-12-28 2021-12-28,0.230943076
+festive,all sales,5y,pctile > 50,d1,previous close to D0 +1 local closes (bp),0,2,1,1.5,283,116,-1,THIN,2020-12-28 2021-12-28,0.6517749
+festive,all sales,5y,pctile <= 50,d0,previous close to D0 close (bp),0,6,3,2.22044605e-14,283,136,0,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2022-12-28 2023-12-27,0.61913963
+festive,all sales,5y,pctile <= 50,d1,previous close to D0 +1 local closes (bp),0,6,2,-1,283,116,-1,THIN,2015-12-29 2016-12-28 2017-12-27 2018-12-26 2022-12-28 2023-12-27,0.52381076
+festive,all sales,5y,change > 0,d0,previous close to D0 close (bp),0,5,3,1,283,136,0,THIN,2010-12-28 2015-12-29 2016-12-28 2020-12-28 2023-12-27,0.463596757
+festive,all sales,5y,change > 0,d1,previous close to D0 +1 local closes (bp),0,5,1,-5,283,116,-1,THIN,2010-12-28 2015-12-29 2016-12-28 2020-12-28 2023-12-27,0.320076883
+festive,all sales,5y,change <= 0,d0,previous close to D0 close (bp),0,4,3,2,283,136,0,THIN,2017-12-27 2018-12-26 2021-12-28 2022-12-28,0.283928867
+festive,all sales,5y,change <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,1,283,116,-1,THIN,2017-12-27 2018-12-26 2021-12-28 2022-12-28,0.541823268
+ordinary,all sales,5y,all,d0,previous close to D0 close (bp),0,271,129,0,283,136,0,,,
+ordinary,all sales,5y,all,d1,previous close to D0 +1 local closes (bp),0,271,112,-1,283,116,-1,,,
+ordinary,all sales,5y,week > 0,d0,previous close to D0 close (bp),0,130,63,0,283,136,0,,,
+ordinary,all sales,5y,week > 0,d1,previous close to D0 +1 local closes (bp),0,130,56,-1,283,116,-1,,,
+ordinary,all sales,5y,week <= 0,d0,previous close to D0 close (bp),0,141,66,0,283,136,0,,,
+ordinary,all sales,5y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,141,56,-1,283,116,-1,,,
+ordinary,all sales,5y,month > 0,d0,previous close to D0 close (bp),0,131,64,0,283,136,0,,,
+ordinary,all sales,5y,month > 0,d1,previous close to D0 +1 local closes (bp),0,131,60,-1,283,116,-1,,,
+ordinary,all sales,5y,month <= 0,d0,previous close to D0 close (bp),0,139,64,0,283,136,0,,,
+ordinary,all sales,5y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,139,52,-1,283,116,-1,,,
+ordinary,all sales,5y,ma50 > 0,d0,previous close to D0 close (bp),0,136,70,1,283,136,0,,,
+ordinary,all sales,5y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,136,65,0,283,116,-1,,,
+ordinary,all sales,5y,ma50 <= 0,d0,previous close to D0 close (bp),0,133,58,0,283,136,0,,,
+ordinary,all sales,5y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,133,46,-1,283,116,-1,,,
+ordinary,all sales,5y,ma200 > 0,d0,previous close to D0 close (bp),0,147,66,0,283,136,0,,,
+ordinary,all sales,5y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,147,58,-1,283,116,-1,,,
+ordinary,all sales,5y,ma200 <= 0,d0,previous close to D0 close (bp),0,115,56,0,283,136,0,,,
+ordinary,all sales,5y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,115,49,-1,283,116,-1,,,
+ordinary,all sales,5y,y2w > 0,d0,previous close to D0 close (bp),0,143,67,0,283,136,0,,,
+ordinary,all sales,5y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,143,62,-1,283,116,-1,,,
+ordinary,all sales,5y,y2w <= 0,d0,previous close to D0 close (bp),0,128,62,0,283,136,0,,,
+ordinary,all sales,5y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,128,50,-1,283,116,-1,,,
+ordinary,all sales,5y,y2m > 0,d0,previous close to D0 close (bp),0,132,64,0,283,136,0,,,
+ordinary,all sales,5y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,132,60,0,283,116,-1,,,
+ordinary,all sales,5y,y2m <= 0,d0,previous close to D0 close (bp),0,138,64,0,283,136,0,,,
+ordinary,all sales,5y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,138,52,-1,283,116,-1,,,
+ordinary,all sales,5y,rv > 1,d0,previous close to D0 close (bp),0,116,53,0,283,136,0,,,
+ordinary,all sales,5y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,116,49,-1,283,116,-1,,,
+ordinary,all sales,5y,rv <= 1,d0,previous close to D0 close (bp),0,143,66,0,283,136,0,,,
+ordinary,all sales,5y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,143,55,-1,283,116,-1,,,
+ordinary,all sales,5y,net > 0,d0,previous close to D0 close (bp),0,52,25,0,283,136,0,,,
+ordinary,all sales,5y,net > 0,d1,previous close to D0 +1 local closes (bp),0,52,23,-1.5,283,116,-1,,,
+ordinary,all sales,5y,net <= 0,d0,previous close to D0 close (bp),0,133,58,0,283,136,0,,,
+ordinary,all sales,5y,net <= 0,d1,previous close to D0 +1 local closes (bp),0,133,50,-1,283,116,-1,,,
+ordinary,all sales,5y,pctile > 50,d0,previous close to D0 close (bp),0,57,30,1,283,136,0,,,
+ordinary,all sales,5y,pctile > 50,d1,previous close to D0 +1 local closes (bp),0,57,25,-1,283,116,-1,,,
+ordinary,all sales,5y,pctile <= 50,d0,previous close to D0 close (bp),0,117,46,-1,283,136,0,,,
+ordinary,all sales,5y,pctile <= 50,d1,previous close to D0 +1 local closes (bp),0,117,43,-1,283,116,-1,,,
+ordinary,all sales,5y,change > 0,d0,previous close to D0 close (bp),0,104,53,1,283,136,0,,,
+ordinary,all sales,5y,change > 0,d1,previous close to D0 +1 local closes (bp),0,104,43,-1,283,116,-1,,,
+ordinary,all sales,5y,change <= 0,d0,previous close to D0 close (bp),0,80,30,-1,283,136,0,,,
+ordinary,all sales,5y,change <= 0,d1,previous close to D0 +1 local closes (bp),0,80,30,-1,283,116,-1,,,
+combined,all sales,7y,all,d0,previous close to D0 close (bp),0,12,7,1,214,95,0,,,
+combined,all sales,7y,all,d1,previous close to D0 +1 local closes (bp),0,12,5,-1,214,93,-1,,,
+combined,all sales,7y,week > 0,d0,previous close to D0 close (bp),0,7,4,1,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.378867644
+combined,all sales,7y,week > 0,d1,previous close to D0 +1 local closes (bp),0,7,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.640682625
+combined,all sales,7y,week <= 0,d0,previous close to D0 close (bp),0,5,3,1,214,95,0,THIN,2016-12-29 2017-12-28 2018-12-27 2020-12-29 2023-12-28,0.395738088
+combined,all sales,7y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,5,2,-1,214,93,-1,THIN,2016-12-29 2017-12-28 2018-12-27 2020-12-29 2023-12-28,0.62127079
+combined,all sales,7y,month > 0,d0,previous close to D0 close (bp),0,9,5,1,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.364291669
+combined,all sales,7y,month > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.397657298
+combined,all sales,7y,month <= 0,d0,previous close to D0 close (bp),0,3,2,1,214,95,0,THIN,2018-12-27 2020-12-29 2023-12-28,0.416240491
+combined,all sales,7y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,3,2,1,214,93,-1,THIN,2018-12-27 2020-12-29 2023-12-28,0.402429139
+combined,all sales,7y,ma50 > 0,d0,previous close to D0 close (bp),0,9,5,1,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2020-12-29 2022-12-29 2024-12-26,0.364291669
+combined,all sales,7y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2020-12-29 2022-12-29 2024-12-26,0.397657298
+combined,all sales,7y,ma50 <= 0,d0,previous close to D0 close (bp),0,3,2,3,214,95,0,THIN,2018-12-27 2021-12-29 2023-12-28,0.416240491
+combined,all sales,7y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,3,2,3,214,93,-1,THIN,2018-12-27 2021-12-29 2023-12-28,0.402429139
+combined,all sales,7y,ma200 > 0,d0,previous close to D0 close (bp),0,8,5,1,214,95,0,THIN,2009-12-30 2015-12-30 2016-12-29 2017-12-28 2020-12-29 2021-12-29 2022-12-29 2024-12-26,0.24889854
+combined,all sales,7y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,8,4,1.11022302e-14,214,93,-1,THIN,2009-12-30 2015-12-30 2016-12-29 2017-12-28 2020-12-29 2021-12-29 2022-12-29 2024-12-26,0.486911634
+combined,all sales,7y,ma200 <= 0,d0,previous close to D0 close (bp),0,3,2,2,214,95,0,THIN,2018-12-27 2019-12-26 2023-12-28,0.416240491
+combined,all sales,7y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,3,1,-3,214,93,-1,THIN,2018-12-27 2019-12-26 2023-12-28,0.597570861
+combined,all sales,7y,y2w > 0,d0,previous close to D0 close (bp),0,8,4,-0.5,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2021-12-29 2022-12-29 2024-12-26,0.508836747
+combined,all sales,7y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,8,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2021-12-29 2022-12-29 2024-12-26,0.513088366
+combined,all sales,7y,y2w <= 0,d0,previous close to D0 close (bp),0,4,3,1.5,214,95,0,THIN,2018-12-27 2019-12-26 2020-12-29 2023-12-28,0.233427399
+combined,all sales,7y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,-1,214,93,-1,THIN,2018-12-27 2019-12-26 2020-12-29 2023-12-28,0.583564316
+combined,all sales,7y,y2m > 0,d0,previous close to D0 close (bp),0,7,5,2,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29,0.145141692
+combined,all sales,7y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,7,2,-3,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29,0.347078632
+combined,all sales,7y,y2m <= 0,d0,previous close to D0 close (bp),0,5,2,-3,214,95,0,THIN,2018-12-27 2020-12-29 2022-12-29 2023-12-28 2024-12-26,0.604261912
+combined,all sales,7y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,5,3,1,214,93,-1,THIN,2018-12-27 2020-12-29 2022-12-29 2023-12-28 2024-12-26,0.37872921
+combined,all sales,7y,rv > 1,d0,previous close to D0 close (bp),0,7,4,2,214,95,0,THIN,2015-12-30 2016-12-29 2018-12-27 2019-12-26 2021-12-29 2022-12-29 2023-12-28,0.378867644
+combined,all sales,7y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,7,2,-3,214,93,-1,THIN,2015-12-30 2016-12-29 2018-12-27 2019-12-26 2021-12-29 2022-12-29 2023-12-28,0.347078632
+combined,all sales,7y,rv <= 1,d0,previous close to D0 close (bp),0,4,3,1,214,95,0,THIN,2009-12-30 2017-12-28 2020-12-29 2024-12-26,0.233427399
+combined,all sales,7y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,4,3,1,214,93,-1,THIN,2009-12-30 2017-12-28 2020-12-29 2024-12-26,0.221293963
+festive,all sales,7y,all,d0,previous close to D0 close (bp),0,12,7,1,214,95,0,,,
+festive,all sales,7y,all,d1,previous close to D0 +1 local closes (bp),0,12,5,-1,214,93,-1,,,
+festive,all sales,7y,week > 0,d0,previous close to D0 close (bp),0,7,4,1,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.378867644
+festive,all sales,7y,week > 0,d1,previous close to D0 +1 local closes (bp),0,7,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.640682625
+festive,all sales,7y,week <= 0,d0,previous close to D0 close (bp),0,5,3,1,214,95,0,THIN,2016-12-29 2017-12-28 2018-12-27 2020-12-29 2023-12-28,0.395738088
+festive,all sales,7y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,5,2,-1,214,93,-1,THIN,2016-12-29 2017-12-28 2018-12-27 2020-12-29 2023-12-28,0.62127079
+festive,all sales,7y,month > 0,d0,previous close to D0 close (bp),0,9,5,1,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.364291669
+festive,all sales,7y,month > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29 2022-12-29 2024-12-26,0.397657298
+festive,all sales,7y,month <= 0,d0,previous close to D0 close (bp),0,3,2,1,214,95,0,THIN,2018-12-27 2020-12-29 2023-12-28,0.416240491
+festive,all sales,7y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,3,2,1,214,93,-1,THIN,2018-12-27 2020-12-29 2023-12-28,0.402429139
+festive,all sales,7y,ma50 > 0,d0,previous close to D0 close (bp),0,9,5,1,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2020-12-29 2022-12-29 2024-12-26,0.364291669
+festive,all sales,7y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,9,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2020-12-29 2022-12-29 2024-12-26,0.397657298
+festive,all sales,7y,ma50 <= 0,d0,previous close to D0 close (bp),0,3,2,3,214,95,0,THIN,2018-12-27 2021-12-29 2023-12-28,0.416240491
+festive,all sales,7y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,3,2,3,214,93,-1,THIN,2018-12-27 2021-12-29 2023-12-28,0.402429139
+festive,all sales,7y,ma200 > 0,d0,previous close to D0 close (bp),0,8,5,1,214,95,0,THIN,2009-12-30 2015-12-30 2016-12-29 2017-12-28 2020-12-29 2021-12-29 2022-12-29 2024-12-26,0.24889854
+festive,all sales,7y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,8,4,1.11022302e-14,214,93,-1,THIN,2009-12-30 2015-12-30 2016-12-29 2017-12-28 2020-12-29 2021-12-29 2022-12-29 2024-12-26,0.486911634
+festive,all sales,7y,ma200 <= 0,d0,previous close to D0 close (bp),0,3,2,2,214,95,0,THIN,2018-12-27 2019-12-26 2023-12-28,0.416240491
+festive,all sales,7y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,3,1,-3,214,93,-1,THIN,2018-12-27 2019-12-26 2023-12-28,0.597570861
+festive,all sales,7y,y2w > 0,d0,previous close to D0 close (bp),0,8,4,-0.5,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2021-12-29 2022-12-29 2024-12-26,0.508836747
+festive,all sales,7y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,8,3,-1,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2021-12-29 2022-12-29 2024-12-26,0.513088366
+festive,all sales,7y,y2w <= 0,d0,previous close to D0 close (bp),0,4,3,1.5,214,95,0,THIN,2018-12-27 2019-12-26 2020-12-29 2023-12-28,0.233427399
+festive,all sales,7y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,4,2,-1,214,93,-1,THIN,2018-12-27 2019-12-26 2020-12-29 2023-12-28,0.583564316
+festive,all sales,7y,y2m > 0,d0,previous close to D0 close (bp),0,7,5,2,214,95,0,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29,0.145141692
+festive,all sales,7y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,7,2,-3,214,93,-1,THIN,2009-12-30 2010-12-29 2015-12-30 2016-12-29 2017-12-28 2019-12-26 2021-12-29,0.347078632
+festive,all sales,7y,y2m <= 0,d0,previous close to D0 close (bp),0,5,2,-3,214,95,0,THIN,2018-12-27 2020-12-29 2022-12-29 2023-12-28 2024-12-26,0.604261912
+festive,all sales,7y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,5,3,1,214,93,-1,THIN,2018-12-27 2020-12-29 2022-12-29 2023-12-28 2024-12-26,0.37872921
+festive,all sales,7y,rv > 1,d0,previous close to D0 close (bp),0,7,4,2,214,95,0,THIN,2015-12-30 2016-12-29 2018-12-27 2019-12-26 2021-12-29 2022-12-29 2023-12-28,0.378867644
+festive,all sales,7y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,7,2,-3,214,93,-1,THIN,2015-12-30 2016-12-29 2018-12-27 2019-12-26 2021-12-29 2022-12-29 2023-12-28,0.347078632
+festive,all sales,7y,rv <= 1,d0,previous close to D0 close (bp),0,4,3,1,214,95,0,THIN,2009-12-30 2017-12-28 2020-12-29 2024-12-26,0.233427399
+festive,all sales,7y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,4,3,1,214,93,-1,THIN,2009-12-30 2017-12-28 2020-12-29 2024-12-26,0.221293963
+ordinary,all sales,7y,all,d0,previous close to D0 close (bp),0,202,88,0,214,95,0,,,
+ordinary,all sales,7y,all,d1,previous close to D0 +1 local closes (bp),0,202,88,-1,214,93,-1,,,
+ordinary,all sales,7y,week > 0,d0,previous close to D0 close (bp),0,91,37,-1,214,95,0,,,
+ordinary,all sales,7y,week > 0,d1,previous close to D0 +1 local closes (bp),0,91,42,0,214,93,-1,,,
+ordinary,all sales,7y,week <= 0,d0,previous close to D0 close (bp),0,111,51,0,214,95,0,,,
+ordinary,all sales,7y,week <= 0,d1,previous close to D0 +1 local closes (bp),0,111,46,-1,214,93,-1,,,
+ordinary,all sales,7y,month > 0,d0,previous close to D0 close (bp),0,96,41,0,214,95,0,,,
+ordinary,all sales,7y,month > 0,d1,previous close to D0 +1 local closes (bp),0,96,45,-1,214,93,-1,,,
+ordinary,all sales,7y,month <= 0,d0,previous close to D0 close (bp),0,105,47,0,214,95,0,,,
+ordinary,all sales,7y,month <= 0,d1,previous close to D0 +1 local closes (bp),0,105,43,-1,214,93,-1,,,
+ordinary,all sales,7y,ma50 > 0,d0,previous close to D0 close (bp),0,100,41,0,214,95,0,,,
+ordinary,all sales,7y,ma50 > 0,d1,previous close to D0 +1 local closes (bp),0,100,46,-0.5,214,93,-1,,,
+ordinary,all sales,7y,ma50 <= 0,d0,previous close to D0 close (bp),0,100,46,0,214,95,0,,,
+ordinary,all sales,7y,ma50 <= 0,d1,previous close to D0 +1 local closes (bp),0,100,41,-1,214,93,-1,,,
+ordinary,all sales,7y,ma200 > 0,d0,previous close to D0 close (bp),0,106,48,0,214,95,0,,,
+ordinary,all sales,7y,ma200 > 0,d1,previous close to D0 +1 local closes (bp),0,106,45,-1,214,93,-1,,,
+ordinary,all sales,7y,ma200 <= 0,d0,previous close to D0 close (bp),0,87,38,0,214,95,0,,,
+ordinary,all sales,7y,ma200 <= 0,d1,previous close to D0 +1 local closes (bp),0,87,41,0,214,93,-1,,,
+ordinary,all sales,7y,y2w > 0,d0,previous close to D0 close (bp),0,95,44,0,214,95,0,,,
+ordinary,all sales,7y,y2w > 0,d1,previous close to D0 +1 local closes (bp),0,95,50,1,214,93,-1,,,
+ordinary,all sales,7y,y2w <= 0,d0,previous close to D0 close (bp),0,107,44,-1,214,95,0,,,
+ordinary,all sales,7y,y2w <= 0,d1,previous close to D0 +1 local closes (bp),0,107,38,-2,214,93,-1,,,
+ordinary,all sales,7y,y2m > 0,d0,previous close to D0 close (bp),0,101,42,0,214,95,0,,,
+ordinary,all sales,7y,y2m > 0,d1,previous close to D0 +1 local closes (bp),0,101,45,-1,214,93,-1,,,
+ordinary,all sales,7y,y2m <= 0,d0,previous close to D0 close (bp),0,100,46,0,214,95,0,,,
+ordinary,all sales,7y,y2m <= 0,d1,previous close to D0 +1 local closes (bp),0,100,43,-0.5,214,93,-1,,,
+ordinary,all sales,7y,rv > 1,d0,previous close to D0 close (bp),0,88,42,0,214,95,0,,,
+ordinary,all sales,7y,rv > 1,d1,previous close to D0 +1 local closes (bp),0,88,44,0.5,214,93,-1,,,
+ordinary,all sales,7y,rv <= 1,d0,previous close to D0 close (bp),0,102,43,-0.5,214,95,0,,,
+ordinary,all sales,7y,rv <= 1,d1,previous close to D0 +1 local closes (bp),0,102,41,-1,214,93,-1,,,

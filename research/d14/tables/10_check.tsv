@@ -1,0 +1,9 @@
+Statement and annual plan removals in Asia and G10, 2005–26	partial	385 paired decisions across seven banks after gap review. Annual plans, other banks, early Asia and recent releases incomplete.
+Current BoK case and prior hike	partial	ECOS confirms 26 November hike and 24 December KTB. Secondary reports distinguish the prior annual plan from the November decision. No authenticated plan text. D0 pending.
+Local government yields at D0, +1 and +2	partial	All 18 at D0, 17 at +1 and +2. India 2y blank on 10 October 2024. Local marks and 22–25 December checks in 10_marks.csv.
+Currency and equity index at D0, +1 and +2	done	Both legs for all 18 captured decisions, local appreciation sign and dates in 10_responses.csv.
+Direction and months to next move, one more hike	done	17 resolved, RBA November 2026 censored. Hold and hike-day panels, duplicate-cycle sensitivity.
+Comparable dates and ordinary meetings	done	10_matched.csv and 10_next.csv show all paired same-action controls and ordinary subset.
+Pre-event splits and leveraged funds	partial	Local rates and asset panels with common C12 supplement. Blank states preserved. Short Indian history and some TFF unavailable.
+Nearest five prior setups	partial	10_korea_nearest.csv uses latest Korean marks, 10_rate_nearest.csv and shared C12 files for covered instruments. Some stale yields and sparse state coverage.
+Year-turn legs	done	Calendar wait broken out by year in 10_decisions.csv, cross-year formation legs in 10_local_turns.csv and response dec and jan columns.

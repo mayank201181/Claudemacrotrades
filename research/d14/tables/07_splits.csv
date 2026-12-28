@@ -1,0 +1,989 @@
+group,reference,asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+combined,all sessions,CNH=X,all,d0,previous close to D0 close (pct),0,73,36,-0.00141267547,3104,1570,0.00213836525,,,
+combined,all sessions crossing year-end,CNH=X,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+combined,all sessions crossing year-end,CNH=X,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,1,0.0490678472,11,7,0.13872028,THIN,2025-01-02,0.636363636
+combined,all sessions,CNH=X,all,d1,previous close to D0 +1 local closes (pct),0,73,39,0.0155056068,3100,1590,0.00889303596,,,
+combined,all sessions crossing year-end,CNH=X,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,3,0,THIN,2025-01-02,0.857142857
+combined,all sessions crossing year-end,CNH=X,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,1,0.287319505,21,15,0.136511198,THIN,2025-01-02,0.714285714
+combined,all sessions,CNH=X,all,d2,previous close to D0 +2 local closes (pct),0,73,37,0.0075774372,3096,1558,0.00282305395,,,
+combined,all sessions crossing year-end,CNH=X,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,4,-0.0365871843,THIN,2025-01-02,0.870967742
+combined,all sessions crossing year-end,CNH=X,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.129211998,31,20,0.10364789,THIN,2025-01-02,0.64516129
+combined,all sessions,CNH=X,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,72,37,0.0349428765,3089,1553,0.00174668421,,,
+combined,all sessions crossing year-end,CNH=X,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,50,8,-0.169480389,THIN,2025-01-02,0.84
+combined,all sessions crossing year-end,CNH=X,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.231436679,50,29,0.0761514945,THIN,2025-01-02,0.58
+combined,all sessions,CNH=X,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,68,27,-0.208006991,3044,1449,-0.050352096,,,
+combined,all sessions crossing year-end,CNH=X,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,3,1,0,185,46,-0.24376699,THIN,2021-12-13 2024-12-23 2025-01-02,0.575840483
+combined,all sessions crossing year-end,CNH=X,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,3,1,-0.946736852,185,75,-0.177907373,THIN,2021-12-13 2024-12-23 2025-01-02,0.640199001
+combined,all sessions,CNH=X,week > 0,d0,previous close to D0 close (pct),0,36,16,-0.0154443673,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,36,14,-0.0422309666,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,week > 0,d2,previous close to D0 +2 local closes (pct),0,36,15,-0.0490215333,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,35,16,-0.0303998008,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,33,10,-0.35143529,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,week <= 0,d0,previous close to D0 close (pct),0,37,20,0.00532586459,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,37,25,0.12537865,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,week <= 0,d2,previous close to D0 +2 local closes (pct),0,37,22,0.102606388,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,37,21,0.119190804,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,35,17,-0.00331955455,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,month > 0,d0,previous close to D0 close (pct),0,28,13,-0.0184643824,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,28,14,0.0090840507,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,month > 0,d2,previous close to D0 +2 local closes (pct),0,28,14,-0.00562360488,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,27,13,-0.0188372186,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,25,8,-0.35143529,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,month <= 0,d0,previous close to D0 close (pct),0,45,23,0.00532586459,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,45,25,0.0155056068,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,month <= 0,d2,previous close to D0 +2 local closes (pct),0,45,23,0.0159968938,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,45,24,0.0539595118,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,43,19,-0.047807516,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,ma50 > 0,d0,previous close to D0 close (pct),0,25,12,-0.00141267547,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,25,15,0.129628353,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,25,13,0.0075774372,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,24,12,0.0269370702,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,23,8,-0.35143529,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,ma50 <= 0,d0,previous close to D0 close (pct),0,48,24,0.00148926929,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,48,24,-0.00099238528,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,48,24,0.00673090331,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,48,25,0.0349428765,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,45,19,-0.0715707873,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,ma200 > 0,d0,previous close to D0 close (pct),0,6,2,-0.0483581553,3104,1570,0.00213836525,THIN,2020-03-23 2021-08-23 2024-04-22 2024-12-23 2025-01-02 2025-01-06,0.332940952
+combined,all sessions,CNH=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,6,3,-0.0488058164,3100,1590,0.00889303596,THIN,2020-03-23 2021-08-23 2024-04-22 2024-12-23 2025-01-02 2025-01-06,0.631755224
+combined,all sessions,CNH=X,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,6,4,0.0654921445,3096,1558,0.00282305395,THIN,2020-03-23 2021-08-23 2024-04-22 2024-12-23 2025-01-02 2025-01-06,0.349825594
+combined,all sessions,CNH=X,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,6,4,0.152074019,3089,1553,0.00174668421,THIN,2020-03-23 2021-08-23 2024-04-22 2024-12-23 2025-01-02 2025-01-06,0.348923529
+combined,all sessions,CNH=X,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,6,0,-0.464655857,3044,1449,-0.050352096,THIN,2020-03-23 2021-08-23 2024-04-22 2024-12-23 2025-01-02 2025-01-06,0.020696468
+combined,all sessions,CNH=X,ma200 <= 0,d0,previous close to D0 close (pct),0,67,34,0.0026248016,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,67,36,0.0155056068,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,67,33,-0.00253508719,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,66,33,0.0066163006,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,62,27,-0.0596891517,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,y2w > 0,d0,previous close to D0 close (pct),0,39,19,-0.00141267547,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,39,21,0.042205765,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,39,19,-0.00558201846,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,38,21,0.0830937055,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,36,14,-0.158359906,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,y2w <= 0,d0,previous close to D0 close (pct),0,34,17,0.00364882974,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,34,18,0.00631726312,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,34,18,0.0270997285,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,34,16,-0.050028745,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,32,13,-0.237082074,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,y2m > 0,d0,previous close to D0 close (pct),0,56,27,-0.00188000074,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,56,29,0.00631726312,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,56,25,-0.0159455763,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,55,28,0.0539595118,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,52,20,-0.158359906,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,y2m <= 0,d0,previous close to D0 close (pct),0,17,9,0.0026248016,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,17,10,0.139306636,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,17,12,0.102606388,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,17,9,0.0159262412,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,16,7,-0.230368123,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,rv > 1,d0,previous close to D0 close (pct),0,39,20,0.0026248016,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,39,19,-0.00339316616,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,rv > 1,d2,previous close to D0 +2 local closes (pct),0,39,24,0.095198269,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,39,23,0.119190804,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,35,14,-0.288120182,3044,1449,-0.050352096,,,
+combined,all sessions,CNH=X,rv <= 1,d0,previous close to D0 close (pct),0,33,16,-0.00141267547,3104,1570,0.00213836525,,,
+combined,all sessions,CNH=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,33,19,0.0155056068,3100,1590,0.00889303596,,,
+combined,all sessions,CNH=X,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,33,13,-0.0423203428,3096,1558,0.00282305395,,,
+combined,all sessions,CNH=X,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,32,13,-0.0312387642,3089,1553,0.00174668421,,,
+combined,all sessions,CNH=X,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,32,13,-0.11021179,3044,1449,-0.050352096,,,
+episode,all sessions,CNH=X,all,d0,previous close to D0 close (pct),0,13,6,-0.00606771013,3104,1570,0.00213836525,,,
+episode,all sessions,CNH=X,all,d1,previous close to D0 +1 local closes (pct),0,13,6,-0.0171253483,3100,1590,0.00889303596,,,
+episode,all sessions,CNH=X,all,d2,previous close to D0 +2 local closes (pct),0,13,5,-0.0846751533,3096,1558,0.00282305395,,,
+episode,all sessions,CNH=X,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,7,0.0159262412,3089,1553,0.00174668421,,,
+episode,all sessions,CNH=X,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,1,-0.35143529,3044,1449,-0.050352096,,,
+episode,all sessions crossing year-end,CNH=X,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,1,1,0.600991368,185,46,-0.24376699,THIN,2024-12-23,0.248648649
+episode,all sessions crossing year-end,CNH=X,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,1,0,-0.946736852,185,75,-0.177907373,THIN,2024-12-23,0.594594595
+episode,all sessions,CNH=X,week > 0,d0,previous close to D0 close (pct),0,8,4,-0.0144755232,3104,1570,0.00213836525,THIN,2020-03-23 2021-01-18 2021-05-17 2021-07-12 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.623961665
+episode,all sessions,CNH=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,8,1,-0.119616808,3100,1590,0.00889303596,THIN,2020-03-23 2021-01-18 2021-05-17 2021-07-12 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.0298641378
+episode,all sessions,CNH=X,week > 0,d2,previous close to D0 +2 local closes (pct),0,8,3,-0.121918637,3096,1558,0.00282305395,THIN,2020-03-23 2021-01-18 2021-05-17 2021-07-12 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.356238797
+episode,all sessions,CNH=X,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,8,3,-0.035928718,3089,1553,0.00174668421,THIN,2020-03-23 2021-01-18 2021-05-17 2021-07-12 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.357278652
+episode,all sessions,CNH=X,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,8,0,-0.501479633,3044,1449,-0.050352096,THIN,2020-03-23 2021-01-18 2021-05-17 2021-07-12 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.00568235437
+episode,all sessions,CNH=X,week <= 0,d0,previous close to D0 close (pct),0,5,2,-0.00606771013,3104,1570,0.00213836525,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2024-04-22,0.489127908
+episode,all sessions,CNH=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,5,5,0.129628353,3100,1590,0.00889303596,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2024-04-22,0.035495815
+episode,all sessions,CNH=X,week <= 0,d2,previous close to D0 +2 local closes (pct),0,5,2,-0.0196079994,3096,1558,0.00282305395,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2024-04-22,0.493943967
+episode,all sessions,CNH=X,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,4,0.245880163,3089,1553,0.00174668421,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2024-04-22,0.190958554
+episode,all sessions,CNH=X,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,1,-0.243397918,3044,1449,-0.050352096,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2024-04-22,0.218913112
+episode,all sessions,CNH=X,month > 0,d0,previous close to D0 close (pct),0,4,1,-0.0449215313,3104,1570,0.00213836525,THIN,2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.303852375
+episode,all sessions,CNH=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,4,2,0.0562515022,3100,1590,0.00889303596,THIN,2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.667899801
+episode,all sessions,CNH=X,month > 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.0654921445,3096,1558,0.00282305395,THIN,2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.317360543
+episode,all sessions,CNH=X,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,0.0837523474,3089,1553,0.00174668421,THIN,2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.683361135
+episode,all sessions,CNH=X,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,0,-0.297416604,3044,1449,-0.050352096,THIN,2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.0753813927
+episode,all sessions,CNH=X,month <= 0,d0,previous close to D0 close (pct),0,9,5,0.054824306,3104,1570,0.00213836525,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.514268341
+episode,all sessions,CNH=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.0488385944,3100,1590,0.00889303596,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.468274147
+episode,all sessions,CNH=X,month <= 0,d2,previous close to D0 +2 local closes (pct),0,9,2,-0.11777844,3096,1558,0.00282305395,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.0867051453
+episode,all sessions,CNH=X,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.0159262412,3089,1553,0.00174668421,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.506771487
+episode,all sessions,CNH=X,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,1,-0.511140856,3044,1449,-0.050352096,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.0273215961
+episode,all sessions,CNH=X,ma50 > 0,d0,previous close to D0 close (pct),0,5,1,-0.0837753525,3104,1570,0.00213836525,THIN,2017-11-06 2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.180335353
+episode,all sessions,CNH=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0524323013,3100,1590,0.00889303596,THIN,2017-11-06 2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.524182809
+episode,all sessions,CNH=X,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,5,3,0.0075774372,3096,1558,0.00282305395,THIN,2017-11-06 2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.506056033
+episode,all sessions,CNH=X,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,3,0.245880163,3089,1553,0.00174668421,THIN,2017-11-06 2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.505159333
+episode,all sessions,CNH=X,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,0,-0.35143529,3044,1449,-0.050352096,THIN,2017-11-06 2020-03-23 2021-07-12 2024-04-22 2024-12-23,0.039498463
+episode,all sessions,CNH=X,ma50 <= 0,d0,previous close to D0 close (pct),0,8,5,0.0807921411,3104,1570,0.00213836525,THIN,2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.376038335
+episode,all sessions,CNH=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,8,3,-0.0563398013,3100,1590,0.00889303596,THIN,2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.335438074
+episode,all sessions,CNH=X,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,8,2,-0.121918637,3096,1558,0.00282305395,THIN,2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.140332927
+episode,all sessions,CNH=X,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,8,4,-0.00756784424,3089,1553,0.00174668421,THIN,2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.630683027
+episode,all sessions,CNH=X,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,8,1,-0.399630519,3044,1449,-0.050352096,THIN,2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2026-03-09 2026-06-08 2026-09-25,0.0469800671
+episode,all sessions,CNH=X,ma200 > 0,d0,previous close to D0 close (pct),0,3,1,-0.00606771013,3104,1570,0.00213836525,THIN,2020-03-23 2024-04-22 2024-12-23,0.491301936
+episode,all sessions,CNH=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,3,2,0.129628353,3100,1590,0.00889303596,THIN,2020-03-23 2024-04-22 2024-12-23,0.519350542
+episode,all sessions,CNH=X,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,3,3,0.123406852,3096,1558,0.00282305395,THIN,2020-03-23 2024-04-22 2024-12-23,0.127438163
+episode,all sessions,CNH=X,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,3,2,0.245880163,3089,1553,0.00174668421,THIN,2020-03-23 2024-04-22 2024-12-23,0.504127508
+episode,all sessions,CNH=X,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,3,0,-0.35143529,3044,1449,-0.050352096,THIN,2020-03-23 2024-04-22 2024-12-23,0.143862671
+episode,all sessions,CNH=X,ma200 <= 0,d0,previous close to D0 close (pct),0,10,5,-0.0144755232,3104,1570,0.00213836525,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2021-07-12 2026-03-09 2026-06-08 2026-09-25,0.608695799
+episode,all sessions,CNH=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,10,4,-0.0329819713,3100,1590,0.00889303596,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2021-07-12 2026-03-09 2026-06-08 2026-09-25,0.345636456
+episode,all sessions,CNH=X,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,10,2,-0.121918637,3096,1558,0.00282305395,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2021-07-12 2026-03-09 2026-06-08 2026-09-25,0.0524528493
+episode,all sessions,CNH=X,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,10,5,-0.00756784424,3089,1553,0.00174668421,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2021-07-12 2026-03-09 2026-06-08 2026-09-25,0.616256755
+episode,all sessions,CNH=X,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,10,1,-0.399630519,3044,1449,-0.050352096,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2021-07-12 2026-03-09 2026-06-08 2026-09-25,0.0157333343
+episode,all sessions,CNH=X,y2w > 0,d0,previous close to D0 close (pct),0,9,4,-0.00606771013,3104,1570,0.00213836525,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.485731659
+episode,all sessions,CNH=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.042205765,3100,1590,0.00889303596,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.531725853
+episode,all sessions,CNH=X,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,9,3,-0.0846751533,3096,1558,0.00282305395,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.247588492
+episode,all sessions,CNH=X,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.0159262412,3089,1553,0.00174668421,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.506771487
+episode,all sessions,CNH=X,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,1,-0.288120182,3044,1449,-0.050352096,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.0273215961
+episode,all sessions,CNH=X,y2w <= 0,d0,previous close to D0 close (pct),0,4,2,0.0480140333,3104,1570,0.00213836525,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.678751498
+episode,all sessions,CNH=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.0404831782,3100,1590,0.00889303596,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.293399115
+episode,all sessions,CNH=X,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,4,2,-0.170463308,3096,1558,0.00282305395,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.682639457
+episode,all sessions,CNH=X,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,0.0104663835,3089,1553,0.00174668421,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.683361135
+episode,all sessions,CNH=X,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,0,-0.594450258,3044,1449,-0.050352096,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.0753813927
+episode,all sessions,CNH=X,y2m > 0,d0,previous close to D0 close (pct),0,9,4,-0.00606771013,3104,1570,0.00213836525,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.485731659
+episode,all sessions,CNH=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.042205765,3100,1590,0.00889303596,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.531725853
+episode,all sessions,CNH=X,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,9,2,-0.11777844,3096,1558,0.00282305395,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.0867051453
+episode,all sessions,CNH=X,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.0993082349,3089,1553,0.00174668421,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.506771487
+episode,all sessions,CNH=X,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,1,-0.243397918,3044,1449,-0.050352096,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.0273215961
+episode,all sessions,CNH=X,y2m <= 0,d0,previous close to D0 close (pct),0,4,2,-0.0179121473,3104,1570,0.00213836525,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.678751498
+episode,all sessions,CNH=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.322705444,3100,1590,0.00889303596,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.293399115
+episode,all sessions,CNH=X,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.0117871655,3096,1558,0.00282305395,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.317360543
+episode,all sessions,CNH=X,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,-0.00756784424,3089,1553,0.00174668421,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.683361135
+episode,all sessions,CNH=X,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,0,-0.501479633,3044,1449,-0.050352096,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.0753813927
+episode,all sessions,CNH=X,rv > 1,d0,previous close to D0 close (pct),0,9,5,0.054824306,3104,1570,0.00213836525,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2021-05-17 2024-12-23 2026-03-09 2026-06-08,0.514268341
+episode,all sessions,CNH=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.0638410081,3100,1590,0.00889303596,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2021-05-17 2024-12-23 2026-03-09 2026-06-08,0.468274147
+episode,all sessions,CNH=X,rv > 1,d2,previous close to D0 +2 local closes (pct),0,9,4,-0.0196079994,3096,1558,0.00282305395,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2021-05-17 2024-12-23 2026-03-09 2026-06-08,0.492051678
+episode,all sessions,CNH=X,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.0159262412,3089,1553,0.00174668421,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2021-05-17 2024-12-23 2026-03-09 2026-06-08,0.506771487
+episode,all sessions,CNH=X,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,1,-0.35143529,3044,1449,-0.050352096,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2021-05-17 2024-12-23 2026-03-09 2026-06-08,0.0273215961
+episode,all sessions,CNH=X,rv <= 1,d0,previous close to D0 close (pct),0,3,1,-0.00606771013,3104,1570,0.00213836525,THIN,2021-07-12 2024-04-22 2026-09-25,0.491301936
+episode,all sessions,CNH=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.0171253483,3100,1590,0.00889303596,THIN,2021-07-12 2024-04-22 2026-09-25,0.480649458
+episode,all sessions,CNH=X,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,3,1,-0.11777844,3096,1558,0.00282305395,THIN,2021-07-12 2024-04-22 2026-09-25,0.495155106
+episode,all sessions,CNH=X,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,3,1,-0.0407955063,3089,1553,0.00174668421,THIN,2021-07-12 2024-04-22 2026-09-25,0.495872492
+episode,all sessions,CNH=X,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,3,0,-0.243397918,3044,1449,-0.050352096,THIN,2021-07-12 2024-04-22 2026-09-25,0.143862671
+repeat,all sessions,CNH=X,all,d0,previous close to D0 close (pct),0,60,30,0.000606063065,3104,1570,0.00213836525,,,
+repeat,all sessions crossing year-end,CNH=X,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+repeat,all sessions crossing year-end,CNH=X,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,1,0.0490678472,11,7,0.13872028,THIN,2025-01-02,0.636363636
+repeat,all sessions,CNH=X,all,d1,previous close to D0 +1 local closes (pct),0,60,33,0.018423783,3100,1590,0.00889303596,,,
+repeat,all sessions crossing year-end,CNH=X,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,3,0,THIN,2025-01-02,0.857142857
+repeat,all sessions crossing year-end,CNH=X,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,1,0.287319505,21,15,0.136511198,THIN,2025-01-02,0.714285714
+repeat,all sessions,CNH=X,all,d2,previous close to D0 +2 local closes (pct),0,60,32,0.0606676252,3096,1558,0.00282305395,,,
+repeat,all sessions crossing year-end,CNH=X,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,4,-0.0365871843,THIN,2025-01-02,0.870967742
+repeat,all sessions crossing year-end,CNH=X,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.129211998,31,20,0.10364789,THIN,2025-01-02,0.64516129
+repeat,all sessions,CNH=X,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,59,30,0.0539595118,3089,1553,0.00174668421,,,
+repeat,all sessions crossing year-end,CNH=X,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,50,8,-0.169480389,THIN,2025-01-02,0.84
+repeat,all sessions crossing year-end,CNH=X,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.231436679,50,29,0.0761514945,THIN,2025-01-02,0.58
+repeat,all sessions,CNH=X,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,55,26,-0.047807516,3044,1449,-0.050352096,,,
+repeat,all sessions crossing year-end,CNH=X,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,2,0,-0.0951903022,185,46,-0.24376699,THIN,2021-12-13 2025-01-02,0.564528853
+repeat,all sessions crossing year-end,CNH=X,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,2,1,-0.347730566,185,75,-0.177907373,THIN,2021-12-13 2025-01-02,0.646457268
+repeat,all sessions,CNH=X,week > 0,d0,previous close to D0 close (pct),0,28,12,-0.0154443673,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,week > 0,d1,previous close to D0 +1 local closes (pct),0,28,13,-0.0122916491,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,week > 0,d2,previous close to D0 +2 local closes (pct),0,28,12,-0.03388839,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,27,13,-0.00269364003,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,25,10,-0.299524552,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,week <= 0,d0,previous close to D0 close (pct),0,32,18,0.0165611823,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,week <= 0,d1,previous close to D0 +1 local closes (pct),0,32,20,0.10856771,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,week <= 0,d2,previous close to D0 +2 local closes (pct),0,32,20,0.111750831,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,32,17,0.0865751581,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,30,16,0.0210030149,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,month > 0,d0,previous close to D0 close (pct),0,24,12,-0.0141181266,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,month > 0,d1,previous close to D0 +1 local closes (pct),0,24,12,-0.00247249119,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,month > 0,d2,previous close to D0 +2 local closes (pct),0,24,11,-0.0305724949,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,23,11,-0.0188372186,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,21,8,-0.373925277,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,month <= 0,d0,previous close to D0 close (pct),0,36,18,0.00195659456,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,month <= 0,d1,previous close to D0 +1 local closes (pct),0,36,21,0.018423783,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,month <= 0,d2,previous close to D0 +2 local closes (pct),0,36,21,0.0691389642,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,36,19,0.079794591,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,34,18,0.0693430815,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,ma50 > 0,d0,previous close to D0 close (pct),0,20,11,0.0159920529,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,20,12,0.171301826,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,20,10,0.00533837235,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,19,9,-0.0188372186,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,18,8,-0.36747133,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,ma50 <= 0,d0,previous close to D0 close (pct),0,40,19,-0.00893525232,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,40,21,0.00631726312,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,40,22,0.0691389642,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,40,21,0.079794591,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,37,18,-0.0308282149,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,ma200 > 0,d0,previous close to D0 close (pct),0,3,1,-0.157654535,3104,1570,0.00213836525,THIN,2021-08-23 2025-01-02 2025-01-06,0.491301936
+repeat,all sessions,CNH=X,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.227239986,3100,1590,0.00889303596,THIN,2021-08-23 2025-01-02 2025-01-06,0.480649458
+repeat,all sessions,CNH=X,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,3,1,-0.0557227237,3096,1558,0.00282305395,THIN,2021-08-23 2025-01-02 2025-01-06,0.495155106
+repeat,all sessions,CNH=X,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,3,2,0.072711359,3089,1553,0.00174668421,THIN,2021-08-23 2025-01-02 2025-01-06,0.504127508
+repeat,all sessions,CNH=X,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,3,0,-0.493893605,3044,1449,-0.050352096,THIN,2021-08-23 2025-01-02 2025-01-06,0.143862671
+repeat,all sessions,CNH=X,ma200 <= 0,d0,previous close to D0 close (pct),0,57,29,0.0026248016,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,57,32,0.0213419592,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,57,31,0.0683381629,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,56,28,0.0256329359,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,52,26,-0.0143332834,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,y2w > 0,d0,previous close to D0 close (pct),0,30,15,0.000606063065,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,30,16,0.0454372016,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,30,16,0.0740976783,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,29,16,0.139333589,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,27,13,-0.047807516,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,y2w <= 0,d0,previous close to D0 close (pct),0,30,15,0.00364882974,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,30,17,0.0162840449,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,30,16,0.0574800914,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,30,14,-0.0607514402,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,28,13,-0.101722139,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,y2m > 0,d0,previous close to D0 close (pct),0,47,23,-0.00141267547,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,47,24,0.0014083956,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,47,23,-0.00253508719,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,46,23,0.0256329359,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,43,19,-0.0733218949,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,y2m <= 0,d0,previous close to D0 close (pct),0,13,7,0.0026248016,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,13,9,0.165966127,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,13,9,0.120895274,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,7,0.119190804,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,7,0.20663111,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,rv > 1,d0,previous close to D0 close (pct),0,30,15,-0.00644918852,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,rv > 1,d1,previous close to D0 +1 local closes (pct),0,30,15,0.0089743965,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,rv > 1,d2,previous close to D0 +2 local closes (pct),0,30,20,0.121337136,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,30,18,0.189197179,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,26,13,0.0127599431,3044,1449,-0.050352096,,,
+repeat,all sessions,CNH=X,rv <= 1,d0,previous close to D0 close (pct),0,30,15,0.00411615501,3104,1570,0.00213836525,,,
+repeat,all sessions,CNH=X,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,30,18,0.0253995283,3100,1590,0.00889303596,,,
+repeat,all sessions,CNH=X,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,30,12,-0.03388839,3096,1558,0.00282305395,,,
+repeat,all sessions,CNH=X,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,29,12,-0.0216820221,3089,1553,0.00174668421,,,
+repeat,all sessions,CNH=X,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,29,13,-0.047807516,3044,1449,-0.050352096,,,
+combined,all sessions,CNHJPY,all,d0,previous close to D0 close (pct),0,73,41,0.0948040721,3104,1641,0.0268364579,,,
+combined,all sessions crossing year-end,CNHJPY,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+combined,all sessions crossing year-end,CNHJPY,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,1,0.16522358,11,6,0.0469010529,THIN,2025-01-02,0.545454545
+combined,all sessions,CNHJPY,all,d1,previous close to D0 +1 local closes (pct),0,73,43,0.121109933,3100,1660,0.0514660635,,,
+combined,all sessions crossing year-end,CNHJPY,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,5,0,THIN,2025-01-02,0.761904762
+combined,all sessions crossing year-end,CNHJPY,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,0,-0.230043849,21,9,-0.166299172,THIN,2025-01-02,0.571428571
+combined,all sessions,CNHJPY,all,d2,previous close to D0 +2 local closes (pct),0,73,48,0.192030873,3096,1669,0.0838804148,,,
+combined,all sessions crossing year-end,CNHJPY,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,8,0,THIN,2025-01-02,0.741935484
+combined,all sessions crossing year-end,CNHJPY,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.154933528,31,15,-0.0253463715,THIN,2025-01-02,0.483870968
+combined,all sessions,CNHJPY,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,72,43,0.121618022,3089,1727,0.143783521,,,
+combined,all sessions crossing year-end,CNHJPY,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,50,13,-0.0323186438,THIN,2025-01-02,0.74
+combined,all sessions crossing year-end,CNHJPY,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.499581428,50,30,0.140581341,THIN,2025-01-02,0.6
+combined,all sessions,CNHJPY,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,68,42,0.703416654,3044,1834,0.515055134,,,
+combined,all sessions crossing year-end,CNHJPY,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,3,1,0,185,83,0,THIN,2021-12-13 2024-12-23 2025-01-02,0.576756204
+combined,all sessions crossing year-end,CNHJPY,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,3,1,-0.125679377,185,111,0.255605933,THIN,2021-12-13 2024-12-23 2025-01-02,0.352
+combined,all sessions,CNHJPY,week > 0,d0,previous close to D0 close (pct),0,50,27,0.0490562202,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,week > 0,d1,previous close to D0 +1 local closes (pct),0,50,29,0.11165584,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,week > 0,d2,previous close to D0 +2 local closes (pct),0,50,29,0.163514293,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,50,28,0.0905499643,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,46,28,0.659660235,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,week <= 0,d0,previous close to D0 close (pct),0,23,14,0.16522358,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,week <= 0,d1,previous close to D0 +1 local closes (pct),0,23,14,0.132779146,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,week <= 0,d2,previous close to D0 +2 local closes (pct),0,23,19,0.259877067,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,22,15,0.438915726,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,22,14,0.86382794,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,month > 0,d0,previous close to D0 close (pct),0,61,34,0.0676364973,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,month > 0,d1,previous close to D0 +1 local closes (pct),0,61,36,0.121109933,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,month > 0,d2,previous close to D0 +2 local closes (pct),0,61,40,0.175585541,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,60,36,0.130880257,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,56,35,0.81225618,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,month <= 0,d0,previous close to D0 close (pct),0,12,7,0.170634497,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,month <= 0,d1,previous close to D0 +1 local closes (pct),0,12,7,0.205656549,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,month <= 0,d2,previous close to D0 +2 local closes (pct),0,12,8,0.279499015,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,12,7,0.0738151781,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,7,0.355305637,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,ma50 > 0,d0,previous close to D0 close (pct),0,66,37,0.0812202847,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,66,39,0.117228755,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,66,42,0.174155057,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,65,39,0.125340665,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,61,38,0.888109829,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,ma50 <= 0,d0,previous close to D0 close (pct),0,7,4,0.267522207,3104,1641,0.0268364579,THIN,2020-03-23 2021-07-12 2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.562515636
+combined,all sessions,CNHJPY,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,7,4,0.301362411,3100,1660,0.0514660635,THIN,2020-03-23 2021-07-12 2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.577231216
+combined,all sessions,CNHJPY,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,7,6,0.366967157,3096,1669,0.0838804148,THIN,2020-03-23 2021-07-12 2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.0924177534
+combined,all sessions,CNHJPY,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,7,4,0.0357270201,3089,1727,0.143783521,THIN,2020-03-23 2021-07-12 2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.627449455
+combined,all sessions,CNHJPY,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,7,4,0.135164798,3044,1834,0.515055134,THIN,2020-03-23 2021-07-12 2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.574648761
+combined,all sessions,CNHJPY,ma200 > 0,d0,previous close to D0 close (pct),0,73,41,0.0948040721,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,73,43,0.121109933,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,73,48,0.192030873,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,72,43,0.121618022,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,68,42,0.703416654,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,ma200 <= 0,d0,previous close to D0 close (pct),0,0,0,,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,y2w > 0,d0,previous close to D0 close (pct),0,39,21,0.0304759431,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,39,21,0.113347578,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,39,25,0.17003859,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,38,22,0.118622,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,36,21,0.703416654,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,y2w <= 0,d0,previous close to D0 close (pct),0,34,20,0.110536413,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,34,22,0.144110062,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,34,23,0.241383863,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,34,21,0.127157614,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,32,21,0.870496061,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,y2m > 0,d0,previous close to D0 close (pct),0,56,32,0.130603904,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,56,33,0.117228755,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,56,36,0.171381581,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,55,34,0.117895379,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,52,32,0.646661003,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,y2m <= 0,d0,previous close to D0 close (pct),0,17,9,0.0200465463,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,17,10,0.132779146,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,17,12,0.250765199,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,17,9,0.136419849,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,16,10,1.08606628,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,rv > 1,d0,previous close to D0 close (pct),0,31,20,0.191153575,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,rv > 1,d1,previous close to D0 +1 local closes (pct),0,31,19,0.301362411,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,rv > 1,d2,previous close to D0 +2 local closes (pct),0,31,22,0.366967157,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,31,19,0.111903336,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,31,16,0.135164798,3044,1834,0.515055134,,,
+combined,all sessions,CNHJPY,rv <= 1,d0,previous close to D0 close (pct),0,41,21,0.00245525811,3104,1641,0.0268364579,,,
+combined,all sessions,CNHJPY,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,41,24,0.101080012,3100,1660,0.0514660635,,,
+combined,all sessions,CNHJPY,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,41,26,0.172724572,3096,1669,0.0838804148,,,
+combined,all sessions,CNHJPY,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,40,24,0.130880257,3089,1727,0.143783521,,,
+combined,all sessions,CNHJPY,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,36,26,0.915966519,3044,1834,0.515055134,,,
+episode,all sessions,CNHJPY,all,d0,previous close to D0 close (pct),0,13,7,0.130231739,3104,1641,0.0268364579,,,
+episode,all sessions,CNHJPY,all,d1,previous close to D0 +1 local closes (pct),0,13,8,0.113347578,3100,1660,0.0514660635,,,
+episode,all sessions,CNHJPY,all,d2,previous close to D0 +2 local closes (pct),0,13,9,0.192030873,3096,1669,0.0838804148,,,
+episode,all sessions,CNHJPY,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,6,-0.0169773734,3089,1727,0.143783521,,,
+episode,all sessions,CNHJPY,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,7,0.135164798,3044,1834,0.515055134,,,
+episode,all sessions crossing year-end,CNHJPY,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,-0.0985387592,185,83,0,THIN,2024-12-23,0.551351351
+episode,all sessions crossing year-end,CNHJPY,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,1,0,-0.125679377,185,111,0.255605933,THIN,2024-12-23,0.4
+episode,all sessions,CNHJPY,week > 0,d0,previous close to D0 close (pct),0,9,4,-0.0025039258,3104,1641,0.0268364579,THIN,2017-11-06 2018-04-16 2020-03-23 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.4297468
+episode,all sessions,CNHJPY,week > 0,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.00546514205,3100,1660,0.0514660635,THIN,2017-11-06 2018-04-16 2020-03-23 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.413260157
+episode,all sessions,CNHJPY,week > 0,d2,previous close to D0 +2 local closes (pct),0,9,5,0.156989995,3096,1669,0.0838804148,THIN,2017-11-06 2018-04-16 2020-03-23 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.595400822
+episode,all sessions,CNHJPY,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,4,-0.0169773734,3089,1727,0.143783521,THIN,2017-11-06 2018-04-16 2020-03-23 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.357279192
+episode,all sessions,CNHJPY,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,5,0.736402531,3044,1834,0.515055134,THIN,2017-11-06 2018-04-16 2020-03-23 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.511121703
+episode,all sessions,CNHJPY,week <= 0,d0,previous close to D0 close (pct),0,4,3,0.155896942,3104,1641,0.0268364579,THIN,2018-01-29 2020-11-23 2021-01-18 2021-07-12,0.356693032
+episode,all sessions,CNHJPY,week <= 0,d1,previous close to D0 +1 local closes (pct),0,4,4,0.167004904,3100,1660,0.0514660635,THIN,2018-01-29 2020-11-23 2021-01-18 2021-07-12,0.0822215343
+episode,all sessions,CNHJPY,week <= 0,d2,previous close to D0 +2 local closes (pct),0,4,4,0.299436806,3096,1669,0.0838804148,THIN,2018-01-29 2020-11-23 2021-01-18 2021-07-12,0.0844542557
+episode,all sessions,CNHJPY,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,-0.0427260935,3089,1727,0.143783521,THIN,2018-01-29 2020-11-23 2021-01-18 2021-07-12,0.594092305
+episode,all sessions,CNHJPY,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,0.0583208779,3044,1834,0.515055134,THIN,2018-01-29 2020-11-23 2021-01-18 2021-07-12,0.520481238
+episode,all sessions,CNHJPY,month > 0,d0,previous close to D0 close (pct),0,9,4,-0.0025039258,3104,1641,0.0268364579,THIN,2017-11-06 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08,0.4297468
+episode,all sessions,CNHJPY,month > 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.0889276237,3100,1660,0.0514660635,THIN,2017-11-06 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08,0.586739843
+episode,all sessions,CNHJPY,month > 0,d2,previous close to D0 +2 local closes (pct),0,9,6,0.156989995,3096,1669,0.0838804148,THIN,2017-11-06 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08,0.33649635
+episode,all sessions,CNHJPY,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,4,-0.0169773734,3089,1727,0.143783521,THIN,2017-11-06 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08,0.357279192
+episode,all sessions,CNHJPY,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,6,0.888109829,3044,1834,0.515055134,THIN,2017-11-06 2018-04-16 2020-11-23 2021-01-18 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08,0.488878297
+episode,all sessions,CNHJPY,month <= 0,d0,previous close to D0 close (pct),0,4,3,0.21419141,3104,1641,0.0268364579,THIN,2018-01-29 2020-03-23 2021-07-12 2026-09-25,0.356693032
+episode,all sessions,CNHJPY,month <= 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.293641447,3100,1660,0.0514660635,THIN,2018-01-29 2020-03-23 2021-07-12 2026-09-25,0.367520352
+episode,all sessions,CNHJPY,month <= 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.279499015,3096,1669,0.0838804148,THIN,2018-01-29 2020-03-23 2021-07-12 2026-09-25,0.373288822
+episode,all sessions,CNHJPY,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,-0.213316518,3089,1727,0.143783521,THIN,2018-01-29 2020-03-23 2021-07-12 2026-09-25,0.594092305
+episode,all sessions,CNHJPY,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-1.12976409,3044,1834,0.515055134,THIN,2018-01-29 2020-03-23 2021-07-12 2026-09-25,0.176335765
+episode,all sessions,CNHJPY,ma50 > 0,d0,previous close to D0 close (pct),0,11,5,-0.0025039258,3104,1641,0.0268364579,,,
+episode,all sessions,CNHJPY,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,11,6,0.0889276237,3100,1660,0.0514660635,,,
+episode,all sessions,CNHJPY,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,11,7,0.156989995,3096,1669,0.0838804148,,,
+episode,all sessions,CNHJPY,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,11,5,-0.0169773734,3089,1727,0.143783521,,,
+episode,all sessions,CNHJPY,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,11,6,0.736402531,3044,1834,0.515055134,,,
+episode,all sessions,CNHJPY,ma50 <= 0,d0,previous close to D0 close (pct),0,2,2,0.396882777,3104,1641,0.0268364579,THIN,2020-03-23 2021-07-12,0.279494803
+episode,all sessions,CNHJPY,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,2,2,0.722559951,3100,1660,0.0514660635,THIN,2020-03-23 2021-07-12,0.286742976
+episode,all sessions,CNHJPY,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,2,2,0.279499015,3096,1669,0.0838804148,THIN,2020-03-23 2021-07-12,0.290610144
+episode,all sessions,CNHJPY,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,2,1,-0.969080208,3089,1727,0.143783521,THIN,2020-03-23 2021-07-12,0.687428873
+episode,all sessions,CNHJPY,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,2,1,-1.06566114,3044,1834,0.515055134,THIN,2020-03-23 2021-07-12,0.636997709
+episode,all sessions,CNHJPY,ma200 > 0,d0,previous close to D0 close (pct),0,13,7,0.130231739,3104,1641,0.0268364579,,,
+episode,all sessions,CNHJPY,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,13,8,0.113347578,3100,1660,0.0514660635,,,
+episode,all sessions,CNHJPY,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,13,9,0.192030873,3096,1669,0.0838804148,,,
+episode,all sessions,CNHJPY,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,6,-0.0169773734,3089,1727,0.143783521,,,
+episode,all sessions,CNHJPY,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,7,0.135164798,3044,1834,0.515055134,,,
+episode,all sessions,CNHJPY,ma200 <= 0,d0,previous close to D0 close (pct),0,0,0,,3104,1641,0.0268364579,,,
+episode,all sessions,CNHJPY,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3100,1660,0.0514660635,,,
+episode,all sessions,CNHJPY,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3096,1669,0.0838804148,,,
+episode,all sessions,CNHJPY,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3089,1727,0.143783521,,,
+episode,all sessions,CNHJPY,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3044,1834,0.515055134,,,
+episode,all sessions,CNHJPY,y2w > 0,d0,previous close to D0 close (pct),0,9,4,-0.0025039258,3104,1641,0.0268364579,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.4297468
+episode,all sessions,CNHJPY,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.00546514205,3100,1660,0.0514660635,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.413260157
+episode,all sessions,CNHJPY,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,9,5,0.156989995,3096,1669,0.0838804148,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.595400822
+episode,all sessions,CNHJPY,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.161443576,3089,1727,0.143783521,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.617402632
+episode,all sessions,CNHJPY,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,5,0.736402531,3044,1834,0.515055134,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.511121703
+episode,all sessions,CNHJPY,y2w <= 0,d0,previous close to D0 close (pct),0,4,3,0.239112282,3104,1641,0.0268364579,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.356693032
+episode,all sessions,CNHJPY,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,4,4,0.347298773,3100,1660,0.0514660635,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.0822215343
+episode,all sessions,CNHJPY,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,4,4,0.279499015,3096,1669,0.0838804148,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.0844542557
+episode,all sessions,CNHJPY,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,1,-0.157800154,3089,1727,0.143783521,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.229490757
+episode,all sessions,CNHJPY,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,0.0583208779,3044,1834,0.515055134,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.520481238
+episode,all sessions,CNHJPY,y2m > 0,d0,previous close to D0 close (pct),0,9,4,-0.0025039258,3104,1641,0.0268364579,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.4297468
+episode,all sessions,CNHJPY,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.0889276237,3100,1660,0.0514660635,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.586739843
+episode,all sessions,CNHJPY,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,9,6,0.156989995,3096,1669,0.0838804148,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.33649635
+episode,all sessions,CNHJPY,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.0357270201,3089,1727,0.143783521,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.617402632
+episode,all sessions,CNHJPY,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,5,0.135164798,3044,1834,0.515055134,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.511121703
+episode,all sessions,CNHJPY,y2m <= 0,d0,previous close to D0 close (pct),0,4,3,0.231304362,3104,1641,0.0268364579,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.356693032
+episode,all sessions,CNHJPY,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.42205641,3100,1660,0.0514660635,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.367520352
+episode,all sessions,CNHJPY,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.634272219,3096,1669,0.0838804148,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.373288822
+episode,all sessions,CNHJPY,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,1,-0.196043096,3089,1727,0.143783521,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.229490757
+episode,all sessions,CNHJPY,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,0.358073689,3044,1834,0.515055134,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.520481238
+episode,all sessions,CNHJPY,rv > 1,d0,previous close to D0 close (pct),0,7,5,0.180817814,3104,1641,0.0268364579,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-12-23 2026-09-25,0.276240679
+episode,all sessions,CNHJPY,rv > 1,d1,previous close to D0 +1 local closes (pct),0,7,5,0.220662229,3100,1660,0.0514660635,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-12-23 2026-09-25,0.288790864
+episode,all sessions,CNHJPY,rv > 1,d2,previous close to D0 +2 local closes (pct),0,7,5,0.366967157,3096,1669,0.0838804148,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-12-23 2026-09-25,0.295532876
+episode,all sessions,CNHJPY,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,7,3,-0.0169773734,3089,1727,0.143783521,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-12-23 2026-09-25,0.372550545
+episode,all sessions,CNHJPY,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,7,2,-0.224094294,3044,1834,0.515055134,THIN,2018-01-29 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-12-23 2026-09-25,0.0938600508
+episode,all sessions,CNHJPY,rv <= 1,d0,previous close to D0 close (pct),0,5,2,-0.0025039258,3104,1641,0.0268364579,THIN,2021-01-18 2021-05-17 2024-04-22 2026-03-09 2026-06-08,0.44635647
+episode,all sessions,CNHJPY,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,5,3,0.0889276237,3100,1660,0.0514660635,THIN,2021-01-18 2021-05-17 2024-04-22 2026-03-09 2026-06-08,0.566309206
+episode,all sessions,CNHJPY,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,5,4,0.156989995,3096,1669,0.0838804148,THIN,2021-01-18 2021-05-17 2024-04-22 2026-03-09 2026-06-08,0.24015997
+episode,all sessions,CNHJPY,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,3,0.342840246,3089,1727,0.143783521,THIN,2021-01-18 2021-05-17 2024-04-22 2026-03-09 2026-06-08,0.60974935
+episode,all sessions,CNHJPY,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,5,0.940241672,3044,1834,0.515055134,THIN,2021-01-18 2021-05-17 2024-04-22 2026-03-09 2026-06-08,0.0793913919
+repeat,all sessions,CNHJPY,all,d0,previous close to D0 close (pct),0,60,34,0.0812202847,3104,1641,0.0268364579,,,
+repeat,all sessions crossing year-end,CNHJPY,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+repeat,all sessions crossing year-end,CNHJPY,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,1,0.16522358,11,6,0.0469010529,THIN,2025-01-02,0.545454545
+repeat,all sessions,CNHJPY,all,d1,previous close to D0 +1 local closes (pct),0,60,35,0.12694454,3100,1660,0.0514660635,,,
+repeat,all sessions crossing year-end,CNHJPY,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,5,0,THIN,2025-01-02,0.761904762
+repeat,all sessions crossing year-end,CNHJPY,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,0,-0.230043849,21,9,-0.166299172,THIN,2025-01-02,0.571428571
+repeat,all sessions,CNHJPY,all,d2,previous close to D0 +2 local closes (pct),0,60,39,0.18727468,3096,1669,0.0838804148,,,
+repeat,all sessions crossing year-end,CNHJPY,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,8,0,THIN,2025-01-02,0.741935484
+repeat,all sessions crossing year-end,CNHJPY,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.154933528,31,15,-0.0253463715,THIN,2025-01-02,0.483870968
+repeat,all sessions,CNHJPY,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,59,37,0.136419849,3089,1727,0.143783521,,,
+repeat,all sessions crossing year-end,CNHJPY,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,50,13,-0.0323186438,THIN,2025-01-02,0.74
+repeat,all sessions crossing year-end,CNHJPY,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.499581428,50,30,0.140581341,THIN,2025-01-02,0.6
+repeat,all sessions,CNHJPY,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,55,35,0.807440986,3044,1834,0.515055134,,,
+repeat,all sessions crossing year-end,CNHJPY,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,2,1,0.860196828,185,83,0,THIN,2021-12-13 2025-01-02,0.696011687
+repeat,all sessions crossing year-end,CNHJPY,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,2,1,-0.084131921,185,111,0.255605933,THIN,2021-12-13 2025-01-02,0.64
+repeat,all sessions,CNHJPY,week > 0,d0,previous close to D0 close (pct),0,41,23,0.0676364973,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,week > 0,d1,previous close to D0 +1 local closes (pct),0,41,25,0.121109933,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,week > 0,d2,previous close to D0 +2 local closes (pct),0,41,24,0.17003859,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,41,24,0.111903336,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,37,23,0.648889692,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,week <= 0,d0,previous close to D0 close (pct),0,19,11,0.16522358,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,week <= 0,d1,previous close to D0 +1 local closes (pct),0,19,10,0.132779146,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,week <= 0,d2,previous close to D0 +2 local closes (pct),0,19,15,0.259877067,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,18,13,0.489566578,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,18,12,0.951251594,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,month > 0,d0,previous close to D0 close (pct),0,52,30,0.0812202847,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,month > 0,d1,previous close to D0 +1 local closes (pct),0,52,31,0.12694454,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,month > 0,d2,previous close to D0 +2 local closes (pct),0,52,34,0.18727468,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,51,32,0.136419849,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,47,29,0.670430777,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,month <= 0,d0,previous close to D0 close (pct),0,8,4,-0.0336902213,3104,1641,0.0268364579,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2021-11-29 2021-12-01 2021-12-13 2026-10-01,0.572413572
+repeat,all sessions,CNHJPY,month <= 0,d1,previous close to D0 +1 local closes (pct),0,8,4,0.105791835,3100,1660,0.0514660635,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2021-11-29 2021-12-01 2021-12-13 2026-10-01,0.55675398
+repeat,all sessions,CNHJPY,month <= 0,d2,previous close to D0 +2 local closes (pct),0,8,5,0.20098963,3096,1669,0.0838804148,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2021-11-29 2021-12-01 2021-12-13 2026-10-01,0.451565004
+repeat,all sessions,CNHJPY,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,8,5,0.255091531,3089,1727,0.143783521,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2021-11-29 2021-12-01 2021-12-13 2026-10-01,0.498207786
+repeat,all sessions,CNHJPY,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,8,6,0.89486464,3044,1834,0.515055134,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2021-11-29 2021-12-01 2021-12-13 2026-10-01,0.320634797
+repeat,all sessions,CNHJPY,ma50 > 0,d0,previous close to D0 close (pct),0,55,32,0.0948040721,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,55,33,0.132779146,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,55,35,0.175585541,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,54,34,0.130880257,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,50,32,0.904824918,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,ma50 <= 0,d0,previous close to D0 close (pct),0,5,2,-0.277673367,3104,1641,0.0268364579,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.44635647
+repeat,all sessions,CNHJPY,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.247058854,3100,1660,0.0514660635,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.433690794
+repeat,all sessions,CNHJPY,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,5,4,0.380580221,3096,1669,0.0838804148,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.24015997
+repeat,all sessions,CNHJPY,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,3,0.44223363,3089,1727,0.143783521,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.60974935
+repeat,all sessions,CNHJPY,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,3,0.575446476,3044,1834,0.515055134,THIN,2021-07-19 2021-07-26 2021-08-16 2021-08-23 2026-10-01,0.65871225
+repeat,all sessions,CNHJPY,ma200 > 0,d0,previous close to D0 close (pct),0,60,34,0.0812202847,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,60,35,0.12694454,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,60,39,0.18727468,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,59,37,0.136419849,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,55,35,0.807440986,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,ma200 <= 0,d0,previous close to D0 close (pct),0,0,0,,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,y2w > 0,d0,previous close to D0 close (pct),0,30,17,0.0958067946,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,30,17,0.155610024,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,30,20,0.171381581,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,29,17,0.111903336,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,27,16,0.670430777,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,y2w <= 0,d0,previous close to D0 close (pct),0,30,17,0.0812202847,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,30,18,0.117490447,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,30,19,0.241383863,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,30,20,0.249775757,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,28,19,1.16101113,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,y2m > 0,d0,previous close to D0 close (pct),0,47,28,0.161137646,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,47,28,0.190110114,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,47,30,0.172724572,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,46,29,0.121618022,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,43,27,0.648889692,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,y2m <= 0,d0,previous close to D0 close (pct),0,13,6,-0.140118737,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,13,7,0.101080012,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,13,9,0.232002526,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,8,0.286325804,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,8,1.24103658,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,rv > 1,d0,previous close to D0 close (pct),0,24,15,0.193065858,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,rv > 1,d1,previous close to D0 +1 local closes (pct),0,24,14,0.328942954,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,rv > 1,d2,previous close to D0 +2 local closes (pct),0,24,17,0.330560348,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,24,16,0.187750436,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,24,14,0.578378152,3044,1834,0.515055134,,,
+repeat,all sessions,CNHJPY,rv <= 1,d0,previous close to D0 close (pct),0,36,19,0.0112509022,3104,1641,0.0268364579,,,
+repeat,all sessions,CNHJPY,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,36,21,0.10164088,3100,1660,0.0514660635,,,
+repeat,all sessions,CNHJPY,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,36,22,0.174155057,3096,1669,0.0838804148,,,
+repeat,all sessions,CNHJPY,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,35,21,0.125340665,3089,1727,0.143783521,,,
+repeat,all sessions,CNHJPY,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,31,21,0.911718144,3044,1834,0.515055134,,,
+combined,all sessions,EURCNH,all,d0,previous close to D0 close (pct),0,73,33,-0.0381226937,3102,1534,-0.00543942832,,,
+combined,all sessions crossing year-end,EURCNH,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+combined,all sessions crossing year-end,EURCNH,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,0,-0.784891814,11,2,-0.434772181,THIN,2025-01-02,0.818181818
+combined,all sessions,EURCNH,all,d1,previous close to D0 +1 local closes (pct),0,73,30,-0.0929364844,3097,1508,-0.0141002915,,,
+combined,all sessions crossing year-end,EURCNH,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,2,0,THIN,2025-01-02,0.904761905
+combined,all sessions crossing year-end,EURCNH,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,0,-0.141792783,21,3,-0.420171514,THIN,2025-01-02,0.857142857
+combined,all sessions,EURCNH,all,d2,previous close to D0 +2 local closes (pct),0,73,26,-0.207235858,3092,1499,-0.0206577198,,,
+combined,all sessions crossing year-end,EURCNH,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,5,0,THIN,2025-01-02,0.838709677
+combined,all sessions crossing year-end,EURCNH,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.485113498,31,7,-0.348867628,THIN,2025-01-02,0.225806452
+combined,all sessions,EURCNH,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,72,28,-0.241939111,3083,1469,-0.0382685846,,,
+combined,all sessions crossing year-end,EURCNH,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,49,13,-0.00224676346,THIN,2025-01-02,0.734693878
+combined,all sessions crossing year-end,EURCNH,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,0,-0.102561617,49,10,-0.337921185,THIN,2025-01-02,0.795918367
+combined,all sessions,EURCNH,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,68,17,-0.521501709,3023,1361,-0.168561092,,,
+combined,all sessions crossing year-end,EURCNH,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,3,1,0,169,88,0.0313927768,THIN,2021-12-13 2024-12-23 2025-01-02,0.468952677
+combined,all sessions crossing year-end,EURCNH,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,3,1,-0.222491247,169,52,-0.339730922,THIN,2021-12-13 2024-12-23 2025-01-02,0.668183887
+combined,all sessions,EURCNH,week > 0,d0,previous close to D0 close (pct),0,16,5,-0.206596751,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,week > 0,d1,previous close to D0 +1 local closes (pct),0,16,5,-0.203043348,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,week > 0,d2,previous close to D0 +2 local closes (pct),0,16,5,-0.196211502,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,16,5,-0.375541793,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,16,4,-0.49643598,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,week <= 0,d0,previous close to D0 close (pct),0,57,28,-0.0124327769,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,week <= 0,d1,previous close to D0 +1 local closes (pct),0,57,25,-0.0604341039,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,week <= 0,d2,previous close to D0 +2 local closes (pct),0,57,21,-0.207235858,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,56,23,-0.138518137,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,52,13,-0.521501709,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,month > 0,d0,previous close to D0 close (pct),0,10,3,-0.0978670264,3102,1534,-0.00543942832,THIN,2018-01-29 2018-02-05 2020-03-23 2021-03-08 2021-05-17 2021-06-01 2021-08-16 2022-01-10 2022-02-28 2024-12-23,0.181013975
+combined,all sessions,EURCNH,month > 0,d1,previous close to D0 +1 local closes (pct),0,10,3,-0.0934921815,3097,1508,-0.0141002915,THIN,2018-01-29 2018-02-05 2020-03-23 2021-03-08 2021-05-17 2021-06-01 2021-08-16 2022-01-10 2022-02-28 2024-12-23,0.194170657
+combined,all sessions,EURCNH,month > 0,d2,previous close to D0 +2 local closes (pct),0,10,4,-0.294252976,3092,1499,-0.0206577198,THIN,2018-01-29 2018-02-05 2020-03-23 2021-03-08 2021-05-17 2021-06-01 2021-08-16 2022-01-10 2022-02-28 2024-12-23,0.414882153
+combined,all sessions,EURCNH,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,10,6,0.0193123657,3083,1469,-0.0382685846,THIN,2018-01-29 2018-02-05 2020-03-23 2021-03-08 2021-05-17 2021-06-01 2021-08-16 2022-01-10 2022-02-28 2024-12-23,0.320606829
+combined,all sessions,EURCNH,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,10,2,-0.62935721,3023,1361,-0.168561092,THIN,2018-01-29 2018-02-05 2020-03-23 2021-03-08 2021-05-17 2021-06-01 2021-08-16 2022-01-10 2022-02-28 2024-12-23,0.0993212255
+combined,all sessions,EURCNH,month <= 0,d0,previous close to D0 close (pct),0,61,29,-0.032237156,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,month <= 0,d1,previous close to D0 +1 local closes (pct),0,61,26,-0.0929364844,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,month <= 0,d2,previous close to D0 +2 local closes (pct),0,61,22,-0.20542523,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,60,21,-0.308696404,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,56,15,-0.441696088,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,ma50 > 0,d0,previous close to D0 close (pct),0,4,1,-0.258136045,3102,1534,-0.00543942832,THIN,2018-01-29 2018-02-05 2021-05-17 2022-01-10,0.320765222
+combined,all sessions,EURCNH,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.103931638,3097,1508,-0.0141002915,THIN,2018-01-29 2018-02-05 2021-05-17 2022-01-10,0.332367715
+combined,all sessions,EURCNH,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,4,2,-0.148229401,3092,1499,-0.0206577198,THIN,2018-01-29 2018-02-05 2021-05-17 2022-01-10,0.664359825
+combined,all sessions,EURCNH,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,3,0.0407768784,3083,1469,-0.0382685846,THIN,2018-01-29 2018-02-05 2021-05-17 2022-01-10,0.278080515
+combined,all sessions,EURCNH,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-0.914054717,3023,1361,-0.168561092,THIN,2018-01-29 2018-02-05 2021-05-17 2022-01-10,0.390630071
+combined,all sessions,EURCNH,ma50 <= 0,d0,previous close to D0 close (pct),0,64,31,-0.0214487451,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,64,28,-0.0966791766,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,64,23,-0.207886698,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,63,22,-0.302557016,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,59,16,-0.44584302,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,ma200 > 0,d0,previous close to D0 close (pct),0,4,1,-0.185551314,3102,1534,-0.00543942832,THIN,2017-11-06 2018-01-29 2018-02-01 2018-02-05,0.320765222
+combined,all sessions,EURCNH,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.162970543,3097,1508,-0.0141002915,THIN,2017-11-06 2018-01-29 2018-02-01 2018-02-05,0.332367715
+combined,all sessions,EURCNH,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,4,0,-0.390053704,3092,1499,-0.0206577198,THIN,2017-11-06 2018-01-29 2018-02-01 2018-02-05,0.07045392
+combined,all sessions,EURCNH,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,-0.441542965,3083,1469,-0.0382685846,THIN,2017-11-06 2018-01-29 2018-02-01 2018-02-05,0.651423335
+combined,all sessions,EURCNH,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-0.978470272,3023,1361,-0.168561092,THIN,2017-11-06 2018-01-29 2018-02-01 2018-02-05,0.390630071
+combined,all sessions,EURCNH,ma200 <= 0,d0,previous close to D0 close (pct),0,52,23,-0.0453597024,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,52,21,-0.113274993,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,52,20,-0.191078711,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,51,18,-0.364319992,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,47,15,-0.44584302,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,y2w > 0,d0,previous close to D0 close (pct),0,39,17,-0.0584822488,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,39,14,-0.149222027,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,39,13,-0.219787736,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,38,12,-0.349872275,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,36,9,-0.823899274,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,y2w <= 0,d0,previous close to D0 close (pct),0,34,16,-0.0351799248,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,34,16,-0.0284553824,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,34,13,-0.178058861,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,34,16,-0.0767302474,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,32,8,-0.408448443,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,y2m > 0,d0,previous close to D0 close (pct),0,56,25,-0.0483024713,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,56,23,-0.0847501476,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,56,19,-0.208792012,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,55,20,-0.302557016,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,52,15,-0.441696088,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,y2m <= 0,d0,previous close to D0 close (pct),0,17,8,-0.0124327769,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,17,7,-0.126550259,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,17,7,-0.150692492,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,17,8,-0.0724303696,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,16,2,-0.767943381,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,rv > 1,d0,previous close to D0 close (pct),0,23,11,-0.0124327769,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,rv > 1,d1,previous close to D0 +1 local closes (pct),0,23,11,-0.0500253748,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,rv > 1,d2,previous close to D0 +2 local closes (pct),0,23,12,0.0392868715,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,22,10,-0.0917958713,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,18,8,-0.26459827,3023,1361,-0.168561092,,,
+combined,all sessions,EURCNH,rv <= 1,d0,previous close to D0 close (pct),0,22,10,-0.0608668647,3102,1534,-0.00543942832,,,
+combined,all sessions,EURCNH,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,22,10,-0.0884928398,3097,1508,-0.0141002915,,,
+combined,all sessions,EURCNH,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,22,7,-0.37401329,3092,1499,-0.0206577198,,,
+combined,all sessions,EURCNH,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,22,6,-0.45510892,3083,1469,-0.0382685846,,,
+combined,all sessions,EURCNH,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,22,5,-0.842556568,3023,1361,-0.168561092,,,
+episode,all sessions,EURCNH,all,d0,previous close to D0 close (pct),0,13,7,0.000153468666,3102,1534,-0.00543942832,,,
+episode,all sessions,EURCNH,all,d1,previous close to D0 +1 local closes (pct),0,13,7,0.0100036214,3097,1508,-0.0141002915,,,
+episode,all sessions,EURCNH,all,d2,previous close to D0 +2 local closes (pct),0,13,6,-0.0125125325,3092,1499,-0.0206577198,,,
+episode,all sessions,EURCNH,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,8,0.0822600725,3083,1469,-0.0382685846,,,
+episode,all sessions,EURCNH,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,4,-0.808723555,3023,1361,-0.168561092,,,
+episode,all sessions crossing year-end,EURCNH,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,-0.133061927,169,88,0.0313927768,THIN,2024-12-23,0.479289941
+episode,all sessions crossing year-end,EURCNH,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,1,0,-0.222491247,169,52,-0.339730922,THIN,2024-12-23,0.692307692
+episode,all sessions,EURCNH,week > 0,d0,previous close to D0 close (pct),0,3,1,-0.189769305,3102,1534,-0.00543942832,THIN,2018-01-29 2021-05-17 2021-07-12,0.508220174
+episode,all sessions,EURCNH,week > 0,d1,previous close to D0 +1 local closes (pct),0,3,1,-0.176719059,3097,1508,-0.0141002915,THIN,2018-01-29 2021-05-17 2021-07-12,0.519611284
+episode,all sessions,EURCNH,week > 0,d2,previous close to D0 +2 local closes (pct),0,3,1,-0.560319673,3092,1499,-0.0206577198,THIN,2018-01-29 2021-05-17 2021-07-12,0.522793752
+episode,all sessions,EURCNH,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,3,2,0.011122365,3083,1469,-0.0382685846,THIN,2018-01-29 2021-05-17 2021-07-12,0.464751925
+episode,all sessions,EURCNH,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,3,0,-1.00202972,3023,1361,-0.168561092,THIN,2018-01-29 2021-05-17 2021-07-12,0.166179947
+episode,all sessions,EURCNH,week <= 0,d0,previous close to D0 close (pct),0,10,6,0.0771246728,3102,1534,-0.00543942832,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.363542417
+episode,all sessions,EURCNH,week <= 0,d1,previous close to D0 +1 local closes (pct),0,10,6,0.143864948,3097,1508,-0.0141002915,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.345220633
+episode,all sessions,EURCNH,week <= 0,d2,previous close to D0 +2 local closes (pct),0,10,5,0.0237667905,3092,1499,-0.0206577198,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.585117847
+episode,all sessions,EURCNH,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,10,6,0.337160861,3083,1469,-0.0382685846,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.320606829
+episode,all sessions,EURCNH,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,10,4,-0.500509322,3023,1361,-0.168561092,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-01-18 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.503845479
+episode,all sessions,EURCNH,month > 0,d0,previous close to D0 close (pct),0,4,2,0.0389072074,3102,1534,-0.00543942832,THIN,2018-01-29 2020-03-23 2021-05-17 2024-12-23,0.679234778
+episode,all sessions,EURCNH,month > 0,d1,previous close to D0 +1 local closes (pct),0,4,2,0.0755880081,3097,1508,-0.0141002915,THIN,2018-01-29 2020-03-23 2021-05-17 2024-12-23,0.667632285
+episode,all sessions,EURCNH,month > 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.161953492,3092,1499,-0.0206577198,THIN,2018-01-29 2020-03-23 2021-05-17 2024-12-23,0.290052672
+episode,all sessions,EURCNH,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,4,0.173753635,3083,1469,-0.0382685846,THIN,2018-01-29 2020-03-23 2021-05-17 2024-12-23,0.0515457763
+episode,all sessions,EURCNH,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-0.653488488,3023,1361,-0.168561092,THIN,2018-01-29 2020-03-23 2021-05-17 2024-12-23,0.390630071
+episode,all sessions,EURCNH,month <= 0,d0,previous close to D0 close (pct),0,8,4,-0.0151556223,3102,1534,-0.00543942832,THIN,2017-11-06 2018-04-16 2020-11-23 2021-07-12 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.624666269
+episode,all sessions,EURCNH,month <= 0,d1,previous close to D0 +1 local closes (pct),0,8,4,-0.0580622476,3097,1508,-0.0141002915,THIN,2017-11-06 2018-04-16 2020-11-23 2021-07-12 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.607758292
+episode,all sessions,EURCNH,month <= 0,d2,previous close to D0 +2 local closes (pct),0,8,3,-0.116150134,3092,1499,-0.0206577198,THIN,2017-11-06 2018-04-16 2020-11-23 2021-07-12 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.397006402
+episode,all sessions,EURCNH,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,8,3,-0.122538261,3083,1469,-0.0382685846,THIN,2017-11-06 2018-04-16 2020-11-23 2021-07-12 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.415814674
+episode,all sessions,EURCNH,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,8,3,-0.905376639,3023,1361,-0.168561092,THIN,2017-11-06 2018-04-16 2020-11-23 2021-07-12 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.476454323
+episode,all sessions,EURCNH,ma50 > 0,d0,previous close to D0 close (pct),0,2,1,-0.0497610568,3102,1534,-0.00543942832,THIN,2018-01-29 2021-05-17,0.744489631
+episode,all sessions,EURCNH,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,2,1,0.0894054393,3097,1508,-0.0141002915,THIN,2018-01-29 2021-05-17,0.736751816
+episode,all sessions,EURCNH,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,2,1,-0.148229401,3092,1499,-0.0206577198,THIN,2018-01-29 2021-05-17,0.734568427
+episode,all sessions,EURCNH,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,2,2,0.138184781,3083,1469,-0.0382685846,THIN,2018-01-29 2021-05-17,0.227036949
+episode,all sessions,EURCNH,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,2,0,-1.01613541,3023,1361,-0.168561092,THIN,2018-01-29 2021-05-17,0.302263526
+episode,all sessions,EURCNH,ma50 <= 0,d0,previous close to D0 close (pct),0,10,5,-0.00613965414,3102,1534,-0.00543942832,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.609488378
+episode,all sessions,EURCNH,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,10,5,-0.0580622476,3097,1508,-0.0141002915,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.590473832
+episode,all sessions,EURCNH,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,10,5,0.0237667905,3092,1499,-0.0206577198,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.585117847
+episode,all sessions,EURCNH,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,10,5,0.0337888738,3083,1469,-0.0382685846,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.563990773
+episode,all sessions,EURCNH,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,10,4,-0.581990339,3023,1361,-0.168561092,THIN,2017-11-06 2018-04-16 2020-03-23 2020-11-23 2021-07-12 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.503845479
+episode,all sessions,EURCNH,ma200 > 0,d0,previous close to D0 close (pct),0,2,0,-0.185551314,3102,1534,-0.00543942832,THIN,2017-11-06 2018-01-29,0.255510369
+episode,all sessions,EURCNH,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.162970543,3097,1508,-0.0141002915,THIN,2017-11-06 2018-01-29,0.263248184
+episode,all sessions,EURCNH,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,2,0,-0.390053704,3092,1499,-0.0206577198,THIN,2017-11-06 2018-01-29,0.265431573
+episode,all sessions,EURCNH,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,2,2,0.427660806,3083,1469,-0.0382685846,THIN,2017-11-06 2018-01-29,0.227036949
+episode,all sessions,EURCNH,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,2,1,0.388912267,3023,1361,-0.168561092,THIN,2017-11-06 2018-01-29,0.697736474
+episode,all sessions,EURCNH,ma200 <= 0,d0,previous close to D0 close (pct),0,8,5,0.0948594113,3102,1534,-0.00543942832,THIN,2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.351360144
+episode,all sessions,EURCNH,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,8,5,0.143864948,3097,1508,-0.0141002915,THIN,2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.335068204
+episode,all sessions,EURCNH,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,8,5,0.196980329,3092,1499,-0.0206577198,THIN,2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.330565567
+episode,all sessions,EURCNH,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,8,4,0.0337888738,3083,1469,-0.0382685846,THIN,2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.584185326
+episode,all sessions,EURCNH,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,8,3,-0.581990339,3023,1361,-0.168561092,THIN,2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.476454323
+episode,all sessions,EURCNH,y2w > 0,d0,previous close to D0 close (pct),0,9,4,-0.0124327769,3102,1534,-0.00543942832,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.513484602
+episode,all sessions,EURCNH,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,9,4,-0.126128117,3097,1508,-0.0141002915,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.532152767
+episode,all sessions,EURCNH,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,9,4,-0.0125125325,3092,1499,-0.0206577198,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.537361465
+episode,all sessions,EURCNH,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.011122365,3083,1469,-0.0382685846,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.442298801
+episode,all sessions,EURCNH,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,2,-0.951719853,3023,1361,-0.168561092,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.149199629
+episode,all sessions,EURCNH,y2w <= 0,d0,previous close to D0 close (pct),0,4,3,0.171830615,3102,1534,-0.00543942832,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.304324875
+episode,all sessions,EURCNH,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.306311978,3097,1508,-0.0141002915,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.293145146
+episode,all sessions,EURCNH,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,4,2,0.258879193,3092,1499,-0.0206577198,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.664359825
+episode,all sessions,EURCNH,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,3,1.06236236,3083,1469,-0.0382685846,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.278080515
+episode,all sessions,EURCNH,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,0.162334322,3023,1361,-0.168561092,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.609369929
+episode,all sessions,EURCNH,y2m > 0,d0,previous close to D0 close (pct),0,9,5,0.000153468666,3102,1534,-0.00543942832,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.486515398
+episode,all sessions,EURCNH,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,9,5,0.0100036214,3097,1508,-0.0141002915,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.467847233
+episode,all sessions,EURCNH,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,9,3,-0.135679264,3092,1499,-0.0206577198,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.284722351
+episode,all sessions,EURCNH,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.011122365,3083,1469,-0.0382685846,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.442298801
+episode,all sessions,EURCNH,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,3,-0.808723555,3023,1361,-0.168561092,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.360887733
+episode,all sessions,EURCNH,y2m <= 0,d0,previous close to D0 close (pct),0,4,2,0.0389072074,3102,1534,-0.00543942832,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.679234778
+episode,all sessions,EURCNH,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,4,2,0.0755880081,3097,1508,-0.0141002915,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.667632285
+episode,all sessions,EURCNH,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.161953492,3092,1499,-0.0206577198,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.290052672
+episode,all sessions,EURCNH,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,3,0.173753635,3083,1469,-0.0382685846,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.278080515
+episode,all sessions,EURCNH,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-0.653488488,3023,1361,-0.168561092,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.390630071
+episode,all sessions,EURCNH,rv > 1,d0,previous close to D0 close (pct),0,3,2,0.189565354,3102,1534,-0.00543942832,THIN,2020-03-23 2020-11-23 2024-12-23,0.491779826
+episode,all sessions,EURCNH,rv > 1,d1,previous close to D0 +1 local closes (pct),0,3,2,0.277726275,3097,1508,-0.0141002915,THIN,2020-03-23 2020-11-23 2024-12-23,0.480388716
+episode,all sessions,EURCNH,rv > 1,d2,previous close to D0 +2 local closes (pct),0,3,3,0.65343765,3092,1499,-0.0206577198,THIN,2020-03-23 2020-11-23 2024-12-23,0.113942683
+episode,all sessions,EURCNH,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,3,3,1.26806766,3083,1469,-0.0382685846,THIN,2020-03-23 2020-11-23 2024-12-23,0.108179461
+episode,all sessions,EURCNH,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,3,2,0.970430166,3023,1361,-0.168561092,THIN,2020-03-23 2020-11-23 2024-12-23,0.425569316
+episode,all sessions,EURCNH,rv <= 1,d0,previous close to D0 close (pct),0,6,3,-0.0151556223,3102,1534,-0.00543942832,THIN,2018-01-29 2018-04-16 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.645918887
+episode,all sessions,EURCNH,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,6,3,-0.0580622476,3097,1508,-0.0141002915,THIN,2018-01-29 2018-04-16 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.631421054
+episode,all sessions,EURCNH,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,6,2,-0.23366086,3092,1499,-0.0206577198,THIN,2018-01-29 2018-04-16 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.372666244
+episode,all sessions,EURCNH,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,6,2,-0.122538261,3083,1469,-0.0382685846,THIN,2018-01-29 2018-04-16 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.388812218
+episode,all sessions,EURCNH,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,6,1,-1.09033136,3023,1361,-0.168561092,THIN,2018-01-29 2018-04-16 2024-04-22 2026-03-09 2026-06-08 2026-09-25,0.163301947
+repeat,all sessions,EURCNH,all,d0,previous close to D0 close (pct),0,60,26,-0.0787275453,3102,1534,-0.00543942832,,,
+repeat,all sessions crossing year-end,EURCNH,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+repeat,all sessions crossing year-end,EURCNH,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,0,-0.784891814,11,2,-0.434772181,THIN,2025-01-02,0.818181818
+repeat,all sessions,EURCNH,all,d1,previous close to D0 +1 local closes (pct),0,60,23,-0.0966791766,3097,1508,-0.0141002915,,,
+repeat,all sessions crossing year-end,EURCNH,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,2,0,THIN,2025-01-02,0.904761905
+repeat,all sessions crossing year-end,EURCNH,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,0,-0.141792783,21,3,-0.420171514,THIN,2025-01-02,0.857142857
+repeat,all sessions,EURCNH,all,d2,previous close to D0 +2 local closes (pct),0,60,20,-0.213019488,3092,1499,-0.0206577198,,,
+repeat,all sessions crossing year-end,EURCNH,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,5,0,THIN,2025-01-02,0.838709677
+repeat,all sessions crossing year-end,EURCNH,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.485113498,31,7,-0.348867628,THIN,2025-01-02,0.225806452
+repeat,all sessions,EURCNH,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,59,20,-0.364319992,3083,1469,-0.0382685846,,,
+repeat,all sessions crossing year-end,EURCNH,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,49,13,-0.00224676346,THIN,2025-01-02,0.734693878
+repeat,all sessions crossing year-end,EURCNH,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,0,-0.102561617,49,10,-0.337921185,THIN,2025-01-02,0.795918367
+repeat,all sessions,EURCNH,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,55,13,-0.437549156,3023,1361,-0.168561092,,,
+repeat,all sessions crossing year-end,EURCNH,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,2,1,0.148209077,169,88,0.0313927768,THIN,2021-12-13 2025-01-02,0.728861034
+repeat,all sessions crossing year-end,EURCNH,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,2,1,-0.0790747687,169,52,-0.339730922,THIN,2021-12-13 2025-01-02,0.520710059
+repeat,all sessions,EURCNH,week > 0,d0,previous close to D0 close (pct),0,13,4,-0.305587119,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,week > 0,d1,previous close to D0 +1 local closes (pct),0,13,4,-0.211928168,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,week > 0,d2,previous close to D0 +2 local closes (pct),0,13,4,-0.176732193,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,3,-0.386763594,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,4,-0.371282723,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,week <= 0,d0,previous close to D0 close (pct),0,47,22,-0.0584822488,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,week <= 0,d1,previous close to D0 +1 local closes (pct),0,47,19,-0.0765638109,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,week <= 0,d2,previous close to D0 +2 local closes (pct),0,47,16,-0.281355373,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,46,17,-0.241518063,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,42,9,-0.521501709,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,month > 0,d0,previous close to D0 close (pct),0,6,1,-0.242057071,3102,1534,-0.00543942832,THIN,2018-02-05 2021-03-08 2021-06-01 2021-08-16 2022-01-10 2022-02-28,0.114597693
+repeat,all sessions,EURCNH,month > 0,d1,previous close to D0 +1 local closes (pct),0,6,1,-0.287430675,3097,1508,-0.0141002915,THIN,2018-02-05 2021-03-08 2021-06-01 2021-08-16 2022-01-10 2022-02-28,0.122121298
+repeat,all sessions,EURCNH,month > 0,d2,previous close to D0 +2 local closes (pct),0,6,1,-0.490084147,3092,1499,-0.0206577198,THIN,2018-02-05 2021-03-08 2021-06-01 2021-08-16 2022-01-10 2022-02-28,0.124283902
+repeat,all sessions,EURCNH,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,6,2,-0.270118337,3083,1469,-0.0382685846,THIN,2018-02-05 2021-03-08 2021-06-01 2021-08-16 2022-01-10 2022-02-28,0.388812218
+repeat,all sessions,EURCNH,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,6,1,-0.62935721,3023,1361,-0.168561092,THIN,2018-02-05 2021-03-08 2021-06-01 2021-08-16 2022-01-10 2022-02-28,0.163301947
+repeat,all sessions,EURCNH,month <= 0,d0,previous close to D0 close (pct),0,53,25,-0.0584822488,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,month <= 0,d1,previous close to D0 +1 local closes (pct),0,53,22,-0.0929364844,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,month <= 0,d2,previous close to D0 +2 local closes (pct),0,53,19,-0.20542523,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,52,18,-0.339577891,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,48,12,-0.404415939,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,ma50 > 0,d0,previous close to D0 close (pct),0,2,0,-0.530204521,3102,1534,-0.00543942832,THIN,2018-02-05 2022-01-10,0.255510369
+repeat,all sessions,EURCNH,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,2,0,-0.576199214,3097,1508,-0.0141002915,THIN,2018-02-05 2022-01-10,0.263248184
+repeat,all sessions,EURCNH,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,2,1,-0.54949497,3092,1499,-0.0206577198,THIN,2018-02-05 2022-01-10,0.734568427
+repeat,all sessions,EURCNH,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,2,1,-0.802644596,3083,1469,-0.0382685846,THIN,2018-02-05 2022-01-10,0.725930939
+repeat,all sessions,EURCNH,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,2,1,-0.19307242,3023,1361,-0.168561092,THIN,2018-02-05 2022-01-10,0.697736474
+repeat,all sessions,EURCNH,ma50 <= 0,d0,previous close to D0 close (pct),0,54,26,-0.0453597024,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,54,23,-0.0966791766,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,54,18,-0.213019488,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,53,17,-0.364319992,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,49,12,-0.44584302,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,ma200 > 0,d0,previous close to D0 close (pct),0,2,1,-0.0467270045,3102,1534,-0.00543942832,THIN,2018-02-01 2018-02-05,0.744489631
+repeat,all sessions,EURCNH,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,2,1,-0.273296115,3097,1508,-0.0141002915,THIN,2018-02-01 2018-02-05,0.736751816
+repeat,all sessions,EURCNH,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,2,0,-0.811969613,3092,1499,-0.0206577198,THIN,2018-02-01 2018-02-05,0.265431573
+repeat,all sessions,EURCNH,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,2,0,-1.28496444,3083,1469,-0.0382685846,THIN,2018-02-01 2018-02-05,0.274069061
+repeat,all sessions,EURCNH,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,2,0,-1.06694755,3023,1361,-0.168561092,THIN,2018-02-01 2018-02-05,0.302263526
+repeat,all sessions,EURCNH,ma200 <= 0,d0,previous close to D0 close (pct),0,44,18,-0.141080147,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,44,16,-0.154517847,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,44,15,-0.213019488,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,43,14,-0.384908758,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,39,12,-0.44584302,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,y2w > 0,d0,previous close to D0 close (pct),0,30,13,-0.0787275453,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,30,10,-0.232238515,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,30,9,-0.252400046,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,29,7,-0.426202518,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,27,7,-0.44584302,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,y2w <= 0,d0,previous close to D0 close (pct),0,30,13,-0.103077186,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,30,13,-0.0552297393,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,30,11,-0.206330544,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,30,13,-0.0917958713,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,28,6,-0.408448443,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,y2m > 0,d0,previous close to D0 close (pct),0,47,20,-0.0661860743,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,47,18,-0.0929364844,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,47,16,-0.210348165,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,46,15,-0.372907345,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,43,12,-0.379347729,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,y2m <= 0,d0,previous close to D0 close (pct),0,13,6,-0.157611359,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,13,5,-0.150772074,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,13,4,-0.215690811,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,5,-0.180479109,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,1,-0.767943381,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,rv > 1,d0,previous close to D0 close (pct),0,20,9,-0.113256963,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,rv > 1,d1,previous close to D0 +1 local closes (pct),0,20,9,-0.0714809296,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,rv > 1,d2,previous close to D0 +2 local closes (pct),0,20,9,-0.079264892,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,19,7,-0.123587081,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,15,6,-0.354414407,3023,1361,-0.168561092,,,
+repeat,all sessions,EURCNH,rv <= 1,d0,previous close to D0 close (pct),0,16,7,-0.102698816,3102,1534,-0.00543942832,,,
+repeat,all sessions,EURCNH,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,16,7,-0.0884928398,3097,1508,-0.0141002915,,,
+repeat,all sessions,EURCNH,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,16,5,-0.37401329,3092,1499,-0.0206577198,,,
+repeat,all sessions,EURCNH,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,16,4,-0.497474734,3083,1469,-0.0382685846,,,
+repeat,all sessions,EURCNH,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,16,4,-0.609518224,3023,1361,-0.168561092,,,
+combined,all sessions,SGDCNH,all,d0,previous close to D0 close (pct),0,73,37,0.0122099313,3102,1587,0.00601106649,,,
+combined,all sessions crossing year-end,SGDCNH,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+combined,all sessions crossing year-end,SGDCNH,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,0,-0.269389949,11,3,-0.166904069,THIN,2025-01-02,0.727272727
+combined,all sessions,SGDCNH,all,d1,previous close to D0 +1 local closes (pct),0,73,35,-0.0116310708,3097,1575,0.0069358731,,,
+combined,all sessions crossing year-end,SGDCNH,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,4,0,THIN,2025-01-02,0.80952381
+combined,all sessions crossing year-end,SGDCNH,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,0,-0.0734788989,21,7,-0.130938643,THIN,2025-01-02,0.666666667
+combined,all sessions,SGDCNH,all,d2,previous close to D0 +2 local closes (pct),0,73,34,-0.0547662046,3092,1552,0.0036548258,,,
+combined,all sessions crossing year-end,SGDCNH,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,8,0,THIN,2025-01-02,0.741935484
+combined,all sessions crossing year-end,SGDCNH,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.281976743,31,12,-0.126124087,THIN,2025-01-02,0.387096774
+combined,all sessions,SGDCNH,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,72,28,-0.0642845429,3083,1543,0.000194411179,,,
+combined,all sessions crossing year-end,SGDCNH,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,49,18,0,THIN,2025-01-02,0.632653061
+combined,all sessions crossing year-end,SGDCNH,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.0533731696,49,20,-0.118715583,THIN,2025-01-02,0.408163265
+combined,all sessions,SGDCNH,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,68,32,-0.152851977,3023,1505,-0.00517204856,,,
+combined,all sessions crossing year-end,SGDCNH,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,3,1,0,169,84,0,THIN,2021-12-13 2024-12-23 2025-01-02,0.504437818
+combined,all sessions crossing year-end,SGDCNH,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,3,2,0.000233670812,169,46,-0.233502968,THIN,2021-12-13 2024-12-23 2025-01-02,0.181929718
+combined,all sessions,SGDCNH,week > 0,d0,previous close to D0 close (pct),0,13,7,0.0175058727,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,week > 0,d1,previous close to D0 +1 local closes (pct),0,13,6,-0.00879735386,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,week > 0,d2,previous close to D0 +2 local closes (pct),0,13,5,-0.0995801215,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,4,-0.136242894,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,3,-0.257613346,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,week <= 0,d0,previous close to D0 close (pct),0,60,30,0.0058338991,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,week <= 0,d1,previous close to D0 +1 local closes (pct),0,60,29,-0.0406705407,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,week <= 0,d2,previous close to D0 +2 local closes (pct),0,60,29,-0.0366404948,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,59,24,-0.0505847237,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,56,29,0.0703449601,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,month > 0,d0,previous close to D0 close (pct),0,5,1,-0.0950160626,3102,1587,0.00601106649,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.173329855
+combined,all sessions,SGDCNH,month > 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.0667066486,3097,1575,0.0069358731,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.48395938
+combined,all sessions,SGDCNH,month > 0,d2,previous close to D0 +2 local closes (pct),0,5,2,-0.28747613,3092,1552,0.0036548258,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.496361615
+combined,all sessions,SGDCNH,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,2,-0.165561875,3083,1543,0.000194411179,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.49908774
+combined,all sessions,SGDCNH,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,4,0.5406629,3023,1505,-0.00517204856,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.184823831
+combined,all sessions,SGDCNH,month <= 0,d0,previous close to D0 close (pct),0,66,35,0.0210863007,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,month <= 0,d1,previous close to D0 +1 local closes (pct),0,66,32,-0.0186035119,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,month <= 0,d2,previous close to D0 +2 local closes (pct),0,66,30,-0.0588380833,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,65,25,-0.0623856995,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,61,28,-0.159871446,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,ma50 > 0,d0,previous close to D0 close (pct),0,4,2,0.121234629,3102,1587,0.00601106649,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.669893028
+combined,all sessions,SGDCNH,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.307697067,3097,1575,0.0069358731,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.325443557
+combined,all sessions,SGDCNH,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.40782028,3092,1552,0.0036548258,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.315416371
+combined,all sessions,SGDCNH,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,3,0.334508421,3083,1543,0.000194411179,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.313230163
+combined,all sessions,SGDCNH,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,-0.0688523006,3023,1505,-0.00517204856,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.684267812
+combined,all sessions,SGDCNH,ma50 <= 0,d0,previous close to D0 close (pct),0,64,33,0.0210863007,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,64,30,-0.0406705407,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,64,28,-0.0682101847,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,63,23,-0.0661833863,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,59,27,-0.159871446,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,ma200 > 0,d0,previous close to D0 close (pct),0,0,0,,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,ma200 <= 0,d0,previous close to D0 close (pct),0,56,30,0.027463731,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,56,27,-0.0186035119,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,56,26,-0.0506604703,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,55,20,-0.0661833863,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,51,22,-0.193549142,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,y2w > 0,d0,previous close to D0 close (pct),0,39,19,-0.00054213313,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,39,16,-0.0897886248,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,39,16,-0.100233539,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,38,15,-0.075351943,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,36,15,-0.180932488,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,y2w <= 0,d0,previous close to D0 close (pct),0,34,18,0.014857902,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,34,19,0.0359918887,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,34,18,0.0124634147,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,34,13,-0.0598680151,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,32,17,0.0842193275,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,y2m > 0,d0,previous close to D0 close (pct),0,56,31,0.0302771831,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,56,28,0.00164591416,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,56,27,-0.040746229,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,55,22,-0.0573503307,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,52,25,-0.10841557,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,y2m <= 0,d0,previous close to D0 close (pct),0,17,6,-0.0762730236,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,17,7,-0.0529314116,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,17,7,-0.0629099621,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,17,6,-0.0661833863,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,16,7,-0.172874285,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,rv > 1,d0,previous close to D0 close (pct),0,21,10,-0.0380443263,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,rv > 1,d1,previous close to D0 +1 local closes (pct),0,21,8,-0.0734788989,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,rv > 1,d2,previous close to D0 +2 local closes (pct),0,21,11,0.00167060717,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,21,8,-0.0661833863,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,19,10,0.101636285,3023,1505,-0.00517204856,,,
+combined,all sessions,SGDCNH,rv <= 1,d0,previous close to D0 close (pct),0,24,14,0.0363178962,3102,1587,0.00601106649,,,
+combined,all sessions,SGDCNH,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,24,15,0.0597305015,3097,1575,0.0069358731,,,
+combined,all sessions,SGDCNH,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,24,11,-0.0366404948,3092,1552,0.0036548258,,,
+combined,all sessions,SGDCNH,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,23,8,-0.0573503307,3083,1543,0.000194411179,,,
+combined,all sessions,SGDCNH,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,21,7,-0.211184063,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,all,d0,previous close to D0 close (pct),0,13,7,0.0350752561,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,all,d1,previous close to D0 +1 local closes (pct),0,13,8,0.0280514873,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,all,d2,previous close to D0 +2 local closes (pct),0,13,8,0.0659520552,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,6,-0.0385663728,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,4,-0.201993531,3023,1505,-0.00517204856,,,
+episode,all sessions crossing year-end,SGDCNH,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,-0.160104743,169,84,0,THIN,2024-12-23,0.50295858
+episode,all sessions crossing year-end,SGDCNH,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.000233670812,169,46,-0.233502968,THIN,2024-12-23,0.272189349
+episode,all sessions,SGDCNH,week > 0,d0,previous close to D0 close (pct),0,0,0,,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,week > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,week > 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,week <= 0,d0,previous close to D0 close (pct),0,13,7,0.0350752561,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,week <= 0,d1,previous close to D0 +1 local closes (pct),0,13,8,0.0280514873,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,week <= 0,d2,previous close to D0 +2 local closes (pct),0,13,8,0.0659520552,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,6,-0.0385663728,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,13,4,-0.201993531,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,month > 0,d0,previous close to D0 close (pct),0,0,0,,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,month > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,month > 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,month <= 0,d0,previous close to D0 close (pct),0,12,6,0.00945205977,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,month <= 0,d1,previous close to D0 +1 local closes (pct),0,12,7,0.0780163506,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,month <= 0,d2,previous close to D0 +2 local closes (pct),0,12,7,0.094352891,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,12,5,-0.0523748796,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,4,-0.180932488,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,ma50 > 0,d0,previous close to D0 close (pct),0,0,0,,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,ma50 <= 0,d0,previous close to D0 close (pct),0,12,6,0.00945205977,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,12,7,0.0780163506,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,12,7,0.094352891,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,12,5,-0.0523748796,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,4,-0.180932488,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,ma200 > 0,d0,previous close to D0 close (pct),0,0,0,,3102,1587,0.00601106649,,,
+episode,all sessions,SGDCNH,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3097,1575,0.0069358731,,,
+episode,all sessions,SGDCNH,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3092,1552,0.0036548258,,,
+episode,all sessions,SGDCNH,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3083,1543,0.000194411179,,,
+episode,all sessions,SGDCNH,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3023,1505,-0.00517204856,,,
+episode,all sessions,SGDCNH,ma200 <= 0,d0,previous close to D0 close (pct),0,10,6,0.0387087078,3102,1587,0.00601106649,THIN,2017-11-06 2018-01-29 2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.405823919
+episode,all sessions,SGDCNH,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,10,7,0.130663052,3097,1575,0.0069358731,THIN,2017-11-06 2018-01-29 2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.186273504
+episode,all sessions,SGDCNH,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,10,7,0.152663776,3092,1552,0.0036548258,THIN,2017-11-06 2018-01-29 2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.175077152
+episode,all sessions,SGDCNH,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,10,5,0.0209221146,3083,1543,0.000194411179,THIN,2017-11-06 2018-01-29 2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.621848952
+episode,all sessions,SGDCNH,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,10,4,-0.152851977,3023,1505,-0.00517204856,THIN,2017-11-06 2018-01-29 2018-04-16 2020-03-23 2020-11-23 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.382255835
+episode,all sessions,SGDCNH,y2w > 0,d0,previous close to D0 close (pct),0,9,5,0.0350752561,3102,1587,0.00601106649,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.528539698
+episode,all sessions,SGDCNH,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,9,6,0.127981214,3097,1575,0.0069358731,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.271037064
+episode,all sessions,SGDCNH,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,9,5,0.0385611259,3092,1552,0.0036548258,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.504775333
+episode,all sessions,SGDCNH,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,3,-0.0661833863,3083,1543,0.000194411179,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.252949309
+episode,all sessions,SGDCNH,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,2,-0.201993531,3023,1505,-0.00517204856,THIN,2017-11-06 2018-01-29 2018-04-16 2021-05-17 2024-04-22 2024-12-23 2026-03-09 2026-06-08 2026-09-25,0.0919785915
+episode,all sessions,SGDCNH,y2w <= 0,d0,previous close to D0 close (pct),0,4,2,-0.017501043,3102,1587,0.00601106649,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.669893028
+episode,all sessions,SGDCNH,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,4,2,-0.156399678,3097,1575,0.0069358731,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.674556443
+episode,all sessions,SGDCNH,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.121057874,3092,1552,0.0036548258,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.315416371
+episode,all sessions,SGDCNH,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,3,0.493255256,3083,1543,0.000194411179,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.313230163
+episode,all sessions,SGDCNH,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,0.181765662,3023,1505,-0.00517204856,THIN,2020-03-23 2020-11-23 2021-01-18 2021-07-12,0.684267812
+episode,all sessions,SGDCNH,y2m > 0,d0,previous close to D0 close (pct),0,9,6,0.08911721,3102,1587,0.00601106649,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.277276103
+episode,all sessions,SGDCNH,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,9,7,0.13334489,3097,1575,0.0069358731,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.0985582554
+episode,all sessions,SGDCNH,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,9,7,0.150144656,3092,1552,0.0036548258,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.0917687863
+episode,all sessions,SGDCNH,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,9,5,0.108027615,3083,1543,0.000194411179,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.501197341
+episode,all sessions,SGDCNH,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,9,3,-0.319185137,3023,1505,-0.00517204856,THIN,2017-11-06 2018-01-29 2018-04-16 2020-11-23 2021-01-18 2021-07-12 2024-04-22 2026-06-08 2026-09-25,0.258157572
+episode,all sessions,SGDCNH,y2m <= 0,d0,previous close to D0 close (pct),0,4,1,-0.121864719,3102,1587,0.00601106649,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.295296976
+episode,all sessions,SGDCNH,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,4,1,-0.114960509,3097,1575,0.0069358731,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.29977606
+episode,all sessions,SGDCNH,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,4,1,-0.166123992,3092,1552,0.0036548258,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.309594925
+episode,all sessions,SGDCNH,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,1,-0.0523748796,3083,1543,0.000194411179,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.311770547
+episode,all sessions,SGDCNH,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-0.180932488,3023,1505,-0.00517204856,THIN,2020-03-23 2021-05-17 2024-12-23 2026-03-09,0.315732188
+episode,all sessions,SGDCNH,rv > 1,d0,previous close to D0 close (pct),0,5,3,0.0350752561,3102,1587,0.00601106649,THIN,2018-01-29 2020-03-23 2020-11-23 2024-12-23 2026-09-25,0.521752341
+episode,all sessions,SGDCNH,rv > 1,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.140132393,3097,1575,0.0069358731,THIN,2018-01-29 2020-03-23 2020-11-23 2024-12-23 2026-09-25,0.48395938
+episode,all sessions,SGDCNH,rv > 1,d2,previous close to D0 +2 local closes (pct),0,5,3,0.0385611259,3092,1552,0.0036548258,THIN,2018-01-29 2020-03-23 2020-11-23 2024-12-23 2026-09-25,0.503638385
+episode,all sessions,SGDCNH,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,2,-0.0661833863,3083,1543,0.000194411179,THIN,2018-01-29 2020-03-23 2020-11-23 2024-12-23 2026-09-25,0.49908774
+episode,all sessions,SGDCNH,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,2,-0.159871446,3023,1505,-0.00517204856,THIN,2018-01-29 2020-03-23 2020-11-23 2024-12-23 2026-09-25,0.504031541
+episode,all sessions,SGDCNH,rv <= 1,d0,previous close to D0 close (pct),0,4,2,0.0130855114,3102,1587,0.00601106649,THIN,2018-04-16 2024-04-22 2026-03-09 2026-06-08,0.669893028
+episode,all sessions,SGDCNH,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,4,4,0.138105644,3097,1575,0.0069358731,THIN,2018-04-16 2024-04-22 2026-03-09 2026-06-08,0.0668894171
+episode,all sessions,SGDCNH,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,4,3,0.152663776,3092,1552,0.0036548258,THIN,2018-04-16 2024-04-22 2026-03-09 2026-06-08,0.315416371
+episode,all sessions,SGDCNH,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,2,-0.0533710615,3083,1543,0.000194411179,THIN,2018-04-16 2024-04-22 2026-03-09 2026-06-08,0.686769837
+episode,all sessions,SGDCNH,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,1,-0.48815237,3023,1505,-0.00517204856,THIN,2018-04-16 2024-04-22 2026-03-09 2026-06-08,0.315732188
+repeat,all sessions,SGDCNH,all,d0,previous close to D0 close (pct),0,60,30,0.0058338991,3102,1587,0.00601106649,,,
+repeat,all sessions crossing year-end,SGDCNH,all,d0_dec,previous close to D0 close (pct) / start to last December close,0,1,0,0,11,0,0,THIN,2025-01-02,1
+repeat,all sessions crossing year-end,SGDCNH,all,d0_jan,previous close to D0 close (pct) / last December close to end,0,1,0,-0.269389949,11,3,-0.166904069,THIN,2025-01-02,0.727272727
+repeat,all sessions,SGDCNH,all,d1,previous close to D0 +1 local closes (pct),0,60,27,-0.0406705407,3097,1575,0.0069358731,,,
+repeat,all sessions crossing year-end,SGDCNH,all,d1_dec,previous close to D0 +1 local closes (pct) / start to last December close,0,1,0,0,21,4,0,THIN,2025-01-02,0.80952381
+repeat,all sessions crossing year-end,SGDCNH,all,d1_jan,previous close to D0 +1 local closes (pct) / last December close to end,0,1,0,-0.0734788989,21,7,-0.130938643,THIN,2025-01-02,0.666666667
+repeat,all sessions,SGDCNH,all,d2,previous close to D0 +2 local closes (pct),0,60,26,-0.0682101847,3092,1552,0.0036548258,,,
+repeat,all sessions crossing year-end,SGDCNH,all,d2_dec,previous close to D0 +2 local closes (pct) / start to last December close,0,1,0,0,31,8,0,THIN,2025-01-02,0.741935484
+repeat,all sessions crossing year-end,SGDCNH,all,d2_jan,previous close to D0 +2 local closes (pct) / last December close to end,0,1,1,0.281976743,31,12,-0.126124087,THIN,2025-01-02,0.387096774
+repeat,all sessions,SGDCNH,all,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,59,22,-0.102336118,3083,1543,0.000194411179,,,
+repeat,all sessions crossing year-end,SGDCNH,all,d4_dec,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / start to last December close",0,1,0,0,49,18,0,THIN,2025-01-02,0.632653061
+repeat,all sessions crossing year-end,SGDCNH,all,d4_jan,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct) / last December close to end",0,1,1,0.0533731696,49,20,-0.118715583,THIN,2025-01-02,0.408163265
+repeat,all sessions,SGDCNH,all,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,55,28,0.0700001703,3023,1505,-0.00517204856,,,
+repeat,all sessions crossing year-end,SGDCNH,all,d19_dec,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / start to last December close",0,2,1,0.461754109,169,84,0,THIN,2021-12-13 2025-01-02,0.747032667
+repeat,all sessions crossing year-end,SGDCNH,all,d19_jan,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct) / last December close to end",0,2,1,-0.000482374766,169,46,-0.233502968,THIN,2021-12-13 2025-01-02,0.470291656
+repeat,all sessions,SGDCNH,week > 0,d0,previous close to D0 close (pct),0,13,7,0.0175058727,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,week > 0,d1,previous close to D0 +1 local closes (pct),0,13,6,-0.00879735386,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,week > 0,d2,previous close to D0 +2 local closes (pct),0,13,5,-0.0995801215,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,week > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,4,-0.136242894,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,week > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,3,-0.257613346,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,week <= 0,d0,previous close to D0 close (pct),0,47,23,-0.00054213313,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,week <= 0,d1,previous close to D0 +1 local closes (pct),0,47,21,-0.055263774,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,week <= 0,d2,previous close to D0 +2 local closes (pct),0,47,21,-0.0629099621,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,week <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,46,18,-0.0564852116,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,week <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,43,25,0.136227019,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,month > 0,d0,previous close to D0 close (pct),0,5,1,-0.0950160626,3102,1587,0.00601106649,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.173329855
+repeat,all sessions,SGDCNH,month > 0,d1,previous close to D0 +1 local closes (pct),0,5,2,-0.0667066486,3097,1575,0.0069358731,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.48395938
+repeat,all sessions,SGDCNH,month > 0,d2,previous close to D0 +2 local closes (pct),0,5,2,-0.28747613,3092,1552,0.0036548258,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.496361615
+repeat,all sessions,SGDCNH,month > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,5,2,-0.165561875,3083,1543,0.000194411179,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.49908774
+repeat,all sessions,SGDCNH,month > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,5,4,0.5406629,3023,1505,-0.00517204856,THIN,2021-03-08 2021-08-16 2021-08-23 2021-09-20 2022-01-10,0.184823831
+repeat,all sessions,SGDCNH,month <= 0,d0,previous close to D0 close (pct),0,54,29,0.0210863007,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,month <= 0,d1,previous close to D0 +1 local closes (pct),0,54,25,-0.0406705407,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,month <= 0,d2,previous close to D0 +2 local closes (pct),0,54,23,-0.0682101847,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,month <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,53,20,-0.0623856995,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,month <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,49,24,-0.070998631,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,ma50 > 0,d0,previous close to D0 close (pct),0,4,2,0.121234629,3102,1587,0.00601106649,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.669893028
+repeat,all sessions,SGDCNH,ma50 > 0,d1,previous close to D0 +1 local closes (pct),0,4,3,0.307697067,3097,1575,0.0069358731,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.325443557
+repeat,all sessions,SGDCNH,ma50 > 0,d2,previous close to D0 +2 local closes (pct),0,4,3,0.40782028,3092,1552,0.0036548258,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.315416371
+repeat,all sessions,SGDCNH,ma50 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,4,3,0.334508421,3083,1543,0.000194411179,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.313230163
+repeat,all sessions,SGDCNH,ma50 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,4,2,-0.0688523006,3023,1505,-0.00517204856,THIN,2021-03-29 2021-09-20 2022-01-10 2022-01-31,0.684267812
+repeat,all sessions,SGDCNH,ma50 <= 0,d0,previous close to D0 close (pct),0,52,27,0.0210863007,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,ma50 <= 0,d1,previous close to D0 +1 local closes (pct),0,52,23,-0.0540975928,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,ma50 <= 0,d2,previous close to D0 +2 local closes (pct),0,52,21,-0.0865452644,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,ma50 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,51,18,-0.102336118,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,ma50 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,47,23,-0.070998631,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,ma200 > 0,d0,previous close to D0 close (pct),0,0,0,,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,ma200 > 0,d1,previous close to D0 +1 local closes (pct),0,0,0,,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,ma200 > 0,d2,previous close to D0 +2 local closes (pct),0,0,0,,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,ma200 > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,0,0,,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,ma200 > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,0,0,,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,ma200 <= 0,d0,previous close to D0 close (pct),0,46,24,0.0210863007,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,ma200 <= 0,d1,previous close to D0 +1 local closes (pct),0,46,20,-0.0540975928,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,ma200 <= 0,d2,previous close to D0 +2 local closes (pct),0,46,19,-0.0865452644,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,ma200 <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,45,15,-0.102336118,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,ma200 <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,41,18,-0.211184063,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,y2w > 0,d0,previous close to D0 close (pct),0,30,14,-0.030673923,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,y2w > 0,d1,previous close to D0 +1 local closes (pct),0,30,10,-0.131434655,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,y2w > 0,d2,previous close to D0 +2 local closes (pct),0,30,11,-0.115026232,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,y2w > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,29,12,-0.1079478,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,y2w > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,27,13,-0.070998631,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,y2w <= 0,d0,previous close to D0 close (pct),0,30,16,0.014857902,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,y2w <= 0,d1,previous close to D0 +1 local closes (pct),0,30,17,0.0570746395,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,y2w <= 0,d2,previous close to D0 +2 local closes (pct),0,30,15,-0.0224420645,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,y2w <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,30,10,-0.0823609086,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,y2w <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,28,15,0.0842193275,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,y2m > 0,d0,previous close to D0 close (pct),0,47,25,0.0246667287,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,y2m > 0,d1,previous close to D0 +1 local closes (pct),0,47,21,-0.055263774,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,y2m > 0,d2,previous close to D0 +2 local closes (pct),0,47,20,-0.0995801215,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,y2m > 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,46,17,-0.0798432242,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,y2m > 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,43,22,0.0706897498,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,y2m <= 0,d0,previous close to D0 close (pct),0,13,5,-0.0762730236,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,y2m <= 0,d1,previous close to D0 +1 local closes (pct),0,13,6,-0.0116310708,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,y2m <= 0,d2,previous close to D0 +2 local closes (pct),0,13,6,-0.0465547361,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,y2m <= 0,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,13,5,-0.165561875,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,y2m <= 0,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,12,6,-0.0579384769,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,rv > 1,d0,previous close to D0 close (pct),0,16,7,-0.10218394,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,rv > 1,d1,previous close to D0 +1 local closes (pct),0,16,6,-0.0643713364,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,rv > 1,d2,previous close to D0 +2 local closes (pct),0,16,8,-0.0651879701,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,rv > 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,16,6,-0.0768269415,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,rv > 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,14,8,0.153538136,3023,1505,-0.00517204856,,,
+repeat,all sessions,SGDCNH,rv <= 1,d0,previous close to D0 close (pct),0,20,12,0.04160103,3102,1587,0.00601106649,,,
+repeat,all sessions,SGDCNH,rv <= 1,d1,previous close to D0 +1 local closes (pct),0,20,11,0.0386477507,3097,1575,0.0069358731,,,
+repeat,all sessions,SGDCNH,rv <= 1,d2,previous close to D0 +2 local closes (pct),0,20,8,-0.0600325717,3092,1552,0.0036548258,,,
+repeat,all sessions,SGDCNH,rv <= 1,d4,"previous close to D0 +4 local closes (5 sessions, background, not caused by the event) (pct)",0,19,6,-0.0573503307,3083,1543,0.000194411179,,,
+repeat,all sessions,SGDCNH,rv <= 1,d19,"previous close to D0 +19 local closes (20 sessions, background, not caused by the event) (pct)",0,17,6,-0.211184063,3023,1505,-0.00517204856,,,

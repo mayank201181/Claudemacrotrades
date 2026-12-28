@@ -9,8 +9,17 @@ f_DEXKOUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS,HTTP Error 
 f_DEXTAUS,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS,HTTP Error 503: Service Unavailable
 f_DGS10,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,HTTP Error 503: Service Unavailable
 f_DGS2,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,HTTP Error 503: Service Unavailable
+t06res_TRESEGIDM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGIDM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGINM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGINM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGKRM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGKRM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGMYM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGMYM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGPHM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGPHM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGSGM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGSGM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGTHM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGTHM052N,HTTP Error 503: Service Unavailable
+t06res_TRESEGTWM052N,https://fred.stlouisfed.org/graph/fredgraph.csv?id=TRESEGTWM052N,HTTP Error 503: Service Unavailable
 t10_bis_kr,https://stats.bis.org/api/v1/data/WS_CBPOL/D.KR/all?startPeriod=2004-01-01&endPeriod=2026-12-25&detail=dataonly&format=csv,HTTP Error 503: Service Unavailable
 y_DX=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/DX=F?period1=473385600&period2=1798243200&interval=1d,HTTP Error 404: Not Found
 y_DX=F_1h,https://query1.finance.yahoo.com/v8/finance/chart/DX=F?period1=1735430400&period2=1798243200&interval=1h,HTTP Error 404: Not Found
 y_DX=F_5m,https://query1.finance.yahoo.com/v8/finance/chart/DX=F?period1=1793491200&period2=1798243200&interval=5m,HTTP Error 404: Not Found
 y_^HSTECH_1d,https://query1.finance.yahoo.com/v8/finance/chart/%5EHSTECH?period1=473385600&period2=1798243200&interval=1d,HTTP Error 404: Not Found
+y_^SPXEWTR_1d,https://query1.finance.yahoo.com/v8/finance/chart/%5ESPXEWTR?period1=473385600&period2=1798243200&interval=1d,HTTP Error 404: Not Found
