@@ -34,7 +34,7 @@ news; only the daily Themes update (10:37 SGT) reads them.
 
 | Routine | When (SGT) | Subject starts | X calls |
 |---|---|---|---|
-| X Voices daily | daily about 09:37, in by 10:10 | X VOICES — daily | up to 12 |
+| X Voices daily | daily about 09:37, in by 10:10 | X VOICES — daily | up to 40 (12 until 28 Dec 2026) |
 | X Voices, the rest of the three months | daily about 06:30 (11:15 until 27 Dec), until all 96 accounts are read | X VOICES — add | up to 80 a day |
 
 - WHY 06:30 (moved 27 Dec 2026, 18:00 SGT, the coordinator's choice, not the owner's words): what is left at that hour
@@ -42,7 +42,8 @@ news; only the daily Themes update (10:37 SGT) reads them.
   counter, leaves enough for the runs still due before 08:00 (Grok Policy Posts, up to about 61) and uses at most the
   rest. Its email arrives before the 10:37 Themes update and counts the same day.
 - X Voices daily stops at 450 X calls left on a Sunday, because the Sunday 17:00 crowding check needs its share of the
-  same 1,000. The caps are ours, not the owner's words; put to him 27 Dec 2026.
+  same 1,000. The caps are ours, not the owner's words; put to him 27 Dec 2026. On 28 Dec the 12 left
+  60 of 115 accounts read only in part while 959 calls were left, so it is 40 from 29 Dec.
 - A post is always sent in full text. Short quotes of 40 words hid the meaning of several posts on 27 Dec.
 - Reading one account at a time over the whole period finds what a search by subject misses.
 - A second look at a post works without a visit: ask Grok at grok.com, in his Chrome, to open the post by its number.
