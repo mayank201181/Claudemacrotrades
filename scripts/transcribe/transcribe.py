@@ -573,6 +573,7 @@ def discover_youtube(hours, state):
 MAX_PICKS = 100         # videos a day taken from outside the followed channels
 PICKS_A_CHANNEL = 4     # so that one event on one news channel does not fill the day
 MIN_SCORE = 5
+SEARCH_SECONDS = 150    # the open search starts no request after this long (it takes about 35 s)
 UNNAMED = "unknown channel"     # the provider names no channel for a video that several of them share
 CREDITS_KEPT = 2000     # below this many credits left in the month the searches are skipped, so that captions go on
 SCORER = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
@@ -629,7 +630,7 @@ def latin(text):
 def provider_search(words, length, sort, limit, api_key, now):
     q = urllib.parse.urlencode({"query": words, "type": "video", "uploadDate": "today", "duration": length, "sortBy": sort,
                                 "limit": limit})
-    j = json.loads(http_get("https://api.supadata.ai/v1/youtube/search?" + q, timeout=60, headers={"x-api-key": api_key}))
+    j = json.loads(http_get("https://api.supadata.ai/v1/youtube/search?" + q, timeout=30, headers={"x-api-key": api_key}))
     out = []
     for v in j.get("results") or []:
         when, secs = ago(v.get("uploadDate"), now), v.get("duration")
@@ -645,22 +646,29 @@ def chat(system, user, api_key):
                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
     req = urllib.request.Request("https://api.deepinfra.com/v1/openai/chat/completions", data=body, headers={
         "Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=90) as r:
+    with urllib.request.urlopen(req, timeout=40) as r:
         return json.loads(r.read())["choices"][0]["message"]["content"]
 
 
-def score_videos(vids, api_key, n=40):
+def in_time(until, fn, *args):
+    """fn(*args), or the exception it raised; nothing is started after `until` (a time.time())."""
+    return _safe(fn, *args) if time.time() < until else TimeoutError("out of time")
+
+
+def score_videos(vids, api_key, until, n=40):
     """{video id: 0 to 10}. A group that fails three times has no scores."""
     def group(rows):
         flat = [re.sub(r"\s+", " ", f"{v['title']} | {v['show']} | {v.get('minutes') or '?'} min | "
                                     f"{v.get('views') or '?'} views | {v['about'][:160]}") for v in rows]
         text = "\n".join(f"{i}. {ln}" for i, ln in enumerate(flat, 1))
         for t in range(3):
-            got = _safe(chat, SCORE_PROMPT, text, api_key)
+            got = in_time(until, chat, SCORE_PROMPT, text, api_key)
             if not isinstance(got, Exception):
                 s = {int(a): float(b) for a, b in re.findall(r"^\s*(\d+)[.\t :|]+(\d+(?:\.\d+)?)\s*$", got, re.M)}
                 if len(s) >= 0.95 * len(rows):
                     return {v["video_id"]: s[i] for i, v in enumerate(rows, 1) if i in s}
+            if time.time() >= until:
+                break
             time.sleep(t + 1)
         return {}
     out = {}
@@ -670,8 +678,9 @@ def score_videos(vids, api_key, n=40):
     return out
 
 
-def search_youtube(hours, headlines, sd_key, llm_key):
-    """(candidates best first, problems). Each one carries its score; the caller drops what it has and takes MAX_PICKS."""
+def search_youtube(hours, headlines, sd_key, llm_key, until):
+    """(candidates best first, problems). Each one carries its score; the caller drops what it has and takes MAX_PICKS.
+    Slow services cost candidates, never more than about a minute past `until`; the scoring has the last 40 seconds."""
     now = dt.datetime.now(dt.timezone.utc)
     since, problems, cands = now - dt.timedelta(hours=hours), [], {}
     account = json.loads(http_get("https://api.supadata.ai/v1/me", timeout=30, headers={"x-api-key": sd_key}))
@@ -681,7 +690,7 @@ def search_youtube(hours, headlines, sd_key, llm_key):
         problems.append(f"open search: only {left} Supadata credits left this month, searches skipped")
         searches = []
     elif headlines:
-        got = _safe(chat, EVENT_PROMPT, "\n".join(headlines[:400]), llm_key)
+        got = in_time(until, chat, EVENT_PROMPT, "\n".join(headlines[:400]), llm_key)
         if isinstance(got, Exception):
             problems.append(f"open search: no event searches ({str(got)[:80]})")
         else:
@@ -690,9 +699,9 @@ def search_youtube(hours, headlines, sd_key, llm_key):
             searches = searches + [(w, "long") for w in events]
     jobs = [(w, d, sort, limit) for w, d in searches for sort, limit in (("views", 40), ("relevance", 20))]
     with cf.ThreadPoolExecutor(max_workers=16) as ex:
-        found = list(ex.map(lambda j: _safe(provider_search, *j, sd_key, now), jobs))
+        found = list(ex.map(lambda j: in_time(until - 40, provider_search, *j, sd_key, now), jobs))
         watch = read_watch()
-        feeds = list(ex.map(lambda ch: _safe(channel_feed, ch, "UULF"), watch))
+        feeds = list(ex.map(lambda ch: in_time(until - 40, channel_feed, ch, "UULF"), watch))
     failed = [r for r in found if isinstance(r, Exception)]
     if failed:
         problems.append(f"open search: {len(failed)} of {len(jobs)} searches failed ({str(failed[0])[:80]})")
@@ -708,7 +717,7 @@ def search_youtube(hours, headlines, sd_key, llm_key):
                 old = cands.get(vid, {"video_id": vid, "about": ""})
                 cands[vid] = {**old, "title": html.unescape(title), "show": ch["name"], "published": when}
     vids = [v for v in cands.values() if since <= v["published"]]
-    scores = score_videos(vids, llm_key) if vids else {}
+    scores = score_videos(vids, llm_key, until) if vids else {}
     if len(scores) < 0.9 * len(vids):
         problems.append(f"open search: {len(vids) - len(scores)} of {len(vids)} candidates not scored")
     for v in vids:
@@ -835,62 +844,80 @@ def cmd_run(a):
     sd_key = key("SUPADATA_API_KEY")
     vids, yproblems = discover_youtube(a.hours, state)
     log(f"youtube: {len(vids)} new videos across {len(read_channels())} channels" + (f"; {len(yproblems)} feed problems" if yproblems else ""))
-    if sd_key and (read_searches() or read_watch()):
-        res = _safe(search_youtube, a.hours, [v["title"] for v in vids], sd_key, api_key)
-        if isinstance(res, Exception):
-            yproblems.append(f"open search failed ({str(res)[:120]})")
-        else:
-            picks = take_picks(res[0], state, {v["guid"] for v in vids})
-            for v in picks:
-                name = _safe(video_title, v["video_id"], "author_name") if v["show"] == UNNAMED else v["show"]
-                v["show"] = UNNAMED if isinstance(name, Exception) else name
-            log(f"open search: {len(picks)} videos added")
-            vids += picks
-            yproblems += res[1]
     problems += yproblems
-    if a.dry:
-        for v in vids:
-            print(f"  youtube{' S' + format(v['score'], '.0f') if v.get('tier') else ''}: {v['show']} — {v['title']} "
-                  f"({'before ' if v['before'] else ''}{v['published'].astimezone(SGT).strftime('%d %b %H:%M SGT')})")
     if not sd_key:
         notes.append(f"YouTube skipped: {len(vids)} new videos, no SUPADATA_API_KEY in the environment")
-    elif not a.dry:
-        if len(vids) > a.max_youtube:
-            notes.append(f"{len(vids) - a.max_youtube} YouTube videos over the cap of {a.max_youtube}, not transcribed")
-        def do_video(v):
-            text, lang = supadata_transcript(v["video_id"], sd_key)
-            if not text:
-                raise RuntimeError("empty transcript")
-            v["apple_id"] = None
-            path, words = write_episode(v, text, 0, 0, 1, date)
-            return path, words
+    if len(vids) > a.max_youtube:
+        notes.append(f"{len(vids) - a.max_youtube} YouTube videos over the cap of {a.max_youtube}, not transcribed")
 
-        done_yt = 0
+    def do_video(v):
+        if time.time() - t0 > a.cap_minutes * 60:
+            return None
+        text, lang = supadata_transcript(v["video_id"], sd_key)
+        if not text:
+            raise RuntimeError("empty transcript")
+        v["apple_id"] = None
+        return write_episode(v, text, 0, 0, 1, date)
+
+    def do_videos(todo):
+        """Transcribes them, or prints them on a dry run. The state file is 7 MB, so it is saved every few seconds."""
+        if a.dry:
+            for v in todo:
+                print(f"  youtube{' S' + format(v['score'], '.0f') if v.get('tier') else ''}: {v['show']} — {v['title']} "
+                      f"({'before ' if v['before'] else ''}{v['published'].astimezone(SGT).strftime('%d %b %H:%M SGT')})")
+            return
+        written = late = 0
+        saved = time.time()
         with cf.ThreadPoolExecutor(max_workers=16) as ex:       # the plan allows 50 requests a second
-            futs = {}
-            for v in vids[:a.max_youtube]:
-                if time.time() - t0 > a.cap_minutes * 60:
-                    notes.append("time cap reached, remaining videos left for the next run")
-                    break
-                futs[ex.submit(do_video, v)] = v
+            futs = {ex.submit(do_video, v): v for v in todo}
             for fut in cf.as_completed(futs):
                 v = futs[fut]
                 tag = f"{v['show']} — {v['title'][:70]}"
                 try:
-                    path, words = fut.result()
+                    res = fut.result()
                 except Exception as e:  # noqa: BLE001
                     notes.append(f"{tag}: {str(e)[:120]}")
                     log(f"{tag}: FAILED {e}")
                     continue
+                if res is None:
+                    late += 1
+                    continue
+                path, words = res
                 items.append({"ep": v, "path": path, "minutes": 0, "words": words, "usd": 0})
                 state["done"][v["guid"]] = {"file": os.path.relpath(path, ROOT), "date": date, "title": v["title"],
                                             "show": v["show"], "minutes": 0, "words": words,
                                             "published": v["published"].isoformat(),
                                             **({"before": True} if v["before"] else {}),
                                             **({"tier": v["tier"]} if v.get("tier") else {})}
-                save_json(rpath("state.json"), state)
-                done_yt += 1
-        log(f"youtube: {done_yt} transcripts written")
+                written += 1
+                if time.time() - saved > 5:
+                    save_json(rpath("state.json"), state)
+                    saved = time.time()
+        save_json(rpath("state.json"), state)
+        if late:
+            notes.append(f"time cap reached, {late} videos left for the next run")
+        log(f"youtube: {written} transcripts written")
+
+    # the followed channels first: a slow or broken search must cost them nothing
+    todo_yt = vids[:a.max_youtube] if sd_key or a.dry else []
+    do_videos(todo_yt)
+    if sd_key and (read_searches() or read_watch()):
+        left = t0 + a.cap_minutes * 60 - time.time()
+        if left < 90 and not a.dry:
+            notes.append("time cap reached, open search left for the next run")
+        else:
+            res = _safe(search_youtube, a.hours, [v["title"] for v in vids], sd_key, api_key,
+                        time.time() + (SEARCH_SECONDS if a.dry else min(left, SEARCH_SECONDS)))
+            if isinstance(res, Exception):
+                problems.append(f"open search failed ({str(res)[:120]})")
+            else:
+                problems += res[1]
+                picks = take_picks(res[0], state, {v["guid"] for v in vids})[:max(0, a.max_youtube - len(todo_yt))]
+                for v in picks:
+                    name = _safe(video_title, v["video_id"], "author_name") if v["show"] == UNNAMED else v["show"]
+                    v["show"] = UNNAMED if isinstance(name, Exception) else name
+                log(f"open search: {len(picks)} videos chosen")
+                do_videos(picks)
 
     if a.dry:
         for n in notes + problems:

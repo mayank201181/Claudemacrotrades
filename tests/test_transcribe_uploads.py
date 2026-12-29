@@ -11,6 +11,7 @@ import pytest
 
 PATH = pathlib.Path(__file__).resolve().parents[1] / "scripts/transcribe/transcribe.py"
 NOW = dt.datetime.now(dt.timezone.utc)
+FAR = NOW.timestamp() + 9999
 SINCE = NOW - dt.timedelta(hours=26)
 
 
@@ -173,7 +174,7 @@ def test_the_open_search_keeps_the_best_and_drops_the_rest(op, monkeypatch):
             hit("soon", ago=None), hit("foreign", title="Ничего о ставках"), hit("live", ago="Streamed 2 hours ago")]
     monkeypatch.setattr(op, "http_get", open_web(calls, hits, feed=[("w1", 3), ("w2", 60)]))
     monkeypatch.setattr(op, "chat", scorer({"good": 7, "seen": 7, "live": 8, "w1": 6, "low": 4, "short": 9, "old": 9, "soon": 9}))
-    cands, problems = op.search_youtube(26, ["a headline"], "k", "k")
+    cands, problems = op.search_youtube(26, ["a headline"], "k", "k", FAR)
     assert problems == [] and [v["video_id"] for v in cands] == ["live", "seen", "good", "w1"]
     # the listed search and the two event searches, each by views and by relevance
     assert sum("youtube/search" in u for u in calls) == 6
@@ -193,18 +194,18 @@ def test_the_open_search_says_what_failed(op, monkeypatch):
     monkeypatch.setattr(op.time, "sleep", lambda s: None)
     monkeypatch.setattr(op, "chat", scorer({"w1": 6}))
     monkeypatch.setattr(op, "http_get", open_web([], OSError("HTTP Error 429"), feed=[("w1", 3)]))
-    cands, problems = op.search_youtube(26, [], "k", "k")
+    cands, problems = op.search_youtube(26, [], "k", "k", FAR)
     assert [v["video_id"] for v in cands] == ["w1"] and len(problems) == 1 and "2 of 2 searches failed (HTTP Error 429)" in problems[0]
     calls = []
     monkeypatch.setattr(op, "http_get", open_web(calls, [], left=100, feed=[("w1", 3)]))
-    cands, problems = op.search_youtube(26, ["a headline"], "k", "k")
+    cands, problems = op.search_youtube(26, ["a headline"], "k", "k", FAR)
     assert [v["video_id"] for v in cands] == ["w1"] and "only 100 Supadata credits" in problems[0]
     assert not any("youtube/search" in u for u in calls)
 
     def dead(*a):
         raise OSError("down")
     monkeypatch.setattr(op, "chat", dead)
-    cands, problems = op.search_youtube(26, [], "k", "k")
+    cands, problems = op.search_youtube(26, [], "k", "k", FAR)
     assert cands == [] and "1 of 1 candidates not scored" in problems[-1]
 
 
@@ -236,3 +237,32 @@ def test_a_podcast_left_over_is_taken_by_a_later_run(tr, tmp_path, monkeypatch):
     monkeypatch.setattr(tr, "parse_rss", lambda b: [dict(e) for e in eps])
     found, problems = tr.discover_podcasts(26, {"done": {"read": {}}}, {})
     assert [e["guid"] for e in found] == ["new", "left"] and problems == []
+
+
+def test_a_slow_search_costs_the_followed_channels_nothing(op, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("deepinfra_api_key", "test-key")
+    (tmp_path / "youtube_channels.tsv").write_text("A|UUquiet|Quiet|MKT\n")
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: ([], []))
+    clock, order = [1000.0], []
+    monkeypatch.setattr(op.time, "time", lambda: clock[0])
+    feeds, opened = web([], []), open_web([], [hit("good")])
+
+    def get(url, **k):
+        if "youtube/search" in url:
+            order.append("search")
+            clock[0] += 421
+        return (feeds if "UCquiet" in url else opened)(url, **k)
+    monkeypatch.setattr(op, "http_get", get)
+    monkeypatch.setattr(op, "chat", scorer({"good": 7}))
+    monkeypatch.setattr(op, "supadata_transcript", lambda vid, key: (order.append(vid), ("word " * 200, "en"))[1])
+    assert op.main(["run", "--cap-minutes", "7"]) == 0
+    assert order[0] == "q0" and "good" not in order
+    assert set(json.loads((tmp_path / "state.json").read_text())["done"]) == {"yt:q0"}
+    # past the cap nothing more is started, and the note is the one the feeder reruns on
+    (tmp_path / "state.json").unlink()
+    capsys.readouterr()
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: (clock.__setitem__(0, clock[0] + 500), ([], []))[1])
+    order.clear()
+    assert op.main(["run", "--cap-minutes", "7"]) == 0
+    out = capsys.readouterr().out
+    assert order == [] and "note: time cap reached, 1 videos left" in out and "note: time cap reached, open search left" in out

@@ -30,7 +30,8 @@ first and send only what they lack to Podwise, which stays as the backup.
   digest's own), up to 8 more that a small model writes from the day's headlines (each by views and by relevance, last 24
   hours, three credits a search), and the newest uploads of the 113 busy or mixed channels in `youtube_watch.tsv` give
   about 2,000 candidates a night. DeepSeek V4.1 Flash on DeepInfra scores each title from 0 to 10 (about US$0.02 a night);
-  the best 100 with a score of 5 or more are transcribed, at most 4 a channel, and carry tier `S` in the index. When fewer
+  the best 100 with a score of 5 or more are transcribed after
+  the followed channels, and the search starts nothing after 150 seconds, so a slow night costs them nothing. At most 4 come from one channel, and they carry tier `S` in the index. When fewer
   than 2,000 credits are left in the month the searches are skipped and the index says so. Look-back, 16 Nov to 29 Dec 2026:
   of the videos the Opus digest cited and we lacked, 304 were of followed channels (feeds that overflowed; 296 of them are
   in the provider's lists, the rest mostly live streams) and 190 of others: 103 are on channels followed now, 44 more score 6 or higher.
