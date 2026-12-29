@@ -19,6 +19,7 @@ CARRY = set('JPY BRL MXN ZAR HUF TRY INR'.split())
 MIN_HISTORY = 20
 SPECS = {
     'gamma': {LABEL[t]: (t,) for t in (5, 10, 21, 42, 63)},
+    'vega': {LABEL[t]: (t, 63) for t in (126, 252, 504)},
 }
 
 
@@ -172,10 +173,14 @@ class Panel:
             if not width or not math.isfinite(width):
                 raise ValueError('No complete positive range on IV date')
             return iv, engine.straddle(iv, t) / width, {}
+        if kind == 'vega':
+            return iv, iv / vols[1], {}
         raise KeyError(kind)
 
     def series(self, kind, pair, terms, book, *, required=None):
         keys = self.legs(kind, pair, terms)
+        if 504 in terms:
+            raise ValueError('No 2Y DTCC bucket')
         if not all(book.get(k) for k in keys):
             raise ValueError('Missing IV on a required leg')
         stamps = sorted(set.intersection(*(set(book[k]) for k in keys)))
