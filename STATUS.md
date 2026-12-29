@@ -4390,7 +4390,10 @@ a compliance view). Details in `docs/history.md`.
     (his words 29 Dec 08:06 SGT); Grok, Codex, Neon and Carbon read on Wed 30 and Thu 31 Dec (his words 07:55 SGT). DECIDED (his words
     29 Dec 09:04 SGT): the four go on reading twice, nothing else changes, Neon or Carbon is settled later this week. OPEN
     (his words 09:58 SGT, "we will check how much usage are Grok and Codex using, and then we will decide"): both meters are read before
-    and after the Wed 30 and Thu 31 Dec runs and reported together after Thursday's. Programs: project
+    and after the Wed 30 and Thu 31 Dec runs and reported together after Thursday's. CHANGED (his words 10:13 SGT, "let's move to Neon
+    only for the reading job also ... remove Carbon from the sources also and from the writer also. Tomorrow onwards"): from Wed 30 Dec
+    Grok, Codex and Neon read, each twice; on Tuesday's notes the three hold 97% of the top facts of shows and 98% of the rest, one point
+    less than with Carbon. Neon also checks facts. Programs: project
     files `gemini_race/grok_bot/29dec/compare/`; note `five-readers-tue-29dec2026`.
 158. **What only Opus's YouTube and podcast digests found, and the corrected search (29 Dec 2026 SGT, his asks 09:15 and 09:27 SGT, thread
     "Audit the whole macro desk process").** LIVE from the Wed 30 Dec 04:20 run (PR #1276, Codex clear, five files copied to the running
