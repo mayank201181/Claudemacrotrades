@@ -4406,6 +4406,13 @@ a compliance view). Details in `docs/history.md`.
     Grok, Codex and Neon read, each twice; on Tuesday's notes the three hold 97% of the top facts of shows and 98% of the rest, one point
     less than with Carbon. Neon also checks facts. Programs: project
     files `gemini_race/grok_bot/29dec/compare/`; note `five-readers-tue-29dec2026`.
+    CARBON HIDDEN since 29 Dec, 10:37 SGT (his words 10:32 SGT: "the carbon part of the subtabs we can hide in the sources and also in
+    the news tab"; PR #1290): News has five buttons (Opus 5.6, Grok, Codex, Neon, Antigravity); YouTube, Podcast and Substack have four
+    readers (Antigravity, Grok, Codex, Neon) beside the digests; search leaves Carbon out. Nothing deleted; how to bring it back stands in
+    `site/app.js`. WRITERS of 29 Dec: five pages from one package (closed 08:16), 106 wrong or old sentences corrected after Neon's
+    check. Wed 30 and Thu 31 Dec: four writers (Opus 5.6 by Duet, Codex, Grok, Neon), sources checked by Neon before they write, pages after;
+    the Opus mail then carries the whole page with its tweet charts (his tap 09:59 SGT). Steps: project files
+    `gemini_race/six_writers/WEDNESDAY.md`. Still open: Antigravity's page and check of 29 Dec, and his choice of writer.
 158. **What only Opus's YouTube and podcast digests found, and the corrected search (29 Dec 2026 SGT, his asks 09:15 and 09:27 SGT, thread
     "Audit the whole macro desk process").** LIVE from the Wed 30 Dec 04:20 run (PR #1276, Codex clear, five files copied to the running
     folder 29 Dec about 09:55 SGT; the three old ones in `transcribe/work/before_29dec/`). 509 channels instead of 400, 113 busy ones whose
