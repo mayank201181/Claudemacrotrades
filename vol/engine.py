@@ -267,6 +267,11 @@ def _percentiles(value,dates,obs,cut,intervals=None):
     return out
 
 
+def straddle(iv, t):
+    """ATM premium in percent of spot, for scalar and vector IVs in vol points."""
+    return iv*math.sqrt(t/252)*math.sqrt(2/math.pi)
+
+
 def _ratios(o,book,t,publication_lag=0):
     ent,ie=_match(book,o["start"]);at,endix=_match(book,o["end"],publication_lag)
     with np.errstate(invalid="ignore",divide="ignore"):
@@ -274,7 +279,7 @@ def _ratios(o,book,t,publication_lag=0):
         # Ratio (PM definition, 3 Dec 2026): cost of an ATM straddle priced at the IV known at the window end,
         # sigma*sqrt(T/252)*sqrt(2/pi) in %, divided by the range the instrument travelled over those same T days.
         # Low = gamma cheap versus recently delivered travel; high = expensive.
-        rat=np.where(o["range"]>0,at*math.sqrt(t/252)*math.sqrt(2/math.pi)/o["range"],np.nan)
+        rat=np.where(o["range"]>0,straddle(at, t)/o["range"],np.nan)
     return ent,ie,ivrv,rat
 
 
@@ -298,8 +303,8 @@ def _snapshot(o,history,book,t,cut,asof,threshold,known_on,*,samples=None):
              entry_iv_date=iso(qd[ix[-1]]) if len(ix) and ix[-1]>=0 else None,
              ratio=num(ratio[-1]) if len(ratio) else None)
     # Current Ratio prices the straddle at today's IV (the same quote the IV column shows).
-    straddle=current*math.sqrt(t/252)*math.sqrt(2/math.pi) if current is not None and np.isfinite(current) else np.nan
-    ratio_cur=(straddle/o["range"][-1] if len(o["range"]) and o["range"][-1]>0 and np.isfinite(straddle) else np.nan)
+    premium=straddle(current, t) if current is not None and np.isfinite(current) else np.nan
+    ratio_cur=(premium/o["range"][-1] if len(o["range"]) and o["range"][-1]>0 and np.isfinite(premium) else np.nan)
     x["ratio"]=num(ratio_cur)
     x["iv_rv"]=safe_div(current,o["classic_rv"][-1]) if len(o["classic_rv"]) else None
     x["entry_iv_rv"]=safe_div(ent[-1],o["classic_rv"][-1]) if len(ent) else None
