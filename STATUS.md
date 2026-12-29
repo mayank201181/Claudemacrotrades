@@ -4134,7 +4134,8 @@ a compliance view). Details in `docs/history.md`.
     does the same for tabs that redraw themselves, and for a reload of the same visit. Closing the page forgets the place.
     Test: `tests/place_browser.cjs` (Chromium at phone and desktop size; not tried on a real iPhone).
 146. **Look-back score of the themes pages (26 Dec 2026 SGT; owner's ask 16:49 SGT, thread "Score daily themes against market
-    moves").** Each big move (2 normal days or more in Movers) is marked against that morning's Hybrid, Carbon and Opus pages:
+    moves").** Each big move (2 normal days or more in Movers) is marked against that morning's pages (from Mon
+    28 Dec Opus 5.6, Codex, Grok and Neon; Hybrid ended 28 Dec and Carbon 29 Dec, so neither is scored any more):
     brought out (first 30 entries), buried, never found though public, or truly new; how much of the move came after the page;
     and how often the pages' own pointers led nowhere, beside chance. Scoring and reporting only: any page, search or prompt
     change goes to him first, with the evidence. Method, code and scores in project files `lookback/` (nothing here: public repo).
