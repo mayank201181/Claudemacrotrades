@@ -1,27 +1,29 @@
-# D15b coverage
+# D15b coverage · 29 December 2026
 
-Selected from twelve topics with many splits. [Frozen rules and inference](rules/inference.md) · [Replay](code/README.md)
+Three findings selected from twelve topics with many splits each. **15 tests done, six partial, none unattempted.** Each row covers one numbered test in the [brief](../../astra_tasks/D15b_confirm_2026-12-29.md). A completed test can fail its statistical threshold. Partial means a requested history, mark or path is incomplete.
+
+[Verdicts](verdicts.md) · [Frozen inference](rules/inference.md) · [Code and audit order](code/README.md)
 
 | Item | Test | Status | Evidence or limitation |
 |---|---|---|---|
-| 1 | 1. Prior evidence | done | Four linked abstracts on nontrading time, VIX or option returns. None claims a year-end VX result. |
-| 1 | 2. D15 replay | done | 36 exact dates and changes plus original 4,190/8,859 denominator reproduced. FRED mirror 36 pairs and Cboe mirror 35. |
-| 1 | 2. January and February settlements | done | 22 fixed-delivery pairs each from 2004 through 2025. Zero roll. Four unavailable 2004–05 non-case contract files restrict ordinary samples. |
-| 1 | 2. Opening premium versus other dates | done | Paired within year, same rank, remaining tenor within three days. 35–56 comparators for each event. |
-| 1 | 2. VIXY and VXX | done | Adjusted returns for 15 and eight years. VXX Series B. Daily product roll is embedded and cannot be isolated. |
-| 1 | 2. One-month S&P proxy | done | Long variance estimate from realised and remaining implied variance, flat term structure. No direct straddle quotes claimed. |
-| 1 | 2. VXO before 1990 | done | Four annual windows in 1986–89. Older OEX methodology kept separate. |
-| 1 | 2. VXN, RVX and MOVE | done | 25, 17 and 36 pairs respectively. Cboe RVX via a dated archive. MOVE reuses D15. |
-| 1 | 2. VSTOXX and VDAX | partial | Exact local endpoints in five and four years. No substitution for local closures. Secondary archives with shorter histories. |
-| 1 | 2. Nikkei VI | partial | Official rolling file starts in 2023. One complete pair on the same dates. |
-| 1 | 2. Calendar arithmetic | done | Rebuilt the open-session and weekday composition of both 30-day windows. Split December and January counts. Model omits half-day weights and option interpolation. |
-| 1 | 2. S&P return and realised volatility | done | Price return and annualised uncentred log-return RV on all 36 windows. |
-| 1 | 3. Raw chance | done | 200,000 single-window draws by year for each series, checked against exact non-identical Bernoulli tails. |
-| 1 | 3. Topic search | done | 200,000 new draws across 115 specifications plus conservative attainable probability bound over 4,909 other D15 rows. |
-| 1 | 3. Joint FDR | not done | At the first commit, the primary q is bounded by 7.33% and 22.00%. Awaiting both payroll tests. |
-| 1 | 4. Matched controls | done | Range position and preceding fall, plus maturity for VX. Five controls per matched case. 2024 unmatched for all three. |
-| 1 | 5. Fragility | done | All specified starts, eras, exclusions, VIX under 16 and policy flags. Events cover recorded Fed meetings or minutes and note or bond auctions. |
-| 1 | 6. Future paths and cost | done | All 44 post-launch paths include daily extremes and 0.10 point round trip. The unusual 31 Dec 2008 low is retained and flagged. |
-| 1 | 7. VIX at the close and most recent mark | done | 15.43 at 16:15:01 New York on 28 December. Window remains open. |
-| 1 | 7. Futures close and latest | partial | Archived 28 Dec 16:00 New York five-minute bar labels. Official CFE files end 24 Dec. No newer firm quote verified. |
-| 1 | 7. Historical 28 December premia | done | 16 exact trading dates since launch. Six closed dates blank. |
+| 1 · VIX | 1. Prior research | done | Four linked studies of nontrading time, VIX and option returns. None establishes the December return on VX. |
+| 1 · VIX | 2. Fresh evidence and tradable exposure | partial | Reproduced [36 index windows](vix/cases.csv) and 4,190/8,859. Both [fixed deliveries](vix/basis.csv) cover all 22 years since launch. Four missing 2004–05 contract files limit ordinary comparisons. [Aligned series](vix/cross_asset_summary.csv) include the six equity volatility indices, MOVE, VIXY, VXX, S&P returns, realised volatility and a one-month variance proxy. Exact dates give just five VSTOXX, four VDAX and one Nikkei VI pair. The [30-day calculation](vix/aligned.csv) separates weekday and holiday effects. |
+| 1 · VIX | 3. Chance and search | done | [200,000 draws per run](vix/chance.csv), one window per year. Exact tails, 115 calendar specifications and a conservative bound on 4,909 other comparisons. Index search bound 7.333%, [joint q](joint_chance.csv) 22.00%. |
+| 1 · VIX | 4. Matched controls | done | [Five controls per matched year](vix/matches.csv) at least as low in range and with a five-session return no higher. Tenor also matched for VX. Only 2024 unmatched. |
+| 1 · VIX | 5. Fragility | done | [All requested cuts](vix/fragility.csv) for index and both contracts. Fed meetings or minutes and Treasury note or bond auctions identify event years. |
+| 1 · VIX | 6. Costed path | done | [44 fixed-delivery paths](vix/paths.csv), zero roll, 0.10 VX point per round trip. Daily high/low and settlement on all three sessions. Daily bars can extend past the settlement clock. The 2008 low is flagged. No future existed in the other 14 years. |
+| 1 · VIX | 7. Current and historical premia | partial | [28 December settlements and latest marks](vix/close_28.csv) are timed. The CFE daily settlement mirror matches 323 earlier observations. [Direct histories](vix/settlement_check.csv) still end on 24 December and no newer overnight quote was verified. [16 earlier 28 December dates](vix/dec28.csv), six closed. The 2026 window is open. |
+| 2 · USDJPY | 1. Prior research | done | Four linked studies of macro surprises and FX. None establishes the exact 09:30–17:00 reversal. |
+| 2 · USDJPY | 2. Fresh evidence and execution | partial | Reproduced [239 payrolls](yen/payrolls.csv). [Earlier sample](yen/historical.csv) has 79/83 usable dated survey releases plus 10/25 proxy dates. The 1997–98 files are daily only. No 1997 consensus located. Early closes can precede 17:00. [Other releases](yen/other_releases.csv) have both legs for 235/237 CPI and 240/240 ISM. All [717 yen pair-dates](yen/crosses.csv), the beat mirror and [43 delayed entries](yen/execution.csv) checked. |
+| 2 · USDJPY | 3. Chance and search | done | [20,000 draws](payroll_chance.csv) over 107 first-hour falls, raw 0.995%, exact 1.064%. A further 20,000 across [95,769 distinct comparisons](payroll_search.csv) gave 100%, [joint q](joint_chance.csv) 100%. |
+| 2 · USDJPY | 4. Matched controls | done | [38/43 matched](yen/matches.csv) within 25 price bp, same prior FOMC action and 200-day trend. 25 distinct controls. Five unmatched cases retained. |
+| 2 · USDJPY | 5. Fragility | done | [25k, 75k and 100k thresholds](yen/fragility.csv), both start years, exclusion of 2021–24, lower and higher unemployment surprises, previous decision and three hiking cycles with and without pauses. |
+| 2 · USDJPY | 6. Costed path | partial | [All 43 cases](yen/payrolls.csv) have both entry clocks, observed extrema and net P&L after one pip. Only 12 delayed paths have all 445 minute bars. Missing counts reach 130. Same-day spot, no roll or year crossing. |
+| 2 · USDJPY | 7. Release and current levels | done | [28 December 17:00 New York](yen/today.csv) and inclusive 50- and 200-session means. The 26 December survey implies ≤+20k on 8 January at 21:30 Singapore if the forecast holds. |
+| 3 · Gold | 1. Prior research | done | Four linked studies, including one on payroll misses. None uses both the exact cutoff and the close-to-close horizon. |
+| 3 · Gold | 2. Fresh evidence, contract and drift | partial | Reproduced [216/239 windows](gold/payrolls.csv). [Earlier survey](gold/earlier_payrolls.csv) has 83 medians from February 2000, with 76 usable paths. The 25 earlier proxies are separate. No suitable 1985–97 survey located. [Fixed GC](gold/delivery_audit.csv) confirms 142 paths on the filed cycle, but the archive does not certify each official settlement. Archive ends in March 2024. Roll, silver, miners, [CPI](gold/cpi.csv), the beat mirror and [annual drift](gold/annual_drift.csv) are reported separately. |
+| 3 · Gold | 3. Chance and search | done | [20,000 draws](payroll_chance.csv) over 216 eligible payrolls, raw 0.320%, exact 0.315%. All 20,000 [repeated searches](payroll_search.csv) found a comparison at least that unusual. [Joint q](joint_chance.csv) 100%. |
+| 3 · Gold | 4. Matched controls | done | [44/50 matched](gold/matches.csv), same prior FOMC action and 200-day trend within a 50 bp move gap. 30 controls, three release-day fallbacks. Three missing trends and three outside support. |
+| 3 · Gold | 5. Fragility | done | [All three alternate cutoffs](gold/summary.csv), periods, unemployment surprises and three hiking cycles separately with and without intervening holds. |
+| 3 · Gold | 6. Costed path | partial | [All 50 cases](gold/payrolls.csv) include signed bounds net of 2 price bp. Forty-five have observed spot minutes. Four daily proxies and a changed five-minute tape have close-only bounds. GLD highs and lows on all 54 eligible misses. No event crossed year-end. Fixed deliveries have zero roll. |
+| 3 · Gold | 7. Release and current levels | done | [28 December 13:30 New York](gold/current.csv) five-minute GC bar fills a blank generic daily observation and matches the February daily close. Complete 50- and 200-session means. The same +70k indication implies ≤+20k on 8 January at 21:30 Singapore. |

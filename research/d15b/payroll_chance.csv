@@ -1,0 +1,3 @@
+item,n,hits,ordinary_n,ordinary_hits,eligible_n,eligible_hits,draws,raw_p,raw_exact,search_tests,distinct_tests,search_p
+yen,43,26,48,17,107,49,20000,0.009949502524873756,0.010637582891325024,103171,95769,1.0
+gold,50,37,103,49,216,122,20000,0.0031998400079996,0.0031527410026312127,103171,95769,1.0

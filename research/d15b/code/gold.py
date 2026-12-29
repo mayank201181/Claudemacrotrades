@@ -42,7 +42,9 @@ def early_events():
     fml = pd.read_csv(CACHE / 'fml.csv', usecols=['releasedate_nfp','actual_nfp','forecast_nfp'])
     fml['date'] = pd.to_datetime(fml.releasedate_nfp, format='%d.%m.%Y', errors='coerce')
     fml = fml.dropna(subset=['date']).set_index('date').sort_index().loc['1998-01':'2000-01']
-    assert fml.index.is_unique
+    # Pandas can cache the unsliced archive's non-uniqueness on this date slice.
+    assert not fml.index.duplicated().any()
+    assert not fml.index.hasnans and len(set(fml.index)) == len(fml)
     early = []
     for label,frame,actual,forecast in [('proxy',fml,'actual_nfp','forecast_nfp'),
                                         ('median',bn,'ACTUAL_RELEASE','BN_SURVEY_MEDIAN')]:
@@ -442,9 +444,16 @@ def current(generic, nyse):
     five = yahoo('GC5m',5)
     cutoff_bar = CUTOFF + pd.Timedelta('13h30min')
     row['session_end_bar_ny'] = str(cutoff_bar) if cutoff_bar in five.index else ''
-    row['daily_vs_1330_bp'] = relative(price.iloc[-1],five.close.get(cutoff_bar,np.nan))
-    row['volume_positive'] = bool(generic.volume.get(CUTOFF,0)>0)
-    assert row['volume_positive'] or row['session_end_bar_ny']
+    # Compare the unpatched daily observation with the bar, never the bar with itself.
+    dated = yahoo('GCG27.CMX').reindex([CUTOFF]).iloc[0]
+    bar = five.close.get(cutoff_bar,np.nan)
+    row['generic_daily_close'] = generic.close.get(CUTOFF,np.nan)
+    row['daily_vs_1330_bp'] = relative(row['generic_daily_close'],bar)
+    row['bar_volume'] = five.volume.get(cutoff_bar,np.nan)
+    row['GCG27_daily_close'] = dated.close
+    row['GCG27_daily_volume'] = dated.volume
+    row['GCG27_vs_1330_bp'] = relative(dated.close,bar)
+    assert pd.notna(row['generic_daily_close']) or (row['bar_volume']>0 and pd.notna(bar))
     for n in [50,200]:
         m = price.iloc[-n:].mean()
         row[f'mean{n}'] = m

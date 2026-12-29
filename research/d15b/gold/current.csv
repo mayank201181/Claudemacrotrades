@@ -1,0 +1,2 @@
+date,symbol,close,session_end_bar_ny,generic_daily_close,daily_vs_1330_bp,bar_volume,GCG27_daily_close,GCG27_daily_volume,GCG27_vs_1330_bp,mean50,gap50_pct,d15_gap50_pct,mean200,gap200_pct,d15_gap200_pct,release_sgt,survey_k,miss_boundary_k
+2026-12-28,GC=F 13:30 M5,3603.100098,2026-12-28 13:30:00,,,1228.000000,3603.100098,65155.000000,0.000000,3838.498003,-6.132553,-6.140200,4273.051995,-15.678534,-15.685500,2027-01-08T21:30:00+08:00,70.000000,20.000000
