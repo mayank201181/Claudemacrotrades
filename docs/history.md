@@ -4,6 +4,15 @@ Dated narrative moved out of `STATUS.md` on 10 Nov 2026 so that the hand-over fi
 rewritten: part 1 is `STATUS.md` exactly as it stood on `main` at commit daadf5d (5 Nov 2026); part 2 lists the
 STATUS entries that sat in pull requests which were never merged. New dated entries go at the top of part 0.
 
+## 29 Dec 2026: a search result opens at its line and stays there
+
+Owner's ask, 09:57 SGT. The jump existed since 25 Dec but moved once, before the X posts and price charts higher up had
+loaded; they then pushed the line down, on an iPhone by up to a screen or more (Safari does not hold the place itself).
+Replayed with the real pages of 28 and 29 Dec: 3 of 12 results ended off the screen or on the wrong stretch before, none
+after (39 results, phone and desktop width). Now `settle` in `site/search.js` holds the line until his first touch (at
+most 20 seconds), marks the words, opens a long block at the word and unfolds Sources when the word is in there. Among
+lines that start alike it takes the one with the same text and heading. Not tried on a real iPhone.
+
 ## STATUS 'Last updated' trail, moved here 9 Dec 2026
 
 The run-on "Last updated" paragraph that sat at the top of `STATUS.md`, from its 7 Dec 2026 entry back, as it stood on 9 Dec 2026. Text unchanged.
