@@ -118,7 +118,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [62](docs/status/62.md) · 29 Dec · Trend shows 23 Dec because of USDINR alone (no late quote on Yahoo). Clears with the next full session. Bank Indonesia, India trade and IMF port calls still open.
 - [136](docs/status/136.md) · 30 Dec · Check first Neon fact pass on notes and finished pages. Decide how to automate overnight starts.
 - [153](docs/status/153.md) · 30 Dec · Inspect the first full Opus email with embedded post charts.
-- [140](docs/status/140.md) · 30 Dec 09:00 · First morning run of Antigravity's check of the four finished News pages.
+- [140](docs/status/140.md) · 30 Dec 09:00 · First morning run of Antigravity's 50 web searches on their own (06:40) and of its check of the four finished News pages.
 - [157](docs/status/157.md) · 30 Dec · Verify the three-reader, four-writer handoff. Antigravity page and check of 29 Dec are done.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 30–31 Dec · Run four Codex rounds with Mac awake and app open. Log Grok and Codex meters before and after both days, report together Thursday.
