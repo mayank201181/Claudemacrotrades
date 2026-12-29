@@ -54,7 +54,7 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LI
   // Grok's and Codex's lists have a button each, with what they noted under every show; a podcast list stays off YouTube.
   const g = load('https://desk.test/', { lists: ['youtube', 'youtube_grok', 'youtube_codex', 'youtube_neon', 'youtube_carbon', 'podcast_grok', 'youtube_other'].map((family) => ({ d: '2026-12-25', family, built_at: LIST.built_at })) });
   await until(() => /digest of 2026-12-25/.test(g.body()), 'with three lists');
-  assert.deepEqual(g.names(), ['Gemini', 'Opus 5.6', 'Antigravity', 'Grok', 'Codex', 'Carbon', 'Neon']);
+  assert.deepEqual(g.names(), ['Gemini', 'Opus 5.6', 'Antigravity', 'Grok', 'Codex', 'Neon'], 'Carbon is hidden since 29 Dec');
   g.$('#sourceSeg [data-src="grok"]').click();
   await until(() => /Grok line/.test(g.body()), "Grok's list");
   assert.match(g.body(), /2 noted[\s\S]*Fact <i>one<\/i>[\s\S]*View two/); assert.match(g.$('#feedMeta').textContent, /Viewing Grok · 2026-12-25 · on the dashboard since/);
