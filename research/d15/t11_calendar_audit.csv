@@ -1,0 +1,81 @@
+asset,rule,n_days,status,months,januaries
+Brent,US,1,eligible,459,36
+Brent,US,1,no local session on signal date,16,3
+Brent,US,1,no prior history,149,13
+Brent,US,5,eligible,471,38
+Brent,US,5,no local session on signal date,3,0
+Brent,US,5,no prior history,149,13
+Brent,US,5,unknown signal mark,1,1
+Brent,local,1,eligible,475,39
+Brent,local,1,no prior history,149,13
+Brent,local,5,eligible,474,38
+Brent,local,5,no prior history,149,13
+Brent,local,5,unknown signal mark,1,1
+DXY,US,1,eligible,623,51
+DXY,US,1,unknown signal mark,1,1
+DXY,US,5,eligible,617,51
+DXY,US,5,unknown signal mark,7,1
+DXY,local,1,eligible,623,51
+DXY,local,1,unknown signal mark,1,1
+DXY,local,5,eligible,617,51
+DXY,local,5,unknown signal mark,7,1
+Gold,US,1,eligible,549,42
+Gold,US,1,no local session on signal date,26,5
+Gold,US,1,no prior history,49,5
+Gold,US,5,eligible,565,47
+Gold,US,5,no local session on signal date,10,0
+Gold,US,5,no prior history,49,5
+Gold,local,1,eligible,575,47
+Gold,local,1,no prior history,49,5
+Gold,local,5,eligible,575,47
+Gold,local,5,no prior history,49,5
+HSCEI,US,1,eligible,312,33
+HSCEI,US,1,no local session on signal date,88,0
+HSCEI,US,1,no prior history,223,19
+HSCEI,US,1,unknown signal mark,1,0
+HSCEI,US,5,eligible,383,33
+HSCEI,US,5,no local session on signal date,17,0
+HSCEI,US,5,no prior history,223,19
+HSCEI,US,5,unknown signal mark,1,0
+HSCEI,local,1,eligible,400,33
+HSCEI,local,1,no prior history,223,19
+HSCEI,local,1,unknown signal mark,1,0
+HSCEI,local,5,eligible,399,33
+HSCEI,local,5,no prior history,223,19
+HSCEI,local,5,unknown signal mark,2,0
+KOSPI,US,1,eligible,316,27
+KOSPI,US,1,no local session on signal date,63,4
+KOSPI,US,1,no prior history,245,21
+KOSPI,US,5,eligible,357,29
+KOSPI,US,5,no local session on signal date,19,0
+KOSPI,US,5,no prior history,245,21
+KOSPI,US,5,unknown signal mark,3,2
+KOSPI,local,1,eligible,377,29
+KOSPI,local,1,no prior history,245,21
+KOSPI,local,1,unknown signal mark,2,2
+KOSPI,local,5,eligible,376,29
+KOSPI,local,5,no prior history,245,21
+KOSPI,local,5,unknown signal mark,3,2
+NKY,US,1,eligible,562,7
+NKY,US,1,no local session on signal date,62,45
+NKY,US,5,eligible,608,45
+NKY,US,5,no local session on signal date,14,7
+NKY,US,5,unknown signal mark,2,0
+NKY,local,1,eligible,623,52
+NKY,local,1,unknown signal mark,1,0
+NKY,local,5,eligible,618,49
+NKY,local,5,unknown signal mark,6,3
+SPX,US,1,eligible,624,52
+SPX,US,5,eligible,624,52
+SPX,local,1,eligible,624,52
+SPX,local,5,eligible,624,52
+USDJPY,US,1,eligible,624,52
+USDJPY,US,5,eligible,623,52
+USDJPY,US,5,no local session on signal date,1,0
+USDJPY,local,1,eligible,624,52
+USDJPY,local,5,eligible,624,52
+UST10,US,1,eligible,624,52
+UST10,US,5,eligible,623,52
+UST10,US,5,no local session on signal date,1,0
+UST10,local,1,eligible,624,52
+UST10,local,5,eligible,624,52

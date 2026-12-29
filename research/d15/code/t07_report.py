@@ -9,10 +9,16 @@ from t07_scan import GROUPS
 
 X = pd.read_csv(D/'t07_months.csv',parse_dates=['date','meeting','end5','end20'])
 Q = pd.read_csv(D/'t07_comparison.csv').set_index(['group','horizon'])
-P = pd.read_csv(D/'t07_policy.csv').set_index(['group','sample'])
+P = pd.read_csv(D/'t07_policy_reviewed.csv').set_index(['group','sample'])
 N = pd.read_csv(D/'t07_nearest.csv')
 S = pd.read_csv(D/'t07_path_test.csv')
-E = X[X.year_end & X.qualifies.eq('yes') & ~X.live]
+R = pd.read_csv(D/'t07_policy_check.csv',parse_dates=['date','checked_date'])
+E = X[X.year_end & X.qualifies.eq('yes') & ~X.live].merge(
+    R[['code','date','checked_direction','checked_date']],on=['code','date'],validate='1:1')
+E['direction'], E['meeting'] = E.checked_direction, E.checked_date
+labels = {(r.code, r.date.strftime('%Y-%m-%d')):r.direction for r in E.itertuples()}
+N['direction'] = [labels.get((r.code,r.date),r.direction) for r in N.itertuples()]
+assert E.direction.ne("unknown").sum()==14
 C = X[X.live]
 assert len(E)==21 and E.next20.count()==19
 assert Q.at[('All','next5'),'up']==15 and Q.at[('All','next20'),'up']==15
@@ -163,7 +169,9 @@ Raise / hold / cut / unknown, in numbers of anchors. Shares across countries can
 |---|---|---|---|---|
 {action()}
 
-Use [published decision dates and directions](market_meetings.csv) from C47, Copom minutes, Banxico releases and CBRT summaries. Where the rate direction uses BIS effective data it refers to the tracked policy instrument around the meeting. Other corridor rates or liquidity tools can move separately. For example, the 21 Jan 2014 Turkish meeting is a hold on that definition, before a separate 28 Jan hike. Require a prior meeting and no more than 90 days between dates (110 for Taiwan). Exclude Turkish intervals ending Sep 2008, Jun 2015, Apr 2016 or Nov 2021 because those stretches skip meetings. The [calendar audit](market_meeting_audit.csv) gives sources' years and gaps. Taiwan lacks the direction series and Vietnam has no verified calendar.
+Use [published decision dates and directions](market_meetings.csv) from C47, Copom minutes, Banxico releases and CBRT summaries. Where the rate direction uses BIS effective data it refers to the tracked policy instrument around the meeting. Other corridor rates or liquidity tools can move separately. For example, the 21 Jan 2014 Turkish meeting is a hold on that definition, before a separate 28 Jan hike. Require a prior meeting and no more than 90 days between dates (110 for Taiwan). Exclude Turkish intervals ending Sep 2008, Jun 2015, Apr 2016 or Nov 2021 because those stretches skip meetings. The [calendar audit](market_meeting_audit.csv) gives sources' years and gaps. The core file has dates only for Taiwan. Vietnam has no verified calendar.
+
+**Decision cross-check.** The [original table](t07_policy.csv) captured directions for 10 of the 21 frozen December anchors. [Independent records](t07_policy_check.csv) supply four additional outcomes without changing any FX date, test or return. The [table above](t07_policy_reviewed.csv) applies the checks to all classified anchors. For Taiwan, the Investing calendar matches the C47 date and prior published rate on 26 Mar 2015, 1.875% unchanged. For Brazil, consecutive minutes 31–32 and the BIS print confirm 29% to 25% on 18 Jan 1999, an earlier policy regime. For Turkey, adjacent one-week repo decisions and the following BIS prints agree on two cuts, to 45% on 23 Jan 2025 and 37% on 22 Jan 2026. The 2023 supplementary calendar was unavailable. [Sources and exact record numbers](code/t07_policy_check.py).
 
 **When the next decision is unknown**, these BIS effective-rate observations supply context only. We show the first changed observed rate within 60 days after the anchor, or the final observation in that period if unchanged. Meeting dates cannot be inferred from this. No reliable rate series spans the remaining unknown cases.
 
@@ -205,7 +213,7 @@ BIS reference dates with at least four of seven major series published, weekdays
 
 ## Sources wanted
 
-Domestic PHP record log including exact rounding and fixing time, early Asian and Latin American fixes, a continuous VND series, missing older decision records, Taiwan rate directions, Vietnam policy notices and complete recent Turkey meeting coverage. Rebuild the shared market and meeting datasets, then run t07_freeze.py, t07_scan.py, t07_paths.py and t07_report.py in order.
+Domestic PHP record log including exact rounding and fixing time, early Asian and Latin American fixes, a continuous VND series, missing older decision records, remaining Taiwan rate directions, Vietnam policy notices and late 2026 Turkey decisions. Rebuild the shared market and meeting datasets, then run t07_freeze.py, t07_scan.py, t07_paths.py, t07_policy_check.py and t07_report.py in order.
 """
     (D/'t07_tables.md').write_text(text)
 
@@ -225,7 +233,7 @@ At least 15 fresh 252-session USD highs over 12 calendar months and a finish wit
 
 **THIN.** In PHP (Dec 2003, 2016) and IDR (Dec 2013), USD was lower at 5 then above the start at 20 in 3/3 versus 13/64 elsewhere. Rough chance 0.84% under independent draws. The subset is retrospective. IDR cleared the start by just 0.04% and missed on an alternate clock. Both USD pairs are up over 5 and 21 sessions now, unlike any of those three cases.
 
-Across all pairs after a positive USD week the session-20 count was 12/14 versus 166/233. After a flat or down week it was 3/5 versus 43/78. Next meetings gave two hikes, seven holds, one cut and 11 unknown. [Thinner reporting-date liquidity](https://www.bis.org/review/r151229g.htm) might unwind early in January. The link to these reversals is uncertain.
+Across all pairs after a positive USD week the session-20 count was 12/14 versus 166/233. After a flat or down week it was 3/5 versus 43/78. Next meetings gave two hikes, eight holds, four cuts and seven unknown, vs 68, 92, 29 and 152 on other qualifying dates. [Thinner reporting-date liquidity](https://www.bis.org/review/r151229g.htm) might unwind early in January. The link to these reversals is uncertain.
 
 [All 11 currencies, every year, policy outcomes, clock checks, splits and neighbours](t07_tables.md)
 
@@ -245,7 +253,7 @@ Across all pairs after a positive USD week the session-20 count was 12/14 versus
         ('All eleven pairs individually','done','Each reported separately including MYR and THB zero qualifying years in classified sample.'),
         ('First 5 and 20 January sessions','done','21 day-five and 19 day-twenty paths. Jan 1999 had 19 dates. Extra 1 Feb outcomes separately.'),
         ('Same screen at other month-ends and all-date bases','done','Identical state and horizon, counts, medians and chance in t07_comparison.csv.'),
-        ('Next central bank meeting','partial','10/21 decision directions. Calendar gaps, Taiwan direction and Vietnam unavailable. Effective rate context apart.'),
+        ('Next central bank meeting','partial','14/21 directions after [checking](t07_policy_check.csv) the original 10/21. Several early meetings and Vietnam unavailable. Effective rate context apart.'),
         ('Prior state split','done','t07_splits.csv reports counts by country and horizon, with TFF BRL and MXN where covered.'),
         ('Five nearest settings','done','Five earlier qualifying Decembers and five same-country non-December controls per current pair.'),
         ('Seasonal mechanism','done','Sato 7 Dec 2015 on regulation and year-end liquidity, causal link uncertain.'),

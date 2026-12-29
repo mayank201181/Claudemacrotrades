@@ -85,9 +85,9 @@ From the dated last fix to sessions 5 and 20 **in January**. Two Feb figures app
 | INR 2024-12-31 | 25 / 0.00 | 08 Jan · +0.34 | +1.12 | 2025-02-07 cut |
 | KRW 1996-12-31 | 24 / -0.18 | 08 Jan · -0.12 | +2.30 |  unknown |
 | KRW 2024-12-31 | 20 / 0.00 | 08 Jan · -0.89 | -1.90 | 2025-01-16 hold |
-| TWD 2014-12-31 | 27 / -0.42 | 08 Jan · +1.07 | -0.36 | 2015-03-26 unknown |
+| TWD 2014-12-31 | 27 / -0.42 | 08 Jan · +1.07 | -0.36 | 2015-03-26 hold |
 | VND 2018-12-31 | 25 / -0.69 | 08 Jan · +0.15 | +0.15 |  unknown |
-| BRL 1998-12-31 | 113 / -0.04 | 08 Jan · +0.08 | — · +63.01 on 1 Feb |  unknown |
+| BRL 1998-12-31 | 113 / -0.04 | 08 Jan · +0.08 | — · +63.01 on 1 Feb | 1999-01-18 cut |
 | MXN 2015-12-31 | 30 / -0.21 | 08 Jan · +2.40 | +5.45 | 2016-02-04 hold |
 | TRY 1997-12-31 | 174 / 0.00 | 08 Jan · +2.33 | +4.61 |  unknown |
 | TRY 1998-12-31 | 143 / -0.04 | 08 Jan · +1.73 | — · +6.80 on 1 Feb |  unknown |
@@ -96,8 +96,8 @@ From the dated last fix to sessions 5 and 20 **in January**. Two Feb figures app
 | TRY 2016-12-30 | 21 / -0.85 | 06 Jan · +2.86 | +10.25 | 2017-01-24 hold |
 | TRY 2022-12-30 | 74 / -0.00 | 06 Jan · +0.27 | +0.49 | 2023-01-19 hold |
 | TRY 2023-12-29 | 186 / 0.00 | 08 Jan · +1.16 | +2.72 | 2024-01-25 raise |
-| TRY 2024-12-31 | 123 / 0.00 | 08 Jan · +0.06 | +1.17 |  unknown |
-| TRY 2025-12-31 | 162 / 0.00 | 08 Jan · +0.19 | +1.07 |  unknown |
+| TRY 2024-12-31 | 123 / 0.00 | 08 Jan · +0.06 | +1.17 | 2025-01-23 cut |
+| TRY 2025-12-31 | 162 / 0.00 | 08 Jan · +0.19 | +1.07 | 2026-01-22 cut |
 
 ## Next decision
 
@@ -105,21 +105,23 @@ Raise / hold / cut / unknown, in numbers of anchors. Shares across countries can
 
 |Group|Qualifying Dec|Qualifying other|All Dec|All other|
 |---|---|---|---|---|
-| All | 2 / 7 / 1 / 11 | 63 / 81 / 20 / 177 | 21 / 95 / 29 / 156 | 279 / 1042 / 325 / 1750 |
-| ex TRY | 1 / 4 / 1 / 6 | 53 / 68 / 13 / 115 | 20 / 85 / 26 / 141 | 263 / 940 / 300 / 1571 |
+| All | 2 / 8 / 4 / 7 | 68 / 92 / 29 / 152 | 22 / 102 / 34 / 143 | 288 / 1146 / 347 / 1615 |
+| ex TRY | 1 / 5 / 2 / 4 | 57 / 70 / 13 / 109 | 21 / 92 / 29 / 130 | 271 / 1035 / 313 / 1455 |
 | PHP | 0 / 1 / 0 / 1 | 18 / 17 / 3 / 6 | 1 / 11 / 2 / 11 | 32 / 100 / 32 / 122 |
 | IDR | 0 / 1 / 0 / 0 | 10 / 12 / 0 / 3 | 1 / 11 / 2 / 13 | 20 / 116 / 24 / 138 |
 | INR | 1 / 0 / 1 / 1 | 6 / 14 / 5 / 26 | 2 / 8 / 4 / 17 | 20 / 109 / 33 / 190 |
 | KRW | 0 / 1 / 0 / 1 | 4 / 4 / 1 / 17 | 2 / 13 / 0 / 16 | 21 / 134 / 19 / 174 |
-| TWD | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 14 | 0 / 0 / 0 / 30 | 0 / 0 / 0 / 340 |
+| TWD | 0 / 1 / 0 / 0 | 4 / 2 / 0 / 8 | 1 / 7 / 2 / 20 | 8 / 95 / 13 / 224 |
 | MYR | 0 / 0 / 0 / 0 | 6 / 4 / 0 / 5 | 1 / 10 / 1 / 19 | 11 / 112 / 13 / 216 |
 | THB | 0 / 0 / 0 / 0 | 2 / 7 / 1 / 12 | 1 / 10 / 4 / 15 | 22 / 124 / 28 / 159 |
 | VND | 0 / 0 / 0 / 1 | 0 / 0 / 0 / 19 | 0 / 0 / 0 / 9 | 0 / 0 / 0 / 111 |
-| BRL | 0 / 0 / 0 / 1 | 5 / 6 / 2 / 11 | 7 / 9 / 8 / 4 | 83 / 95 / 94 / 45 |
+| BRL | 0 / 0 / 1 / 0 | 5 / 6 / 2 / 11 | 7 / 9 / 9 / 3 | 83 / 95 / 94 / 45 |
 | MXN | 0 / 1 / 0 / 0 | 2 / 4 / 1 / 2 | 5 / 13 / 5 / 7 | 54 / 150 / 57 / 76 |
-| TRY | 1 / 3 / 0 / 5 | 10 / 13 / 7 / 62 | 1 / 10 / 3 / 15 | 16 / 102 / 25 / 179 |
+| TRY | 1 / 3 / 2 / 3 | 11 / 22 / 16 / 43 | 1 / 10 / 5 / 13 | 17 / 111 / 34 / 160 |
 
-Use [published decision dates and directions](market_meetings.csv) from C47, Copom minutes, Banxico releases and CBRT summaries. Where the rate direction uses BIS effective data it refers to the tracked policy instrument around the meeting. Other corridor rates or liquidity tools can move separately. For example, the 21 Jan 2014 Turkish meeting is a hold on that definition, before a separate 28 Jan hike. Require a prior meeting and no more than 90 days between dates (110 for Taiwan). Exclude Turkish intervals ending Sep 2008, Jun 2015, Apr 2016 or Nov 2021 because those stretches skip meetings. The [calendar audit](market_meeting_audit.csv) gives sources' years and gaps. Taiwan lacks the direction series and Vietnam has no verified calendar.
+Use [published decision dates and directions](market_meetings.csv) from C47, Copom minutes, Banxico releases and CBRT summaries. Where the rate direction uses BIS effective data it refers to the tracked policy instrument around the meeting. Other corridor rates or liquidity tools can move separately. For example, the 21 Jan 2014 Turkish meeting is a hold on that definition, before a separate 28 Jan hike. Require a prior meeting and no more than 90 days between dates (110 for Taiwan). Exclude Turkish intervals ending Sep 2008, Jun 2015, Apr 2016 or Nov 2021 because those stretches skip meetings. The [calendar audit](market_meeting_audit.csv) gives sources' years and gaps. The core file has dates only for Taiwan. Vietnam has no verified calendar.
+
+**Decision cross-check.** The [original table](t07_policy.csv) captured directions for 10 of the 21 frozen December anchors. [Independent records](t07_policy_check.csv) supply four additional outcomes without changing any FX date, test or return. The [table above](t07_policy_reviewed.csv) applies the checks to all classified anchors. For Taiwan, the Investing calendar matches the C47 date and prior published rate on 26 Mar 2015, 1.875% unchanged. For Brazil, consecutive minutes 31–32 and the BIS print confirm 29% to 25% on 18 Jan 1999, an earlier policy regime. For Turkey, adjacent one-week repo decisions and the following BIS prints agree on two cuts, to 45% on 23 Jan 2025 and 37% on 22 Jan 2026. The 2023 supplementary calendar was unavailable. [Sources and exact record numbers](code/t07_policy_check.py).
 
 **When the next decision is unknown**, these BIS effective-rate observations supply context only. We show the first changed observed rate within 60 days after the anchor, or the final observation in that period if unchanged. Meeting dates cannot be inferred from this. No reliable rate series spans the remaining unknown cases.
 
@@ -127,9 +129,6 @@ Use [published decision dates and directions](market_meetings.csv) from C47, Cop
 |---|---:|---:|
 | PHP 2003 | 2003-12-30 · 6.75 | 2004-02-27 · 6.75 |
 | INR 2000 | 2000-12-29 · 8.00 | 2001-02-17 · 7.50 |
-| BRL 1998 | 1998-12-31 · 29.00 | 1999-01-19 · 25.00 |
-| TRY 2024 | 2024-12-31 · 47.50 | 2025-01-24 · 45.00 |
-| TRY 2025 | 2025-12-31 · 38.00 | 2026-01-23 · 37.00 |
 
 ## The Asian names currently qualifying
 
@@ -148,26 +147,26 @@ Below are the nearest five previous qualifying Decembers by shared C12 state dis
 
 |Target|Rank|Historical anchor|Distance|5 %|20 %|Next action|
 |---|---:|---|---:|---:|---:|---|
-| PHP | 1 | TRY 2025-12-31 | 0.47 | +0.19 | +1.07 | unknown |
-| PHP | 2 | BRL 1998-12-31 | 0.55 | +0.08 | — | unknown |
-| PHP | 3 | TRY 2024-12-31 | 0.65 | +0.06 | +1.17 | unknown |
+| PHP | 1 | TRY 2025-12-31 | 0.47 | +0.19 | +1.07 | cut |
+| PHP | 2 | BRL 1998-12-31 | 0.55 | +0.08 | — | cut |
+| PHP | 3 | TRY 2024-12-31 | 0.65 | +0.06 | +1.17 | cut |
 | PHP | 4 | PHP 2016-12-30 | 0.67 | -0.47 | +0.49 | hold |
 | PHP | 5 | KRW 1996-12-31 | 0.72 | -0.12 | +2.30 | unknown |
-| IDR | 1 | TRY 2025-12-31 | 0.57 | +0.19 | +1.07 | unknown |
+| IDR | 1 | TRY 2025-12-31 | 0.57 | +0.19 | +1.07 | cut |
 | IDR | 2 | PHP 2016-12-30 | 0.58 | -0.47 | +0.49 | hold |
-| IDR | 3 | BRL 1998-12-31 | 0.59 | +0.08 | — | unknown |
-| IDR | 4 | TRY 2024-12-31 | 0.74 | +0.06 | +1.17 | unknown |
+| IDR | 3 | BRL 1998-12-31 | 0.59 | +0.08 | — | cut |
+| IDR | 4 | TRY 2024-12-31 | 0.74 | +0.06 | +1.17 | cut |
 | IDR | 5 | TRY 2022-12-30 | 0.88 | +0.27 | +0.49 | hold |
 | MXN | 1 | IDR 2013-12-31 | 0.50 | -0.93 | +0.04 | hold |
-| MXN | 2 | TRY 2025-12-31 | 0.68 | +0.19 | +1.07 | unknown |
-| MXN | 3 | TWD 2014-12-31 | 0.69 | +1.07 | -0.36 | unknown |
+| MXN | 2 | TRY 2025-12-31 | 0.68 | +0.19 | +1.07 | cut |
+| MXN | 3 | TWD 2014-12-31 | 0.69 | +1.07 | -0.36 | hold |
 | MXN | 4 | KRW 1996-12-31 | 0.71 | -0.12 | +2.30 | unknown |
 | MXN | 5 | TRY 1998-12-31 | 0.79 | +1.73 | — | unknown |
-| TRY | 1 | TRY 2025-12-31 | 0.50 | +0.19 | +1.07 | unknown |
+| TRY | 1 | TRY 2025-12-31 | 0.50 | +0.19 | +1.07 | cut |
 | TRY | 2 | KRW 1996-12-31 | 0.50 | -0.12 | +2.30 | unknown |
-| TRY | 3 | TWD 2014-12-31 | 0.54 | +1.07 | -0.36 | unknown |
-| TRY | 4 | BRL 1998-12-31 | 0.66 | +0.08 | — | unknown |
-| TRY | 5 | TRY 2024-12-31 | 0.68 | +0.06 | +1.17 | unknown |
+| TRY | 3 | TWD 2014-12-31 | 0.54 | +1.07 | -0.36 | hold |
+| TRY | 4 | BRL 1998-12-31 | 0.66 | +0.08 | — | cut |
+| TRY | 5 | TRY 2024-12-31 | 0.68 | +0.06 | +1.17 | cut |
 
 ## Publication grid and missing observations
 
@@ -194,4 +193,4 @@ BIS reference dates with at least four of seven major series published, weekdays
 
 ## Sources wanted
 
-Domestic PHP record log including exact rounding and fixing time, early Asian and Latin American fixes, a continuous VND series, missing older decision records, Taiwan rate directions, Vietnam policy notices and complete recent Turkey meeting coverage. Rebuild the shared market and meeting datasets, then run t07_freeze.py, t07_scan.py, t07_paths.py and t07_report.py in order.
+Domestic PHP record log including exact rounding and fixing time, early Asian and Latin American fixes, a continuous VND series, missing older decision records, remaining Taiwan rate directions, Vietnam policy notices and late 2026 Turkey decisions. Rebuild the shared market and meeting datasets, then run t07_freeze.py, t07_scan.py, t07_paths.py, t07_policy_check.py and t07_report.py in order.

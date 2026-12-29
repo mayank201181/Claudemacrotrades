@@ -1,0 +1,12 @@
+period,name,list,reason,evidence
+2025-11,"Arrow China Electronics Trading Co., Ltd.",Entity List,Month-level evidence only. Nov 2025 delisting referenced in August 2026 rule summary. No verified day. No returns.,"exports-watch note-37654a6dc23aee63, FR 2026-17231"
+2026-08-24,"Arrow Electronics (Hong Kong) Co., Ltd.",Entity List,"Address changes, firm retained. No issuer relief.",FR 2026-17231 summary and Dec 19 CSL
+2026-12-15,54th Research Institute of China,Entity List,ID replacement. Name retained in following list.,list_id_changes.csv
+2026-12-19,Pt Megaspeed International,Entity List,Malaysian record.,list_id_changes.csv
+2026-12-01,Unnamed entry,Entity List,No usable entity name.,list_id_changes.csv
+2024→2025,CNOOC Limited,1260H,alias · no verified removal notice,cnooc-limited-alias
+2024→2025,"SMIC Northern Integrated Circuit Manufacturing (Beijing) Co., Ltd",1260H,different_name · no verified removal notice,smic-nicm-different-name
+2025→2026,"Cheng Du Westone Information Industry Co., Ltd.",1260H,rename · no verified removal notice,westone-rename
+2025→2026,"Guangzhou Wenchong Shipyard Co., Ltd.",1260H,no_notice · no verified removal notice,wenchong-no-notice
+2025→2026,"China Communications Constructions USA, Inc.",1260H,different_name · no verified removal notice,ccc-usa-different-name
+2025→2026,"China Unicom Group (BVI) Co., Ltd.",1260H,different_name · no verified removal notice,unicom-group-bvi-different-name

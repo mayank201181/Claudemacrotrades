@@ -1,6 +1,6 @@
 # D15 · Coverage and source limits
 
-**97 topic checks** · 62 done · 35 partial · 0 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Rows below concern the requested work, not the strength of any finding.
+**162 topic checks** · 93 done · 68 partial · 1 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Counts cover the individual requests below and exclude the shared checks.
 
 [Scan](stands_out.md) · [Shared receipts](common_sources.csv) · [Definitions and rebuild order](code/README.md) · [Offline checks](code/verify.py)
 
@@ -25,7 +25,7 @@
 | 1 | Actual less consensus, standardized on its own history | partial | ForexFactoryScraper for jobs, unemployment and pay. Expanding prior sample SD after 12 releases. Poll median and capture times unverified. |
 | 1 | USDJPY and EURUSD first hour, hour end to close, first to next and second following close | done | 239 each, exact 08:30–09:30 endpoints and New York 17:00 closes. Separate day two. [Paths](t01_paths.csv) |
 | 1 | Full give-back, including ties and losses outstanding at C0 | done | All five assets. Both signs at C0, C1 and C2. [Recovery](t01_recovery.csv) |
-| 1 | Gold windows and independent daily check | partial | 207 first hours. Early clock inferred, daily fallback where possible, closed and missing sessions retained. [GC check](t01_gold_check.csv) |
+| 1 | Gold windows and independent daily check | partial | 207 primary first hours. [Clock diagnostics](t01_gold_clock.csv) and [all-spot sensitivity](t01_gold_alternate.csv) with 228 usable hours. Early clock inferred. Missing sessions retained. [GC check](t01_gold_check.csv) |
 | 1 | TU and TY futures price windows | partial | 233 first hours each. May–October 2026 daily fallback. Some following closes missing, continuous-contract rolls possible. |
 | 1 | ≥50k beats, ≥50k misses, ordinary and all releases, size and direction | done | Positive and negative counts, signed and absolute medians, n by window and split. [Tables](t01_splits.csv) |
 | 1 | Unemployment, hourly pay, joint direction, Friday and other days | done | Simultaneous surprises, tie buckets and weekday in the same comparison tables. |
@@ -113,19 +113,89 @@
 | 7 | All eleven pairs individually | done | Each reported separately including MYR and THB zero qualifying years in classified sample. |
 | 7 | First 5 and 20 January sessions | done | 21 day-five and 19 day-twenty paths. Jan 1999 had 19 dates. Extra 1 Feb outcomes separately. |
 | 7 | Same screen at other month-ends and all-date bases | done | Identical state and horizon, counts, medians and chance in t07_comparison.csv. |
-| 7 | Next central bank meeting | partial | 10/21 decision directions. Calendar gaps, Taiwan direction and Vietnam unavailable. Effective rate context apart. |
+| 7 | Next central bank meeting | partial | 14/21 directions after [checking](t07_policy_check.csv) the original 10/21. Several early meetings and Vietnam unavailable. Effective rate context apart. |
 | 7 | Prior state split | done | t07_splits.csv reports counts by country and horizon, with TFF BRL and MXN where covered. |
 | 7 | Five nearest settings | done | Five earlier qualifying Decembers and five same-country non-December controls per current pair. |
 | 7 | Seasonal mechanism | done | Sato 7 Dec 2015 on regulation and year-end liquidity, causal link uncertain. |
 | 7 | Chart and THIN cases | done | Three dated PHP and IDR paths with matched medians, frequency, chance and alternative clock. |
+| 8 | State issuer event search, date freeze and missing periods | partial | [130-row list](t08_events.csv) and [audit](t08_audit.csv). Broad ownership register ends June 2021. 2022–25 gap. |
+| 8 | Baoshang, Yongcheng, Huarong | done | Named [chronology](t08.md). Baoshang was private per RBA, treated separately. Huarong April halt proxy. |
+| 8 | 28 Dec Guangdong case | partial | Zhuhai Huafa freeze report 11:23 Beijing from Eastmoney. Nikkei match unconfirmed. |
+| 8 | 1y AAA corporate yield and spread | partial | ChinaBond from Jan 2020. [Dated paths](t08_paths.csv). |
+| 8 | 1y AA+ | not done | No verified series. AA shown separately. |
+| 8 | Government yields 10y and 30y | partial | 10y from 2015, 30y from May 2016 through 28 Dec. |
+| 8 | Seven-day repo | partial | FR007 fixing through 22 Dec, subsequent dates unknown. DR007 changes separately. |
+| 8 | USDCNH, HSCEI, copper | done | [Marks](t08_availability.csv). NY17 FX, local index and HG=F with roll caveat. |
+| 8 | D0, +1, +2 and +20 background | done | [All horizons](t08_summary.csv) except missing, censored or [split turns](t08_turns.csv). |
+| 8 | PBoC timing and government bond rally | partial | [Operations](market_liquidity.csv) on 58/130 within 20 calendar days. [Yield timing](t08_timing.csv). Report lags are upper bounds. |
+| 8 | July 2025 comparison and state increment | done | Last lower 22 Jul 2025. [17-month lows](t08_low_summary.csv) both standalone and coincident. |
+| 8 | Week/month, 50/200, US2, RV, TFF splits | partial | [Counts](t08_pre.csv). Missing copper states. No matching leveraged TFF dates. |
+| 8 | Nearest five | partial | [Five per measure](t08_nearest.csv), reduced copper state, stale 22 Dec repo target. |
+| 8 | Ordinary controls and small samples | done | Direction, size, state controls, THIN dates and chance tails. |
+| 8 | Chart | done | [Initial and repeat events](charts/t08_china.png). |
+| 9 | All MAS statements since 2011, off-cycle and stance checks | done | [41 dates](t09_roster.csv) matched to the local archive. The latest 34 also match C47. Three off-cycle changes included. |
+| 9 | Verify two-year high and 22–28 Dec marks | done | [Audit](t09_audit.csv). SGS 2.08% last matched 20 May 2025. Primary prices run through 28 December, historical BIS check ends 21 December. |
+| 9 | 20-session SGS, SG minus US and basket signals by decision | done | [Sign counts](t09_direction.csv), [joint cases](t09_joint.csv) and [US clocks](t09_spread_dates.csv), with and without 2022 in [notes](t09_mas.md). Proxy weights differ from confidential MAS basket. |
+| 9 | D0, +1, +2 USDSGD, SGD proxy and two-year by policy action | done | [41 complete paths each](t09_events.csv). Both cumulative and separate daily returns, [bases](t09_tables.csv). |
+| 9 | Exact statement date from MAS | partial | MAS calendar mirrored on 28 Dec says no later than 29 January, no fixed date or time. [Sources](t09_sources.csv). |
+| 9 | Published policy surveys | partial | [Press references](t09_news.csv). Business Times cites hold calls. No January survey median or vote count verified. |
+| 9 | Pre-event price, trend, US yield, volatility and positioning | partial | [C12 splits](t09_splits.csv). Two NY 200-day states and four RV states unknown, full separate ECB comparison. No direct Singapore CFTC TFF contract found. |
+| 9 | Nearest five with follow-through | done | [Five per asset](t09_nearest.csv) versus [28 December](t09_current.csv), including separate NY and ECB USDSGD. |
+| 9 | Base rates, turn and chart | done | All-action and pooled bases. [December and January legs](t09_turn.csv), [chart](charts/t09_mas.png). |
+| 10 | Full date search, first, solo and any-news screens | partial | [Audit](t10_roster_audit.csv). No Spanish flash poll in 2007–April 2011. 187 polls through November 2026. French prelims from 2016, state clocks from 2023. |
+| 10 | Actual minus consensus, standardization and upcoming clock | partial | [Events](t10_events.csv). Expanding prior SD after 12 surveys. [28 Dec forecasts](t10_upcoming.csv) agree on 3.7%. Panel medians unverified. German import prices flagged. |
+| 10 | EURUSD, first 30 and 60 minutes, close and daily follow-up | done | [Prices](t10_paths.csv), 187/187 C0 and first hours. C1 and C2 blank across missing 2 January 2017. |
+| 10 | German 2y and 10y futures prices | partial | Across 62 solo dates, 7/14/14 Schatz and 31/38/35 Bund at 30/60/close. [Direct tapes](t10_tapes.csv) with daily fallback where observed, CFD separate. |
+| 10 | Surprise size, ordinary direction and size, holidays | done | [Reaction tables](t10_reactions.csv), raw and standardized, inline, holiday vs regular, [matched controls](t10_matched.csv). |
+| 10 | Did the first move survive German CPI | partial | [Endpoint tests](t10_survival.csv) require a later clock within two sessions. 24 EURUSD, 10 Schatz and 10 Bund solo one-hour comparisons. Missing dates and later German releases excluded. |
+| 10 | Standard pre-event splits | partial | [Tables](t10_splits.csv). Actual futures histories with gaps and separate inverse Bundesbank curve states. EUR TFF. No German contract TFF. |
+| 10 | Nearest five | partial | [Five per market and pool](t10_nearest.csv) against [28 December](t10_targets.csv). German futures use curve proxies for distance. |
+| 10 | 22–28 December gaps and year-turn split | partial | [Audit](t10_audit.csv). German futures current marks missing. [Split paths](t10_year_turn.csv), [pre-state legs](t10_preturn.csv), [year-end control](t10_turn.csv). |
+| 10 | Chart, holiday story and sources | done | [Chart](charts/t10_spain.png), story unknown, [methods](t10_spain.md), [receipts](t10_sources.csv). |
+| 11 | 1975–2026 session list and audit | done | [624 historical months and one scheduled](t11_ny_months.csv), [frozen asset dates](t11_dates.csv), [exclusions](t11_calendar_audit.csv). |
+| 11 | S&P 500 and US 10y | done | Full interval on NYSE and Treasury grids. |
+| 11 | Nikkei | partial | Early JPX weekday proxy, [gaps](t11_gaps.csv), January first US day THIN. |
+| 11 | KOSPI | partial | KRX since May 1995, six unresolved closes. |
+| 11 | HSCEI | partial | July 1993 onward, two unresolved closes. |
+| 11 | DXY and USDJPY | partial | Early DXY and later USDJPY gaps. US noon FX switched to NY17 in 2006. |
+| 11 | Brent and gold | partial | Brent from 1987 and gold from 1979, futures substitutions. |
+| 11 | One and five sessions through January end | done | [Scored Jan windows](t11_summary.csv), US and native clocks. |
+| 11 | One and five sessions to December end | done | [Complete years](t11_january.csv) through 2025. 2026 partial separately. |
+| 11 | All other months, drift, sign and size | done | [Every month](t11_months.csv), [opening direction](t11_sides.csv), [scorecard](t11_scorecard.csv). |
+| 11 | Turn split | done | [Two legs](t11_turns.csv) and [statistics](t11_turn_summary.csv) for extended other-month comparison. |
+| 11 | TFF and C12 conditional counts | partial | [Splits](t11_pre.csv) include week, month, 50/200, vol, US 2y. Five matching TFF markets, shorter histories. |
+| 11 | Five nearest setups | done | [Five per asset, clock and day](t11_nearest.csv) using provisional 28 Dec state. |
+| 11 | Base rates and THIN | done | All-month references, drift and illustrative chance with dates. |
+| 11 | Seasonal mechanism | partial | Story unknown. |
+| 11 | Series end and blank check | done | [22–28 Dec](t11_availability.csv) with 28 Dec marks for all nine. |
+| 11 | Chart | done | [Nine assets and four windows](charts/t11_january.png). |
+| 12 | 1260H removals and court relief since 2021 | partial | 21 historical names plus CXMT. Five list versions and eleven notices, December cases via press. Missing official timestamps. |
+| 12 | Entity List | partial | Five October–December CSL snapshots and two supplementary change archives. Arrow China month only. No verified dated removal in this subset. |
+| 12 | Investment ban | partial | Xiaomi and Luokung court reports and a 68-name Treasury snapshot. Incomplete orders and change history. |
+| 12 | List every case, search and gaps | partial | [Ledger](t12_ledger.csv) and [unresolved names](t12_unresolved.csv) frozen before reactions. Incomplete for unreported actions and early Commerce history. |
+| 12 | Issuers D0, +1, +2 | done | All 14 identifiable primary listings among 23 historical names, two secondary lines and separate affiliate proxies. |
+| 12 | CXMT 28 Dec | partial | 688825.SS pre-event and all peers as of 28 Dec. First available report 23:33 UTC. No post-event closes available. |
+| 12 | Korean, Japanese, Taiwanese and US rivals D0, +1, +2 | partial | 53 distinct direct rival observations with prices plus 26 adjacent. Vivotek history absent. No close Japanese DRAM equivalent. |
+| 12 | HSTECH and KOSPI D0, +1, +2 | done | Both complete for all eight historical announcement groups. |
+| 12 | How many returned and how soon | partial | One confirmed same-day return, Hesai. Other cases censored and the programmes differ. |
+| 12 | Prior states and matched bases | done | [Splits](t12_splits.csv) include unknowns. No verified security-specific leveraged TFF contract. |
+| 12 | Five nearest prior settings | partial | [Five each](t12_nearest.csv) for CXMT, both indexes and covered peers. Both Taiwan targets lack three state blocks. |
+| 12 | All-date comparisons, dates and rough chance | done | Same listed lines and separate date baskets with domestic-index controls at each horizon. |
+| 12 | 22–28 Dec blanks and series ends | done | [Audit](t12_marks.csv) and [end dates](t12_securities.csv). No return spans a missing quote. |
+| 12 | Chart | done | All 14 historical primary issuers with exact first close and cumulative D0 through +2. |
 
 ## Sources wanted
 
 - **Common history.** Direct FRED DGS2 and DGS10 CSV requests returned HTTP 503. The Treasury par archive and the Fed’s H.15 package supply independent dated observations. An initial JPY=X 729-day request returned HTTP 429. See the [hourly source receipt](common_sources.csv) and the independently archived daily and minute bars. No Yahoo FX daily date was used in the shared series.
 - **1 · Payrolls.** Direct Dukascopy gold minutes returned HTTP 429. Verified contemporaneous survey medians, documented early gold timestamps, complete Treasury futures minutes and daily roll histories are missing. [Sources](t01_payrolls.md).
-- **2 · Tokyo.** A continuous, verified USDJPY implied volatility series and 1990–98 Tokyo intraday bars are missing. Cboe JYVIX was inaccessible, Yahoo had no history and FRED did not return the series. [Coverage](t02_tables.md).
+- **2 · Tokyo.** A continuous, verified USDJPY implied volatility series and 1990–98 Tokyo intraday bars are missing. Cboe JYVIX returned HTTP 403, Yahoo HTTP 404, and FRED IV queries and a Dukascopy hourly probe HTTP 503. [Coverage](t02_tables.md).
 - **3 · VIX and MOVE.** Direct HY history and one 7 Dec MOVE snapshot returned HTTP 503. Cboe VIX returned a redirect. Independent ICE confirmation of 28 Dec MOVE and the 28 Dec HY spread are still missing. [Source checks](t03.md).
 - **4 · Growth and hike pricing.** The daily BIS WS_CBPOL and FRED DFEDTAR requests returned HTTP 503. The independent BIS bulk file is usable for policy levels. Deferred ZQ strips to cover the full six weeks, cash 2y intraday, and first-published surveys before 2007 or for Dallas and inventories are missing. [Pricing limits](t04_growth.md).
 - **5 · GDPNow.** FRED GDPNOW and a second mirror returned HTTP 503. The Atlanta Fed domain was outside the available sources. One early TradingView request failed. We need timed updates after 23 Dec, survey medians and longer intraday coverage. [Release evidence](t05.md).
 - **6 · Officials.** The Indonesian speaker and statement, daily reserve sales and full executive and press archives remain unverified. Seven supplementary Mexican transcripts returned HTTP 503. [Failed URLs](t06_sources.csv) and [search](t06_tables.md).
-- **7 · Year-end highs.** We lack the Philippine domestic record log, full early spot and VND history, the Taiwan rate direction, Vietnam calendar, and some older and recent meeting records. Four archived CBRT summaries failed with HTTP 503 in August 2008, May 2015, March 2016 and October 2021. [Calendar and pricing limits](t07_tables.md).
+- **7 · Year-end highs.** We lack the Philippine domestic record log, full early spot and VND history, some Taiwan outcomes, the Vietnam calendar, and other early and recent meeting records. The 2023 supplementary Investing calendar was unavailable. Four archived CBRT summaries failed with HTTP 503 in August 2008, May 2015, March 2016 and October 2021. [Calendar and pricing limits](t07_tables.md).
+- **8 · Chinese credit.** We lack the Nikkei Asia text, a complete state borrower register after June 2021, AA+ yields, a full daily OMO file and FR007 after 22 Dec. Nikkei Asia, GDELT, ChinaMoney and GitHub searches for OMO and AA+ data returned HTTP 403, an 18 Oct archive and one OANDA USDCNH request HTTP 503. [Issuer and quote audit](t08.md).
+- **9 · Singapore.** Direct MAS advance-release calendar, policy statements and Survey of Professional Forecasters were outside the available sources. The dated schedule mirror gives a deadline only. The precise January announcement date and a verified policy poll are outstanding. [Calendar and press coverage](t09_mas.md).
+- **10 · Spain.** Eurex product 34678 returned HTTP 403. Still needed are 2007–early 2011 Spanish survey history, full French and German release calendars and directly time-stamped German contracts with consistent roll and settlement fields. [Sources and clocks](t10_spain.md).
+- **11 · First sessions.** FRED GOLDAMGBD228NLBM and GOLDPMGBD228NLBM returned HTTP 503, an RBA G11 history request HTTP 404. Stooq returned a challenge instead of XAUUSD prices. Direct LBMA PM returned HTTP 403. Earlier gold and Brent histories and pre-launch coverage for Asian indices are absent. [Source dates](t11_availability.csv).
+- **12 · US lists.** Complete Commerce, Treasury, Pentagon and court change histories were unavailable from the permitted hosts. Exact signed notices and timestamps for CXMT and Novogene, resolution of the Arrow China case and Luokung trading after 18 Dec remain outstanding. Vivotek 3454.TW returned HTTP 404 at Yahoo and the [Taiwan exchange](https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20250101&stockNo=3454) returned HTTP 403. [Search scope and unresolved records](t12_tables.md).

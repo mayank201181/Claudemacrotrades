@@ -1,0 +1,7 @@
+metric,horizon,up,n,matched_date_chance,base_n,base_up,independent_prob_ge
+less domestic index,D0,6,8,0.4656126,10711,4991,0.1037906
+less domestic index,D1,6,8,0.4651096,10624,4953,0.1030441
+less domestic index,D2,7,8,0.4596675,10551,4875,0.0204492
+raw,D0,7,8,0.4716085,10711,5070,0.0241763
+raw,D1,7,8,0.4673284,10624,4988,0.0227918
+raw,D2,7,8,0.4682812,10551,4971,0.0229561

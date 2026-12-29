@@ -85,6 +85,16 @@ def serial():
     dec = hist.loc[hist.year_end]
     assert len(dec)==21 and dec.next20.count()==19 and dec.next20.gt(0).sum()==15
     assert dec.direction.ne("unknown").sum()==10
+    reviewed=data("t07_policy_check")
+    assert not reviewed.duplicated(["code","date"]).any()
+    reviewed=reviewed.loc[reviewed.qualifies.eq("yes")]
+    assert set(map(tuple,reviewed[["code","date"]].values)) == set(map(tuple,hist[["code","date"]].values))
+    confirmed=reviewed[reviewed.checked_direction.ne("unknown")]
+    assert (confirmed.checked_date > confirmed.date).all()
+    assert confirmed.checked_date.max() <= "2026-12-28"
+    for flag, expected in [(True,(2,8,4,7)),(False,(68,92,29,152))]:
+        z=reviewed.loc[reviewed.year_end.eq(flag)]
+        assert tuple(z.checked_direction.value_counts().reindex(["raise","hold","cut","unknown"]))==expected
     other = hist.loc[~hist.year_end]
     assert other.next20.count()==311 and other.next20.gt(0).sum()==209
     for x, expected in [(dec,(3,3)), (other,(13,64))]:

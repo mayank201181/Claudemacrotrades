@@ -1,0 +1,225 @@
+asset,sample,neutral_band,sign,n,tighten,ease,hold,correct,inverse_correct,all_n,all_tighten,all_ease,all_hold,all_correct,all_inverse_correct,all_largest_class
+SGS2,all,0,any,41,11,8,22,17,2,41,11,8,22,17,2,22
+SGS2,all,0,up,23,10,1,12,10,1,41,11,8,22,17,2,22
+SGS2,all,0,down,18,1,7,10,7,1,41,11,8,22,17,2,22
+SGS2,all,0,neutral,0,0,0,0,0,0,41,11,8,22,17,2,22
+SGS2,all,5,any,41,11,8,22,22,9,41,11,8,22,22,9,22
+SGS2,all,5,up,15,9,0,6,9,0,41,11,8,22,22,9,22
+SGS2,all,5,down,14,1,5,8,5,1,41,11,8,22,22,9,22
+SGS2,all,5,neutral,12,1,3,8,8,8,41,11,8,22,22,9,22
+SGS2,scheduled,0,any,38,9,7,22,14,2,38,9,7,22,14,2,22
+SGS2,scheduled,0,up,21,8,1,12,8,1,38,9,7,22,14,2,22
+SGS2,scheduled,0,down,17,1,6,10,6,1,38,9,7,22,14,2,22
+SGS2,scheduled,0,neutral,0,0,0,0,0,0,38,9,7,22,14,2,22
+SGS2,scheduled,5,any,38,9,7,22,21,9,38,9,7,22,21,9,22
+SGS2,scheduled,5,up,14,8,0,6,8,0,38,9,7,22,21,9,22
+SGS2,scheduled,5,down,14,1,5,8,5,1,38,9,7,22,21,9,22
+SGS2,scheduled,5,neutral,10,0,2,8,8,8,38,9,7,22,21,9,22
+SGS2,changes,0,any,19,11,8,0,17,2,19,11,8,0,17,2,11
+SGS2,changes,0,up,11,10,1,0,10,1,19,11,8,0,17,2,11
+SGS2,changes,0,down,8,1,7,0,7,1,19,11,8,0,17,2,11
+SGS2,changes,0,neutral,0,0,0,0,0,0,19,11,8,0,17,2,11
+SGS2,changes,5,any,19,11,8,0,14,1,19,11,8,0,14,1,11
+SGS2,changes,5,up,9,9,0,0,9,0,19,11,8,0,14,1,11
+SGS2,changes,5,down,6,1,5,0,5,1,19,11,8,0,14,1,11
+SGS2,changes,5,neutral,4,1,3,0,0,0,19,11,8,0,14,1,11
+SGS2,scheduled changes,0,any,16,9,7,0,14,2,16,9,7,0,14,2,9
+SGS2,scheduled changes,0,up,9,8,1,0,8,1,16,9,7,0,14,2,9
+SGS2,scheduled changes,0,down,7,1,6,0,6,1,16,9,7,0,14,2,9
+SGS2,scheduled changes,0,neutral,0,0,0,0,0,0,16,9,7,0,14,2,9
+SGS2,scheduled changes,5,any,16,9,7,0,13,1,16,9,7,0,13,1,9
+SGS2,scheduled changes,5,up,8,8,0,0,8,0,16,9,7,0,13,1,9
+SGS2,scheduled changes,5,down,6,1,5,0,5,1,16,9,7,0,13,1,9
+SGS2,scheduled changes,5,neutral,2,0,2,0,0,0,16,9,7,0,13,1,9
+SG-US,all,0,any,41,11,8,22,9,11,41,11,8,22,9,11,22
+SG-US,all,0,up,18,5,5,8,5,5,41,11,8,22,9,11,22
+SG-US,all,0,down,21,5,3,13,3,5,41,11,8,22,9,11,22
+SG-US,all,0,neutral,2,1,0,1,1,1,41,11,8,22,9,11,22
+SG-US,all,5,any,41,11,8,22,9,13,41,11,8,22,9,13,22
+SG-US,all,5,up,11,2,4,5,2,4,41,11,8,22,9,13,22
+SG-US,all,5,down,15,3,1,11,1,3,41,11,8,22,9,13,22
+SG-US,all,5,neutral,15,6,3,6,6,6,41,11,8,22,9,13,22
+SG-US,scheduled,0,any,38,9,7,22,8,9,38,9,7,22,8,9,22
+SG-US,scheduled,0,up,16,4,4,8,4,4,38,9,7,22,8,9,22
+SG-US,scheduled,0,down,20,4,3,13,3,4,38,9,7,22,8,9,22
+SG-US,scheduled,0,neutral,2,1,0,1,1,1,38,9,7,22,8,9,22
+SG-US,scheduled,5,any,38,9,7,22,8,11,38,9,7,22,8,11,22
+SG-US,scheduled,5,up,9,1,3,5,1,3,38,9,7,22,8,11,22
+SG-US,scheduled,5,down,14,2,1,11,1,2,38,9,7,22,8,11,22
+SG-US,scheduled,5,neutral,15,6,3,6,6,6,38,9,7,22,8,11,22
+SG-US,changes,0,any,19,11,8,0,8,10,19,11,8,0,8,10,11
+SG-US,changes,0,up,10,5,5,0,5,5,19,11,8,0,8,10,11
+SG-US,changes,0,down,8,5,3,0,3,5,19,11,8,0,8,10,11
+SG-US,changes,0,neutral,1,1,0,0,0,0,19,11,8,0,8,10,11
+SG-US,changes,5,any,19,11,8,0,3,7,19,11,8,0,3,7,11
+SG-US,changes,5,up,6,2,4,0,2,4,19,11,8,0,3,7,11
+SG-US,changes,5,down,4,3,1,0,1,3,19,11,8,0,3,7,11
+SG-US,changes,5,neutral,9,6,3,0,0,0,19,11,8,0,3,7,11
+SG-US,scheduled changes,0,any,16,9,7,0,7,8,16,9,7,0,7,8,9
+SG-US,scheduled changes,0,up,8,4,4,0,4,4,16,9,7,0,7,8,9
+SG-US,scheduled changes,0,down,7,4,3,0,3,4,16,9,7,0,7,8,9
+SG-US,scheduled changes,0,neutral,1,1,0,0,0,0,16,9,7,0,7,8,9
+SG-US,scheduled changes,5,any,16,9,7,0,2,5,16,9,7,0,2,5,9
+SG-US,scheduled changes,5,up,4,1,3,0,1,3,16,9,7,0,2,5,9
+SG-US,scheduled changes,5,down,3,2,1,0,1,2,16,9,7,0,2,5,9
+SG-US,scheduled changes,5,neutral,9,6,3,0,0,0,16,9,7,0,2,5,9
+SG-US early,all,0,any,41,11,8,22,8,12,41,11,8,22,8,12,22
+SG-US early,all,0,up,18,4,5,9,4,5,41,11,8,22,8,12,22
+SG-US early,all,0,down,21,6,3,12,3,6,41,11,8,22,8,12,22
+SG-US early,all,0,neutral,2,1,0,1,1,1,41,11,8,22,8,12,22
+SG-US early,all,5,any,41,11,8,22,8,14,41,11,8,22,8,14,22
+SG-US early,all,5,up,13,2,4,7,2,4,41,11,8,22,8,14,22
+SG-US early,all,5,down,16,5,1,10,1,5,41,11,8,22,8,14,22
+SG-US early,all,5,neutral,12,4,3,5,5,5,41,11,8,22,8,14,22
+SG-US early,scheduled,0,any,38,9,7,22,7,10,38,9,7,22,7,10,22
+SG-US early,scheduled,0,up,16,3,4,9,3,4,38,9,7,22,7,10,22
+SG-US early,scheduled,0,down,20,5,3,12,3,5,38,9,7,22,7,10,22
+SG-US early,scheduled,0,neutral,2,1,0,1,1,1,38,9,7,22,7,10,22
+SG-US early,scheduled,5,any,38,9,7,22,7,12,38,9,7,22,7,12,22
+SG-US early,scheduled,5,up,11,1,3,7,1,3,38,9,7,22,7,12,22
+SG-US early,scheduled,5,down,15,4,1,10,1,4,38,9,7,22,7,12,22
+SG-US early,scheduled,5,neutral,12,4,3,5,5,5,38,9,7,22,7,12,22
+SG-US early,changes,0,any,19,11,8,0,7,11,19,11,8,0,7,11,11
+SG-US early,changes,0,up,9,4,5,0,4,5,19,11,8,0,7,11,11
+SG-US early,changes,0,down,9,6,3,0,3,6,19,11,8,0,7,11,11
+SG-US early,changes,0,neutral,1,1,0,0,0,0,19,11,8,0,7,11,11
+SG-US early,changes,5,any,19,11,8,0,3,9,19,11,8,0,3,9,11
+SG-US early,changes,5,up,6,2,4,0,2,4,19,11,8,0,3,9,11
+SG-US early,changes,5,down,6,5,1,0,1,5,19,11,8,0,3,9,11
+SG-US early,changes,5,neutral,7,4,3,0,0,0,19,11,8,0,3,9,11
+SG-US early,scheduled changes,0,any,16,9,7,0,6,9,16,9,7,0,6,9,9
+SG-US early,scheduled changes,0,up,7,3,4,0,3,4,16,9,7,0,6,9,9
+SG-US early,scheduled changes,0,down,8,5,3,0,3,5,16,9,7,0,6,9,9
+SG-US early,scheduled changes,0,neutral,1,1,0,0,0,0,16,9,7,0,6,9,9
+SG-US early,scheduled changes,5,any,16,9,7,0,2,7,16,9,7,0,2,7,9
+SG-US early,scheduled changes,5,up,4,1,3,0,1,3,16,9,7,0,2,7,9
+SG-US early,scheduled changes,5,down,5,4,1,0,1,4,16,9,7,0,2,7,9
+SG-US early,scheduled changes,5,neutral,7,4,3,0,0,0,16,9,7,0,2,7,9
+Basket,all,0,any,41,11,8,22,16,3,41,11,8,22,16,3,22
+Basket,all,0,up,28,10,2,16,10,2,41,11,8,22,16,3,22
+Basket,all,0,down,13,1,6,6,6,1,41,11,8,22,16,3,22
+Basket,all,0,neutral,0,0,0,0,0,0,41,11,8,22,16,3,22
+Basket,all,0.25,any,41,11,8,22,22,11,41,11,8,22,22,11,22
+Basket,all,0.25,up,17,7,0,10,7,0,41,11,8,22,22,11,22
+Basket,all,0.25,down,5,0,4,1,4,0,41,11,8,22,22,11,22
+Basket,all,0.25,neutral,19,4,4,11,11,11,41,11,8,22,22,11,22
+Basket,scheduled,0,any,38,9,7,22,13,3,38,9,7,22,13,3,22
+Basket,scheduled,0,up,26,8,2,16,8,2,38,9,7,22,13,3,22
+Basket,scheduled,0,down,12,1,5,6,5,1,38,9,7,22,13,3,22
+Basket,scheduled,0,neutral,0,0,0,0,0,0,38,9,7,22,13,3,22
+Basket,scheduled,0.25,any,38,9,7,22,19,11,38,9,7,22,19,11,22
+Basket,scheduled,0.25,up,15,5,0,10,5,0,38,9,7,22,19,11,22
+Basket,scheduled,0.25,down,4,0,3,1,3,0,38,9,7,22,19,11,22
+Basket,scheduled,0.25,neutral,19,4,4,11,11,11,38,9,7,22,19,11,22
+Basket,changes,0,any,19,11,8,0,16,3,19,11,8,0,16,3,11
+Basket,changes,0,up,12,10,2,0,10,2,19,11,8,0,16,3,11
+Basket,changes,0,down,7,1,6,0,6,1,19,11,8,0,16,3,11
+Basket,changes,0,neutral,0,0,0,0,0,0,19,11,8,0,16,3,11
+Basket,changes,0.25,any,19,11,8,0,11,0,19,11,8,0,11,0,11
+Basket,changes,0.25,up,7,7,0,0,7,0,19,11,8,0,11,0,11
+Basket,changes,0.25,down,4,0,4,0,4,0,19,11,8,0,11,0,11
+Basket,changes,0.25,neutral,8,4,4,0,0,0,19,11,8,0,11,0,11
+Basket,scheduled changes,0,any,16,9,7,0,13,3,16,9,7,0,13,3,9
+Basket,scheduled changes,0,up,10,8,2,0,8,2,16,9,7,0,13,3,9
+Basket,scheduled changes,0,down,6,1,5,0,5,1,16,9,7,0,13,3,9
+Basket,scheduled changes,0,neutral,0,0,0,0,0,0,16,9,7,0,13,3,9
+Basket,scheduled changes,0.25,any,16,9,7,0,8,0,16,9,7,0,8,0,9
+Basket,scheduled changes,0.25,up,5,5,0,0,5,0,16,9,7,0,8,0,9
+Basket,scheduled changes,0.25,down,3,0,3,0,3,0,16,9,7,0,8,0,9
+Basket,scheduled changes,0.25,neutral,8,4,4,0,0,0,16,9,7,0,8,0,9
+BIS,all,0,any,41,11,8,22,16,5,41,11,8,22,16,5,22
+BIS,all,0,up,29,10,3,16,10,3,41,11,8,22,16,5,22
+BIS,all,0,down,11,1,5,5,5,1,41,11,8,22,16,5,22
+BIS,all,0,neutral,1,0,0,1,1,1,41,11,8,22,16,5,22
+BIS,all,0.25,any,41,11,8,22,19,8,41,11,8,22,19,8,22
+BIS,all,0.25,up,21,8,1,12,8,1,41,11,8,22,19,8,22
+BIS,all,0.25,down,7,0,4,3,4,0,41,11,8,22,19,8,22
+BIS,all,0.25,neutral,13,3,3,7,7,7,41,11,8,22,19,8,22
+BIS,scheduled,0,any,38,9,7,22,13,5,38,9,7,22,13,5,22
+BIS,scheduled,0,up,27,8,3,16,8,3,38,9,7,22,13,5,22
+BIS,scheduled,0,down,10,1,4,5,4,1,38,9,7,22,13,5,22
+BIS,scheduled,0,neutral,1,0,0,1,1,1,38,9,7,22,13,5,22
+BIS,scheduled,0.25,any,38,9,7,22,16,8,38,9,7,22,16,8,22
+BIS,scheduled,0.25,up,19,6,1,12,6,1,38,9,7,22,16,8,22
+BIS,scheduled,0.25,down,6,0,3,3,3,0,38,9,7,22,16,8,22
+BIS,scheduled,0.25,neutral,13,3,3,7,7,7,38,9,7,22,16,8,22
+BIS,changes,0,any,19,11,8,0,15,4,19,11,8,0,15,4,11
+BIS,changes,0,up,13,10,3,0,10,3,19,11,8,0,15,4,11
+BIS,changes,0,down,6,1,5,0,5,1,19,11,8,0,15,4,11
+BIS,changes,0,neutral,0,0,0,0,0,0,19,11,8,0,15,4,11
+BIS,changes,0.25,any,19,11,8,0,12,1,19,11,8,0,12,1,11
+BIS,changes,0.25,up,9,8,1,0,8,1,19,11,8,0,12,1,11
+BIS,changes,0.25,down,4,0,4,0,4,0,19,11,8,0,12,1,11
+BIS,changes,0.25,neutral,6,3,3,0,0,0,19,11,8,0,12,1,11
+BIS,scheduled changes,0,any,16,9,7,0,12,4,16,9,7,0,12,4,9
+BIS,scheduled changes,0,up,11,8,3,0,8,3,16,9,7,0,12,4,9
+BIS,scheduled changes,0,down,5,1,4,0,4,1,16,9,7,0,12,4,9
+BIS,scheduled changes,0,neutral,0,0,0,0,0,0,16,9,7,0,12,4,9
+BIS,scheduled changes,0.25,any,16,9,7,0,9,1,16,9,7,0,9,1,9
+BIS,scheduled changes,0.25,up,7,6,1,0,6,1,16,9,7,0,9,1,9
+BIS,scheduled changes,0.25,down,3,0,3,0,3,0,16,9,7,0,9,1,9
+BIS,scheduled changes,0.25,neutral,6,3,3,0,0,0,16,9,7,0,9,1,9
+US2 matched,all,0,any,41,11,8,22,14,4,41,11,8,22,14,4,22
+US2 matched,all,0,up,25,9,2,14,9,2,41,11,8,22,14,4,22
+US2 matched,all,0,down,15,2,5,8,5,2,41,11,8,22,14,4,22
+US2 matched,all,0,neutral,1,0,1,0,0,0,41,11,8,22,14,4,22
+US2 matched,all,5,any,41,11,8,22,20,10,41,11,8,22,20,10,22
+US2 matched,all,5,up,18,8,1,9,8,1,41,11,8,22,20,10,22
+US2 matched,all,5,down,13,2,5,6,5,2,41,11,8,22,20,10,22
+US2 matched,all,5,neutral,10,1,2,7,7,7,41,11,8,22,20,10,22
+US2 matched,scheduled,0,any,38,9,7,22,12,3,38,9,7,22,12,3,22
+US2 matched,scheduled,0,up,24,8,2,14,8,2,38,9,7,22,12,3,22
+US2 matched,scheduled,0,down,13,1,4,8,4,1,38,9,7,22,12,3,22
+US2 matched,scheduled,0,neutral,1,0,1,0,0,0,38,9,7,22,12,3,22
+US2 matched,scheduled,5,any,38,9,7,22,18,9,38,9,7,22,18,9,22
+US2 matched,scheduled,5,up,17,7,1,9,7,1,38,9,7,22,18,9,22
+US2 matched,scheduled,5,down,11,1,4,6,4,1,38,9,7,22,18,9,22
+US2 matched,scheduled,5,neutral,10,1,2,7,7,7,38,9,7,22,18,9,22
+US2 matched,changes,0,any,19,11,8,0,14,4,19,11,8,0,14,4,11
+US2 matched,changes,0,up,11,9,2,0,9,2,19,11,8,0,14,4,11
+US2 matched,changes,0,down,7,2,5,0,5,2,19,11,8,0,14,4,11
+US2 matched,changes,0,neutral,1,0,1,0,0,0,19,11,8,0,14,4,11
+US2 matched,changes,5,any,19,11,8,0,13,3,19,11,8,0,13,3,11
+US2 matched,changes,5,up,9,8,1,0,8,1,19,11,8,0,13,3,11
+US2 matched,changes,5,down,7,2,5,0,5,2,19,11,8,0,13,3,11
+US2 matched,changes,5,neutral,3,1,2,0,0,0,19,11,8,0,13,3,11
+US2 matched,scheduled changes,0,any,16,9,7,0,12,3,16,9,7,0,12,3,9
+US2 matched,scheduled changes,0,up,10,8,2,0,8,2,16,9,7,0,12,3,9
+US2 matched,scheduled changes,0,down,5,1,4,0,4,1,16,9,7,0,12,3,9
+US2 matched,scheduled changes,0,neutral,1,0,1,0,0,0,16,9,7,0,12,3,9
+US2 matched,scheduled changes,5,any,16,9,7,0,11,2,16,9,7,0,11,2,9
+US2 matched,scheduled changes,5,up,8,7,1,0,7,1,16,9,7,0,11,2,9
+US2 matched,scheduled changes,5,down,5,1,4,0,4,1,16,9,7,0,11,2,9
+US2 matched,scheduled changes,5,neutral,3,1,2,0,0,0,16,9,7,0,11,2,9
+Basket 2020-22,all,0,any,41,11,8,22,17,2,41,11,8,22,17,2,22
+Basket 2020-22,all,0,up,25,10,1,14,10,1,41,11,8,22,17,2,22
+Basket 2020-22,all,0,down,16,1,7,8,7,1,41,11,8,22,17,2,22
+Basket 2020-22,all,0,neutral,0,0,0,0,0,0,41,11,8,22,17,2,22
+Basket 2020-22,all,0.25,any,41,11,8,22,20,11,41,11,8,22,20,11,22
+Basket 2020-22,all,0.25,up,14,5,0,9,5,0,41,11,8,22,20,11,22
+Basket 2020-22,all,0.25,down,6,0,4,2,4,0,41,11,8,22,20,11,22
+Basket 2020-22,all,0.25,neutral,21,6,4,11,11,11,41,11,8,22,20,11,22
+Basket 2020-22,scheduled,0,any,38,9,7,22,14,2,38,9,7,22,14,2,22
+Basket 2020-22,scheduled,0,up,23,8,1,14,8,1,38,9,7,22,14,2,22
+Basket 2020-22,scheduled,0,down,15,1,6,8,6,1,38,9,7,22,14,2,22
+Basket 2020-22,scheduled,0,neutral,0,0,0,0,0,0,38,9,7,22,14,2,22
+Basket 2020-22,scheduled,0.25,any,38,9,7,22,18,11,38,9,7,22,18,11,22
+Basket 2020-22,scheduled,0.25,up,13,4,0,9,4,0,38,9,7,22,18,11,22
+Basket 2020-22,scheduled,0.25,down,5,0,3,2,3,0,38,9,7,22,18,11,22
+Basket 2020-22,scheduled,0.25,neutral,20,5,4,11,11,11,38,9,7,22,18,11,22
+Basket 2020-22,changes,0,any,19,11,8,0,17,2,19,11,8,0,17,2,11
+Basket 2020-22,changes,0,up,11,10,1,0,10,1,19,11,8,0,17,2,11
+Basket 2020-22,changes,0,down,8,1,7,0,7,1,19,11,8,0,17,2,11
+Basket 2020-22,changes,0,neutral,0,0,0,0,0,0,19,11,8,0,17,2,11
+Basket 2020-22,changes,0.25,any,19,11,8,0,9,0,19,11,8,0,9,0,11
+Basket 2020-22,changes,0.25,up,5,5,0,0,5,0,19,11,8,0,9,0,11
+Basket 2020-22,changes,0.25,down,4,0,4,0,4,0,19,11,8,0,9,0,11
+Basket 2020-22,changes,0.25,neutral,10,6,4,0,0,0,19,11,8,0,9,0,11
+Basket 2020-22,scheduled changes,0,any,16,9,7,0,14,2,16,9,7,0,14,2,9
+Basket 2020-22,scheduled changes,0,up,9,8,1,0,8,1,16,9,7,0,14,2,9
+Basket 2020-22,scheduled changes,0,down,7,1,6,0,6,1,16,9,7,0,14,2,9
+Basket 2020-22,scheduled changes,0,neutral,0,0,0,0,0,0,16,9,7,0,14,2,9
+Basket 2020-22,scheduled changes,0.25,any,16,9,7,0,7,0,16,9,7,0,7,0,9
+Basket 2020-22,scheduled changes,0.25,up,4,4,0,0,4,0,16,9,7,0,7,0,9
+Basket 2020-22,scheduled changes,0.25,down,3,0,3,0,3,0,16,9,7,0,7,0,9
+Basket 2020-22,scheduled changes,0.25,neutral,9,5,4,0,0,0,16,9,7,0,7,0,9

@@ -114,5 +114,92 @@
     ],
     "as_of": "2026-12-28",
     "why_rejected": "The pooled January median was +1.07% vs +0.60% elsewhere. Removing TRY left +0.15% vs +0.25%."
+  },
+  {
+    "topic": 8,
+    "headline": "China 10y yield fell through +2 on only 2/15 initial issuer dates after a five-session US 2y rise. Including repeat reports and comparators gave 25/50.",
+    "n": 15,
+    "base_rate": "821/1,490 lower, prior close to +2 on rising-US-2y dates",
+    "caveat": "Issuer coverage thin after June 2021. Huafa is a repeat. Its match to the Nikkei report is unconfirmed.",
+    "assets": [
+      "China 10y",
+      "China 30y",
+      "AAA",
+      "AA",
+      "FR007",
+      "USDCNH",
+      "HSCEI",
+      "copper"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "Across all 17-month lows, 30y yields fell over two closes in 62/115 vs 1,137/2,124 ordinarily."
+  },
+  {
+    "topic": 9,
+    "headline": "SGS two-year direction over 20 sessions to the prior close matched 17 of 19 MAS changes. After a rise, 12 of 23 statements held, 10 tightened and one eased.",
+    "n": 41,
+    "base_rate": "11 tightenings, 22 holds, eight easings since April 2011. US two-year sign alone matched 14/19 changes. A ±5 bp hold band for SGS matched 22/41, tying always hold.",
+    "caveat": "All four 2022 decisions tightened. Only two changes occurred when SGS and US signs opposed. Singapore closed 28 December at 2.08%. MAS calendar gives 29 January as the latest date. No January survey tally verified.",
+    "assets": [
+      "SGS 2y",
+      "SGS minus UST 2y",
+      "USDSGD",
+      "SGD basket proxy"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "An outright yield rise did not make tightening the most common outcome. Removing 2022 leaves six tightenings in 19 rises versus seven in 37 statements."
+  },
+  {
+    "topic": 10,
+    "headline": "EURUSD fell in 9/9 complete Spain-first holiday windows from release-day NY close to the second following close, after four beats and five misses.",
+    "n": 9,
+    "base_rate": "19/32 all Spain-first releases and 14/18 unconditional 30 December or prior-weekday windows. Through the last December close, 5/7 falls in nonempty legs versus 10/14 calendar controls, then 8/9 versus 13/18.",
+    "caveat": "THIN. About 10% for nine straight at the calendar frequency under independence. Missing 2 January 2017. French flash series from 2016. German import prices may precede the 30 December release.",
+    "assets": [
+      "EURUSD",
+      "Schatz futures",
+      "Bund futures"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The holiday pattern fits a calendar effect. By the Spain-first holiday release close EURUSD had fallen in only 5/10. A large CPI beat saw the euro rise in 11/21 solo first hours versus 15/26 ordinary."
+  },
+  {
+    "topic": 11,
+    "headline": "S&P direction through the fifth US session matched the remaining year in 30/51 Januaries.",
+    "n": 51,
+    "base_rate": "37/51 always up, 314/561 using the same rule in other months to December",
+    "caveat": "1975–2025 complete years. Other months have shorter remaining horizons. Drift is measured in hindsight.",
+    "assets": [
+      "S&P 500",
+      "Nikkei 225",
+      "KOSPI",
+      "HSCEI",
+      "DXY",
+      "USDJPY",
+      "US 10y yield",
+      "Brent",
+      "Gold"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "A positive start continued in 24/32 years, close to 37/51 up overall. A negative start continued in just 6/19 vs 14/51 down overall. None of nine opening five-day rules beat drift."
+  },
+  {
+    "topic": 12,
+    "headline": "THIN. Seven of eight announcement baskets rose on the first close, six beat their local indexes.",
+    "n": 8,
+    "base_rate": "Raw advances 5,070/10,711 basket days. Above local indexes 4,991/10,711.",
+    "caveat": "Eight of 14 issuers share two dates. Incomplete Entity List coverage. CXMT report after the cash close.",
+    "assets": [
+      "688825.SS",
+      "000660.KS",
+      "005930.KS",
+      "2408.TW",
+      "2344.TW",
+      "MU",
+      "HSTECH",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": ""
   }
 ]
