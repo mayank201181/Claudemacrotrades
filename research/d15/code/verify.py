@@ -88,7 +88,7 @@ def editorial():
     report = (D / "stands_out.md").read_text()
     digest = json.loads((D / "codex_research.json").read_text())
     n = len(digest)
-    assert n in (3, 12)
+    assert n in (3, 7, 12)
     keys = set("topic headline n base_rate caveat assets as_of why_rejected".split())
     assert [r["topic"] for r in digest] == list(range(1, n+1))
     for r in digest:

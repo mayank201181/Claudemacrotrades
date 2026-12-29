@@ -1,0 +1,2 @@
+code,date,start,n_grid,previous_252_from,missing_window,missing_lead,hits,peak,mark,gap_pct,qualifies,year_end,live
+BRL,2001-03-30,2000-04-03,254,1999-04-06,0,0,21.0,2.1714605484051,2.1525135869565,-0.8725445858326131,yes,False,False

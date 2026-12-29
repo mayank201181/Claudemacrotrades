@@ -1,6 +1,6 @@
 # D15 · Coverage and source limits
 
-**52 topic checks** · 35 done · 17 partial · 0 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Rows below concern the requested work, not the strength of any finding.
+**97 topic checks** · 62 done · 35 partial · 0 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Rows below concern the requested work, not the strength of any finding.
 
 [Scan](stands_out.md) · [Shared receipts](common_sources.csv) · [Definitions and rebuild order](code/README.md) · [Offline checks](code/verify.py)
 
@@ -73,6 +73,51 @@
 | 3 | Ordinary rates, sizes and small samples | done | All-date controls and THIN dates with descriptive chance tails in detail tables. |
 | 3 | 22–28 Dec gaps, dates, FX dating | done | [Availability](t03_availability.csv). Nikkei and KOSPI filled with dated marks. HY gap retained. No Yahoo FX daily bars. |
 | 3 | Chart | done | [S&P movement](charts/t03_volatility.png), signal close to fifth close, year turns separate. |
+| 4 | Activity universe, missing stretches, ≥4 reports and ≥3 misses in five sessions | partial | [Audit](t04_release_audit.csv) and [roster](t04_clusters.csv). FF from 2007. No 2004–06 panel. One headline per report, 622 disjoint windows. |
+| 4 | Consensus and 28 December evidence | partial | [TV snapshots](t04_december.csv) show goods −148B before and −147.2B after. Dallas and inventory surveys absent. Forecast medians unverified. |
+| 4 | Six-week calendar, >60% hike, none priced, delivery | partial | C12 and Jan–Feb ZQ. [Episodes](t04_episodes.csv) with two pricing cutoffs. 125/622 prior quotes usable. [Sensitivity](t04_sensitivity.csv) includes month-end distortion and larger moves. |
+| 4 | Repricing, release date, following close and last pre-meeting close | partial | [Policy](t04_policy.csv) and [daily strip](t04_pricing.csv). Historical prices are daily. Fixed Jan contracts available for December 2026. |
+| 4 | 2y, DXY and S&P to C0 and C1, daily and intraday | partial | [Paths](t04_paths.csv). No cash 2y intraday, TU price separately. DXY intraday history from 2018 with gaps. No cash S&P before open. |
+| 4 | Payrolls, CPI, ISM removing a hike | partial | [Dates](t04_news.csv). 6, 6 and 10 mostly priced cases for jobs, CPI and services ISM. Zero manufacturing ISM matches. |
+| 4 | Ordinary dates, no hike, all dates and full pre-state splits | done | [Direction, size and n](t04_splits.csv) on observed windows, with missing states separate. |
+| 4 | Nearest five | done | [Five by pool and market](t04_nearest.csv) against [28 December states](t04_targets.csv). |
+| 4 | Year turn and 22–28 December blanks | done | [Split paths](t04_year_turn.csv), [split releases](t04_year_counts.csv), [audit](t04_audit.csv). January decision pending. |
+| 4 | Chart, sources and methods | done | [Chart](charts/t04_fed.png), [receipts](t04_sources.csv) and [notes](t04_growth.md). |
+| 5 | Goods event search, completeness and date freeze | done | [Year audit](t05_audit.csv), frozen date hashes. Missing months and duplicate months identified. |
+| 5 | Advance goods surprise vs consensus, prior z | partial | 127 archived forecasts out of 133 goods entries from July 2015. Survey provenance uncertain. 28 Dec separate provisional comparator. |
+| 5 | Next GDPNow update and latest dated level | partial | [119 same-target matches](t05_goods.csv). Latest verified 23 Dec +0.776%. No later estimate confirmed. |
+| 5 | One-point cuts and close → next | done | [38 cuts](t05_cuts.csv), 2y, 10y and DXY prior → event → following close. Rounded threshold also shown. |
+| 5 | Intraday and ordinary releases | partial | [TU/TY proxies, TNX and DXY](t05_intraday.csv) for goods. Hourly brackets start early. Model times unknown, daily fallback. |
+| 5 | Official first GDP surprise | done | [All 48 first prints](t05_first_gdp.csv), own prior history. 22 affected completed quarters, Q4 2026 pending. |
+| 5 | Same-quarter inventory reversal | done | [Offsets](t05_inventory.csv) at final model and first BEA print. Four completed advance cases with both cuts ≥1 pp. |
+| 5 | Pre-event 5/21, 50/200, US2, RV, leveraged positioning | done | [Counts on both sides](t05_pre.csv) for all three assets at both daily horizons. |
+| 5 | Nearest five | done | [Dated matches and outcomes](t05_nearest.csv) to 24 Dec state for model cuts, goods misses and z ≤ −1. |
+| 5 | Bases and THIN | done | [Ordinary direction, median and small-group chance](t05_summary.csv), inventory table separately. |
+| 5 | 22–28 Dec and year turns | done | [Marks](t05_availability.csv), [bar clocks](t05_tape_check.csv), [market](t05_market_turns.csv) and [model](t05_model_turns.csv) legs. |
+| 5 | Chart | done | [Goods surprise to model change](charts/t05_gdpnow.png). |
+| 6 | Dated Asian and Latin American remarks, 1997–2026 | partial | Two direct reports. BIS annual files and selected national and wire corpora leave large executive and press gaps. |
+| 6 | Five local-language searches and construction | done | Indonesian, Korean, Turkish, Spanish and Portuguese. Archive spans, keywords, negatives and frozen ledger in t06_tables.md. |
+| 6 | Record or decade low within three sessions | partial | Exact decade with complete grid coverage and ±3 reference dates. Shorter-history records and intraday lows missed. |
+| 6 | 28 Dec Indonesia verification | partial | ECB 18,448 and indicative hourly 18,458. Exact 18,457 and speaker unknown. |
+| 6 | D0, +1, +2 table and +20 background | done | Prior fix to report and each subsequent horizon, endpoints in t06_cases.csv. |
+| 6 | Rate rise in seven days | done | No rise across covered cases. Holidays checked separately. |
+| 6 | Reserve sales and either policy action | partial | Mexico auction confirmed. Other outcomes unknown. No verified neither cell. |
+| 6 | Heads of state, PM, ministers and governors apart | partial | Both firm attributions are ministers. One conditional governor and one tentative president separate. No qualifying PM. |
+| 6 | Pre-event split | done | t06_splits.csv has dates and unknown cells, CFTC MXN where available. |
+| 6 | Five nearest setups | partial | Two direct reports. All five broader candidates ranked separately from five IDR settings. |
+| 6 | Comparable dates and chance | done | Country and low timing matched, overlapping base dates. See t06_baselines.csv. |
+| 6 | Chart | done | Prior reference to D0, +1, +2 and +20 against matched medians. |
+| 7 | 1995–2026 annual screen and missing periods | partial | All 352 December anchors screened. 301/341 prior years classified. Earlier fixes and VND gaps block 40. Current year provisional. |
+| 7 | 15 fresh one-year highs and finish within 1% | done | Daily strict 252-session highs and trailing 12 calendar months. Frozen t07_screen.csv. |
+| 7 | PHP 36 record closes in 2026 | partial | 41 on unrounded reference fixes since continuous history starts in 1999, 38 rounded to cents. Press log unavailable. |
+| 7 | All eleven pairs individually | done | Each reported separately including MYR and THB zero qualifying years in classified sample. |
+| 7 | First 5 and 20 January sessions | done | 21 day-five and 19 day-twenty paths. Jan 1999 had 19 dates. Extra 1 Feb outcomes separately. |
+| 7 | Same screen at other month-ends and all-date bases | done | Identical state and horizon, counts, medians and chance in t07_comparison.csv. |
+| 7 | Next central bank meeting | partial | 10/21 decision directions. Calendar gaps, Taiwan direction and Vietnam unavailable. Effective rate context apart. |
+| 7 | Prior state split | done | t07_splits.csv reports counts by country and horizon, with TFF BRL and MXN where covered. |
+| 7 | Five nearest settings | done | Five earlier qualifying Decembers and five same-country non-December controls per current pair. |
+| 7 | Seasonal mechanism | done | Sato 7 Dec 2015 on regulation and year-end liquidity, causal link uncertain. |
+| 7 | Chart and THIN cases | done | Three dated PHP and IDR paths with matched medians, frequency, chance and alternative clock. |
 
 ## Sources wanted
 
@@ -80,3 +125,7 @@
 - **1 · Payrolls.** Direct Dukascopy gold minutes returned HTTP 429. Verified contemporaneous survey medians, documented early gold timestamps, complete Treasury futures minutes and daily roll histories are missing. [Sources](t01_payrolls.md).
 - **2 · Tokyo.** A continuous, verified USDJPY implied volatility series and 1990–98 Tokyo intraday bars are missing. Cboe JYVIX was inaccessible, Yahoo had no history and FRED did not return the series. [Coverage](t02_tables.md).
 - **3 · VIX and MOVE.** Direct HY history and one 7 Dec MOVE snapshot returned HTTP 503. Cboe VIX returned a redirect. Independent ICE confirmation of 28 Dec MOVE and the 28 Dec HY spread are still missing. [Source checks](t03.md).
+- **4 · Growth and hike pricing.** The daily BIS WS_CBPOL and FRED DFEDTAR requests returned HTTP 503. The independent BIS bulk file is usable for policy levels. Deferred ZQ strips to cover the full six weeks, cash 2y intraday, and first-published surveys before 2007 or for Dallas and inventories are missing. [Pricing limits](t04_growth.md).
+- **5 · GDPNow.** FRED GDPNOW and a second mirror returned HTTP 503. The Atlanta Fed domain was outside the available sources. One early TradingView request failed. We need timed updates after 23 Dec, survey medians and longer intraday coverage. [Release evidence](t05.md).
+- **6 · Officials.** The Indonesian speaker and statement, daily reserve sales and full executive and press archives remain unverified. Seven supplementary Mexican transcripts returned HTTP 503. [Failed URLs](t06_sources.csv) and [search](t06_tables.md).
+- **7 · Year-end highs.** We lack the Philippine domestic record log, full early spot and VND history, the Taiwan rate direction, Vietnam calendar, and some older and recent meeting records. Four archived CBRT summaries failed with HTTP 503 in August 2008, May 2015, March 2016 and October 2021. [Calendar and pricing limits](t07_tables.md).

@@ -1,0 +1,53 @@
+group,sample,n,raise,hold,cut,unknown
+All,qualifying Dec,21,2,7,1,11
+All,qualifying other,341,63,81,20,177
+All,all Dec,301,21,95,29,156
+All,all other,3396,279,1042,325,1750
+ex TRY,qualifying Dec,12,1,4,1,6
+ex TRY,qualifying other,249,53,68,13,115
+ex TRY,all Dec,272,20,85,26,141
+ex TRY,all other,3074,263,940,300,1571
+PHP,qualifying Dec,2,0,1,0,1
+PHP,qualifying other,44,18,17,3,6
+PHP,all Dec,25,1,11,2,11
+PHP,all other,286,32,100,32,122
+IDR,qualifying Dec,1,0,1,0,0
+IDR,qualifying other,25,10,12,0,3
+IDR,all Dec,27,1,11,2,13
+IDR,all other,298,20,116,24,138
+INR,qualifying Dec,3,1,0,1,1
+INR,qualifying other,51,6,14,5,26
+INR,all Dec,31,2,8,4,17
+INR,all other,352,20,109,33,190
+KRW,qualifying Dec,2,0,1,0,1
+KRW,qualifying other,26,4,4,1,17
+KRW,all Dec,31,2,13,0,16
+KRW,all other,348,21,134,19,174
+TWD,qualifying Dec,1,0,0,0,1
+TWD,qualifying other,14,0,0,0,14
+TWD,all Dec,30,0,0,0,30
+TWD,all other,340,0,0,0,340
+MYR,qualifying Dec,0,0,0,0,0
+MYR,qualifying other,15,6,4,0,5
+MYR,all Dec,31,1,10,1,19
+MYR,all other,352,11,112,13,216
+THB,qualifying Dec,0,0,0,0,0
+THB,qualifying other,22,2,7,1,12
+THB,all Dec,30,1,10,4,15
+THB,all other,333,22,124,28,159
+VND,qualifying Dec,1,0,0,0,1
+VND,qualifying other,19,0,0,0,19
+VND,all Dec,9,0,0,0,9
+VND,all other,111,0,0,0,111
+BRL,qualifying Dec,1,0,0,0,1
+BRL,qualifying other,24,5,6,2,11
+BRL,all Dec,28,7,9,8,4
+BRL,all other,317,83,95,94,45
+MXN,qualifying Dec,1,0,1,0,0
+MXN,qualifying other,9,2,4,1,2
+MXN,all Dec,30,5,13,5,7
+MXN,all other,337,54,150,57,76
+TRY,qualifying Dec,9,1,3,0,5
+TRY,qualifying other,92,10,13,7,62
+TRY,all Dec,29,1,10,3,15
+TRY,all other,322,16,102,25,179

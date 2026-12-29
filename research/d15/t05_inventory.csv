@@ -1,0 +1,17 @@
+condition,measure,n,yes,all_n,all_yes,dates,thin,chance_pct
+headline and NX,inv_offsets_nx,5,1,13,6,2020-05-29 2025-02-28 2026-01-29 2026-06-26 2026-09-30,THIN,23.92639
+headline and NX,inv_offsets_cut,5,0,13,4,2020-05-29 2025-02-28 2026-01-29 2026-06-26 2026-09-30,THIN,15.90361
+headline and NX,bea_inv_offsets_nx,5,0,13,5,2020-05-29 2025-02-28 2026-01-29 2026-06-26 2026-09-30,THIN,8.825375
+headline and NX,model_reversed,5,1,13,4,2020-05-29 2025-02-28 2026-01-29 2026-06-26 2026-09-30,THIN,51.24497
+advance and both,inv_offsets_nx,4,1,13,6,2020-05-29 2025-02-28 2026-06-26 2026-09-30,THIN,37.22909
+advance and both,inv_offsets_cut,4,0,13,4,2020-05-29 2025-02-28 2026-06-26 2026-09-30,THIN,22.97188
+advance and both,bea_inv_offsets_nx,4,0,13,5,2020-05-29 2025-02-28 2026-06-26 2026-09-30,THIN,14.34123
+advance and both,model_reversed,4,1,13,4,2020-05-29 2025-02-28 2026-06-26 2026-09-30,THIN,63.81079
+advance and majority,inv_offsets_nx,3,0,13,6,2025-02-28 2026-06-26 2026-09-30,THIN,15.6122
+advance and majority,inv_offsets_cut,3,0,13,4,2025-02-28 2026-06-26 2026-09-30,THIN,33.18161
+advance and majority,bea_inv_offsets_nx,3,0,13,5,2025-02-28 2026-06-26 2026-09-30,THIN,23.30451
+advance and majority,model_reversed,3,0,13,4,2025-02-28 2026-06-26 2026-09-30,THIN,33.18161
+all advance headline cuts,inv_offsets_nx,6,2,13,6,2020-05-29 2020-12-30 2022-02-28 2025-02-28 2026-06-26 2026-09-30,THIN,41.83387
+all advance headline cuts,inv_offsets_cut,6,1,13,4,2020-05-29 2020-12-30 2022-02-28 2025-02-28 2026-06-26 2026-09-30,THIN,40.37071
+all advance headline cuts,bea_inv_offsets_nx,6,1,13,5,2020-05-29 2020-12-30 2022-02-28 2025-02-28 2026-06-26 2026-09-30,THIN,25.79725
+all advance headline cuts,model_reversed,6,1,13,4,2020-05-29 2020-12-30 2022-02-28 2025-02-28 2026-06-26 2026-09-30,THIN,40.37071

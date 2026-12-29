@@ -17,7 +17,7 @@
   },
   {
     "topic": 2,
-    "headline": "USDJPY fell 4% intraday in two of 24 New Year shutdowns, January 2008 and 2019.",
+    "headline": "USDJPY traded at least 4% below the last Tokyo close in two of 24 New Year shutdowns, January 2008 and 2019.",
     "n": 24,
     "base_rate": "10/735 matching ordinary windows from 17:00 to 09:00 JST. Median absolute excursion 1.14% over closures vs 1.11% matched.",
     "caveat": "THIN. Both extremes came after 31 Dec. Overlapping controls, no Tokyo minutes before 1999, three incomplete later turns.",
@@ -47,5 +47,72 @@
     ],
     "as_of": "2026-12-28",
     "why_rejected": "C32 had 13/15 quiet S&P periods. At a 63-session VIX low, MOVE up at least 5% in one or five sessions gave 11/20 or 29/45 quiet next weeks, versus 93/138 for the VIX low alone and 4,392/8,785 overall."
+  },
+  {
+    "topic": 4,
+    "headline": "The Fed hiked at 8 of 9 meetings with >15 through 25 bp priced before the cluster’s last activity release. Measuring before the first release gives 3 of 5.",
+    "n": 9,
+    "base_rate": "More than 15 through 25 bp priced before ordinary activity days led to 9 hikes in 12 decisions. All activity days in that band gave 12/20. All observable clusters before the first release gave 9/57.",
+    "caveat": "THIN. January 2007 to December 2026. Only 125 of 622 clusters have a prior futures estimate. A month-end fixing distorts June 2016 and two 2008 holds drop out at the later cutoff. Dallas and inventory surveys unverified.",
+    "assets": [
+      "US fed funds futures",
+      "US 2y yield",
+      "DXY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The apparent dollar resilience was ordinary for that pricing. DXY rose from prior close to release close in 9/12 episodes versus 20/27 ordinary days. From just before the last release it rose only 4/7 times versus 22/41 all observable clusters."
+  },
+  {
+    "topic": 5,
+    "headline": "GDPNow fell on the first update after 26/30 advance goods misses of at least one historical standard deviation. Only 6/30 lost a full point.",
+    "n": 30,
+    "base_rate": "72/108 lower and 7/108 down at least 1 pp across matched releases with a surprise history",
+    "caveat": "Concurrent data and uncertain survey provenance. Last verified Q4 estimate +0.78% on 23 Dec, before the 28 Dec release.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "GDPNow"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "A one-point model cut did little to separate first GDP misses, 13/22 affected quarters against 26/48 overall."
+  },
+  {
+    "topic": 6,
+    "headline": "Both local currencies gained through +1. Only TRY held through +2.",
+    "n": 2,
+    "base_rate": "Through +1 MXN rose on 79/162 comparable dates and TRY on 284/1,388. Through +2 the counts were 72/162 and 234/1,381.",
+    "caveat": "THIN. Selective archives, both finance ministers. IDR quote unverified. Sales unknown for Turkey.",
+    "assets": [
+      "USDMXN",
+      "USDTRY",
+      "USDIDR",
+      "USDMYR"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": ""
+  },
+  {
+    "topic": 7,
+    "headline": "USD finished higher by January session 20 in 15/19 cases, including 8/8 TRY.",
+    "n": 19,
+    "base_rate": "209/311 same-state other month-ends. Excluding TRY, January 7/11 versus 134/228 elsewhere.",
+    "caveat": "Twenty sessions must fit in the month. Missing early and VND histories. December 2026 provisional.",
+    "assets": [
+      "USDPHP",
+      "USDIDR",
+      "USDINR",
+      "USDKRW",
+      "USDTWD",
+      "USDMYR",
+      "USDTHB",
+      "USDVND",
+      "USDBRL",
+      "USDMXN",
+      "USDTRY"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The pooled January median was +1.07% vs +0.60% elsewhere. Removing TRY left +0.15% vs +0.25%."
   }
 ]
