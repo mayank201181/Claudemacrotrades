@@ -22,7 +22,15 @@ SPECS = {
     'vega': {LABEL[t]: (t, 63) for t in (126, 252, 504)},
     # Start, end and (when different from start) the length of the forward.
     'fva': {'1M1M': (21, 42), '2M1M': (42, 63, 21), '3M3M': (63, 126), '6M6M': (126, 252)},
+    'correlation': {LABEL[t]: (t,) for t in (63, 126, 252)},
 }
+
+
+def implied_correlation(cross, a, b):
+    rho = (a*a + b*b - cross*cross) / (2*a*b)
+    if not -1 <= rho <= 1:
+        raise ValueError('Implied correlation outside −1 to 1')
+    return rho
 
 
 def forward_vol(t1, t2, v1, v2):
@@ -173,7 +181,32 @@ class Panel:
         o = engine.outcomes(self.frame(s), self.meta[s], t)
         return {engine.iso(d): (width, rv) for d, width, rv in zip(o['end'], o['range'], o['classic_rv'])}
 
+    def usd_leg(self, currency):
+        return currency+'USD' if currency+'USD' in self.meta else 'USD'+currency
+
+    def realised(self, a, b, stamp, t):
+        # Intersect closes before differencing. A return spans exactly the
+        # same interval on both legs, even across a local holiday.
+        frames = []
+        for s in (a, b):
+            f = self.frame(s).loc[:stamp, 'close'].copy()
+            for start, end in self.meta[s].get('fx_coverage', {}).get('h10_ranges', []):
+                f.loc[start:end] = np.nan
+            frames.append(f)
+        frame = pd.concat(frames, axis=1, join='inner').dropna().tail(t + 1)
+        if (len(frame) != t+1 or engine.day(frame.index[-1]) != engine.day(stamp)
+                or (frame.index.to_series().diff().dt.days > 20).any() or (frame <= 0).any().any()):
+            raise ValueError('Missing common USD closes')
+        changes = np.diff(np.log(frame.to_numpy()), axis=0)
+        # USD per foreign currency for both legs.
+        changes *= [-1 if s.startswith('USD') else 1 for s in (a, b)]
+        if (np.ptp(changes, axis=0) == 0).any():
+            raise ValueError('Constant USD leg')
+        return float(np.corrcoef(changes.T)[0, 1])
+
     def legs(self, kind, pair, terms):
+        if kind == 'correlation':
+            return [(pair, terms[0])] + [(self.usd_leg(c), terms[0]) for c in (pair[:3], pair[3:])]
         return [(pair, t) for t in terms]
 
     def values(self, kind, pair, terms, stamp, vols):
@@ -188,12 +221,19 @@ class Panel:
         if kind == 'fva':
             fwd = forward_vol(t, terms[1], iv, vols[1])
             return fwd, fwd / vols[terms.index(terms[1] - t)], {}
+        if kind == 'correlation':
+            rho = implied_correlation(*vols)
+            a, b = (self.usd_leg(c) for c in (pair[:3], pair[3:]))
+            realised = self.realised(a, b, stamp, t)
+            return rho, rho - realised, dict(realised=engine.num(realised))
         raise KeyError(kind)
 
     def series(self, kind, pair, terms, book, *, required=None):
         keys = self.legs(kind, pair, terms)
         if 504 in terms:
             raise ValueError('No 2Y DTCC bucket')
+        if not all(s in self.meta for s, _ in keys):
+            raise ValueError('No USD leg in Vol')
         if not all(book.get(k) for k in keys):
             raise ValueError('Missing IV on a required leg')
         stamps = sorted(set.intersection(*(set(book[k]) for k in keys)))
@@ -225,6 +265,8 @@ class Panel:
     def view(self, kind, terms, mixed, pure, preview):
         result = {look: dict(rows=[], missing=[]) for look in LOOKS}
         for pair in sorted(self.meta):
+            if kind == 'correlation' and 'USD' in pair:
+                continue
             try:
                 stamp, baseline, issues = self.series(kind, pair, terms, mixed)
             except ValueError as exc:
