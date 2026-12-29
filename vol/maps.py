@@ -20,7 +20,17 @@ MIN_HISTORY = 20
 SPECS = {
     'gamma': {LABEL[t]: (t,) for t in (5, 10, 21, 42, 63)},
     'vega': {LABEL[t]: (t, 63) for t in (126, 252, 504)},
+    # Start, end and (when different from start) the length of the forward.
+    'fva': {'1M1M': (21, 42), '2M1M': (42, 63, 21), '3M3M': (63, 126), '6M6M': (126, 252)},
 }
+
+
+def forward_vol(t1, t2, v1, v2):
+    # Business time T = sessions / 252. The common divisor cancels.
+    variance = (t2 * v2**2 - t1 * v1**2) / (t2 - t1)
+    if variance < 0:
+        raise ValueError('Negative forward variance')
+    return math.sqrt(variance)
 
 
 def score(x, y):
@@ -175,6 +185,9 @@ class Panel:
             return iv, engine.straddle(iv, t) / width, {}
         if kind == 'vega':
             return iv, iv / vols[1], {}
+        if kind == 'fva':
+            fwd = forward_vol(t, terms[1], iv, vols[1])
+            return fwd, fwd / vols[terms.index(terms[1] - t)], {}
         raise KeyError(kind)
 
     def series(self, kind, pair, terms, book, *, required=None):
