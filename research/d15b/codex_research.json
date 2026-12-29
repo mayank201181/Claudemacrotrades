@@ -1,0 +1,27 @@
+[
+  {
+    "topic": 1,
+    "headline": "VIX rose 29/36 times over the last three US sessions, median +1.13 points. January and February VX each grade D at a 0.10-point round trip, with net gains in 9/22 and 10/22.",
+    "n": 36,
+    "base_rate": "D15 counted 4,190/8,859 (47.3%) positive windows including the cases. Matched year-end VIX rose 28/35 versus 51.4% on controls.",
+    "caveat": "Selected from twelve topics with many splits. The 2026 window is open. The 28 December futures bars are provisional and the two most recent CFE settlements available were dated 24 December.",
+    "assets": [
+      "VIX",
+      "January VX",
+      "February VX",
+      "VIXY",
+      "VXX",
+      "S&P 500",
+      "VXO",
+      "VXN",
+      "RVX",
+      "VSTOXX",
+      "VDAX",
+      "Nikkei VI",
+      "MOVE"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "Six analogue medians were positive but the index search probability was 7.333%, above 5%. Grade C pending joint adjustment. January and February starting premiums covered 11 and 15 of 17 cash rises. Median net changes were −0.040 and −0.075 points.",
+    "grade": "C"
+  }
+]

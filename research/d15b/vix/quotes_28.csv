@@ -1,0 +1,3 @@
+contract,expiry,bar_5m_ny,snapshot_published_utc,provisional_price,VIX_close,provisional_less_VIX_close,official_settle,source,sha256
+VXF2027,2027-01-20,2026-12-28 16:00:00-05:00,2026-12-28 21:15:15+00:00,17.860000,15.430000,2.430000,,https://raw.githubusercontent.com/manumartinb/vix-term-structure/871e9494f1db72abb5c1a24809b407a3f70db087/vivo.json,36ac1139c3430aae4ee3bc2d8057403d3c664c0d44a3ca0c2f56e5e664faa613
+VXG2027,2027-02-17,2026-12-28 16:00:00-05:00,2026-12-28 21:15:15+00:00,18.870000,15.430000,3.440000,,https://raw.githubusercontent.com/manumartinb/vix-term-structure/871e9494f1db72abb5c1a24809b407a3f70db087/vivo.json,36ac1139c3430aae4ee3bc2d8057403d3c664c0d44a3ca0c2f56e5e664faa613

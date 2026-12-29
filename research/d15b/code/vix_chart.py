@@ -21,7 +21,7 @@ def chart(cases):
         z=cases.dropna(subset=[k])
         if k!='VIX':
             ax.axvspan(1989.4,2003.5,color='#f0f3f6',zorder=0)
-            ax.text(1996.5,.53,'Before VX launched',color='#697f90',fontsize=11,
+            ax.text(1996.5,.20,'Before VX launched',color='#697f90',fontsize=11,
                     transform=ax.get_xaxis_transform(),ha='center',va='bottom')
         ax.bar(z.year,z[k],width=.70,color=['#006d76' if x>0 else '#b44b2c' for x in z[k]])
         ax.set_axisbelow(True)
