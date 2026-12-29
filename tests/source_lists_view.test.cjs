@@ -1,4 +1,4 @@
-// The Antigravity, Grok and Codex buttons on YouTube, Podcast and Substack (owner's asks, 25 and 28 Dec 2026). Made-up rows only.
+// The Grok, Codex and Neon buttons on YouTube, Podcast and Substack (owner's asks, 25 and 28 Dec 2026). Made-up rows only.
 // Run: cd tests && npm ci && node source_lists_view.test.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -14,7 +14,7 @@ const LIST = { d: '2026-12-25', family: 'youtube', built_at: '2026-12-25T01:20:0
   other: [['A film review.', [src('f')]]], none: [src('q')] };
 const GROK = { read: 1, note: '1 video read by Grok', groups: [{ t: 'Rates', items: [['Grok line.', [src('g')], ['Fact <i>one</i>', 'View two']]] }], other: [], none: [] };
 async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) return; await new Promise((r) => setTimeout(r, 5)); } throw new Error('timed out: ' + label); }
-function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LIST.built_at }], fail = '', session = { user: { email: 'owner@example.test' } } } = {}) {
+function load(url, { lists = [{ d: '2026-12-25', family: 'youtube_neon', built_at: LIST.built_at }], fail = '', session = { user: { email: 'owner@example.test' } } } = {}) {
   const w = new JSDOM(shell, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window, calls = [];
   const RealDate = w.Date, at = Date.parse('2026-12-25T08:00:00Z');
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
@@ -36,12 +36,12 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LI
 (async () => {
   const o = load('https://desk.test/'), { $, d } = o;
   await until(() => /digest of 2026-12-25/.test(o.body()), 'the tab as before');
-  assert.deepEqual(o.names(), ['Gemini', 'Opus 5.6', 'Antigravity']);
-  assert.notEqual($('#sourceSeg .active').textContent, 'Antigravity', 'the tab still opens on a digest');
+  assert.deepEqual(o.names(), ['Gemini', 'Opus 5.6', 'Neon']);
+  assert.notEqual($('#sourceSeg .active').textContent, 'Neon', 'the tab still opens on a digest');
   assert.equal(o.calls.includes('dash_source_list'), false, 'the list is read only when it is asked for');
-  $('#sourceSeg [data-src="antigravity"]').click();
+  $('#sourceSeg [data-src="neon"]').click();
   await until(() => /Alpha says/.test(o.body()), 'the list');
-  assert.match($('#feedMeta').textContent, /Viewing Antigravity · 2026-12-25 · on the dashboard since 2026-12-25 09:20 SGT/);
+  assert.match($('#feedMeta').textContent, /Viewing Neon · 2026-12-25 · on the dashboard since 2026-12-25 09:20 SGT/);
   assert.match(o.body(), /Alpha says <b>x<\/b> & y\./, 'text is escaped');
   assert.deepEqual([...d.querySelectorAll('#feedBody h3')].map((x) => x.textContent), ['Rates 10', 'Oil 1']);
   assert.equal(d.querySelectorAll('#feedBody .sl-more .sl-item').length, 1); assert.match($('.sl-item details').textContent, /1 more on this[\s\S]*Show d/); assert.match($('.sl-more summary').textContent, /1 more/);
@@ -54,7 +54,7 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube', built_at: LI
   // Grok's and Codex's lists have a button each, with what they noted under every show; a podcast list stays off YouTube.
   const g = load('https://desk.test/', { lists: ['youtube', 'youtube_grok', 'youtube_codex', 'youtube_neon', 'youtube_carbon', 'podcast_grok', 'youtube_other'].map((family) => ({ d: '2026-12-25', family, built_at: LIST.built_at })) });
   await until(() => /digest of 2026-12-25/.test(g.body()), 'with three lists');
-  assert.deepEqual(g.names(), ['Gemini', 'Opus 5.6', 'Antigravity', 'Grok', 'Codex', 'Neon'], 'Carbon is hidden since 29 Dec');
+  assert.deepEqual(g.names(), ['Gemini', 'Opus 5.6', 'Grok', 'Codex', 'Neon'], 'Carbon and Antigravity are hidden');
   g.$('#sourceSeg [data-src="grok"]').click();
   await until(() => /Grok line/.test(g.body()), "Grok's list");
   assert.match(g.body(), /2 noted[\s\S]*Fact <i>one<\/i>[\s\S]*View two/); assert.match(g.$('#feedMeta').textContent, /Viewing Grok · 2026-12-25 · on the dashboard since/);
