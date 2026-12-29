@@ -23,6 +23,7 @@ SPECS = {
     # Start, end and (when different from start) the length of the forward.
     'fva': {'1M1M': (21, 42), '2M1M': (42, 63, 21), '3M3M': (63, 126), '6M6M': (126, 252)},
     'correlation': {LABEL[t]: (t,) for t in (63, 126, 252)},
+    'spread': {LABEL[t]: (t,) for t in (63, 126, 252)},
 }
 
 
@@ -179,6 +180,11 @@ class Panel:
 
     def _outcome(self, s, t):
         o = engine.outcomes(self.frame(s), self.meta[s], t)
+        # Noon-only bridge observations cannot stand in for daily closes.
+        for start, end in self.meta[s].get('fx_coverage', {}).get('h10_ranges', []):
+            overlap = (o['start'] <= engine.day(end)) & (o['end'] >= engine.day(start))
+            o['classic_rv'][overlap] = np.nan
+            o['range'][overlap] = np.nan
         return {engine.iso(d): (width, rv) for d, width, rv in zip(o['end'], o['range'], o['classic_rv'])}
 
     def usd_leg(self, currency):
@@ -226,6 +232,11 @@ class Panel:
             a, b = (self.usd_leg(c) for c in (pair[:3], pair[3:]))
             realised = self.realised(a, b, stamp, t)
             return rho, rho - realised, dict(realised=engine.num(realised))
+        if kind == 'spread':
+            _, rv = self.outcome(pair, t).get(stamp, (None, None))
+            if rv is None or not math.isfinite(rv):
+                raise ValueError('Missing daily closes on IV date')
+            return iv, iv - rv, dict(rv=engine.num(rv))
         raise KeyError(kind)
 
     def series(self, kind, pair, terms, book, *, required=None):
