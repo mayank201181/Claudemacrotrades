@@ -5,11 +5,13 @@ import datetime as dt
 import importlib.util
 import json
 import pathlib
+import urllib.error
 
 import pytest
 
 PATH = pathlib.Path(__file__).resolve().parents[1] / "scripts/transcribe/transcribe.py"
 NOW = dt.datetime.now(dt.timezone.utc)
+FAR = NOW.timestamp() + 9999
 SINCE = NOW - dt.timedelta(hours=26)
 
 
@@ -43,6 +45,10 @@ def web(calls, listing, shorts=None):
             return atom([("bshort", 0.1), ("bshort2", 8), ("bshort3", 70)])
         if url.endswith("channel_id=UCworld") or url.endswith("playlist_id=UUSHworld"):
             return atom([(f"ws{i}", 0.25 + i / 4) for i in range(15)])
+        if url.endswith("playlist_id=UULVbloom"):
+            raise urllib.error.HTTPError(url, 404, "no live streams", None, None)
+        if url.endswith("playlist_id=UULVworld"):
+            return atom([("wlive", 7), ("wlive2", 50)])
         if url.endswith("playlist_id=UULFworld"):
             return atom([("w0", 5), ("w1", 9), ("w2", 40)])
         if url.endswith("channel_id=UCquiet"):
@@ -74,7 +80,7 @@ def test_a_busy_channel_is_followed_back_to_the_previous_run(tr, monkeypatch):
     got = {v["video_id"]: v for v in found}
     assert problems == []
     assert {v for v in got if v[0] == "b"} == {"bshort", "bshort2"} | {f"b{i}" for i in range(20)} - {"b17"}
-    assert {v for v in got if v[0] == "w"} == {"w0", "w1"} | {f"ws{i}" for i in range(18)}
+    assert {v for v in got if v[0] == "w"} == {"w0", "w1", "wlive"} | {f"ws{i}" for i in range(18)}
     assert {v for v in got if v[0] == "q"} == {"q0"}
     assert sum("supadata" in u for u in calls) == 2 and sum("quiet" in u for u in calls) == 1
     # a video from the provider's list carries the feed's oldest time, marked as an upper bound, and its own title
@@ -118,8 +124,170 @@ def test_a_run_keeps_the_mark_and_does_nothing_twice(tr, tmp_path, monkeypatch, 
     assert tr.main(["run"]) == 0
     state = json.loads((tmp_path / "state.json").read_text())["done"]
     assert {g for g, v in state.items() if v.get("before")} == {f"yt:b{i}" for i in range(15, 20)}
-    assert len(asked) == len(set(asked)) == len(state) - 2 == 40
+    assert len(asked) == len(set(asked)) == len(state) - 2 == 41
     index = (tmp_path / "transcripts" / f"transcripts_index_{tr.sgt_date()}.md").read_text(encoding="utf-8")
-    assert index.count("\tbefore ") == 5 and index.count("\nyoutube\t") == 40
-    assert tr.main(["run"]) == 0 and len(asked) == 40
+    assert index.count("\tbefore ") == 5 and index.count("\nyoutube\t") == 41
+    assert tr.main(["run"]) == 0 and len(asked) == 41
     assert "not transcribed" not in capsys.readouterr().out
+
+
+# ---- the open search (29 Dec 2026): videos of channels nobody follows
+
+def hit(vid, name="Small channel", ago="5 hours ago", secs=1500, title=None, views=100):
+    return {"id": vid, "title": title or f"{vid} on rates", "duration": secs, "viewCount": views, "uploadDate": ago,
+            "description": "about", "channel": {"id": "UCx", "name": name}}
+
+
+def open_web(calls, hits, left=20000, feed=()):
+    def get(url, timeout=60, headers=None):
+        calls.append(url)
+        if url.endswith("/v1/me"):
+            return json.dumps({"maxCredits": 30000, "usedCredits": 30000 - left}).encode()
+        if "youtube/search" in url:
+            if isinstance(hits, Exception):
+                raise hits
+            return json.dumps({"results": hits}).encode()
+        assert url.endswith("playlist_id=UULFwatch"), url
+        return atom(feed)
+    return get
+
+
+def scorer(points):
+    """A model that gives each line the score of its title's first word, 0 when it has none."""
+    def chat(system, user, key):
+        if system.startswith("Below"):
+            return "strike on somewhere markets\nchip bill"
+        return "\n".join(f"{ln.split('.')[0]}\t{points.get(ln.split('. ')[1].split()[0], 0)}" for ln in user.splitlines())
+    return chat
+
+
+@pytest.fixture
+def op(tr, tmp_path):
+    (tmp_path / "youtube_searches.tsv").write_text("# note\nMKT|bond yields|long\n")
+    (tmp_path / "youtube_watch.tsv").write_text("# note\nUUwatch|Busy news\n")
+    return tr
+
+
+def test_the_open_search_keeps_the_best_and_drops_the_rest(op, monkeypatch):
+    calls = []
+    hits = [hit("low"), hit("good", views=5), hit("seen", views=9), hit("short", secs=100), hit("old", ago="4 days ago"),
+            hit("soon", ago=None), hit("foreign", title="Ничего о ставках"), hit("live", ago="Streamed 2 hours ago")]
+    monkeypatch.setattr(op, "http_get", open_web(calls, hits, feed=[("w1", 3), ("w2", 60)]))
+    monkeypatch.setattr(op, "chat", scorer({"good": 7, "seen": 7, "live": 8, "w1": 6, "low": 4, "short": 9, "old": 9, "soon": 9}))
+    cands, problems = op.search_youtube(26, ["a headline"], "k", "k", FAR)
+    assert problems == [] and [v["video_id"] for v in cands] == ["live", "seen", "good", "w1"]
+    # the listed search and the two event searches, each by views and by relevance
+    assert sum("youtube/search" in u for u in calls) == 6
+    picks = op.take_picks(cands, {"done": {"yt:seen": {"date": "2026-12-01", "show": "x"}}}, {"yt:w1"})
+    assert [(v["guid"], v["tier"], v["show"]) for v in picks] == [("yt:live", "S", "Small channel"), ("yt:good", "S", "Small channel")]
+
+
+def test_a_day_has_one_limit_and_no_channel_fills_it(op, monkeypatch):
+    monkeypatch.setattr(op, "MAX_PICKS", 6)
+    cands = [{"video_id": f"n{i}", "show": "News" if i < 6 else f"c{i}"} for i in range(12)]
+    assert [v["video_id"] for v in op.take_picks(cands, {"done": {}}, set())] == ["n0", "n1", "n2", "n3", "n6", "n7"]
+    today = {f"yt:d{i}": {"date": op.sgt_date(), "show": "News", "tier": "S"} for i in range(4)}
+    assert [v["video_id"] for v in op.take_picks(cands, {"done": today}, set())] == ["n6", "n7"]
+
+
+def test_the_open_search_says_what_failed(op, monkeypatch):
+    monkeypatch.setattr(op.time, "sleep", lambda s: None)
+    monkeypatch.setattr(op, "chat", scorer({"w1": 6}))
+    monkeypatch.setattr(op, "http_get", open_web([], OSError("HTTP Error 429"), feed=[("w1", 3)]))
+    cands, problems = op.search_youtube(26, [], "k", "k", FAR)
+    assert [v["video_id"] for v in cands] == ["w1"] and len(problems) == 1 and "2 of 2 searches failed (HTTP Error 429)" in problems[0]
+    calls = []
+    monkeypatch.setattr(op, "http_get", open_web(calls, [], left=100, feed=[("w1", 3)]))
+    cands, problems = op.search_youtube(26, ["a headline"], "k", "k", FAR)
+    assert [v["video_id"] for v in cands] == ["w1"] and "only 100 Supadata credits" in problems[0]
+    assert not any("youtube/search" in u for u in calls)
+
+    def dead(*a):
+        raise OSError("down")
+    monkeypatch.setattr(op, "chat", dead)
+    cands, problems = op.search_youtube(26, [], "k", "k", FAR)
+    assert cands == [] and "1 of 1 candidates not scored" in problems[-1]
+
+
+def test_a_found_video_is_read_last_and_marked(op, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("deepinfra_api_key", "test-key")
+    (tmp_path / "youtube_channels.tsv").write_text("A|UUquiet|Quiet|MKT\n")
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: ([], []))
+    feeds, opened = web([], []), open_web([], [hit("good")], feed=[("w1", 3)])
+    monkeypatch.setattr(op, "http_get", lambda url, **k: (feeds if "UCquiet" in url else opened)(url, **k))
+    monkeypatch.setattr(op, "chat", scorer({"good": 7}))
+    monkeypatch.setattr(op, "supadata_transcript", lambda vid, key: ("word " * 200, "en"))
+    assert op.main(["run"]) == 0
+    index = (tmp_path / "transcripts" / f"transcripts_index_{op.sgt_date()}.md").read_text(encoding="utf-8")
+    rows = [ln.split("\t") for ln in index.splitlines() if ln.startswith("youtube\t")]
+    assert [(r[1], r[3], r[4]) for r in rows] == [("q0", "Quiet", "A"), ("good", "Small channel", "S")]
+    # a search that breaks altogether costs the followed channels nothing
+    (tmp_path / "state.json").unlink()
+    monkeypatch.setattr(op, "http_get", lambda url, **k: feeds(url, **k) if "UCquiet" in url else 1 / 0)
+    assert op.main(["run"]) == 0
+    assert "open search failed (division by zero)" in (tmp_path / "transcripts" / f"transcripts_index_{op.sgt_date()}.md").read_text()
+
+
+def test_a_podcast_left_over_is_taken_by_a_later_run(tr, tmp_path, monkeypatch):
+    (tmp_path / "shows.tsv").write_text("1\tA show\n")
+    monkeypatch.setattr(tr, "feed_url", lambda i, cache: "feed")
+    monkeypatch.setattr(tr, "http_get", lambda url, timeout=60: b"")
+    eps = [{"guid": g, "published": NOW - dt.timedelta(hours=h), "type": "full", "duration_s": 1800} for g, h in
+           (("new", 3), ("left", 50), ("read", 51), ("older", 90))]
+    monkeypatch.setattr(tr, "parse_rss", lambda b: [dict(e) for e in eps])
+    found, problems = tr.discover_podcasts(26, {"done": {"read": {}}}, {})
+    assert [e["guid"] for e in found] == ["new", "left"] and problems == []
+
+
+def test_a_slow_search_costs_the_followed_channels_nothing(op, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("deepinfra_api_key", "test-key")
+    (tmp_path / "youtube_channels.tsv").write_text("A|UUquiet|Quiet|MKT\n")
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: ([], []))
+    clock, order = [1000.0], []
+    monkeypatch.setattr(op.time, "time", lambda: clock[0])
+    feeds, opened = web([], []), open_web([], [hit("good")])
+
+    def get(url, **k):
+        if "youtube/search" in url:
+            order.append("search")
+            clock[0] += 421
+        return (feeds if "UCquiet" in url else opened)(url, **k)
+    monkeypatch.setattr(op, "http_get", get)
+    monkeypatch.setattr(op, "chat", scorer({"good": 7}))
+    monkeypatch.setattr(op, "supadata_transcript", lambda vid, key: (order.append(vid), ("word " * 200, "en"))[1])
+    assert op.main(["run", "--cap-minutes", "7"]) == 0
+    assert order[0] == "q0" and "good" not in order
+    assert set(json.loads((tmp_path / "state.json").read_text())["done"]) == {"yt:q0"}
+    # past the cap nothing more is started, and the note is the one the feeder reruns on
+    (tmp_path / "state.json").unlink()
+    capsys.readouterr()
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: (clock.__setitem__(0, clock[0] + 500), ([], []))[1])
+    order.clear()
+    assert op.main(["run", "--cap-minutes", "7"]) == 0
+    out = capsys.readouterr().out
+    assert order == [] and "note: time cap reached, 1 videos left" in out and "note: time cap reached, open search left" in out
+
+
+def test_a_missing_channel_name_is_looked_up_while_there_is_time(op, tmp_path, monkeypatch):
+    monkeypatch.setenv("deepinfra_api_key", "test-key")
+    (tmp_path / "youtube_channels.tsv").write_text("")
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: ([], []))
+    clock, asked = [1000.0], []
+    monkeypatch.setattr(op.time, "time", lambda: clock[0])
+    opened = open_web([], [{**hit(f"v{i}"), "channel": None} for i in range(25)])
+
+    def get(url, timeout=60, headers=None):
+        if "oembed" not in url:
+            return opened(url, timeout=timeout, headers=headers)
+        asked.append(timeout)
+        if len(asked) > 5:
+            clock[0] += timeout
+            raise OSError("timed out")
+        return json.dumps({"author_name": "Joint show"}).encode()
+    monkeypatch.setattr(op, "http_get", get)
+    monkeypatch.setattr(op, "chat", scorer({f"v{i}": 7 for i in range(25)}))
+    monkeypatch.setattr(op, "supadata_transcript", lambda vid, key: ("word " * 200, "en"))
+    assert op.main(["run", "--cap-minutes", "7"]) == 0
+    shows = [v["show"] for v in json.loads((tmp_path / "state.json").read_text())["done"].values()]
+    assert len(shows) == 25 and shows.count("Joint show") == 5 and shows.count(op.UNNAMED) == 20
+    assert set(asked) == {10} and clock[0] <= 1000 + op.SEARCH_SECONDS + 16 * 10
