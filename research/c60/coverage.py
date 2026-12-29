@@ -19,6 +19,7 @@ def load(root):
             a = json.loads((root / 'assets' / (s + '.json')).read_bytes())
             if (a['build_id'], a['as_of'], a['symbol']) != (index['build_id'], index['as_of'], s):
                 raise ValueError('Mixed editions')
+            a['dtcc_samples'] = m.get('dtcc_samples', {})
             assets[s] = a
     return index, assets
 
@@ -68,6 +69,16 @@ def observations(assets):
             if not stamp or iv is None or stamp > a['as_of']:
                 return
             key = (s, int(t), stamp)
+            latest = a['tenors'][str(t)]['iv_info']
+            ref = a['dtcc_samples'].get(str(t), {}).get('reference')
+            if stamp == latest['date']:
+                info = latest
+            elif ref and stamp == ref['date']:
+                # Only accept an integer print count reproducing the published share.
+                n = ref['n']
+                f = round(ref['forward_share'] * n)
+                if round(f/n, 8) == ref['forward_share']:
+                    info = dict(n=n, n_forward=f, pool_sessions=1 if len(ref['dates']) == 1 else None)
             if key in book and book[key]['iv'] != iv:
                 raise ValueError('Conflicting public observations')
             book[key] = dict(symbol=s, tenor=int(t), date=stamp, iv=iv,

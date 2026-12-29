@@ -36,3 +36,5 @@ count. All public replays lack full mix history. Of 342 last marks, 278 have
 at most half forward. Among the 22 displayed cells touching JPY, BRL, MXN, ZAR,
 HUF, TRY or INR, all eight in the outer 1Y IV deciles fail that majority test.
 A forward-only comparison needs the job's private flagged print groups.
+
+[Follow-up with reconstructed NY17 closes, per-tenor counts and checks](README.md)
