@@ -220,7 +220,12 @@ def test_an_asian_close_survives_the_next_open(monkeypatch, name, zone, minute, 
     for v in daily["indicators"]["quote"][0].values():
         v[1] = None
     today = reply(sym, [at(live, 9)], "1d")
-    hourly = reply(sym, [at(day, 9 + h) for h in range(hours)] + [at(live, 9)])   # closes from 10 up
+    earlier = [d for n in range(20, 1, -1) if (d := day - dt.timedelta(days=n)).weekday() < 5]
+    before = hours * len(earlier)
+    hourly = reply(sym, [at(d, 9 + h) for d in [*earlier, day] for h in range(hours)] + [at(live, 9)])
+    quotes = hourly["indicators"]["quote"][0]
+    for key in ("high", "low", "close"):   # the day's closes run from 10 up
+        quotes[key][before:] = [x - before for x in quotes[key][before:]]
     for r in (daily, today, hourly):
         r["meta"].update(exchangeTimezoneName=tz.key, regularMarketTime=int(at(live, 9, 53).timestamp()))
     monkeypatch.setattr(tl, "http", lambda url: encode(
@@ -232,8 +237,11 @@ def test_an_asian_close_survives_the_next_open(monkeypatch, name, zone, minute, 
     close = expected[0]
     assert last(close) == (day, *expected)
     assert last(close + 1)[0] < day   # another session's close
+    for v in hourly["indicators"]["quote"][0].values():   # an hour is missing: no range for that day
+        v[before + 2] = None
+    assert last(close) == (day, close, None, None)
     for v in hourly["indicators"]["quote"][0].values():   # the bars stop well before the close
-        v[hours - 1] = v[hours - 2] = None
+        v[before + hours - 1] = v[before + hours - 2] = None
     assert last(hours + 7)[0] < day
 
 

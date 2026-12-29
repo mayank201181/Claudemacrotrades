@@ -36,6 +36,7 @@ last-bar date and how many completed sessions it is behind; anything behind is g
 import argparse
 import csv
 import datetime as dt
+from collections import Counter
 from http.client import HTTPException
 import io
 import json
@@ -393,8 +394,9 @@ def close_before_live_session(sym, day, tz, close, live):
     its quote has moved on, so every Asian index fell a session back at the open (29 Dec 2026).
 
     The close is the previous close Yahoo shows against today's live bar, the range comes from the day's hourly bars.
-    The last of those must end within 0.5% of it, which also shows that the close belongs to `day`. Seoul has no bar for
-    its last half hour: such a day gets its close without a range."""
+    The last of those must end within 0.5% of it, which also shows that the close belongs to `day`. The range needs
+    every hourly slot that earlier sessions show, up to the close; otherwise the day gets its close alone, as Seoul
+    always does (Yahoo has no bar for its last half hour)."""
     def read(query):
         res = json.loads(http(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?{query}"))
         res = res["chart"]["result"][0]
@@ -408,12 +410,17 @@ def close_before_live_session(sym, day, tz, close, live):
     prev = meta.get("chartPreviousClose")
     if not _num(prev) or prev <= 0 or [x[0].date() for x in today] != [live]:
         return None
-    hours = [x for x in read("range=5d&interval=60m")[1] if day <= x[0].date() < live and all(map(_num, x[1:]))]
+    month = [x for x in read("range=1mo&interval=60m")[1] if x[0].date() < live and all(map(_num, x[1:]))]
+    hours = [x for x in month if x[0].date() >= day]
     end = dt.datetime.combine(day, close, tz)
     if (not hours or any(x[0].date() != day for x in hours) or hours[-1][0] < end - dt.timedelta(minutes=95)
             or not math.isclose(hours[-1][3], prev, rel_tol=0.005)):
         return None
-    if hours[-1][0] + dt.timedelta(hours=1) < end:
+    earlier = {x[0].date() for x in month} - {day}
+    seen = Counter(x[0].time() for x in month if x[0].date() != day)
+    # Nine days in ten: a half day lacks some slots, and Shanghai's midday break shows a bar only on some days.
+    usual = {slot for slot, n in seen.items() if n >= 0.9 * len(earlier)}
+    if len(earlier) < 10 or not usual <= {x[0].time() for x in hours} or hours[-1][0] + dt.timedelta(hours=1) < end:
         return prev, None, None
     return prev, max(prev, *(x[1] for x in hours)), min(prev, *(x[2] for x in hours))
 
