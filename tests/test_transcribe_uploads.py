@@ -266,3 +266,28 @@ def test_a_slow_search_costs_the_followed_channels_nothing(op, tmp_path, monkeyp
     assert op.main(["run", "--cap-minutes", "7"]) == 0
     out = capsys.readouterr().out
     assert order == [] and "note: time cap reached, 1 videos left" in out and "note: time cap reached, open search left" in out
+
+
+def test_a_missing_channel_name_is_looked_up_while_there_is_time(op, tmp_path, monkeypatch):
+    monkeypatch.setenv("deepinfra_api_key", "test-key")
+    (tmp_path / "youtube_channels.tsv").write_text("")
+    monkeypatch.setattr(op, "discover_podcasts", lambda hours, state, cache: ([], []))
+    clock, asked = [1000.0], []
+    monkeypatch.setattr(op.time, "time", lambda: clock[0])
+    opened = open_web([], [{**hit(f"v{i}"), "channel": None} for i in range(25)])
+
+    def get(url, timeout=60, headers=None):
+        if "oembed" not in url:
+            return opened(url, timeout=timeout, headers=headers)
+        asked.append(timeout)
+        if len(asked) > 5:
+            clock[0] += timeout
+            raise OSError("timed out")
+        return json.dumps({"author_name": "Joint show"}).encode()
+    monkeypatch.setattr(op, "http_get", get)
+    monkeypatch.setattr(op, "chat", scorer({f"v{i}": 7 for i in range(25)}))
+    monkeypatch.setattr(op, "supadata_transcript", lambda vid, key: ("word " * 200, "en"))
+    assert op.main(["run", "--cap-minutes", "7"]) == 0
+    shows = [v["show"] for v in json.loads((tmp_path / "state.json").read_text())["done"].values()]
+    assert len(shows) == 25 and shows.count("Joint show") == 5 and shows.count(op.UNNAMED) == 20
+    assert set(asked) == {10} and clock[0] <= 1000 + op.SEARCH_SECONDS + 16 * 10

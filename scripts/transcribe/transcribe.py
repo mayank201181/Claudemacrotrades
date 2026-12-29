@@ -490,9 +490,9 @@ def channel_feed(ch, prefix=None):
     return out
 
 
-def video_title(vid, field="title"):
+def video_title(vid, field="title", timeout=30):
     q = urllib.parse.urlencode({"format": "json", "url": f"https://www.youtube.com/watch?v={vid}"})
-    return json.loads(http_get("https://www.youtube.com/oembed?" + q, timeout=30))[field]
+    return json.loads(http_get("https://www.youtube.com/oembed?" + q, timeout=timeout))[field]
 
 
 def older_videos(ch, kind, field, listed, done, api_key):
@@ -906,16 +906,18 @@ def cmd_run(a):
         if left < 90 and not a.dry:
             notes.append("time cap reached, open search left for the next run")
         else:
-            res = _safe(search_youtube, a.hours, [v["title"] for v in vids], sd_key, api_key,
-                        time.time() + (SEARCH_SECONDS if a.dry else min(left, SEARCH_SECONDS)))
+            until = time.time() + (SEARCH_SECONDS if a.dry else min(left, SEARCH_SECONDS))
+            res = _safe(search_youtube, a.hours, [v["title"] for v in vids], sd_key, api_key, until)
             if isinstance(res, Exception):
                 problems.append(f"open search failed ({str(res)[:120]})")
             else:
                 problems += res[1]
                 picks = take_picks(res[0], state, {v["guid"] for v in vids})[:max(0, a.max_youtube - len(todo_yt))]
-                for v in picks:
-                    name = _safe(video_title, v["video_id"], "author_name") if v["show"] == UNNAMED else v["show"]
-                    v["show"] = UNNAMED if isinstance(name, Exception) else name
+                unnamed = [v for v in picks if v["show"] == UNNAMED]
+                with cf.ThreadPoolExecutor(max_workers=16) as ex:
+                    names = ex.map(lambda v: in_time(until, video_title, v["video_id"], "author_name", 10), unnamed)
+                    for v, name in zip(unnamed, names):
+                        v["show"] = UNNAMED if isinstance(name, Exception) else name
                 log(f"open search: {len(picks)} videos chosen")
                 do_videos(picks)
 
