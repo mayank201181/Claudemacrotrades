@@ -223,3 +223,11 @@ def test_pure_and_mixed_flags_do_not_drop_thin_points():
     assert maps.flags(inputs,0,20,[],False) == []
     assert len(maps.flags([dict(n=4,forward=2,pool=3)],1,19,['off its own curve'],False)) == 6
     assert maps.flags(inputs,0,20,[],True) == ['Partial history']
+
+
+def test_iv_newer_than_spot_uses_last_complete_tuple(tmp_path):
+    write(tmp_path, 'EURUSD', frame([100,101,100,102,101,104,100]))
+    book = maps.books([mark(D2,5,8),mark(D3,5,9),mark(AS_OF,5,30)], AS_OF, '2026-12-29')
+    row, = panel(tmp_path).view('gamma',(5,),book,{},False)['1Y']['rows']
+    assert row['date'] == D3 and row['age'] == 4
+    assert row['x']['value'] == 9 and row['x']['n'] == 1 and row['flags']

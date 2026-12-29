@@ -31,6 +31,10 @@ class Unavailable(ValueError):
     """A controlled, public exclusion. Unexpected failures omit the file."""
 
 
+class MissingWindow(Unavailable):
+    """A missing close prevents a date match. An invalid IV tuple is different."""
+
+
 def implied_correlation(cross, a, b):
     rho = (a*a + b*b - cross*cross) / (2*a*b)
     if not -1 <= rho <= 1:
@@ -209,7 +213,7 @@ class Panel:
         frame = pd.concat(frames, axis=1, join='inner').dropna().tail(t + 1)
         if (len(frame) != t+1 or engine.day(frame.index[-1]) != engine.day(stamp)
                 or (frame.index.to_series().diff().dt.days > 20).any() or (frame <= 0).any().any()):
-            raise Unavailable('Missing common USD closes')
+            raise MissingWindow('Missing common USD closes')
         changes = np.diff(np.log(frame.to_numpy()), axis=0)
         # USD per foreign currency for both legs.
         changes *= [-1 if s.startswith('USD') else 1 for s in (a, b)]
@@ -227,7 +231,7 @@ class Panel:
         if kind == 'gamma':
             width, _ = self.outcome(pair, t).get(stamp, (None, None))
             if not width or not math.isfinite(width):
-                raise Unavailable('No complete positive range on IV date')
+                raise MissingWindow('No complete positive range on IV date')
             return iv, engine.straddle(iv, t) / width, {}
         if kind == 'vega':
             return iv, iv / vols[1], {}
@@ -242,7 +246,7 @@ class Panel:
         if kind == 'spread':
             _, rv = self.outcome(pair, t).get(stamp, (None, None))
             if rv is None or not math.isfinite(rv):
-                raise Unavailable('Missing daily closes on IV date')
+                raise MissingWindow('Missing daily closes on IV date')
             return iv, iv - rv, dict(rv=engine.num(rv))
         raise KeyError(kind)
 
@@ -255,22 +259,32 @@ class Panel:
         if not all(book.get(k) for k in keys):
             raise Unavailable('Missing IV on a required leg')
         stamps = sorted(set.intersection(*(set(book[k]) for k in keys)))
+        if required:
+            stamps = [d for d in stamps if d <= required]
         if not stamps or required and stamps[-1] != required:
             raise Unavailable('No common IV date')
-        stamp = stamps[-1]
+        stamp = missing = invalid = None
         days, xs, ys = [], [], []
         for d in stamps:
             vols = [float(book[k][d]['iv']) for k in keys]
             try:
                 x, y, extra = self.values(kind, pair, terms, d, vols)
-            except Unavailable as exc:
-                # Never backtrack to a nicer reading after an invalid latest mark.
-                if d == stamp:
-                    raise Unavailable(f'{exc} · {stamp}') from exc
+            except MissingWindow as exc:
+                # Select the latest date shared by the whole tuple, including spot.
+                missing = f'{exc} · {d}'
                 continue
+            except Unavailable as exc:
+                # An invalid triangle or variance must not revive an older dot.
+                stamp, invalid = d, f'{exc} · {d}'
+                continue
+            stamp, invalid = d, None
             days.append(engine.day(d))
             xs.append(x)
             ys.append(y)
+        if stamp is None or required and stamp != required:
+            raise MissingWindow(missing)
+        if invalid:
+            raise Unavailable(invalid)
         inputs = [leg_input(s, t, book[s, t][stamp]) for s, t in keys]
         issues = [curve_issue(book, s, t, stamp) for s, t in keys]
         xr, yr = ranks(xs[-1], days, xs, days[-1]), ranks(ys[-1], days, ys, days[-1])
