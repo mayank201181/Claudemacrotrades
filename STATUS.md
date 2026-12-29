@@ -4220,8 +4220,13 @@ a compliance view). Details in `docs/history.md`.
      second page 12:00 to 12:26 from the shared package plus its own notes on the other sources (89 entries, both tests passed).
      Usage: 8 points of the ChatGPT week in all (93% to 85%), 7 of them for the reading; no paid credits. Material goes in and out
      as unsent Gmail drafts, never through this repo.
-     Open: Tue 29 Dec the same again, SGT: shows 05:00, other sources about 08:05, notes by 09:15, page from the shared package 09:20;
-     needs the Mac awake with the Claude app open. The drafts of 28 Dec (subjects `codex_...`) stay until he says delete.
+     Done 29 Dec: all 843 sources (684 shows, 159 others) read twice, 00:28 to 07:41 SGT in four rounds, no gaps; page 08:18 to
+     08:49 from the shared package, the same files as the other five (76 entries, both tests passed). Usage: reading about 12 to 13
+     points of the ChatGPT week (8 measured, the rest estimated, the week reset in between); page under 4 points, measured together
+     with the daily scan. New week resets Tue 5 Jan about 07:00 SGT.
+     Open: reads again Wed 30 and Thu 31 Dec (his words 29 Dec 07:55 SGT), SGT: shows 00:25, late shows 05:05, early other sources
+     06:15, late ones 07:10; needs the Mac awake with the Claude app open. The drafts of 28 and 29 Dec (subjects `codex_...`) stay
+     until he says delete.
 152. **Backtest of what flagged the large moves, and wider night searches (26 to 27 Dec 2026 SGT, his ask 26 Dec 17:06, card yes
      27 Dec 08:45 SGT "Yes, sites and desks", thread "Backtest what flagged big market moves").** 183 of 205 causes of large
      moves (Sep to Dec 2026) had a public page before the move, 159 of them on sites the desk already sees, 24 only on new
