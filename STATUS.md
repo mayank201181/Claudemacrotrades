@@ -11,7 +11,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 | Piece | When | Current state |
 |---|---|---|
-| [News](docs/status/157.md) | Package closes about 08:15, latest 08:40 | Opens on Opus 5.6. Buttons Opus 5.6, Grok, Codex, Neon, Antigravity. Owner starts the Opus page in Duet on 30 Dec. Code publishes from Drive. |
+| [News](docs/status/157.md) | Package closes about 08:15, latest 08:40 | Opens on Opus 5.6. Buttons Opus 5.6, Grok, Codex, Neon. Owner starts the Opus page in Duet on 30 Dec. Code publishes from Drive. |
 | Writers | 30–31 Dec, pages from about 08:40 | Opus 5.6 through Duet, Codex, Grok and Neon from one shared package. The Opus mail carries the full page with charts. |
 | Readers | Overnight | From 30 Dec Grok, Codex and Neon, each twice. Neon checks the notes before writing and the pages afterwards. Lists on YouTube, Podcast and Substack. |
 | [Codex](docs/status/151.md) | 30–31 Dec 00:25, 05:05, 06:15, 07:10 | Shows, late shows, other sources in two rounds. Mac awake with Claude open. Keep 28–29 Dec drafts until told to delete. |
@@ -50,7 +50,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - 24–25 Dec · Fable stopped completely. Original Neon and Pipeline Neon pages paused 25 Dec. New writer trials are separate.
 - 27 Dec · All trade upkeep off, including marks, fills, closes, reviews, sleeve, year-end jobs, Gemini red team and structural run. Keep `trade_upkeep_stopped` in `dash.config`.
 - 27 Dec · Opus alone ended permanently. Four Gemini jobs paused for capacity were due back 28 Dec. Restart unconfirmed.
-- 28–30 Dec · Hybrid left News 28 Dec. Carbon stops reading and writing from 30 Dec: all eight tasks paused 29 Dec 10:20, hidden on News and Sources 10:37. Antigravity set aside as reader from 30 Dec.
+- 28–30 Dec · Hybrid left News 28 Dec. Carbon stops reading and writing from 30 Dec: all eight tasks paused 29 Dec 10:20, hidden on News and Sources 10:37. Antigravity stops reading and writing, hidden 29 Dec 14:16; it checks finished pages and keeps its 50 web searches.
 
 ## Open
 
