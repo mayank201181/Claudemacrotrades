@@ -1,6 +1,6 @@
 # Trade book spec
 
-<!-- word for word from STATUS.md at 04ed6c3; new text goes ABOVE this line -->
+<!-- word for word from STATUS.md at 0a89510; new text goes ABOVE this line -->
 ## Trade book spec (`trade_book_spec` on Drive, both books read it)
 
 Version 25 (1 Dec, owner's ask, through `trade_book_spec_edits` and Spec.gs): GATE ON RAW EV. Test (c) (both copies)

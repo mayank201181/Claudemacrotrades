@@ -3,6 +3,7 @@
 Desk handover · 29 Dec 2026 · SGT unless marked. Oct–Dec 2026, Jan onward 2027. “Open items N” anywhere (code, notes, tasks, old pull requests) means `docs/status/N.md`. [Index](docs/status/README.md).
 Put detail in `docs/status/N.md` above the word-for-word line. Give a new item the next free number, its own file and one index row.
 Keep one line here per live piece, open item or standing decision. Change or remove it when it ends. Keep the dated story in [history](docs/history.md).
+If a pull request conflicts here, take this page from main and move your text into `docs/status/N.md`.
 Add decisions at the top of [decisions](docs/status/decisions.md), one line each. Only standing rules belong here.
 Update [what runs](docs/status/what_runs.md) when a job changes and this table if affected.
 
@@ -10,9 +11,9 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 | Piece | When | Current state |
 |---|---|---|
-| [News](docs/status/157.md) | 29 Dec as soon as ready, by 09:20 | Opens on Opus 5.6. 29 Dec comparison on shared inputs. Owner starts Opus in Duet 29–30 Dec. Code publishes from Drive. |
-| Writers | 29 Dec about 10:15, Antigravity 10:45 | Opus, Grok, Codex, Neon, Antigravity and Carbon. From 30 Dec Carbon leaves and Opus emails the full page with charts. |
-| Readers | Overnight | 29 Dec included Antigravity and Carbon. From 30 Dec Grok, Codex and Neon each read twice. Neon checks notes before writing and pages afterwards. Lists on YouTube, Podcast and Substack. |
+| [News](docs/status/157.md) | Package closes about 08:15, latest 08:40 | Opens on Opus 5.6. Buttons Opus 5.6, Grok, Codex, Neon, Antigravity. Owner starts the Opus page in Duet on 30 Dec. Code publishes from Drive. |
+| Writers | 30–31 Dec, pages from about 08:40 | Opus 5.6 through Duet, Codex, Grok and Neon from one shared package. The Opus mail carries the full page with charts. |
+| Readers | Overnight | From 30 Dec Grok, Codex and Neon, each twice. Neon checks the notes before writing and the pages afterwards. Lists on YouTube, Podcast and Substack. |
 | [Codex](docs/status/151.md) | 30–31 Dec 00:25, 05:05, 06:15, 07:10 | Shows, late shows, other sources in two rounds. Mac awake with Claude open. Keep 28–29 Dec drafts until told to delete. |
 | Gemini from 30 Dec | Writers expected 08:15, latest 08:40 | Neon alone reads and writes in Gemini. Start the fact checks by hand. Local and subject searches 23:00. |
 | Gemini inputs | 02:00–07:00 | GRES 02:00/03:00, makers 03:00/04:00, market searches 03:00/04:00/07:00, analogs and scenarios 04:00, AI 05:00, preview 06:05. |
@@ -27,7 +28,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | `dash-ingest` | On post | v36 at `6e0afa3`. Full editions protected. Gemini book frozen. |
 | `dash-mark` | Hourly :07 | v21 at `9be71c3`. Tested ideas and bars only. |
 | `dash-trend` | Tue–Sat 08:30 | TM1 v11 at `998017b` ([58](docs/status/58.md)). Separate from TL1. |
-| Relays | On call | `dash-history` v5 at `998017b`. No version or pin recorded for `dash-gdelt`. |
+| Relays | On call | `dash-history` v5 at `998017b`. `dash-gdelt` v4. |
 | Database | Hourly :25, daily 06:40 | `dash.refresh_pos_cache()` and `dash.refresh_scores()` respectively. Scorer 09:57. Stance has no writer since 22 Dec. Event library loaded by hand. |
 | [Actions](.github/workflows/) | 06:07 marker | Hybrid, Drivers, Technicals, TL1, History append, Attention, both Analogs jobs, foreign flows and C09. Vol follows Hybrid. |
 | History and Movers | After History | Early append waits for 17:50 New York. Seasonality publishes after History with :11/:41 backup. Late settlements retry every 10 min for up to 5 h. |
@@ -35,7 +36,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | Other data | Daily unless noted | Countries six slots from 01:17, Alt 01:30/06:15/22:30, Asia flows 06:20/09:50/18:20/22:20, foreign flows 06:37/20:37. |
 | Market jobs | Repeated slots | Hybrid 05:10/06:20/12:40, Drivers Tue–Sat 06:40 and Mon–Fri 18:40, 4H :12/:42, Milton Berg Tue–Sat 06:30/07:30. |
 | CFTC | Thu/Sat 04:45, 07:30 | Daily holiday catch-up 05:15. Separate monitor Tue/Thu/Sat 12:13. |
-| Health | :23/:53 and after jobs | Backup clock, automatic retries and silent repairs 09:37/17:37. Trend failed the 29 Dec 10:23 check. |
+| Health | :23/:53 and after jobs | Backup clock, automatic retries and silent repairs 09:37/17:37. Trend flagged 29 Dec for USDINR only. |
 | Watchdogs | 07:43/12:43/23:43 | Schedule checks with 18:47 backstop. Research Radar 19:43 and screen 20:07. |
 | Research | 08:13 daily, Sun 17:41 | Codex scan and three-day check, Sunday week ahead. Deep dives Mon/Thu 16:37. Look-back Tue–Sat 10:23 from 31 Dec on Opus, Codex, Grok and Neon. |
 | Regular reviews | Sun, Mon, monthly | Sun study 16:43, fundamentals 18:41, apply rules 20:10. Mon STATUS 08:45. Event-moves sync listed for the 2nd at 11:17. |
@@ -49,7 +50,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - 24–25 Dec · Fable stopped completely. Original Neon and Pipeline Neon pages paused 25 Dec. New writer trials are separate.
 - 27 Dec · All trade upkeep off, including marks, fills, closes, reviews, sleeve, year-end jobs, Gemini red team and structural run. Keep `trade_upkeep_stopped` in `dash.config`.
 - 27 Dec · Opus alone ended permanently. Four Gemini jobs paused for capacity were due back 28 Dec. Restart unconfirmed.
-- 28–30 Dec · Hybrid left News 28 Dec. All eight Carbon tasks paused 29 Dec 10:20. Carbon leaves reading, Sources and writing on 30 Dec. Antigravity leaves reading only.
+- 28–30 Dec · Hybrid left News 28 Dec. Carbon stops reading and writing from 30 Dec: all eight tasks paused 29 Dec 10:20, hidden on News and Sources 10:37. Antigravity set aside as reader from 30 Dec.
 
 ## Open
 
@@ -65,38 +66,30 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [118](docs/status/118.md) · 19 Dec · Connect the Gemini scheduler for seasonal stories, then verify batch one.
 - [119](docs/status/119.md) · 19 Dec · Approve removal of the misfiled watchdog alert from the podcast feed.
 - [154](docs/status/154.md) · 27 Dec · Confirm X call caps for both routines.
-- [156](docs/status/156.md) · 28 Dec · Decide on a second caption check and Gemini audio fallback from 30 Dec 22:00.
 - [134](docs/status/134.md) · 29 Dec · Review the eleven remaining Opus reading jobs. Keep them running pending approval.
 - [157](docs/status/157.md) · 29 Dec · Choose the permanent News writer after the shared-package comparison.
 - [138](docs/status/138.md) · 31 Dec · Show actual costs and ask whether to renew the paid-job trial.
 - [158](docs/status/158.md) · After 1 Jan comparison · Await explicit approval to stop digests. Change watchdog first, then both digests, then Gemini feeds check.
 
 ### Checks, builds and dates
-- [9](docs/status/9.md) · 24 Nov · Check the TM1 run row for CPU failure — no result recorded.
 - [31](docs/status/31.md) · 27 Nov · Add the second source field to the Exa prompt on replacement — no result recorded.
 - [28](docs/status/28.md) · 27 Nov · Check four missing A9 timestamps before backfill and refresh A3 betas every few months.
 - [32](docs/status/32.md) · 30 Nov · Find national replacements and alternate readers. Check PH/FR money on runner, NZ feed and Singapore MAS access.
-- [38](docs/status/38.md) · 3 Dec · Verify first scheduled Hybrid and Vol runs — no result recorded.
-- [42](docs/status/42.md) · 5 Dec · Confirm Bloomberg file arrival before 06:33 — no result recorded.
-- [45](docs/status/45.md), [46](docs/status/46.md) · 5 Dec · Check AI, analog and scenario files and first intraday delivery — no result recorded.
-- [47](docs/status/47.md) · 5 Dec · Verify scheduled Drivers rebuild — no result recorded.
+- [46](docs/status/46.md) · 5 Dec · Check the analog and scenario Docs — no result recorded.
 - [44](docs/status/44.md) · From 5 Dec · Review week-one missing rows and checker notes — no result recorded.
-- [53](docs/status/53.md), [59](docs/status/59.md) · 13 Dec · Check first desk study email if earned and the Asia sweep file — no result recorded.
 - [60](docs/status/60.md) · 13 Dec · Assess noise in early second reviews — no result recorded.
 - [77](docs/status/77.md) · 14 Dec · Check the Review timeout on the read-only share route.
 - [11](docs/status/11.md) · 14 Dec paste · Confirm the queued 4 Nov TM1 replay landed — no result recorded.
-- [54](docs/status/54.md) · 15 Dec · Confirm the 08:30 TM1 run — no result recorded.
-- [76](docs/status/76.md), [80](docs/status/80.md) · 15 Dec · Confirm first papers file and pack section L — no result recorded.
+- [80](docs/status/80.md) · 15 Dec · Confirm section L in the market pack — no result recorded.
 - [81](docs/status/81.md) · 15 Dec · Reconcile C05 high and medium findings against later fixes.
 - [56](docs/status/56.md) · 16 Dec · Older CFTC monitor still needs the twice-weekly change.
 - [78](docs/status/78.md) · 16 Dec · Check remaining data-host access for the daily scans.
 - [91](docs/status/91.md) · 16 Dec · Asia flows lacks permitted SET, IDX and Bursa data.
-- [79](docs/status/79.md) · 17 Dec · Verify delivery and posting of the scheduled deep dive — no result recorded.
 - [94](docs/status/94.md) · 17 Dec · Close publisher gaps in policy rates and Indian yields. Refresh RBI history annually.
 - [95](docs/status/95.md) · 17 Dec · Verify Japan wages, SA/NZ revisions, NSDL zeros and EIA/Indeed tags.
 - [98](docs/status/98.md) · 17 Dec · Add Milton Berg to Health and retest thrusts once breadth history builds.
 - [101](docs/status/101.md) · 17 Dec · Check blocked sources, policy and CFTC timestamps, PortWatch break and partial comparisons.
-- [104](docs/status/104.md), [105](docs/status/105.md) · 18 Dec · Verify untimed central bank events in Data Desk and both Attention files at 06:40 — no result recorded.
+- [104](docs/status/104.md) · 18 Dec · Verify untimed central bank events in Data Desk — no result recorded.
 - [66](docs/status/66.md) · 18 Dec · Decide the T+1 freshness convention and check unresolved closes and forward inversions.
 - [113](docs/status/113.md) · 19 Dec · Confirm NSE 2027 switch, KRX futures and C1/C5 live fields. Job checks — no result recorded.
 - [119](docs/status/119.md) · 19 Dec 23:43 · Verify watchdog final line and no repeat chain — no result recorded.
@@ -119,16 +112,17 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [155](docs/status/155.md) · 28 Dec · Investigate four incomplete archived editions and three outstanding ingest tests.
 - [157](docs/status/157.md) · 28 Dec · Repair the failed-refresh warning test in place_browser.cjs.
 - [28](docs/status/28.md) · Late Dec · Rerun A11 for previously unpublished holidays — no result recorded.
-- [1b](docs/status/1b.md) · 29 Dec 04:20 · Verify busy-channel collection — no result recorded.
 - [107](docs/status/107.md) · 29 Dec 06:29 · Check Vol in the next desk list. All five input rows expired in this edition.
-- [154](docs/status/154.md) · 29 Dec 10:10 · Check all accounts in the daily mail, finish the three-month backfill and verify start dates. Mail — no result recorded.
+- [154](docs/status/154.md) · 30 Dec 10:10 · Check that the daily mail lists no unread account (cap 60 calls from that run).
 - [140](docs/status/140.md) · 29 Dec 10:15 · Check delivery of the writing-only proposal for 31 Dec — no result recorded.
-- [62](docs/status/62.md) · 29 Dec 10:23 · Health flagged Trend through 23 Dec versus 28 Dec due. Verify the rebuild after #1284.
+- [62](docs/status/62.md) · 29 Dec · Trend shows 23 Dec because of USDINR alone (no late quote on Yahoo). Clears with the next full session. Bank Indonesia, India trade and IMF port calls still open.
 - [136](docs/status/136.md) · 30 Dec · Check first Neon fact pass on notes and finished pages. Decide how to automate overnight starts.
 - [153](docs/status/153.md) · 30 Dec · Inspect the first full Opus email with embedded post charts.
-- [157](docs/status/157.md) · 30 Dec · Remove Carbon from Sources and News and verify the three-reader handoff.
+- [157](docs/status/157.md) · 30 Dec · Verify the three-reader, four-writer handoff. Antigravity page and check of 29 Dec still to come.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 30–31 Dec · Run four Codex rounds with Mac awake and app open. Log Grok and Codex meters before and after both days, report together Thursday.
+- [156](docs/status/156.md) · 30 Dec 22:20 · Build the second caption check and Gemini listening for videos without captions (owner’s yes, 28 Dec 10:35).
+- [159](docs/status/159.md) · 30 Dec 22:15 · Check Codex’s vol percentile maps. A Maps tab goes live only if they work.
 - [158](docs/status/158.md) · 30 Dec–1 Jan · Check expanded search against both digests each morning and watch transcription credits. Searches stop below 2,000.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.

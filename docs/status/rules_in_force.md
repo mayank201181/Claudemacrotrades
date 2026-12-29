@@ -1,6 +1,6 @@
 # Rules in force
 
-<!-- word for word from STATUS.md at 04ed6c3; new text goes ABOVE this line -->
+<!-- word for word from STATUS.md at 0a89510; new text goes ABOVE this line -->
 ## Rules in force (`dash.rules`, read 9 Dec 2026)
 
 **Since 25 Dec 2026 only 47 trade rules are in force; 56 others are archived (Open items 141).**

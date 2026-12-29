@@ -1,6 +1,6 @@
 # Guardrails
 
-<!-- word for word from STATUS.md at 04ed6c3; new text goes ABOVE this line -->
+<!-- word for word from STATUS.md at 0a89510; new text goes ABOVE this line -->
 ## Guardrails
 
 - Public repo: no trade or theme data, no position names or results, no personal or family admin on the dashboard.

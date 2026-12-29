@@ -1,6 +1,8 @@
 # Decisions
 
-<!-- word for word from STATUS.md at 04ed6c3; new text goes ABOVE this line -->
+- 29 Dec: `STATUS.md` becomes one short page, everything else stays word for word in `docs/status/`, one file per item (his card yes, 07:49 SGT; PR #1286).
+
+<!-- word for word from STATUS.md at 0a89510; new text goes ABOVE this line -->
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 27 Dec: Watch gets a third view, Money due, a calendar of dated currency flows (his words 10:33 SGT; PR #1158; Open items 152).

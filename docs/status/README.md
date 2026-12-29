@@ -19,7 +19,7 @@
 | [6](6.md) | Calendar load | closed | 032 and 039 applied. Gaps in 133. |
 | [7](7.md) | Washout wording | off | Held with the book spec. |
 | [8](8.md) | Press conference exits | off | No active exit review. |
-| [9](9.md) | Trend CPU | open | Check the November run row. |
+| [9](9.md) | Trend CPU | live | Trend rows reach 28 Dec, seen 29 Dec. |
 | [10](10.md) | Housekeeping | open | Keep branches. Owner controls deletions. |
 | [11](11.md) | Scorer repairs | open | 042 applied. Confirm replay completion. |
 | [12](12.md) | Media attention | live | Wikipedia works. DOC coverage remains thin. |
@@ -48,28 +48,28 @@
 | [35](35.md) | Inbox sweep | live | First run passed. Include Trash. |
 | [36](36.md) | EM watch | closed | Daily judgment replaced the threshold. |
 | [37](37.md) | Raw EV gate | off | Spec v25 retained for a restart. |
-| [38](38.md) | Hybrid and Vol | open | Ranges restored. Confirm first runs. |
+| [38](38.md) | Hybrid and Vol | live | Both rebuilt 29 Dec, seen on the data branches. |
 | [39](39.md) | Entry drought | open | Only the fallback service offer remains. |
 | [40](40.md) | Technicals | live | Charts use private storage. |
 | [41](41.md) | Resting limits | off | No new entries. |
-| [42](42.md) | Headline pull | open | Confirm first delivery. |
+| [42](42.md) | Headline pull | live | File of 29 Dec landed 05:58. |
 | [43](43.md) | Desk pack | closed | Bundle rollout covered by 82. |
 | [44](44.md) | Maker feeds | open | Check the first week’s gaps. |
-| [45](45.md) | AI feed | open | Confirm the dated file. |
+| [45](45.md) | AI feed | live | Doc of 29 Dec landed 05:30. |
 | [46](46.md) | Gemini aids | open | Check retained aids. Red team off. |
-| [47](47.md) | Drivers refresh | open | Verify the original scheduled build. |
+| [47](47.md) | Drivers refresh | live | Rebuilt 29 Dec 09:43. |
 | [48](48.md) | Technicals access | live | Code and device checks apply. |
 | [49](49.md) | Trade rationale | off | Prompt fixed before the freeze. |
 | [50](50.md) | Podcast layout | closed | 8 Dec check passed. |
 | [51](51.md) | Author study | closed | Study completed without a rule. |
 | [52](52.md) | RSI exits | closed | Research only. |
-| [53](53.md) | Weekly study | open | First qualifying mail needs checking. |
-| [54](54.md) | A57 and A58 | open | Confirm the December Trend run. |
+| [53](53.md) | Weekly study | live | Runs of 13, 20 and 27 Dec are in the project files. |
+| [54](54.md) | A57 and A58 | closed | Trend rows reach 28 Dec, seen 29 Dec. |
 | [55](55.md) | Trend labels | open | Owner to decide TM1 and short horizon. |
 | [56](56.md) | Twice-weekly CFTC | open | Monday data present. Older monitor differs. |
 | [57](57.md) | Gemini facts block | closed | Kept on 18 Dec. Selection changed later. |
 | [58](58.md) | A59 to A61 | closed | All merges and pastes accounted for. |
-| [59](59.md) | Asia sweep | open | Check the first file. |
+| [59](59.md) | Asia sweep | live | Sweep files land daily, 13 to 29 Dec seen. |
 | [60](60.md) | Second reviews | open | Assess noise in early reviews. |
 | [61](61.md) | Vol study and rejected ideas | closed | Study stopped. Book reviews off. |
 | [62](62.md) | Desk health | open | Publisher gaps and holiday checks remain. |
@@ -86,10 +86,10 @@
 | [73](73.md) | Judgment entries | off | R112 stops new ideas. |
 | [74](74.md) | Gemini fills | off | Marker leaves the book alone. |
 | [75](75.md) | Year-end marks | off | No reviews or mark capture. |
-| [76](76.md) | Papers radar | open | Confirm the first scheduled file. |
+| [76](76.md) | Papers radar | live | File of 29 Dec landed 05:41. |
 | [77](77.md) | Read-only dashboard | open | Review RPC timeout unresolved. |
 | [78](78.md) | Daily research | open | Release updates and January scoring due. |
-| [79](79.md) | Deep dives | open | Check first scheduled post. |
+| [79](79.md) | Deep dives | live | Runs of 14 to 28 Dec are in the project files. |
 | [80](80.md) | Laggard scan | open | Confirm market pack section L. |
 | [81](81.md) | C05 audit | open | Reconcile outstanding findings. |
 | [82](82.md) | Shared bundle | live | Parallel fetch trial complete. |
@@ -115,7 +115,7 @@
 | [102](102.md) | Gemini research | live | Both runs kept and checked. |
 | [103](103.md) | Deep dive layout | open | Verify the call log. |
 | [104](104.md) | Grok event feed | open | Check decisions without times. |
-| [105](105.md) | Attention list | open | Check both morning outputs. |
+| [105](105.md) | Attention list | live | Rebuilt 29 Dec 06:29. |
 | [106](106.md) | Trend grid and clock | live | Clock seen. Phone work in 108. |
 | [107](107.md) | Vol in Attention | open | Check expiry and list placement. |
 | [108](108.md) | Technicals overview | live | Sortable phone table. |
@@ -166,9 +166,10 @@
 | [153](153.md) | News layout and charts | open | Inspect full Wednesday mail. |
 | [154](154.md) | X Voices | open | Check account coverage and backfill. |
 | [155](155.md) | Housekeeping | open | Four editions and three parser tests. |
-| [156](156.md) | Late captions | open | Owner decision on retry and audio. |
+| [156](156.md) | Late captions | open | Owner said yes 28 Dec, build from 30 Dec 22:20. |
 | [157](157.md) | News writers and readers | open | Writer choice and usage checks. |
 | [158](158.md) | Search coverage | open | Three-day comparison before any stop. |
+| [159](159.md) | Vol percentile maps (C60) | open | Codex running, check 30 Dec 22:15. |
 
 ## Sections
 
