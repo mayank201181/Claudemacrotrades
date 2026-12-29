@@ -578,23 +578,30 @@ def _ksd_net(items):
 
 
 def parse_ksd(page):
-    """{KSD settlement date: {net}} from one page: the month's list, and the newest day, which the page prints apart
-    (its list leaves out settlement dates that are US holidays)."""
+    """{KSD settlement date: {net}} from one page: the month's list, and the day on show, which the page prints apart
+    (its list leaves out settlement dates that are US holidays). Empty when the page says the day on show is not
+    complete yet, which includes the empty day after a US holiday."""
     text = "".join(json.loads(f'"{p}"') for p in
                    re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', page, flags=re.S))
     read = json.JSONDecoder().raw_decode
     out = {}
-    m = re.search(r'\{"days":\[\{"date"', text)
+    m = re.search(r'\{"days":\[(?:\]|\{"date")', text)
     if not m:
         raise ValueError("KSD page layout changed: no day list")
+    side = {m[1]: read(text, m.end())[0] for m in re.finditer(r'"(buys|sells)":(?=\[)', text)}
+
+    def row(x):                       # the day on show is listed as pointers into its two tables: "$13:...:buys:0"
+        if isinstance(x, str):
+            name, n = x.split(":")[-2:]
+            return side[name][int(n)]
+        return x
     for day in read(text, m.start())[0]["days"]:
-        net = _ksd_net(day["items"])
+        net = None if day.get("incomplete") else _ksd_net([row(x) for x in day["items"]])
         if net is not None:
             out[day["date"]] = dict(net=net)
     shown = re.findall(r'"selectedSettlementDate":"(\d{4}-\d{2}-\d{2})"', text)
     if len(set(shown)) == 1 and shown[0] not in out:
-        items = [x for m in re.finditer(r'"(?:buys|sells)":(?=\[)', text) for x in read(text, m.end())[0]]
-        net = _ksd_net(items)
+        net = _ksd_net([x for rows in side.values() for x in rows])
         if net is not None:
             out[shown[0]] = dict(net=net)
     return out
@@ -611,15 +618,21 @@ def ksd_us(raw, through):
     """Refresh raw in place up to through, the last finished settlement day."""
     for d, row in ksd_seed().items():
         raw.setdefault(d, row)
-    got = parse_ksd(get(KSD_PAGE).text)
-    if not got:
-        raise ValueError("KSD page holds no complete day")
-    raw.update({d: v for d, v in got.items() if d <= str(through)})
-    d = dt.date.fromisoformat(min(got))
-    while d <= through:
-        if d.weekday() < 5 and str(d) not in raw and ksd_after_us_holiday(d):
-            raw[str(d)] = dict(net=0.0)
-        d += dt.timedelta(days=1)
+    recent = [through - dt.timedelta(days=n) for n in range(21, -1, -1)]
+    recent = [d for d in recent if d.weekday() < 5]
+
+    def take(url):
+        raw.update({d: v for d, v in parse_ksd(get(url).text).items() if d <= str(through)})
+        for d in recent:
+            if str(d) not in raw and ksd_after_us_holiday(d):
+                raw[str(d)] = dict(net=0.0)
+        return [d for d in recent if str(d) not in raw]
+    missing = take(KSD_PAGE)
+    if missing:                       # the page is empty while a day is incomplete, and starts afresh each month
+        trade = missing[0] - dt.timedelta(days=1)
+        while trade.weekday() > 4:
+            trade -= dt.timedelta(days=1)
+        take(f"{KSD_PAGE}?date={trade}")          # by US trade date; answers with that whole month
 
 
 # Bank of Korea balance of payments, monthly: foreign equities bought by households and non-financial firms (item

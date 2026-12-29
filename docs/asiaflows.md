@@ -14,7 +14,7 @@ Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashb
 | Vietnam: foreigners on HOSE (VNINDEX) | VNDirect `api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX` (equals CafeF's daily foreign report) | daily | VND | yes, keyless; whole history each run (since 2019) |
 | Philippines: foreigners on the PSE (net foreign buying) | PSE weekly report page 1, "Daily Foreign Transactions" (`documents.pse.com.ph/wp-content/uploads/sites/15/{yyyy}/{mm}/page01_PSEWeeklyReport{yyyy}_wk{ww}.pdf`, month of that week's Friday; read with pypdf) | daily rows, posted each Friday ~16:00-18:30 SGT | PHP thousand | yes; history from 2023 W01 (80 PDFs a run) |
 | FPI into Indian equity and debt (General, VRR, FAR) | NSDL `Reports/Latest.aspx`, `Reports/Archive.aspx` (one postback = one month) | daily, shown by trading day (NSDL's report date is the next session) | USD mn as NSDL converts | yes, needs a browser-like User-Agent; archive month summaries ("Total for ...") are skipped |
-| Korea: residents buying US stocks and US-listed ETFs (`ksd`), positive = buying abroad = outflow from KRW | Korea Securities Depository (SEIBro) settlements, the 50 most-traded US names, reprinted by Gorapick (`grpick.com/whales/korean-retail`, one page a run); monthly check from the Bank of Korea balance of payments (ECOS table 301Y013, item BOPF21142000: households and non-financial firms buying foreign equity) | daily by settlement date, one weekday after the US trade; BoK monthly, about 6 weeks later | USD mn | yes, both keyless |
+| Korea: residents buying US stocks and US-listed ETFs (`ksd`), positive = buying abroad = outflow from KRW | Korea Securities Depository (SEIBro) settlements, the 50 most-traded US names, reprinted by Gorapick (`grpick.com/whales/korean-retail`, one page a run, two when a day is missing); monthly check from the Bank of Korea balance of payments (ECOS table 301Y013, item BOPF21142000: households and non-financial firms buying foreign equity) | daily by settlement date, one weekday after the US trade; BoK monthly, about 6 weeks later | USD mn | yes, both keyless |
 | Japan: non-residents in Japanese stocks and long bonds; residents in foreign stocks and long bonds | MOF `itn_transactions_in_securities/week.csv` | weekly, Thursday | 100m JPY | yes |
 | FX for USD conversion | Yahoo, completed 17:00 New York closes (hourly bar 16:00-17:00 NY; before the ~730-day hourly history, the next day's open) for KRW=X, TWD=X, JPY=X, INR=X, HKD=X, VND=X, PHP=X; the unfinished session is never used | daily | local per USD | yes |
 
@@ -24,6 +24,9 @@ Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashb
 settles), `month` = 26 Nov, which the page omits, set so that November adds to KSD's published 5,550.21m. The job adds
 new days as `top50`. The page's month list leaves out settlement dates that are US holidays; the newest day is
 printed apart, so such a day is read while it is the latest. Missed, it is a gap and the sums over it are withheld.
+While a day is incomplete (also the day after a US holiday, when nothing settles) the page shows no days at all. The
+job then asks once more for the month of the oldest missing day (`?date=`, a US trade date), and reports the line as
+behind only if that day stays missing after noon.
 How good the 50 names are, against the totals on 190 days from 5 Jan to 16 Nov 2026: correlation 0.98 a day, 0.95 over
 5 days, 0.94 over 20 and 0.93 over 60; same sign 93%, 89%, 86% and 94%; average miss $0.07bn, $0.2bn, $0.6bn and $1.1bn, worst
 20-day miss $2.3bn. So direction and timing, less so size. The line is all accounts settling through KSD, mostly

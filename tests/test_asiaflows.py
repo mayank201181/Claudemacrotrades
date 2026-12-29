@@ -443,6 +443,28 @@ def test_ksd_refresh_fills_only_days_after_us_holidays(monkeypatch):
     assert raw["2026-01-01"] == {"net": 504.35}                   # history comes from the seed
 
 
+def test_ksd_day_on_show_is_listed_as_pointers_and_empty_page_is_not_an_error(monkeypatch):
+    # Seen live 28-29 Dec 2026: the newest day's rows point into the two tables, and the page goes empty while a day
+    # is incomplete (the day after Christmas, when nothing settled).
+    rows = _ksd_items(30)
+    ptr = [f"$13:1:props:children:4:props:{'buys' if i < 25 else 'sells'}:{i % 25}" for i in range(50)]
+    month = _ksd_page([("2026-12-28", []), ("2026-12-29", ptr), ("2026-12-23", _ksd_items(100))], "2026-12-29", rows)
+    assert S.parse_ksd(month) == {"2026-12-29": {"net": 30.0}, "2026-12-23": {"net": 100.0}}
+    empty = 'self.__next_f.push([1,' + json.dumps('{"days":[],"selectedSettlementDate":"2026-12-28"}') + '])</script>'
+    assert S.parse_ksd(empty) == {}
+    asked = []
+
+    def get(url, **k):
+        asked.append(url)
+        return type("R", (), {"text": month if "?date=" in url else empty})
+    monkeypatch.setattr(S, "get", get)
+    raw = {}
+    S.ksd_us(raw, dt.date(2026, 12, 28))
+    assert raw["2026-12-28"] == {"net": 0.0} and len(asked) == 1    # nothing missing: one page is enough
+    S.ksd_us(raw, dt.date(2026, 12, 29))
+    assert raw["2026-12-29"] == {"net": 30.0} and asked[-1].endswith("?date=2026-12-28")
+
+
 def test_ksd_seed_is_whole():
     seed = S.ksd_seed()
     days = B.weekdays(dt.date(2026, 1, 1), dt.date(2026, 12, 25))
