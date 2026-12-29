@@ -1,6 +1,7 @@
 # AGENTS.md
 
 Guidance for code agents (Codex, Astra, Claude) working in this repository. Read `STATUS.md` first, then `README.md`.
+"Open items N" means `docs/status/N.md`; open only the ones you need.
 
 ## Code Review Rules
 
