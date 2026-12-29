@@ -103,6 +103,24 @@ def notes(asset):
     return extract(s,5).join(last,how='outer')
 
 
+# UTC-labelled archive spans three clock conventions. Raw terminal times
+# moved from 22:59 to 23:54 on 9 May 2011. In spring 2025 the files with a
+# 00:00 start and a 21:00–21:59 break alternate with older wall-time files.
+GOLD_CLOCK = [
+    ("2006-01-01","2011-05-09","Europe/Berlin"),
+    ("2011-05-09","2025-03-24","Europe/Helsinki"),
+    ("2025-03-24","2025-04-01","UTC"),
+    ("2025-04-01","2025-04-07","Europe/Helsinki"),
+    ("2025-04-07","2025-05-01","UTC"),
+    ("2025-05-01","2025-05-20","Europe/Helsinki"),
+    ("2025-05-20","2025-05-21","UTC"),
+    ("2025-05-21","2025-05-26","Europe/Helsinki"),
+    ("2025-05-26","2025-05-28","UTC"),
+    ("2025-05-28","2025-06-16","Europe/Helsinki"),
+    ("2025-06-16","2026-12-29","UTC"),
+]
+
+
 def metal():
     """Vendor timestamps switch from Central to Eastern European wall time and then UTC."""
     pieces = []
@@ -114,9 +132,7 @@ def metal():
                 x = pd.read_csv(BytesIO(raw),header=None,usecols=[0,3,4,5,6],names=['t','hi','lo','c','v'])
                 x = x[x.v.gt(0)&x.c.between(x.lo,x.hi)]
                 dt = pd.DatetimeIndex(pd.to_datetime(x.t,unit='ms'))
-                for start,end,tz in [('2006-01-01','2011-06-01','Europe/Berlin'),
-                                     ('2011-06-01','2025-07-01','Europe/Helsinki'),
-                                     ('2025-07-01','2026-12-29','UTC')]:
+                for start,end,tz in GOLD_CLOCK:
                     ok = (dt>=start)&(dt<end)
                     if not ok.any():
                         continue

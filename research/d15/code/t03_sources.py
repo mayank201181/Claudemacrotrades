@@ -9,6 +9,7 @@ from functools import lru_cache
 import re
 
 import exchange_calendars as xc
+import holidays
 import numpy as np
 import json
 from pathlib import Path
@@ -36,6 +37,10 @@ URL.update({f"{k}_named": RAW + PULSE + k + "_Index.xlsx" for k in ['MOVE','VIX'
 URL.update({d: RAW + BRIEF + d + '.json' for d in ['2026-10-09','2026-11-06','2026-11-13','2026-12-14']})
 URL.update(HY_old=RAW+OAS_OLD, HY_recent=RAW+OAS_NEW,
            NKY_daily='https://indexes.nikkei.co.jp/en/nkave/archives/data?list=daily')
+
+
+KR_DAILY = RAW + "FinanceData/fdr_krx_data_cache/8c32e4e852faca06e4247bc88b684e002ac6b162/data/index/krx_index_1001/"
+URL.update({day: KR_DAILY+day+".csv" for day in ("2026-06-29", "2026-07-17")})
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -99,7 +104,13 @@ def named(k):
 def grid(code):
     begin = '1997-01-01' if code == 'XTKS' else '1990-01-01'
     cal = xc.get_calendar(code, start=begin, end='2027-01-31')
-    return cal.sessions[cal.sessions <= CUT]
+    days=cal.sessions[cal.sessions <= CUT]
+    if code=="XKRX":
+        closure=pd.Timestamp("2026-07-17")
+        assert holidays.KR(years=[2026]).get(closure.date())=="제헌절"
+        assert pd.read_csv(BytesIO(get("2026-07-17"))).empty
+        days=days.difference(pd.DatetimeIndex([closure]))
+    return days
 
 
 def checked_panel():
@@ -116,7 +127,7 @@ def checked_panel():
         checks.append(f"{k} workbook {good:,}/{len(diff):,} within 0.05 points ({diff.index[0].date()} to {diff.index[-1].date()})")
     fresh={}
     for key in URL:
-        if key.startswith('2026-'):
+        if URL[key].startswith(RAW+BRIEF):
             row=json.loads(get(key))['move_history']
             assert row['status']=='VERIFIED' and 'ICE BofAML MOVE' in row['source']
             for d,v in zip(row['dates'],row['values'],strict=True):
@@ -135,13 +146,17 @@ def checked_panel():
 
 
 def regional():
-    """Calendarize before computing any change. Dated supplements for 28 December only."""
+    """Calendarize before computing any change. Supplement blanks only from an identified observation."""
     out={}
     for k,code in [('NKY','XTKS'),('KOSPI','XKRX')]:
         x=yahoo(k)
         grid_k=grid(code)
         valid=x.close.mask(x.high.eq(x.low) & x.volume.eq(0))
         z=valid.reindex(grid_k[grid_k>=x.index.min()]).round(2)
+        if k=="KOSPI":
+            alt=pd.read_csv(BytesIO(get("2026-06-29")),parse_dates=["Date"]).set_index("Date").Close
+            assert len(alt)==1 and alt.at[pd.Timestamp("2026-06-29")]==8394.65
+            z=z.fillna(alt)
         if pd.isna(z.loc[CUT]):
             if k=='NKY':
                 html=get('NKY_daily').decode('utf-8')

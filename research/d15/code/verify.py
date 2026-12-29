@@ -32,6 +32,21 @@ def verify_priority():
         counts = (len(g), *g[["to_c", "c1", "c2"]].gt(0).sum(),
                   *g[["total0", "total1", "total2"]].ge(0).sum())
         assert counts == expected, (category, counts)
+    gold = pd.read_csv(D / "t01_gold_check.csv")
+    s = gold.loc[gold.spot_only].dropna(subset=["c2","gc_daily_c2"])
+    assert len(s)==184 and (s.c2*s.gc_daily_c2>0).sum()==182
+    m = s[s.group.eq("miss")]
+    assert len(m)==44 and (m.c2*m.gc_daily_c2>0).all()
+    for key,h,n in [("miss",37,50),("ordinary",49,103),("all",122,216)]:
+        sub = gold if key=="all" else gold[gold.group==key]
+        assert (sub.c2.gt(0).sum(),sub.c2.count())==(h,n)
+    alt = pd.read_csv(D / "t01_gold_sensitivity.csv").query("group == 'miss'")
+    assert alt.c2.count()==48 and alt.c2.gt(0).sum()==35
+    clocks = pd.read_csv(D / "t01_gold_clock.csv")
+    at = clocks.query("offset_min == 0")
+    assert (len(at),at.n_gc.sum(),at.intervals.sum()) == (239,3818,267788)
+    assert clocks.groupby("offset_min").gc_abs_bp.median().idxmin()==0
+    assert clocks.groupby("offset_min").eur_corr.median().idxmax()==0
     turns = pd.read_csv(D / "t02_calendar.csv").query("family == 'Turn'")
     assert turns.start.str[:4].astype(int).tolist() == list(range(1990, 2027))
     mof = pd.read_csv(D / "t02_interventions.csv")
@@ -67,6 +82,14 @@ def check_files():
             assert path.is_relative_to(D / "code")
             compile(path.read_text(), str(path), "exec")
         if path.suffix == ".md":
+            width = None
+            for line in path.read_text().splitlines():
+                if line.startswith("|"):
+                    ncol = len(re.findall(r"(?<!\\)\|",line))
+                    assert width is None or width==ncol, (path.name,line)
+                    width = ncol
+                else:
+                    width = None
             for target in re.findall(r"\]\(([^)\n]+)\)", path.read_text()):
                 if target.startswith(("https://", "http://", "#")):
                     continue
@@ -114,6 +137,9 @@ def editorial():
             status = row.split("|")[3].strip()
             assert status in ("done", "partial", "not done"), row
             counts[status] += 1
+    for status in ("done", "partial", "not done"):
+        assert f"{counts[status]} {status}" in coverage.splitlines()[2]
+    assert f"{sum(counts.values())} topic checks" in coverage.splitlines()[2]
     print(n, "topics,", dict(counts), "per-topic coverage rows")
 
 
