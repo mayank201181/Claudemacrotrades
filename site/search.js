@@ -14,7 +14,7 @@
   // ---------- text of a page, line by line; the same reading of a stored page and of the screen, so a hit is found again ----------
   const BLOCK = 'p,div,h1,h2,h3,h4,h5,h6,li,ul,ol,table,thead,tbody,tr,td,th,section,article,blockquote,details,summary,dl,dt,dd,header,footer,pre,form';
   const LINE = 'article.tt-item,.sl-item,.cty-row,.cal-ev,tr'; // read as one line, whatever is inside
-  const SKIP = 'script,style,svg,canvas,select,button,input,textarea,nav,.seg,[hidden]';
+  const SKIP = 'script,style,svg,canvas,select,button,input,textarea,nav,.seg,.px-box,[hidden]';
   const textOf = (el) => {
     let s = '';
     for (const n of el.childNodes) s += n.nodeType === 3 ? n.nodeValue : n.nodeType !== 1 || n.matches(SKIP) ? '' : n.matches(BLOCK) || n.nodeName === 'BR' ? ` ${textOf(n)} ` : textOf(n);
@@ -165,13 +165,64 @@
     if (el.nodeName === 'SUMMARY') el.parentElement.open = true;
     window.MacroDeskAttention.reveal(el);
   }
+  // Where the searched words stand inside a line, as ranges of the page itself, in reading order.
+  function spots(el, m) {
+    const parts = []; let s = '';
+    (function walk(x) {
+      for (const n of x.childNodes) {
+        if (n.nodeType === 3) { parts.push([s.length, n]); s += n.nodeValue.replace(/\s/g, ' '); }
+        else if (n.nodeName === 'BR') s += ' ';
+        else if (n.nodeType === 1 && !n.matches(SKIP)) { const gap = n.matches(BLOCK) ? ' ' : ''; s += gap; walk(n); s += gap; }
+      }
+    })(el);
+    const at = (i, end) => { const [from, n] = parts.findLast((x) => (end ? x[0] < i : x[0] <= i)); return [n, Math.min(i - from, n.length)]; };
+    return m.res.flatMap((r) => [...s.matchAll(new RegExp(r.source, 'giu'))].map((x) => [x.index + x[1].length, x.index + x[0].length])).filter(([a, b]) => b > a)
+      .sort((x, y) => x[0] - y[0]).map(([a, b]) => { const g = document.createRange(); g.setStart(...at(a)); g.setEnd(...at(b, true)); return g; });
+  }
+  const HL = 'search-hit', paint = (ranges) => { if (window.Highlight && CSS.highlights) { CSS.highlights.delete(HL); if (ranges.length) CSS.highlights.set(HL, new Highlight(...ranges)); } };
+  // The line of a hit on the page as it stands: the same text under the same heading first. A short line can begin like another.
+  function lineOf(e) {
+    if (e.sel) return document.querySelector(e.sel);
+    let best = null, top = 0;
+    for (const l of screen().flatMap(lines)) {
+      const k = keyOf(l.text);
+      if (!k.startsWith(e.key)) continue;
+      const n = 1 + (k === e.key ? 2 : 0) + (l.head === e.head ? 1 : 0);
+      if (n > top) { top = n; best = l.el; }
+    }
+    return best;
+  }
+  // Goes to the line, and in a long one to the first of the words, and stays there: posts and charts above it load late and
+  // would push it off the screen (29 Dec 2026). The first touch, key or turn of the wheel lets go.
+  const HOLD = 20000, GO = ['touchstart', 'mousedown', 'wheel', 'keydown'];
+  let letGo = () => {};
+  function settle(e, m, el) {
+    let marks = [];
+    const aim = () => {
+      marks = spots(el, m); paint(marks);
+      for (let x = marks[0]?.startContainer.parentElement; x && x !== el; x = x.parentElement) if (x.nodeName === 'DETAILS') x.open = true; // folded sources
+      show(el);
+    };
+    const align = () => {
+      if (!el.isConnected) { const again = lineOf(e); if (!again) return; el = again; aim(); }
+      const top = Math.max(0, document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0), room = innerHeight - top, r = el.getBoundingClientRect();
+      const word = marks[0]?.getBoundingClientRect(), long = r.height > room * .7 && word?.height;
+      const by = long ? word.top - top - Math.min(room * .25, Math.max(12, word.top - r.top + 12)) : r.top - top - Math.max(12, Math.min(room * .25, (room - r.height) / 2));
+      if (Math.abs(by) > 1) window.scrollBy({ top: by, behavior: 'instant' });
+    };
+    const watch = window.ResizeObserver ? new ResizeObserver(align) : null, tick = setInterval(align, 250), end = setTimeout(() => letGo(), HOLD);
+    const off = () => { letGo = () => {}; watch?.disconnect(); clearInterval(tick); clearTimeout(end); for (const t of GO) document.removeEventListener(t, off, true); };
+    letGo = off;
+    for (const t of GO) document.addEventListener(t, off, { capture: true, passive: true });
+    aim(); align(); watch?.observe(document.querySelector('main'));
+  }
   // The tab may still be loading, so look for the line until it is there.
-  async function land(e, d) {
+  async function land(e, d, m) {
     const my = ++trip, tab = d.tab();
     if (!e.key && !e.sel) return;
-    for (let i = 0, older = 0; i < 80 && my === trip && d.tab() === tab; i++) {
-      const el = e.sel ? document.querySelector(e.sel) : screen().flatMap(lines).find((l) => keyOf(l.text).startsWith(e.key))?.el;
-      if (el) return show(el);
+    for (let i = 0, older = 0; i < 200 && my === trip && d.tab() === tab; i++) {
+      const el = lineOf(e);
+      if (el) return settle(e, m, el);
       const more = document.querySelector('#gkMore');
       if (more && !more.hidden && !more.disabled && older < 8) { older++; more.click(); }
       await new Promise((r) => setTimeout(r, 150));
@@ -252,7 +303,7 @@
     function open() {
       here = screen().flatMap(lines).map((l) => ({ from: 'On screen', head: l.head, text: l.text, key: keyOf(l.text), go: () => {} }));
       picks = controls();
-      wide = new Set(); sync();
+      wide = new Set(); sync(); letGo(); trip++;
       box.hidden = false; btn.setAttribute('aria-expanded', 'true');
       input.focus(); input.select(); // in the same tap, or a phone keeps its keyboard shut
       draw(); fill(); note();
@@ -264,7 +315,7 @@
     input.oninput = () => { clearTimeout(timer); wide = new Set(); timer = setTimeout(draw, 150); };
     box.onclick = (e) => {
       const hit = e.target.closest('[data-hit]'), more = e.target.closest('[data-wide]'), tab = e.target.closest('[data-tab-go]'), side = e.target.closest('[data-in]');
-      if (hit) { const x = hits[hit.dataset.hit]; close(false); x.go(); land(x, d); }
+      if (hit) { const x = hits[hit.dataset.hit], m = matcher(input.value); close(false); letGo(); paint([]); x.go(); land(x, d, m); }
       else if (side) {
         only = side.dataset.in === 'tab'; wide = new Set();
         try { localStorage.setItem('searchIn', side.dataset.in); } catch { /* not kept */ }

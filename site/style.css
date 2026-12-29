@@ -1605,6 +1605,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .sr-hit { display: block; width: 100%; text-align: left; padding: 8px 6px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; overflow-wrap: anywhere; }
 .sr-hit:hover, .sr-hit:focus-visible { background: var(--accent-soft); }
 .sr-hit mark { background: var(--hl-yellow); color: inherit; border-radius: 2px; }
+::highlight(search-hit) { background: var(--hl-yellow); color: var(--ink); } /* the words of the hit, on the page it opened */
 .sr-meta { display: block; font-size: 12px; color: var(--muted); }
 .sr-meta b { color: var(--ink); }
 .sr-panel .linkbtn { margin: 4px 0 0; }

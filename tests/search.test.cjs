@@ -63,6 +63,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     await p.waitForSelector('#themesBody .tt-item, #feedBody .tt-item');
     // The icon adds no row to the phone's top bar.
     const bar = () => p.$eval('.topbar', (x) => x.offsetHeight);
+    await p.setViewportSize({ width: 440, height: 844 }); // his phone
     const withIcon = await bar(); await p.$eval('#searchBtn', (b) => { b.hidden = true; }); assert.equal(await bar(), withIcon); await p.$eval('#searchBtn', (b) => { b.hidden = false; });
     assert.equal((await p.evaluate(() => window.__calls)).includes('dash_grok_live'), false, 'nothing loads before the box opens');
     await ask(p, 'zebra');
@@ -85,6 +86,18 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
       await tapped(p, hit, seen).catch((e) => { throw new Error(`${hit}: ${e.message}`); });
       assert.equal(await p.evaluate(() => localStorage.getItem('tab')), tab, hit);
     }
+    // The words stay on screen, marked, when what stands above the line grows after the jump, until he touches the page.
+    await p.evaluate(() => { document.querySelector('#feedBody').style.paddingBottom = '2000px'; });
+    await ask(p, 'intervention'); await tapped(p, 'intervention', 'zebra intervention');
+    const word = () => p.evaluate(() => { const r = [...(CSS.highlights.get('search-hit') || [])][0]; return r && { s: String(r), y: Math.round(r.getBoundingClientRect().top), end: innerHeight }; });
+    const was = await word(); assert.equal(was.s, 'intervention'); assert.ok(was.y > 0 && was.y < was.end);
+    const grow = () => p.evaluate(() => { const b = document.createElement('div'); b.className = 'late'; b.style.cssText = 'height:900px;overflow-anchor:none'; document.documentElement.style.overflowAnchor = 'none'; document.querySelector('.at-target').closest('section,.card').before(b); });
+    await grow(); await p.waitForTimeout(400); assert.ok(Math.abs((await word()).y - was.y) <= 2, 'held in place');
+    await p.mouse.wheel(0, 10); await p.waitForTimeout(100); await grow(); await p.waitForTimeout(400); assert.ok((await word()).y > was.y + 500, 'his own move lets go');
+    // A word inside a folded part opens it, and a long block opens at the word, not at its top.
+    await p.evaluate(() => { document.querySelectorAll('.late').forEach((x) => x.remove()); document.querySelector('.tt-item').insertAdjacentHTML('beforeend', `<details id="fold"><summary>Sources</summary><p>${'Long text. '.repeat(900)}</p><p>quagga note</p></details>`); });
+    await ask(p, 'quagga'); await p.locator('.sr-hit', { hasText: 'quagga' }).first().click(); await p.waitForFunction(() => document.querySelector('#fold').open); await p.waitForTimeout(300);
+    const deep = await word(); assert.equal(deep.s, 'quagga'); assert.ok(deep.y > 0 && deep.y < deep.end, 'the word itself is on screen');
     // A page of Hybrid, which left News on 28 Dec 2026, opens under Sources, Older pages.
     await ask(p, 'okapi'); await tapped(p, 'Okapi', 'Okapi headline'); assert.equal(await p.evaluate(() => localStorage.getItem('tab')), 'olderpages');
     await ask(p, 'japan cpi'); assert.match(await p.textContent('#searchOut'), /2\.9.*old|2\.9.*stale/i, 'a late line says so');

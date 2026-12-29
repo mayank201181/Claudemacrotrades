@@ -12,6 +12,12 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+- **29 Dec 2026, a search result opens at its line and stays there** (asked 09:57 SGT). The jump existed since 25 Dec but moved
+  once, before the X posts and price charts higher up had loaded; they then pushed the line down, most on an iPhone, as Safari does
+  not hold the place itself. Replayed with the real pages of 28 and 29 Dec: 2 of 12 results ended off the screen before, none of 39
+  after (phone and desktop width). `settle` in `site/search.js` now holds the line until his first touch (at most 20 seconds), marks
+  the words, opens a long block at the word and unfolds Sources when the word is in there. Among lines that start alike it takes
+  the one with the same text and heading. Not tried on a real iPhone.
 - **28 Dec 2026, the Admin tab** (asked 20:49 SGT). A friend typed the new code at 20:10 and he could not find the name: the list under
   Countries put four requests from 6 Dec that never got a code on top, and its last column, with Revoke, ran off his phone. The two
   lists are now one tab of his own at the end of the menu, whole-dashboard people first, each with the end date and a button in view.
