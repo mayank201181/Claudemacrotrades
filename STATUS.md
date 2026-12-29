@@ -4382,8 +4382,8 @@ a compliance view). Details in `docs/history.md`.
     Neon 2,102 / 170 / 98%, Carbon 2,054 / 173 / 96%. The 149 other sources: Codex 6,559 / 12 / 100%, Antigravity 2,578 / 64 / 99%,
     Grok 2,157 / 73 / 99.9%, Carbon 1,764 / 118 / 98%, Neon 1,542 / 154 / 99%. Weekly limits for the day: Grok about 7 points, Codex
     12 to 13 (part estimated), Antigravity about 30 with its fact check (estimate). ANTIGRAVITY SET ASIDE AS A READER from Wed 30 Dec
-    (his words 29 Dec 08:06 SGT); Grok, Codex, Neon and Carbon read on Wed 30 and Thu 31 Dec (his words 07:55 SGT). OPEN, waits for
-    him: our proposal from Fri 1 Jan, Codex once, Grok twice, Carbon and Neon once each (about 97% of the top facts). Programs: project
+    (his words 29 Dec 08:06 SGT); Grok, Codex, Neon and Carbon read on Wed 30 and Thu 31 Dec (his words 07:55 SGT). DECIDED (his words
+    29 Dec 09:04 SGT): the four go on reading twice, nothing else changes, Neon or Carbon is settled later this week. Programs: project
     files `gemini_race/grok_bot/29dec/compare/`; note `five-readers-tue-29dec2026`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
