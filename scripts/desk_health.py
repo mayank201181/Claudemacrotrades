@@ -159,10 +159,17 @@ def release_lags():
             try:
                 lags[(r["country"], r["indicator"])] = float(r["release_lag_days_median_8"])
             except (TypeError, ValueError):
-                pass
+                slow = SLOW_QUARTERLY.get(r["module"]) or SLOW_QUARTERLY.get((r["module"], r["indicator"]))
+                if slow and (r["frequency"] or "").lower().startswith("quarter"):
+                    lags[(r["country"], r["indicator"])] = slow
     return lags
 
 
+# Quarterly sources slower than the 75-day default, by the reader module or (module, indicator). Checked 29 Dec 2026:
+# the publisher's own files ended at Q2 2026 (BIS bulk credit files of 22 Dec; Eurostat prc_hpi_q of 1 Oct, 93 days
+# after the quarter, and nasq_10_ki of 18 Dec), so 75 days called about 110 current lines overdue.
+SLOW_QUARTERLY = {"bis_credit": 165, ("detail_micro", "house_prices_quarterly"): 100,
+                  ("detail_micro", "household_saving_rate"): 100}
 PERIOD = (("month", 31, 45), ("quarter", 92, 75), ("week", 7, 10), ("fortnight", 14, 12))
 
 

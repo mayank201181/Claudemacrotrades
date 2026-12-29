@@ -132,6 +132,50 @@ def test_an_early_close_uses_the_final_quote_only_after_the_day_ends(symbol):
     assert bar()[0] is None
 
 
+def _after_the_holiday(symbol, hours):
+    """Monday 28 December: the session before was the short 24 December, and the reopening was Sunday evening."""
+    close = lambda d: dt.datetime(2026, 12, d, 17, tzinfo=tl.NY)
+    half = [close(24) - HOUR * k for k in range(23, 17, -1)] + [close(24) - HOUR * 7.5 + HOUR * k for k in range(4)]
+    return reply(symbol, half + [close(28) - HOUR * k for k in range(hours, 0, -1)]), close(28).date()
+
+
+def test_the_session_after_a_half_day_is_checked_against_its_own_short_bars():
+    front, day = _after_the_holiday("CL=F", 23)
+    front["meta"].update(exchangeName="NYM", shortName="Crude Oil Feb 27")
+    leg = json.loads(json.dumps(front))
+    leg["meta"]["symbol"] = "CLG27.NYM"
+    last = 19   # the tenth and final bar of 24 December
+
+    def bar(prior=(dt.date(2026, 12, 24), last + 5, 5, last), leg=leg):
+        return tl.checked_overnight(front, "CL=F", day, END + 15 * dt.timedelta(days=1), prior, lambda _: leg)
+    assert bar() == ((20, 43, 19, 42), tl.PROVISIONAL)
+    # The daily history closes elsewhere (silver and copper that day: another delivery), or its range is too narrow.
+    for prior in ((last + 5, 5, last + 0.5), (last, 5, last), (last + 5, 10, last), (None, None, last)):
+        assert bar((dt.date(2026, 12, 24), *prior)) == (None, tl.UNVERIFIED)
+    for i in (0, -1):   # another delivery during the short session, or on the day itself
+        other = json.loads(json.dumps(leg))
+        other["indicators"]["quote"][0]["open"][i] -= 1
+        assert bar(leg=other) == (None, tl.UNVERIFIED)
+    # A full day whose bars merely stop early in Yahoo's feed is not a half day.
+    front["timestamp"][9] = leg["timestamp"][9] = int(dt.datetime(2026, 12, 24, 15, tzinfo=tl.NY).timestamp())
+    assert bar() == (None, tl.UNVERIFIED)
+
+
+def test_the_dollar_index_may_reopen_an_hour_later_after_a_holiday():
+    hourly, day = _after_the_holiday("DX-Y.NYB", 24)
+    quote = hourly["indicators"]["quote"][0]
+    now = END + 15 * dt.timedelta(days=1)
+    first = len(quote["open"]) - 24
+    for k in quote:
+        quote[k][first] = None
+    assert tl.completed_overnight(hourly, "DX-Y.NYB", day, now) == (21, 44, 20, 43)
+    quote["open"][first] = 20   # a half-filled hour is still refused
+    assert tl.completed_overnight(hourly, "DX-Y.NYB", day, now) is None
+    for k in quote:
+        quote[k][first], quote[k][first + 1] = 20, None   # any other missing hour too
+    assert tl.completed_overnight(hourly, "DX-Y.NYB", day, now) is None
+
+
 def _cash_day(symbol, closed, quote, end):
     tz = tl.ZoneInfo(ASSETS[symbol]["tz"])
     day = dt.date(2026, 12, 24)

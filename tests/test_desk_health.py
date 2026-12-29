@@ -257,3 +257,10 @@ def test_money_due_is_rerun_after_two_missed_editions():
         h.flowcal_tab(doc, now - timedelta(hours=4))
     with pytest.raises(ValueError):
         h.flowcal_tab({**doc, "rows": []}, now)
+
+
+def test_bis_quarterly_credit_is_not_called_overdue_before_its_publisher_is_late():
+    lags = h.release_lags()
+    assert lags[("China", "private_credit_gdp")] == 165
+    assert lags[("Germany", "house_prices_quarterly")] == 100
+    assert ("Germany", "rail_freight") not in lags   # no checked lag: the 75-day default stays
