@@ -60,7 +60,7 @@ const card = `<div class="rich">
 
     // The News pages: one post under the text of an item; the mail's "Chart:" line opens it, other posts have the button.
     await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.items(m); MacroDeskPosts.items(m); },
-      `<article class="tt-item"><p class="tt-text"><b>Breadth.</b> Says ${post(7000001, 'a post')} and more.<br>${post(7000002, 'Chart: @someone on X')}</p></article>
+      `<article class="tt-item"><p class="tt-text"><b>Breadth.</b> Says and more ${post(7000001, "a post")}<br>${post(7000002, 'Chart: @someone on X')}</p></article>
        <article class="tt-item"><p class="tt-text">A remark ${post(7000003, 'he says')} here.</p><details class="tt-src"><div class="rich">${post(7000004, 'chart')}</div></details></article>
        <article class="tt-item"><p class="tt-text">No post, though a chart is named.</p></article>`);
     await page.waitForFunction(() => document.querySelectorAll('iframe').length === 1);
