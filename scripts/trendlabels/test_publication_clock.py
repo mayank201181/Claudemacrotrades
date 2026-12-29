@@ -208,6 +208,43 @@ def test_the_nikkei_close_comes_from_its_own_file(monkeypatch):
     assert not tl.yahoo_daily("^N225", now, ASSETS["NKY"])[0]
 
 
+@pytest.mark.parametrize("name,zone,minute,hours,expected", [
+    ("HSI", "Asia/Hong_Kong", 30, 7, (16.02, 17, 9)),
+    ("KOSPI", "Asia/Seoul", 0, 6, (15.02, None, None)),   # no bar for the last half hour: the close alone
+])
+def test_an_asian_close_survives_the_next_open(monkeypatch, name, zone, minute, hours, expected):
+    asset, tz = ASSETS[name], tl.ZoneInfo(zone)
+    sym, day, live = asset["sym"], dt.date(2026, 12, 28), dt.date(2026, 12, 29)
+    at = lambda d, h, m=minute: dt.datetime.combine(d, dt.time(h, m), tz)
+    daily = reply(sym, [at(dt.date(2026, 12, 24), 9), at(day, 9), at(live, 9)], "1d")
+    for v in daily["indicators"]["quote"][0].values():
+        v[1] = None
+    today = reply(sym, [at(live, 9)], "1d")
+    earlier = [d for n in range(20, 1, -1) if (d := day - dt.timedelta(days=n)).weekday() < 5]
+    before = hours * len(earlier)
+    hourly = reply(sym, [at(d, 9 + h) for d in [*earlier, day] for h in range(hours)] + [at(live, 9)])
+    quotes = hourly["indicators"]["quote"][0]
+    for key in ("high", "low", "close"):   # the day's closes run from 10 up
+        quotes[key][before:] = [x - before for x in quotes[key][before:]]
+    for r in (daily, today, hourly):
+        r["meta"].update(exchangeTimezoneName=tz.key, regularMarketTime=int(at(live, 9, 53).timestamp()))
+    monkeypatch.setattr(tl, "http", lambda url: encode(
+        hourly if "60m" in url else today if "range=1d" in url else daily))
+
+    def last(previous):
+        today["meta"]["chartPreviousClose"] = previous
+        return tl.yahoo_daily(sym, at(live, 9, 55).astimezone(tl.UTC), asset)[0][-1]
+    close = expected[0]
+    assert last(close) == (day, *expected)
+    assert last(close + 1)[0] < day   # another session's close
+    for v in hourly["indicators"]["quote"][0].values():   # an hour is missing: no range for that day
+        v[before + 2] = None
+    assert last(close) == (day, close, None, None)
+    for v in hourly["indicators"]["quote"][0].values():   # the bars stop well before the close
+        v[before + hours - 1] = v[before + hours - 2] = None
+    assert last(hours + 7)[0] < day
+
+
 def test_no_inferred_delivery_or_exchange():
     meta = dict(symbol="BZ=F", exchangeName="NYM", shortName="Brent Crude Oil Last Day Financ")
     assert tl.dated_contract(meta) is None
