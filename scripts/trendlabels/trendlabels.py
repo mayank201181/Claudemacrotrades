@@ -388,6 +388,36 @@ def nikkei_closes():
             if (r["Date of Data"] or "")[:1].isdigit()}
 
 
+def close_before_live_session(sym, day, tz, close, live):
+    """(close, high, low) of the last session once the next one trades. Yahoo leaves that daily bar empty all day while
+    its quote has moved on, so every Asian index fell a session back at the open (29 Dec 2026).
+
+    The close is the previous close Yahoo shows against today's live bar, the range comes from the day's hourly bars.
+    The last of those must end within 0.5% of it, which also shows that the close belongs to `day`. Seoul has no bar for
+    its last half hour: such a day gets its close without a range."""
+    def read(query):
+        res = json.loads(http(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}?{query}"))
+        res = res["chart"]["result"][0]
+        if res["meta"].get("symbol") != sym:
+            raise ValueError("Unexpected index")
+        q = res["indicators"]["quote"][0]
+        rows = zip(res["timestamp"], q["high"], q["low"], q["close"], strict=True)
+        return res["meta"], [(dt.datetime.fromtimestamp(t, tz), *v) for t, *v in rows]
+
+    meta, today = read("range=1d&interval=1d")
+    prev = meta.get("chartPreviousClose")
+    if not _num(prev) or prev <= 0 or [x[0].date() for x in today] != [live]:
+        return None
+    hours = [x for x in read("range=5d&interval=60m")[1] if day <= x[0].date() < live and all(map(_num, x[1:]))]
+    end = dt.datetime.combine(day, close, tz)
+    if (not hours or any(x[0].date() != day for x in hours) or hours[-1][0] < end - dt.timedelta(minutes=95)
+            or not math.isclose(hours[-1][3], prev, rel_tol=0.005)):
+        return None
+    if hours[-1][0] + dt.timedelta(hours=1) < end:
+        return prev, None, None
+    return prev, max(prev, *(x[1] for x in hours)), min(prev, *(x[2] for x in hours))
+
+
 def yahoo_daily(sym, now_utc, a, years=5):
     """Daily OHLC bars dated in the exchange's time zone; a bar is kept once its session has closed."""
     p2 = int(now_utc.timestamp())
@@ -436,6 +466,13 @@ def yahoo_daily(sym, now_utc, a, years=5):
             continue
         ok = _num(h) and _num(l_) and h >= c >= l_
         bars[d] = (c, h if ok else None, l_ if ok else None)
+    if a["cls"] == "equities" and exp not in bars and quote and quote.date() > exp:
+        try:
+            bar = close_before_live_session(sym, exp, tz, dt.time.fromisoformat(a["close"]), quote.date())
+        except (OSError, RuntimeError, KeyError, ValueError, IndexError, TypeError):
+            bar = None  # the session stays behind, as before
+        if bar:
+            bars[exp] = bar
     if overnight and exp not in bars:
         try:
             def read(symbol):
