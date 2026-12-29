@@ -1,0 +1,82 @@
+# D15 · Coverage and source limits
+
+**52 topic checks** · 35 done · 17 partial · 0 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Rows below concern the requested work, not the strength of any finding.
+
+[Scan](stands_out.md) · [Shared receipts](common_sources.csv) · [Definitions and rebuild order](code/README.md) · [Offline checks](code/verify.py)
+
+## Common checks
+
+| Requirement | Status | Evidence or limit |
+|---|---|---|
+| File, scope and priority | done | [Brief](../../astra_tasks/D15_daily_2026-12-29.md) SHA-256 `c2e1c8c4e0fd895175de45fc13c9cdafaf8ee662086d574dedf2ad6fd8ae56b9`. Priority topics 1–3 comprise the first research commit. Changes confined to this folder. |
+| Public sources, dates and observations | done | Dated public receipts and pinned repository inputs only. [Clocks and common sources](code/README.md). Missing data and calendars are listed per study. |
+| 29 Dec 2026–29 Jan 2027 horizon | done | [Report](stands_out.md). Observations end by 28 Dec and pending states are provisional. |
+| Historical scan only | done | No holdout, fit, multiplicity adjustment, trade direction or performance claim. THIN chance figures are descriptive independent-draw references where shown. |
+| Event list integrity | done | The selection rules and coverage checks precede response joins. Limitations of individual rosters appear below. |
+| C12 reuse | done | [Common functions](code/common.py). [Replication](code/check_priority.py) matches C12 on 3,755 positioning pairs and 750 Fed pre-event rate changes at both lookbacks. |
+| Source, calendar and quote audit | partial | Each topic records the status of dated observations and surveys. Some current marks and first-release medians cannot be independently established. |
+| Ranking, machine-readable results, candidates and figures | done | [Ranked scan](stands_out.md), [JSON](codex_research.json), [frozen questions](confirm_candidates.md), one figure for each section. |
+
+## Individual requests
+
+| Topic | Item | Status | Evidence or limit |
+|---|---|---|---|
+| 1 | Payroll roster, holes and C33 reconciliation | done | 239 releases with first prints checked. October 2025 absent. Reinstates the observed 3 April 2020 rise outside C33’s matched set. [Roster](t01_events.csv) |
+| 1 | Actual less consensus, standardized on its own history | partial | ForexFactoryScraper for jobs, unemployment and pay. Expanding prior sample SD after 12 releases. Poll median and capture times unverified. |
+| 1 | USDJPY and EURUSD first hour, hour end to close, first to next and second following close | done | 239 each, exact 08:30–09:30 endpoints and New York 17:00 closes. Separate day two. [Paths](t01_paths.csv) |
+| 1 | Full give-back, including ties and losses outstanding at C0 | done | All five assets. Both signs at C0, C1 and C2. [Recovery](t01_recovery.csv) |
+| 1 | Gold windows and independent daily check | partial | 207 first hours. Early clock inferred, daily fallback where possible, closed and missing sessions retained. [GC check](t01_gold_check.csv) |
+| 1 | TU and TY futures price windows | partial | 233 first hours each. May–October 2026 daily fallback. Some following closes missing, continuous-contract rolls possible. |
+| 1 | ≥50k beats, ≥50k misses, ordinary and all releases, size and direction | done | Positive and negative counts, signed and absolute medians, n by window and split. [Tables](t01_splits.csv) |
+| 1 | Unemployment, hourly pay, joint direction, Friday and other days | done | Simultaneous surprises, tie buckets and weekday in the same comparison tables. |
+| 1 | USDJPY vs 200d, Japanese holiday ±3 sessions, Fed direction and hour-one size | done | JP weekdays around market holidays. Last scheduled Fed action. Signed first-hour buckets for USDJPY and each asset. |
+| 1 | USDJPY drift in 2021–24 | done | All and other Fridays, with and without those years and matched first-hour sign. [Drift](t01_drift.csv) |
+| 1 | Standard pre-event splits | partial | 5, 21, 50, 200, 2y, RV and released leveraged funds. No TFF gold. Cash-session settlement proxies for derivative states. Unknown gaps retained. |
+| 1 | Nearest five by state | done | [Five per asset and scenario](t01_nearest.csv) from provisional [28 December states](t01_targets.csv), no future price information in distance. |
+| 1 | 22–28 December gaps, FX dating and series ends | done | [Audit](t01_audit.csv). Futures daily blanks on 28 December filled with intraday window marks. FX bar ends in New York. |
+| 1 | Year-turn split | done | No post-payroll path crosses 31 December. [Cross-year pre-event price moves](t01_year_turn.csv) split at the final scheduled close. |
+| 1 | Chart and dated sources | done | [Chart](charts/t01_payrolls.png), [source ledger](t01_sources.csv) and [methods](t01_payrolls.md). |
+| 2 | Calendar coverage and gap audit | done | All 37 turns enumerated from 1990. Exact agreement with Japan JGB dates through Nov 2026. |
+| 2 | Last Tokyo close to first open, returns and intraday excursions | partial | 24 complete turns. No 1990–98 Tokyo tape. Three later turns fail a close check. Separate H.10 noon supplement. |
+| 2 | 31 Dec split | done | Both legs for each complete turn, last NY session through 31 Dec with four dated early closes. |
+| 2 | Reopening through two following sessions | partial | D0, +1, +2 on 24 comparable turns. Separate available legs in t02_cases.csv. |
+| 2 | Matched same-length ordinary windows | done | 735 distinct year, weekday and length matches for the complete turns. |
+| 2 | Golden Week and September comparison | partial | 39 and 35 observed breaks with intraday paths, same controls and splits. No early tape. |
+| 2 | Three-month high | partial | 63 Tokyo closes required. 13 turns have complete lookbacks, previous NY independently reported. |
+| 2 | Implied volatility | partial | Two pre-close published monthly indications within five days. Thin, 28 Dec unknown. |
+| 2 | Realised volatility | partial | Tokyo RV20 / prior 252 median and NY sensitivity. Missing local closes limit full histories. |
+| 2 | JPY CFTC leveraged positions | partial | 15 sample turns with reports available by the prior US date. |
+| 2 | Same-year intervention level within 1% | partial | Official execution levels unavailable. Same NY session high proxy, retrospective dates. |
+| 2 | Every yen purchase on or within three sessions of holidays | partial | All 45 MoF days and 14 qualifying dates. Apr 1991–Sep 2026 published, later monthly zero through 26 Nov. |
+| 2 | January range breaks | partial | 23 paths through month-end. Both, either and furthest side vs matched windows. |
+| 2 | C12 pre-state, conditional counts and reactions | partial | 5/21 changes, 50/200 means, local and US 2y, RV and TFF. Missing windows excluded explicitly. |
+| 2 | Nearest five and ensuing paths | done | Provisional 28 Dec 17:00 JST. JGB 2y missing on target day, distance uses remaining blocks. |
+| 2 | 22–28 Dec data check and timestamps | done | t02_marks.csv distinguishes Tokyo 25 Dec print from NY holiday. US and Tokyo FX through 28 Dec. |
+| 2 | Base rates, thin cases and odds | done | Matched windows or all known states alongside conditional figures. Dates and simple counts in t02_thin.csv. |
+| 2 | Seasonal mechanism | done | RBA February 2019 on closure liquidity. Other seasonal directions unknown. |
+| 2 | Chart and tables | done | t02_tables.md and charts/t02_tokyo.png. Individual dates, outcomes and nearest in CSV. |
+| 3 | 28 Dec VIX/MOVE and prior close | partial | VIX 15.43 after 14.82. MOVE 88.688 after 82.73 from Yahoo, with a conflicting instrument name. Historical overlaps support identity. Independent latest ICE quote unavailable. |
+| 3 | Eligible dates, missing stretches, one observation per episode | done | 1990–2026 NYSE audit before outcomes. Ten clear sessions per rule. [Inventory](t03_inventory.csv) and [dates](t03_dates.csv). |
+| 3 | Separate 1d and 5d MOVE jumps with 63-close VIX low | done | 20 and 46 starts. Prior-session VIX low reported separately. |
+| 3 | VIX, MOVE and S&P at D0, +1, +2, +5 and +10 | done | [Summary](t03_summary.csv) and [dates and paths](t03_paths.csv) in index points or equity returns. |
+| 3 | Which volatility index reverses | done | [First to reverse](t03_first.csv) and [terminal combinations](t03_joint.csv). |
+| 3 | USDJPY realised volatility | done | 20-return annualised RV, NY 17:00 from 1999, all gaps retained. |
+| 3 | US high-yield spread | partial | Historical response from 1996. 28 Dec unknown. Two FRED archives end 24 Dec. |
+| 3 | Nikkei and KOSPI reactions | done | Native +5 and +10 closes. Asia D0 precedes the US signal. No interpolated anchor. |
+| 3 | S&P, DXY, US 10y vs 50-day means | done | Each side in [regimes](t03_regimes.csv), with same-state controls. |
+| 3 | 2s10s and 10y above/below 5% | done | Sign of 10y less 2y and threshold of 5%. Zero late simultaneous cases above 5% for quiet +5. |
+| 3 | Holiday weeks and year-turn legs | done | Short NYSE weeks apart. [Turns](t03_turns.csv) and [three-session calendar](t03_season.csv). Seasonal story unknown. |
+| 3 | Layer comparison and post-2015 counts | done | Full, 1990–2015 and 2016 onward, with layer-specific bases. |
+| 3 | C32 13/15 comparison | done | Recounted C32 ledger. Same size statistic at t → +5 and approximate publication delay +2 → +7. |
+| 3 | Pre-event week/month, 50/200, US 2y, RV, available leveraged nets | done | [Full splits](t03_pre.csv) through preceding close, including both sides and split counts. |
+| 3 | Nearest five | done | [Five for each of seven assets and three joint rules](t03_nearest.csv), with dated +5/+10 changes. |
+| 3 | Ordinary rates, sizes and small samples | done | All-date controls and THIN dates with descriptive chance tails in detail tables. |
+| 3 | 22–28 Dec gaps, dates, FX dating | done | [Availability](t03_availability.csv). Nikkei and KOSPI filled with dated marks. HY gap retained. No Yahoo FX daily bars. |
+| 3 | Chart | done | [S&P movement](charts/t03_volatility.png), signal close to fifth close, year turns separate. |
+
+## Sources wanted
+
+- **Common history.** Direct FRED DGS2 and DGS10 CSV requests returned HTTP 503. The Treasury par archive and the Fed’s H.15 package supply independent dated observations. An initial JPY=X 729-day request returned HTTP 429. See the [hourly source receipt](common_sources.csv) and the independently archived daily and minute bars. No Yahoo FX daily date was used in the shared series.
+- **1 · Payrolls.** Direct Dukascopy gold minutes returned HTTP 429. Verified contemporaneous survey medians, documented early gold timestamps, complete Treasury futures minutes and daily roll histories are missing. [Sources](t01_payrolls.md).
+- **2 · Tokyo.** A continuous, verified USDJPY implied volatility series and 1990–98 Tokyo intraday bars are missing. Cboe JYVIX was inaccessible, Yahoo had no history and FRED did not return the series. [Coverage](t02_tables.md).
+- **3 · VIX and MOVE.** Direct HY history and one 7 Dec MOVE snapshot returned HTTP 503. Cboe VIX returned a redirect. Independent ICE confirmation of 28 Dec MOVE and the 28 Dec HY spread are still missing. [Source checks](t03.md).

@@ -1,0 +1,124 @@
+"""Read-only offline validation. Run with python -B research/d15/code/verify.py."""
+from collections import Counter
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+from PIL import Image
+import numpy as np
+import pandas as pd
+
+D = Path(__file__).resolve().parents[1]
+TASK = D.parents[1] / "astra_tasks/D15_daily_2026-12-29.md"
+SHA = "c2e1c8c4e0fd895175de45fc13c9cdafaf8ee662086d574dedf2ad6fd8ae56b9"
+AS_OF = "2026-12-28"
+
+
+def verify_priority():
+    paths = pd.read_csv(D / "t01_paths.csv")
+    assert not paths.duplicated(["asset", "date"]).any() and len(paths) == 239 * 5
+    assert (paths.pre < paths.date).all()
+    for a, b, total in [("h1", "to_c", "total0"), ("c1", "day2", "c2")]:
+        p = paths[[a, b, total]].dropna()
+        np.testing.assert_allclose((1+p[a]/10000) * (1+p[b]/10000), 1+p[total]/10000, atol=1e-9)
+    first = paths[(paths.asset == "USDJPY") & (paths.h1 < 0)]
+    for category, expected in [("miss", (43, 26, 24, 24, 9, 13, 14)),
+                               ("ordinary", (48, 17, 28, 27, 9, 12, 19)),
+                               ("all", (107, 49, 59, 58, 21, 29, 38))]:
+        g = first if category == "all" else first.loc[first.group == category]
+        counts = (len(g), *g[["to_c", "c1", "c2"]].gt(0).sum(),
+                  *g[["total0", "total1", "total2"]].ge(0).sum())
+        assert counts == expected, (category, counts)
+    turns = pd.read_csv(D / "t02_calendar.csv").query("family == 'Turn'")
+    assert turns.start.str[:4].astype(int).tolist() == list(range(1990, 2027))
+    mof = pd.read_csv(D / "t02_interventions.csv")
+    assert not mof.date.duplicated().any() and (len(mof), mof.near.sum(), mof.holiday.sum()) == (45, 14, 3)
+    t = pd.read_csv(D / "t02_cases.csv").query("family == 'Turn'").dropna(subset=["shut"])
+    assert len(t) == 24 and (t.shut_low < -4).sum() == 2
+    np.testing.assert_allclose((1+t.dec/100) * (1+t.jan/100), 1+t.shut/100, atol=2e-7)
+    z = pd.read_csv(D / "t03_summary.csv").query("era == '1990-2026' and h == 5 and asset == 'Size'")
+    for screen, hits, n in [("Both1", 11, 20), ("Both5", 29, 45), ("Low", 93, 138), ("Prior1", 22, 29)]:
+        r = z.loc[z.screen == screen].iloc[0]
+        assert (r.hits, r.n) == (hits, n)
+    annual = pd.read_csv(D / "t03_season.csv").query("era == '1990-2026' and asset == 'VIX'")
+    assert annual.set_index("length").hits.to_dict() == {3: 29, 2: 16, 7: 14}
+    m = pd.read_csv(D / "t03_nearest.csv")
+    assert m.groupby(["screen", "asset"]).size().eq(5).all() and (m.pre_mark < m.date).all()
+
+
+def check_files():
+    rows = 0
+    files = [p for p in D.rglob("*") if p.is_file() and ".cache" not in p.parts
+             and "__pycache__" not in p.parts]
+    for path in files:
+        assert path.stat().st_size > 0, path
+        if path.suffix == ".csv":
+            with path.open(newline="", encoding="utf-8-sig") as f:
+                reader = csv.reader(f)
+                fields = next(reader)
+                for i, row in enumerate(reader, start=2):
+                    assert len(row) == len(fields), (path.name, i, len(fields), len(row))
+                    assert not any(x.lower() in ("inf", "-inf", "+inf") for x in row), path.name
+                    rows += 1
+        if path.suffix == ".py":
+            assert path.is_relative_to(D / "code")
+            compile(path.read_text(), str(path), "exec")
+        if path.suffix == ".md":
+            for target in re.findall(r"\]\(([^)\n]+)\)", path.read_text()):
+                if target.startswith(("https://", "http://", "#")):
+                    continue
+                addr = (path.parent / target.split("#")[0]).resolve()
+                assert addr.exists(), (path.name, target)
+                assert ".cache" not in addr.parts, (path.name, target)
+        if path.suffix == ".png":
+            assert path.parent == D / "charts"
+            with Image.open(path) as im:
+                assert im.width >= 640 and im.height >= 240
+                im.verify()
+        if path.suffix == ".svg":
+            assert path.parent == D / "charts"
+            assert ET.parse(path).getroot().tag.endswith("svg")
+    print(len(files), "files read,", rows, "CSV records consistent")
+
+
+def editorial():
+    report = (D / "stands_out.md").read_text()
+    digest = json.loads((D / "codex_research.json").read_text())
+    n = len(digest)
+    assert n in (3, 12)
+    keys = set("topic headline n base_rate caveat assets as_of why_rejected".split())
+    assert [r["topic"] for r in digest] == list(range(1, n+1))
+    for r in digest:
+        assert set(r) == keys and isinstance(r["n"], int) and r["n"] >= 0
+        assert isinstance(r["assets"], list) and len(r["assets"])
+        assert isinstance(r["why_rejected"], str)
+        assert all(r[k] for k in ("headline", "base_rate", "caveat", "as_of"))
+        assert pd.Timestamp(r["as_of"]) <= pd.Timestamp(AS_OF)
+    chunks = re.split(r"^## (\d+)\. ", report, flags=re.M)
+    assert list(map(int, chunks[1::2])) == list(range(1, n+1))
+    assert 1 <= len(re.findall(r"^- ", chunks[0], re.M)) <= 8
+    for i, text in enumerate(chunks[2::2], 1):
+        assert len(re.findall(r"!\[.*?\]\(charts/", text)) == 1, i
+        assert sum(line.startswith("|") for line in text.splitlines()) >= 3, i
+    confirm = (D / "confirm_candidates.md").read_text()
+    assert 0 <= len(re.findall(r"^## ", confirm, flags=re.M)) <= 3
+    coverage = (D / "completeness.md").read_text()
+    counts = Counter()
+    for i in range(1, n+1):
+        entries = [s for s in coverage.splitlines() if re.match(rf"^\|\s*0?{i}\s*\|", s)]
+        assert len(entries) >= 6, (i, len(entries))
+        for row in entries:
+            status = row.split("|")[3].strip()
+            assert status in ("done", "partial", "not done"), row
+            counts[status] += 1
+    print(n, "topics,", dict(counts), "per-topic coverage rows")
+
+
+if __name__ == "__main__":
+    assert sha256(TASK.read_bytes()).hexdigest() == SHA
+    check_files()
+    verify_priority()
+    editorial()

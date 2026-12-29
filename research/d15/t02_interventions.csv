@@ -1,0 +1,46 @@
+date,JPY_100mn,holiday,near,holidays,day_high_proxy
+1991-05-13,139,False,False,,
+1991-06-10,211,False,False,,
+1991-06-13,213,False,False,,
+1992-01-17,63,False,True,1992-01-15 Coming of Age Day (+2),
+1992-02-17,127,False,False,,
+1992-02-20,769,False,False,,
+1992-03-04,138,False,False,,
+1992-03-11,249,False,False,,
+1992-04-01,367,False,False,,
+1992-04-27,738,False,True,1992-04-29 Greenery Day (-2),
+1992-04-28,731,False,True,1992-04-29 Greenery Day (-1) / 1992-05-03 Constitution Day (-3) / 1992-05-04 Substitute Holiday (-3) / 1992-05-05 Children's Day (-3),
+1992-04-30,200,False,True,1992-04-29 Greenery Day (+1) / 1992-05-03 Constitution Day (-2) / 1992-05-04 Substitute Holiday (-2) / 1992-05-05 Children's Day (-2),
+1992-05-22,520,False,False,,
+1992-05-27,324,False,False,,
+1992-05-28,507,False,False,,
+1992-05-29,322,False,False,,
+1992-06-02,420,False,False,,
+1992-06-03,305,False,False,,
+1992-06-04,178,False,False,,
+1992-06-10,192,False,False,,
+1992-06-18,255,False,False,,
+1992-06-25,127,False,False,,
+1992-07-24,286,False,False,,
+1992-07-27,192,False,False,,
+1992-08-07,128,False,False,,
+1992-08-11,32,False,False,,
+1997-12-17,2804,False,False,,
+1997-12-18,764,False,True,1997-12-23 Emperor's Birthday (-3),
+1997-12-19,7023,False,True,1997-12-23 Emperor's Birthday (-2),
+1998-04-09,1957,False,False,,
+1998-04-10,26201,False,False,,
+1998-06-17,2312,False,False,,
+2022-09-22,28382,False,True,2022-09-19 Respect for the Aged Day (+3) / 2022-09-23 Autumnal Equinox Day (-1),145.90200
+2022-10-21,56202,False,False,,151.94600
+2022-10-24,7296,False,False,,149.71400
+2024-04-29,59185,True,True,2024-04-29 Showa Day (0) / 2024-05-03 Constitution Day (-3) / 2024-05-04 Greenery Day (-3) / 2024-05-05 Children's Day (-3) / 2024-05-06 Substitute Holiday (-3),160.23300
+2024-05-01,38700,False,True,2024-04-29 Showa Day (+2) / 2024-05-03 Constitution Day (-2) / 2024-05-04 Greenery Day (-2) / 2024-05-05 Children's Day (-2) / 2024-05-06 Substitute Holiday (-2),157.98800
+2024-07-11,31678,False,True,2024-07-15 Marine Day (-2),161.76100
+2024-07-12,23670,False,True,2024-07-15 Marine Day (-1),159.45000
+2026-04-30,62787,False,True,2026-04-29 Showa Day (+1) / 2026-05-03 Constitution Day (-2) / 2026-05-04 Greenery Day (-2) / 2026-05-05 Children's Day (-2) / 2026-05-06 Substitute Holiday (-2),160.72600
+2026-05-04,7802,True,True,2026-04-29 Showa Day (+2) / 2026-05-04 Greenery Day (0),157.30500
+2026-05-06,46759,True,True,2026-04-29 Showa Day (+2) / 2026-05-06 Substitute Holiday (0),157.94000
+2026-07-30,79756,False,False,,163.74000
+2026-07-31,55523,False,False,,160.88400
+2026-08-03,18714,False,False,,157.88800

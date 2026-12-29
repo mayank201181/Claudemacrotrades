@@ -1,0 +1,51 @@
+[
+  {
+    "topic": 1,
+    "headline": "After USDJPY fell from just before 08:30 to 09:30 New York on a payroll miss of at least 50k, it rose from 09:30 to 17:00 in 26/43 cases. Only 9/43 recovered the initial loss by that close.",
+    "n": 43,
+    "base_rate": "After first-hour declines on all payrolls, 49/107 rose from 09:30 to 17:00 and 21/107 recovered fully. Ordinary releases below 50k absolute surprise gave 17/48 and 9/48.",
+    "caveat": "January 2007 to December 2026. Archive forecasts lack a verified panel median. A same-day rebound need not persist. The 28 December state can change before 8 January.",
+    "assets": [
+      "USDJPY",
+      "EURUSD",
+      "Gold",
+      "2y Treasury futures",
+      "10y Treasury futures"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The 09:30 to 17:00 bounce looked distinctive. From 17:00 to the next close USDJPY rose in 24/43 cases versus 28/48 ordinary and 59/107 all first-hour falls."
+  },
+  {
+    "topic": 2,
+    "headline": "USDJPY fell 4% intraday in two of 24 New Year shutdowns, January 2008 and 2019.",
+    "n": 24,
+    "base_rate": "10/735 matching ordinary windows from 17:00 to 09:00 JST. Median absolute excursion 1.14% over closures vs 1.11% matched.",
+    "caveat": "THIN. Both extremes came after 31 Dec. Overlapping controls, no Tokyo minutes before 1999, three incomplete later turns.",
+    "assets": [
+      "USDJPY"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The 2019 flash move stood out, but the usual maximum absolute excursion exceeded comparable dates by only 0.03 percentage points."
+  },
+  {
+    "topic": 3,
+    "headline": "VIX rose in 29 of 36 final three-session runs to year-end. The 28 Dec MOVE jump came one close after the VIX low.",
+    "n": 36,
+    "base_rate": "4,190/8,859 (47.3%) positive over comparable three-session VIX windows",
+    "caveat": "No prior combined episode matched this exact turn. The 28 Dec Yahoo MOVE quote lacks independent ICE confirmation.",
+    "assets": [
+      "VIX",
+      "MOVE",
+      "S&P 500",
+      "USDJPY",
+      "US HY OAS",
+      "Nikkei 225",
+      "KOSPI",
+      "DXY",
+      "US 2y",
+      "US 10y"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "C32 had 13/15 quiet S&P periods. At a 63-session VIX low, MOVE up at least 5% in one or five sessions gave 11/20 or 29/45 quiet next weeks, versus 93/138 for the VIX low alone and 4,392/8,785 overall."
+  }
+]
