@@ -27,10 +27,14 @@ SPECS = {
 }
 
 
+class Unavailable(ValueError):
+    """A controlled, public exclusion. Unexpected failures omit the file."""
+
+
 def implied_correlation(cross, a, b):
     rho = (a*a + b*b - cross*cross) / (2*a*b)
     if not -1 <= rho <= 1:
-        raise ValueError('Implied correlation outside −1 to 1')
+        raise Unavailable('Implied correlation outside −1 to 1')
     return rho
 
 
@@ -38,7 +42,7 @@ def forward_vol(t1, t2, v1, v2):
     # Business time T = sessions / 252. The common divisor cancels.
     variance = (t2 * v2**2 - t1 * v1**2) / (t2 - t1)
     if variance < 0:
-        raise ValueError('Negative forward variance')
+        raise Unavailable('Negative forward variance')
     return math.sqrt(variance)
 
 
@@ -154,7 +158,7 @@ def gamma_panel(frame, stamp, t, iv, days, ratios):
         levels = [window.close.iloc[0], *window[field].iloc[1:]]
         extreme = fn(levels)
         i = max(j for j, v in enumerate(levels) if v == extreme)
-        panel[field] = window.index[i].date().isoformat()
+        panel[field + '_date'] = window.index[i].date().isoformat()
         # A bar becomes the anchor before exiting if it closed at the extreme.
         shifts = i + int(window.close.iloc[i] == extreme)
         panel[field + '_out'] = future[shifts - 1]
@@ -185,7 +189,10 @@ class Panel:
             overlap = (o['start'] <= engine.day(end)) & (o['end'] >= engine.day(start))
             o['classic_rv'][overlap] = np.nan
             o['range'][overlap] = np.nan
-        return {engine.iso(d): (width, rv) for d, width, rv in zip(o['end'], o['range'], o['classic_rv'])}
+        # Retain only the part of the close archive overlapping the DTCC tape.
+        first = o['end'].searchsorted(engine.day(self.as_of) - 731)
+        dates = o['end'][first:].astype('datetime64[D]').astype(str)
+        return dict(zip(dates, zip(o['range'][first:], o['classic_rv'][first:])))
 
     def usd_leg(self, currency):
         return currency+'USD' if currency+'USD' in self.meta else 'USD'+currency
@@ -202,12 +209,12 @@ class Panel:
         frame = pd.concat(frames, axis=1, join='inner').dropna().tail(t + 1)
         if (len(frame) != t+1 or engine.day(frame.index[-1]) != engine.day(stamp)
                 or (frame.index.to_series().diff().dt.days > 20).any() or (frame <= 0).any().any()):
-            raise ValueError('Missing common USD closes')
+            raise Unavailable('Missing common USD closes')
         changes = np.diff(np.log(frame.to_numpy()), axis=0)
         # USD per foreign currency for both legs.
         changes *= [-1 if s.startswith('USD') else 1 for s in (a, b)]
         if (np.ptp(changes, axis=0) == 0).any():
-            raise ValueError('Constant USD leg')
+            raise Unavailable('Constant USD leg')
         return float(np.corrcoef(changes.T)[0, 1])
 
     def legs(self, kind, pair, terms):
@@ -220,7 +227,7 @@ class Panel:
         if kind == 'gamma':
             width, _ = self.outcome(pair, t).get(stamp, (None, None))
             if not width or not math.isfinite(width):
-                raise ValueError('No complete positive range on IV date')
+                raise Unavailable('No complete positive range on IV date')
             return iv, engine.straddle(iv, t) / width, {}
         if kind == 'vega':
             return iv, iv / vols[1], {}
@@ -235,31 +242,31 @@ class Panel:
         if kind == 'spread':
             _, rv = self.outcome(pair, t).get(stamp, (None, None))
             if rv is None or not math.isfinite(rv):
-                raise ValueError('Missing daily closes on IV date')
+                raise Unavailable('Missing daily closes on IV date')
             return iv, iv - rv, dict(rv=engine.num(rv))
         raise KeyError(kind)
 
     def series(self, kind, pair, terms, book, *, required=None):
         keys = self.legs(kind, pair, terms)
         if 504 in terms:
-            raise ValueError('No 2Y DTCC bucket')
+            raise Unavailable('No 2Y DTCC bucket')
         if not all(s in self.meta for s, _ in keys):
-            raise ValueError('No USD leg in Vol')
+            raise Unavailable('No USD leg in Vol')
         if not all(book.get(k) for k in keys):
-            raise ValueError('Missing IV on a required leg')
+            raise Unavailable('Missing IV on a required leg')
         stamps = sorted(set.intersection(*(set(book[k]) for k in keys)))
         if not stamps or required and stamps[-1] != required:
-            raise ValueError('No common IV date')
+            raise Unavailable('No common IV date')
         stamp = stamps[-1]
         days, xs, ys = [], [], []
         for d in stamps:
             vols = [float(book[k][d]['iv']) for k in keys]
             try:
                 x, y, extra = self.values(kind, pair, terms, d, vols)
-            except ValueError as exc:
+            except Unavailable as exc:
                 # Never backtrack to a nicer reading after an invalid latest mark.
                 if d == stamp:
-                    raise ValueError(f'{exc} · {stamp}') from exc
+                    raise Unavailable(f'{exc} · {stamp}') from exc
                 continue
             days.append(engine.day(d))
             xs.append(x)
@@ -280,13 +287,13 @@ class Panel:
                 continue
             try:
                 stamp, baseline, issues = self.series(kind, pair, terms, mixed)
-            except ValueError as exc:
+            except Unavailable as exc:
                 for group in result.values():
                     group['missing'].append(dict(pair=pair, reason=str(exc)))
                 continue
             try:
                 _, matched, clean_issues = self.series(kind, pair, terms, pure, required=stamp)
-            except ValueError:
+            except Unavailable:
                 matched = {}
             for look, group in result.items():
                 clean = look in matched
@@ -308,7 +315,7 @@ class Panel:
 
 def build(private, metadata, fx, as_of, known_on, build_id, *, mix=None, preview=False):
     panel = Panel(private, metadata, as_of)
-    mixed = books(fx, as_of, known_on)
+    mixed = books((r for r in fx if not mix or r['date'] not in mix.partial), as_of, known_on)
     pure = books(forward_rows(mix), as_of, known_on) if mix else {}
     maps = {kind: {label: panel.view(kind, terms, mixed, pure, preview) for label, terms in specs.items()}
             for kind, specs in SPECS.items()}
