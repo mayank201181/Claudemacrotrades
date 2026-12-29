@@ -2389,6 +2389,8 @@ a compliance view). Details in `docs/history.md`.
     29 Dec 01:30 SGT (his ask 28 Dec 23:37: the same research for first-tier numbers): Dallas Fed call scored right. C58 (prompt PR
     #1265, output draft PR #1268) second pass on ISM, US jobs and euro CPI of 5 to 8 Jan: no lean passes the strict test; unemployment
     below consensus is the nearest, unproven. Logged (latest.json, leans_log.csv, Studies tab).
+    29 Dec: D15 daily scan (prompt PR #1270, output draft PR #1272) and strict test D15b (prompt PR #1275, output draft PR #1283):
+    VIX into 31 December, USDJPY and gold after weak payrolls; none passes. Logged (latest.json, Studies tab).
     Open: rerun C58's update script with Chicago and Spain (30 Dec), claims (31 Dec), Germany, ISM, JOLTS (5 Jan), ADP (6 Jan);
     result into the week-ahead brief of Sun 3 Jan.
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
