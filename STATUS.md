@@ -4383,7 +4383,9 @@ a compliance view). Details in `docs/history.md`.
     Grok 2,157 / 73 / 99.9%, Carbon 1,764 / 118 / 98%, Neon 1,542 / 154 / 99%. Weekly limits for the day: Grok about 7 points, Codex
     12 to 13 (part estimated), Antigravity about 30 with its fact check (estimate). ANTIGRAVITY SET ASIDE AS A READER from Wed 30 Dec
     (his words 29 Dec 08:06 SGT); Grok, Codex, Neon and Carbon read on Wed 30 and Thu 31 Dec (his words 07:55 SGT). DECIDED (his words
-    29 Dec 09:04 SGT): the four go on reading twice, nothing else changes, Neon or Carbon is settled later this week. Programs: project
+    29 Dec 09:04 SGT): the four go on reading twice, nothing else changes, Neon or Carbon is settled later this week. OPEN
+    (his words 09:58 SGT, "we will check how much usage are Grok and Codex using, and then we will decide"): both meters are read before
+    and after the Wed 30 and Thu 31 Dec runs and reported together after Thursday's. Programs: project
     files `gemini_race/grok_bot/29dec/compare/`; note `five-readers-tue-29dec2026`.
 158. **What only Opus's YouTube and podcast digests found, and the corrected search (29 Dec 2026 SGT, his asks 09:15 and 09:27 SGT, thread
     "Audit the whole macro desk process").** LIVE from the Wed 30 Dec 04:20 run (PR #1276, Codex clear, five files copied to the running
