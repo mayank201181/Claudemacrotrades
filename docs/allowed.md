@@ -16,7 +16,7 @@ not switch off a safety check: if one blocks a step, stop and ask, never look fo
 
 - It covers one-off jobs that finish work already asked for. Jobs already scheduled keep their own cost.
 - Estimate first, stop at the limit, delete the machine at the end, and report the actual cost.
-- Before starting, add up the jobs already listed in `STATUS.md` Open items 138. Afterwards add yours there (date,
+- Before starting, add up the jobs already listed in `docs/status/138.md` (Open items 138). Afterwards add yours there (date,
   purpose, cost).
 - It never raises a cap the owner set with a provider, and never covers a new account, subscription or credit purchase.
 - Claude's own weekly usage is separate and is agreed with the owner per week.

@@ -32,7 +32,7 @@ const app = w.api;
 async function main() {
   // The recorded backstop check is an actual absence at a named time. Only
   // send times are public. An accepted parse time must remain unavailable.
-  const status = read('STATUS.md');
+  const status = read('docs/status/72.md');
   const [, monthDay, send, miss] = status.match(/(\d+ Dec) \(first morning under R83\/R84\): Fable sent (\d\d:\d\d) SGT[^\n]*\n[^\n]*Opus sent nothing by (\d\d:\d\d)/);
   const date = d => new Date(d + ' ' + at.slice(0, 4) + ' UTC').toISOString().slice(0, 10);
   const d = date(monthDay), checked = Date.parse(d + 'T' + miss + '+08:00');
