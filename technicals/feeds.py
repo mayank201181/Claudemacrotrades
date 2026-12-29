@@ -325,7 +325,7 @@ def provisional_tail(root, s, tail, frame):
             return json.loads(gzip.decompress(path.read_bytes()))["chart"]["result"][0]
         result = json.loads(gzip.decompress(tail.read_bytes()))["chart"]["result"][0]
         at = datetime.fromtimestamp(int(fetched.read_text()), UTC)
-        prior = (valid.index[-1].date(), float(valid.high.iloc[-1]), float(valid.low.iloc[-1])) if len(valid) else None
+        prior = (valid.index[-1].date(), *map(float, valid.iloc[-1][["high", "low", "close"]])) if len(valid) else None
         bar, note = checked_overnight(result, yahoo_ticker(s), session.date(), at, prior, read)
         if bar:
             frame.loc[session, OHLC] = bar

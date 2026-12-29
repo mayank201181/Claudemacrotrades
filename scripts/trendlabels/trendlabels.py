@@ -250,18 +250,22 @@ def _observed_hours(res, sym, day, now_utc):
     stop = int(end.timestamp())
     required = list(range(stop - hours * 3600, stop, 3600))
     q = res["indicators"]["quote"][0]
+    # After a holiday the ICE index reopens at 18:00: the 17:00 slot of that Sunday is empty (27 Dec 2026).
+    reopening = required[0] if sym == "DX-Y.NYB" and day.weekday() == 0 else None
     rows = {}
     for i, t in enumerate(res["timestamp"]):
         if t not in required:
             continue
         values = tuple(q[k][i] for k in ("open", "high", "low", "close"))
+        if t == reopening and values == (None,) * 4:
+            continue
         o, h, l, c = values
         if t in rows or not all(map(_num, values)) or not l <= min(o, c) <= max(o, c) <= h:
             return None
         rows[t] = values
-    if len(rows) != hours:
+    if len(rows) != hours - (reopening is not None and reopening not in rows):
         return None
-    return [rows[t] for t in required]
+    return [rows[t] for t in required if t in rows]
 
 
 def _candle(hours):
@@ -338,6 +342,24 @@ def early_close(res, sym, day, now_utc, read_contract):
     return first, h, l_, c
 
 
+def _same_after_half_day(res, leg, prior):
+    """Was the front series on this delivery through a shortened prior session (24 Dec 2026)?
+
+    That session has too few hourly bars for the full check. Its bars must stop by 14:00 New York, equal the dated
+    contract's bar for bar, stay inside the daily range and end on the daily close. prior: (date, high, low, close)."""
+    end = int(dt.datetime.combine(prior[0], dt.time(17), NY).timestamp())
+
+    def bars(r):
+        q = r["indicators"]["quote"][0]
+        rows = zip(r["timestamp"], q["open"], q["high"], q["low"], q["close"], strict=True)
+        return [x for x in rows if end - 23 * 3600 <= x[0] < end and all(map(_num, x[1:]))]
+
+    front = bars(res)
+    return (bool(front) and all(map(_num, prior[1:])) and end - 5 * 3600 <= front[-1][0] < end - 3 * 3600
+            and front == bars(leg) and math.isclose(front[-1][4], prior[3], rel_tol=1e-8, abs_tol=1e-10)
+            and max(x[2] for x in front) <= prior[1] and min(x[3] for x in front) >= prior[2])
+
+
 def checked_overnight(res, sym, day, now_utc, prior, read_contract):
     """Reject mixed contracts. A settlement can differ from the last hourly trade."""
     hours = _observed_hours(res, sym, day, now_utc)
@@ -346,13 +368,14 @@ def checked_overnight(res, sym, day, now_utc, prior, read_contract):
         return (bar, PROVISIONAL) if bar else (None, "Incomplete hourly tail")
     if sym != "DX-Y.NYB":
         contract = dated_contract(res["meta"])
-        prev = prior and completed_overnight(res, sym, prior[0], now_utc)
-        if not contract or not prev or any(
-                not _num(a) or not math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-10)
-                for a, b in zip(prior[1:], prev[1:3], strict=True)):
+        if not contract or not prior:
             return None, UNVERIFIED
-        leg = _observed_hours(read_contract(contract), contract, day, now_utc)
-        if hours != leg:
+        dated = read_contract(contract)
+        prev = completed_overnight(res, sym, prior[0], now_utc)
+        same = (all(_num(a) and math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-10)
+                    for a, b in zip(prior[1:3], prev[1:3], strict=True)) if prev
+                else _same_after_half_day(res, dated, prior))
+        if not same or hours != _observed_hours(dated, contract, day, now_utc):
             return None, UNVERIFIED
     return _candle(hours), PROVISIONAL
 
@@ -417,7 +440,7 @@ def yahoo_daily(sym, now_utc, a, years=5):
         try:
             def read(symbol):
                 return json.loads(http(hourly_url(symbol, exp)))["chart"]["result"][0]
-            prior = (max(bars), *bars[max(bars)][1:]) if bars else None
+            prior = (max(bars), *bars[max(bars)][1:], bars[max(bars)][0]) if bars else None
             bar, meta["tail_note"] = checked_overnight(read(sym), sym, exp, now_utc, prior, read)
         except (OSError, RuntimeError, KeyError, ValueError, IndexError, TypeError) as exc:
             bar = None
