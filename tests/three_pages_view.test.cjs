@@ -1,5 +1,6 @@
-// News shows a button per daily page: Opus 5.6 and, from their first page, Grok, Codex, Neon and Antigravity (owner's
-// words, 28 Dec 2026). Opus alone moved to the older pages that day; Carbon is hidden since 29 Dec, its pages are kept.
+// News shows a button per daily page: Opus 5.6 and, from their first page, Grok, Codex and Neon (owner's
+// words, 28 Dec 2026). Opus alone moved to the older pages that day; Carbon is hidden since 29 Dec
+// and Antigravity since 30 Dec, their pages are kept.
 // The older pages and the Comparison are sub-tabs of Sources. Made-up rows only; no page text here.
 // Run: cd tests && npm ci && node three_pages_view.test.cjs
 const assert = require('node:assert/strict');
@@ -81,9 +82,11 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   assert.deepEqual(o.days('#feedDate'), ['2026-12-25']);
   const kept = load('https://desk.test/', { storage: { page: 'antigravity_opus_writer' } });
   await until(() => /Made-up opus_writer 2026-12-26/.test(kept.feedText()), 'Opus 5.6, not Hybrid');
-  const was = load('https://desk.test/', { storage: { page: 'carbon' } });
-  await until(() => /Made-up opus_writer 2026-12-26/.test(was.feedText()), 'Opus 5.6, not Carbon');
-  assert.ok(was.$('#modelSeg [data-model="opus_writer"]').classList.contains('active')); assert.ok(was.$('#modelSeg [data-model="carbon"]').hidden);
+  for (const page of ['carbon', 'antigravity_writer']) {
+    const was = load('https://desk.test/', { storage: { page }, feeds: [feed('2026-12-26', 'antigravity_writer'), ...FEEDS] });
+    await until(() => /Made-up opus_writer 2026-12-26/.test(was.feedText()), `Opus 5.6, not ${page}`);
+    assert.ok(was.$('#modelSeg [data-model="opus_writer"]').classList.contains('active')); assert.ok(was.$(`#modelSeg [data-model="${page}"]`).hidden);
+  }
   older('fable');
   await until(() => /Page of fable, 2026-12-24/.test($('#themesBody').textContent), 'Fable page');
   assert.ok($('#mainTabs [data-group="sources"]').classList.contains('active'));
@@ -114,10 +117,10 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   g.press('codex_writer');
   await until(() => /Made-up codex_writer 2026-12-25/.test(g.feedText()), 'Codex');
 
-  // The other writers on the same notes: a button each; neither of Carbon's pages shows, also not under Others.
+  // The other writers on the same notes: a button each; Carbon's and Antigravity's pages show nowhere, also not under Others.
   const six = load('https://desk.test/', { feeds: [...['antigravity_writer', 'carbon_writer'].map((x) => feed('2026-12-26', x)), ...FEEDS] });
   await until(() => /Made-up opus_writer 2026-12-26/.test(six.feedText()), 'Opus 5.6 first');
-  assert.deepEqual(six.seg(), ['Opus 5.6', 'Neon', 'Antigravity']);
+  assert.deepEqual(six.seg(), ['Opus 5.6', 'Neon']);
   six.$('#sourceTabs [data-tab="olderpages"]').click(); six.press('gemini'); await until(() => /2026-12-25/.test(six.feedText()), 'Others');
   assert.equal(six.days('#feedDate').includes('2026-12-26'), false);
 

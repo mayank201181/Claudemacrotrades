@@ -71,16 +71,16 @@
   const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'admin', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
-  // The pages on News, from 28 Dec 2026 (his words that day): writers on one set of notes, Opus 5.6, Grok, Codex, Neon and
-  // Antigravity. Each button waits for its first page. Carbon is hidden here and among the readers of Sources since 29 Dec,
-  // 10:32 SGT ("the carbon part of the subtabs we can hide"): nothing is deleted. To bring it back, put CARBON into DAILY and
-  // 'carbon' into READERS here and into the readers in search.js. Hybrid (Antigravity + Opus, 24 to 28 Dec) left News on
-  // 28 Dec, 17:29 SGT ("just remove that hybrid for now and keep only the remaining 6 models"); its pages stay under
-  // Sources, Older pages, with Opus alone, Fable and the others.
+  // The pages on News, from 28 Dec 2026 (his words that day): writers on one set of notes, each button from its first page.
+  // Hidden here and among the readers of Sources, nothing deleted: Carbon since 29 Dec ("the carbon part of the subtabs we can
+  // hide") and Antigravity since 30 Dec ("we can even hide the anti-gravity"; it checks the pages now). To bring one back, take
+  // it out of HIDDEN and put its reader into READERS here and into the readers in search.js. Hybrid (Antigravity + Opus, 24 to
+  // 28 Dec) left News on 28 Dec, 17:29 SGT; its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. A link with one tab keeps
   // its one switch.
-  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'], DAILY = TRIAL;
-  const CARBON = 'carbon', MAILED = [...DAILY, CARBON, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
+  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'];
+  const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
+  const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
   // A new visit opens Opus 5.6; a reload of the same visit stays on the page he was reading.
@@ -534,7 +534,7 @@
   // (8 to 10 Nov 2026).
   const NOT_DUE = new Set(['fable 2026-12-23']); // a run left out on purpose is no alarm (owner's choice, 23 Dec: Opus only)
   // His words: nothing on Fable any more (24 Dec 2026, 09:12); the page of Opus on its own "we can let go" (28 Dec, 09:55).
-  const ENDED = { fable: '2026-12-24', opus: '2026-12-25', [HYBRID]: '2026-12-28', carbon: '2026-12-28' };
+  const ENDED = { fable: '2026-12-24', opus: '2026-12-25', [HYBRID]: '2026-12-28', carbon: '2026-12-28', antigravity_writer: '2026-12-29' };
   const notDue = (m, d) => NOT_DUE.has(`${m} ${d}`) || !!(ENDED[m] && d > ENDED[m]);
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
@@ -965,7 +965,7 @@
     const plan = editions[family][src], today = d10(sgtTime(asAt)), now = mins(sgtTime(asAt).slice(11, 16));
     let due = today;
     while (!scheduled(due, plan)) due = shiftDay(due, 1);
-    const over = (family === 'digest' || src === HYBRID || src === CARBON) && ENDED[src] && today > ENDED[src];
+    const over = (family === 'digest' || src === HYBRID || HIDDEN.includes(src)) && ENDED[src] && today > ENDED[src];
     let prev = shiftDay(due, -1);
     while (!scheduled(prev, plan)) prev = shiftDay(prev, -1);
     const days = indexed?.filter(d => scheduled(d, plan));
@@ -1062,10 +1062,10 @@
     if (work.length) gather();
   }
 
-  // What each reader wrote about the shows: a button for Antigravity on YouTube, Podcast and Substack (his ask, 25 Dec 2026),
-  // for Grok, Codex and Neon too (28 Dec; Carbon hidden since 29 Dec). Not on a link with one tab.
+  // What each reader wrote about the shows: a button for Grok, Codex and Neon on YouTube, Podcast and Substack (his ask,
+  // 28 Dec 2026; Carbon hidden since 29 Dec, Antigravity since 30 Dec, its lists stand under the plain family name). Not on a link with one tab.
   // A failed read leaves the tab as it was, with the Gemini and Opus digests.
-  const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['antigravity', 'grok', 'codex', 'neon'];
+  const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['grok', 'codex', 'neon'];
   const listKey = (family, reader) => (reader === 'antigravity' ? family : `${family}_${reader}`);
   let sourceLists = null, sourceListsAt = 0;
   async function readLists(force) {
@@ -3138,7 +3138,7 @@
     tabs: () => [...document.querySelectorAll(TAB_BUTTONS)].filter((b) => b.dataset.tab && !b.hidden).map((b) => ({ id: b.dataset.tab, name: buttonName(b) })),
     tabName: (id) => { const b = tabButton(id); return b ? buttonName(b) : 'This page'; },
     // The daily pages and the old ones of Opus alone: each day once, as its button opens it.
-    pages: () => [...MAILED.filter((m) => m !== CARBON).flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
+    pages: () => [...MAILED.filter((m) => !HIDDEN.includes(m)).flatMap((m) => (feedIndex || []).filter((x) => markDay(x?.d) && Array.isArray(x.sources) && x.sources.includes(m)).map((x) => ({ m, d: x.d }))),
       ...[...new Set(pageList.filter((x) => x.model === 'opus').map((x) => x.d))].map((d) => ({ m: 'opus', d }))],
     pageHtml: async ({ m, d }) => {
       if (m === 'opus') {
