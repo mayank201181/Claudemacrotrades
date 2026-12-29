@@ -180,7 +180,8 @@
         if (near) near.observe(box); else open(box);
       }
       // The words "Price chart" of our own link say nothing about the post.
-      if (a) attach(text, a, a.href.match(POST)[1], '', charted(text.textContent.replace(m?.textContent || '\0', '')));
+      // "Chart:" can stand right after a source's name with no space between ("NasdaqChart:"), so the link's own words count too.
+      if (a) attach(text, a, a.href.match(POST)[1], '', /^\s*chart\b/i.test(a.textContent) || charted(text.textContent.replace(m?.textContent || '\0', '')));
     });
   }
   window.MacroDeskPosts = { wire, items };
