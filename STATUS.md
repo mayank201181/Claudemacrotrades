@@ -4385,6 +4385,19 @@ a compliance view). Details in `docs/history.md`.
     (his words 29 Dec 08:06 SGT); Grok, Codex, Neon and Carbon read on Wed 30 and Thu 31 Dec (his words 07:55 SGT). DECIDED (his words
     29 Dec 09:04 SGT): the four go on reading twice, nothing else changes, Neon or Carbon is settled later this week. Programs: project
     files `gemini_race/grok_bot/29dec/compare/`; note `five-readers-tue-29dec2026`.
+158. **What only Opus's YouTube and podcast digests found, and the corrected search (29 Dec 2026 SGT, his asks 09:15 and 09:27 SGT, thread
+    "Audit the whole macro desk process").** LIVE from the Wed 30 Dec 04:20 run (PR #1276, Codex clear, five files copied to the running
+    folder 29 Dec about 09:55 SGT; the three old ones in `transcribe/work/before_29dec/`). 509 channels instead of 400, 113 busy ones whose
+    titles are scored, 49 searches plus up to 8 from the headlines, the best 100 videos a night (tier `S`, read last), live streams of
+    busy channels, two podcasts, 74 hours for podcasts. How it works: `scripts/transcribe/README.md`.
+    LOOK-BACK, 16 Nov to 29 Dec, videos Opus cited and we lacked: 304 of followed channels (feeds overflowed until PR #1226; 296 in the
+    provider's lists now), 190 of channels we did not follow (103 followed now, 44 more score 6 or higher; the rest mostly weak), 56 a day
+    or more late for want of captions. Fairer test, 23 to 29 Dec with only what was known before: 28 of 38 found.
+    Podcasts: 364 cited, 37 never ours.
+    OPEN: compare with the Opus digests on 30 Dec, 31 Dec and 1 Jan and show him; THE DIGESTS STOP ONLY WHEN HE SAYS SO after that ("Only once
+    you're completely sure"). Then in this order: Schedule watchdog prompt, both digests, Gemini feeds check. Watch the Supadata credits:
+    12,244 of 30,000 used on 29 Dec, about 900 a weekday from now; below 2,000 the searches stop by themselves and the index says so.
+    About 160 more recordings a night for each reader.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
