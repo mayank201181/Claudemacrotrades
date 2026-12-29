@@ -21,6 +21,7 @@ python code/vix_quotes.py
 # The original run commits the first item's verdict here.
 python code/yen.py
 python code/gold.py
+python code/gold_active_check.py  # verification only, after the frozen ledger
 python code/payroll_chance.py
 python code/grade.py
 python -m unittest discover -s code -p '*_test.py'
