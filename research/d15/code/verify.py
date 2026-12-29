@@ -58,10 +58,53 @@ def verify_priority():
     for screen, hits, n in [("Both1", 11, 20), ("Both5", 29, 45), ("Low", 93, 138), ("Prior1", 22, 29)]:
         r = z.loc[z.screen == screen].iloc[0]
         assert (r.hits, r.n) == (hits, n)
+    links = pd.read_csv(D / "t03_links.csv")
+    legs = pd.read_csv(D / "t03_link_dates.csv")
+    assert len(legs)==556 and links.shape[0]==96
+    expected = np.where(legs.asset.isin(["NKY","KOSPI"]), -legs.asset_change, legs.asset_change)
+    assert (legs.VIX*legs.MOVE<0).all()
+    assert np.array_equal(expected*legs.MOVE>0,legs.closer_to.eq("MOVE"))
+    for r in links.itertuples():
+        g=legs.loc[legs.h.eq(r.h)&legs.screen.eq(r.screen)&legs.asset.eq(r.asset)&legs.date.ge(r.era[:4])]
+        assert (len(g),g.closer_to.eq("MOVE").sum())==(r.n,r.MOVE)
+        assert r.n==r.MOVE+r.VIX and r.base_n==r.base_MOVE+r.base_VIX
     annual = pd.read_csv(D / "t03_season.csv").query("era == '1990-2026' and asset == 'VIX'")
     assert annual.set_index("length").hits.to_dict() == {3: 29, 2: 16, 7: 14}
     m = pd.read_csv(D / "t03_nearest.csv")
     assert m.groupby(["screen", "asset"]).size().eq(5).all() and (m.pre_mark < m.date).all()
+
+
+
+def pre_event_legs():
+    legs = pd.read_csv(D / "pre_turns.csv")
+    assert len(legs) == 4280 and legs.complete.sum() == 4218
+    keys = ["series","anchor","state_as_of","field"]
+    assert not legs.duplicated(["topic",*keys]).any()
+    assert (legs.start<=legs.dec_close).all() and (legs.dec_close<legs.end).all()
+    assert (legs.end<=legs.state_as_of).all() and (legs.state_as_of<=legs.anchor).all()
+    assert (legs.dec_close.str[:4]==legs.start.str[:4]).all()
+    assert (legs.end.str[:4].astype(int)==legs.start.str[:4].astype(int)+1).all()
+    assert (legs.first_sessions+legs.second_sessions==legs.field.str[1:].astype(int)).all()
+    assert legs.loc[legs.complete,["to_dec","from_dec"]].notna().all().all()
+    total=legs.to_dec+legs.from_dec
+    total+=np.where(legs.unit.eq("%"),legs.to_dec*legs.from_dec/100,0)
+    legs["actual"]=total.where(legs.complete)
+    matches=0
+    for n,suffix,asset,anchor,stop in [
+        (1,"paths","asset","date","pre"), (4,"paths","asset","date","pre"),
+        (6,"cases","code","date","pre"), (7,"months","code","date","date"),
+        (10,"states","asset","date","pre_date"), (11,"january","asset","signal","prior"),
+        (11,"january","asset","signal","before_last"), (12,"reactions","symbol","date","start")]:
+        b=pd.read_csv(D/f"t{n:02d}_{suffix}.csv")
+        z=pd.DataFrame(dict(series=b[asset],anchor=b[anchor],state_as_of=b[stop]))
+        for field in ("w5","w21","y5","y21"):
+            z[field]=b[("day_before_" if stop=="before_last" else "")+field]
+        calc=z.melt(id_vars=keys[:-1],var_name="field",value_name="expected")
+        check=legs.loc[legs.topic.eq(n)].merge(calc,on=keys).drop_duplicates()
+        np.testing.assert_allclose(check.expected,check.actual,atol=.0002,equal_nan=True)
+        matches+=len(check)
+    assert matches==3171
+    print("4,280 pre-event turn rows checked,",matches,"field comparisons")
 
 
 def check_files():
@@ -147,4 +190,5 @@ if __name__ == "__main__":
     assert sha256(TASK.read_bytes()).hexdigest() == SHA
     check_files()
     verify_priority()
+    pre_event_legs()
     editorial()

@@ -80,10 +80,10 @@
   },
   {
     "topic": 6,
-    "headline": "Both local currencies gained through +1. Only TRY held through +2.",
+    "headline": "After finance ministers predicted a recovery near decade lows, MXN and TRY both strengthened from the prior fix through +1. Only TRY held the gain through +2.",
     "n": 2,
     "base_rate": "Through +1 MXN rose on 79/162 comparable dates and TRY on 284/1,388. Through +2 the counts were 72/162 and 234/1,381.",
-    "caveat": "THIN. Selective archives, both finance ministers. IDR quote unverified. Sales unknown for Turkey.",
+    "caveat": "THIN. Mexico 22 Jan 2016 and Turkey 14 Aug 2018. The two +1 gains have about a 10% independent-draw probability. The Indonesian speaker and Turkish sales are unverified.",
     "assets": [
       "USDMXN",
       "USDTRY",
@@ -95,10 +95,10 @@
   },
   {
     "topic": 7,
-    "headline": "USD finished higher by January session 20 in 15/19 cases, including 8/8 TRY.",
+    "headline": "After a year with at least 15 fresh one-year USD highs and a finish within 1% of the peak, USD was higher by January session 20 in 15/19, including 8/8 against TRY.",
     "n": 19,
     "base_rate": "209/311 same-state other month-ends. Excluding TRY, January 7/11 versus 134/228 elsewhere.",
-    "caveat": "Twenty sessions must fit in the month. Missing early and VND histories. December 2026 provisional.",
+    "caveat": "THIN in TRY. At the 75/83 other-month frequency, eight straight has a 44% chance assuming independence. Twenty sessions must fit within January. Early fixes and VND are incomplete. December 2026 is provisional.",
     "assets": [
       "USDPHP",
       "USDIDR",
@@ -132,7 +132,7 @@
       "copper"
     ],
     "as_of": "2026-12-28",
-    "why_rejected": "Across all 17-month lows, 30y yields fell over two closes in 62/115 vs 1,137/2,124 ordinarily."
+    "why_rejected": "The 30y closing low looked exceptional. Two sessions after any 17-month low, the 30y yield was lower in 62/115 cases versus 1,137/2,124 ordinarily."
   },
   {
     "topic": 9,
@@ -185,10 +185,10 @@
   },
   {
     "topic": 12,
-    "headline": "THIN. Seven of eight announcement baskets rose on the first close, six beat their local indexes.",
+    "headline": "THIN. Following US list relief, seven of eight announcement baskets rose from the prior close to the first local close. Six beat their domestic indexes.",
     "n": 8,
     "base_rate": "Raw advances 5,070/10,711 basket days. Above local indexes 4,991/10,711.",
-    "caveat": "Eight of 14 issuers share two dates. Incomplete Entity List coverage. CXMT report after the cash close.",
+    "caveat": "Eight of 14 issuers shared two dates. The chance of six or more outperforming is roughly 10% under independent draws. Commerce coverage is incomplete. The 28 Dec CXMT report came after the cash close.",
     "assets": [
       "688825.SS",
       "000660.KS",
@@ -200,6 +200,6 @@
       "KOSPI"
     ],
     "as_of": "2026-12-28",
-    "why_rejected": ""
+    "why_rejected": "Thirteen of 14 listed issuers rose on day zero. All five names on 9 June 2026 rose, yet their equal-weight gain trailed their markets by 0.37 percentage points."
   }
 ]

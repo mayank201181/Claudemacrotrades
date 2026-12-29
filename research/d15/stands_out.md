@@ -1,17 +1,17 @@
 # D15 · 29 December 2026
 
 - **[VIX into 31 Dec](t03.md)** rose over the final three US sessions in 29/36 years vs 4,190/8,859 ordinary starts, then over the first two January sessions in 16/36 vs 4,207/8,932. The VIX low and MOVE jump were a session apart.
-- **[US list removals](t12_tables.md)** saw 13/14 stocks rise from prior close to D0 vs 9,083/19,373 stock days. THIN. Only 6/8 announcement baskets beat local indexes vs 4,991/10,711. CXMT’s report came after the 28 Dec US close.
-- **[Spain first at year-end](t10_spain.md)** saw EURUSD fall from release close to the second following close in 9/9 vs 14/18 on the calendar alone. THIN. Through December 5/7 nonempty legs fell vs 10/14, then 8/9 vs 13/18. Four beats, five misses.
-- **[Tokyo shutdowns](t02_tables.md)** saw USDJPY trade ≥4% below the last Tokyo close in 2/24 turns vs 10/735 matched windows. THIN. Both lows were on 3 January, in 2008 and 2019. About 4.2% by chance at a retrospective cutoff.
+- **[After US list relief](t12_tables.md)** 13/14 stocks rose from prior close to D0 vs 9,083/19,373 stock days. THIN. Only 6/8 announcement baskets beat local indexes vs 4,991/10,711. CXMT’s report came after the 28 Dec US close.
+- **[When Spain led CPI at year-end](t10_spain.md)** EURUSD fell from release close to the second following close in 9/9 vs 14/18 on the calendar alone. THIN. Through December 5/7 nonempty legs fell vs 10/14, then 8/9 vs 13/18. Four beats, five misses.
+- **[During Tokyo shutdowns](t02_tables.md)** USDJPY traded ≥4% below the last Tokyo close in 2/24 turns vs 10/735 matched windows. THIN. Both lows were on 3 January, in 2008 and 2019. About 4.2% by chance at a retrospective cutoff.
 - **[USDJPY on weak payrolls](t01_payrolls.md)** bounced from 09:30 to 17:00 New York after 26/43 first-hour declines on ≥50k misses vs 17/48 ordinary and 49/107 all. Only 9/43 fully recovered vs 9/48 and 21/107.
-- **[US 2y after a ≥1 pp GDPNow cut](t05.md)** fell from update close to next in 13/21 after a rising 21 sessions vs 381/972, but in 3/17 after flat or down runs vs 330/811. No update after the 28 Dec goods miss verified.
-- **[PHP and IDR](t07_tables.md)** both qualify provisionally. USD fell by January session 5 then cleared December by session 20 in 3/3 vs 13/64 matched months. THIN. PHP 2003 and 2016, IDR 2013. The IDR result flips on another fixing.
-- **[HSCEI after a weak opening five US sessions](t11.md)** fell further to January end in 10/13 vs 18/33 all and 82/163 after weak starts in other months. Only 6/13 stayed lower to December vs 15/31.
+- **[US 2y after a ≥1 pp GDPNow cut](t05.md)** fell from update close to next in 13/21 after rising over 21 sessions vs 381/972, but in 3/17 after flat or down runs vs 330/811. No verified update since the 28 Dec goods miss.
+- **[PHP and IDR](t07_tables.md)** provisionally meet the serial-high rule. USD fell by January session 5 then exceeded the December fix by session 20 in 3/3 vs 13/64 matched months. THIN. PHP 2003 and 2016, IDR 2013. IDR flips on another fixing.
+- **[HSCEI](t11.md)** fell further from the fifth US date to January end after a negative start in 10/13 vs 18/33 all and 82/163 after weak starts in other months. Only 6/13 stayed lower to December vs 15/31.
 
 **29 December 2026 to 29 January 2027 · Singapore.** Public data through each market’s 28 December close where available. Earlier series ends and unavailable prints are identified in the topic notes. January comparisons use provisional states. THIN chance figures assume independent draws at the stated base frequency. Overlap and hindsight can make them look too low. Results describe the historical sample. Related windows and thin counts limit what can be inferred.
 
-[Request-by-request coverage and sources wanted](completeness.md) · [Digest](codex_research.json) · [Rules to check separately](confirm_candidates.md) · [Clocks, data and replication](code/README.md)
+[Request-by-request coverage and sources wanted](completeness.md) · [Digest](codex_research.json) · [Rules to check separately](confirm_candidates.md) · [Clocks, data and replication](code/README.md) · [Year-end splits for prior market moves](pre_turns.csv)
 
 ## 1. The USDJPY payroll bounce came before the first close
 
@@ -26,8 +26,8 @@ USDJPY after a fall from just before 08:30 to 09:30 New York, January 2007–Dec
 | 17:00 to second following close | 24/43 +1.5 | 7/16 −9.5 | 27/48 +9.9 | 58/107 +3.6 |
 
 - Above the prior 200-day mean, 11/21 misses bounced from 09:30 to 17:00 versus 7/22 ordinary and 23/53 all. Excluding 2021–24, the same-day count was 22/34 versus 14/39 and 40/82. The next-close frequency looks ordinary.
-- **Gold** rose from its release-day close to two closes later on 37/50 misses versus 49/103 ordinary and 122/216 all, without the USDJPY filter. The spot clock is inferred. Separate GC daily prices agreed on all 44 common miss signs.
-- [Five markets, splits and sources](t01_payrolls.md) · [Five nearest setups](t01_nearest.csv) · [22–28 December audit](t01_audit.csv). Forex Factory forecasts are archived proxies. C33 omitted an observed rise on 3 April 2020 for lack of a matched hour. The 28 December state is provisional for 8 January, 21:30 Singapore.
+- **Gold** rose from its release-day close to two closes later on 37/50 misses versus 49/103 ordinary and 122/216 all, without the USDJPY filter. A [separate spot clock check](t01_gold_clock.csv) supports the inferred hours. Daily GC agreed on all 44 common miss signs.
+- [Five markets, splits and sources](t01_payrolls.md) · [Five nearest setups](t01_nearest.csv) · [22–28 December audit](t01_audit.csv). Forex Factory forecasts are archived proxies. C33 omitted an observed rise on 3 April 2020 for lack of a matched hour. The 28 December state is provisional for Friday 8 January, 21:30 Singapore.
 
 ![USDJPY rises after a first-hour fall on payroll releases](charts/t01_payrolls.png)
 
@@ -62,7 +62,9 @@ USDJPY after a fall from just before 08:30 to 09:30 New York, January 2007–Dec
 | Prior low + 1d jump | 17/29 | 15/29 | 22/29 | 9/14 |
 | All starts | 4,123/8,785 | 4,609/8,702 | 4,392/8,785 | 1,217/2,435 |
 
-A jump is ≥5% in MOVE. Quiet means S&P daily move size below the period’s ordinary median over the next five US closes, excluding year turns. † THIN. C32’s 13/15 vs ~50% ordinarily weakens under both new rules. When VIX was already down or flat over the five sessions **before** the signal, it rebounded by +5 in 12/17 one-day and 22/37 five-day cases vs 2,385/4,624.
+A jump is ≥5% in MOVE. Quiet means S&P daily move size below the period’s ordinary median over the next five US closes, excluding year turns. The longer windows are background, **not caused by the event**. † THIN. C32’s 13/15 vs ~50% ordinarily weakens under both new rules. When VIX was already down or flat over the five sessions **before** the signal, it rebounded by +5 in 12/17 one-day and 22/37 five-day cases vs 2,385/4,624.
+
+When the two indices subsequently moved in opposite directions over five sessions, [USDJPY realised volatility moved with MOVE](t03_links.csv) on 12/16 five-day jump episodes vs 1,218/2,389 comparable starts. Only three of those episodes occurred after 2015.
 
 **28 → 31 Dec → 5 or 12 Jan.** No earlier combination matched the exact three-session run to year-end. Across 36 turns, VIX rose 29 times into the final close vs 47.3% ordinarily, then 16 times over two January sessions vs 47.1% and 14 over seven vs 47.2%. Seasonal story unknown.
 
@@ -85,7 +87,7 @@ A jump is ≥5% in MOVE. Quiet means S&P daily move size below the period’s or
 
 Before the last release to that close, DXY rose only 4/7 times with intraday marks versus 22/41 across all priced clusters. On the **prior five closes**, a rising 2y preceded another daily increase in 5/6 cases, a falling 2y in 1/6, versus 6/12 pooled. Payrolls, CPI and services ISM never erased the whole hike by that close in 22 observable dates, versus 1/110 all similarly priced sessions. Manufacturing ISM lacks usable prices.
 
-**28 December.** Four misses in six comparable prints since 21 December, overlapping the 23 December cluster. The trade miss is clear. Neither Dallas nor inventories had a verified survey. January–February futures still implied +21.24 bp for 27 January at the close. [Timing, pricing sensitivity, dates and next closes](t04_growth.md) · [Pre-state splits](t04_splits.csv) · [Nearest five](t04_nearest.csv)
+**28 December.** Four misses in six comparable prints since 21 December, overlapping the 23 December cluster. Goods came in below the archived forecast. Neither Dallas nor inventories had a verified survey. January–February futures still implied +21.24 bp for 27 January at the close. [Timing, pricing sensitivity, dates and next closes](t04_growth.md) · [Pre-state splits](t04_splits.csv) · [Nearest five](t04_nearest.csv)
 
 ![Fed funds pricing at prior, last release day and next pre-meeting closes](charts/t04_fed.png)
 
@@ -108,7 +110,7 @@ D0 is prior close → update close, next is that close → following close. Trea
 
 ![Frequency of lower GDPNow on the first update after advance goods](charts/t05_gdpnow.png)
 
-## 6. A stronger currency after the promise lasted through +2 in one of two cases
+## 6. Only one of two currencies held the gain through +2
 
 **THIN.** Both finance ministers saw the currency strengthen through +1. In Mexico the gain disappeared by +2 even with dollar sales that week. The Turkish move was far larger. The archives give a selective list, with no unequivocal head-of-state, PM or governor hit. Indonesia on 28 Dec reached 18,448 by ECB cross and 18,458 on the 16:00 New York hourly mark. Neither the exact 18,457 nor the attributed statement is confirmed.
 
@@ -139,15 +141,15 @@ At least 15 fresh 252-session USD highs over 12 calendar months and a finish wit
 
 **THIN.** In PHP (Dec 2003, 2016) and IDR (Dec 2013), USD was lower at 5 then above the start at 20 in 3/3 versus 13/64 elsewhere. Rough chance 0.84% under independent draws. The subset is retrospective. IDR cleared the start by just 0.04% and missed on an alternate clock. Both USD pairs are up over 5 and 21 sessions now, unlike any of those three cases.
 
-Across all pairs after a positive USD week the session-20 count was 12/14 versus 166/233. After a flat or down week it was 3/5 versus 43/78. Next meetings gave two hikes, eight holds, four cuts and seven unknown, vs 68, 92, 29 and 152 on other qualifying dates. [Thinner reporting-date liquidity](https://www.bis.org/review/r151229g.htm) might unwind early in January. The link to these reversals is uncertain.
+Across all pairs after a positive USD week the session-20 count was 12/14 versus 166/233. After a flat or down week it was 3/5 versus 43/78. Next meetings gave two hikes, eight holds, four cuts and seven unknowns, vs 68, 92, 29 and 152 on other qualifying dates. [Thinner reporting-date liquidity](https://www.bis.org/review/r151229g.htm) might unwind early in January. The link to these reversals is uncertain.
 
 [All 11 currencies, every year, policy outcomes, clock checks, splits and neighbours](t07_tables.md)
 
 ![December to January paths for the three PHP and IDR cases](charts/t07_paths.png)
 
-## 8. The Guangdong freeze was a repeat. Liquidity came first on 28 Dec
+## 8. The PBoC operation preceded the 28 Dec Huafa report
 
-At 09:21 Beijing the PBoC added RMB 56bn overnight, +38bn net. At 11:23 a wire reported further Zhuhai Huafa equity freezes, following the 21 Dec disclosure. This is a plausible match to the Nikkei story, unconfirmed. 10y and 30y yields fell 0.41 and 2.76 bp from 25 Dec. **30y at 1.9337% was the lowest since 22 Jul 2025.** A 17-month low added little. Two closes later the yield was lower on 62/115 vs 1,137/2,124 ordinary starts.
+At 09:21 Beijing the PBoC added RMB 56bn overnight, +38bn net. At 11:23 a wire reported further Zhuhai Huafa equity freezes, following the 21 Dec disclosure. Whether this was the Guangdong case in Nikkei remains unverified. 10y and 30y yields fell 0.41 and 2.76 bp from 25 Dec. **30y at 1.9337% was the lowest since 22 Jul 2025.** A 17-month low added little. Two closes later the yield was lower on 62/115 vs 1,137/2,124 ordinary starts.
 
 | First per issuer, lower vs all | D0 | +1 | +2 |
 | --- | --- | --- | --- |
@@ -180,7 +182,7 @@ Each column starts at the prior close and ends at the indicated local close. Aft
 
 From the prior NY close to D0, +1 and +2, USDSGD fell in 9, 8 and 10 of 11 tightenings against 27, 25 and 27 of all 41.
 
-**28 December** closed at 2.08%, last matched on 20 May 2025. From 27 November, SGS rose 9 bp, the US rose 16 bp, the gap fell 7 bp to −277 bp and SGD gained 0.19% on the basket. The MAS calendar captured on 28 December says **no later than 29 January**. The Business Times reported hold calls on 23 December. No January poll count verified. The actual 20-session window is pending.
+**SGS 2y closed at 2.08% on 28 December**, last matched on 20 May 2025. From 27 November, SGS rose 9 bp, the US rose 16 bp, the gap fell 7 bp to −277 bp and SGD gained 0.19% on the basket. The MAS calendar captured on 28 December says **no later than 29 January**. The Business Times reported hold calls on 23 December. No January poll count verified. The actual 20-session window is pending.
 
 [Dates, overnight differences, D0 to +2 and January legs](t09_mas.md) · [All splits](t09_splits.csv) · [Closest five](t09_nearest.csv)
 
@@ -196,7 +198,7 @@ From the prior NY close to D0, +1 and +2, USDSGD fell in 9, 8 and 10 of 11 tight
 | Schatz | 2/4 | 2/5 | 3/5 | 7/14 | 19/53 |
 | Bund | 2/11 | 7/16 | 6/11 | 15/38 | 35/89 |
 
-“Solo” excludes same-day German or French CPI. Spain led both available calendars on 33/62 dates. Requiring no other German or French data leaves 31/62. **30 December at 16:00 SGT** is first for CPI, but German import prices are listed an hour earlier. Forex Factory and FXStreet show 3.7% y/y. Spanish retail sales share the clock.
+“Solo” excludes same-day German or French CPI. Spain led both available calendars on 33/62 dates. Requiring no other German or French data leaves 31/62. **Wednesday 30 December at 16:00 SGT** is first for CPI. TradingView lists German import prices an hour earlier, absent from two later calendars. Forex Factory and FXStreet show 3.7% y/y. Spanish retail sales share the clock.
 
 From the Spanish pre-release mark to one hour after Germany, within two sessions, EURUSD kept its hour-one sign in 15/24 solo cases versus 88/137 all, Schatz 5/10 versus 26/42 and Bund 8/10 versus 42/57. With EUR leveraged funds net short at the prior close, EURUSD rose in the first hour in 28/46 versus 5/16 net long and 33/62 pooled. The latest report was short 80,125 contracts.
 
@@ -204,7 +206,7 @@ From the Spanish pre-release mark to one hour after Germany, within two sessions
 
 ![EURUSD from the Spanish release-day close to final December close and then the second following close](charts/t10_spain.png)
 
-## 11. Drop the annual January rule
+## 11. The first five sessions failed to beat drift in all nine markets
 
 **None of nine assets beat their own drift from day five to year-end.** Across both starting days only Brent on day one did, 18/33 vs 17/33. The same exercise outside January beat drift in 40/198 asset × month × day combinations vs 1/18 in January. Drift takes the better fixed sign in hindsight. Horizons overlap and February–December starts have progressively less time left.
 
@@ -213,19 +215,19 @@ From the Spanish pre-release mark to one hour after Germany, within two sessions
 | First US close | 24/52 vs 33/52 | 289/571 | 24/51 vs 39/51 | 303/561 |
 | Fifth US close | 29/52 vs 32/52 | 294/571 | 30/51 vs 37/51 | 314/561 |
 
-- **The downside breaks it.** After a red first five sessions, the S&P fell further by December in 6/19 vs 14/51 overall. Median return was +8.72% vs +13.60% for all 51. Above the 200-day mean before January, day five called the year in 21/36 vs 25/36 up, at or below in 9/15 vs 12/15 up.
-- **A shorter exception.** HSCEI fell further from the fifth US date to January end in 10/13 red starts vs 18/33 overall and 82/163 red starts in other months. Median −6.75% vs −2.82% and −0.13%. Just 6/13 stayed lower to December vs 15/31 overall.
+- **The downside breaks it.** After falling over the first five sessions, the S&P fell further by December in 6/19 vs 14/51 overall. Median return was +8.72% vs +13.60% for all 51. Above the 200-day mean before January, day five called the year in 21/36 vs 25/36 up, at or below in 9/15 vs 12/15 up.
+- **A shorter exception.** HSCEI fell further from the fifth US date to January end in 10/13 negative starts vs 18/33 overall and 82/163 negative starts in other months. Median −6.75% vs −2.82% and −0.13%. Just 6/13 stayed lower to December vs 15/31 overall.
 - First and fifth US dates in 2027 are scheduled for 4 and 8 Jan. Compare each asset's prior close before 4 Jan to its local close on that date or 8 Jan, then measure from the signal to its final January or December close. US endpoints 29 Jan and 31 Dec. 1975–2026 where available, complete years to 2025. Tokyo was open on just seven eligible January first US dates. **Story unknown.**
 
 ![Opening direction and the better fixed sign from day one or five to month and year end](charts/t11_january.png)
 
 [All nine assets, calendars, drift, controls and cases](t11.md) · [Pre-event splits](t11_pre.csv) · [Nearest five per asset](t11_nearest.csv), using provisional 28 Dec state.
 
-## 12. The named stocks rose together. Rivals had no consistent first move.
+## 12. US list relief clustered on a few dates
 
-**THIN.** Thirteen of 14 listed names rose on D0 versus 9,083/19,373 stock days. Eight names shared two dates. Giving each announcement equal weight, 7/8 baskets rose versus 5,070/10,711. Only 6/8 beat local indexes versus 4,991/10,711. The rough chances under independent draws are 2.4% and 10.4% respectively. The five June names rose 1.61% on average but lagged their markets by 0.37 points.
+**THIN.** Thirteen of 14 listed names rose on D0 versus 9,083/19,373 stock days. Eight names shared two dates. Giving each announcement equal weight, 7/8 baskets rose versus 5,070/10,711. Six of eight beat local indexes versus 4,991/10,711. The rough chances under independent draws are 2.4% and 10.4% respectively. The five June names rose 1.61% on average but lagged their markets by 0.37 points.
 
-Prior local close to first affected cash close and one or two sessions later, cumulative. Same tickers on complete 2021–28 Dec 2026 paths.
+Prior local close to first affected cash close and one or two sessions later, cumulative. Controls use the same tickers from 2021 through 28 Dec 2026.
 
 | Higher vs all eligible days | D0 | +1 | +2 |
 | --- | --- | --- | --- |

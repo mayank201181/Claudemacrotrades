@@ -1,6 +1,6 @@
 # D15 · Coverage and source limits
 
-**162 topic checks** · 93 done · 68 partial · 1 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Counts cover the individual requests below and exclude the shared checks.
+**175 topic checks** · 103 done · 71 partial · 1 not done. A partial row identifies lost coverage or a material proxy. Unverified observations remain unknown. Counts cover the individual requests below and exclude the shared checks.
 
 [Scan](stands_out.md) · [Shared receipts](common_sources.csv) · [Definitions and rebuild order](code/README.md) · [Offline checks](code/verify.py)
 
@@ -14,6 +14,7 @@
 | Historical scan only | done | No holdout, fit, multiplicity adjustment, trade direction or performance claim. THIN chance figures are descriptive independent-draw references where shown. |
 | Event list integrity | done | The selection rules and coverage checks precede response joins. Limitations of individual rosters appear below. |
 | C12 reuse | done | [Common functions](code/common.py). [Replication](code/check_priority.py) matches C12 on 3,755 positioning pairs and 750 Fed pre-event rate changes at both lookbacks. |
+| Year-end legs of the pre-event moves | done | [Additional 5- and 21-session changes](pre_turns.csv) split at the last scheduled December close. Incomplete observations are marked. Topic-specific ledgers cover payrolls, Tokyo, growth, MAS and Spain. |
 | Source, calendar and quote audit | partial | Each topic records the status of dated observations and surveys. Some current marks and first-release medians cannot be independently established. |
 | Ranking, machine-readable results, candidates and figures | done | [Ranked scan](stands_out.md), [JSON](codex_research.json), [frozen questions](confirm_candidates.md), one figure for each section. |
 
@@ -73,6 +74,8 @@
 | 3 | Ordinary rates, sizes and small samples | done | All-date controls and THIN dates with descriptive chance tails in detail tables. |
 | 3 | 22–28 Dec gaps, dates, FX dating | done | [Availability](t03_availability.csv). Nikkei and KOSPI filled with dated marks. HY gap retained. No Yahoo FX daily bars. |
 | 3 | Chart | done | [S&P movement](charts/t03_volatility.png), signal close to fifth close, year turns separate. |
+| 3 | Calendar mechanism | done | Story unknown. [Separate calendar counts](t03_season.csv) avoid attributing December moves to the MOVE signal. |
+| 3 | Which market the linked assets followed | done | [Opposite subsequent signs](t03_links.csv) and [common dated windows](t03_link_dates.csv) for USDJPY realised volatility, HY, Nikkei and KOSPI. |
 | 4 | Activity universe, missing stretches, ≥4 reports and ≥3 misses in five sessions | partial | [Audit](t04_release_audit.csv) and [roster](t04_clusters.csv). FF from 2007. No 2004–06 panel. One headline per report, 622 disjoint windows. |
 | 4 | Consensus and 28 December evidence | partial | [TV snapshots](t04_december.csv) show goods −148B before and −147.2B after. Dallas and inventory surveys absent. Forecast medians unverified. |
 | 4 | Six-week calendar, >60% hike, none priced, delivery | partial | C12 and Jan–Feb ZQ. [Episodes](t04_episodes.csv) with two pricing cutoffs. 125/622 prior quotes usable. [Sensitivity](t04_sensitivity.csv) includes month-end distortion and larger moves. |
@@ -83,6 +86,8 @@
 | 4 | Nearest five | done | [Five by pool and market](t04_nearest.csv) against [28 December states](t04_targets.csv). |
 | 4 | Year turn and 22–28 December blanks | done | [Split paths](t04_year_turn.csv), [split releases](t04_year_counts.csv), [audit](t04_audit.csv). January decision pending. |
 | 4 | Chart, sources and methods | done | [Chart](charts/t04_fed.png), [receipts](t04_sources.csv) and [notes](t04_growth.md). |
+| 4 | Pre-event direction, means, yield, volatility and leveraged positioning | done | [Conditional samples](t04_splits.csv) with [dated state values](t04_paths.csv) and missing cells. |
+| 4 | Live hike pricing and December data quality | partial | [December audit](t04_december.csv) separates the earlier forecast from later calendar revisions. The 28 Dec spread implies 21.24 bp under a binary-equivalent convention. |
 | 5 | Goods event search, completeness and date freeze | done | [Year audit](t05_audit.csv), frozen date hashes. Missing months and duplicate months identified. |
 | 5 | Advance goods surprise vs consensus, prior z | partial | 127 archived forecasts out of 133 goods entries from July 2015. Survey provenance uncertain. 28 Dec separate provisional comparator. |
 | 5 | Next GDPNow update and latest dated level | partial | [119 same-target matches](t05_goods.csv). Latest verified 23 Dec +0.776%. No later estimate confirmed. |
@@ -107,6 +112,7 @@
 | 6 | Five nearest setups | partial | Two direct reports. All five broader candidates ranked separately from five IDR settings. |
 | 6 | Comparable dates and chance | done | Country and low timing matched, overlapping base dates. See t06_baselines.csv. |
 | 6 | Chart | done | Prior reference to D0, +1, +2 and +20 against matched medians. |
+| 6 | 22–28 Dec and year-end paths | partial | [Dated fixes](t06_marks.csv) through the 28th. Policy levels stop on the 21st. No retained reaction crosses New Year. |
 | 7 | 1995–2026 annual screen and missing periods | partial | All 352 December anchors screened. 301/341 prior years classified. Earlier fixes and VND gaps block 40. Current year provisional. |
 | 7 | 15 fresh one-year highs and finish within 1% | done | Daily strict 252-session highs and trailing 12 calendar months. Frozen t07_screen.csv. |
 | 7 | PHP 36 record closes in 2026 | partial | 41 on unrounded reference fixes since continuous history starts in 1999, 38 rounded to cents. Press log unavailable. |
@@ -118,6 +124,8 @@
 | 7 | Five nearest settings | done | Five earlier qualifying Decembers and five same-country non-December controls per current pair. |
 | 7 | Seasonal mechanism | done | Sato 7 Dec 2015 on regulation and year-end liquidity, causal link uncertain. |
 | 7 | Chart and THIN cases | done | Three dated PHP and IDR paths with matched medians, frequency, chance and alternative clock. |
+| 7 | End dates, December blanks and dating | done | [Seven-day marks](t07_marks.csv) and [full spans](t07_coverage.csv). December 2026 remains open. |
+| 7 | Split paths at year-end | done | December start equals the final December close. [Endpoint ledger](t07_months.csv) separates legs for November controls reaching January. |
 | 8 | State issuer event search, date freeze and missing periods | partial | [130-row list](t08_events.csv) and [audit](t08_audit.csv). Broad ownership register ends June 2021. 2022–25 gap. |
 | 8 | Baoshang, Yongcheng, Huarong | done | Named [chronology](t08.md). Baoshang was private per RBA, treated separately. Huarong April halt proxy. |
 | 8 | 28 Dec Guangdong case | partial | Zhuhai Huafa freeze report 11:23 Beijing from Eastmoney. Nikkei match unconfirmed. |
@@ -133,6 +141,7 @@
 | 8 | Nearest five | partial | [Five per measure](t08_nearest.csv), reduced copper state, stale 22 Dec repo target. |
 | 8 | Ordinary controls and small samples | done | Direction, size, state controls, THIN dates and chance tails. |
 | 8 | Chart | done | [Initial and repeat events](charts/t08_china.png). |
+| 8 | Year-end legs and December audit | partial | [Split paths](t08_turns.csv) and [each market date](t08_availability.csv). FR007 is blank on four sessions. |
 | 9 | All MAS statements since 2011, off-cycle and stance checks | done | [41 dates](t09_roster.csv) matched to the local archive. The latest 34 also match C47. Three off-cycle changes included. |
 | 9 | Verify two-year high and 22–28 Dec marks | done | [Audit](t09_audit.csv). SGS 2.08% last matched 20 May 2025. Primary prices run through 28 December, historical BIS check ends 21 December. |
 | 9 | 20-session SGS, SG minus US and basket signals by decision | done | [Sign counts](t09_direction.csv), [joint cases](t09_joint.csv) and [US clocks](t09_spread_dates.csv), with and without 2022 in [notes](t09_mas.md). Proxy weights differ from confidential MAS basket. |
@@ -141,7 +150,9 @@
 | 9 | Published policy surveys | partial | [Press references](t09_news.csv). Business Times cites hold calls. No January survey median or vote count verified. |
 | 9 | Pre-event price, trend, US yield, volatility and positioning | partial | [C12 splits](t09_splits.csv). Two NY 200-day states and four RV states unknown, full separate ECB comparison. No direct Singapore CFTC TFF contract found. |
 | 9 | Nearest five with follow-through | done | [Five per asset](t09_nearest.csv) versus [28 December](t09_current.csv), including separate NY and ECB USDSGD. |
-| 9 | Base rates, turn and chart | done | All-action and pooled bases. [December and January legs](t09_turn.csv), [chart](charts/t09_mas.png). |
+| 9 | Base rates | done | [All actions, policy changes and alternative conventions](t09_direction.csv). |
+| 9 | Year turn | done | [December and January legs](t09_turn.csv) for each crossing. |
+| 9 | Chart | done | [Twenty-session SGS and US yield moves against decisions](charts/t09_mas.png). |
 | 10 | Full date search, first, solo and any-news screens | partial | [Audit](t10_roster_audit.csv). No Spanish flash poll in 2007–April 2011. 187 polls through November 2026. French prelims from 2016, state clocks from 2023. |
 | 10 | Actual minus consensus, standardization and upcoming clock | partial | [Events](t10_events.csv). Expanding prior SD after 12 surveys. [28 Dec forecasts](t10_upcoming.csv) agree on 3.7%. Panel medians unverified. German import prices flagged. |
 | 10 | EURUSD, first 30 and 60 minutes, close and daily follow-up | done | [Prices](t10_paths.csv), 187/187 C0 and first hours. C1 and C2 blank across missing 2 January 2017. |
@@ -152,6 +163,8 @@
 | 10 | Nearest five | partial | [Five per market and pool](t10_nearest.csv) against [28 December](t10_targets.csv). German futures use curve proxies for distance. |
 | 10 | 22–28 December gaps and year-turn split | partial | [Audit](t10_audit.csv). German futures current marks missing. [Split paths](t10_year_turn.csv), [pre-state legs](t10_preturn.csv), [year-end control](t10_turn.csv). |
 | 10 | Chart, holiday story and sources | done | [Chart](charts/t10_spain.png), story unknown, [methods](t10_spain.md), [receipts](t10_sources.csv). |
+| 10 | Separate holiday dates and unconditional calendar base | done | [Calendar controls](t10_calendar_base.csv) and [dated December, January and missing legs](t10_turn.csv). |
+| 10 | Seasonal mechanism | done | Story unknown. The annual comparison has overlapping CPI and calendar observations. |
 | 11 | 1975–2026 session list and audit | done | [624 historical months and one scheduled](t11_ny_months.csv), [frozen asset dates](t11_dates.csv), [exclusions](t11_calendar_audit.csv). |
 | 11 | S&P 500 and US 10y | done | Full interval on NYSE and Treasury grids. |
 | 11 | Nikkei | partial | Early JPX weekday proxy, [gaps](t11_gaps.csv), January first US day THIN. |
@@ -183,6 +196,7 @@
 | 12 | All-date comparisons, dates and rough chance | done | Same listed lines and separate date baskets with domestic-index controls at each horizon. |
 | 12 | 22–28 Dec blanks and series ends | done | [Audit](t12_marks.csv) and [end dates](t12_securities.csv). No return spans a missing quote. |
 | 12 | Chart | done | All 14 historical primary issuers with exact first close and cumulative D0 through +2. |
+| 12 | Concentration by date and market | done | [Issuer baskets](t12_dates.csv) net of home index, [rival baskets](t12_peer_dates.csv) and [individual paths](t12_reactions.csv). |
 
 ## Sources wanted
 

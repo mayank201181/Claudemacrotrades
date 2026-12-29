@@ -122,6 +122,19 @@ A VIX reversal requires the first close strictly above its signal value. A MOVE 
     add(table(['Signal close → +5','VIX first','MOVE first','Same close','Neither'],rows))
     add(f"""[First reversal at +5 and +10](t03_first.csv) · [Terminal joint states](t03_joint.csv)
 
+### When VIX and MOVE diverged over the following week
+
+Condition on **opposite subsequent signs** from the signal close to each market’s fifth local close, excluding year turns, missing paths and zero changes. Count how often each measure moved in the direction associated with MOVE. Higher USDJPY realised volatility or a wider HY spread goes with higher volatility. Lower Nikkei or KOSPI goes with higher volatility. Each other observation therefore aligns with VIX under that convention. The divergence is known only at the end. This is background, **not caused by the event**.
+
+| Moved with MOVE at +5 | Low + 1d jump | Low + 5d jump | Prior low + 1d jump | All opposite-sign windows |
+| --- | ---: | ---: | ---: | ---: |
+| USDJPY 20-session realised volatility | 4/6† | 12/16 | 7/11 | 1,218/2,389 |
+| US HY spread | 2/6† | 8/16 | 6/10 | 943/2,543 |
+| Nikkei 225 | 2/6† | 5/15 | 4/11 | 991/2,454 |
+| KOSPI | 2/6† | 5/14 | 3/9† | 964/2,327 |
+
+† **THIN.** In the five-day jump group, the 12/16 USDJPY volatility result became 3/3 from 2016 vs 397/738 ordinarily. The dates were 5 Oct 2017, 17 Mar 2021 and 11 Dec 2025. Three of three at that rate has a 15.6% chance assuming independent draws. At +10 the full count was 13/20 vs 1,177/2,255. [All horizons, dates and thin-cell chance figures](t03_links.csv) · [Local and US endpoints](t03_link_dates.csv) · [Calculation](code/t03_links.py).
+
 ### C32 and the 2016–26 comparison
 
 [C32](https://github.com/mayank201181/Claudemacrotrades/tree/{C32}/research/c32) asked about MOVE in its top tenth and VIX in its bottom quarter relative to the preceding 252 observations. Its [episode ledger](https://github.com/mayank201181/Claudemacrotrades/blob/{C32}/research/c32/thin.csv) confirms 13/15 below its ordinary median, about 50% by construction on {int(c.normal_n):,} eligible dates. Median five-session daily size was {c['median']:.2f}% vs {c.normal:.2f}%. It allowed one business day for availability and entered at the next eligible close.
