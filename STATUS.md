@@ -116,7 +116,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [154](docs/status/154.md) · 30 Dec 10:10 · Check that the daily mail lists no unread account (cap 60 calls from that run).
 - [140](docs/status/140.md) · 29 Dec 10:15 · Check delivery of the writing-only proposal for 31 Dec — no result recorded.
 - [62](docs/status/62.md) · 29 Dec · Trend shows 23 Dec because of USDINR alone (no late quote on Yahoo). Clears with the next full session. Bank Indonesia, India trade and IMF port calls still open.
-- [136](docs/status/136.md) · 30 Dec · Check first Neon fact pass on notes and finished pages. Decide how to automate overnight starts.
+- [136](docs/status/136.md) · 30 Dec · Check first Neon fact pass on notes. Decide how to automate overnight starts. Owner card open: move web searches to Neon after a trial on 31 Dec.
 - [153](docs/status/153.md) · 30 Dec · Inspect the first full Opus email with embedded post charts.
 - [140](docs/status/140.md) · 30 Dec 09:00 · First morning run of Antigravity's 50 web searches on their own (06:40) and of its check of the four finished News pages.
 - [157](docs/status/157.md) · 30 Dec · Verify the three-reader, four-writer handoff. Antigravity page and check of 29 Dec are done.
