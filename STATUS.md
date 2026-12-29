@@ -4291,7 +4291,12 @@ a compliance view). Details in `docs/history.md`.
     and 390 px) and as attached pictures in the Hybrid mail. Gaps: Hybrid printed no option strike (the strikes sit in pack
     section D, the text sends the writer only to K2; repair asked of the Antigravity thread); Carbon printed the day's
     totals beside single strikes (its thread told); about 25 of Sunday's 56 main stories are on neither page, readable
-    only under the earlier date, no change proposed. Next check Tue 29 Dec 09:55 SGT: strikes, Carbon's first mail charts.
+    only under the earlier date, no change proposed.
+    TUESDAY 29 DEC CHECKED (Opus 5.6 took Hybrid's place, all six pages come from one package): Monday's large moves rank high
+    on Opus 5.6 and Carbon, strikes are right on both, tweet charts work on desktop and at 390 px. Four of Carbon's 18 needed a
+    tap; repaired, PR #1280, live. The six writers' mails hold ten headlines and no charts: from Wed 30 Dec the Opus 5.6 mail
+    carries the whole page with its tweet charts (his card yes 09:59 SGT), project files `gemini_race/six_writers/tools/page_mail.py`,
+    sent by thread "Try Grok bot as News writer". OPEN: look at Wednesday's mail.
 154. **People who write on X, in the Themes tab (27 Dec 2026 SGT, his ask 10:50 SGT, thread "Bring X voices into Themes").** No
      repo code. (1) Andy Constan (@dampedspring) and Victor Haghani (@ElmWealth) are now in Interesting Finds and
      in Network Pulse B at grok.com, as ordinary names in the lists. CORRECTED 28 Dec, 12:00 SGT, on his words of 11:47:
