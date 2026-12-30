@@ -872,7 +872,7 @@
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
-    // Trade ideas (30 Dec 2026, ideas.js, rpc dash_ideas): the fresh page of Fable's and Neon's ideas. The old books stay under Analytics, Trades.
+    // Trades (30 Dec 2026, ideas.js, rpc dash_ideas): the fresh page of Fable's and Neon's ideas. The old books stay under Analytics, Old trades.
     if (state.tab === 'tradeideas' && !ONE) return window.MacroDeskIdeas.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'tradeideas' });
     // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates). The tab id `themes` is the News page.
     if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });

@@ -1,4 +1,4 @@
-/* Macro Desk — Trade ideas tab (owner's ask, 30 Dec 2026, 15:21 SGT). Cash and plain vanilla option ideas of two models, Fable 5.2 and Neon,
+/* Macro Desk — Trades tab (called Trade ideas on its first day; the id stays tradeideas) (owner's ask, 30 Dec 2026, 15:21 SGT). Cash and plain vanilla option ideas of two models, Fable 5.2 and Neon,
    2 days to 3 months. Three sub-tabs (Open, Closed, Changes), one table of seven columns; the last column opens a card with the reasons.
    Entry is the close of the first full hour of trading after the idea was posted; target on touch, stop on an hourly close.
    Data: rpc dash_ideas (migration 071), rules: supabase/functions/_shared/ideas.ts. app.js calls MacroDeskIdeas.render(el, deps). */
@@ -200,9 +200,9 @@
   }
   async function render(el, deps) {
     const my = ++gen;
-    if (!data) el.innerHTML = '<div class="muted">Loading trade ideas…</div>';
+    if (!data) el.innerHTML = '<div class="muted">Loading trades…</div>';
     try { await load(deps.rpc); } catch {
-      if (!data) { if (my === gen && deps.active()) el.innerHTML = '<div class="muted" role="alert">Trade ideas unavailable. Select the tab again to retry.</div>'; return; }
+      if (!data) { if (my === gen && deps.active()) el.innerHTML = '<div class="muted" role="alert">Trades unavailable. Select the tab again to retry.</div>'; return; }
     }
     if (my === gen && deps.active()) draw(el, deps);
   }

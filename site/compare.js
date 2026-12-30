@@ -84,7 +84,7 @@
     return `
       <div class="card"><h2 class="sec">The read</h2>
         ${reading(day, esc)}
-        <p class="muted small">${edition(day.fable, 'Fable', esc)} · ${edition(day.opus, 'Opus', esc)}. Matched on meaning against the whole of the other edition. Facts are as the edition prints them. Trade cards are on the Trades tab.</p></div>
+        <p class="muted small">${edition(day.fable, 'Fable', esc)} · ${edition(day.opus, 'Opus', esc)}. Matched on meaning against the whole of the other edition. Facts are as the edition prints them. Trade cards are on the Old trades tab.</p></div>
       ${tally(days.filter((x) => !many(x)), date, dayLabel, esc)}
       <div class="cmp-cols">${SIDES.map((s) => column(day, s, esc)).join('')}</div>
       ${diff.length ? `<div class="card"><h2 class="sec">In both, but a different call</h2>${diff.map((x) => `<div class="cmp-diff"><b>${esc(x.title)}</b>

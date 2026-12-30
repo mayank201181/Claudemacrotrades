@@ -103,7 +103,7 @@
     if (!d.share) out.push({ tab: 'debates', name: 'Themes', whole: true, load: async () => (await window.MacroDeskDebates.entries(d.rpc)).map((e) => ({
       d: e.d, from: e.theme, head: `${e.n}${e.a ? `, ${e.a}` : ''}: ${e.side}`, text: flat(e.t), words: [e.theme, e.side, e.n, e.a, e.t, ...e.why].join(' '), key: keyOf(e.t),
       go: () => { window.MacroDeskDebates.aim(e.k); d.goTab('debates'); } })) });
-    if (!d.share) out.push({ tab: 'tradeideas', name: 'Trade ideas', whole: true, load: async () => (await window.MacroDeskIdeas.entries(d.rpc)).map((e) => ({
+    if (!d.share) out.push({ tab: 'tradeideas', name: 'Trades', whole: true, load: async () => (await window.MacroDeskIdeas.entries(d.rpc)).map((e) => ({
       d: e.d, from: e.who, head: e.name, text: flat(e.text), words: [e.name, e.who, e.text].join(' '), key: keyOf(e.name + e.k), go: () => { window.MacroDeskIdeas.aim(e.k); d.goTab('tradeideas'); } })) });
     out.push({ tab: 'movers', name: 'Movers', whole: true, load: async () => (await window.MacroDeskMoves.list()).map((x) => ({ ...x, go: () => { window.MacroDeskMoves.aim(x.name); d.goTab('movers'); } })) });
     // Signed in: the live emails and the morning report. On the whole-dashboard link: the report alone.
@@ -114,7 +114,7 @@
         { d: d.sgtTime(r.sent_at).slice(0, 10), at: r.sent_at, clock: true, from: flat(r.subject).replace(/^DESK INPUT\s*[—–-]+\s*/i, '').split(' · ')[0], go: () => d.goTab('grok') })), ...await reports.load()];
     } });
     out.push(feed('youtube', 'YouTube', listed('youtube')), feed('podcast', 'Podcast', listed('podcast')), feed('substack', 'Substack', listed('substack')));
-    out.push({ tab: 'trades', name: 'Trades', load: async () => all(['fable', 'opus', 'gemini'], async (model) => ((await d.rpc('dash_trades', { p_model: model }))?.trades || []).map((t) => ({
+    out.push({ tab: 'trades', name: 'Old trades', load: async () => all(['fable', 'opus', 'gemini'], async (model) => ((await d.rpc('dash_trades', { p_model: model }))?.trades || []).map((t) => ({
       d: String(t.closed || t.opened || t.first_seen || '').slice(0, 10), from: `${d.sourceName(model)} book`, head: `${t.pid} · ${t.status}`, text: flat(t.title), words: `${t.pid} ${t.title} ${t.status}`,
       sel: `#tradesBody tr[data-id="${CSS.escape(`${t.model || model}-${t.pid}`)}"]`, go: () => d.goTrade(model) }))) });
     out.push({ tab: 'attention', name: 'Upcoming', whole: true, load: () => window.MacroDeskAttentionTab.events(() => d.goTab('attention')) });

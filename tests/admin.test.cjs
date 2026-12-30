@@ -35,7 +35,7 @@ const text = (h) => h.replace(/<button[^>]*>(\w+)<\/button>/g, ' [$1]').replace(
   assert.match(shut, /Eve\s+Locked after five wrong codes\s+[^\n]+\s+\[Allow\]/); assert.match(shut, /Old one\s+Never entered the code QQQQ2222/);
   assert.match(shut, /Aditya\s+Old approval, replaced on 28 Dec\s+[^\n[]+\n(?!\[)/, 'an approval that no device can use has no button');
   const one = part('# Links to a single page', '# Who opened');
-  assert.match(one, /\(2 open now\)/); assert.match(one, /Piyush Themes/); assert.match(one, /Lee &lt;b&gt; Trades/); assert.match(one, /# No access now \(2\)[\s\S]*Praveen Technicals scan[\s\S]*888 Technicals scan\s+Never entered the code ABCD2345 · 2 wrong tries/);
+  assert.match(one, /\(2 open now\)/); assert.match(one, /Piyush Themes/); assert.match(one, /Lee &lt;b&gt; Old trades/); assert.match(one, /# No access now \(2\)[\s\S]*Praveen Technicals scan[\s\S]*888 Technicals scan\s+Never entered the code ABCD2345 · 2 wrong tries/);
   assert.match(part('# Who opened'), /\(2 entries\)\s+Moo Themes\s+Last opened 22 Dec, 13:56 · first 22 Dec, 09:58 · 2 visits\s+Ann Countries/);
   // Everyone is there once, and every button names its person and row.
   assert.equal((html.match(/<li>/g) || []).length, LIST.length + VISITS.length);
