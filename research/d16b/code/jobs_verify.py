@@ -1,4 +1,4 @@
-"""Offline checks for the published jobs release ledgers. No network or raw tape needed."""
+"""Offline ledger checks. Add --raw for a separate decimal audit of D16 bar files."""
 from math import comb, isclose, sqrt
 import json
 from pathlib import Path
@@ -24,6 +24,66 @@ def min_distance(cases, controls):
         for i in range(len(a), 0, -1):
             d[i] = min(d[i], d[i-1]+abs(a[i-1]-y))
     return d[-1]
+
+
+def audit_raw():
+    import csv
+    import datetime as dt
+    from decimal import Decimal
+    from hashlib import sha256
+    from io import StringIO
+    import subprocess
+    from urllib.request import urlopen
+    from zoneinfo import ZoneInfo
+
+    dates = {r["date"]:r for r in csv.DictReader((R/"jobs_events.csv").open())}
+    pin = "173b257d30600dd44e8abeda7598ecd012220f6b:research/d16/details/t02_sources.csv"
+    rows = subprocess.check_output(["git","show",pin],cwd=R).decode()
+    cache = R/".cache/jobs"
+    cache.mkdir(exist_ok=True,parents=True)
+    def read_tape(name):
+        row, = (r for r in csv.DictReader(StringIO(rows)) if r["file"]==name)
+        dest = cache/name
+        if not dest.exists():
+            with urlopen(row["url"],timeout=90) as f:
+                dest.write_bytes(f.read())
+        assert sha256(dest.read_bytes()).hexdigest()==row["sha256"]
+        return dest
+
+    for asset,unit,start,end in [("TU",128,"07:30","08:30"),("TY",64,"07:30","08:30"),
+                                  ("DX",1,"08:30","09:30")]:
+        wanted = {dt.date.fromisoformat(d).strftime("%m/%d/%Y"):r
+                  for d,r in dates.items() if r[asset+"_hour"]}
+        bars = {d:{} for d in wanted}
+        with read_tape(asset+".csv").open() as tape:
+            for text in tape:
+                if text[:10] not in wanted:
+                    continue
+                d,t,_,high,low,close,_ = text.split(",")
+                if start <= t <= end:
+                    assert t not in bars[d]
+                    bars[d][t] = tuple(map(Decimal,[high,low,close]))
+        for day,marks in bars.items():
+            row = wanted[day]
+            assert len(marks)==13
+            move = unit*(marks[end][2]-marks[start][2])
+            assert abs(move-Decimal(row[asset+"_hour"]))<Decimal(".0005")
+            if asset=="TU":
+                for tag,k in [("full","07:30"),("delay","07:35")]:
+                    signed = [Decimal(row["sign"])*unit*(z-marks[k][2])
+                              for t,p in marks.items() if t>k for z in p]+[Decimal(0)]
+                    for field,val in [("mae",min(signed)),("mfe",max(signed))]:
+                        got = Decimal(row[tag+"_"+field+"_net"])
+                        assert abs(got-val+Decimal(row["cost_128"]))<Decimal(".0005")
+    index = {}
+    with read_tape("dxy_minute.csv").open() as tape:
+        for r in csv.DictReader(tape):
+            if r["Datetime"].startswith("2025-02-07"):
+                t = dt.datetime.fromisoformat(r["Datetime"]).astimezone(ZoneInfo("America/New_York"))
+                index[(t+dt.timedelta(minutes=1)).strftime("%H:%M")] = Decimal(r["Close"])
+    dx = index["09:30"] - index["08:30"]
+    assert abs(dx-Decimal(dates["2025-02-07"]["DXY_hour"]))<Decimal(".000001")
+    print("Independent D16 bar audit passed for TU, TY, DX and DXY.")
 
 
 def main():
@@ -62,6 +122,12 @@ def main():
     assert np.allclose(c.basket_against,-c.sign*c.basket_bp,equal_nan=True)
     for a in ("TY","FV","TU","DX"):
         assert c[a+"_intraday_roll_assumed"].dropna().eq(0).all()
+        assert c[a+"_IDs_day"].eq(1).all() and c[a+"_ID"].notna().all()
+    assert c.FV_day_roll.eq(0).all() and c.FV_day_same.notna().all()
+    assert np.allclose(np.sign(c.FV_day_same),np.sign(c.ZF_daily_128))
+    for a in ["DXY","DX"]:
+        ix = c[a+"_hour"].notna()
+        assert np.array_equal(np.sign(c.loc[ix,a+"_hour"]),np.sign(c.loc[ix,"basket_bp"]))
     known = c.FV_day_roll.notna()
     assert np.allclose((c.FV_day_roll+c.FV_day_same)[known],c.FV_day_strip[known])
     checks = pd.read_csv(R/"jobs_clock.csv").set_index("month")
@@ -125,4 +191,7 @@ def main():
 
 
 if __name__=="__main__":
+    import sys
     main()
+    if "--raw" in sys.argv:
+        audit_raw()

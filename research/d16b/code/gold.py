@@ -247,15 +247,19 @@ def draw(x):
     fig,ax = plt.subplots(figsize=(11,7.8))
     fig.subplots_adjust(left=.14,right=.96,top=.80,bottom=.12)
     navy,slate,blue,red = '#122F42','#526879','#006C76','#B45126'
-    fig.text(.045,.943,'Gold in the first half-hour after a split ISM print',fontsize=19,
+    fig.text(.045,.943,'Gold after an ISM headline beat and prices miss',fontsize=19,
              fontweight='bold',color=navy)
-    fig.text(.046,.90,'Manufacturing headline above forecast, prices below. Net USD per oz for a short through 10:30 New York.',
+    fig.text(.046,.90,'Net USD per oz for a short through 10:30 New York. Lines show intrabar extremes, symbols show the exit.',
              fontsize=11,color=slate)
     y = np.arange(len(x))
     ax.axvline(0,color=navy,lw=.85)
-    ax.hlines(y,x.pre_worst_net,x.pre_best_net,color='#ADBDCA',lw=2.4,zorder=1)
-    ax.scatter(x.pre_exit_net,y,color=blue,s=40,zorder=3)
-    ax.scatter(x.late_exit_net,y,color=red,s=38,marker='D',edgecolors='white',linewidths=.65,zorder=4)
+    for pos,prefix,color,mark in [(y-.175,'pre',blue,'o'),(y+.175,'late',red,'D')]:
+        ax.hlines(pos,x[prefix+'_worst_net'],x[prefix+'_best_net'],color=color,alpha=.53,lw=1.7,zorder=1)
+        ax.scatter(x[prefix+'_exit_net'],pos,color=color,s=28,marker=mark,edgecolors='white',linewidths=.5,zorder=3)
+    ax.set_xlim(-36,49)
+    for k in x.late_exit_net.nlargest(2).index:
+        ax.text(x.late_exit_net.loc[k]+1.0,x.index.get_loc(k)+.19,f'{x.late_exit_net.loc[k]:+.2f}',
+                fontsize=9,color=red,va='center',bbox=dict(facecolor='white',edgecolor='none',pad=.4))
     ax.set_yticks(y,x.index.strftime('%d %b %Y'),fontsize=9)
     ax.invert_yaxis()
     ax.margins(y=.026)
@@ -263,9 +267,8 @@ def draw(x):
     ax.set_axisbelow(True)
     ax.tick_params(length=0,pad=7,colors=slate)
     ax.spines[:].set_visible(False)
-    handles = [Line2D([0],[0],color='#ADBDCA',lw=3,label='Pre-release range'),
-               Line2D([0],[0],marker='o',color=blue,ls='',label='Pre-release entry'),
-               Line2D([0],[0],marker='D',color=red,ls='',label='10:01 entry')]
+    handles = [Line2D([0],[0],marker='o',color=blue,lw=1.5,label='Pre-release anchor'),
+               Line2D([0],[0],marker='D',color=red,lw=1.5,label='Entry at 10:01')]
     fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.036,.88),ncol=3,frameon=False,labelcolor=navy)
     fig.text(.045,.032,'$0.30 round trip. On 2 Nov 2026, the 10:01 leg uses spot. Sources include Exness, Dukascopy and COMEX via Yahoo.',
              fontsize=9,color=slate)
