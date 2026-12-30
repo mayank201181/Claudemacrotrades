@@ -247,7 +247,28 @@ function spreadDays(h: Bar[]): Bar[] {
   return out.filter((_, i) => hours[i] >= .6 * usual);
 }
 // Daily sessions that were complete at `at`. FX from hourly bars on the 17:00 New York cut, others the venue's own.
-export const sessions = (hourly: Bar[], daily: Bar[], sym: string, at: number) => sym.includes('/') ? spreadDays(hourly).filter((b) => b.ce! <= at) : completeDaily(/=X$/.test(sym) ? fxNySessions(hourly) : daily, at);
+export function sessions(hourly: Bar[], daily: Bar[], sym: string, at: number): Bar[] {
+  const own = () => spreadDays(hourly.filter(isLive)).filter((b) => b.ce! <= at);
+  if (sym.includes('/')) return own();
+  if (!/=X$/.test(sym)) return completeDaily(daily, at);
+  // The FX rule wants a price nearly round the clock. A currency that trades 8 to 16 hours a day (rupee, ringgit, real, peso) then loses most of its
+  // days, and its ATR would come from scattered old ones: it gets days of its own usual length, on the same cut.
+  const all = completeDaily(fxNySessions(hourly), at), o = own(), from = o.at(-21)?.sd;
+  return from && all.filter((b) => b.sd! >= from).length < 19 ? o : all;
+}
+// THE ONE RULE for every hourly price used below (30 Dec 2026): the bar was a real trade, not a requote, and its own hour is over.
+export const usable = (h: Bar[], sym: string, now: number) => h.filter((b) => isLive(b) && over(b, sym, now));
+// Daily sessions behind the hourly prices: more than three later weekdays with trades and no session of theirs.
+export const behind = (d: Bar[], h: Bar[], at: number) => new Set(h.filter((b) => isLive(b) && b.ts >= (d.at(-1)?.ce ?? d.at(-1)?.ts ?? 0) && b.ts < at).map((b) => new Date(b.ts)).filter((x) => x.getUTCDay() % 6).map((x) => x.toISOString().slice(0, 10))).size > 3;
+// Can an idea on this market be entered, marked and stopped at all? '' or the reason. Asked for every idea before it is stored, and for every line of the sheet.
+export function unpriceable(m: Market, hourly: Bar[], daily: Bar[], now: number): string {
+  const h = usable(hourly, m.sym, now), d = sessions(hourly, daily, m.sym, now);
+  if (d.length < 21) return `${m.code} has only ${d.length} full days of ${m.legs ? 'hours in which both legs have a price (their hours differ, or the feed is down)' : 'prices'}`;
+  if (behind(d, h, now)) return `the daily prices of ${m.code} are behind its hourly ones`;
+  const from = d.at(-20)!, a = Date.parse(barDate(from)), n = h.filter((b) => b.ts >= a).length / 20;
+  if (n < 3) return `${m.code} has only ${n.toFixed(1)} hours with real trades a day in the feed, too few to enter and stop an idea on hourly closes`;
+  return '';
+}
 export function atr20(d: Bar[]): number | null {
   if (d.length < 21) return null;
   let s = 0;
@@ -256,7 +277,7 @@ export function atr20(d: Bar[]): number | null {
 }
 // An hour counts once it is over; quotes outside FX come up to 20 minutes late.
 export const over = (b: Bar, sym: string, now: number) => now >= b.ts + HOUR + (spot(sym) ? 3 : 20) * 60000;
-export const firstHour = (h: Bar[], from: number, sym: string, now: number) => h.find((b) => b.ts >= from && isLive(b) && over(b, sym, now)) ?? null;
+export const firstHour = (h: Bar[], from: number) => h.find((b) => b.ts >= from) ?? null;
 // The last instant of an idea: 17:00 New York in winter on its last day (22:00 UTC).
 export const endOf = (until: string) => Date.parse(until + 'T22:00:00Z');
 
@@ -271,12 +292,12 @@ export function levels(i: Idea, entry: number, atr: number, m: Market): { stop: 
 export type Px = { px: number; at: number };
 export type Exit = Px & { why: 'target' | 'stop' | 'time' | 'model' };
 export type Lv = { at: number; stop: number; target: number }; // levels in force for hours that start at or after `at`
-// Walk the finished hours since `from`. `ask` = when the model asked to close; `was` = the last price already seen.
+// Walk the usable hours since `from`. `ask` = when the model asked to close; `was` = the last price already seen.
 export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; until: string; ask: number | null; was: Px | null }, sym: string, now: number): { exit: Exit | null; last: Px | null } {
   const end = endOf(t.until);
   let last = t.was;
   for (const b of h) {
-    if (b.ts < t.from || !isLive(b) || !over(b, sym, now)) continue; // a flat requote of a shut market is no price: no mark, no stop
+    if (b.ts < t.from) continue;
     if (b.ts + HOUR > end) break;
     last = { px: b.c, at: b.ts + HOUR };
     const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
@@ -286,7 +307,7 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
   }
   // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.
   // A contract that no longer trades has no later one: five days on, a price from its last day will do. Until then it stays open and shows as stale.
-  const whole = last && (last.at >= end - 2 * HOUR || h.some((b) => b.ts + HOUR > end && isLive(b) && over(b, sym, now)) || (now >= end + 5 * DAY && last.at >= end - DAY));
+  const whole = last && (last.at >= end - 2 * HOUR || h.some((b) => b.ts + HOUR > end) || (now >= end + 5 * DAY && last.at >= end - DAY));
   return { exit: last && whole && now >= end + 30 * 60000 ? { ...last, why: 'time' } : null, last };
 }
 
@@ -301,15 +322,16 @@ export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: num
 const nearest = (h: Bar[] | undefined, at: number) => { const b = h?.filter((x) => x.ts + HOUR <= at).at(-1); return b && at - b.ts < 4 * DAY ? b.c / 100 : null; };
 const YEAR = 365 * DAY;
 // Brings one idea up to `now`. Returns the new row, or a reason why nothing could be done (left as it was, never guessed).
-export function advance(row: Row, m: Market, p: Prices, now: number): Row | string {
+export function advance(row: Row, m: Market, given: Prices, now: number): Row | string {
+  const p = { ...given, h: usable(given.h, m.sym, now), vol: given.vol && usable(given.vol, m.vol!, now) }; // nothing below sees another hourly bar
   const i = row.body, s: State = { ...row.s }, until = s.until ?? i.until, dir = i.side === 'short' ? -1 : 1;
   let status = row.status;
   const gone = (why: string): Row => ({ ...row, status: 'void', s: { ...s, void_why: why } });
   if (status === 'waiting') {
     if (s.ask) return gone('withdrawn by the model before it was entered');
-    const b = firstHour(p.h, row.posted, m.sym, now);
+    const b = firstHour(p.h, row.posted);
     if (!b) return 'waiting for the first full hour of trading'; // also after its last day: no price at all may be a feed that is down
-    const at = b.ts + HOUR, atr = atr20(sessions(p.h, p.d, m.sym, b.ts));
+    const at = b.ts + HOUR, days = sessions(given.h, p.d, m.sym, b.ts), atr = atr20(days);
     if (at > endOf(until)) return gone('the market did not trade before its last day');
     if (i.option) {
       const vol = nearest(p.vol, at);
@@ -323,6 +345,7 @@ export function advance(row: Row, m: Market, p: Prices, now: number): Row | stri
       Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(atr ? { atr } : {}) });
     } else {
       if (atr == null) return 'fewer than 21 daily sessions for the ATR';
+      if (behind(days, p.h, b.ts)) return 'the daily prices are behind, so the ATR would be an old one';
       const L = levels(i, b.c, atr, m);
       if (typeof L === 'string') return gone(L);
       const loss = lossOf(m, Math.abs(b.c - L.stop) / atr), ev = EVof(L.rr, i.odds!, loss);

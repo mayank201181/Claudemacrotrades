@@ -30,9 +30,13 @@
   const until = (x) => x.s.until || x.body.until;
   const safe = (u) => (/^https:\/\//.test(u || '') ? u : '');
   // An open idea whose market gave no price for a day or more (weekends left out) says so in its own row.
-  function stale(x) {
-    let t = x.s.last_at, n = 0;
+  function late(t) {
+    let n = 0;
     while (t + 864e5 <= Date.now()) { t += 864e5; if (new Date(t).getUTCDay() % 6) n++; }
+    return n;
+  }
+  function stale(x) {
+    const n = late(x.s.last_at);
     return n ? `<em class="warn">price of ${day(x.s.last_at)}, stale by ${n} day${n > 1 ? 's' : ''}</em>` : '';
   }
   const id = (x) => `${x.model[0].toUpperCase()}${x.n}`;
@@ -58,7 +62,7 @@
   }
   function state(x) {
     const s = x.s;
-    if (x.status === 'waiting') return `<small>to ${day(until(x))}, size ${size(x)}R</small>`;
+    if (x.status === 'waiting') return `<small>to ${day(until(x))}, size ${size(x)}R${late(+new Date(x.posted)) > 3 ? `, <em class="warn">no price for ${late(+new Date(x.posted))} days</em>` : ''}</small>`;
     if (x.status === 'void') return `<small>Not entered: ${x.esc(s.void_why || '')}</small>`;
     if (x.status === 'closed') return `<small>${ENDS[s.exit_why] || 'Closed'} ${day(s.exit_at)} at ${px(x, s.exit)} <b class="${tone(s.r)}">${R(won(x))}</b></small>`;
     return `<small>to ${day(until(x))}, ${stale(x) || 'now'} ${px(x, s.last)} <b class="${tone(s.r)}">${R(won(x))}</b>${size(x) === 1 ? '' : ` on ${size(x)}R`}${s.ask ? ', closing' : ''}</small>`;

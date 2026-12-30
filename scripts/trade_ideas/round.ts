@@ -48,8 +48,9 @@ if (act === 'book') {
   for (const i of (R.ideas ?? []) as (Idea & { base?: unknown })[]) {
     const bad = checkIdea(i, today);
     if (bad) { said.push(`REFUSED ${i.id}: ${bad}`); continue; }
+    const x = await load(market(i.market)!, !i.option);
+    if (x.no) { said.push(`REFUSED ${i.id}: ${x.no}`); continue; }
     if (i.option) { said.push(`ok ${i.id}: option`); continue; }
-    const x = await load(market(i.market)!);
     if (!x.last || !x.atr) { said.push(`REFUSED ${i.id}: no price now`); continue; }
     const [s, t] = atrs(i, x), b = base(x, i.side, s, t, i.until);
     if (b) i.base = { from: b.from, all: b.all, alike: b.alike, season: b.season, alike_is: b.alike_is, stop_atr: +s.toFixed(2), target_atr: +t.toFixed(2), days: weekdays(today, i.until) };

@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, sessions, spreadBars, type Row, sizeBad, weekdays } from './ideas.ts';
+import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -156,4 +156,26 @@ test('two legs: a curve in basis points at equal DV01, a ratio, only common hour
   assert.equal(sessions([...flat, bar(1, 5, 5)], [], C.sym, T0 + 90 * HOUR).length, sessions(flat, [], C.sym, T0 + 90 * HOUR).length, 'a day with one common hour is no session');
   const summer = sessions([19, 20, 21, 22].map((x) => ({ ts: Date.parse(`2026-07-01T${x}:00:00Z`), o: 1, h: 1, l: 1, c: x, live: true })), [], 'EURUSD=X/GBPUSD=X', T0); assert.deepEqual(summer.map((x) => [x.sd, x.c]), [['2026-07-01', 20], ['2026-07-02', 22]], '17:00 New York in summer too');
   const d: Bar[] = Array.from({ length: 900 }, (_, i) => { const c = 3 + Math.sin(i / 9); return { ts: T0 - (900 - i) * DAY, o: c, h: c, l: c, c }; }), n = baseRate(d, 'long', 1, 1, 20, P)!; near(n.all.target + n.all.stop + n.all.time, 1); assert.equal(baseRate(d, 'long', .3, 1, 20, P), null);
+});
+// Hours of the last `n` days; `from` to `to` in UTC, `min` past the hour, every bar a real trade unless told otherwise.
+const feed = (from: number, to: number, x: Partial<Bar> = {}, min = 0, n = 40): Bar[] => Array.from({ length: n * 24 }, (_, i) => T0 - (n * 24 - i) * HOUR + min * 60000)
+  .filter((ts) => new Date(ts).getUTCDay() % 6 && new Date(ts).getUTCHours() >= from && new Date(ts).getUTCHours() < to).map((ts) => ({ ts, o: 100, h: 101, l: 99, c: 100.5, live: true, ...x }));
+test('what cannot be priced is refused before it is stored', () => {
+  const NQ = market('NQH27/SPX')!, ES = market('NQH27/ESH27')!, fut = feed(0, 21), cash = feed(14, 21, {}, 30);
+  assert.match(unpriceable(NQ, spreadBars(NQ, fut, cash), [], T0), /only 0 full days of hours in which both legs/, 'bars on the hour and at half past never meet');
+  assert.equal(unpriceable(ES, spreadBars(ES, fut, fut), [], T0), '');
+  assert.match(unpriceable(ES, spreadBars(ES, fut, []), [], T0), /only 0 full days/, 'one leg missing');
+  assert.equal(unpriceable(HSI, feed(1, 8), daily, T0), '');
+  assert.match(unpriceable(HSI, feed(1, 2), daily, T0), /hours with real trades a day/); assert.match(unpriceable(HSI, feed(1, 8, { live: false }), daily, T0), /only 0.0 hours/, 'requotes are no trades');
+  assert.match(unpriceable(HSI, feed(1, 8), daily.slice(0, -8), T0), /behind/);
+  assert.match(advance(row(), HSI, { h: [...feed(1, 8), hour(1, 1000)], d: daily.slice(0, -8) }, T0 + 9 * HOUR) as string, /behind/, 'no entry on an old ATR');
+});
+test('one rule for every hourly price: a real trade whose own hour is over', () => {
+  const h = [hour(1, 1000), { ...hour(2, 1000), live: false }, hour(3, 1000)];
+  assert.deepEqual(usable(h, HSI.sym, T0 + 4 * HOUR + 60000).map((b) => b.ts), [T0 + HOUR]); assert.equal(usable(h, HSI.sym, T0 + 4 * HOUR + 21 * 60000).length, 2);
+});
+test('a currency that trades part of the day has an ATR of its latest days', () => {
+  const INR = market('USDINR')!, h = feed(3, 11), dead = feed(11, 24, { h: 100, l: 100, o: 100, c: 100, live: false }), all = [...h, ...dead].sort((a, b) => a.ts - b.ts), s = sessions(all, [], INR.sym, T0);
+  assert.ok(s.length >= 21); assert.equal(s.at(-1)!.sd, '2027-01-01'); assert.equal(unpriceable(INR, all, [], T0), '');
+  const eur = sessions(feed(0, 24), [], 'EURUSD=X', T0); assert.ok(eur.length >= 21 && eur.every((b) => b.h === 101));
 });

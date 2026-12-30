@@ -1,6 +1,6 @@
 // Prices for the Trade ideas round, from the same rules as the live job. Node 22, no packages.
 import { execFile } from 'node:child_process';
-import { atr20, bars, type Market, sessions, spreadBars } from '../../supabase/functions/_shared/ideas.ts';
+import { atr20, bars, type Market, sessions, spreadBars, unpriceable } from '../../supabase/functions/_shared/ideas.ts';
 import { type Bar, barDate, completeDaily } from '../../supabase/functions/_shared/marks.ts';
 import { fetchYahooChart } from '../../supabase/functions/_shared/yahoo.ts';
 
@@ -21,17 +21,17 @@ async function spreadHistory(m: Market): Promise<Bar[]> {
   const [a, b] = m.curve ? await Promise.all(m.curve.map(fred)) : (await Promise.all(m.legs!.map((l) => history(l.hist ?? l.sym)))).map((h) => new Map(completeDaily(h, Date.now()).map((x) => [barDate(x), x.c])));
   return [...a].filter(([d]) => b.has(d)).map(([d, x]) => { const c = m.curve ? b.get(d)! - x : x / b.get(d)!; return { ts: Date.parse(d), sd: d, o: c, h: c, l: c, c }; });
 }
-export type Loaded = { m: Market; last: Bar | null; atr: number | null; session: string; hist: Bar[]; vol: number | null };
+export type Loaded = { m: Market; last: Bar | null; atr: number | null; session: string; hist: Bar[]; vol: number | null; no: string };
 export async function load(m: Market, past = true): Promise<Loaded> {
   if (m.legs) {
     const [a, b, hist] = await Promise.all([...m.legs.map((l) => fetchYahooChart(l.sym, '60m', '3mo').then((x) => bars(x.json, l.sym, false))), past ? spreadHistory(m) : []]) as [Bar[], Bar[], Bar[]];
     const h = spreadBars(m, a, b), s = sessions(h, [], m.sym, Date.now());
-    return { m, last: h.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist, vol: null };
+    return { m, last: h.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist, vol: null, no: unpriceable(m, h, [], Date.now()) };
   }
   const now = Date.now(), fx = /=X$/.test(m.sym);
   const [h, d, H, v] = await Promise.all([fetchYahooChart(m.sym, '60m', '3mo'), fx ? null : fetchYahooChart(m.sym, '1d', '6mo'), past ? history(m.hist ?? m.sym) : [], m.vol ? fetchYahooChart(m.vol, '60m', '5d') : null]);
-  const hourly = bars(h.json, m.sym, false), s = sessions(hourly, d ? bars(d.json, m.sym, true) : [], m.sym, now);
-  return { m, last: hourly.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist: completeDaily(H as Bar[], now), vol: v ? bars(v.json, m.vol!, false).at(-1)?.c ?? null : null };
+  const hourly = bars(h.json, m.sym, false), daily = d ? bars(d.json, m.sym, true) : [], s = sessions(hourly, daily, m.sym, now);
+  return { m, last: hourly.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist: completeDaily(H as Bar[], now), vol: v ? bars(v.json, m.vol!, false).at(-1)?.c ?? null : null, no: unpriceable(m, hourly, daily, now) };
 }
 export async function many(list: Market[], past = true): Promise<Loaded[]> {
   const out: Loaded[] = [];

@@ -31,6 +31,10 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
   The rule itself is his (card of 23 Oct 2026: "Yes: TP touch, SL hourly close").
 - **Curves**: `US2S5S`, `US2S10S`, `US5S10S`, `US2S30S`, `US5S30S`, `US10S30S`; long = steepener. Two Treasury futures at equal DV01, in basis points, set equal to the
   cash curve of 29 Dec 2026 (`CAL`). Against the cash curve the level was within about 1 bp over six weeks and 4 bp after ten, so calibrate again with new contracts.
+- **One rule for prices** (30 Dec 2026): an hourly bar is used only if it was a real trade and its own hour is over (`usable`). `advance` filters once, so entry, mark, stop, target,
+  close and volatility see nothing else. A currency that trades only part of the day (USDINR, USDMYR, USDBRL) gets daily sessions of its own usual length, so its ATR comes from its latest days.
+- **Refused before it is stored** (`unpriceable`, also left off the sheet): fewer than 21 full days, daily prices behind the hourly ones, or fewer than 3 hours with real trades a day.
+  On 30 Dec that is USDIDR, BUND and ZNM27, whose feeds have about one a day. An idea still waiting after more than 3 weekdays says "no price for N days" in its row.
 - **Ratios**: any two markets as `A/B`, equal money in each leg, both legs in their own currency; long = A over B. Not for Treasury futures (use a curve) and not for two
   markets whose hourly bars start at different minutes (a US index or share at half past, a future on the hour): such an idea is refused. For curves and ratios only hours in which both legs traded count, ATR is made from hourly closes, and the target needs an hourly close too.
 - **Budget**: results count as booked, also beyond 1R. Open risk counts the way to the stop. A new idea is refused when net loss plus open risk would pass 50R, or when it is over 2R (1R once 25R are lost). Open risk = to the present stop.
