@@ -314,6 +314,22 @@ def test_no_current_fx_cohort_cannot_be_hidden_by_dxy(monkeypatch):
     assert tl.build(END)["errors"] == {"EURUSD": "OSError"}
 
 
+def test_one_absent_pair_is_retried_on_every_pass(monkeypatch):
+    monkeypatch.setattr(tl, "ASSETS", [ASSETS[x] for x in ("EURUSD", "USDCHF")])
+    monkeypatch.setattr(tl.time, "sleep", lambda _: None)
+    calls = []
+
+    def fetch(a, now, cache):
+        calls.append(a["id"])
+        if a["id"] == "USDCHF" and calls.count("USDCHF") < 3:
+            raise ValueError("Unexpected FX instrument or cadence")
+        return [(DAY - dt.timedelta(days=i), 200 - i, None, None) for i in range(180, -1, -1)], "fixture", None
+
+    monkeypatch.setattr(tl, "fetch", fetch)
+    out = tl.build(END, live=True)
+    assert not out["errors"] and out["n_rows"] == 2 and calls.count("EURUSD") == 1
+
+
 def test_mof_history_warning_and_unparseable_modern_date(monkeypatch, capsys):
     def load(url):
         if "historical/" in url:

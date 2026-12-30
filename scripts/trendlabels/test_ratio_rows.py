@@ -214,6 +214,18 @@ def test_etf_corporate_actions_and_instrument_check(flag):
         rr._yahoo_total(lambda url: _yahoo("UTEN", **{flag: True}), "UTEN", DUE)
 
 
+@pytest.mark.parametrize("symbol", ["UTEN", "^SP500TR"])
+def test_blank_latest_close_ends_a_session_earlier_and_an_inner_gap_rejects(symbol):
+    def blank(at):
+        raw = json.loads(_yahoo(symbol))
+        raw["chart"]["result"][0]["indicators"]["quote"][0]["close"][at] = None
+        return lambda url: json.dumps(raw).encode()
+
+    assert rr._yahoo_total(blank(-1), symbol, DUE).index[-1] == JOINT[-2]
+    with pytest.raises(rr.InvalidObservation, match="Incomplete"):
+        rr._yahoo_total(blank(-2), symbol, DUE)
+
+
 def test_reinvest_and_reject_cached_partial_bar():
     x = rr._yahoo_total(lambda url: _yahoo("UTEN", partial=True), "UTEN", DUE)
     assert x.index[-1] == JOINT[-2]
