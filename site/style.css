@@ -1812,3 +1812,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
   .ti-bar select { flex: 1 1 40%; } .ti-table td:nth-child(3) span { font-size: 11.5px; }
   .ti-events li { grid-template-columns: 5.6rem minmax(0, 1fr); } .ti-in { padding: 12px 14px 20px; }
 }
+
+/* The day of a News page, above it; an earlier morning's page says so in the warning colour (30 Dec 2026). */
+.page-day { margin: 0 0 10px; font-size: 14px; }
+.page-day.past { color: var(--warn); }

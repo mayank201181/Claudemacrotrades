@@ -12,7 +12,7 @@ const FEEDS = [
   feedRow('youtube', 'opus', '2026-12-25', `${filler}<ul><li>Zebra strategist sees gold higher.</li></ul>`), feedRow('youtube', 'opus', '2026-12-24', '<ul><li>Old zebra call on copper.</li></ul>'),
   feedRow('podcast', 'opus', '2026-12-25', '<p>USDJPY talk &lt;img src=x onerror=boom()&gt; zebra</p>'), feedRow('substack', 'claude', '2026-12-20', '<p>zebra from Substack</p>'),
   feedRow('deepdive', 'opus', '2026-12-24', '<p>Deep zebra dive</p>'), feedRow('grok', 'grokbot', '2026-12-25', '<p>Morning zebra report</p>'),
-  { ...feedRow('takeaways', 'opus_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
+  { ...feedRow('takeaways', 'neon_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
   { ...feedRow('takeaways', 'antigravity_opus_writer', '2026-12-24', ''), sections: [{ title: '', html: '<h2>Themes of the day</h2><h3>New (1)</h3><p><b>1. Okapi headline</b> from Hybrid<br>small line</p>' }] },
 ];
 const GROK = Array.from({ length: 60 }, (_, i) => ({ gmail_id: 'g' + i, family: 'groklive', source: 'finds', d: '2026-12-25', subject: `GROK FINDS · Fri 25 Dec · ${i} items`,
