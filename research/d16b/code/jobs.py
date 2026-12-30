@@ -475,14 +475,16 @@ def chart(c):
 def main():
     t, q = roster()
     c = path(t, q)
-    diagnostics(t, c)
+    t[["release_utc", "jobs", "jobless", "pay", "fed", "hiking_since", "eligible", "case", "m60",
+       "signed", "next", "intraday_next_date"]].to_csv(ROOT/"jobs_roster.csv",float_format="%.8g")
     inference = search(t, q)
     pairs = matched(t)
+    diagnostics(t, c)
     chart(c)
     votes = c.fresh_vote.mean()
     result = {**inference, "fresh":"agree" if votes>.5 else "reverse" if votes<.5 else "mixed",
               "fresh_mean":votes, "matched":bool((pairs.case_signed>0).sum() > (pairs.control_signed>0).sum())}
-    (CACHE/"result.json").write_text(json.dumps(result,indent=2)+"\n")
+    (ROOT/"jobs_chance.json").write_text(json.dumps(result,indent=2)+"\n")
     print(result)
 
 

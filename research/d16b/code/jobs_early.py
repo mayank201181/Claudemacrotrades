@@ -61,7 +61,8 @@ def calendar():
     a = study[study.date.between("1997-01-01", "2006-12-31")].set_index("date")
     assert a.index.is_unique
     x["ahe_pp"] = (a["actual_"+key].round(1) - a["forecast_"+key]).round(4)
-    x["ahe_sign_check"] = np.sign(x.ahe_pp).eq(np.sign(a["surp_"+key].reindex(x.index))).where(x.ahe_pp.notna())
+    published_gap = pd.to_numeric(a["surp_"+key], errors="raise").reindex(x.index)
+    x["ahe_sign_check"] = np.sign(x.ahe_pp).eq(np.sign(published_gap)).where(x.ahe_pp.notna())
     x["complete"] = x[["payroll_k", "u_pp", "ahe_pp"]].notna().all(axis=1)
     x["eligible"] = x.complete & (x.payroll_k.abs() < 50) & x.payroll_k.ne(0)
     x["case"] = x.eligible & (x.payroll_k * x.u_pp > 0) & (x.payroll_k * x.ahe_pp < 0)
