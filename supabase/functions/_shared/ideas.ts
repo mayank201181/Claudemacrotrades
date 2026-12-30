@@ -7,7 +7,7 @@
 //   - expected value counts a stop at what it loses on average under that rule (`lossOf`), not at 1R;
 //   - the odds are the model's own judgment. The code only sets beside them what history gave for the same stop and target,
 //     and stop/(stop+target), which is what a coin without an edge gives.
-import { type Bar, barDate, completeDaily, dropBadTicks, fxNySessions, HOUR, isLive, markLive, stampDaily, tzOffset, zonedTime } from './marks.ts';
+import { type Bar, barDate, completeDaily, dropBadTicks, fxNySessions, HOUR, isLive, markLive, median, stampDaily, tzOffset, zonedTime } from './marks.ts';
 import { normCdf } from './normal.ts';
 
 export const DAY = 24 * HOUR;
@@ -230,19 +230,21 @@ export function spreadBars(m: Market, a: Bar[], b: Bar[]): Bar[] {
   }
   return out;
 }
-// Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday.
+// Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday. A day with gaps, fewer than 60% of the usual number of common
+// hours, is no session: its range would be too small and its close too early.
 function spreadDays(h: Bar[]): Bar[] {
-  const out: Bar[] = [];
+  const out: Bar[] = [], hours: number[] = [];
   for (const b of h) {
     const end = b.ts + HOUR;
     let d = Math.floor((end + tzOffset(end, 'America/New_York') + 7 * HOUR - 1) / DAY);
     while (new Date(d * DAY).getUTCDay() % 6 === 0) d++;
     const l = out.at(-1);
-    if (l && l.ts === d * DAY) { l.h = Math.max(l.h, b.h); l.l = Math.min(l.l, b.l); l.c = b.c; continue; }
+    if (l && l.ts === d * DAY) { l.h = Math.max(l.h, b.h); l.l = Math.min(l.l, b.l); l.c = b.c; hours[out.length - 1]++; continue; }
     const sd = new Date(d * DAY).toISOString().slice(0, 10);
-    out.push({ ts: d * DAY, o: b.o, h: b.h, l: b.l, c: b.c, sd, ce: zonedTime(sd, 17, 0, 'America/New_York') });
+    out.push({ ts: d * DAY, o: b.o, h: b.h, l: b.l, c: b.c, sd, ce: zonedTime(sd, 17, 0, 'America/New_York') }); hours.push(1);
   }
-  return out;
+  const usual = median([...hours].sort((x, y) => x - y));
+  return out.filter((_, i) => hours[i] >= .6 * usual);
 }
 // Daily sessions that were complete at `at`. FX from hourly bars on the 17:00 New York cut, others the venue's own.
 export const sessions = (hourly: Bar[], daily: Bar[], sym: string, at: number) => sym.includes('/') ? spreadDays(hourly).filter((b) => b.ce! <= at) : completeDaily(/=X$/.test(sym) ? fxNySessions(hourly) : daily, at);
