@@ -77,13 +77,14 @@
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
   // The pages on News, from 28 Dec 2026 (his words that day): writers on one set of notes, each button from its first page.
   // Hidden here and among the readers of Sources, nothing deleted: Carbon since 29 Dec ("the carbon part of the subtabs we can
-  // hide") and Antigravity since 30 Dec ("we can even hide the anti-gravity"; it checks the pages now). To bring one back, take
+  // hide") and Antigravity since 30 Dec ("we can even hide the anti-gravity"; it checks the pages now),
+  // Grok's page too ("we can discontinue with the Grok page also"; the Grok tab stays). To bring one back, take
   // it out of HIDDEN and put its reader into READERS here and into the readers in search.js. Hybrid (Antigravity + Opus, 24 to
   // 28 Dec) left News on 28 Dec, 17:29 SGT; its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. A link with one tab keeps
   // its one switch.
   const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'];
-  const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
+  const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer', 'grok_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
   const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
