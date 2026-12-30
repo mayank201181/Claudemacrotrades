@@ -1,0 +1,4 @@
+source,url,sha256,hash_scope
+Bloomberg and Reuters V7,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip,287c5d83ae6276e9d5c22305d9e577acab5c141a98597b868c8e7ebf5cc7e5fb,ZIP
+macro,https://codeload.github.com/qweeqw231/macro-news/zip/df9fe24cee8dd8984e76d12d3be26bba6c010381,269688f6eea358c7d60467119f18af236d0c132316ea44e4c34feb8514168e80,ZIP
+CLS,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4,c809fc2d443e5397b30fde68b81d49a04b3d94101cbb71a535f4b02aa3fbd79b,Date CSV members concatenated in ascending filename order

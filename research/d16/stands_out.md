@@ -1,13 +1,13 @@
 # D16 · What stands out
 
-- **31 Dec funding** · SOFR above the reserve rate by >5bp a calendar week out preceded 4/4 finishes above +5bp vs 22/104. None in December, three in 2019. The 24 Dec fixing was +7bp, but only +4bp was known then.
-- **China support** · CSI 300 is 22.7% off its 252-close high. After ≥10% falls it rose through the second close in 11/12 volatile cases vs 367/730 similar days, but only 2/5 in quiet markets like today vs 417/846. [THIN, overlapping notices](details/t10.md).
-- **5 Jan JGBs** · Within two months of a BoJ hike, 10y yields rose on 14/16 sale days vs 149/264 from the prior close. By the second close after sale only 9/16 were higher vs 137/264. Eight hike episodes, one January.
-- **[US jobs, 8 Jan](details/t04_notes.md)** · When payrolls missed or beat by <50k and both pay and unemployment contradicted them, two-year futures followed the components in 12/13 first hours against 41/112 ordinary moves against payrolls. Just 7/13 by the next close vs 39/107. THIN.
+- **[31 Dec funding](details/t08_tables.md)** · When effective SOFR exceeded the reserve rate by over 5bp a calendar week out, 4/4 turns finished above +5bp vs 22/104. THIN, none in December. The 24 Dec fixing was +7bp, but only +4bp was known then.
+- **[China support](details/t10.md)** · CSI 300 is 22.7% off its high. After declines of at least 10%, it rose from the pre-report close through +1 in 11/12 volatile cases vs 367/730 similar dates, but just 2/5 in quiet markets like this vs 417/846. THIN, overlapping notices.
+- **[JGBs, 5 Jan](details/t11_notes.md)** · Within two months of a BoJ hike, 10y yields rose from the prior close on 14/16 sale days vs 149/264. By the second close after auction only 9/16 were higher vs 137/264. THIN, eight hikes and one January.
+- **[US jobs, 8 Jan](details/t04_notes.md)** · Two-year futures moved against payrolls in 12/13 first hours when a gap below 50k conflicted with both pay and unemployment, vs 41/112 for all gaps that small. By the next close, 7/13 vs 39/107. THIN.
 - **[ISM, 5 Jan](details/t02.md)** · On headline beats with prices below forecast, gold fell 20/24 from 10:00− to 10:30 NY vs 60/113 all and 36/52 headline beats. Only 11/24 vs 57/115 all by the next 13:30. THIN, spot then futures since May 2017.
-- **8–15 Jan commodities** · Silver and hogs each imply buying near 6% of OI. Farm proxy buyers beat peers in 59/96 ten-session leads vs 105/196, then 42/97 BCOM rolls vs 99/199. Seventeen Januaries, no equivalent silver flow history.
-- **[Wide HY, low VIX](details/t05.md)** · Russell rose 10/12 from the first joint close to five NYSE closes later vs 3,575/6,565 all dates. THIN, six starts in 2000–01 and the latest first week already ended 28 Dec.
-- **31 Dec → 4 Jan, China PMI** · The official surprise matched the same month’s private sign 69/136 times versus 70/136 for always guessing a beat. The 5/7 year-end matches tied always guessing a miss. THIN, unverified survey cutoffs.
+- **[Commodity resets, 8–15 Jan](details/t06_notes.md)** · Silver and hogs each imply buying near 6% of open interest. Farm proxy buyers beat peers in 59/96 ten-session leads vs 105/196, then 42/97 BCOM rolls vs 99/199. No equivalent silver flow history.
+- **[31 Dec → 4 Jan, China PMI](details/t01_components.md)** · The official surprise matched the private sign in 69/136 pairs vs 70/136 for always guessing a beat. Even with new orders above 50, both scored 45/81. Poll cutoffs unverified.
+- **[Hong Kong funding](details/t12.md)** · Both next 1m HIBOR fixings extended the borrowing morning’s move in 5/5 draws over HK$5bn vs 2,301/4,856 nonflat days. THIN. The initial fix preceded borrowing. The only two declines were quarter-ends.
 
 **30 December 2026 – 29 January 2027 inclusive, Singapore.** Public prices through each market’s 29 December close where available. The requested Spanish release check is separate. Forecasts can differ across calendars. Each daily or intraday comparison uses its own observable dates. THIN marks small samples. Chance figures are descriptive calculations with the stated base, sensitive to selection and clustering.
 
@@ -18,7 +18,7 @@
 **NBS got the same month’s private surprise right 69/136 times. Always guessing a beat got 70/136.** At ≥1 prior standard deviation the score was 17/28 versus 15/28. Across the seven December-to-January pairs it was 5/7, also the score for always guessing a miss. **THIN** · December 2018–24. With each series beating twice, random pairing would match at least five times in 11 of 21 arrangements.
 
 - [29 Dec calendar](details/t01_future.csv) · TradingView at 18:00 UTC shows **31 Dec 09:30 SGT NBS 49.5** (prior 49.4) and **4 Jan 09:45 RatingDog 51.1**. FXStreet agrees on 49.5. Earlier Forex Factory and Myfxbook snapshots showed 49.3 and 49.4. An unchanged print could land on either side. Survey medians unverified.
-- [Jan 2010–Nov 2026](details/t01.md) · ForexFactoryScraper has all 203 monthly pairs. Private forecasts start Oct 2012. Exclude private-first releases and ties. New orders above vs below 50 gave 42/75 vs 17/40 sign matches (60/116 covered). Export orders gave 13/28 vs 41/75 (55/105). These are component levels with incomplete history.
+- [Jan 2010–Nov 2026](details/t01.md) · ForexFactoryScraper has all 203 monthly pairs. Private forecasts start Oct 2012. Exclude private-first releases and ties. [Supplementary NBS tables](details/t01_components.md) lift both order series to 127/136 pairs. Above 50, new orders gave 45/81 sign matches, tying the simple beat guess. Below 50 the score was 19/45 vs 23/45 always guessing a miss. Export orders gave 16/33 above and 48/92 below vs 17/33 and 51/92 for always guessing a beat. No component poll.
 
 **Private release, last completed minute → +30 minutes.** Cells give moves with the private surprise / n and median aligned bp. Beats correspond to higher AUD, copper and H-shares and lower USDCNH. Ordinary means an absolute surprise below 0.5σ. [Both releases, +30, +60, close and daily comparisons](details/t01.md#intraday-reactions) include the shorter H-shares CFD series from Nov 2020. NBS agreement is only known later.
 
@@ -119,9 +119,9 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 
 ## 6. Commodity resets · Silver and hogs swap places if the index mix changes
 
-**GSCI 8, 11–14 Jan** (business days 5–9). **BCOM 11–15 Jan** (6–10). [Rules and 36 calendars](details/t06_notes.md). At 29 Dec delivery prices and 21 Dec OI, modeled net buying is **silver +5.93%, lean hogs +5.69%, gas +3.20%** of futures OI. Sales are largest in ULSD −1.63%, cotton −1.51% and sugar −1.45%. Only 20 of 27 markets have OI. At a 50% BCOM allocation instead of 68%, hogs lead at 5.60% vs silver 4.66%. [Lots, dollars, shifts and scenarios](details/t06_rank.csv).
+**GSCI 8, 11–14 Jan** (business days 5–9). **BCOM 11–15 Jan** (6–10). One public model starts Bloomberg a session earlier. Issuer schedules unverified. [Rules and 36 calendars](details/t06_notes.md). At 29 Dec delivery prices and 21 Dec OI, modeled net buying is **silver +5.93%, lean hogs +5.69%, gas +3.20%** of futures OI. Sales are largest in ULSD −1.63%, cotton −1.51% and sugar −1.45%. Only 20 of 27 markets have OI. At a 50% BCOM allocation instead of 68%, hogs lead at 5.60% vs silver 4.66%. [Lots, dollars, shifts and scenarios](details/t06_rank.csv).
 
-**Was it anticipated?** Prior January's farm index-trader mix repriced before the lead flags potential buyers. Their relative gains cluster before BD6. The index-trader position change agreed with the proxy's sign in 140/199 cases vs 106/199 net increases. The basket omits energy and metals. Historical issuer pairs support only a rough 2026 calculation. No inference about executed orders.
+**Was it anticipated?** Repricing the previous January’s farm index holdings with prices known ten sessions before the roll identifies potential purchases. Those contracts more often beat their sectors before the roll than during it. The index-trader position change agreed with the proxy's sign in 140/199 cases vs 106/199 net increases. The basket omits energy and metals. Historical issuer pairs support only a rough 2026 calculation. No inference about executed orders.
 
 | BCOM clock, 17 Januaries 2010–26 · nearby minus other sector members | Proxy buyers outperform | All eligible | Median pp vs all |
 |---|---:|---:|---:|
@@ -134,6 +134,28 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 **Silver setup** · Below its 200-day mean, up 6/8 BCOM rolls vs 11/17 overall. The [five closest](details/t06_nearest.csv) all rose, but only 3/5 beat metals vs 8/17. THIN. Five straight gains at the unconditional frequency would occur about 11% of the time under independent draws. [State splits](details/t06_splits.csv) · [Next contract and sector](details/t06_comparisons.csv). The [annual reset](details/t06_notes.md) forces changes in tracked quantities. The timing of any price response is uncertain.
 
 ![Modeled January 2027 net lots as a percentage of CFTC open interest under three activity assumptions and a second allocation](charts/t06.png)
+
+## 7. January US bond supply • the swap pattern weakened under SOFR
+
+**31 Dec close → 8 and 15 Jan 2027.** Payrolls are due 8 Jan. At the 29 Dec close the 10y was 5.07%, 7.92 bp above its 50-session mean. The final December state is still open. [Andra Markets on 15 Dec](details/t07.md#january-2027) expected heavy issuance in the first two weeks. Its $1.9–2.4tn range covered full-year bank forecasts. I found no January dollar total.
+
+**THIN.** With 10y above its mean at year-end and payrolls by session five, the 10y swap spread widened through session five only **1/11** times vs 56/125 comparable month opens. Eight narrowed and two were flat. The one increase was 0.03 bp. The chance of at most one increase at that base is 1.4% under independent draws. The SOFR-only sample split 1/2 vs 16/37. [All eleven dates](details/t07_tables.md#the-eleven-conditional-starts)
+
+**Final December close → fifth and tenth US bond closes, 1998–2026.** Up / n and median bp vs all month starts. The swaps use LIBOR through 2021, then SOFR. Four early 30y Januaries use Treasury's extrapolation factor. Background only, not caused by the event.
+
+| Market | Fifth close | Tenth close |
+|---|---:|---:|
+| 10y yield | 16/29 · +3 vs 184/348 · +1 | 13/29 · −1 vs 186/348 · +2 |
+| 30y yield | 17/29 · +2 vs 192/348 · +2 | 15/29 · +1 vs 192/348 · +3 |
+| 5s30s | 17/29 · +1 vs 184/348 · +1 | 19/29 · +4 vs 178/348 · +1 |
+| 10y swap spread | 6/26 · −1.62 vs 133/310 · −0.28 | 11/26 · −1.43 vs 118/308 · −1 |
+| 30y swap spread | 7/26 · −1 vs 135/310 · −0.10 | 9/26 · −0.95 vs 118/308 · −1 |
+| ICE IG OAS | 4/8 · +0.5 vs 37/101 · 0 | 3/8 · −1.5 vs 40/101 · −1 |
+
+- **Before the turn** · After a five-session rise in 10y, it rose again to the fifth January close on 5/11 vs 69/134 all. After a fall, 10/16 vs 110/201. [Controls, other months, post-Labor Day and nearest five](details/t07_tables.md)
+- **Mechanism** · [BIS](https://www.bis.org/publications/uneasy-calm-awaiting-lift-off) identifies issuer hedging as one source of downward swap pressure. The similar five-session 10y spread move after Labor Day, −1.36 bp on 26 vs −0.28 bp on 310 all month starts, weakens the January-specific case. [Coverage and source gaps](details/t07.md)
+
+![Five-session January swap spread changes under LIBOR and SOFR, with same-state all-month frequencies](charts/t07_swaps.png)
 
 ## 8. Dollar funding · No previous December was above +5bp a week out
 
@@ -152,6 +174,25 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 **Pre-state** · With a rising five-session published gap, December finished above +5bp in 2/4 vs 3/8. [State splits](details/t08_splits.csv) · [Nearest five](details/t08_nearest.csv) · [Bills, FX and limited 3m basis](details/t08_tables.md#market-comparisons). [BIS](https://www.bis.org/publications/financial-markets-remain-vulnerable-year-end-stress) links year-end pressure to tighter dealer balance sheets around reporting dates.
 
 ![Effective SOFR less reserve rate over the last funding sessions and first two subsequent sessions in all December turns and the four early pressure cases](charts/t08.png)
+
+## 9. Sovereign supply · Korea cut the long end into a steeper curve
+
+**[Korean ministry, 29 Dec, 17:00 KST](https://raw.githubusercontent.com/kwonmw11/bond-schedule-data/8e1c81d79c931d425c7ebafb2bfcd51fb01aa4fb/data/files/kdi_292260_908b1820cb0a.pdf)** · 2027 gross **₩219.8tn**, down 5.9 vs plan but up 3.8 vs actual. Net **₩91.3tn**, down 12.4 vs actual. The release quotes a 17.1 cut vs plan. [Last December's original](details/t09_korea.csv) was 109.4, implying **18.1**. The 20/30/50y midpoint falls from 35% to **30% ±5pp**, or ₩65.94tn vs 79.0 on initial plans. Both bands overlap. Guidance moves to twice a year.
+
+**Pre-release** · Korea 10s30s steepened 11.7bp from 14 to 29 Dec, ten local sessions, to 27.6bp. The release followed the close. D0 is outside the cutoff. Japan has the only measured historical share cuts. Its curve had already flattened before all five. Only one flattened on D0, the 26 Dec 2025 plan, and that move reversed by end-January. Four others finished January flatter than before the release, 4/5 vs 8/16 overall.
+
+**Japan, 2010–26** · 30y less 10y. Flatter / n and median bp, local closes. D0 and the next two days are separate daily moves. January is background, not caused by the event.
+
+| MOF calendar share | D−11→−1 | D−1→0 | 0→+1 | +1→+2 | Dec close→Jan close |
+|---|---:|---:|---:|---:|---:|
+| Cut | 5/5 · −2.4 | 1/5 · +0.9 | 2/5 · +0.1 | 5/5 · −1.2 | 4/5 · −3.2 |
+| All | 12/16 · −2.2 | 6/17 · +0.5 | 9/16 · −0.1 | 9/16 · −0.25 | 7/14 · −0.2 |
+
+**[Pre-event split](details/t09_tables.md#before-the-announcement)** · After a steeper prior week, as in Korea, Japan flattened on D0 in 2/5 cases vs 4/12 after a flatter week and 6/17 overall.
+
+**THIN** · Five flatter second days occur in 2.9% of random five-date draws. By +2 only 3/5 lay below D−1 vs 8/16. The 2020 share cut raised long issuance ¥6.6tn. The [25 Dec 2026 plan](details/t09_japan.csv) left ¥17.4tn and 10.33% unchanged. No authenticated survey median. [45 annual observations, 23 separate budget or component dates](details/t09_roster.csv) · [Prices and five nearest](details/t09_tables.md) · [Coverage and sources wanted](details/t09_notes.md#sources-wanted).
+
+![Japanese 10s30s before and after each long-end supply share cut, daily changes, December and January legs](charts/t09.png)
 
 ## 10. China state buying | The drawdown is deep but realised volatility is low
 
@@ -195,3 +236,25 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 - **January story unknown.** [Five-session run-up by year-end leg](details/t11_turn_comps.csv) · [Futures, USD/JPY and daily changes](details/t11_tables.md) · [State splits](details/t11_summary.csv) · [Five nearest](details/t11_nearest.csv). Futures end 1 May. Provisional cash matches use 25 Dec and FX uses 29 Dec.
 
 ![Japan auction-day and cumulative second-close yield changes for every auction within two months of a BoJ hike](charts/t11.png)
+
+## 12. Hong Kong’s reported HK$35.3bn overnight draw
+
+**The balance increase lasted one session. The 1m fixing fell further.** [29 December reports](details/t12_reports.csv) put the record draw on Monday night, 28 December. HKMA attributed slower interbank flows to bank payment delays and said RTGS functioned normally. The [archived HKMA balance](details/t12_snapshot.csv) rose HK$35.308bn on 28 December and gave it all back on 29 December. This supports the press report. Gross borrowing and the record remain unverified directly.
+
+**THIN.** 1m HIBOR changes in bp, prior HK fixing → draw morning (D0), then D0 → each subsequent fixing. D0 at 11:15 precedes overnight borrowing. The 2019 year-end row splits at 31 December. Asterisks indicate press dates inferred from the next morning’s report.
+
+| D0 | HK$bn | Evidence on cause | Prior → D0 | D0 → +1 | D0 → +2 |
+|---|---:|---|---:|---:|---:|
+| 28 Sep 2018 | 20.059 | Quarter-end | −4.358 | −25.482 | −46.035 |
+| 27 Nov 2019 | 10.919 | Day after Alibaba listed, link unproven | +10.250 | +5.619 | +9.131 |
+| 31 Dec 2019 | 13.400 | Year-end | −4.137 | −39.845 | −52.399 |
+| 18 Feb 2025 | 5.500 | Unknown | +7.238 | +11.661 | +10.869 |
+| 12 Nov 2026* | 7.660 | Unknown | +4.411 | +3.851 | +2.464 |
+| 28 Dec 2026* | 35.300 | Payment delay reported | −2.625 | −5.607 | Pending |
+
+- **Persistence.** Both subsequent 1m fixings lay farther in the D0 direction in 5/5 versus 2,301/4,856 nonflat HK days since 2005 (2.4% simple chance). Just keeping the D−1 → D0 sign from D−1 to both endpoints gave 5/5 versus 3,411/4,856. Requiring each daily increment to agree gave 3/5 versus 1,721/4,856. USDHKD extended beyond D0 on both closes in only 1/5 versus 1,994/5,621. From the 24 December NY close it rose 6 pips by 28 December and fell 7 pips cumulatively by 29 December.
+- **Pre-event.** 1m HIBOR rose 117.7bp over the 21 sessions to 24 December. Above the 50-day mean, as then, it finished higher from D−1 through +2 in 1/3 versus 1,311/2,696 all days. Below it, 2/2 versus 1,112/2,631. The [two nearest of five](details/t12_tables.md#nearest-prior-cases) were the quarter-ends, the only two prior D0 declines. Calendar effects could explain the pattern.
+- **Other failures.** US fed funds stayed below the pre-failure rate through +2 after Bank of New York in 1985. After DBS and Citi’s October 2023 weekend outage, SORA reversed by +1 and USDSGD by +2. [All 13 comparisons](details/t12_tables.md#operational-comparisons) distinguish bank settlement failures from retail and system disruptions.
+- [All tenors, spreads and spot, including +5 background not caused by the event](details/t12_tables.md) · [Pre-event splits and bases](details/t12_stats.csv) · [Source gaps](details/t12.md#sources-wanted). Daily window history ends 26 November 2025. The final 268 scheduled sessions rely on partial news coverage. December overnight and 3m fixing gaps remain. No observed 1y forward history.
+
+![1m HIBOR from the prior fixing to the borrowing date and from that morning to the next two HK fixings](charts/t12.png)

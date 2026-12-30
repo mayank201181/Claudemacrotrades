@@ -1,0 +1,7 @@
+id,date,hkd_m,kind,cause,reversal_date,reversal_hkd_m,market_hkd_m,source,record
+H1,2018-09-28,20059,HKMA export,Quarter-end and National Day weekend. Calendar coincidence only.,2018-10-02,-20059,0,liquidity.csv,2018-09-28
+H2,2019-11-27,10919,HKMA export,"One day after Alibaba listing (ipo.csv). Share-sale connection possible, unproven.",2019-11-28,-10919,0,liquidity.csv,2019-11-27
+H3,2019-12-31,13400,HKMA export,Quarter-end and year-end. Calendar coincidence only.,2020-01-02,-13400,0,liquidity.csv,2019-12-31
+H4,2025-02-18,5500,HKMA export,"Unknown. CLS 20250219#343 reports amount, no specific trigger.",2025-02-19,-5500,0,liquidity.csv,2025-02-18
+H5,2026-11-12,7660,"Reported, rounded",Unknown. Thursday overnight inferred from Friday morning report.,,,,news.zip 2026-11-12#59,https://wallstreetcn.com/livenews/3199397
+H6,2026-12-28,35300,"Reported, rounded","Bank payment delay reported, system functioning. Monday overnight per Tuesday morning report.",,,,news.zip 2026-12-28#45,https://wallstreetcn.com/livenews/3222083

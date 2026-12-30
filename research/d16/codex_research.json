@@ -107,6 +107,24 @@
     "why_rejected": "Buying concentrated in the roll looked plausible from the change in index positions. Proxy buyers actually lagged peers by 0.46 percentage points at the median during the roll, versus a 0.03 point lag overall."
   },
   {
+    "topic": 7,
+    "headline": "When 10y began above its 50-session mean and payrolls came by session five, the 10y swap spread widened only once from the last December close to the fifth January close. Eight narrowed and two were flat.",
+    "n": 11,
+    "base_rate": "1/11 wider vs 56/125 comparable month openings. Median −1.85 bp vs 0 bp. SOFR alone gave 1/2 vs 16/37.",
+    "caveat": "THIN. Mixed LIBOR to 2021 and SOFR from 2022. The only rise was 0.03 bp. No verified January 2027 aggregate IG forecast. Final December state pending.",
+    "assets": [
+      "US 10y",
+      "US 30y",
+      "5s30s",
+      "10y USD swap spread",
+      "30y USD swap spread",
+      "US IG OAS",
+      "Moody’s Baa and Aaa spreads"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "A general January Treasury selloff was hard to see. From the last December close to the fifth bond session, 10y rose 16/29 vs 184/348 all months. By the tenth it rose 13/29 vs 186/348. The old swap pattern weakened under SOFR, with 10y spreads wider on 4/8 January five-session windows vs 45/93 all."
+  },
+  {
     "topic": 8,
     "headline": "The +7bp effective SOFR premium a calendar week before 31 December has no prior December match. All four qualifying non-December turns ended above +5bp. Reserves rose after all four, while Fed credit rose once.",
     "n": 4,
@@ -124,6 +142,25 @@
     ],
     "as_of": "2026-12-29",
     "why_rejected": "Higher reserve balances do not establish Fed easing. Treasury's account fell in all four cases, while Reserve Bank credit rose in just one."
+  },
+  {
+    "topic": 9,
+    "headline": "Korea cut 20/30/50y guidance to 30% ±5pp after 10s30s steepened 11.7bp in ten sessions. Japan flattened before all five long-share cuts, on just one announcement day, then on all five second days.",
+    "n": 5,
+    "base_rate": "Japan 30y less 10y fell on 12/16 ten-session run-ups, 6/17 announcement days and 9/16 second days. By the second close after the plan 3/5 cuts were flatter than at D−1 vs 8/16.",
+    "caveat": "THIN. Japan alone has matched historical share cuts. One cut increased absolute long supply. Korea released at 17:00 KST on 29 Dec, after the last eligible close. Its net cut is ₩18.1tn against the first 2026 plan vs ₩17.1tn in the latest release.",
+    "assets": [
+      "KTB",
+      "JGB",
+      "Bund",
+      "gilt",
+      "BTP",
+      "India G-Sec",
+      "Indonesia SBN",
+      "10s30s"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "Four of five Japanese share cuts ended January with a flatter curve vs 8/16 overall. The only D0 flattener, 26 Dec 2025, reversed by January-end."
   },
   {
     "topic": 10,
@@ -158,5 +195,25 @@
     ],
     "as_of": "2026-12-29",
     "why_rejected": "January 10y yields rose 14/22 times on auction day vs 149/264 overall. By the second subsequent close it was 11/22 vs 137/264, with a zero median move vs +0.10bp."
+  },
+  {
+    "topic": 12,
+    "headline": "Both following one-month HIBOR fixings moved beyond the borrowing morning’s fixing in its initial direction in five of five completed cases above HK$5bn. The 28 December fixing fell and the 29 December fixing fell another 5.61bp.",
+    "n": 5,
+    "base_rate": "2,301/4,856 nonflat Hong Kong fixing days from 2005. Both +1 and +2 are measured from D0 in the direction of the prior fixing to D0 move. Simple chance 2.4%.",
+    "caveat": "THIN. The 11:15 fixing preceded overnight use. Both past declines fell on quarter-ends. The HKMA export stops on 26 November 2025. Later draws come from press reports. The balance round trip corroborates the reported 28 December HK$35.3bn scale.",
+    "assets": [
+      "Overnight HIBOR",
+      "1m HIBOR",
+      "3m HIBOR",
+      "HIBOR minus SOFR",
+      "USDHKD",
+      "Fed funds",
+      "SORA",
+      "USDJPY",
+      "USDSGD"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "The apparent run of five shrank to three when each separate daily move had to match D0, versus 1,721/4,856 ordinary nonflat dates. USDHKD extended the D0 move on both later closes only 1/5 times versus 1,994/5,621."
   }
 ]

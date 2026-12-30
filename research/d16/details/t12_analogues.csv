@@ -1,0 +1,14 @@
+id,date,institution,rate,fx,case,kind,ref
+A1,1985-11-21,Bank of New York,FedFunds,USDJPY_noon,"Treasury clearance failure, USD22.6bn overnight discount loan",bank settlement,"Fed Dec 1985 Bluebook and Greenbook II, Desk briefing"
+A2,2016-12-08,BNY Mellon,FedFunds,USDJPY,"Payments technology incident, onset not resolved",report only,reuters f2290da2e41a7af429b660bba26ae17119b4d0721087b9b0fd83338302db7230
+A3,2018-08-30,Australia,AONIA,AUDUSD,Power failure affected RBA payments,system,reuters 821bd135cd5397060c85e0f4cadcee29652551dfdf603958d1c3670570a828af
+A4,2021-02-24,Fedwire,FedFunds,USDJPY,"US payment services interrupted, restored the same day",system,reuters 335776d7c5dd81826319b8b24300726150104c7e1505c9229667028a6f0a1e37
+A5,2021-08-10,ECB,ESTR,EURUSD,"ECB payments interruption, onset not resolved",report only,reuters 2a8ef2bb24a15ae6559b4f66158b0603368ff48b3d4c94a10ee1c7e8472c88ef
+A6,2021-09-30,Mizuho,JGB2,USDJPY,387 FX remittances delayed. JGB 2y substitutes for overnight.,bank settlement,CLS 20211001#22
+A7,2021-11-24,DBS,SORA,USDSGD,Two-day technology outage. Report date only.,report only,reuters 551305ecca00c67c69494aaf3cf35184644d3f1989be2bf2a010d585a28e7d28
+A8,2023-08-28,OCBC,SORA,USDSGD,Morning interruption to multiple banking services,access,CLS 20230828#207
+A9,2023-10-14,DBS and Citi,SORA,USDSGD,Data-centre cooling malfunction disrupted payments and ATMs on Saturday,retail payments,SG Hansard 2023-11-06 topic 014-002-095-115-004
+A10,2023-11-10,ICBC US,FedFunds,USDJPY,Manual settlement during ransomware incident. Report date only.,report only,reuters dd37174ad2b51d0ed63f2241d67b37f298c7108461dbd1677528ea3ddd502d31
+A11,2024-07-18,UK CHAPS,SONIA,GBPUSD,CHAPS restored after systems failure,system,bloomberg 4aa366643d2665fbea2d06d66ac2a443a97843ee950905792045df613d2bcc12
+A12,2026-07-06,ECB T2,ESTR,EURUSD,Payment system resumed after brief interruption,system,reuters 8065ec49c5fe39a03adf77b624ce47c610e97d20f6f7e26334315fe0af9c10b7
+A13,2026-12-28,Standard Chartered SG,SORA,USDSGD,"Online access problem, no identified wholesale delay",access,news.zip 2026-12-29#1000

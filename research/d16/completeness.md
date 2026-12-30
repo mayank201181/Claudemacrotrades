@@ -1,14 +1,14 @@
 # D16 • coverage by request
 
-**145 checks** · 98 done · 45 partial · 2 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
+**202 checks** · 121 done · 76 partial · 5 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
 
 | Topic | Requested item | Status | Evidence or reason |
 |---:|---|---|---|
 | 1 | Monthly roster, ordering and missing stretches | done | [203/203 reference months](details/t01_coverage.csv) Jan 2010–Nov 2026 checked before scoring. Private flash excluded, six surveyed private-first months removed. |
 | 1 | Forecast verification, NBS and private actual less own forecast | partial | [Pre-close calendar](details/t01_future.csv) confirms 49.5 and 51.1, competing NBS forecasts 49.3 and 49.4. [ForexFactoryScraper](details/t01_events.csv) lacks 33 early private forecasts. Survey medians and cutoffs unknown. |
 | 1 | Standardize by own past errors, hit rate by size, modal comparison | done | [Errors and SD](details/t01_events.csv) use prior 36 months, minimum 12. [Sign hits](details/t01_hit.csv) compare sample mode, local mode and all comparable pairs. |
-| 1 | New orders | partial | [116/136](details/t01_hit.csv) at level vs 50. Retrospective and issue-day sources distinguished. No component poll. |
-| 1 | New export orders | partial | [105/136](details/t01_hit.csv) from workbook and seven dated NBS table archives. Missing stretches in 2019–21 and 2023–24. No component poll. |
+| 1 | New orders | partial | [116/136 initial](details/t01_hit.csv), [127/136 after archive reconciliation](details/t01_components.md). Level vs 50. No component survey. Retrospective and issue-day sources distinguished. |
+| 1 | New export orders | partial | [105/136 initial](details/t01_hit.csv), [127/136 reconciled](details/t01_component_hits.csv). Nine months still missing, including Dec 2020–Mar 2021. No component survey. |
 | 1 | Weekend, pre-holiday and year-turn months | done | [Calendar splits](details/t01_hit.csv) use Shanghai sessions. [Seven turn pairs](details/t01.md#year-end-pairs) with dates, fixed-margin chance and [split returns](details/t01_turn.csv). |
 | 1 | Both releases, agreement and disagreement, +30, +60 and close, AUDUSD and USDCNH | partial | [Minute results](details/t01.md#intraday-reactions) use exact available marks. Missing minutes, closed venues and late CNH start are explicit. NBS overlaps flagged. |
 | 1 | Both releases, agreement and disagreement, +30, +60 and close, copper and HSCEI | partial | [CFD reactions](details/t01_reactions.csv) with H-shares only from Nov 2020. [Short direct Yahoo checks](details/t01_yahoo_check.csv) include cash HSCEI and HG futures. |
@@ -99,6 +99,24 @@
 | 6 | 22–29 Dec blanks and final dates | done | [Day-level checks](details/t06_audit.csv), weekly reports and LME closure in [notes](details/t06_notes.md). |
 | 6 | Seasonal mechanism | done | Linked schedules and change in tracked lots in notes. |
 | 6 | Chart | done | [Ten selected OI ranks and scenarios](charts/t06.png), with both clocks. |
+| 7 | January 1998–2027 and gaps before testing | done | [349 monthly starts and 29 Labor Day starts](details/t07_calendar.csv). Every Treasury session from 1997 checked against H.15. January 2027 pending. |
+| 7 | 10y Treasury, final December close to January sessions 5 and 10 | done | [All 29 observed years](details/t07_tables.md#january-by-year). Next endpoints 8 and 15 Jan 2027. |
+| 7 | 30y Treasury, same windows | partial | [Observed and proxy estimates](details/t07_tables.md#direction-and-size). Official 20y plus extrapolation factor for Jan 2003–06, also H.15 backfill and observed-only. |
+| 7 | 5s30s, same windows | partial | [30y less 5y](details/t07_paths.csv), including separate H.15 sensitivity for the suspended 30y period. |
+| 7 | 10y and 30y swap spreads, sessions 5 and 10 | partial | [26 January pairs each](details/t07_comparison.csv). Public 10y/30y swaps begin July 2000. LIBOR and SOFR also shown separately. Closing times differ. |
+| 7 | US investment-grade spreads, sessions 5 and 10 | partial | [Eight ICE IG OAS Januaries and 28 each for Moody’s Aaa and Baa less 10y](details/t07_tables.md#direction-and-size). No bridging the 2019–23 OAS gap or blank 31 Dec 2021 Moody’s marks. |
+| 7 | Other months and September after Labor Day | done | [Matched Treasury sessions 5 and 10](details/t07_tables.md#direction-and-size) and [exact dates](details/t07_calendar.csv). The two September clocks can overlap. |
+| 7 | First full January week heaviest for US IG supply | partial | [Dated wire evidence](details/t07_press.csv) includes $88bn week to date in January 2026. No consistent weekly primary tape to verify the general ranking. |
+| 7 | Record forecast years and public estimates separately | not done | [Archive search](details/t07.md#supply-search) found no eligible like-for-like pre-January forecast. All forecast labels unknown. Realised records excluded. |
+| 7 | January 2027 dated public forecasts | partial | [15 Dec outlook](details/t07.md#january-2027) expects a busy first fortnight. Only full-year dollar estimates found. No verified January aggregate. |
+| 7 | 10y above vs below 50-session mean | done | [Sign and joint cuts](details/t07_tables.md#payrolls-and-starting-trend) and [29 Dec provisional state](details/t07_current.csv). |
+| 7 | US jobs during the week | done | [Actual release dates](details/t07_calendar.csv). Both by fifth session and first fully open Monday–Friday. 8 Jan 2027 scheduled. |
+| 7 | Pre-state week, month, moving averages, volatility, 2y and CFTC | done | [Prior states](details/t07_pre.csv) and [S5/S10 cells](details/t07_state.csv). Rate-leg positioning proxies and limited legacy swap reports identified. |
+| 7 | Nearest five setups | partial | [Provisional 29 Dec Treasury matches and all legs](details/t07_nearest.csv). Current credit and swap marks incomplete. [Last observable same-market entries](details/t07_last_complete_peers.csv) separate. |
+| 7 | All-date hit and median bases | done | [Counts, flats, sizes and illustrative tails](details/t07_comparison.csv). Comparable all-month benchmarks within each filter. |
+| 7 | Year-end split and pending horizons | done | [Turn ledger](details/t07_turn.csv). Zero sessions to the turn, then the fifth and tenth bond closes. |
+| 7 | 22–29 Dec blanks and each end date | done | [All dates and endpoints](details/t07_audit.csv), [missing stretches](details/t07_gaps.csv). Current spread gaps remain unknown. |
+| 7 | Mechanism and chart | done | [BIS on issuer hedging](https://www.bis.org/publications/uneasy-calm-awaiting-lift-off) and [benchmark chart](charts/t07_swaps.png). |
 | 8 | Complete turn roster from April 2018 | done | [105 dates](details/t08_calendar.csv), 104 complete through November, December pending. Reconciled SOFR, Treasury bill and SIFMA clocks before matching. |
 | 8 | Verify 28 Dec SOFR less IORB | done | [4.22% vs 4.15%](details/t08_daily.csv), 28 Dec effective, published 29 Dec. 29 Dec fixing withheld. |
 | 8 | Last-day spread and peak by month, quarter, year | done | [D0 and final five](details/t08_turns.csv), separate December and quarter ex December plus pooled quarters. IOER before 29 Jul 2021. |
@@ -117,6 +135,27 @@
 | 8 | 22–29 Dec audit | done | [20+ series and publication checks](details/t08_audit.csv). Unavailable marks retained. |
 | 8 | Seasonal mechanism | done | [BIS reporting-date and collateral discussion](details/t08_notes.md). |
 | 8 | Chart | done | [December vs qualifying turns](charts/t08.png), D−10 to D0, +1, +2, recovery. |
+| 9 | Check 2010–26 roster before returns | done | [119 country-years](details/t09_grid.csv), [search and frozen hash](details/t09_notes.md#scope-and-source-trail). Missing programmes are explicit. |
+| 9 | Korea 29 Dec 2026 date, gross, net and long share | done | [Two ministry documents and reconciliation](details/t09_notes.md#what-the-two-korean-releases-actually-say). Prior-plan net comparator differs by ₩1tn. |
+| 9 | Korean historical announcements | partial | [Two dated plans](details/t09_korea.csv) and one earlier budget only. |
+| 9 | Japanese announcements | done | [17 initial MOF plans](details/t09_japan.csv) for FY2011–27 with FY2010 lag. Two delayed to January. |
+| 9 | Indian announcements | partial | [17 budget speeches](details/t09_india.csv). Eleven programme figures, incomplete interim coverage. |
+| 9 | Indonesian announcements | partial | [One annual proposal and eight contextual reports](details/t09_roster.csv). No verified 2027 announcement date. |
+| 9 | German announcements | partial | [Eight annual reports](details/t09_roster.csv) plus two component or uncertain records. |
+| 9 | Italian announcements | partial | [Two components](details/t09_roster.csv). No complete annual plan verified. |
+| 9 | UK announcements | partial | [Six annual reports](details/t09_roster.csv) plus four contextual dates. |
+| 9 | Net supply vs prior year | partial | [Original plans](details/t09_roster.csv) for Korea, Japan and parts of India. Japanese proxy excludes refunding bonds. |
+| 9 | Long-end share vs prior year | partial | [Matched definitions](details/t09_notes.md) for Japan and the latest Korea pair. Other annual denominators or tenor allocations missing. |
+| 9 | Net and long share vs survey consensus | not done | [Search notes](details/t09_notes.md#scope-and-source-trail). No identified survey median. Gross dealer estimates kept separate. |
+| 9 | 3y and 10y D0, +1 and +2 | partial | [39, 38, 38 annual marks per tenor](details/t09_windows.csv). Indonesia missing, India partial, Korean 2027 plan after close. |
+| 9 | 30y and 10s30s D0, +1 and +2 | partial | [36, 35, 35 annual marks each](details/t09_windows.csv). UK 30y starts in 2016. |
+| 9 | January background and turn legs | partial | [Tables](details/t09_tables.md) and [turn splits](details/t09_turns.csv). Current January endpoints unavailable, other missing marks excluded. |
+| 9 | Ten-session run-up, flattening on a share cut and persistence to January | partial | [All five matched Japanese cuts](details/t09_notes.md#japanese-plans) plus Korea run-up only. No other matched share cuts. |
+| 9 | C12 pre-event splits including local 2y | partial | [Split counts](details/t09_summary.csv). Local coverage varies. No matching CFTC leveraged-funds series identified. |
+| 9 | Five nearest prior states and outcomes | partial | [Domestic and pooled](details/t09_nearest.csv). One domestic Korean precedent. No annual anchor with prices for Italy or Indonesia. |
+| 9 | Matched ordinary bases | done | [Same country, tenor and window](details/t09_summary.csv) for every estimable split. |
+| 9 | Series ends, 22–29 Dec blanks and sources | done | [Audit](details/t09_audit.csv), [coverage](details/t09_coverage.csv), [receipts](details/t09_sources.csv). No bridging gaps. |
+| 9 | Chart | done | [Five share cuts](charts/t09.png) with dated legs. |
 | 10 | Every official share-buying notice and request since 2015 | partial | [51 records](details/t10_dates.csv), including 32 national statements. Issuer and local coverage incomplete, especially 2016–18. No inference from turnover or ownership changes. |
 | 10 | 2015 rescue, Huijin October 2023, February 2024, China Reform and Chengtong, April 2025 | done | [Actor, date, evidence and time quality](details/t10_dates.csv). Date-only reports use conservative anchors with separate same-day sensitivity. |
 | 10 | SASAC 29 December 2026 and timing | partial | [Two post-close reports](details/t10.md) show a conditional mechanism. No independent original full Q&A or unconditional amount. |
@@ -149,6 +188,24 @@
 | 11 | 22–29 Dec audit and latest state | partial | [Day-by-day grid](details/t11_audit.csv). FX through 29 Dec. Tokyo yields 28–29 Dec and all late-December futures missing. No carry across blanks. |
 | 11 | January mechanism | done | Story unknown. [Cover and tails](details/t11_notes.md) describe bidding conditions without identifying flows. |
 | 11 | Chart | done | [Every post-hike auction](charts/t11.png), D−1 to D0 and D−1 to D+2, both tenors and bases. |
+| 12 | Verify the December date, amount and record at HKMA | partial | [29 December reports](details/t12_reports.csv) support HK$35.3bn overnight on 28 December. [HKMA balance](details/t12_snapshot.csv) rose and reversed by HK$35.308bn. Direct gross loan and record unavailable. |
+| 12 | Every day above HK$5bn from 2005 | partial | [Four actual daily entries](details/t12_hk.csv) through 26 November 2025, two more by report. [268 scheduled days outside the daily file](details/t12_hk_coverage.csv). |
+| 12 | Cause for each draw | partial | [Case notes](details/t12.md) distinguish reported bank delay from calendar and IPO coincidences. No identified peg operation. Two unresolved. |
+| 12 | Pre-test roster, gaps and every selected date | done | [Monthly news audit](details/t12_wire_coverage.csv), event register hashes, [all 6 HK and 13 foreign cases](details/t12_tables.md). |
+| 12 | Overnight HIBOR D0, +1 and +2 | partial | [Five complete](details/t12_paths.csv), isolated 28 December fixing. [HKMA daily quote](details/t12_snapshot.csv) kept separate. |
+| 12 | One-month HIBOR D0, +1 and +2 | done | [Dated levels and changes](details/t12_tables.md). 1m through 29 December, latest +2 pending. |
+| 12 | Three-month HIBOR D0, +1 and +2 | partial | [Through 30 November](details/t12_histories.csv), five completed cases. December unavailable. |
+| 12 | HIBOR minus SOFR at D0, +1 and +2 | partial | [Known and matched SOFR dates](details/t12_sofr.csv) for all tenors, gaps for holidays, late fixings and as yet unpublished observations. |
+| 12 | USDHKD D0, +1 and +2 | done | [NY 17 dates and levels](details/t12_paths.csv). Latest +2 outside cutoff. |
+| 12 | USDHKD 1y forward points | not done | [Sources wanted](details/t12.md#sources-wanted). No dated observed outright or points series recovered. |
+| 12 | Five-session background and year split | partial | [Available markets](details/t12_tables.md) label +5 not caused by the event. [Both legs](details/t12_turn.csv) for 31 December crossings. Same missing series as above. |
+| 12 | Bank of New York 1985 and DBS 2023 | done | [Fed and Singapore parliamentary records](details/t12.md#other-payment-interruptions) distinguish wholesale clearing from retail outage. Timing caveats stated. |
+| 12 | Other failures, prices and persistence past one day | partial | [All 13 comparisons](details/t12_tables.md#operational-comparisons), including four report-date anchors. Unknown first-failure times and Japan 2y proxy. |
+| 12 | C12 pre-event state, n per split | partial | [Splits and controls](details/t12_stats.csv), [state fields](details/t12_paths.csv). Prior overnight and 3m marks missing in December. TFF only for covered currencies. |
+| 12 | Nearest five setups and subsequent changes | partial | [Five for 1m, its spreads and spot](details/t12_ranking.csv). No reliable 3m or overnight target. Fewer than five comparable foreign cases per market. |
+| 12 | Base rates, THIN dates and chance | done | [Eligible all-day direction and median, continuation variants, dates and binomial tails](details/t12_stats.csv). |
+| 12 | December 22–29 blanks and latest dates | done | [Daily audit](details/t12_audit.csv), [snapshot checks](details/t12_snapshot.csv), [series ends](details/t12_histories.csv). |
+| 12 | Chart | done | [Initial and subsequent 1m fixing changes](charts/t12.png). |
 
 ## Sources wanted
 
@@ -156,8 +213,11 @@
 - **US ISM** · Employment surveys before December 2013 and missing subsequent months, survey composition, exchange-verified clocks and longer direct cash DXY, ES and metal tapes. [Details](details/t02.md).
 - **Euro inflation** · Spain’s INE is outside the permitted hosts. Named historic polls, complete early core and country data, current Eurex and Euribor contracts, and matched intraday cash BTP and Bund yields. [Details](details/t03_notes.md#sources-wanted).
 - **US jobs** · Two-year cash ticks and longer cash DXY, ES and gold histories. Four early gold source archives returned 404. [Clocks and source limitations](details/t04_notes.md#sources-wanted).
-- **Commodities** · Issuer calendars, annual pre-2025 target and production files, ICE Europe and LME OI, full historical delivery curves and tracker capital. [Source gaps and expired Yahoo contracts](details/t06_notes.md#sources-wanted).
-- **JGBs** · MOF average prices and yields on nine early 30y sales, 28–29 Dec cash marks and continuous current OSE settlements. [Specific sources](details/t11_notes.md).
 - **Credit and volatility** · FRED and ALFRED returned 503, Cboe 403. Point-in-time HY vintages, missing spread and VVIX closes and early cross histories remain open. [Alternatives and gaps](details/t05.md#sources-wanted).
-- **China equity purchases** · Complete timestamped agency, issuer and local disclosures, particularly 2015–18. Dated mainland bond fix times and a matched SOE portfolio. [Gaps](details/t10.md#sources-wanted).
+- **Commodities** · Issuer calendars, annual pre-2025 target and production files, ICE Europe and LME OI, full historical delivery curves and tracker capital. [Source gaps and expired Yahoo contracts](details/t06_notes.md#sources-wanted).
+- **January corporate issuance** · Comparable pre-January US IG syndicate estimates and weekly primary prints, full OAS vintages and early swap marks. SIFMA and BLS returned 403, direct FRED 503. [Forecast search](details/t07.md#sources-wanted).
 - **Dollar funding** · Daily 1m and 3m JPY and EUR cross-currency basis, facility-specific repo totals, current 17:00 New York euro quotes. NY Fed and Fiscal Data original hosts excluded. [Evidence and publication clocks](details/t08_notes.md#sources-wanted).
+- **Sovereign plans** · Dated historical funding remits, original timestamps and surveys, especially Korea, Italy, Indonesia, India, Germany and the UK. BoE ZIP downloads returned 403. [Other gaps](details/t09_notes.md#sources-wanted).
+- **China equity purchases** · Complete timestamped agency, issuer and local disclosures, particularly 2015–18. Dated mainland bond fix times and a matched SOE portfolio. [Gaps](details/t10.md#sources-wanted).
+- **JGBs** · MOF average prices and yields on nine early 30y sales, 28–29 Dec cash marks and continuous current OSE settlements. [Specific sources](details/t11_notes.md).
+- **Hong Kong** · Direct HKMA gross drawings after 26 Nov 2025 and the incident statement, current HKAB overnight and three-month fixings, and observed USDHKD one-year forward points. [Search and missing cases](details/t12.md#sources-wanted).

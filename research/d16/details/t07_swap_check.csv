@@ -1,0 +1,5 @@
+comparison,tenor,first,last,n,mean_abs_bp,p95_abs_bp
+LIBOR,10,2010-01-04,2016-10-28,1707,2.285,6.544
+"OIS · DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)",10,2024-10-15,2026-09-03,458,0.6977,1.745
+LIBOR,30,2010-01-04,2016-10-28,1707,2.363,6.587
+"OIS · DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)",30,2024-10-15,2026-09-03,455,0.7204,1.998

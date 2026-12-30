@@ -1,0 +1,193 @@
+asset,date,value,status
+ON,2026-12-22,,blank
+ON,2026-12-23,,blank
+ON,2026-12-24,,blank
+ON,2026-12-25,,closed
+ON,2026-12-26,,closed
+ON,2026-12-27,,closed
+ON,2026-12-28,4.4257100,observed
+ON,2026-12-29,,blank
+1M,2026-12-22,4.2079800,observed
+1M,2026-12-23,4.1523200,observed
+1M,2026-12-24,4.0562500,observed
+1M,2026-12-25,,closed
+1M,2026-12-26,,closed
+1M,2026-12-27,,closed
+1M,2026-12-28,4.0300000,observed
+1M,2026-12-29,3.9739300,observed
+3M,2026-12-22,,blank
+3M,2026-12-23,,blank
+3M,2026-12-24,,blank
+3M,2026-12-25,,closed
+3M,2026-12-26,,closed
+3M,2026-12-27,,closed
+3M,2026-12-28,,blank
+3M,2026-12-29,,blank
+ON minus known SOFR,2026-12-22,,blank
+ON minus known SOFR,2026-12-23,,blank
+ON minus known SOFR,2026-12-24,,blank
+ON minus known SOFR,2026-12-25,,closed
+ON minus known SOFR,2026-12-26,,closed
+ON minus known SOFR,2026-12-27,,closed
+ON minus known SOFR,2026-12-28,0.2357100,observed
+ON minus known SOFR,2026-12-29,,blank
+ON minus effective SOFR,2026-12-22,,blank
+ON minus effective SOFR,2026-12-23,,blank
+ON minus effective SOFR,2026-12-24,,blank
+ON minus effective SOFR,2026-12-25,,closed
+ON minus effective SOFR,2026-12-26,,closed
+ON minus effective SOFR,2026-12-27,,closed
+ON minus effective SOFR,2026-12-28,0.2057100,observed
+ON minus effective SOFR,2026-12-29,,blank
+1M minus known SOFR,2026-12-22,0.0279800,observed
+1M minus known SOFR,2026-12-23,-0.0176800,observed
+1M minus known SOFR,2026-12-24,-0.1137500,observed
+1M minus known SOFR,2026-12-25,,closed
+1M minus known SOFR,2026-12-26,,closed
+1M minus known SOFR,2026-12-27,,closed
+1M minus known SOFR,2026-12-28,-0.1600000,observed
+1M minus known SOFR,2026-12-29,-0.2460700,observed
+1M minus effective SOFR,2026-12-22,0.0379800,observed
+1M minus effective SOFR,2026-12-23,-0.0376800,observed
+1M minus effective SOFR,2026-12-24,-0.1637500,observed
+1M minus effective SOFR,2026-12-25,,closed
+1M minus effective SOFR,2026-12-26,,closed
+1M minus effective SOFR,2026-12-27,,closed
+1M minus effective SOFR,2026-12-28,-0.1900000,observed
+1M minus effective SOFR,2026-12-29,,blank
+3M minus known SOFR,2026-12-22,,blank
+3M minus known SOFR,2026-12-23,,blank
+3M minus known SOFR,2026-12-24,,blank
+3M minus known SOFR,2026-12-25,,closed
+3M minus known SOFR,2026-12-26,,closed
+3M minus known SOFR,2026-12-27,,closed
+3M minus known SOFR,2026-12-28,,blank
+3M minus known SOFR,2026-12-29,,blank
+3M minus effective SOFR,2026-12-22,,blank
+3M minus effective SOFR,2026-12-23,,blank
+3M minus effective SOFR,2026-12-24,,blank
+3M minus effective SOFR,2026-12-25,,closed
+3M minus effective SOFR,2026-12-26,,closed
+3M minus effective SOFR,2026-12-27,,closed
+3M minus effective SOFR,2026-12-28,,blank
+3M minus effective SOFR,2026-12-29,,blank
+USDHKD,2026-12-22,7.8337998,observed
+USDHKD,2026-12-23,7.8347001,observed
+USDHKD,2026-12-24,7.8376002,observed
+USDHKD,2026-12-25,,closed
+USDHKD,2026-12-26,,closed
+USDHKD,2026-12-27,,closed
+USDHKD,2026-12-28,7.8382001,observed
+USDHKD,2026-12-29,7.8369002,observed
+USDJPY,2026-12-22,161.6549988,observed
+USDJPY,2026-12-23,161.7940063,observed
+USDJPY,2026-12-24,161.9539948,observed
+USDJPY,2026-12-25,,closed
+USDJPY,2026-12-26,,closed
+USDJPY,2026-12-27,,closed
+USDJPY,2026-12-28,162.6900024,observed
+USDJPY,2026-12-29,162.7480011,observed
+AUDUSD,2026-12-22,0.6505758,observed
+AUDUSD,2026-12-23,0.6507875,observed
+AUDUSD,2026-12-24,0.6518480,observed
+AUDUSD,2026-12-25,,closed
+AUDUSD,2026-12-26,,closed
+AUDUSD,2026-12-27,,closed
+AUDUSD,2026-12-28,0.6513385,observed
+AUDUSD,2026-12-29,0.6496460,observed
+EURUSD,2026-12-22,1.0703200,observed
+EURUSD,2026-12-23,1.0680338,observed
+EURUSD,2026-12-24,1.0705492,observed
+EURUSD,2026-12-25,,closed
+EURUSD,2026-12-26,,closed
+EURUSD,2026-12-27,,closed
+EURUSD,2026-12-28,1.0671220,observed
+EURUSD,2026-12-29,1.0626993,observed
+USDSGD,2026-12-22,1.3007700,observed
+USDSGD,2026-12-23,1.3006099,observed
+USDSGD,2026-12-24,1.2984999,observed
+USDSGD,2026-12-25,,closed
+USDSGD,2026-12-26,,closed
+USDSGD,2026-12-27,,closed
+USDSGD,2026-12-28,1.2998600,observed
+USDSGD,2026-12-29,1.3008500,observed
+GBPUSD,2026-12-22,1.2795087,observed
+GBPUSD,2026-12-23,1.2753638,observed
+GBPUSD,2026-12-24,1.2791650,observed
+GBPUSD,2026-12-25,,closed
+GBPUSD,2026-12-26,,closed
+GBPUSD,2026-12-27,,closed
+GBPUSD,2026-12-28,1.2773349,observed
+GBPUSD,2026-12-29,1.2730745,observed
+USDJPY_noon,2026-12-22,161.6400000,observed
+USDJPY_noon,2026-12-23,161.8900000,observed
+USDJPY_noon,2026-12-24,161.8300000,observed
+USDJPY_noon,2026-12-25,,closed
+USDJPY_noon,2026-12-26,,closed
+USDJPY_noon,2026-12-27,,closed
+USDJPY_noon,2026-12-28,,blank
+USDJPY_noon,2026-12-29,,blank
+FedFunds,2026-12-22,4.1400000,observed
+FedFunds,2026-12-23,4.1400000,observed
+FedFunds,2026-12-24,4.1400000,observed
+FedFunds,2026-12-25,,closed
+FedFunds,2026-12-26,,closed
+FedFunds,2026-12-27,,closed
+FedFunds,2026-12-28,,blank
+FedFunds,2026-12-29,,blank
+SORA,2026-12-22,1.6481000,observed
+SORA,2026-12-23,1.7994000,observed
+SORA,2026-12-24,2.2954000,observed
+SORA,2026-12-25,,closed
+SORA,2026-12-26,,closed
+SORA,2026-12-27,,closed
+SORA,2026-12-28,1.9660000,observed
+SORA,2026-12-29,,blank
+ESTR,2026-12-22,2.4460000,observed
+ESTR,2026-12-23,2.6970000,observed
+ESTR,2026-12-24,2.7070000,observed
+ESTR,2026-12-25,,closed
+ESTR,2026-12-26,,closed
+ESTR,2026-12-27,,closed
+ESTR,2026-12-28,2.7050000,observed
+ESTR,2026-12-29,,blank
+SONIA,2026-12-22,3.9848000,observed
+SONIA,2026-12-23,3.9855000,observed
+SONIA,2026-12-24,3.9844000,observed
+SONIA,2026-12-25,,closed
+SONIA,2026-12-26,,closed
+SONIA,2026-12-27,,closed
+SONIA,2026-12-28,,closed
+SONIA,2026-12-29,,blank
+AONIA,2026-12-22,4.8500000,observed
+AONIA,2026-12-23,4.8500000,observed
+AONIA,2026-12-24,4.8500000,observed
+AONIA,2026-12-25,,closed
+AONIA,2026-12-26,,closed
+AONIA,2026-12-27,,closed
+AONIA,2026-12-28,,closed
+AONIA,2026-12-29,4.8500000,observed
+JGB2,2026-12-22,1.8720000,observed
+JGB2,2026-12-23,1.8830000,observed
+JGB2,2026-12-24,1.8920000,observed
+JGB2,2026-12-25,1.8920000,observed
+JGB2,2026-12-26,,closed
+JGB2,2026-12-27,,closed
+JGB2,2026-12-28,,blank
+JGB2,2026-12-29,,blank
+HKD window HK$m,2026-12-22,,unavailable
+HKD window HK$m,2026-12-23,,unavailable
+HKD window HK$m,2026-12-24,,unavailable
+HKD window HK$m,2026-12-25,,HK closed
+HKD window HK$m,2026-12-26,,HK closed
+HKD window HK$m,2026-12-27,,HK closed
+HKD window HK$m,2026-12-28,35300.0000000,reported
+HKD window HK$m,2026-12-29,,unavailable
+USDHKD 1y forward points,2026-12-22,,unavailable
+USDHKD 1y forward points,2026-12-23,,unavailable
+USDHKD 1y forward points,2026-12-24,,unavailable
+USDHKD 1y forward points,2026-12-25,,HK closed
+USDHKD 1y forward points,2026-12-26,,HK closed
+USDHKD 1y forward points,2026-12-27,,HK closed
+USDHKD 1y forward points,2026-12-28,,unavailable
+USDHKD 1y forward points,2026-12-29,,unavailable
