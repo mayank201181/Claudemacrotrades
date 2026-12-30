@@ -200,6 +200,8 @@ export function sizeBad(b: ReturnType<typeof book>, size: number): string {
 
 // ---------- prices ----------
 export const round = (v: number, dp: number) => Number(v.toFixed(dp));
+// A level as it is stored: the market's decimals, or eight figures for a ratio, which can be 85 or 0.00006.
+const fix = (v: number, m: Market) => (m.legs && !m.curve ? Number(v.toPrecision(8)) : round(v, m.dp));
 // Yahoo's answer as bars. Hourly: bad ticks cut, liveness marked, and the closing snapshot (a last row stamped off the market's own hours) left out.
 // deno-lint-ignore no-explicit-any
 export function bars(j: any, symbol: string, daily: boolean): Bar[] {
@@ -256,9 +258,9 @@ export const firstHour = (h: Bar[], from: number, sym: string, now: number) => h
 // The last instant of an idea: 17:00 New York in winter on its last day (22:00 UTC).
 export const endOf = (until: string) => Date.parse(until + 'T22:00:00Z');
 
-export function levels(i: Idea, entry: number, atr: number, dp: number): { stop: number; target: number; rr: number } | string {
+export function levels(i: Idea, entry: number, atr: number, m: Market): { stop: number; target: number; rr: number } | string {
   const dir = i.side === 'long' ? 1 : -1;
-  const stop = round(num(i.stop!.atr) ? entry - dir * i.stop!.atr! * atr : i.stop!.level!, dp), target = round(num(i.target!.atr) ? entry + dir * i.target!.atr! * atr : i.target!.level!, dp);
+  const stop = fix(num(i.stop!.atr) ? entry - dir * i.stop!.atr! * atr : i.stop!.level!, m), target = fix(num(i.target!.atr) ? entry + dir * i.target!.atr! * atr : i.target!.level!, m);
   if (!(dir * (entry - stop) > 0)) return 'the price was already past the stop at the entry hour';
   if (!(dir * (target - entry) > 0)) return 'the price was already past the target at the entry hour';
   return { stop, target, rr: Math.abs(target - entry) / Math.abs(entry - stop) };
@@ -277,7 +279,7 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
     last = { px: b.c, at: b.ts + HOUR };
     const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
     if (L && t.dir * (b.c - L.stop) <= 0) return { exit: { ...last, why: 'stop' }, last };
-    if (L && t.dir * ((t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
+    if (L && t.dir * ((sym.includes('/') ? b.c : t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
     if (t.ask != null && b.ts >= t.ask) return { exit: { ...last, why: 'model' }, last };
   }
   // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.
@@ -319,7 +321,7 @@ export function advance(row: Row, m: Market, p: Prices, now: number): Row | stri
       Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(atr ? { atr } : {}) });
     } else {
       if (atr == null) return 'fewer than 21 daily sessions for the ATR';
-      const L = levels(i, b.c, atr, m.dp);
+      const L = levels(i, b.c, atr, m);
       if (typeof L === 'string') return gone(L);
       const loss = lossOf(m, Math.abs(b.c - L.stop) / atr), ev = EVof(L.rr, i.odds!, loss);
       if (!i.hedge && !(ev > 0)) return gone(`at the entry price the odds no longer pay: EV ${ev.toFixed(2)}R`);
@@ -361,7 +363,7 @@ export function change(row: Row, m: Market, c: Change, now: number): { s: State;
   if (i.option) return 'an option has no stop or target; close it instead';
   if (row.status !== 'open') return 'it is not entered yet; close it and post it again with new levels';
   if (!num(c.level) || (!m.curve && c.level <= 0)) return 'level is a price';
-  const L = s.lv!.at(-1)!, lv = round(c.level, m.dp);
+  const L = s.lv!.at(-1)!, lv = fix(c.level, m);
   if (c.do === 'stop' && dir * (lv - L.stop) <= 0) return 'a stop may only be tightened';
   if (c.do === 'stop' && dir * (s.last! - lv) <= 0) return 'the price is already past that stop; use close';
   if (c.do === 'target' && dir * (lv - s.last!) <= 0) return 'the price is already past that target; use close';

@@ -150,6 +150,9 @@ test('two legs: a curve in basis points at equal DV01, a ratio, only common hour
   r = run([bar(1, -3, -3), bar(2, .2, -3)]); assert.equal(r.s.exit_why, 'stop'); near(r.s.r!, -1.6);
   assert.equal(typeof change(run([bar(1, -3, -3)]), C, { n: 1, do: 'stop', level: -2, why: 'x' }, T0 + 60 * HOUR), 'object');
   assert.ok(sessions(flat, [], C.sym, T0).every((x) => new Date(x.ts).getUTCDay() % 6), 'no weekend sessions');
+  const lag = run([bar(1, -3, -3)]), late: Row = { ...lag, s: { ...lag.s, lv: [...lag.s.lv!, { at: T0 + 3 * HOUR, stop: -1, target: -5 }] } };
+  assert.equal((advance(late, C, { h: [...flat, bar(1, -3, -3), bar(2, -6, -3), bar(3, -4, -6)], d: [] }, T0 + 50 * HOUR) as Row).status, 'open', 'an earlier close is no hit of a target set later');
+  const tiny = market('EURUSD/USDIDR')!, q = flat.map((x) => ({ ...x, o: 6.25e-5 + x.o * 1e-7, h: 6.25e-5 + x.h * 1e-7, l: 6.25e-5 + x.l * 1e-7, c: 6.25e-5 + x.c * 1e-7 })), e = advance(row(idea({ market: tiny.code, stop: { atr: 1 }, target: { atr: 2 } })), tiny, { h: [...q, { ...bar(1, 1, 1), o: 6.25e-5, h: 6.25e-5, l: 6.25e-5, c: 6.25e-5 }], d: [] }, T0 + 50 * HOUR) as Row; near(e.s.rr!, 2, 1e-3);
   const summer = sessions([20, 21, 22].map((x) => ({ ts: Date.parse(`2026-07-01T${x}:00:00Z`), o: 1, h: 1, l: 1, c: x, live: true })), [], 'EURUSD=X/GBPUSD=X', T0); assert.deepEqual(summer.map((x) => [x.sd, x.c]), [['2026-07-01', 20], ['2026-07-02', 22]], '17:00 New York in summer too');
   const d: Bar[] = Array.from({ length: 900 }, (_, i) => { const c = 3 + Math.sin(i / 9); return { ts: T0 - (900 - i) * DAY, o: c, h: c, l: c, c }; }), n = baseRate(d, 'long', 1, 1, 20, P)!; near(n.all.target + n.all.stop + n.all.time, 1); assert.equal(baseRate(d, 'long', .3, 1, 20, P), null);
 });

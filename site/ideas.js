@@ -17,7 +17,7 @@
   const when = (t) => `${day(t)}, ${sgt(t).slice(11, 16)}`;
   const px = (x, v) => { // a ratio has no fixed number of decimals: five figures that count
     if (v == null || !Number.isFinite(v)) return '';
-    const dp = x.body.kind === 'ratio' ? Math.min(6, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v) || 1)))) : x.body.dp ?? 2;
+    const dp = x.body.kind === 'ratio' ? Math.min(10, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v) || 1)))) : x.body.dp ?? 2;
     return `${v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}${x.body.kind === 'curve' ? ' bp' : ''}`;
   };
   const R = (v) => (v == null || !Number.isFinite(v) ? '' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(Math.abs(v) < 9.95 ? 1 : 0)}R`);
