@@ -1,0 +1,66 @@
+{
+  "original_commit": "e49a1b8",
+  "precision_commit": "3e4f97d",
+  "tests": 4434,
+  "unchanged_date_sets": 4434,
+  "unchanged_files": [
+    "market_z.csv.gz",
+    "roll_dates.csv",
+    "markets.csv",
+    "fx_shift.csv",
+    "market_receipts.csv",
+    "fx_receipts.csv",
+    "auction_receipts.csv",
+    "energy_receipts.csv"
+  ],
+  "p_changed": 989,
+  "before_min_q": 0.738630685,
+  "after_min_q": 0.738630685,
+  "before_grade_counts": {
+    "C": 2505,
+    "D": 1513,
+    "B": 416
+  },
+  "after_grade_counts": {
+    "C": 2510,
+    "D": 1508,
+    "B": 416
+  },
+  "grade_changes": [
+    {
+      "test": "curve.JP_2s10s.1d_bear_steepening.curve.20",
+      "before": "D",
+      "after": "C",
+      "old_late_gross_edge": -2.93098879e-14,
+      "new_late_gross_edge": -0.0
+    },
+    {
+      "test": "curve.JP_2s10s.5d_bear_flattening.curve.5",
+      "before": "D",
+      "after": "C",
+      "old_late_gross_edge": -1.42108547e-14,
+      "new_late_gross_edge": -0.0
+    },
+    {
+      "test": "curve.JP_2s10s.1y_high.curve.20",
+      "before": "D",
+      "after": "C",
+      "old_late_gross_edge": -2.93098879e-14,
+      "new_late_gross_edge": -0.0
+    },
+    {
+      "test": "curve.AU_2s5s.5y_low.curve.5",
+      "before": "D",
+      "after": "C",
+      "old_late_gross_edge": -2.84217094e-14,
+      "new_late_gross_edge": 0.0
+    },
+    {
+      "test": "curve.all_2s5s10s.20d_widening.curve.5",
+      "before": "D",
+      "after": "C",
+      "old_late_gross_edge": -1.50990331e-14,
+      "new_late_gross_edge": 0.0
+    }
+  ]
+}

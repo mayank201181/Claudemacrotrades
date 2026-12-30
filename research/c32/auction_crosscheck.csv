@@ -1,0 +1,9 @@
+market,timezone,clock_mode,ff_n,first,last,same_date,within_rounding,one_tranche
+US10,America/New_York,13:01,233,2007-02-07,2026-11-10,232,232,0
+US30,America/New_York,13:01,221,2007-02-08,2026-11-12,221,221,0
+UK10,Europe/London,10:02,199,2007-02-22,2026-11-03,197,197,0
+UK30,Europe/London,10:34,98,2009-01-07,2026-11-10,96,96,0
+DE10,Europe/Berlin,11:34,253,2007-01-03,2026-11-25,244,244,0
+DE30,Europe/Berlin,11:34,140,2007-01-24,2026-11-11,137,116,21
+JP10,Asia/Tokyo,12:45,240,2007-01-10,2026-12-03,239,238,0
+JP30,Asia/Tokyo,12:35,205,2007-01-18,2026-11-10,205,204,0
