@@ -191,6 +191,8 @@ def test_daily_publication_audit_and_digests(tmp_path, monkeypatch):
     monkeypatch.setattr(daily,'datetime',Clock)
     out=tmp_path/'out'
     daily.run(tmp_path,None,None,out,str(CUT),1,offline=True)
+    assert (out/'maps.json').is_file() and (out/'maps5.json').is_file()
+    audit.audit(out)  # Recheck the installed tree including both optional maps.
     data=json.loads((out/'vol.json').read_bytes())
     brief=json.loads((out/'brief.json').read_bytes())
     ready,missing=data['universe']

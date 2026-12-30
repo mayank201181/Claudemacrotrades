@@ -150,7 +150,10 @@ def curve_issue(book, s, t, stamp):
     tenors = {}
     for term in MATURITY:
         series = book.get((s, term), {})
-        d = max((day for day in series if day <= stamp), default=None)
+        # A resting leg is valid within today's tuple. Earlier candidate
+        # dates from unrelated pairs must not make an old neighbour newer.
+        d = stamp if stamp in series else max(
+            (day for day, r in series.items() if day < stamp and r.get('last', day) == day), default=None)
         tenors[str(term)] = {'current': dict(iv_date=d, iv=float(series[d]['iv']) if d else None,
                                              iv_source=dtcc.SOURCE)}
     return quality.problem({'tenors': tenors}, t)

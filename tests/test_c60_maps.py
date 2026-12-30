@@ -12,6 +12,7 @@ import pytest
 from vol import daily, dtcc, engine, maps, maps_audit
 
 D1, D2, D3 = '2026-12-22', '2026-12-23', '2026-12-24'
+FRI, MON, TUE = '2026-12-18', '2026-12-21', '2026-12-29'
 AS_OF = '2026-12-28'
 BUILD = 'a' * 20
 
@@ -235,3 +236,139 @@ def test_iv_newer_than_spot_uses_last_complete_tuple(tmp_path):
     row, = panel(tmp_path).view('gamma',(5,),book,{},False)['1Y']['rows']
     assert row['date'] == D3 and row['age'] == 4
     assert row['x']['value'] == 9 and row['x']['n'] == 1 and row['flags']
+
+
+def smoothed(rows):
+    return maps.five_session_book(maps.books(rows, TUE, '2026-12-30'))
+
+
+def test_fx_sessions_edges_three_quotes_no_pools_late_or_closed_days():
+    assert maps.fx_window(AS_OF) == (MON, D1, D2, D3, AS_OF)
+    assert maps.fx_window('2027-01-04') == (AS_OF, TUE, '2026-12-30', '2026-12-31', '2027-01-04')
+    rows = [mark(FRI, 21, 100), mark(D1, 21, 90, available_date=D3), mark(D2, 21, 8),
+            mark(D3, 21, 70, pool_sessions=3), mark('2026-12-25', 21, 60),
+            mark('2026-12-26', 21, 50), mark(AS_OF, 21, 9, n=3, n_forward=2)]
+    key = 'EURUSD', 21
+    assert AS_OF not in smoothed(rows)[key]  # two quotes, Friday is one session too old
+    rows.append(mark(MON, 21, 11, n=20))
+    result = smoothed(rows)[key]
+    assert maps.leg_input(*key, result[AS_OF]) == dict(
+        symbol='EURUSD', tenor='1M', iv=9, days=3, first=MON, last=AS_OF, last_iv=9,
+        prints=29, n=3, forward=2, pool=1)
+    assert '2026-12-25' not in result and '2026-12-26' not in result
+
+
+def test_median_outlier_even_window_and_no_lookahead():
+    rows = [mark(d, 21, v) for d, v in zip([MON, D1, D2, D3, AS_OF, TUE], [7, 8, 199, 9, 9, 12])]
+    key = 'EURUSD', 21
+    before = smoothed(rows)[key]
+    assert [before[d]['iv'] for d in [D2, D3, AS_OF, TUE]] == [8, 8.5, 9, 9]
+    rows[2]['iv'] = 9
+    assert smoothed(rows)[key][AS_OF]['iv'] == 9
+    for i in range(1, len(rows)):
+        altered = deepcopy(rows)
+        altered[i]['iv'] = 300
+        assert {d: r for d, r in smoothed(altered)[key].items() if d < rows[i]['date']} == smoothed(rows[:i])[key]
+
+
+def test_two_leg_windows_require_one_fresh_leg_and_prior_medians(tmp_path):
+    rows = [mark(d, 126, v) for d, v in [(FRI, 6), (MON, 8), (D2, 10), (AS_OF, 12)]]
+    rows += [mark(d, 63, v) for d, v in [(D1, 7), (D2, 8), (D3, 11)]]
+    rows += [mark(TUE, 21, 9)]  # an unrelated tenor cannot advance this tuple
+    p = panel(tmp_path)
+    b = smoothed(rows)
+    r, = p.view('vega', (126, 63), b, {}, False)['1Y']['rows']
+    assert r['date'] == AS_OF and r['x'] == dict(value=10, p=100, n=1, first=D3)
+    assert r['y']['value'] == 1.25
+    assert [(i['days'], i['first'], i['last'], i['last_iv']) for i in r['inputs']] == [
+        (3, MON, AS_OF, 12), (3, D1, D3, 11)]
+    # The 3M alone cannot roll to Monday even though it still has three quotes.
+    write(tmp_path, 'EURUSD', frame(100+np.sin(np.arange(300))))
+    with pytest.raises(maps.Unavailable, match='common IV date'):
+        p.series('spread', 'EURUSD', (63,), b, required=AS_OF)
+    rows.extend([mark(D1, 126, 9), mark(D3, 126, 11)])
+    with pytest.raises(maps.Unavailable, match='common IV date'):
+        p.series('vega', 'EURUSD', (126, 63), smoothed(rows), required=TUE)
+
+
+def test_forward_and_mixed_medians_rank_separately(tmp_path):
+    quotes, tape = {}, {}
+    for d, fwd, spot in zip([FRI, MON, D1, D2, D3, AS_OF], [8, 10, 9, 10, 80, 2], [6, 7, 9, 6, 7, 2]):
+        tape[d] = [[v, days, 0, flag] for days in (90, 180)
+                   for v, flag in [(fwd, 1)]*3 + [(spot, 0)]*4]
+        group = {('USDJPY', t): [v for v in tape[d] if dtcc.BY_DTE[v[1]] == t] for t in (63, 126)}
+        for r in dtcc.quote_rows(d, {d: group}):
+            quotes['USDJPY', r['tenor'], d] = r
+    mix = SimpleNamespace(quotes=quotes, partial={AS_OF}, day=lambda d: ({'USDJPY': tape[d]}, []))
+    doc = maps.build(tmp_path, meta('USDJPY'), list(quotes.values()), AS_OF, TUE, BUILD, mix=mix, five_day=True)
+    r, = doc['maps']['vega']['6M']['1Y']['rows']
+    assert r['date'] == D3 and r['basis'] == 'forward'
+    assert r['x'] == dict(value=10, p=100, n=2, first=D1)
+    assert r['comparison']['x'] == dict(value=7, p=75, n=2, first=D1)
+    assert r['inputs'][0]['prints'] == 15 and r['inputs'][0]['last_iv'] == 80
+
+
+def test_five_day_file_audit_and_independent_failures(tmp_path, monkeypatch):
+    stage = tmp_path/'out'
+    index = dict(build_id=BUILD, as_of=AS_OF, universe=meta('EURUSD'))
+    engine.dump(stage/'vol.json', index)
+    rows = [mark(d, t, 10) for d in [MON, D1, D2, D3, AS_OF] for t in (63, 126)]
+    args = stage, tmp_path, index['universe'], rows, TUE, None
+    daily.optional_maps(*args)
+    core, one, five = [stage/name for name in ('vol.json', 'maps.json', 'maps5.json')]
+    original = {path: path.read_bytes() for path in (core, one, five)}
+    doc = maps_audit.report(five, index)
+    for bad in [dict(days=2), dict(days=6), dict(first=FRI), dict(last=TUE), dict(prints=17),
+                dict(last_iv=0), dict(pool=3), dict(tape=[1])]:
+        forged = deepcopy(doc)
+        forged['maps']['vega']['6M']['1Y']['rows'][0]['inputs'][0].update(bad)
+        engine.dump(five, forged)
+        with pytest.raises(ValueError):
+            maps_audit.report(five, index)
+    for leg in doc['maps']['vega']['6M']['1Y']['rows'][0]['inputs']:
+        leg.update(days=4, last=D3)
+    engine.dump(five, doc)
+    with pytest.raises(ValueError, match='no fresh'):
+        maps_audit.report(five, index)
+    build = maps.build
+    for fail, good in [(five, one), (one, five)]:
+        def broken(*args, **kwargs):
+            if kwargs['five_day'] == (fail == five):
+                raise ValueError('synthetic failure')
+            return build(*args, **kwargs)
+        monkeypatch.setattr(maps, 'build', broken)
+        daily.optional_maps(*args)
+        assert not fail.exists() and good.read_bytes() == original[good]
+        assert core.read_bytes() == original[core]
+
+
+def test_five_day_iv_keeps_daily_range_rv_and_correlation_through_stamp(tmp_path):
+    symbols = ['EURUSD', 'USDJPY', 'EURJPY']
+    rows = []
+    for i, s in enumerate(symbols):
+        closes = 100 + np.sin(np.arange(300)+i)
+        closes[-1] += 10  # large final move must be fully present in the realised windows
+        write(tmp_path, s, frame(closes))
+        for d in [FRI, MON, D1, D2, D3]:
+            rows.extend(mark(d, t, 20 if d == D3 else 10, s) for t in (21, 63))
+    args = tmp_path, meta(*symbols), rows, AS_OF, AS_OF, BUILD
+    daily_maps = maps.build(*args)['maps']
+    five = maps.build(*args, five_day=True)['maps']
+    for kind, term, field in [('gamma', '1M', 'range'), ('spread', '3M', 'rv'),
+                              ('correlation', '3M', 'realised')]:
+        def cross(report):
+            return next(r for r in report[kind][term]['1Y']['rows'] if r['pair'] == 'EURJPY')
+        old, new = cross(daily_maps), cross(five)
+        assert new['date'] == old['date'] == D3
+        assert new['extra'][field] == old['extra'][field]
+        assert all(i['iv'] == 10 and i['last_iv'] == 20 for i in new['inputs'])
+        assert new['x']['n'] == 2 and old['x']['n'] == 4
+
+
+def test_unrelated_quotes_do_not_refresh_an_old_curve_warning():
+    rows = [mark(d, 10, 40) for d in ('2026-12-14', '2026-12-15', '2026-12-16')]
+    rows += [mark(d, 21, 8) for d in (D1, D2, D3)]
+    # The last neighbour is eight calendar days old. A valid resting window
+    # on Friday from a different pair must not move it inside seven days.
+    for extra in ([], [mark(FRI, 21, 10, 'GBPUSD')]):
+        assert maps.curve_issue(smoothed(rows+extra), 'EURUSD', 21, D3) is None

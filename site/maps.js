@@ -1,6 +1,8 @@
 // Dated FX option percentiles. Only the Vol job chooses marks, ranks and exclusions.
 (() => {
   'use strict';
+  const edition = '5-day'; // Set to '1-day' to restore the daily maps and note.
+  const fiveDay = edition==='5-day', file = fiveDay?'maps5.json':'maps.json';
   const base = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/vol-data/';
   const names = {gamma:'Gamma', vega:'Vega', fva:'FVA', correlation:'Correlation', spread:'Implied vs realised'};
   const terms = {gamma:['1W','2W','1M','2M','3M'], vega:['6M','1Y','2Y'], fva:['1M1M','2M1M','3M3M','6M6M'],
@@ -9,11 +11,13 @@
   const shown = {gamma:['1M']};
   const current = r => r.age<=7 && r.x.n>=20;
   const notes = {
-    gamma:'ATM straddle premium divided by the spot range over the same number of sessions. IV is one day\u2019s median of public DTCC trades, '+
+    gamma:'ATM straddle premium divided by the spot range over the same number of sessions.'+
+      (fiveDay?'':' IV is one day\u2019s median of public DTCC trades, '+
       'so dots jump: in the year to 29 Dec 2026 the 1M IV percentile typically moved about 9 points from one quoted day to the next '+
-      '(15 in USDJPY, about 20 in USDCAD and USDCHF). A dot near a 50 line can change sides on noise.',
-    vega:'Calendar ratio uses the two ATM vols on the same date.',
-    fva:'Forward vol from total variance. Time in years = sessions / 252. All vols on the same date.',
+      '(15 in USDJPY, about 20 in USDCAD and USDCHF). A dot near a 50 line can change sides on noise.'),
+    vega:fiveDay?'Both ATM vols use the same five sessions.':'Calendar ratio uses the two ATM vols on the same date.',
+    fva:'Forward vol from total variance. Time in years = sessions / 252. '+
+      (fiveDay?'All vols use the same five sessions.':'All vols on the same date.'),
     correlation:'Buy and sell refer to correlation, not the pair. Positive means both currencies rise or fall together against USD.',
     spread:'daily closes, not fixings; ATM vol, not a swap strike'
   };
@@ -34,6 +38,10 @@
   const text = s => typeof s==='string' && s.length>0 && s.length<=250;
   const axis = (a,d) => number(a.value) && number(a.p) && a.p>=0 && a.p<=100 &&
     Number.isInteger(a.n) && a.n>0 && stamp(a.first) && a.first<d;
+  const validWindow = (i,d) => Number.isInteger(i.days) && i.days>=3 && i.days<=5 &&
+    stamp(i.first) && stamp(i.last) && i.first<i.last && i.last<=d &&
+    number(i.last_iv) && i.last_iv>0 && i.last_iv<2000 && i.pool===1 && i.n>=3 &&
+    Number.isInteger(i.prints) && i.prints>=i.n+3*(i.days-1);
   function validRow(r,map,asOf) {
     const {x,y,date,extra:e,comparison:c} = r;
     if (!stamp(date) || date>asOf || r.age!==(Date.parse(asOf)-Date.parse(date))/86400000 ||
@@ -43,6 +51,7 @@
         r.inputs[0]?.symbol!==r.pair || !r.inputs.every(i => pair(i.symbol) && /^\d[WMY]$/.test(i.tenor) &&
           number(i.iv) && i.iv>0 && (i.n===null || i.forward<=i.n) && [i.forward,i.n,i.pool].every(n=>n===null || Number.isInteger(n) && n>=0)) ||
         (c && !(axis(c.x,date) && axis(c.y,date) && number(c.score)))) return false;
+    if (fiveDay && (!r.inputs.every(i=>validWindow(i,date)) || !r.inputs.some(i=>i.last===date))) return false;
     if (map==='gamma') return number(e.range) && e.range>0 && number(e.premium) &&
       [e.low_date,e.high_date].every(s=>stamp(s) && s<=date) && [e.low_out,e.high_out].every(s=>stamp(s) && s>date) &&
       (e.flat===null || axis(e.flat,'9999-12-31') && e.flat.first<=date);
@@ -76,6 +85,19 @@
   const leg = i => i.symbol+' '+i.tenor+' '+i.iv.toFixed(2)+'%';
   const legInfo = i => (i.n===null?'Print count unavailable':i.n+' prints · '+(i.forward??'—')+' forward')+
     (i.pool>1?' · '+i.pool+' sessions':'');
+  const shortDate = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  function windowInfo(i) {
+    const sameYear=i.first.slice(0,4)===i.last.slice(0,4);
+    const format=s=>sameYear?shortDate.format(Date.parse(s)):day(s);
+    const first=i.first.slice(0,7)===i.last.slice(0,7)?Number(i.first.slice(8)):format(i.first);
+    return 'median of '+i.days+' days, '+first+' to '+format(i.last);
+  }
+  function input(i,inTable) {
+    const label=leg(i)+(inTable?' <span>('+(fiveDay?i.prints:i.n??'—')+')</span>':'');
+    if (!fiveDay) return label+(inTable?'':'<small>'+legInfo(i)+'</small>');
+    return label+'<small>'+windowInfo(i)+(inTable?'':' · '+i.prints+' prints')+'</small>'+
+      '<small>Latest 1-day IV '+i.last_iv.toFixed(2)+'%'+(inTable?'':' · '+legInfo(i))+'</small>';
+  }
   const additional = (map,e) => map==='gamma'?'Premium '+e.premium.toFixed(2)+'% · range '+e.range.toFixed(2)+'%' :
     map==='spread'?'Realised '+e.rv.toFixed(2)+'%':map==='correlation'?'Realised '+signed(e.realised,3):'';
   const axisText = (a,map,k) => '<strong>'+value(a.value,map,k)+'</strong><small>'+rank(a)+'</small>';
@@ -168,7 +190,7 @@
       ['high','low'].map(k=>'<div>'+(k==='high'?'High':'Low')+' '+day(e[k+'_date'])+' · out '+day(e[k+'_out'])+'</div>').join('')+'</div>':'';
     return '<header><h2>'+r.pair+'</h2><b class="mp-'+tone(r)+'">'+r.watch+' · '+signed(r.score)+'</b></header>'+
       '<div class="mp-date">'+age(r)+'</div><div class="mp-metrics">'+metric('x',0)+metric('y',1)+'</div>'+
-      '<div class="mp-inputs">'+r.inputs.map(i=>'<div>'+leg(i)+'<small>'+legInfo(i)+'</small></div>').join('')+
+      '<div class="mp-inputs">'+r.inputs.map(i=>'<div>'+input(i,false)+'</div>').join('')+
       additional(map,e)+'</div>'+gamma+
       '<div class="mp-basis">'+(r.basis==='forward'?'Forward only':'Mixed basis')+
       (flags.length?' · '+flags.map(esc).join(' · '):'')+'</div>'+
@@ -184,7 +206,7 @@
         '<small>'+(thin(r,doc)?'○ Thin':'●')+(r.carry?' · <span class="warn">Carry</span>':'')+'</small></th>'+
         '<td class="mp-'+tone(r)+'">'+r.watch+'</td><td><b>'+signed(r.score)+'</b></td>'+
         ['x','y'].map((k,i)=>'<td data-title="'+(i?y:x)+'">'+axisText(r[k],map,k)+'</td>').join('')+
-        '<td>'+r.inputs.map(i=>leg(i)+' <span>('+ (i.n??'—') +')</span>').join('<br>')+
+        '<td>'+r.inputs.map(i=>input(i,true)).join(fiveDay?'':'<br>')+
         '<small>'+(additional(map,r.extra) ? additional(map,r.extra)+' · ' : '')+(r.basis==='forward'?'Forward only':'Mixed basis')+'</small></td>'+
         '<td>'+age(r)+'</td></tr>').join('')+'</tbody></table>';
   }
@@ -238,8 +260,10 @@
           'Each pair needs a complete observation and earlier history.')+'</p></div>';
       $('.mp-output').innerHTML=summary+(total?'<div class="mp-body"><div class="mp-chart"></div>'+
         '<aside class="mp-panel" aria-live="polite"></aside></div>':empty)+
-        '<p class="mp-note">'+notes[map]+'</p>'+missingList(missing,esc)+
-        (total?'<div class="mp-table-head"><h2>Ranking</h2><span>Score = 100 − X − Y · Prints in brackets</span></div>'+table(rows,doc,state):'');
+        '<p class="mp-note">'+(fiveDay?'Dots use a 5-session median of daily DTCC vols and run about two days behind the market. ':'')+
+        notes[map]+'</p>'+missingList(missing,esc)+
+        (total?'<div class="mp-table-head"><h2>Ranking</h2><span>Score = 100 − X − Y · '+
+          (fiveDay?'Window prints':'Prints')+' in brackets</span></div>'+table(rows,doc,state):'');
       if (total) {
         choose(chosen?.pair);
         resize.observe($('.mp-chart'));
@@ -265,7 +289,8 @@
       $('.mp-currencies summary').textContent=currencies.size?[...currencies].join(' · '):'All currencies';
       root.querySelectorAll('[data-ccy]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ccy?currencies.has(b.dataset.ccy):!currencies.size)));
     }
-    root.innerHTML='<header class="mp-head"><h1>Maps <span>'+(only?'Gamma 1M · ':'')+'FX options</span></h1>'+
+    root.innerHTML='<header class="mp-head"><h1>Maps <span>'+(only?'Gamma 1M · ':'')+'FX options'+
+      (fiveDay?' · 5-day median vol':'')+'</span></h1>'+
       '<div><b>Vol · '+day(doc.as_of)+'</b> '+(window.MacroDeskLagLabel?.(doc.as_of,'FX') || '')+'</div></header>'+
       (doc.preview?'<p class="mp-preview">Public replay · sparse IV dates · NY closes rebuilt · one prior day can give a score of ±100</p>':'')+
       '<div class="mp-controls"></div><div class="mp-output"></div>';
@@ -322,11 +347,12 @@
     }
     try {
       const index=await read('vol.json');
-      const doc=await read('maps.json?v='+encodeURIComponent(index.build_id));
+      const doc=await read(file+'?v='+encodeURIComponent(index.build_id));
       check(doc,index);
       if (active() && root.isConnected) display(root,doc,esc);
     } catch {
-      root.innerHTML='<p role="alert">Maps unavailable. The file is missing, damaged or from a different Vol edition. <button>Retry</button></p>';
+      root.innerHTML='<p role="alert">Maps unavailable. '+(fiveDay?file:'The file')+
+        ' is missing, damaged or from a different Vol edition. <button>Retry</button></p>';
       root.querySelector('button').onclick=()=>render(el,{esc,active});
     }
   }
