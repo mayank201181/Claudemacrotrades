@@ -15,7 +15,7 @@ ${miss ? `<h3>Other records, and highs and lows (1)</h3><p><b>4. Delta at a low.
 <h3>Next 48 hours, Singapore time</h3><p>07:30 Eta prices</p><h3>Key data</h3><p>Theta 1.0%</p>
 <h3>Miscellaneous: shows not used above (1)</h3><p>Iota show</p>`;
 const row = (id, source, at, html, d = '2026-12-25') => ({ gmail_id: id, family: 'takeaways', source, d, subject: `Mail ${id}`, sent_at: at, parsed_at: at, intro: '', sections: [{ title: '', html }] });
-const FEEDS = [row('c1', 'grok_writer', '2026-12-25T00:55:00Z', mail('carbon morning')), row('c2', 'grok_writer', '2026-12-25T07:40:00Z', mail('carbon again', true)),
+const FEEDS = [row('c1', 'codex_writer', '2026-12-25T00:55:00Z', mail('carbon morning')), row('c2', 'codex_writer', '2026-12-25T07:40:00Z', mail('carbon again', true)),
   row('a1', 'antigravity_opus_writer', '2026-12-25T01:09:00Z', mail('antigravity morning'))];
 // The labels are never printed (15:21 the same day); the marker heading is "Misc (n)" from the next page on.
 const LABELS = /must read|good to know|can miss/i;
@@ -34,7 +34,7 @@ function load(page) {
   w.supabase = { createClient: () => ({
     rpc: async (k, a) => { const data = { dash_index: { digests: [], book: {} }, dash_theme_pages: PAGES.map(({ d, model, effort, built_at }) => ({ d, model, effort, built_at })),
       dash_theme_page: PAGES.find((x) => x.model === a?.p_model && x.d === a?.p_d) ?? null,
-      dash_feed_index: a?.p_family === 'takeaways' ? [{ d: '2026-12-25', sources: ['antigravity_opus_writer', 'grok_writer'] }] : [], dash_feed: a?.p_family === 'takeaways' ? FEEDS : [],
+      dash_feed_index: a?.p_family === 'takeaways' ? [{ d: '2026-12-25', sources: ['antigravity_opus_writer', 'codex_writer'] }] : [], dash_feed: a?.p_family === 'takeaways' ? FEEDS : [],
       dash_feed_of: FEEDS.filter((x) => a?.p_sources?.includes(x.source)) };
     return { data: k in data ? data[k] : [], error: null }; },
     auth: { onAuthStateChange() {}, getSession: async () => ({ data: { session: { user: { email: 'owner@example.test' } } } }) } }) };
@@ -46,7 +46,7 @@ function load(page) {
 }
 (async () => {
   // The newest mail of the day, as one page: no small tabs, nothing hidden, each day under its heading.
-  const o = load('grok_writer'), { $ } = o;
+  const o = load('codex_writer'), { $ } = o;
   await until(() => /carbon again/.test(o.body()), 'the newest Carbon page');
   assert.equal(/carbon morning/.test(o.body()), false, 'one page at a time');
   assert.equal($('#feedBody [data-part], #feedBody .tt-parts, #feedBody .tt-days [hidden]'), null);
@@ -65,7 +65,7 @@ function load(page) {
   assert.equal(V.plain('it weakens the budget · Good to know'), 'it weakens the budget'); assert.equal(V.plain('Must read'), '');
   assert.equal(V.plain('A report traders must read · Move 2.1'), 'A report traders must read · Move 2.1');
   el.innerHTML = '<b>Must read</b> · the reason, <a>good to know if true</a>'; assert.equal(V.unlabel(el).textContent.trim(), 'the reason, good to know if true');
-  const again = o.w.MacroDeskGeminiThemes.html(row('c3', 'grok_writer', '2026-12-25T08:00:00Z', mail('new heading', true, 'Misc (2)')));
+  const again = o.w.MacroDeskGeminiThemes.html(row('c3', 'codex_writer', '2026-12-25T08:00:00Z', mail('new heading', true, 'Misc (2)')));
   assert.match(again, /<h3>Miscellaneous </); assert.doesNotMatch(again, LABELS);
 
   // The morning's page: one press from Notes & data, and one press back to the newest.
@@ -88,7 +88,7 @@ function load(page) {
   assert.deepEqual(o.heads('#themesBody'), ['New in the last 24 hours 1', 'Miscellaneous 1']);
   assert.match($('#themesBody [data-about]').textContent, /Key line/); assert.match($('#themesBody .tt-days').textContent, /Kappa[\s\S]*Lambda[\s\S]*Left out/);
   assert.doesNotMatch($('#themesBody').textContent, LABELS);
-  $('#mainTabs [data-tab="themes"]').click(); o.press('grok_writer');
+  $('#mainTabs [data-tab="themes"]').click(); o.press('codex_writer');
   await until(() => /carbon again/.test(o.body()), 'Carbon again');
   console.log('one page by age: all checks passed');
   process.exit(0);

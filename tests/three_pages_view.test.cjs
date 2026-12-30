@@ -107,13 +107,10 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   $('#mainTabs [data-group="sources"]').click(); $('#sourceTabs [data-tab="questions"]').click(); o.press('gemini');
   await until(() => o.d.querySelectorAll('#sourceSeg button').length === 3, 'all sources of the day on Questions');
 
-  // Grok and Codex: a button each from the first page on, with the day once it is not today's.
+  // Codex: a button from the first page on, with the day once it is not today's.
   const g = load('https://desk.test/', { feeds: [feed('2026-12-26', 'grok_writer'), feed('2026-12-25', 'codex_writer'), ...FEEDS] });
   await until(() => /Made-up opus_writer 2026-12-26/.test(g.feedText()), 'Opus 5.6 still opens first');
-  assert.deepEqual(g.seg(), ['Opus 5.6', 'Grok', 'Codex last Fri 25 Dec', 'Neon']);
-  g.press('grok_writer');
-  await until(() => /Made-up grok_writer 2026-12-26/.test(g.feedText()), 'Grok');
-  assert.deepEqual(g.days('#feedDate'), ['2026-12-26']); assert.match(g.$('#feedMeta').textContent, /Grok · (indexed|accepted)/);
+  assert.deepEqual(g.seg(), ['Opus 5.6', 'Codex last Fri 25 Dec', 'Neon'], "Grok's page is hidden since 30 Dec 2026");
   g.press('codex_writer');
   await until(() => /Made-up codex_writer 2026-12-25/.test(g.feedText()), 'Codex');
 
@@ -124,8 +121,8 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   f.press('fable_writer');
   await until(() => /Made-up fable_writer 2026-12-26/.test(f.feedText()), 'Fable');
 
-  // The other writers on the same notes: a button each; Carbon's and Antigravity's pages show nowhere, also not under Others.
-  const six = load('https://desk.test/', { feeds: [...['antigravity_writer', 'carbon_writer'].map((x) => feed('2026-12-26', x)), ...FEEDS] });
+  // The other writers on the same notes: a button each; Carbon's, Antigravity's and Grok's pages show nowhere, also not under Others.
+  const six = load('https://desk.test/', { feeds: [...['antigravity_writer', 'carbon_writer', 'grok_writer'].map((x) => feed('2026-12-26', x)), ...FEEDS] });
   await until(() => /Made-up opus_writer 2026-12-26/.test(six.feedText()), 'Opus 5.6 first');
   assert.deepEqual(six.seg(), ['Opus 5.6', 'Neon']);
   six.$('#sourceTabs [data-tab="olderpages"]').click(); six.press('gemini'); await until(() => /2026-12-25/.test(six.feedText()), 'Others');
@@ -158,7 +155,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   for (const x of [mine, seen]) await until(() => /Made-up opus_writer 2026-12-26/.test(x.feedText()), 'Opus 5.6 first');
   const tabs = (x) => [...x.d.querySelectorAll('#mainTabs button, .subtabs button')].filter((b) => !b.hidden).map((b) => b.dataset.tab || b.dataset.group || b.id);
   assert.deepEqual(tabs(seen), tabs(mine).filter((t) => !['history', 'admin'].includes(t))); assert.ok(tabs(mine).includes('history')); assert.equal(tabs(mine).filter((t) => t !== 'admin').length, tabs(mine).length - 1, 'Admin is his alone');
-  assert.deepEqual(seen.seg(), mine.seg()); assert.deepEqual(seen.seg(), ['Opus 5.6', 'Grok', 'Neon']);
+  assert.deepEqual(seen.seg(), mine.seg()); assert.deepEqual(seen.seg(), ['Opus 5.6', 'Neon']);
   assert.ok(seen.$('#signout').hidden); assert.ok(seen.calls.every((k) => /^dash_(share_all|all_access)$/.test(k)), 'every read goes through the link\'s own door');
   console.log('three pages view: all checks passed');
   process.exit(0);
