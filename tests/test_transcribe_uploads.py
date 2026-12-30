@@ -462,7 +462,12 @@ def late(tr, tmp_path, monkeypatch):
     monkeypatch.setattr(tr, "discover_youtube", lambda hours, state: (
         [dict(v) for v in tr.new if v["guid"] not in state["done"]], []))
 
+    tr.lengths, tr.measured = {}, []
+
     def get(url, timeout=60, headers=None):
+        if "/youtube/video?" in url:
+            tr.measured.append(url.split("id=")[1])
+            return json.dumps({"duration": tr.lengths.get(tr.measured[-1], 0)}).encode()
         vid = url.split("videoId=")[1].split("&")[0]
         tr.asked.append(vid)
         if isinstance(tr.texts.get(vid), Exception):
@@ -554,6 +559,22 @@ def test_the_list_for_gemini_is_uploaded_before_the_index(late, tmp_path, capsys
     titles = [ln.split(" = ")[1] for ln in capsys.readouterr().out.splitlines() if ln.startswith("title = ")]
     assert titles[-2:] == ["youtube_waiting_latest", "transcripts_index_latest"]
     assert V2 in (tmp_path / "up" / "youtube_waiting_latest.md").read_text()
+
+
+def test_the_list_starts_with_shows_and_ends_with_what_is_too_long(late, tmp_path):
+    ids = {n: f"aaaaaaaaaa{n}" for n in range(5)}
+    late.new = [video(v) for v in ids.values()]
+    late.lengths = {ids[0]: 10700, ids[1]: 30, ids[2]: 3334, ids[4]: 4980}
+    run(late, tmp_path)
+    def rows():
+        path = late.waiting_list({"done": {}}, late.sgt_date())[1]
+        return [ln.split(" | ") for ln in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]
+    got = rows()
+    assert {r[0] for r in got[:2]} == {ids[2], ids[4]} and [r[0] for r in got[2:]] == [ids[1], ids[0], ids[3]]
+    assert {r[0]: r[2] for r in got}[ids[2]] == "55:34" and got[-1][2] == "length unknown"
+    late.measured.clear()
+    late.keep_waiting(video(ids[2]), "again")
+    assert len(rows()) == 5 and late.measured == [ids[3]]            # a known length is not paid for twice
 
 
 def test_a_checkout_without_the_folders_notes_nothing(late, tmp_path, monkeypatch):
