@@ -1,0 +1,15 @@
+pool,state,common,spearman,same_order
+direct,all,15,-0.1642857,False
+direct,corr_neg,11,0.1181818,False
+direct,corr_pos,11,0.4636364,False
+direct,move_hi,13,0.4230769,False
+direct,move_lo,15,0.3428571,False
+direct,vix_hi,11,0.2727273,False
+direct,vix_lo,15,0.05714286,False
+timed,all,14,-0.08571429,False
+timed,corr_neg,13,-0.005494505,False
+timed,corr_pos,12,0.1188811,False
+timed,move_hi,13,0.2582418,False
+timed,move_lo,14,0.4373626,False
+timed,vix_hi,12,-0.4055944,False
+timed,vix_lo,15,0.1107143,False

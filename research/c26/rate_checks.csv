@@ -1,0 +1,9 @@
+series,reference,n,within_011,first,last,passed,median_bp
+^MOVE,https://www.bis.org/publications/statistics-r-qt2212a-stats_0.xlsx,163,163,2022-04-01,2022-11-25,True,
+^MOVE,https://www.bis.org/publications/statistics-qt2603a-data_1.xlsx,291,291,2025-01-02,2026-03-05,True,
+TVC:US02Y,US Treasury par,993,,2023-01-04,2026-12-24,True,1.1
+^FVX,US Treasury par,6735,,2000-01-03,2026-12-24,True,0.8
+TVC:US10Y,US Treasury par,992,,2023-01-05,2026-12-24,True,0.8
+^TNX,US Treasury par,6736,,2000-01-03,2026-12-24,True,0.9
+US10Y 1h,^TNX,1902,,2019-01-02,2026-09-09,True,0.04
+^TYX,US Treasury par,5742,,2000-01-03,2026-12-24,True,0.5
