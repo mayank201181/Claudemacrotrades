@@ -1,0 +1,4 @@
+file,url,sha256,fetched_utc
+t04_fed.csv,https://stats.bis.org/api/v1/data/WS_CBPOL/D.US/all?startPeriod=1985-01-01&endPeriod=2026-12-22&format=csv,f0c76c8c2f86cbf92a00b52c356d122828ed01684bbe7da1ef349a28aa0b59fa,2026-12-23T00:47:37+00:00
+t04_openmarket.html,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,486f7ae68e915a0f9fe5c5ee1e3dded4088421aa8cc6d7dda176289c6cdbf016,2026-12-23T00:48:10+00:00
+t04_funding.html,https://www.bis.org/publications/financial-markets-remain-vulnerable-year-end-stress,fb9a1d5a3d3117e2ca51e3fb13578743c84373c6f67291b4ec2f251cc1ce9c05,2026-12-23T00:48:22+00:00

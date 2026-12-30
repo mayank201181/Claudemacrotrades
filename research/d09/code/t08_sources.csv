@@ -1,0 +1,9 @@
+file,url,sha256,fetched_utc
+t08_mi_spread_oat_bund.csv,https://raw.githubusercontent.com/micka2000/vigie-dette-france/97e5b0dcc4e5c213a77352bd7690da74fd794272/data/csv/spread_oat_bund.csv,d1ad81c3d05221f5041046516cb5fd0713c549e81628ed4113f3d3de49d215d5,2026-12-23T00:46:08+00:00
+t08_mi_README.md,https://raw.githubusercontent.com/micka2000/vigie-dette-france/97e5b0dcc4e5c213a77352bd7690da74fd794272/README.md,6ecec899f4e84fee1a7928309774826ef46382b2fe466d741f16fc19c70becec,2026-12-23T00:46:25+00:00
+t08_mi_update_data.py,https://raw.githubusercontent.com/micka2000/vigie-dette-france/97e5b0dcc4e5c213a77352bd7690da74fd794272/scripts/update_data.py,ff276b787f87691304b7810b5708a618b77633f6702b19b0bdc661c694041141,2026-12-23T00:46:25+00:00
+t08_elections.yaml,https://raw.githubusercontent.com/clarasalas/strategic-voting-polls-2RS/926f370c715a0fee5183adbb05f69b9599244669/config/elections.yaml,2d46678bccf637998fe68c12e3b00b751bab78270005a896e5479c24a337ec22,2026-12-23T00:47:22+00:00
+t08_bdv.yaml,https://raw.githubusercontent.com/stephmnt/bdv/e822920346aa1148195657e4587062561369860c/config/raw_sources.yaml,326b029f49fcdb5f6c3c41d57f0cb1647b6c8bb683628302d271d4f0b8b4526d,2026-12-23T00:48:10+00:00
+t08_parlgov.csv,https://raw.githubusercontent.com/hdigital/parlgov/0ba28261cf93decd70199d44ebcfea4b77b2d8db/public/data/parlgov-development_csv-utf-8/view_election.csv,4b318c36b1cbe8de74af4a3ca77295f86dd420bbba74b5d24099923fee99ac64,2026-12-23T00:47:23+00:00
+wires.zip,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip,287c5d83ae6276e9d5c22305d9e577acab5c141a98597b868c8e7ebf5cc7e5fb,2026-12-23T00:19:18+00:00
+t08_20120405.pkl,https://raw.githubusercontent.com/mike0sv/Reuters-full-data-set/f364f74ff3ac1652f16ac9127405684d000230b7/data/20120405.pkl,696e98108fbd2083564e1ea2e6fe512e83bdf54d7d9ac1b13133968bb1cb95c6,2026-12-23T00:51:21+00:00

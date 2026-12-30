@@ -1,0 +1,54 @@
+event,decision,context,role,published,source,file,locator,evidence
+2008-02-13,out,"Poll called, surprise timing unverified",anchor,2008-02-13,Reuters,t05_20080213.pkl,byte 847044,20080213 06:01 AM EST
+2008-03-08,upset,"Ruling bloc loses two thirds, holds simple majority",anchor,2008-03-08,Reuters,t05_20080308.pkl,byte 16298,20080308 04:27 PM EST
+2008-03-08,upset,"Ruling bloc loses two thirds, holds simple majority",context,2008-03-08,Reuters,t05_20080308.pkl,byte 17467,20080308 03:39 PM EST
+2008-03-08,upset,"Ruling bloc loses two thirds, holds simple majority",context,2008-03-08,Reuters,t05_20080308.pkl,byte 19496,20080308 02:13 PM EST
+2008-09-16,claim,Anwar claims the numbers to govern,anchor,2008-09-16,Reuters,t05_20080916.pkl,byte 787710,20080916 06:10 AM EDT
+2008-09-17,exit,Party quits ruling coalition,anchor,2008-09-17,Reuters,t05_20080917.pkl,byte 657299,20080917 07:12 AM EDT
+2008-09-18,out,Request for emergency sitting follows the same claim,anchor,2008-09-18,Reuters,t05_20080918.pkl,byte 624234,20080918 07:20 AM EDT
+2013-04-03,out,"Election campaign announced, surprise timing unverified",anchor,2013-04-03,Reuters,t05_20130403.pkl,byte 716495,20130403 3:12AM UTC
+2013-05-05,out,"Incumbent retains power in tight vote, fraud allegations alone insufficient",anchor,2013-05-05,Reuters,t05_20130505.pkl,byte 22995,20130505 4:06PM UTC
+2013-05-05,out,"Incumbent retains power in tight vote, fraud allegations alone insufficient",context,2013-05-05,Reuters,t05_20130505.pkl,byte 11919,20130505 7:59PM UTC
+2013-05-05,out,"Incumbent retains power in tight vote, fraud allegations alone insufficient",context,2013-05-05,Reuters,t05_20130505.pkl,byte 58114,20130505 9:09AM UTC
+2015-06-17,out,Opposition splits,anchor,2015-06-17,Reuters,t05_20150617.pkl,byte 476733,20150617 7:04AM UTC
+2016-03-01,out,"Mahathir leaves his party, no party exit",anchor,2016-03-01,reuters,wires.zip,7fa87c27e0882f6e2183a8078714b89ec4a3c8bb9cba56ae2f49a140ead160c4,exact_string_from_quarantined_metadata
+2018-04-06,out,Election call anticipated,anchor,2018-04-06,reuters,wires.zip,ea05c4f31f9e77860244517276c3d04a663a2671fbaaaadacaf735a4345b8bc7,exact_string_from_quarantined_metadata
+2018-04-06,out,Election call anticipated,context,2018-04-03,reuters,wires.zip,6dece0727173274bee9f503d13738f4051f2bea5082a6ca367676970f4364b26,exact_string_from_quarantined_metadata
+2018-05-10,upset,Mahathir wins shock transfer of power,anchor,2018-05-10,reuters,wires.zip,5ae3aab0abbfb6f82c5a3ae0941f83d1d432e1e77864a8535678ed0b11fc0f57,exact_string_from_quarantined_metadata
+2018-05-10,upset,Mahathir wins shock transfer of power,context,2018-05-09,reuters,wires.zip,340c2ca9e2c6470f1f2338f5b57d02afbac47ce40b440355b768085aee2a69b3,exact_string_from_quarantined_metadata
+2018-05-10,upset,Mahathir wins shock transfer of power,context,2018-04-10,reuters,wires.zip,56e91d9806de78a1615ce8913136d06d8b97ff10c7b837e363c3bdeab7faaac5,exact_string_from_quarantined_metadata
+2018-06-12,out,Sarawak leaves BN after federal defeat,anchor,2018-06-12,bloomberg,wires.zip,aab700bce6e1eac029d6ef0369a55d2aeb7cc1874a193476f12c6998b1dbaf8b,exact_string_from_quarantined_metadata
+2020-02-24,loss,Mahathir resigns amid coalition rupture,anchor,2020-02-24,reuters,wires.zip,0ae941be5298674706d9d4137848dc6c3b16d86dfc6ec87f620e6a0eb623cc96,exact_string_from_quarantined_metadata
+2020-02-24,loss,Mahathir resigns amid coalition rupture,context,2020-02-24,reuters,wires.zip,070e6a82289f73043a62759782c6034f3c4870f4a9a1a699e5fa20bcc456ecc5,exact_string_from_attributed_metadata
+2020-02-24,loss,Mahathir resigns amid coalition rupture,context,2020-02-23,reuters,wires.zip,1327ea1fb5108ec3a54ef586b7cb5f97b2cd425aac3adc2906276a802219a8df,exact_string_from_attributed_metadata
+2020-02-28,loss,Palace identifies no majority candidate,anchor,2020-02-28,reuters,wires.zip,c2f8e2e9acba330ec0a642fc32bb14387fd19034c099941316700dc101579956,exact_string_from_quarantined_metadata
+2020-02-29,claim,Mahathir bloc claims majority as Muhyiddin named,anchor,2020-02-29,reuters,wires.zip,be411764243feb5d0b1ff619dcf6567a3a0ad11b4480daeb79da5121acad4d77,exact_string_from_quarantined_metadata
+2020-02-29,claim,Mahathir bloc claims majority as Muhyiddin named,context,2020-02-29,reuters,wires.zip,43a4053e8f2a8dcf0856bc55d340cd6d48b479cbf14e3fc3e88edbf991e8738c,exact_string_from_attributed_metadata
+2020-07-30,exit,"Ally quits political pact, cabinet loss unproven",anchor,2020-07-30,reuters,wires.zip,164e41c7f54fa3202c5147d5ee7f23fff06a049f69e2d026b328e899940d6ac2,exact_string_from_quarantined_metadata
+2020-09-23,claim,Anwar claims majority against Muhyiddin,anchor,2020-09-23,reuters,wires.zip,57f9df17745a6901d3de5d07972017f2b0c4a7c8736d63d3eeb4342086c9ca24,exact_string_from_attributed_metadata
+2020-10-13,claim,Anwar submits claimed backing of over 120 MPs to king,anchor,2020-10-13,reuters,wires.zip,862ee87afeb234dd024e8d7689fb4622941d9fb6144c28661a50a26286155337,exact_string_from_attributed_metadata
+2020-10-14,out,UMNO considers exit then backs premier,anchor,2020-10-14,reuters,wires.zip,00e9692a3ac3217979de638f93e7cf00a4d7a8355e271eee293d6a7067db6609,exact_string_from_quarantined_metadata
+2020-10-14,out,UMNO considers exit then backs premier,context,2020-10-22,reuters,wires.zip,65a7dacbd6f6036f084d2eaea2d6e318e2234ec78d18eaad596f166493cb65fc,exact_string_from_quarantined_metadata
+2021-01-12,out,Emergency declaration alone leaves parliamentary count unverified,anchor,2021-01-12,reuters,wires.zip,523df70846cf19930f82ecb2313e47aa24f09d2915430dc4bdf41552005e7bf2,exact_string_from_attributed_metadata
+2021-03-29,out,UMNO breaks for future polls only,anchor,2021-03-29,reuters,wires.zip,7eca1044c1fe25111f3825171fe6d4aa49f927ac527668cfa74e4ce094f2a7cb,exact_string_from_quarantined_metadata
+2021-07-08,exit,UMNO pulls support for Muhyiddin,anchor,2021-07-08,reuters,wires.zip,cd3846dc717b7e3c466be72a9ea67d3122c5d8f230a97da69a6f44629e8c60b3,exact_string_from_quarantined_metadata
+2021-08-03,exit,Key party exits ruling bloc,anchor,2021-08-03,bloomberg,wires.zip,58d2440753c2654290a4f2bf7d1cba8d2c317cbdb669b7a4df2a5f22086c1757,exact_string_from_attributed_metadata
+2021-08-05,claim,Opposition and ally dispute PM majority,anchor,2021-08-05,reuters,wires.zip,f1f1209dcdcfe6b3cd19ac8035b02ebac70cc4ca9ef47f20b562347cf5b990eb,exact_string_from_attributed_metadata
+2021-08-05,claim,Opposition and ally dispute PM majority,context,2021-08-04,reuters,wires.zip,9ffe5608a7097527398bf6679c870647c2aae5211008236d08e878d89e5dafb5,exact_string_from_attributed_metadata
+2021-08-16,loss,Muhyiddin resigns,anchor,2021-08-16,reuters,wires.zip,3556fbb6460f09171baa153e98e47c70507706d682d6415b8b3b3ea5145fa043,exact_string_from_attributed_metadata
+2021-08-16,loss,Muhyiddin resigns,context,2021-08-15,reuters,wires.zip,e31cf33bf2157dce1c22b131db7fc1a6bc93069ec953efeb82c654a018d25267,exact_string_from_attributed_metadata
+2022-10-10,snap,Early federal election called after public hints,anchor,2022-10-10,reuters,wires.zip,5a88b020c88aaea8f679f58ab5e0763b366708b76848b374abc4626171019341,exact_string_from_attributed_metadata
+2022-10-10,snap,Early federal election called after public hints,context,2022-10-06,reuters,wires.zip,23eb22f0ea33b8f3deaac8dbead30ce08af3459dd6504efb3f0f142a024ce961,exact_string_from_attributed_metadata
+2022-11-19,upset,Federal vote leaves hung parliament,anchor,2022-11-19,reuters,wires.zip,b656845374bc5f97600540c0a356e0186781da6a86b2308a4b99f4621e0842c9,exact_string_from_attributed_metadata
+2022-11-19,upset,Federal vote leaves hung parliament,context,2022-11-20,reuters,wires.zip,18c947a69ef10d6f740e310d20db3d5d76d5e818bbbd0db056d27479c9d3acc7,exact_string_from_quarantined_metadata
+2022-11-19,upset,Federal vote leaves hung parliament,context,2022-11-19,reuters,wires.zip,0ea4bae33d8881a8e8b81b0dfe13d9c5e0a885a9499e85f6701bf89b51911ee5,exact_string_from_attributed_metadata
+2023-08-12,out,State elections,anchor,2023-08-12,reuters,wires.zip,375550795ce19f4c862fbc5f997dbde3c0926023648a57cf9b7a781e93914f61,exact_string_from_quarantined_metadata
+2023-09-11,exit,Youth party leaves governing coalition,anchor,2023-09-11,reuters,wires.zip,707ef55d913468a8047739aa20f9b20b63799843eaa7fb587802a16662861c86,exact_string_from_quarantined_metadata
+2024-01-28,out,"Warning over manoeuvring, no count",anchor,2024-01-28,bloomberg,wires.zip,ebec601eae52ca405023a57d41783363340c1d61b9c2a80d65c7abf36f42e6fc,exact_string_from_attributed_metadata
+2026-03-03,out,"Alleged plot, no count",anchor,2026-03-03,reuters,wires.zip,52088e4bfef3f5af8a44156534f794143616e12965c51cb3e979902712cf99b5,exact_string_from_quarantined_metadata
+2026-05-18,out,Early election floated only,anchor,2026-05-18,bloomberg,wires.zip,3c3524761a72a53c2d75861b63d08e2d1255779730ece9a938aca6ddf6fd4a10,exact_string_from_attributed_metadata
+2026-05-18,out,Early election floated only,context,2026-05-29,reuters,wires.zip,e1055519906c15542d77afe6e3196fcab05e97134b45626cfdec5e09ca6187cc,exact_string_from_quarantined_metadata
+2026-05-29,out,"Party defections, no majority claim in report",anchor,2026-05-29,reuters,wires.zip,7f7def6c0753ce214c56c7652c35643ae64f45ac3f1681e4fde0a9b7c05e5210,exact_string_from_quarantined_metadata
+2026-12-21,exit,"BN withdraws, Anwar still reported to hold majority on 22 Dec",anchor,2026-12-21,Sina,t10_asia.tar.gz,n56dzx,2026-12-21T13:49:20.000+08:00
+2026-12-21,exit,"BN withdraws, Anwar still reported to hold majority on 22 Dec",context,2026-12-21,Wallstreetcn,t10_asia.tar.gz,kxl00f,2026-12-21T15:33:32.000+08:00
+2026-12-21,exit,"BN withdraws, Anwar still reported to hold majority on 22 Dec",context,2026-12-22,Sina,t10_asia.tar.gz,fjh5y3,2026-12-22T08:18:52.000+08:00
