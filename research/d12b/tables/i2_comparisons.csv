@@ -1,0 +1,10 @@
+scope,direction,cutoff,measure,eligible,signal_n,signal_hits,signal_rate,signal_median,signal_ties,ordinary_n,ordinary_hits,ordinary_rate,ordinary_median,ordinary_ties
+Frozen manufacturing,lower,1,bp60,95,9,9,1,-3.3,0,75,34,0.4533333333,0,4
+Manufacturing pre-2019 cash,lower,1,bp60,0,0,0,,,0,0,0,,,0
+Manufacturing pre-2019 ZN,lower,1,zn_ticks60,141,16,14,0.875,14.5,0,99,48,0.4848484848,0,4
+2007–18 daily (weaker),lower,1,daily_bp,142,16,13,0.8125,-5,0,100,43,0.43,1,6
+Services cash since 2019,lower,1,bp60,95,11,8,0.7272727273,-3.59,0,65,29,0.4461538462,0.6,0
+"Services ZN, separate",lower,1,zn_ticks60,88,11,9,0.8181818182,17,0,58,26,0.4482758621,-2,0
+Flash manufacturing cash since 2019,lower,1,bp60,1,0,0,,,0,1,1,1,-0.4,0
+"Flash manufacturing ZN, separate",lower,1,zn_ticks60,87,16,9,0.5625,4.5,0,54,32,0.5925925926,2,2
+Mirror manufacturing,higher,1,bp60,95,11,6,0.5454545455,0.8,0,75,37,0.4933333333,0,4

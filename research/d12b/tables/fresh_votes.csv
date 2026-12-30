@@ -1,0 +1,10 @@
+item,check,signal_n,benchmark_n,gap_pp
+1,Sensex before 2002,4,13,-46.15384615
+1,Nifty excluding January,65,275,-0.16783217
+1,"Five importers, year-weighted",7,25,24.11428571
+2,Manufacturing pre-2019 ZN,16,99,39.01515152
+2,Services cash since 2019,11,65,28.11188811
+2,"Flash manufacturing ZN, separate",16,54,-3.00925926
+2,Mirror manufacturing,11,75,5.21212122
+3,KR exports,0,2,
+3,ID balance,0,1,

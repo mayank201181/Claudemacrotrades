@@ -1,0 +1,11 @@
+sample,measure,miss_n,miss_median_abs,ordinary_n,ordinary_median_abs,difference
+"completed, absolute magnitudes",adverse_thb,19,0.084,85,0.074,0.01
+"completed, absolute magnitudes",favourable_thb,19,0.138,85,0.074,0.064
+"completed, absolute magnitudes",adverse_atr,19,0.5359317905,85,0.4635310157,0.07240077482
+"completed, absolute magnitudes",favourable_atr,19,0.6004563468,85,0.4378698225,0.1625865243
+"completed, absolute magnitudes",atr20_thb,19,0.21965,85,0.1613,0.05835
+"completed, absolute magnitudes",rv20_daily_pct,19,0.3846458438,85,0.3307781208,0.05386772303
+"completed, absolute magnitudes",abs_end_in_daily_sigma,19,1.147071555,85,0.7666952635,0.380376292
+"completed, absolute magnitudes",abs_end_atr,19,0.6688154714,85,0.5228178999,0.1459975715
+"completed, absolute magnitudes",spot_400min,19,0.1164358377,83,0.1218424963,-0.00540665856
+"completed, absolute magnitudes",spot_exact_1h,16,0.0477827961,57,0.0471059295,0.0006768666

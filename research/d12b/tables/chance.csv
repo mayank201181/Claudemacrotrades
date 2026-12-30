@@ -1,0 +1,4 @@
+item,asset,window,statistic,eligible,n,control_n,observed,control,raw_count,search_count,draws,seed,p_raw,p_search,comparisons,bh_q,pass_10pct
+1,Nifty,S5_pct,down_share,25,7,25,1,0.48,40,5293,19999,202612261,0.002,0.26465,594,0.79395,False
+2,10y,pre10_to_11,down_share,95,9,75,1,0.453333333333,72,20000,19999,202612262,0.0036,1,5540,1,False
+3,USDTHB,spot_d1,median_abs,128,19,85,0.453637198,0.221487047,4593,20000,19999,202612263,0.22965,1,760,1,False

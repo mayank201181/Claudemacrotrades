@@ -1,0 +1,54 @@
+[
+  {
+    "topic": "December Brent and the first five Nifty sessions",
+    "headline": "Nifty fell by the fifth session in 7/7 qualifying Januaries. Earlier Sensex starts reversed at 0/4. Outside January the Nifty decline rate was essentially unchanged.",
+    "n": 7,
+    "base_rate": "12/25 down in all January starts, 2002–26. Among close matched pairs the count was 5/5 versus 2/5.",
+    "caveat": "Selected from eight D12 topics. The 24 Dec front was down 5.08% across a contract roll while the same February contract rose $0.36. The condition requires March 2027 at $90.87 or lower on 31 Dec.",
+    "assets": [
+      "Brent front",
+      "Brent second",
+      "Nifty 50",
+      "Sensex",
+      "KOSPI",
+      "TAIEX",
+      "Nikkei 225",
+      "SET",
+      "TOPIX",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The earlier Sensex gave 0/4 versus 6/13. Other Nifty months gave 24/65 versus 102/275, just −0.17 pp, enough for a second negative vote. Importer breadth supports the link at 65.7% versus 41.6% but the search-adjusted p is 26.465% and BH q is 79.395%. The D grade does not imply an opposite effect.",
+    "grade": "D"
+  },
+  {
+    "topic": "ISM manufacturing surprises and the US 10-year yield",
+    "headline": "First-hour cash yields fell 9/9 after misses of at least one prior SD. Before 2019, 10-year futures rallied 14/16 versus 48/99 ordinary. Services cash yields fell 8/11 versus 29/65.",
+    "n": 9,
+    "base_rate": "From the last completed bar before 10:00 New York to 11:00, 34/75 ordinary cash yields fell in 2019–26. The matched count was 6/9.",
+    "caveat": "Selected from eight D12 topics. Four misses in 2019. Exact cash half-hours cover no misses. For 5 Jan 2027 the 26 Dec TradingView forecast of 55.0 and a 1.7273-point historical ForexFactory SD imply a provisional cut at 53.2 or lower.",
+    "assets": [
+      "US 10y cash yield",
+      "CBOT 10-year note futures (ZN)"
+    ],
+    "as_of": "2026-12-26",
+    "why_rejected": "Raw p was 0.360%. Every shuffled search produced a comparison at least as rare, so the adjusted p and BH q were both 100%. Flash PMI futures rose 9/16 versus 32/54 ordinary. Earlier ISM evidence supports the direction, with less consistency than the 9/9 record suggests.",
+    "grade": "B"
+  },
+  {
+    "topic": "Thai customs deficit surprises and absolute USDTHB changes",
+    "headline": "Median absolute USDTHB change through the next 17:00 New York close was 0.454% on 19 wider deficits versus 0.221% on 85 ordinary releases.",
+    "n": 19,
+    "base_rate": "85 ordinary releases, 0.221%. Volatility-matched ordinary releases, 0.165% across 19 pairs using 16 distinct dates.",
+    "caveat": "Selected from eight D12 topics. No Korean or Indonesian miss has all the required timed quotes. On 25 Dec the 34.02 indication froze. The missing release-day close prevents a score even at the nominal 28 Dec endpoint.",
+    "assets": [
+      "USDTHB",
+      "DXY",
+      "USDKRW",
+      "USDIDR"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "The early half gave 0.134% (4) versus 0.210% (50). Seven timed DXY-net pairs gave 0.193 versus 0.426 pp. Raw p was 22.965% and search-adjusted p and BH q were 100%. A gross gap remains after volatility matching but a stable local effect is unconfirmed.",
+    "grade": "C"
+  }
+]
