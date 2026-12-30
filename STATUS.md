@@ -11,8 +11,8 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 | Piece | When | Current state |
 |---|---|---|
-| [News](docs/status/157.md) | Package closes when both source checks are in, about 08:25 | Opens on Opus 5.6. Buttons Opus 5.6, Codex, Neon (Grok page ended 30 Dec). Owner starts the Opus page in Duet on 31 Dec. Code publishes from Drive. |
-| Writers | 30–31 Dec, pages about 30 to 40 minutes after the package | Opus 5.6 through Duet, Codex, Grok and Neon from one shared package. The Opus mail carries the full page with charts. |
+| [News](docs/status/157.md) | Package closes when both source checks are in, about 08:25 | Opens on Opus 5.6. Buttons Opus 5.6 and Neon (Grok and Codex pages ended 30 Dec). 25 items a page, the rest in a closed list. Owner starts the Opus page in Duet on 31 Dec. Code publishes from Drive. |
+| Writers | 30–31 Dec, pages about 30 to 40 minutes after the package | From 31 Dec two: Opus 5.6 through Duet and Neon, from one shared package. The Opus mail carries the full page with charts. |
 | Readers | Overnight | From 31 Dec Grok and Codex, each twice; Neon is the backup. Before writing, Neon checks Codex's notes and Codex checks Grok's. Lists on YouTube, Podcast and Substack. |
 | [Codex](docs/status/151.md) | 30–31 Dec 00:25, 05:05, 06:15, 07:10 | Shows, late shows, other sources in two rounds. Mac awake with Claude open. Keep 28–29 Dec drafts until told to delete. |
 | Gemini from 30 Dec | Writers expected 08:15, latest 08:40 | Neon alone reads and writes in Gemini. Start the fact checks by hand. Local and subject searches 23:00. |
@@ -119,7 +119,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [136](docs/status/136.md) · 30 Dec · First full check of the notes done 30 Dec 09:41 (Neon and Codex). Decide who checks from 1 Jan and how to automate overnight starts. Trial of web searches on Neon 31 Dec; move 1 Jan if it holds.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
 - [140](docs/status/140.md) · 31 Dec 06:40 and 09:10 · Antigravity's 50 web searches beside Neon's trial, then its check of the four finished News pages. 30 Dec run done, 33% of its week left.
-- [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, three writers, page check in 10 to 15 minutes; then compare.
+- [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 31 Dec · Wed done (Codex 25 points of its week, Grok 14). Codex as fact checker tried Wed: stricter and faster than Neon, 5 points. Repeat Thu with Mac awake and app open, then report both days together.
 - [156](docs/status/156.md) · 30 Dec 22:20 · Build the second caption check and Gemini listening for videos without captions (owner’s yes, 28 Dec 10:35).
