@@ -107,6 +107,53 @@ def polygon(sym, dates):
     return p
 
 
+def dex_five(dates):
+    """Recover the ZF and ZN M5 clock from simultaneous non-payroll ZN observations."""
+    frames = {}
+    for sym, pin in [
+        ("ZF", "ebd70af8fae39fd233b6e2cd9a2a8b1e7758bdb75552e75ecc960d320d952607"),
+        ("ZN", "4cb7d2552028d278bb023b977fcdfeb2b2a924d04395c8a4e78b5f1f64cfdaf0"),
+    ]:
+        url = ("https://raw.githubusercontent.com/DexWilder/algo-lab/"
+               "0f76c2b19df0e4b1a5912433f09561a7d643418c/data/processed/"+sym+"_5m.csv")
+        x = pd.read_csv(BytesIO(get(sym+"_dex.csv",url,pin)),parse_dates=["datetime"],index_col="datetime")
+        frames[sym] = x[(x.volume>0) & x.close.between(x.low,x.high)
+                        & ~x.index.duplicated(keep=False)].sort_index()
+    rec = d16("t02_sources").set_index("file").loc["TY.csv"]
+    ref = pd.read_csv(BytesIO(get(rec.name, rec.url, rec.sha256)))
+    ref = ref[ref.Date.str[-4:].ge("2019") & ref.Volume.gt(0) & ref.Close.between(ref.Low,ref.High)]
+    ref.index = pd.to_datetime(ref.Date+" "+ref.Time,format="%m/%d/%Y %H:%M")+pd.Timedelta("1h")
+    ref = ref[~ref.index.duplicated(keep=False)].Close.sort_index()
+    excluded = d16("t04_roster", parse_dates=["date"]).date
+    audit, frames_kept = [], []
+    delta = pd.Timedelta("5min")
+    for month in dates.to_period("M").unique():
+        if month < frames["ZN"].index.min().to_period("M"):
+            continue
+        ix = ref.loc[str(month)].between_time("08:00","12:00").index
+        ix = ix[~ix.normalize().isin(excluded)]
+        base = (ref.reindex(ix).values-ref.reindex(ix-delta).values)
+        def corr(tape, shift):
+            ts = ix-pd.Timedelta(minutes=int(shift))
+            change = tape.close.reindex(ts).values-tape.close.reindex(ts-delta).values
+            active = np.isfinite(base) & np.isfinite(change)
+            if active.sum() < 200:
+                return -1.
+            return np.corrcoef(base[active], change[active])[0,1]
+        grid = [(corr(frames["ZN"], h+m), h+m) for h in range(-300,301,60) for m in [-5,0,5]]
+        (peak, shift), (other, _) = sorted(grid, reverse=True)[:2]
+        cross = corr(frames["ZF"],shift)
+        valid = peak>.70 and peak-other>.10 and cross>.50
+        audit.append(dict(month=str(month), minutes_to_NY_end=shift, ZN_corr=peak,
+                          ZN_runner_up=other,ZF_cross_corr=cross, admitted=valid))
+        if valid:
+            z = frames["ZF"].loc[str(month)].copy()
+            z.index += pd.Timedelta(minutes=int(shift))
+            frames_kept.append(z)
+    pd.DataFrame(audit).to_csv(ROOT/"jobs_clock.csv",index=False,float_format="%.6g")
+    return pd.concat(frames_kept).sort_index() if frames_kept else frames["ZF"].iloc[:0]
+
+
 def futures(sym, dates):
     # Adapt D16 t04_prices.five and mark. Preserve highs/lows and never mix feeds within an hour.
     blocks = []
@@ -120,6 +167,7 @@ def futures(sym, dates):
         ok = ((z.volume > 0) | (z.high > z.low)) & z.close.between(z.low, z.high)
         blocks.append(("M5", z[ok & ~z.index.duplicated(keep=False)].sort_index()))
     if sym == "FV":
+        blocks.append(("Dex M5", dex_five(dates)))
         blocks.append(("Polygon M5", polygon("ZF", dates)))
     blocks.append(("Yahoo M5", yahoo({"TU":"ZT", "TY":"ZN", "FV":"ZF"}[sym], "5m")))
     out = {}
@@ -227,7 +275,7 @@ def path(t, q):
     votes = cases[["TY_against","FV_against"]]
     cases["fresh_vote"] = votes.gt(0).where(votes.notna()).astype(float).mean(axis=1)
     cases.to_csv(ROOT/"jobs_events.csv", float_format="%.9g")
-    pd.DataFrame(RECEIPTS).sort_values("file").to_csv(ROOT/"jobs_sources.csv", index=False)
+    pd.DataFrame(RECEIPTS).drop_duplicates().sort_values("file").to_csv(ROOT/"jobs_sources.csv", index=False)
     return cases
 
 
