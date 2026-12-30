@@ -377,5 +377,7 @@
   }
   // Search: the coming releases of Next 2 days. The tab opens on that view.
   const events = goTab => window.MacroDeskNextDays.list(() => { ui.view = 'next_days'; goTab(); });
-  window.MacroDeskAttentionTab = {render, list, events};
+  // A News link names one market of the list: the list opens, unfiltered.
+  const openList = () => Object.assign(ui,{view:'desk_attention',tab:'',all:true});
+  window.MacroDeskAttentionTab = {render, list, events, openList};
 })();

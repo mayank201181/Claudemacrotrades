@@ -335,7 +335,9 @@
           match:r => r.x.frame === 'H4' && assets.has(r.id) && four(r)?.last_bar_end_utc === r.x.bar_end_utc,
           lag:r => h4Expire(h4doc).expired || !currentH4(four(r)),
         },
-      ], async ({id,x}) => {
+      ], async ({id,ids,said,x}) => {
+        id = ids?.find(s => assets.has(s)) || id; // a News link knows a market by several tickers
+        said?.(assets.has(id) ? id : '');
         if (!assets.has(id)) return;
         const reveal = window.MacroDeskAttention.reveal;
         if (x.frame === 'H4') await h4Ready;

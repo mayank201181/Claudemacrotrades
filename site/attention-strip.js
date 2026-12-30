@@ -540,5 +540,7 @@
     const delta = el.getBoundingClientRect().top - top - 6;
     if (top > 0 && delta < 0) window.scrollBy?.({top:delta,behavior:'instant'});
   }
-  window.MacroDeskAttention = {create,reveal,forward,subtabs,openAttention,aim,take,side};
+  // The tab opens on its own table, not on its scanner list.
+  const main = tab => { if (names[tab]) choices.set(tab,'main'); };
+  window.MacroDeskAttention = {main,create,reveal,forward,subtabs,openAttention,aim,take,side};
 })();

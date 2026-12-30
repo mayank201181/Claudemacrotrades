@@ -9,7 +9,7 @@
    MacroDeskSeasonality.render(el, deps). */
 (() => {
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
-  let gen = 0, stop = () => {};
+  let gen = 0, stop = () => {}, wanted = null;
   const st = { view: 'attention', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
     period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null, fs: 0.5, sv: 'all', soon: 0, ahead: 14 };
   const VIEWS = [['attention', 'Attention'], ['commentary', 'Commentary'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
@@ -682,6 +682,10 @@
       let ups;
       if (!live()) return;
       if (!meta.groups.some((g) => g.name === st.group) && st.group !== 'All') st.group = meta.groups.some((g) => g.name === 'FX') ? 'FX' : 'All';
+      // A News link opens the deep dive of its market, the first of its tickers that this edition carries.
+      const asked = wanted; wanted = null;
+      const hit = asked && asked.find((id) => meta.series.some((s) => s.id === id));
+      if (hit) Object.assign(st, { sid: hit, view: 'deep' });
       const draw = () => {
         if (!live()) return;
         el.innerHTML = `<div class="ss">${STYLE}${head(meta, esc)}<div class="ss-views">${VIEWS.map(([k, l]) => `<button data-view="${k}" class="${k === st.view ? 'active' : ''}">${l}</button>`).join('')}</div><div id="ssBody"></div></div>`;
@@ -760,5 +764,6 @@
     });
   }
 
-  window.MacroDeskSeasonality = { render, _test: { storiesView, attentionView, stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd } };
+  const aim = (ids) => { wanted = ids?.length ? ids : null; };
+  window.MacroDeskSeasonality = { render, aim, shown: () => (st.view === 'deep' ? st.sid : ''), _test: { storiesView, attentionView, stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd } };
 })();
