@@ -117,6 +117,13 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   g.press('codex_writer');
   await until(() => /Made-up codex_writer 2026-12-25/.test(g.feedText()), 'Codex');
 
+  // Fable 5.2 max writes one page (30 Dec 2026): its button comes with that page, beside Opus.
+  const f = load('https://desk.test/', { feeds: [feed('2026-12-26', 'fable_writer'), ...FEEDS] });
+  await until(() => /Made-up opus_writer 2026-12-26/.test(f.feedText()), 'Opus 5.6 still opens first');
+  assert.deepEqual(f.seg(), ['Opus 5.6', 'Fable 5.2 max', 'Neon']);
+  f.press('fable_writer');
+  await until(() => /Made-up fable_writer 2026-12-26/.test(f.feedText()), 'Fable');
+
   // The other writers on the same notes: a button each; Carbon's and Antigravity's pages show nowhere, also not under Others.
   const six = load('https://desk.test/', { feeds: [...['antigravity_writer', 'carbon_writer'].map((x) => feed('2026-12-26', x)), ...FEEDS] });
   await until(() => /Made-up opus_writer 2026-12-26/.test(six.feedText()), 'Opus 5.6 first');
@@ -142,7 +149,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   for (const u of ['https://desk.test/?view=themes&k=abc', 'https://desk.test/?view=trades&k=abc']) {
     const s = load(u, { storage: { page: 'carbon', model: 'carbon', tab: 'olderpages', visitorName: 'Desk Reader' } });
     await new Promise((r) => setTimeout(r, 60));
-    for (const m of ['antigravity_opus_writer', 'carbon', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer', 'opus_writer']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
+    for (const m of ['antigravity_opus_writer', 'carbon', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer', 'opus_writer', 'fable_writer']) assert.ok(s.$(`#modelSeg [data-model="${m}"]`).hidden, `${u} ${m}`);
     assert.ok([...s.d.querySelectorAll('.tt-about')].every((x) => x.hidden), u); assert.ok(!s.$('#app').classList.contains('notes-shut'), u);
     for (const x of ['olderpages', 'comparison']) assert.ok(s.$(`#sourceTabs [data-tab="${x}"]`).hidden, u);
   }

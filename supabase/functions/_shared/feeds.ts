@@ -22,7 +22,7 @@ export function feedFamily(subject: string): Family | null {
   // Neon run wholly on Google Antigravity (owner's ask, 24 Dec 2026): a fourth Gemini edition beside the three, never the book.
   // The hybrids (25 Dec 2026): Antigravity or Gemini reads everything, then Neon or Opus writes the page from the notes.
   if (/^ANTIGRAVITY THEMES \[(?:Neon|Neon writes|Opus writes|Opus max writes|Grok writes|Codex writes)\]/i.test(subject)) return 'takeaways';
-  // Six writers on one set of notes (owner's ask, 28 Dec 2026, 10:22 SGT), a source each.
+  // Six writers on one set of notes (owner's ask, 28 Dec 2026, 10:22 SGT), a source each; Fable for one day (his ask, 30 Dec 2026).
   if (SIX_WRITERS.test(subject)) return 'takeaways';
   if (/^GEMINI THEMES \[Opus writes\]/i.test(subject)) return 'takeaways';
   // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
@@ -41,7 +41,7 @@ export function feedFamily(subject: string): Family | null {
   return null;
 }
 
-const SIX_WRITERS = /^SIX WRITERS \[(Grok|Codex|Neon|Carbon|Antigravity|Opus)\]/i;
+const SIX_WRITERS = /^SIX WRITERS \[(Grok|Codex|Neon|Carbon|Antigravity|Opus|Fable)\]/i;
 const NOT_A_DIGEST = /^\s*(?:(?:re|fwd?)\s*:|(?:watchdog|alert|status|health|sample|missed|missing|failed|failure|test)\b)/i;
 
 export function feedSource(subject: string): string {
