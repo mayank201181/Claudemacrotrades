@@ -150,5 +150,6 @@ test('two legs: a curve in basis points at equal DV01, a ratio, only common hour
   r = run([bar(1, -3, -3), bar(2, .2, -3)]); assert.equal(r.s.exit_why, 'stop'); near(r.s.r!, -1.6);
   assert.equal(typeof change(run([bar(1, -3, -3)]), C, { n: 1, do: 'stop', level: -2, why: 'x' }, T0 + 60 * HOUR), 'object');
   assert.ok(sessions(flat, [], C.sym, T0).every((x) => new Date(x.ts).getUTCDay() % 6), 'no weekend sessions');
+  const summer = sessions([20, 21, 22].map((x) => ({ ts: Date.parse(`2026-07-01T${x}:00:00Z`), o: 1, h: 1, l: 1, c: x, live: true })), [], 'EURUSD=X/GBPUSD=X', T0); assert.deepEqual(summer.map((x) => [x.sd, x.c]), [['2026-07-01', 20], ['2026-07-02', 22]], '17:00 New York in summer too');
   const d: Bar[] = Array.from({ length: 900 }, (_, i) => { const c = 3 + Math.sin(i / 9); return { ts: T0 - (900 - i) * DAY, o: c, h: c, l: c, c }; }), n = baseRate(d, 'long', 1, 1, 20, P)!; near(n.all.target + n.all.stop + n.all.time, 1); assert.equal(baseRate(d, 'long', .3, 1, 20, P), null);
 });

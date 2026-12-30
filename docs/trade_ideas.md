@@ -30,7 +30,7 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 - **Curves**: `US2S5S`, `US2S10S`, `US5S10S`, `US2S30S`, `US5S30S`, `US10S30S`; long = steepener. Two Treasury futures at equal DV01, in basis points, set equal to the
   cash curve of 29 Dec 2026 (`CAL`). Against the cash curve the level was within about 1 bp over six weeks and 4 bp after ten, so calibrate again with new contracts.
 - **Ratios**: any two markets as `A/B`, equal money in each leg, both legs in their own currency; long = A over B. Not for Treasury futures (use a curve) and not for two
-  markets that share no trading hours. For curves and ratios only hours in which both legs traded count, ATR is made from hourly closes, and the target needs an hourly close too.
+  markets whose hourly bars start at different minutes (a US index or share at half past, a future on the hour): such an idea is refused. For curves and ratios only hours in which both legs traded count, ATR is made from hourly closes, and the target needs an hourly close too.
 - **Budget**: results count as booked, also beyond 1R. Open risk counts the way to the stop. A new idea is refused when net loss plus open risk would pass 50R, or when it is over 2R (1R once 25R are lost). Open risk = to the present stop.
 - **Hedge**: may have a negative expected value; says what it covers, costs and saves. Once its `review` time has passed, every post answers DECIDE until a change
   is sent for it (`keep`, `close`, `stop`, `target`, `until`). The stats count hedges apart; the risk budget holds them.
