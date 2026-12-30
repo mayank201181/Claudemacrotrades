@@ -43,9 +43,11 @@ With --upload (or --upload-dir) the run prints one CREATE_FILE block per file fo
 `bundle [--upload]` rebuilds and restages the day's files from state.json without transcribing.
 """
 import argparse
+import base64
 import concurrent.futures as cf
 import datetime as dt
 import email.utils
+import glob
 import hashlib
 import html
 import json
@@ -330,7 +332,9 @@ def write_episode(ep, text, minutes, usd, parts, date):
         f"- Source: {ep.get('source', 'rss')} · {ep['url']}",
         f"- Show page: https://podcasts.apple.com/podcast/id{ep['apple_id']}" if ep.get("apple_id") else
         f"- Link: {ep.get('link', '')}",
-        ("- Transcript: YouTube captions through Supadata; a speaker change is marked \">>\"; no offsets." +
+        (("- Transcript: the Gemini app listened to the video, which had no captions; no offsets, speakers as Gemini heard them."
+          if ep.get("heard") else
+          "- Transcript: YouTube captions through Supadata; a speaker change is marked \">>\"; no offsets.") +
          (" SHORT CLIP (under 150 words)." if words < 150 else ""))
         if ep.get("source") == "youtube" else
         f"- Transcriber: NVIDIA Nemotron 3.5 Transcribe (DeepInfra), no speaker labels; numbers are spelled out as "
@@ -372,6 +376,7 @@ def bundle(date, items, problems, skipped_note):
     """The day's Drive files: podcast transcripts in one file, YouTube transcripts in parts of at most PART_BYTES,
     and a small index the digests read first. Returns [(drive title, local path)], index last."""
     day = rpath("transcripts")
+    os.makedirs(day, exist_ok=True)
     built = dt.datetime.now(SGT).strftime("%Y-%m-%d %H:%M SGT")
     meta = {ch["name"]: ch for ch in read_channels()}
 
@@ -426,6 +431,8 @@ def bundle(date, items, problems, skipped_note):
              f"check that a part's first line carries this date.",
              "Podcasts: NVIDIA Nemotron on DeepInfra from the RSS audio, no speaker labels, numbers spelled out, offsets "
              "[h:mm:ss]. YouTube: the video's captions through Supadata, '>>' marks a speaker change, no offsets. "
+             "A few videos never get captions: there the item's header says that the Gemini app listened. A video older than "
+             "a day came late: its captions or Gemini's text were not there on the first nights. "
              "'before' in published_sgt: the exact time is not known, only that the video was up by then. "
              "Tier S: not a followed channel but found by the open search; its published time is to the nearest hour.",
              "To read one item: download the named file with Google Drive download_file_content (it lands in a local "
@@ -934,7 +941,8 @@ def search_youtube(hours, headlines, sd_key, llm_key, until):
 
 def take_picks(cands, state, taken):
     """The best MAX_PICKS of the day that no followed channel gave: a rerun the same day only fills what is left."""
-    earlier = [e["show"] for e in state["done"].values() if e.get("tier") == "S" and e.get("date") == sgt_date()]
+    earlier = [e["show"] for e in state["done"].values() if e.get("tier") == "S" and e.get("date") == sgt_date()
+               and not e.get("waited")]
     room, shows, out = MAX_PICKS - len(earlier), Counter(earlier), []
     for v in cands:
         guid = f"yt:{v['video_id']}"
@@ -1014,6 +1022,89 @@ def supadata_transcript(video_id, api_key):
     text = (content or "").strip()
     keep_captions(video_id, text, j.get("lang"))
     return text, j.get("lang")
+
+
+# A video that came without a text (captions not there yet, a live stream still running, a failed request) waits here, one
+# small file each, beside the running script like the captions: 21 of the 57 of 29 and 30 Dec 2026 had captions by the next
+# evening. The owner's yes, 28 Dec 2026, 10:35 SGT: ask again for late captions, and Gemini listens to what still has none.
+WAITING = os.path.join(HERE, "waiting")
+LISTENED = os.path.join(HERE, "listened")       # text files of the Gemini app, see README.md
+WAIT_HOURS = 80             # three more nights
+WAIT_FIELDS = ("guid", "video_id", "title", "show", "url", "link", "source", "before", "tier")
+
+
+def read_waiting():
+    """{video id: entry} of the videos that still wait; files older than WAIT_HOURS are removed."""
+    out = {}
+    for path in glob.glob(os.path.join(WAITING, "*.json")):
+        e = load_json(path, None)
+        try:
+            if time.time() - e["first"] > WAIT_HOURS * 3600:
+                os.remove(path)
+                continue
+            e["published"] = dt.datetime.fromisoformat(e["published"])
+            out[e["video_id"]] = e
+        except (OSError, KeyError, TypeError, ValueError) as err:
+            log(f"waiting file {os.path.basename(path)} not read: {err}")
+    return out
+
+
+def keep_waiting(v, why):
+    """Best effort: a video that cannot be noted is only not asked for again."""
+    if not os.path.isdir(WAITING):
+        return
+    path = os.path.join(WAITING, v["video_id"] + ".json")
+    old = load_json(path, None) or {}
+    e = {k: v[k] for k in WAIT_FIELDS if v.get(k) is not None}
+    e.update(published=v["published"].isoformat(), first=old.get("first", time.time()), asked=time.time(), why=why[:120])
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(e, f, ensure_ascii=False)
+        os.replace(tmp, path)
+    except OSError as err:
+        log(f"{v['video_id']} not noted as waiting: {err}")
+
+
+def read_listened():
+    """{video id: text, or "" where Gemini found neither speech nor words on the screen}. A block that has no END line or
+    whose answer is NOT AVAILABLE counts as not listened to."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(LISTENED, "*.txt")), key=os.path.getmtime):
+        if time.time() - os.path.getmtime(path) > 2 * WAIT_HOURS * 3600:
+            continue
+        with open(path, encoding="utf-8", errors="replace") as f:
+            body = f.read().replace("\r\n", "\n")
+        for m in re.finditer(r"^##### VIDEO ([\w-]{11}) *\n(.*?)^##### END \1 *$", body, re.M | re.S):
+            status, _, text = m[2].partition("\n")
+            status, text = status.strip().upper(), text.strip()
+            if status == "SPEECH" and text or status == "NO SPEECH":
+                out[m[1]] = ("(No speech; words on the screen:)\n" + text) if status == "NO SPEECH" and text else text
+    return out
+
+
+def waiting_list(state, date):
+    """The Drive file the Gemini app works through: what still has no text, markets first. Returns (title, path) or None."""
+    if not os.path.isdir(WAITING):
+        return None
+    heard = read_listened()
+    rows = [e for vid, e in read_waiting().items() if e["guid"] not in state["done"] and vid not in heard]
+    meta = {ch["name"]: ch for ch in read_channels()}
+    rows.sort(key=lambda e: (CAT_RANK.get(meta.get(e["show"], {}).get("cat"), 3),
+                             TIER_RANK.get(e.get("tier") or meta.get(e["show"], {}).get("tier"), 4),
+                             -e["published"].timestamp()))
+    day = rpath("transcripts")
+    os.makedirs(day, exist_ok=True)
+    out = os.path.join(day, f"youtube_waiting_{date}.md")
+    built = dt.datetime.now(SGT).strftime("%Y-%m-%d %H:%M SGT")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(f"# YouTube videos without captions · {date} (SGT), built {built} · {len(rows)} videos\n"
+                "# video id | link | channel | published SGT | title\n")
+        for e in rows:
+            f.write(" | ".join([e["video_id"], e["link"], e["show"], e["published"].astimezone(SGT).strftime("%Y-%m-%d %H:%M"),
+                                re.sub(r"\s+", " ", e["title"])]) + "\n")
+        f.write("# END OF LIST\n")
+    return "youtube_waiting_latest", out
 
 
 def find_upload_dir():
@@ -1105,12 +1196,21 @@ def cmd_run(a):
     if len(vids) > a.max_youtube:
         notes.append(f"{len(vids) - a.max_youtube} YouTube videos over the cap of {a.max_youtube}, not transcribed")
 
+    heard = read_listened()
+
     def do_video(v):
         if time.time() - t0 > a.cap_minutes * 60:
             return None
-        text, lang = supadata_transcript(v["video_id"], sd_key)
+        text = heard.get(v["video_id"])
+        v["heard"] = bool(text)
         if not text:
-            raise RuntimeError("empty transcript")
+            try:
+                text, _ = supadata_transcript(v["video_id"], sd_key)
+                if not text:
+                    raise RuntimeError("empty transcript")
+            except Exception as e:  # noqa: BLE001
+                keep_waiting(v, str(e))
+                raise
         v["apple_id"] = None
         return write_episode(v, text, 0, 0, 1, date)
 
@@ -1143,7 +1243,9 @@ def cmd_run(a):
                                             "show": v["show"], "minutes": 0, "words": words,
                                             "published": v["published"].isoformat(),
                                             **({"before": True} if v["before"] else {}),
-                                            **({"tier": v["tier"]} if v.get("tier") else {})}
+                                            **({"tier": v["tier"]} if v.get("tier") else {}),
+                                            **({"heard": True} if v["heard"] else {}),
+                                            **({"waited": True} if v.get("waited") else {})}
                 written += 1
                 if time.time() - saved > 5:
                     save_json(rpath("state.json"), state)
@@ -1155,6 +1257,7 @@ def cmd_run(a):
 
     # the followed channels first: a slow or broken search must cost them nothing
     todo_yt = vids[:a.max_youtube] if sd_key or a.dry else []
+    tried = {v["guid"] for v in vids}
     do_videos(todo_yt)
     if sd_key and (read_searches() or read_watch()):
         left = t0 + a.cap_minutes * 60 - time.time()
@@ -1174,7 +1277,17 @@ def cmd_run(a):
                     for v, name in zip(unnamed, names):
                         v["show"] = UNNAMED if isinstance(name, Exception) else name
                 log(f"open search: {len(picks)} videos chosen")
+                tried |= {v["guid"] for v in picks}
                 do_videos(picks)
+
+    # What came without a text on the last nights: one request a night over all runs, and none where a text is there already
+    if sd_key:
+        late = [{**e, "waited": True, "before": e.get("before", False)} for vid, e in read_waiting().items()
+                if e["guid"] not in state["done"] and e["guid"] not in tried
+                and (heard.get(vid) or vid not in heard and (kept_captions(vid)
+                                                            or time.time() - e["asked"] > CAPTIONS_HOURS * 3600))]
+        log(f"waiting: {len(late)} videos of the last nights asked for again")
+        do_videos(late)
 
     if a.dry:
         for n in notes + problems:
@@ -1190,6 +1303,11 @@ def cmd_run(a):
         print("  note: " + n)
     upload_dir = a.upload_dir or (find_upload_dir() if a.upload else None)
     if upload_dir and items:
+        todo_gemini = _safe(waiting_list, state, date)
+        if isinstance(todo_gemini, tuple):
+            files.insert(-1, todo_gemini)       # the index stays last
+        elif todo_gemini:
+            log(f"no list of waiting videos: {todo_gemini}")
         print_uploads(files, upload_dir)
     return 0
 
@@ -1223,6 +1341,35 @@ def cmd_bundle(a):
     upload_dir = a.upload_dir or (find_upload_dir() if a.upload else None)
     if upload_dir:
         print_uploads(files, upload_dir)
+    return 0
+
+
+def cmd_take(a):
+    """Keeps a text file of the Gemini app for the next runs. The source is the file itself or the saved answer of Google
+    Drive's download_file_content (JSON with the content in base64)."""
+    with open(a.source, "rb") as f:
+        raw = f.read()
+    try:
+        j = json.loads(raw)
+        while isinstance(j, list):
+            j = j[0]
+        if isinstance(j, dict) and isinstance(j.get("text"), str) and "content" not in j:
+            j = json.loads(j["text"])
+        raw = base64.b64decode(j["content"])
+    except (ValueError, KeyError, TypeError, IndexError):
+        pass
+    name = f"{sgt_date()}_{hashlib.sha256(raw).hexdigest()[:10]}.txt"
+    os.makedirs(LISTENED, exist_ok=True)
+    before = read_listened()
+    path = os.path.join(LISTENED, name)
+    with open(path, "wb") as f:
+        f.write(raw)
+    now = read_listened()
+    if not re.search(rb"(?m)^##### VIDEO ", raw):
+        os.remove(path)
+        print("FAILED: no line '##### VIDEO' in this file, nothing kept")
+        return 1
+    print(f"ok: {len(raw)} bytes kept, {len(now)} videos listened to in all, {len(set(now) - set(before))} of them new")
     return 0
 
 
@@ -1274,6 +1421,9 @@ def main(argv):
     bu.add_argument("--upload-dir", default=None)
     bu.add_argument("--upload", action="store_true")
     bu.set_defaults(fn=cmd_bundle)
+    t = sub.add_parser("take")
+    t.add_argument("source")
+    t.set_defaults(fn=cmd_take)
     s = sub.add_parser("status")
     s.set_defaults(fn=cmd_status)
     a = ap.parse_args(argv)

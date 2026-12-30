@@ -1,6 +1,7 @@
 """The transcriber's list of new uploads (scripts/transcribe/transcribe.py), offline. YouTube's feed lists 15 uploads, a
 few hours of Bloomberg's at the 04:20 run (audit, 22 Dec 2026): a full feed is followed by the regular videos and the
 Shorts apart, and one of those that is full too by the provider's list (28 Dec 2026: Al Jazeera's Shorts were lost)."""
+import base64
 import datetime as dt
 import importlib.util
 import json
@@ -445,3 +446,128 @@ def test_a_day_without_a_time_or_no_date_at_all_does_not_make_a_new_video_old(tr
     quiet = {v["video_id"]: v for v in found if v["show"] == "Quiet"}
     assert set(quiet) == {"q0", "q1"} and all(v["before"] for v in quiet.values())
     assert all(v["published"] <= dt.datetime.now(dt.timezone.utc) for v in quiet.values())
+
+
+# ------------------------------------------------------------ late captions and the Gemini app's texts (30 Dec 2026)
+
+@pytest.fixture
+def late(tr, tmp_path, monkeypatch):
+    monkeypatch.setenv("deepinfra_api_key", "test-key")
+    (tmp_path / "youtube_channels.tsv").write_text("A|UUquiet|Quiet|MKT\n")
+    monkeypatch.setattr(tr, "discover_podcasts", lambda hours, state, cache: ([], []))
+    for name in ("waiting", "listened", "captions"):
+        (tmp_path / name).mkdir()
+        monkeypatch.setattr(tr, name.upper(), str(tmp_path / name))
+    tr.new, tr.texts, tr.asked = [], {}, []
+    monkeypatch.setattr(tr, "discover_youtube", lambda hours, state: (
+        [dict(v) for v in tr.new if v["guid"] not in state["done"]], []))
+
+    def get(url, timeout=60, headers=None):
+        vid = url.split("videoId=")[1].split("&")[0]
+        tr.asked.append(vid)
+        if isinstance(tr.texts.get(vid), Exception):
+            raise tr.texts[vid]
+        return json.dumps({"content": tr.texts.get(vid, ""), "lang": "en"}).encode()
+    monkeypatch.setattr(tr, "http_get", get)
+    return tr
+
+
+def video(vid, show="Quiet", **more):
+    link = f"https://www.youtube.com/watch?v={vid}"
+    return {"guid": f"yt:{vid}", "video_id": vid, "title": f"{vid} title", "published": NOW - dt.timedelta(hours=5),
+            "before": False, "show": show, "url": link, "source": "youtube", "link": link, **more}
+
+
+def age(tmp_path, vid, asked=None, first=None):
+    path = tmp_path / "waiting" / f"{vid}.json"
+    e = json.loads(path.read_text())
+    e["asked"] -= (asked or 0) * 3600
+    e["first"] -= (first or 0) * 3600
+    path.write_text(json.dumps(e))
+
+
+def run(tr, tmp_path, *args):
+    tr.asked.clear()
+    assert tr.main(["run", *args]) == 0
+    return json.loads((tmp_path / "state.json").read_text())["done"] if (tmp_path / "state.json").exists() else {}
+
+
+V1, V2, V3 = "aaaaaaaaaa1", "aaaaaaaaaa2", "aaaaaaaaaa3"
+
+
+def test_a_video_without_captions_is_asked_for_again_once_a_night(late, tmp_path):
+    late.new = [video(V1), video(V2, tier="S")]
+    late.texts = {V2: urllib.error.URLError("live")}
+    assert run(late, tmp_path) == {} and sorted(late.asked) == [V1, V2]
+    late.new = []
+    run(late, tmp_path)
+    assert late.asked == []                                 # another run of the same night
+    late.texts = {V1: "word " * 200, V2: "word " * 200}
+    age(tmp_path, V1, asked=24), age(tmp_path, V2, asked=24)
+    done = run(late, tmp_path)
+    assert sorted(late.asked) == [V1, V2] and set(done) == {f"yt:{V1}", f"yt:{V2}"}
+    assert done[f"yt:{V2}"]["tier"] == "S" and done[f"yt:{V2}"]["waited"]
+    assert done[f"yt:{V1}"]["published"] == video(V1)["published"].isoformat()
+    assert late.take_picks([video("new", show="Quiet")] * 1, {"done": done}, set())     # they use none of today's places
+    # the private copy of 00:20 has its own state: the main run takes the same text from the cache, unpaid
+    (tmp_path / "state.json").unlink()
+    assert set(run(late, tmp_path)) == set(done) and late.asked == []
+    run(late, tmp_path)
+    assert late.asked == []
+
+
+def test_a_new_video_is_asked_once_in_a_run_and_a_wait_ends(late, tmp_path):
+    late.new = [video(V1)]
+    run(late, tmp_path)
+    age(tmp_path, V1, asked=24)
+    run(late, tmp_path)
+    assert late.asked == [V1]
+    late.new = []
+    age(tmp_path, V1, asked=24, first=late.WAIT_HOURS + 1)
+    run(late, tmp_path)
+    assert late.asked == [] and not list((tmp_path / "waiting").iterdir())
+
+
+def test_what_gemini_heard_joins_the_day(late, tmp_path):
+    late.new = [video(V1), video(V2), video(V3)]
+    run(late, tmp_path)
+    late.new = []
+    (tmp_path / "listened" / "a.txt").write_text(
+        f"Preface\n##### VIDEO {V1}\nSPEECH\nRates will fall. " + "word " * 200 + f"\n##### END {V1}\n\n"
+        f"##### VIDEO {V2}\nNO SPEECH\n##### END {V2}\n##### VIDEO {V3}\nSPEECH\ncut off here")
+    done = run(late, tmp_path)
+    assert set(done) == {f"yt:{V1}"} and done[f"yt:{V1}"]["heard"] and late.asked == []
+    text = (tmp_path / done[f"yt:{V1}"]["file"]).read_text(encoding="utf-8")
+    assert "the Gemini app listened" in text and "through Supadata" not in text and "Rates will fall." in text
+    title, path = late.waiting_list({"done": done}, late.sgt_date())
+    rows = [ln for ln in pathlib.Path(path).read_text(encoding="utf-8").splitlines() if not ln.startswith("#")]
+    assert title == "youtube_waiting_latest" and [r.split(" | ")[0] for r in rows] == [V3]     # the cut-off one stays
+    for v in (V2, V3):
+        age(tmp_path, v, asked=24)
+    run(late, tmp_path)
+    assert late.asked == [V3]                               # nothing to ask for in a silent clip
+
+
+def test_the_list_for_gemini_is_uploaded_before_the_index(late, tmp_path, capsys):
+    late.new, late.texts = [video(V1), video(V2)], {V1: "word " * 200}
+    run(late, tmp_path, "--upload-dir", str(tmp_path / "up"))
+    titles = [ln.split(" = ")[1] for ln in capsys.readouterr().out.splitlines() if ln.startswith("title = ")]
+    assert titles[-2:] == ["youtube_waiting_latest", "transcripts_index_latest"]
+    assert V2 in (tmp_path / "up" / "youtube_waiting_latest.md").read_text()
+
+
+def test_a_checkout_without_the_folders_notes_nothing(late, tmp_path, monkeypatch):
+    monkeypatch.setattr(late, "WAITING", str(tmp_path / "none"))
+    late.new = [video(V1)]
+    run(late, tmp_path)
+    assert not (tmp_path / "none").exists() and late.waiting_list({"done": {}}, "2026-12-30") is None
+
+
+def test_take_keeps_a_drive_answer_and_refuses_another_file(late, tmp_path, capsys):
+    text = f"##### VIDEO {V1}\nSPEECH\nGold at 4,300.\n##### END {V1}\n"
+    got = tmp_path / "answer.json"
+    got.write_text(json.dumps({"content": base64.b64encode(text.encode()).decode(), "title": "x"}))
+    assert late.main(["take", str(got)]) == 0 and "1 of them new" in capsys.readouterr().out
+    assert late.read_listened() == {V1: "Gold at 4,300."}
+    got.write_text("nothing here")
+    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 1
