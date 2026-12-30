@@ -103,7 +103,7 @@
   // inside Sources (`in`): their buttons are in its row, and Sources reopens the tab used last in any of the three. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
-    analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
+    analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'maps', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
     research: { in: 'sources', row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
     sources: { row: 'sourceTabs', tabs: ['substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
@@ -751,12 +751,12 @@
     $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'maps', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#grokBar').hidden = ONE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'maps', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own || onDigest() ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -892,6 +892,7 @@
     if (state.tab === 'research') return window.MacroDeskStudies.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
     if (state.tab === 'miltonberg') return window.MacroDeskMilton.render($('#scoresBody'), { esc, store, active: () => state.tab === 'miltonberg' });
+    if (state.tab === 'maps') return window.MacroDeskMaps.render($('#scoresBody'), { esc, active: () => state.tab === 'maps' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
     if (state.tab === 'analogs' && canOpenAnalogs()) return window.MacroDeskAnalogs.render($('#scoresBody'), { esc, store, active: () => state.tab === 'analogs' && canOpenAnalogs() });
     if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
