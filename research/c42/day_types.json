@@ -1,0 +1,6449 @@
+{
+  "as_of": "2026-12-24",
+  "cut": "18:30 America/New_York",
+  "calendar": "US cash sessions",
+  "units": "Price changes in bp of price, yields in bp. z uses only the prior 21 valid moves.",
+  "like": "Earlier same name and polarity, same sign in today's leader, including unnamed as its own group.",
+  "normal": "All earlier valid evenings with the same sign in today's leader.",
+  "outcome": "From the day's local close in that market, aligned to the starting sign, in starting normal days. Only paths published by the card time.",
+  "tests": "Signed z in support of the winner or nearest family. The two anchors need 0.35 each and one needs 1. Two other votes need 0.10 each.",
+  "runner": "On an unnamed date the runner is the closest pattern and the score refers to it.",
+  "confidence": "Rule margin and confirmations. Not a probability or an attribution of cause.",
+  "days": [
+    {
+      "date": "2026-10-01",
+      "available_utc": "2026-10-01T22:30:00+00:00",
+      "singapore_date": "2026-10-02",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "ASX200",
+      "runner_up": "ai_chips",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.687573,
+      "margin": 0.028957,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.327321,
+          "TECH": -0.107071
+        },
+        "confirmations": {
+          "TAIEX": 0.745755,
+          "KOSPI": 1.106933,
+          "N225": 2.808548
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 30.603465,
+          "z": 0.327321
+        },
+        {
+          "market": "RUT",
+          "move_bp": 34.931227,
+          "z": 0.434392
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 86.224085,
+          "z": 0.745755
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": 194.953609,
+          "z": 1.106933
+        },
+        {
+          "market": "N225",
+          "move_bp": 330.019067,
+          "z": 2.808548
+        },
+        {
+          "market": "ASX200",
+          "move_bp": -198.991294,
+          "z": -3.573739
+        }
+      ],
+      "like_days": 1153,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1152,
+            "continued": 486,
+            "share": 0.421875,
+            "mean_z": -0.216549,
+            "round_trip_z": 0.085701,
+            "net_z": -0.302251
+          },
+          "normal": {
+            "n": 3047,
+            "continued": 1317,
+            "share": 0.432228,
+            "mean_z": -0.165886,
+            "round_trip_z": 0.084787,
+            "net_z": -0.250673
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1148,
+            "continued": 455,
+            "share": 0.396341,
+            "mean_z": -0.634891,
+            "round_trip_z": 0.085681,
+            "net_z": -0.720572
+          },
+          "normal": {
+            "n": 3031,
+            "continued": 1185,
+            "share": 0.39096,
+            "mean_z": -0.557786,
+            "round_trip_z": 0.084775,
+            "net_z": -0.642561
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but Nasdaq 100 performance against small caps went the other way."
+    },
+    {
+      "date": "2026-10-02",
+      "available_utc": "2026-10-02T22:30:00+00:00",
+      "singapore_date": "2026-10-03",
+      "name": "risk_aversion",
+      "polarity": -1,
+      "leader": "VIX",
+      "runner_up": "growth",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 0.857027,
+      "margin": 0.165516,
+      "signed_support": {
+        "anchors": {
+          "SPX": 1.092254,
+          "VIX": 1.121588
+        },
+        "confirmations": {
+          "US10Y": 0.800752,
+          "USDJPY": -0.267678,
+          "AUDUSD": 0.913485
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": 73.39775,
+          "z": 1.092254
+        },
+        {
+          "market": "VIX",
+          "move_bp": -658.937773,
+          "z": -1.121588
+        },
+        {
+          "market": "US10Y",
+          "move_bp": 3.999996,
+          "z": 0.800752
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -17.588583,
+          "z": -0.267678
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 36.879294,
+          "z": 0.913485
+        }
+      ],
+      "like_days": 430,
+      "following": {
+        "5": {
+          "like": {
+            "n": 430,
+            "continued": 201,
+            "share": 0.467442,
+            "mean_z": -0.372122,
+            "round_trip_z": 0.130383,
+            "net_z": -0.502505
+          },
+          "normal": {
+            "n": 3607,
+            "continued": 1744,
+            "share": 0.483504,
+            "mean_z": -0.438523,
+            "round_trip_z": 0.131321,
+            "net_z": -0.569844
+          }
+        },
+        "20": {
+          "like": {
+            "n": 429,
+            "continued": 205,
+            "share": 0.477855,
+            "mean_z": -1.09974,
+            "round_trip_z": 0.130379,
+            "net_z": -1.230119
+          },
+          "normal": {
+            "n": 3596,
+            "continued": 1636,
+            "share": 0.45495,
+            "mean_z": -1.229415,
+            "round_trip_z": 0.131413,
+            "net_z": -1.360827
+          }
+        }
+      },
+      "sentence": "The S&P 500 rose and the VIX fell, a pattern consistent with a return of risk appetite."
+    },
+    {
+      "date": "2026-10-05",
+      "available_utc": "2026-10-05T22:30:00+00:00",
+      "singapore_date": "2026-10-06",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "IBOV",
+      "runner_up": "ai_chips",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.903935,
+      "margin": 0.149272,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.944608,
+          "TECH": 0.265335
+        },
+        "confirmations": {
+          "TAIEX": 2.338747,
+          "KOSPI": null,
+          "N225": 1.718394
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 87.156056,
+          "z": 0.944608
+        },
+        {
+          "market": "RUT",
+          "move_bp": 50.266479,
+          "z": 0.679273
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 255.034957,
+          "z": 2.338747
+        },
+        {
+          "market": "N225",
+          "move_bp": 239.703024,
+          "z": 1.718394
+        },
+        {
+          "market": "IBOV",
+          "move_bp": 770.215756,
+          "z": 8.472008
+        }
+      ],
+      "like_days": 1352,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1349,
+            "continued": 744,
+            "share": 0.55152,
+            "mean_z": 0.139071,
+            "round_trip_z": 0.086528,
+            "net_z": 0.052543
+          },
+          "normal": {
+            "n": 3317,
+            "continued": 1822,
+            "share": 0.549292,
+            "mean_z": 0.143919,
+            "round_trip_z": 0.090729,
+            "net_z": 0.053191
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1345,
+            "continued": 763,
+            "share": 0.567286,
+            "mean_z": 0.635615,
+            "round_trip_z": 0.086508,
+            "net_z": 0.549108
+          },
+          "normal": {
+            "n": 3305,
+            "continued": 1910,
+            "share": 0.577912,
+            "mean_z": 0.656181,
+            "round_trip_z": 0.090679,
+            "net_z": 0.565502
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but Nasdaq 100 performance against small caps moved too little."
+    },
+    {
+      "date": "2026-10-06",
+      "available_utc": "2026-10-06T22:30:00+00:00",
+      "singapore_date": "2026-10-07",
+      "name": "ai_chips",
+      "polarity": 1,
+      "leader": "RUT",
+      "runner_up": "china",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 0.609801,
+      "margin": 0.006084,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.526195,
+          "TECH": 1.326025
+        },
+        "confirmations": {
+          "TAIEX": 0.194488,
+          "KOSPI": -0.477571,
+          "N225": 0.689094
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 47.634559,
+          "z": 0.526195
+        },
+        {
+          "market": "RUT",
+          "move_bp": -59.146527,
+          "z": -0.799831
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 22.230373,
+          "z": 0.194488
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -89.024001,
+          "z": -0.477571
+        },
+        {
+          "market": "N225",
+          "move_bp": 105.382457,
+          "z": 0.689094
+        }
+      ],
+      "like_days": 57,
+      "following": {
+        "5": {
+          "like": {
+            "n": 57,
+            "continued": 26,
+            "share": 0.45614,
+            "mean_z": -0.06123,
+            "round_trip_z": 0.05285,
+            "net_z": -0.11408
+          },
+          "normal": {
+            "n": 3165,
+            "continued": 1398,
+            "share": 0.441706,
+            "mean_z": -0.163704,
+            "round_trip_z": 0.04375,
+            "net_z": -0.207454
+          }
+        },
+        "20": {
+          "like": {
+            "n": 56,
+            "continued": 25,
+            "share": 0.446429,
+            "mean_z": 0.122389,
+            "round_trip_z": 0.052786,
+            "net_z": 0.069603
+          },
+          "normal": {
+            "n": 3143,
+            "continued": 1231,
+            "share": 0.391664,
+            "mean_z": -0.488904,
+            "round_trip_z": 0.043747,
+            "net_z": -0.532652
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 rose and beat small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-10-07",
+      "available_utc": "2026-10-07T22:30:00+00:00",
+      "singapore_date": "2026-10-08",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "STI",
+      "runner_up": "dollar_funding",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.634294,
+      "margin": 0.071483,
+      "signed_support": {
+        "anchors": {
+          "USD": 0.783374,
+          "EM": 0.68189
+        },
+        "confirmations": {
+          "SPX": 0.32424,
+          "GOLD": 1.160324,
+          "USDJPY": -0.024203
+        }
+      },
+      "prices": [
+        {
+          "market": "EURUSD",
+          "move_bp": -56.003122,
+          "z": -2.30442
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -1.202772,
+          "z": -0.024203
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -46.907143,
+          "z": -1.581777
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 18.764332,
+          "z": 0.604531
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -31.33904,
+          "z": -0.783374
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -43.127504,
+          "z": -1.026863
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 34.776231,
+          "z": 1.339045
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 17.922095,
+          "z": 0.48938
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 20.483523,
+          "z": 0.489337
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 1.596894,
+          "z": 0.176701
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": 9.041975,
+          "z": 0.127058
+        },
+        {
+          "market": "USDTHB",
+          "move_bp": 20.864291,
+          "z": 0.547671
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 13.779651,
+          "z": 0.81611
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": 23.60296,
+          "z": 0.842208
+        },
+        {
+          "market": "USDBRL",
+          "move_bp": 70.869816,
+          "z": 0.954451
+        },
+        {
+          "market": "USDMXN",
+          "move_bp": 0.556023,
+          "z": 0.008826
+        },
+        {
+          "market": "USDZAR",
+          "move_bp": 57.713903,
+          "z": 1.044422
+        },
+        {
+          "market": "SPX",
+          "move_bp": -21.946936,
+          "z": -0.32424
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -110.81632,
+          "z": -1.160324
+        },
+        {
+          "market": "STI",
+          "move_bp": -163.289387,
+          "z": -2.797115
+        }
+      ],
+      "like_days": 1205,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1204,
+            "continued": 576,
+            "share": 0.478405,
+            "mean_z": 0.025023,
+            "round_trip_z": 0.132172,
+            "net_z": -0.107149
+          },
+          "normal": {
+            "n": 3148,
+            "continued": 1521,
+            "share": 0.483164,
+            "mean_z": 0.064111,
+            "round_trip_z": 0.137477,
+            "net_z": -0.073366
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1201,
+            "continued": 507,
+            "share": 0.422148,
+            "mean_z": -0.42222,
+            "round_trip_z": 0.132131,
+            "net_z": -0.554352
+          },
+          "normal": {
+            "n": 3131,
+            "continued": 1301,
+            "share": 0.415522,
+            "mean_z": -0.415655,
+            "round_trip_z": 0.137481,
+            "net_z": -0.553136
+          }
+        }
+      },
+      "sentence": "The dollar funding pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-10-08",
+      "available_utc": "2026-10-08T22:30:00+00:00",
+      "singapore_date": "2026-10-09",
+      "name": "ai_chips",
+      "polarity": -1,
+      "leader": "NDX",
+      "runner_up": "energy_supply",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "high",
+      "rule_score": 1.368356,
+      "margin": 0.626147,
+      "signed_support": {
+        "anchors": {
+          "NDX": 1.504849,
+          "TECH": 1.546094
+        },
+        "confirmations": {
+          "TAIEX": 0.962472,
+          "KOSPI": 1.468023,
+          "N225": 0.967554
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -139.367271,
+          "z": -1.504849
+        },
+        {
+          "market": "RUT",
+          "move_bp": 3.32927,
+          "z": 0.041245
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -98.969203,
+          "z": -0.962472
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -261.570172,
+          "z": -1.468023
+        },
+        {
+          "market": "N225",
+          "move_bp": -141.870704,
+          "z": -0.967554
+        }
+      ],
+      "like_days": 127,
+      "following": {
+        "5": {
+          "like": {
+            "n": 127,
+            "continued": 49,
+            "share": 0.385827,
+            "mean_z": -0.683772,
+            "round_trip_z": 0.031665,
+            "net_z": -0.715437
+          },
+          "normal": {
+            "n": 3043,
+            "continued": 1254,
+            "share": 0.412093,
+            "mean_z": -0.326444,
+            "round_trip_z": 0.027601,
+            "net_z": -0.354045
+          }
+        },
+        "20": {
+          "like": {
+            "n": 127,
+            "continued": 47,
+            "share": 0.370079,
+            "mean_z": -1.6336,
+            "round_trip_z": 0.031665,
+            "net_z": -1.665265
+          },
+          "normal": {
+            "n": 3032,
+            "continued": 1140,
+            "share": 0.375989,
+            "mean_z": -1.036765,
+            "round_trip_z": 0.027619,
+            "net_z": -1.064384
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 fell and trailed small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-10-09",
+      "available_utc": "2026-10-09T22:30:00+00:00",
+      "singapore_date": "2026-10-10",
+      "name": "china",
+      "polarity": 1,
+      "leader": "HSCEI",
+      "runner_up": "risk_aversion",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "medium",
+      "rule_score": 1.266383,
+      "margin": 0.562931,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 1.907619,
+          "AUDUSD": 0.89329
+        },
+        "confirmations": {
+          "USDCNH": 1.779025,
+          "COPPER": 1.371389,
+          "USDSGD": 0.045417
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": 16.170643,
+          "z": 0.185952
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": 171.385889,
+          "z": 1.933012
+        },
+        {
+          "market": "HSI",
+          "move_bp": 178.913782,
+          "z": 1.907619
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 36.327691,
+          "z": 0.89329
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": -15.78506,
+          "z": -1.779025
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 189.446034,
+          "z": 1.371389
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": -0.781258,
+          "z": -0.045417
+        }
+      ],
+      "like_days": 273,
+      "following": {
+        "5": {
+          "like": {
+            "n": 273,
+            "continued": 148,
+            "share": 0.542125,
+            "mean_z": 0.582541,
+            "round_trip_z": 0.067854,
+            "net_z": 0.514686
+          },
+          "normal": {
+            "n": 3239,
+            "continued": 1702,
+            "share": 0.525471,
+            "mean_z": 0.199352,
+            "round_trip_z": 0.065699,
+            "net_z": 0.133653
+          }
+        },
+        "20": {
+          "like": {
+            "n": 271,
+            "continued": 143,
+            "share": 0.527675,
+            "mean_z": 0.790561,
+            "round_trip_z": 0.067749,
+            "net_z": 0.722812
+          },
+          "normal": {
+            "n": 3227,
+            "continued": 1767,
+            "share": 0.547567,
+            "mean_z": 0.823693,
+            "round_trip_z": 0.065597,
+            "net_z": 0.758096
+          }
+        }
+      },
+      "sentence": "Chinese stocks rose and the Australian dollar rose, a pattern consistent with a stronger China outlook."
+    },
+    {
+      "date": "2026-10-12",
+      "available_utc": "2026-10-12T22:30:00+00:00",
+      "singapore_date": "2026-10-13",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDINR",
+      "runner_up": "ai_chips",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.518597,
+      "margin": 0.076681,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.73842,
+          "TECH": 0.098775
+        },
+        "confirmations": {
+          "TAIEX": 0.023564,
+          "KOSPI": 1.982225,
+          "N225": null
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -70.734743,
+          "z": -0.73842
+        },
+        {
+          "market": "RUT",
+          "move_bp": -44.531846,
+          "z": -0.639645
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -2.328061,
+          "z": -0.023564
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -364.763792,
+          "z": -1.982225
+        },
+        {
+          "market": "USDINR",
+          "move_bp": -106.891046,
+          "z": -7.006434
+        }
+      ],
+      "like_days": 38,
+      "following": {
+        "5": {
+          "like": {
+            "n": 18,
+            "continued": 4,
+            "share": 0.222222,
+            "mean_z": -1.550093,
+            "round_trip_z": 0.375909,
+            "net_z": -1.926002
+          },
+          "normal": {
+            "n": 58,
+            "continued": 10,
+            "share": 0.172414,
+            "mean_z": -1.536879,
+            "round_trip_z": 0.403069,
+            "net_z": -1.939948
+          }
+        },
+        "20": {
+          "like": {
+            "n": 16,
+            "continued": 1,
+            "share": 0.0625,
+            "mean_z": -5.17829,
+            "round_trip_z": 0.381469,
+            "net_z": -5.559758
+          },
+          "normal": {
+            "n": 39,
+            "continued": 2,
+            "share": 0.051282,
+            "mean_z": -5.502274,
+            "round_trip_z": 0.40002,
+            "net_z": -5.902295
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but Nasdaq 100 performance against small caps moved too little."
+    },
+    {
+      "date": "2026-10-13",
+      "available_utc": "2026-10-13T22:30:00+00:00",
+      "singapore_date": "2026-10-14",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "KOSPI",
+      "runner_up": "ai_chips",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.875074,
+      "margin": 0.246039,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.328307,
+          "TECH": -0.242941
+        },
+        "confirmations": {
+          "TAIEX": 2.026414,
+          "KOSPI": 3.065278,
+          "N225": 1.344568
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -31.051585,
+          "z": -0.328307
+        },
+        {
+          "market": "RUT",
+          "move_bp": -39.75646,
+          "z": -0.571249
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -194.850737,
+          "z": -2.026414
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -546.486542,
+          "z": -3.065278
+        },
+        {
+          "market": "N225",
+          "move_bp": -181.570578,
+          "z": -1.344568
+        }
+      ],
+      "like_days": 1134,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1131,
+            "continued": 482,
+            "share": 0.426172,
+            "mean_z": -0.152231,
+            "round_trip_z": 0.059745,
+            "net_z": -0.211976
+          },
+          "normal": {
+            "n": 2945,
+            "continued": 1298,
+            "share": 0.440747,
+            "mean_z": -0.101469,
+            "round_trip_z": 0.061716,
+            "net_z": -0.163185
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1125,
+            "continued": 464,
+            "share": 0.412444,
+            "mean_z": -0.70529,
+            "round_trip_z": 0.059602,
+            "net_z": -0.764893
+          },
+          "normal": {
+            "n": 2921,
+            "continued": 1267,
+            "share": 0.433756,
+            "mean_z": -0.455481,
+            "round_trip_z": 0.061659,
+            "net_z": -0.51714
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but Nasdaq 100 performance against small caps went the other way."
+    },
+    {
+      "date": "2026-10-14",
+      "available_utc": "2026-10-14T22:30:00+00:00",
+      "singapore_date": "2026-10-15",
+      "name": "risk_aversion",
+      "polarity": 1,
+      "leader": "VIX",
+      "runner_up": "central_bank",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 1.444113,
+      "margin": 0.13983,
+      "signed_support": {
+        "anchors": {
+          "SPX": 1.913716,
+          "VIX": 2.459893
+        },
+        "confirmations": {
+          "US10Y": 0.575578,
+          "USDJPY": 0.020638,
+          "AUDUSD": 0.394008
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -110.833138,
+          "z": -1.913716
+        },
+        {
+          "market": "VIX",
+          "move_bp": 1047.806374,
+          "z": 2.459893
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -2.699995,
+          "z": -0.575578
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -0.757547,
+          "z": -0.020638
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -16.040921,
+          "z": -0.394008
+        }
+      ],
+      "like_days": 510,
+      "following": {
+        "5": {
+          "like": {
+            "n": 509,
+            "continued": 204,
+            "share": 0.400786,
+            "mean_z": -0.311786,
+            "round_trip_z": 0.137956,
+            "net_z": -0.449742
+          },
+          "normal": {
+            "n": 3061,
+            "continued": 1434,
+            "share": 0.468474,
+            "mean_z": 0.159913,
+            "round_trip_z": 0.136515,
+            "net_z": 0.023398
+          }
+        },
+        "20": {
+          "like": {
+            "n": 507,
+            "continued": 214,
+            "share": 0.422091,
+            "mean_z": 0.193949,
+            "round_trip_z": 0.138134,
+            "net_z": 0.055814
+          },
+          "normal": {
+            "n": 3045,
+            "continued": 1566,
+            "share": 0.514286,
+            "mean_z": 0.932953,
+            "round_trip_z": 0.136684,
+            "net_z": 0.79627
+          }
+        }
+      },
+      "sentence": "The S&P 500 fell and the VIX rose, a pattern consistent with risk aversion."
+    },
+    {
+      "date": "2026-10-15",
+      "available_utc": "2026-10-15T22:30:00+00:00",
+      "singapore_date": "2026-10-16",
+      "name": "term_premium",
+      "polarity": -1,
+      "leader": "US10Y",
+      "runner_up": "dollar_funding",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 1.204997,
+      "margin": 0.225397,
+      "signed_support": {
+        "anchors": {
+          "US30Y": 2.124913,
+          "SLOPE": 1.345735
+        },
+        "confirmations": {
+          "US10Y": 2.175228,
+          "SPX": 0.526191,
+          "GOLD": -1.472897
+        }
+      },
+      "prices": [
+        {
+          "market": "US30Y",
+          "move_bp": -9.600019,
+          "z": -2.124913
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -10.099983,
+          "z": -2.175228
+        },
+        {
+          "market": "US2Y",
+          "move_bp": -5.0,
+          "z": -0.829493
+        },
+        {
+          "market": "SPX",
+          "move_bp": 32.543481,
+          "z": 0.526191
+        },
+        {
+          "market": "GOLD",
+          "move_bp": 151.416044,
+          "z": 1.472897
+        }
+      ],
+      "like_days": 177,
+      "following": {
+        "5": {
+          "like": {
+            "n": 177,
+            "continued": 72,
+            "share": 0.40678,
+            "mean_z": -0.576812,
+            "round_trip_z": 0.11394,
+            "net_z": -0.690752
+          },
+          "normal": {
+            "n": 3382,
+            "continued": 1694,
+            "share": 0.500887,
+            "mean_z": -0.070281,
+            "round_trip_z": 0.103713,
+            "net_z": -0.173995
+          }
+        },
+        "20": {
+          "like": {
+            "n": 177,
+            "continued": 85,
+            "share": 0.480226,
+            "mean_z": -0.245714,
+            "round_trip_z": 0.11394,
+            "net_z": -0.359653
+          },
+          "normal": {
+            "n": 3369,
+            "continued": 1741,
+            "share": 0.516771,
+            "mean_z": -0.0122,
+            "round_trip_z": 0.103486,
+            "net_z": -0.115687
+          }
+        }
+      },
+      "sentence": "The US thirty-year yield fell and the ten-year move was below the two-year move after adjusting each for its usual volatility."
+    },
+    {
+      "date": "2026-10-16",
+      "available_utc": "2026-10-16T22:30:00+00:00",
+      "singapore_date": "2026-10-17",
+      "name": "energy_supply",
+      "polarity": 1,
+      "leader": "BRENT",
+      "runner_up": "risk_aversion",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 1.203081,
+      "margin": -0.098572,
+      "signed_support": {
+        "anchors": {
+          "OIL": 1.691126,
+          "SPX": 1.787787
+        },
+        "confirmations": {
+          "USDNOK": 1.318984,
+          "USDCAD": 1.093376,
+          "NATGAS": -1.21681
+        }
+      },
+      "prices": [
+        {
+          "market": "BRENT",
+          "move_bp": 371.979089,
+          "z": 1.880922
+        },
+        {
+          "market": "WTI",
+          "move_bp": 351.128141,
+          "z": 1.501331
+        },
+        {
+          "market": "SPX",
+          "move_bp": -109.270998,
+          "z": -1.787787
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -48.017845,
+          "z": -1.318984
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -32.432237,
+          "z": -1.093376
+        },
+        {
+          "market": "NATGAS",
+          "move_bp": -370.828559,
+          "z": -1.21681
+        }
+      ],
+      "like_days": 91,
+      "following": {
+        "5": {
+          "like": {
+            "n": 79,
+            "continued": 40,
+            "share": 0.506329,
+            "mean_z": 0.084326,
+            "round_trip_z": 0.053934,
+            "net_z": 0.030392
+          },
+          "normal": {
+            "n": 2931,
+            "continued": 1650,
+            "share": 0.562948,
+            "mean_z": 0.196312,
+            "round_trip_z": 0.057097,
+            "net_z": 0.139215
+          }
+        },
+        "20": {
+          "like": {
+            "n": 53,
+            "continued": 32,
+            "share": 0.603774,
+            "mean_z": 0.779267,
+            "round_trip_z": 0.055032,
+            "net_z": 0.724235
+          },
+          "normal": {
+            "n": 1579,
+            "continued": 996,
+            "share": 0.630779,
+            "mean_z": 0.891976,
+            "round_trip_z": 0.053224,
+            "net_z": 0.838752
+          }
+        }
+      },
+      "sentence": "Crude oil rose and the S&P 500 fell, a pattern consistent with tighter energy supply."
+    },
+    {
+      "date": "2026-10-19",
+      "available_utc": "2026-10-19T22:30:00+00:00",
+      "singapore_date": "2026-10-20",
+      "name": "risk_aversion",
+      "polarity": -1,
+      "leader": "VIX",
+      "runner_up": "ai_chips",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "high",
+      "rule_score": 1.048513,
+      "margin": 0.489329,
+      "signed_support": {
+        "anchors": {
+          "SPX": 0.671352,
+          "VIX": 1.453933
+        },
+        "confirmations": {
+          "US10Y": 0.777437,
+          "USDJPY": 1.097358,
+          "AUDUSD": 1.207158
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": 40.851602,
+          "z": 0.671352
+        },
+        {
+          "market": "VIX",
+          "move_bp": -775.387321,
+          "z": -1.453933
+        },
+        {
+          "market": "US10Y",
+          "move_bp": 3.800011,
+          "z": 0.777437
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 30.002407,
+          "z": 1.097358
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 49.574011,
+          "z": 1.207158
+        }
+      ],
+      "like_days": 431,
+      "following": {
+        "5": {
+          "like": {
+            "n": 431,
+            "continued": 202,
+            "share": 0.468677,
+            "mean_z": -0.37009,
+            "round_trip_z": 0.130376,
+            "net_z": -0.500467
+          },
+          "normal": {
+            "n": 3611,
+            "continued": 1746,
+            "share": 0.483523,
+            "mean_z": -0.439358,
+            "round_trip_z": 0.131314,
+            "net_z": -0.570672
+          }
+        },
+        "20": {
+          "like": {
+            "n": 430,
+            "continued": 206,
+            "share": 0.47907,
+            "mean_z": -1.095561,
+            "round_trip_z": 0.130383,
+            "net_z": -1.225944
+          },
+          "normal": {
+            "n": 3599,
+            "continued": 1637,
+            "share": 0.454849,
+            "mean_z": -1.229987,
+            "round_trip_z": 0.131405,
+            "net_z": -1.361392
+          }
+        }
+      },
+      "sentence": "The S&P 500 rose and the VIX fell, a pattern consistent with a return of risk appetite."
+    },
+    {
+      "date": "2026-10-20",
+      "available_utc": "2026-10-20T22:30:00+00:00",
+      "singapore_date": "2026-10-21",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "JCI",
+      "runner_up": "ai_chips",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 1.089533,
+      "margin": 0.400901,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.123147,
+          "TECH": 2.010892
+        },
+        "confirmations": {
+          "TAIEX": 0.98541,
+          "KOSPI": 1.56742,
+          "N225": 0.817079
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -13.23101,
+          "z": -0.123147
+        },
+        {
+          "market": "RUT",
+          "move_bp": 165.377239,
+          "z": 1.887745
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -113.012591,
+          "z": -0.98541
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -373.212841,
+          "z": -1.56742
+        },
+        {
+          "market": "N225",
+          "move_bp": -129.593364,
+          "z": -0.817079
+        },
+        {
+          "market": "JCI",
+          "move_bp": 564.94175,
+          "z": 2.610267
+        }
+      ],
+      "like_days": 1359,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1351,
+            "continued": 817,
+            "share": 0.604737,
+            "mean_z": 0.423348,
+            "round_trip_z": 0.158823,
+            "net_z": 0.264524
+          },
+          "normal": {
+            "n": 3387,
+            "continued": 1994,
+            "share": 0.588722,
+            "mean_z": 0.285713,
+            "round_trip_z": 0.164399,
+            "net_z": 0.121314
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1328,
+            "continued": 843,
+            "share": 0.634789,
+            "mean_z": 1.268783,
+            "round_trip_z": 0.158214,
+            "net_z": 1.110569
+          },
+          "normal": {
+            "n": 3326,
+            "continued": 2066,
+            "share": 0.621167,
+            "mean_z": 1.056842,
+            "round_trip_z": 0.164058,
+            "net_z": 0.892784
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but the Nasdaq 100 moved too little."
+    },
+    {
+      "date": "2026-10-21",
+      "available_utc": "2026-10-21T22:30:00+00:00",
+      "singapore_date": "2026-10-22",
+      "name": "ai_chips",
+      "polarity": 1,
+      "leader": "KOSPI",
+      "runner_up": "risk_aversion",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 1.039592,
+      "margin": 0.34896,
+      "signed_support": {
+        "anchors": {
+          "NDX": 1.233206,
+          "TECH": 0.942775
+        },
+        "confirmations": {
+          "TAIEX": 1.09819,
+          "KOSPI": 1.290431,
+          "N225": 0.512362
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 112.660932,
+          "z": 1.233206
+        },
+        {
+          "market": "RUT",
+          "move_bp": 27.403343,
+          "z": 0.290431
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 128.49475,
+          "z": 1.09819
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": 329.422797,
+          "z": 1.290431
+        },
+        {
+          "market": "N225",
+          "move_bp": 85.183428,
+          "z": 0.512362
+        }
+      ],
+      "like_days": 183,
+      "following": {
+        "5": {
+          "like": {
+            "n": 182,
+            "continued": 111,
+            "share": 0.60989,
+            "mean_z": 0.409599,
+            "round_trip_z": 0.067651,
+            "net_z": 0.341948
+          },
+          "normal": {
+            "n": 3399,
+            "continued": 1923,
+            "share": 0.565755,
+            "mean_z": 0.199845,
+            "round_trip_z": 0.06044,
+            "net_z": 0.139404
+          }
+        },
+        "20": {
+          "like": {
+            "n": 180,
+            "continued": 111,
+            "share": 0.616667,
+            "mean_z": 0.651814,
+            "round_trip_z": 0.068073,
+            "net_z": 0.583741
+          },
+          "normal": {
+            "n": 3381,
+            "continued": 2003,
+            "share": 0.592428,
+            "mean_z": 0.66446,
+            "round_trip_z": 0.06038,
+            "net_z": 0.60408
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 rose and beat small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-10-22",
+      "available_utc": "2026-10-22T22:30:00+00:00",
+      "singapore_date": "2026-10-23",
+      "name": "ai_chips",
+      "polarity": -1,
+      "leader": "NDX",
+      "runner_up": "risk_aversion",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 2.389661,
+      "margin": 0.209348,
+      "signed_support": {
+        "anchors": {
+          "NDX": 3.108436,
+          "TECH": 3.224857
+        },
+        "confirmations": {
+          "TAIEX": 1.517358,
+          "KOSPI": 1.319442,
+          "N225": 1.585661
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -289.656975,
+          "z": -3.108436
+        },
+        {
+          "market": "RUT",
+          "move_bp": 10.823402,
+          "z": 0.116421
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -180.503328,
+          "z": -1.517358
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -351.991107,
+          "z": -1.319442
+        },
+        {
+          "market": "N225",
+          "move_bp": -265.144786,
+          "z": -1.585661
+        }
+      ],
+      "like_days": 128,
+      "following": {
+        "5": {
+          "like": {
+            "n": 128,
+            "continued": 50,
+            "share": 0.390625,
+            "mean_z": -0.656663,
+            "round_trip_z": 0.031671,
+            "net_z": -0.688333
+          },
+          "normal": {
+            "n": 3049,
+            "continued": 1260,
+            "share": 0.41325,
+            "mean_z": -0.319794,
+            "round_trip_z": 0.02761,
+            "net_z": -0.347403
+          }
+        },
+        "20": {
+          "like": {
+            "n": 127,
+            "continued": 47,
+            "share": 0.370079,
+            "mean_z": -1.6336,
+            "round_trip_z": 0.031665,
+            "net_z": -1.665265
+          },
+          "normal": {
+            "n": 3035,
+            "continued": 1141,
+            "share": 0.375947,
+            "mean_z": -1.039521,
+            "round_trip_z": 0.027626,
+            "net_z": -1.067147
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 fell and trailed small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-10-23",
+      "available_utc": "2026-10-23T22:30:00+00:00",
+      "singapore_date": "2026-10-24",
+      "name": "inflation",
+      "polarity": 1,
+      "leader": "WTI",
+      "runner_up": "energy_supply",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 0.743838,
+      "margin": 0.151618,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 0.681126,
+          "OIL": 1.614889
+        },
+        "confirmations": {
+          "SPX": 0.847101,
+          "GOLD": -1.222103,
+          "US5Y": 0.78775
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 3.499985,
+          "z": 0.681126
+        },
+        {
+          "market": "BRENT",
+          "move_bp": 313.687648,
+          "z": 1.601139
+        },
+        {
+          "market": "WTI",
+          "move_bp": 382.024266,
+          "z": 1.62864
+        },
+        {
+          "market": "SPX",
+          "move_bp": -51.869723,
+          "z": -0.847101
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -129.297609,
+          "z": -1.222103
+        },
+        {
+          "market": "US5Y",
+          "move_bp": 3.69997,
+          "z": 0.78775
+        }
+      ],
+      "like_days": 191,
+      "following": {
+        "5": {
+          "like": {
+            "n": 186,
+            "continued": 106,
+            "share": 0.569892,
+            "mean_z": 0.252687,
+            "round_trip_z": 0.051594,
+            "net_z": 0.201092
+          },
+          "normal": {
+            "n": 3342,
+            "continued": 1836,
+            "share": 0.549372,
+            "mean_z": 0.086421,
+            "round_trip_z": 0.053151,
+            "net_z": 0.03327
+          }
+        },
+        "20": {
+          "like": {
+            "n": 155,
+            "continued": 89,
+            "share": 0.574194,
+            "mean_z": 0.574375,
+            "round_trip_z": 0.052622,
+            "net_z": 0.521754
+          },
+          "normal": {
+            "n": 3067,
+            "continued": 1755,
+            "share": 0.57222,
+            "mean_z": 0.13652,
+            "round_trip_z": 0.05358,
+            "net_z": 0.08294
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and crude oil rose, a pattern consistent with more inflation pressure."
+    },
+    {
+      "date": "2026-10-26",
+      "available_utc": "2026-10-26T22:30:00+00:00",
+      "singapore_date": "2026-10-27",
+      "name": "energy_supply",
+      "polarity": -1,
+      "leader": "SPX",
+      "runner_up": "risk_aversion",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.577918,
+      "margin": -0.135065,
+      "signed_support": {
+        "anchors": {
+          "OIL": 0.495944,
+          "SPX": 1.085034
+        },
+        "confirmations": {
+          "USDNOK": 0.166399,
+          "USDCAD": 0.212627,
+          "NATGAS": 0.398159
+        }
+      },
+      "prices": [
+        {
+          "market": "BRENT",
+          "move_bp": -77.964672,
+          "z": -0.406901
+        },
+        {
+          "market": "WTI",
+          "move_bp": -146.218123,
+          "z": -0.584987
+        },
+        {
+          "market": "SPX",
+          "move_bp": 69.638078,
+          "z": 1.085034
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 5.538012,
+          "z": 0.166399
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 6.141807,
+          "z": 0.212627
+        },
+        {
+          "market": "NATGAS",
+          "move_bp": -143.939793,
+          "z": -0.398159
+        }
+      ],
+      "like_days": 113,
+      "following": {
+        "5": {
+          "like": {
+            "n": 113,
+            "continued": 74,
+            "share": 0.654867,
+            "mean_z": 0.365043,
+            "round_trip_z": 0.029757,
+            "net_z": 0.335286
+          },
+          "normal": {
+            "n": 3603,
+            "continued": 2048,
+            "share": 0.568415,
+            "mean_z": 0.103081,
+            "round_trip_z": 0.025996,
+            "net_z": 0.077085
+          }
+        },
+        "20": {
+          "like": {
+            "n": 113,
+            "continued": 72,
+            "share": 0.637168,
+            "mean_z": 0.60405,
+            "round_trip_z": 0.029757,
+            "net_z": 0.574292
+          },
+          "normal": {
+            "n": 3591,
+            "continued": 2288,
+            "share": 0.637148,
+            "mean_z": 0.652012,
+            "round_trip_z": 0.026002,
+            "net_z": 0.62601
+          }
+        }
+      },
+      "sentence": "Crude oil fell and the S&P 500 rose, a pattern consistent with easier energy supply."
+    },
+    {
+      "date": "2026-10-27",
+      "available_utc": "2026-10-27T22:30:00+00:00",
+      "singapore_date": "2026-10-28",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDTWD",
+      "runner_up": "growth",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.773915,
+      "margin": 0.059575,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 0.141655,
+          "SPX": 0.914325
+        },
+        "confirmations": {
+          "RUT": 1.354704,
+          "COPPER": 1.594062,
+          "USD": 0.479641
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 0.699997,
+          "z": 0.141655
+        },
+        {
+          "market": "SPX",
+          "move_bp": 59.699689,
+          "z": 0.914325
+        },
+        {
+          "market": "RUT",
+          "move_bp": 116.458381,
+          "z": 1.354704
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 175.169518,
+          "z": 1.594062
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": -43.400684,
+          "z": -1.455157
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 28.89249,
+          "z": 1.112806
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -26.613897,
+          "z": -0.8039
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 18.739044,
+          "z": 0.479641
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 13.354321,
+          "z": 0.339818
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -0.567403,
+          "z": -0.014966
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 27.122568,
+          "z": 0.975169
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": -1.376033,
+          "z": -0.036177
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 13.1744,
+          "z": 0.406526
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": -50.964133,
+          "z": -1.622002
+        }
+      ],
+      "like_days": 98,
+      "following": {
+        "5": {
+          "like": {
+            "n": 90,
+            "continued": 43,
+            "share": 0.477778,
+            "mean_z": 0.544652,
+            "round_trip_z": 0.325709,
+            "net_z": 0.218942
+          },
+          "normal": {
+            "n": 241,
+            "continued": 111,
+            "share": 0.460581,
+            "mean_z": -0.033254,
+            "round_trip_z": 0.349163,
+            "net_z": -0.382417
+          }
+        },
+        "20": {
+          "like": {
+            "n": 72,
+            "continued": 32,
+            "share": 0.444444,
+            "mean_z": 0.609161,
+            "round_trip_z": 0.340005,
+            "net_z": 0.269155
+          },
+          "normal": {
+            "n": 186,
+            "continued": 75,
+            "share": 0.403226,
+            "mean_z": 0.331369,
+            "round_trip_z": 0.35084,
+            "net_z": -0.019471
+          }
+        }
+      },
+      "sentence": "The growth pattern came closest, but the US ten-year yield moved too little."
+    },
+    {
+      "date": "2026-10-28",
+      "available_utc": "2026-10-28T22:30:00+00:00",
+      "singapore_date": "2026-10-29",
+      "name": "growth",
+      "polarity": 1,
+      "leader": "US10Y",
+      "runner_up": "term_premium",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.452562,
+      "margin": -0.44415,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 1.118487,
+          "SPX": 0.430866
+        },
+        "confirmations": {
+          "RUT": 0.465085,
+          "COPPER": 0.248918,
+          "USD": -0.805833
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 5.200004,
+          "z": 1.118487
+        },
+        {
+          "market": "SPX",
+          "move_bp": 27.684824,
+          "z": 0.430866
+        },
+        {
+          "market": "RUT",
+          "move_bp": 41.292759,
+          "z": 0.465085
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 29.446962,
+          "z": 0.248918
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": 25.660947,
+          "z": 0.805833
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -7.408342,
+          "z": -0.339468
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": 15.058474,
+          "z": 0.449656
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": -11.101564,
+          "z": -0.279556
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 40.223242,
+          "z": 1.030307
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -97.913445,
+          "z": -2.601911
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -39.648463,
+          "z": -1.350807
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": -48.799356,
+          "z": -1.281327
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -89.89964,
+          "z": -2.717805
+        }
+      ],
+      "like_days": 264,
+      "following": {
+        "5": {
+          "like": {
+            "n": 263,
+            "continued": 136,
+            "share": 0.51711,
+            "mean_z": 0.27598,
+            "round_trip_z": 0.108208,
+            "net_z": 0.167772
+          },
+          "normal": {
+            "n": 3214,
+            "continued": 1510,
+            "share": 0.46982,
+            "mean_z": -0.055278,
+            "round_trip_z": 0.104328,
+            "net_z": -0.159606
+          }
+        },
+        "20": {
+          "like": {
+            "n": 263,
+            "continued": 128,
+            "share": 0.486692,
+            "mean_z": 0.443719,
+            "round_trip_z": 0.108208,
+            "net_z": 0.335511
+          },
+          "normal": {
+            "n": 3201,
+            "continued": 1521,
+            "share": 0.475164,
+            "mean_z": 0.118955,
+            "round_trip_z": 0.104204,
+            "net_z": 0.014751
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and the S&P 500 rose, a pattern consistent with stronger growth."
+    },
+    {
+      "date": "2026-10-29",
+      "available_utc": "2026-10-29T22:30:00+00:00",
+      "singapore_date": "2026-10-30",
+      "name": "ai_chips",
+      "polarity": -1,
+      "leader": "NDX",
+      "runner_up": "inflation",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "medium",
+      "rule_score": 1.198939,
+      "margin": 0.570525,
+      "signed_support": {
+        "anchors": {
+          "NDX": 1.224524,
+          "TECH": 2.362477
+        },
+        "confirmations": {
+          "TAIEX": 1.150819,
+          "KOSPI": 0.383746,
+          "N225": -0.613273
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -137.741316,
+          "z": -1.224524
+        },
+        {
+          "market": "RUT",
+          "move_bp": 101.430346,
+          "z": 1.137953
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -141.860699,
+          "z": -1.150819
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -124.375105,
+          "z": -0.383746
+        },
+        {
+          "market": "N225",
+          "move_bp": 110.278518,
+          "z": 0.613273
+        }
+      ],
+      "like_days": 129,
+      "following": {
+        "5": {
+          "like": {
+            "n": 129,
+            "continued": 50,
+            "share": 0.387597,
+            "mean_z": -0.664435,
+            "round_trip_z": 0.031675,
+            "net_z": -0.69611
+          },
+          "normal": {
+            "n": 3052,
+            "continued": 1261,
+            "share": 0.413172,
+            "mean_z": -0.319967,
+            "round_trip_z": 0.027612,
+            "net_z": -0.347579
+          }
+        },
+        "20": {
+          "like": {
+            "n": 127,
+            "continued": 47,
+            "share": 0.370079,
+            "mean_z": -1.6336,
+            "round_trip_z": 0.031665,
+            "net_z": -1.665265
+          },
+          "normal": {
+            "n": 3036,
+            "continued": 1142,
+            "share": 0.376153,
+            "mean_z": -1.038089,
+            "round_trip_z": 0.027627,
+            "net_z": -1.065716
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 fell and trailed small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-10-30",
+      "available_utc": "2026-10-30T22:30:00+00:00",
+      "singapore_date": "2026-10-31",
+      "name": "ai_chips",
+      "polarity": -1,
+      "leader": "NDX",
+      "runner_up": "growth",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 1.767632,
+      "margin": 0.064777,
+      "signed_support": {
+        "anchors": {
+          "NDX": 2.900096,
+          "TECH": 1.115145
+        },
+        "confirmations": {
+          "TAIEX": 1.959632,
+          "KOSPI": 1.104844,
+          "N225": 1.158468
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": -346.113364,
+          "z": -2.900096
+        },
+        {
+          "market": "RUT",
+          "move_bp": -165.709121,
+          "z": -1.784951
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": -249.415937,
+          "z": -1.959632
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": -348.487311,
+          "z": -1.104844
+        },
+        {
+          "market": "N225",
+          "move_bp": -211.780177,
+          "z": -1.158468
+        }
+      ],
+      "like_days": 130,
+      "following": {
+        "5": {
+          "like": {
+            "n": 129,
+            "continued": 50,
+            "share": 0.387597,
+            "mean_z": -0.664435,
+            "round_trip_z": 0.031675,
+            "net_z": -0.69611
+          },
+          "normal": {
+            "n": 3053,
+            "continued": 1262,
+            "share": 0.413364,
+            "mean_z": -0.319268,
+            "round_trip_z": 0.027612,
+            "net_z": -0.346881
+          }
+        },
+        "20": {
+          "like": {
+            "n": 127,
+            "continued": 47,
+            "share": 0.370079,
+            "mean_z": -1.6336,
+            "round_trip_z": 0.031665,
+            "net_z": -1.665265
+          },
+          "normal": {
+            "n": 3036,
+            "continued": 1142,
+            "share": 0.376153,
+            "mean_z": -1.038089,
+            "round_trip_z": 0.027627,
+            "net_z": -1.065716
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 fell and trailed small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-11-02",
+      "available_utc": "2026-11-02T23:30:00+00:00",
+      "singapore_date": "2026-11-03",
+      "name": "risk_aversion",
+      "polarity": 1,
+      "leader": "AUDUSD",
+      "runner_up": "ai_chips",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 0.697803,
+      "margin": 0.160841,
+      "signed_support": {
+        "anchors": {
+          "SPX": 0.681033,
+          "VIX": 1.276386
+        },
+        "confirmations": {
+          "US10Y": 0.699821,
+          "USDJPY": -1.17488,
+          "AUDUSD": 1.304392
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -51.015258,
+          "z": -0.681033
+        },
+        {
+          "market": "VIX",
+          "move_bp": 890.833952,
+          "z": 1.276386
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -3.499985,
+          "z": -0.699821
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 26.155738,
+          "z": 1.17488
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -48.302597,
+          "z": -1.304392
+        }
+      ],
+      "like_days": 421,
+      "following": {
+        "5": {
+          "like": {
+            "n": 420,
+            "continued": 198,
+            "share": 0.471429,
+            "mean_z": 0.019147,
+            "round_trip_z": 0.064833,
+            "net_z": -0.045685
+          },
+          "normal": {
+            "n": 3216,
+            "continued": 1511,
+            "share": 0.469838,
+            "mean_z": -0.029847,
+            "round_trip_z": 0.067801,
+            "net_z": -0.097648
+          }
+        },
+        "20": {
+          "like": {
+            "n": 414,
+            "continued": 199,
+            "share": 0.480676,
+            "mean_z": -0.034097,
+            "round_trip_z": 0.064965,
+            "net_z": -0.099062
+          },
+          "normal": {
+            "n": 3166,
+            "continued": 1504,
+            "share": 0.475047,
+            "mean_z": -0.055966,
+            "round_trip_z": 0.067759,
+            "net_z": -0.123725
+          }
+        }
+      },
+      "sentence": "The S&P 500 fell and the VIX rose, a pattern consistent with risk aversion."
+    },
+    {
+      "date": "2026-11-03",
+      "available_utc": "2026-11-03T23:30:00+00:00",
+      "singapore_date": "2026-11-04",
+      "name": "growth",
+      "polarity": 1,
+      "leader": "USDJPY",
+      "runner_up": "china",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.322954,
+      "margin": -0.763779,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 1.166671,
+          "SPX": 0.495997
+        },
+        "confirmations": {
+          "RUT": 0.243098,
+          "COPPER": -2.117949,
+          "USD": 0.555999
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 5.800009,
+          "z": 1.166671
+        },
+        {
+          "market": "SPX",
+          "move_bp": 36.491924,
+          "z": 0.495997
+        },
+        {
+          "market": "RUT",
+          "move_bp": 23.415359,
+          "z": 0.243098
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -252.158574,
+          "z": -2.117949
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": 3.357681,
+          "z": 0.099708
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 46.603117,
+          "z": 2.046351
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": 6.170034,
+          "z": 0.186446
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 23.455639,
+          "z": 0.575405
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -45.295564,
+          "z": -1.201076
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -51.975502,
+          "z": -1.259148
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 15.730631,
+          "z": 0.555999
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 3.137561,
+          "z": 0.074559
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -22.69437,
+          "z": -0.546893
+        }
+      ],
+      "like_days": 209,
+      "following": {
+        "5": {
+          "like": {
+            "n": 208,
+            "continued": 104,
+            "share": 0.5,
+            "mean_z": -0.02738,
+            "round_trip_z": 0.086503,
+            "net_z": -0.113884
+          },
+          "normal": {
+            "n": 3418,
+            "continued": 1793,
+            "share": 0.524576,
+            "mean_z": 0.016569,
+            "round_trip_z": 0.08482,
+            "net_z": -0.068251
+          }
+        },
+        "20": {
+          "like": {
+            "n": 207,
+            "continued": 103,
+            "share": 0.497585,
+            "mean_z": 0.130996,
+            "round_trip_z": 0.086612,
+            "net_z": 0.044384
+          },
+          "normal": {
+            "n": 3370,
+            "continued": 1797,
+            "share": 0.533234,
+            "mean_z": 0.352516,
+            "round_trip_z": 0.084915,
+            "net_z": 0.267601
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and the S&P 500 rose, a pattern consistent with stronger growth."
+    },
+    {
+      "date": "2026-11-04",
+      "available_utc": "2026-11-04T23:30:00+00:00",
+      "singapore_date": "2026-11-05",
+      "name": "dollar_funding",
+      "polarity": -1,
+      "leader": "GOLD",
+      "runner_up": "inflation",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 1.363189,
+      "margin": 0.040543,
+      "signed_support": {
+        "anchors": {
+          "USD": 1.055564,
+          "EM": 1.062303
+        },
+        "confirmations": {
+          "SPX": 2.20286,
+          "GOLD": 2.668114,
+          "USDJPY": 0.587746
+        }
+      },
+      "prices": [
+        {
+          "market": "EURUSD",
+          "move_bp": 33.696523,
+          "z": 1.042121
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -14.810931,
+          "z": -0.587746
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": 42.976994,
+          "z": 1.31319
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": -43.145226,
+          "z": -1.055564
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 57.471107,
+          "z": 1.473602
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": 62.422592,
+          "z": 1.458163
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -21.988294,
+          "z": -0.767058
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": -59.433214,
+          "z": -1.408146
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 19.674125,
+          "z": 0.47666
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 4.094048,
+          "z": 0.488523
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": -27.14782,
+          "z": -0.748668
+        },
+        {
+          "market": "USDTHB",
+          "move_bp": -50.35491,
+          "z": -2.099036
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": -25.282393,
+          "z": -1.51902
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": 13.717699,
+          "z": 0.373272
+        },
+        {
+          "market": "USDBRL",
+          "move_bp": -56.636734,
+          "z": -0.483724
+        },
+        {
+          "market": "USDMXN",
+          "move_bp": -112.640084,
+          "z": -1.375938
+        },
+        {
+          "market": "USDZAR",
+          "move_bp": -121.370358,
+          "z": -2.480095
+        },
+        {
+          "market": "SPX",
+          "move_bp": 158.146997,
+          "z": 2.20286
+        },
+        {
+          "market": "GOLD",
+          "move_bp": 336.514316,
+          "z": 2.668114
+        }
+      ],
+      "like_days": 252,
+      "following": {
+        "5": {
+          "like": {
+            "n": 204,
+            "continued": 110,
+            "share": 0.539216,
+            "mean_z": 0.319742,
+            "round_trip_z": 0.058934,
+            "net_z": 0.260808
+          },
+          "normal": {
+            "n": 2607,
+            "continued": 1459,
+            "share": 0.559647,
+            "mean_z": 0.275511,
+            "round_trip_z": 0.057187,
+            "net_z": 0.218325
+          }
+        },
+        "20": {
+          "like": {
+            "n": 58,
+            "continued": 29,
+            "share": 0.5,
+            "mean_z": 0.657918,
+            "round_trip_z": 0.05207,
+            "net_z": 0.605848
+          },
+          "normal": {
+            "n": 561,
+            "continued": 298,
+            "share": 0.531194,
+            "mean_z": 0.758889,
+            "round_trip_z": 0.054195,
+            "net_z": 0.704694
+          }
+        }
+      },
+      "sentence": "The dollar fell against both major and emerging currencies, consistent with easier dollar funding."
+    },
+    {
+      "date": "2026-11-05",
+      "available_utc": "2026-11-05T23:30:00+00:00",
+      "singapore_date": "2026-11-06",
+      "name": "risk_aversion",
+      "polarity": 1,
+      "leader": "VIX",
+      "runner_up": "growth",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "high",
+      "rule_score": 2.550072,
+      "margin": 0.734957,
+      "signed_support": {
+        "anchors": {
+          "SPX": 5.600197,
+          "VIX": 8.558237
+        },
+        "confirmations": {
+          "US10Y": 1.094023,
+          "USDJPY": 1.923627,
+          "AUDUSD": 2.607891
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -435.565981,
+          "z": -5.600197
+        },
+        {
+          "market": "VIX",
+          "move_bp": 6965.682884,
+          "z": 8.558237
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -5.700016,
+          "z": -1.094023
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -48.727728,
+          "z": -1.923627
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -108.152887,
+          "z": -2.607891
+        }
+      ],
+      "like_days": 512,
+      "following": {
+        "5": {
+          "like": {
+            "n": 510,
+            "continued": 205,
+            "share": 0.401961,
+            "mean_z": -0.310487,
+            "round_trip_z": 0.13803,
+            "net_z": -0.448517
+          },
+          "normal": {
+            "n": 3069,
+            "continued": 1440,
+            "share": 0.469208,
+            "mean_z": 0.165551,
+            "round_trip_z": 0.136529,
+            "net_z": 0.029023
+          }
+        },
+        "20": {
+          "like": {
+            "n": 507,
+            "continued": 214,
+            "share": 0.422091,
+            "mean_z": 0.193949,
+            "round_trip_z": 0.138134,
+            "net_z": 0.055814
+          },
+          "normal": {
+            "n": 3054,
+            "continued": 1575,
+            "share": 0.515717,
+            "mean_z": 0.943281,
+            "round_trip_z": 0.136639,
+            "net_z": 0.806642
+          }
+        }
+      },
+      "sentence": "The S&P 500 fell and the VIX rose, a pattern consistent with risk aversion."
+    },
+    {
+      "date": "2026-11-06",
+      "available_utc": "2026-11-06T23:30:00+00:00",
+      "singapore_date": "2026-11-07",
+      "name": "china",
+      "polarity": -1,
+      "leader": "AUDUSD",
+      "runner_up": "dollar_funding",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 1.357528,
+      "margin": 0.33926,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 0.973281,
+          "AUDUSD": 2.013346
+        },
+        "confirmations": {
+          "USDCNH": 1.281944,
+          "COPPER": 0.35328,
+          "USDSGD": 1.826324
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": -143.749347,
+          "z": -1.318153
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": -113.489736,
+          "z": -0.915053
+        },
+        {
+          "market": "HSI",
+          "move_bp": -127.08043,
+          "z": -0.973281
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -92.726115,
+          "z": -2.013346
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 11.584589,
+          "z": 1.281944
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -49.608156,
+          "z": -0.35328
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 30.441099,
+          "z": 1.826324
+        }
+      ],
+      "like_days": 240,
+      "following": {
+        "5": {
+          "like": {
+            "n": 238,
+            "continued": 122,
+            "share": 0.512605,
+            "mean_z": 0.120043,
+            "round_trip_z": 0.070413,
+            "net_z": 0.049631
+          },
+          "normal": {
+            "n": 3217,
+            "continued": 1512,
+            "share": 0.470003,
+            "mean_z": -0.028772,
+            "round_trip_z": 0.06781,
+            "net_z": -0.096583
+          }
+        },
+        "20": {
+          "like": {
+            "n": 234,
+            "continued": 108,
+            "share": 0.461538,
+            "mean_z": 0.105033,
+            "round_trip_z": 0.070316,
+            "net_z": 0.034716
+          },
+          "normal": {
+            "n": 3168,
+            "continued": 1505,
+            "share": 0.475063,
+            "mean_z": -0.056145,
+            "round_trip_z": 0.067779,
+            "net_z": -0.123924
+          }
+        }
+      },
+      "sentence": "Chinese stocks fell and the Australian dollar fell, a pattern consistent with a weaker China outlook."
+    },
+    {
+      "date": "2026-11-09",
+      "available_utc": "2026-11-09T23:30:00+00:00",
+      "singapore_date": "2026-11-10",
+      "name": "dollar_funding",
+      "polarity": -1,
+      "leader": "USDKRW",
+      "runner_up": "risk_aversion",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 1.383567,
+      "margin": 0.077439,
+      "signed_support": {
+        "anchors": {
+          "USD": 1.701789,
+          "EM": 1.069868
+        },
+        "confirmations": {
+          "SPX": 2.310354,
+          "GOLD": 0.672859,
+          "USDJPY": 1.157311
+        }
+      },
+      "prices": [
+        {
+          "market": "EURUSD",
+          "move_bp": 76.344021,
+          "z": 2.305828
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -35.216072,
+          "z": -1.157311
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": 66.671196,
+          "z": 1.916778
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": -7.438497,
+          "z": -0.170222
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 87.299938,
+          "z": 1.701789
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": 152.625282,
+          "z": 3.105632
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -9.910759,
+          "z": -0.324044
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": -90.653557,
+          "z": -1.844022
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -60.444444,
+          "z": -1.253715
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": -4.856467,
+          "z": -0.50318
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": -171.451652,
+          "z": -3.815673
+        },
+        {
+          "market": "USDTHB",
+          "move_bp": -47.689971,
+          "z": -1.636556
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": -30.426837,
+          "z": -1.69703
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": -0.915108,
+          "z": -0.0216
+        },
+        {
+          "market": "USDBRL",
+          "move_bp": 18.372451,
+          "z": 0.155629
+        },
+        {
+          "market": "USDMXN",
+          "move_bp": -39.521269,
+          "z": -0.447853
+        },
+        {
+          "market": "USDZAR",
+          "move_bp": -85.451759,
+          "z": -1.695675
+        },
+        {
+          "market": "SPX",
+          "move_bp": 234.625683,
+          "z": 2.310354
+        },
+        {
+          "market": "GOLD",
+          "move_bp": 97.180541,
+          "z": 0.672859
+        }
+      ],
+      "like_days": 36,
+      "following": {
+        "5": {
+          "like": {
+            "n": 25,
+            "continued": 8,
+            "share": 0.32,
+            "mean_z": -0.579173,
+            "round_trip_z": 0.18431,
+            "net_z": -0.763482
+          },
+          "normal": {
+            "n": 241,
+            "continued": 123,
+            "share": 0.510373,
+            "mean_z": -0.077002,
+            "round_trip_z": 0.185296,
+            "net_z": -0.262299
+          }
+        },
+        "20": {
+          "like": {
+            "n": 18,
+            "continued": 8,
+            "share": 0.444444,
+            "mean_z": -0.252566,
+            "round_trip_z": 0.17941,
+            "net_z": -0.431976
+          },
+          "normal": {
+            "n": 163,
+            "continued": 74,
+            "share": 0.453988,
+            "mean_z": 0.186938,
+            "round_trip_z": 0.177208,
+            "net_z": 0.00973
+          }
+        }
+      },
+      "sentence": "The dollar fell against both major and emerging currencies, consistent with easier dollar funding."
+    },
+    {
+      "date": "2026-11-10",
+      "available_utc": "2026-11-10T23:30:00+00:00",
+      "singapore_date": "2026-11-11",
+      "name": "dollar_funding",
+      "polarity": 1,
+      "leader": "USDNOK",
+      "runner_up": "central_bank",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 1.300159,
+      "margin": -0.215276,
+      "signed_support": {
+        "anchors": {
+          "USD": 1.592617,
+          "EM": 1.188871
+        },
+        "confirmations": {
+          "SPX": 0.343047,
+          "GOLD": 1.445749,
+          "USDJPY": 1.704046
+        }
+      },
+      "prices": [
+        {
+          "market": "EURUSD",
+          "move_bp": -52.491003,
+          "z": -1.411151
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 52.947492,
+          "z": 1.704046
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -71.929469,
+          "z": -1.867086
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 66.50896,
+          "z": 1.547178
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -86.544406,
+          "z": -1.592617
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -46.527803,
+          "z": -0.810836
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 51.728315,
+          "z": 1.73588
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 78.687296,
+          "z": 1.482389
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 120.335158,
+          "z": 2.344795
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 10.64723,
+          "z": 1.183114
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": 13.877691,
+          "z": 0.255455
+        },
+        {
+          "market": "USDTHB",
+          "move_bp": 62.892809,
+          "z": 2.131805
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 22.850594,
+          "z": 1.160003
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": 52.193887,
+          "z": 1.272671
+        },
+        {
+          "market": "USDBRL",
+          "move_bp": 137.088301,
+          "z": 1.194628
+        },
+        {
+          "market": "USDMXN",
+          "move_bp": 49.125244,
+          "z": 0.593914
+        },
+        {
+          "market": "USDZAR",
+          "move_bp": 92.181009,
+          "z": 1.745712
+        },
+        {
+          "market": "SPX",
+          "move_bp": -38.423836,
+          "z": -0.343047
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -204.885281,
+          "z": -1.445749
+        }
+      ],
+      "like_days": 252,
+      "following": {
+        "5": {
+          "like": {
+            "n": 252,
+            "continued": 126,
+            "share": 0.5,
+            "mean_z": 0.025723,
+            "round_trip_z": 0.103644,
+            "net_z": -0.077921
+          },
+          "normal": {
+            "n": 2719,
+            "continued": 1364,
+            "share": 0.501655,
+            "mean_z": 0.119501,
+            "round_trip_z": 0.096414,
+            "net_z": 0.023087
+          }
+        },
+        "20": {
+          "like": {
+            "n": 246,
+            "continued": 130,
+            "share": 0.528455,
+            "mean_z": 0.760311,
+            "round_trip_z": 0.103424,
+            "net_z": 0.656887
+          },
+          "normal": {
+            "n": 2688,
+            "continued": 1379,
+            "share": 0.513021,
+            "mean_z": 0.43877,
+            "round_trip_z": 0.096256,
+            "net_z": 0.342514
+          }
+        }
+      },
+      "sentence": "The dollar rose against both major and emerging currencies, consistent with tighter dollar funding."
+    },
+    {
+      "date": "2026-11-11",
+      "available_utc": "2026-11-11T23:30:00+00:00",
+      "singapore_date": "2026-11-12",
+      "name": "ai_chips",
+      "polarity": 1,
+      "leader": "TAIEX",
+      "runner_up": "risk_aversion",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 0.895746,
+      "margin": 0.093214,
+      "signed_support": {
+        "anchors": {
+          "NDX": 1.171147,
+          "TECH": 0.549756
+        },
+        "confirmations": {
+          "TAIEX": 1.579189,
+          "KOSPI": 0.650496,
+          "N225": 0.616383
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 228.350007,
+          "z": 1.171147
+        },
+        {
+          "market": "RUT",
+          "move_bp": 88.18425,
+          "z": 0.621391
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 361.778748,
+          "z": 1.579189
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": 260.024057,
+          "z": 0.650496
+        },
+        {
+          "market": "N225",
+          "move_bp": 130.502353,
+          "z": 0.616383
+        }
+      ],
+      "like_days": 182,
+      "following": {
+        "5": {
+          "like": {
+            "n": 178,
+            "continued": 118,
+            "share": 0.662921,
+            "mean_z": 0.584366,
+            "round_trip_z": 0.097353,
+            "net_z": 0.487013
+          },
+          "normal": {
+            "n": 3279,
+            "continued": 1862,
+            "share": 0.567856,
+            "mean_z": 0.189213,
+            "round_trip_z": 0.08595,
+            "net_z": 0.103263
+          }
+        },
+        "20": {
+          "like": {
+            "n": 168,
+            "continued": 104,
+            "share": 0.619048,
+            "mean_z": 0.833317,
+            "round_trip_z": 0.097423,
+            "net_z": 0.735893
+          },
+          "normal": {
+            "n": 3127,
+            "continued": 1845,
+            "share": 0.590022,
+            "mean_z": 0.693028,
+            "round_trip_z": 0.086144,
+            "net_z": 0.606884
+          }
+        }
+      },
+      "sentence": "The Nasdaq 100 rose and beat small caps on a volatility-adjusted basis, with support from Asian equities."
+    },
+    {
+      "date": "2026-11-12",
+      "available_utc": "2026-11-12T23:30:00+00:00",
+      "singapore_date": "2026-11-13",
+      "name": "inflation",
+      "polarity": 1,
+      "leader": "US5Y",
+      "runner_up": "china",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 0.884495,
+      "margin": 0.072029,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 1.76465,
+          "OIL": 1.070577
+        },
+        "confirmations": {
+          "SPX": 0.291084,
+          "GOLD": -1.884463,
+          "US5Y": 1.847832
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 10.500002,
+          "z": 1.76465
+        },
+        {
+          "market": "BRENT",
+          "move_bp": 329.8833,
+          "z": 1.321361
+        },
+        {
+          "market": "WTI",
+          "move_bp": 255.402648,
+          "z": 0.819793
+        },
+        {
+          "market": "SPX",
+          "move_bp": -35.40968,
+          "z": -0.291084
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -287.963882,
+          "z": -1.884463
+        },
+        {
+          "market": "US5Y",
+          "move_bp": 11.800003,
+          "z": 1.847832
+        }
+      ],
+      "like_days": 196,
+      "following": {
+        "5": {
+          "like": {
+            "n": 196,
+            "continued": 104,
+            "share": 0.530612,
+            "mean_z": 0.287284,
+            "round_trip_z": 0.127213,
+            "net_z": 0.16007
+          },
+          "normal": {
+            "n": 3280,
+            "continued": 1585,
+            "share": 0.483232,
+            "mean_z": -0.016966,
+            "round_trip_z": 0.131327,
+            "net_z": -0.148294
+          }
+        },
+        "20": {
+          "like": {
+            "n": 195,
+            "continued": 111,
+            "share": 0.569231,
+            "mean_z": 0.922705,
+            "round_trip_z": 0.12721,
+            "net_z": 0.795494
+          },
+          "normal": {
+            "n": 3268,
+            "continued": 1581,
+            "share": 0.483782,
+            "mean_z": 0.282011,
+            "round_trip_z": 0.131249,
+            "net_z": 0.150762
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and crude oil rose, a pattern consistent with more inflation pressure."
+    },
+    {
+      "date": "2026-11-13",
+      "available_utc": "2026-11-13T23:30:00+00:00",
+      "singapore_date": "2026-11-14",
+      "name": "china",
+      "polarity": -1,
+      "leader": "HSI",
+      "runner_up": "term_premium",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "medium",
+      "rule_score": 0.874992,
+      "margin": 0.290475,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 1.169985,
+          "AUDUSD": 0.901692
+        },
+        "confirmations": {
+          "USDCNH": 0.236425,
+          "COPPER": 1.089317,
+          "USDSGD": 0.575421
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": -68.349353,
+          "z": -0.656353
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": -147.987509,
+          "z": -1.169985
+        },
+        {
+          "market": "HSI",
+          "move_bp": -154.50794,
+          "z": -1.199494
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -53.51943,
+          "z": -0.901692
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 2.188257,
+          "z": 0.236425
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -166.598769,
+          "z": -1.089317
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 11.665698,
+          "z": 0.575421
+        }
+      ],
+      "like_days": 236,
+      "following": {
+        "5": {
+          "like": {
+            "n": 236,
+            "continued": 123,
+            "share": 0.521186,
+            "mean_z": 0.11287,
+            "round_trip_z": 0.06991,
+            "net_z": 0.04296
+          },
+          "normal": {
+            "n": 3134,
+            "continued": 1520,
+            "share": 0.485003,
+            "mean_z": -0.027985,
+            "round_trip_z": 0.072892,
+            "net_z": -0.100877
+          }
+        },
+        "20": {
+          "like": {
+            "n": 234,
+            "continued": 111,
+            "share": 0.474359,
+            "mean_z": -0.11746,
+            "round_trip_z": 0.069981,
+            "net_z": -0.187441
+          },
+          "normal": {
+            "n": 3121,
+            "continued": 1445,
+            "share": 0.462993,
+            "mean_z": -0.258523,
+            "round_trip_z": 0.072907,
+            "net_z": -0.331431
+          }
+        }
+      },
+      "sentence": "Chinese stocks fell and the Australian dollar fell, a pattern consistent with a weaker China outlook."
+    },
+    {
+      "date": "2026-11-16",
+      "available_utc": "2026-11-16T23:30:00+00:00",
+      "singapore_date": "2026-11-17",
+      "name": "risk_aversion",
+      "polarity": 1,
+      "leader": "SPX",
+      "runner_up": "growth",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 1.133566,
+      "margin": 0.283431,
+      "signed_support": {
+        "anchors": {
+          "SPX": 1.631212,
+          "VIX": 1.318146
+        },
+        "confirmations": {
+          "US10Y": 0.539454,
+          "USDJPY": 0.411701,
+          "AUDUSD": 0.914532
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -191.862485,
+          "z": -1.631212
+        },
+        {
+          "market": "VIX",
+          "move_bp": 1870.466711,
+          "z": 1.318146
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -3.299999,
+          "z": -0.539454
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -14.529131,
+          "z": -0.411701
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -53.234638,
+          "z": -0.914532
+        }
+      ],
+      "like_days": 513,
+      "following": {
+        "5": {
+          "like": {
+            "n": 512,
+            "continued": 191,
+            "share": 0.373047,
+            "mean_z": -0.530967,
+            "round_trip_z": 0.026412,
+            "net_z": -0.557378
+          },
+          "normal": {
+            "n": 3112,
+            "continued": 1292,
+            "share": 0.415167,
+            "mean_z": -0.272878,
+            "round_trip_z": 0.02564,
+            "net_z": -0.298518
+          }
+        },
+        "20": {
+          "like": {
+            "n": 508,
+            "continued": 176,
+            "share": 0.346457,
+            "mean_z": -1.166134,
+            "round_trip_z": 0.026453,
+            "net_z": -1.192587
+          },
+          "normal": {
+            "n": 3096,
+            "continued": 1093,
+            "share": 0.353036,
+            "mean_z": -0.929017,
+            "round_trip_z": 0.025664,
+            "net_z": -0.954681
+          }
+        }
+      },
+      "sentence": "The S&P 500 fell and the VIX rose, a pattern consistent with risk aversion."
+    },
+    {
+      "date": "2026-11-17",
+      "available_utc": "2026-11-17T23:30:00+00:00",
+      "singapore_date": "2026-11-18",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "ASX200",
+      "runner_up": "risk_aversion",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.554326,
+      "margin": 0.043685,
+      "signed_support": {
+        "anchors": {
+          "SPX": 0.836842,
+          "VIX": 0.793532
+        },
+        "confirmations": {
+          "US10Y": 0.28751,
+          "USDJPY": 0.178868,
+          "AUDUSD": 0.022727
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -102.55395,
+          "z": -0.836842
+        },
+        {
+          "market": "VIX",
+          "move_bp": 1113.050744,
+          "z": 0.793532
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -1.799965,
+          "z": -0.28751
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -6.459344,
+          "z": -0.178868
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -1.348028,
+          "z": -0.022727
+        },
+        {
+          "market": "ASX200",
+          "move_bp": -178.557604,
+          "z": -2.995292
+        }
+      ],
+      "like_days": 1156,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1155,
+            "continued": 486,
+            "share": 0.420779,
+            "mean_z": -0.21736,
+            "round_trip_z": 0.085731,
+            "net_z": -0.303091
+          },
+          "normal": {
+            "n": 3059,
+            "continued": 1318,
+            "share": 0.43086,
+            "mean_z": -0.171908,
+            "round_trip_z": 0.084855,
+            "net_z": -0.256763
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1153,
+            "continued": 456,
+            "share": 0.39549,
+            "mean_z": -0.635573,
+            "round_trip_z": 0.085759,
+            "net_z": -0.721332
+          },
+          "normal": {
+            "n": 3046,
+            "continued": 1190,
+            "share": 0.390676,
+            "mean_z": -0.562436,
+            "round_trip_z": 0.084875,
+            "net_z": -0.647311
+          }
+        }
+      },
+      "sentence": "The risk appetite pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-11-18",
+      "available_utc": "2026-11-18T23:30:00+00:00",
+      "singapore_date": "2026-11-19",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "COPPER",
+      "runner_up": "china",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.908214,
+      "margin": 0.106001,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 0.632961,
+          "AUDUSD": 0.583066
+        },
+        "confirmations": {
+          "USDCNH": 0.398412,
+          "COPPER": 3.388178,
+          "USDSGD": 0.677135
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": 18.383185,
+          "z": 0.174073
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": -86.154996,
+          "z": -0.632961
+        },
+        {
+          "market": "HSI",
+          "move_bp": -90.785426,
+          "z": -0.662049
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -32.905521,
+          "z": -0.583066
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 3.660428,
+          "z": 0.398412
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -529.618004,
+          "z": -3.388178
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 12.73856,
+          "z": 0.677135
+        }
+      ],
+      "like_days": 1127,
+      "following": {
+        "5": {
+          "like": {
+            "n": 854,
+            "continued": 387,
+            "share": 0.453162,
+            "mean_z": -0.163171,
+            "round_trip_z": 0.060597,
+            "net_z": -0.223767
+          },
+          "normal": {
+            "n": 2291,
+            "continued": 1051,
+            "share": 0.458752,
+            "mean_z": -0.112151,
+            "round_trip_z": 0.06082,
+            "net_z": -0.172971
+          }
+        },
+        "20": {
+          "like": {
+            "n": 25,
+            "continued": 12,
+            "share": 0.48,
+            "mean_z": 0.511554,
+            "round_trip_z": 0.062083,
+            "net_z": 0.449471
+          },
+          "normal": {
+            "n": 57,
+            "continued": 27,
+            "share": 0.473684,
+            "mean_z": 0.111155,
+            "round_trip_z": 0.062333,
+            "net_z": 0.048822
+          }
+        }
+      },
+      "sentence": "The China pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-11-19",
+      "available_utc": "2026-11-19T23:30:00+00:00",
+      "singapore_date": "2026-11-20",
+      "name": "china",
+      "polarity": -1,
+      "leader": "USDCNH",
+      "runner_up": "risk_aversion",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "high",
+      "rule_score": 1.441636,
+      "margin": 0.488833,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 1.389098,
+          "AUDUSD": 1.429314
+        },
+        "confirmations": {
+          "USDCNH": 4.12859,
+          "COPPER": 0.325497,
+          "USDSGD": 1.145343
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": 2.685898,
+          "z": 0.025951
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": -186.224027,
+          "z": -1.389098
+        },
+        {
+          "market": "HSI",
+          "move_bp": -194.520593,
+          "z": -1.444396
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -80.602257,
+          "z": -1.429314
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 36.156119,
+          "z": 4.12859
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -60.959663,
+          "z": -0.325497
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 20.713475,
+          "z": 1.145343
+        }
+      ],
+      "like_days": 172,
+      "following": {
+        "5": {
+          "like": {
+            "n": 170,
+            "continued": 91,
+            "share": 0.535294,
+            "mean_z": 0.553377,
+            "round_trip_z": 0.374895,
+            "net_z": 0.178482
+          },
+          "normal": {
+            "n": 1906,
+            "continued": 895,
+            "share": 0.46957,
+            "mean_z": -0.087686,
+            "round_trip_z": 0.366836,
+            "net_z": -0.454522
+          }
+        },
+        "20": {
+          "like": {
+            "n": 164,
+            "continued": 80,
+            "share": 0.487805,
+            "mean_z": 1.323894,
+            "round_trip_z": 0.374857,
+            "net_z": 0.949037
+          },
+          "normal": {
+            "n": 1861,
+            "continued": 889,
+            "share": 0.4777,
+            "mean_z": 0.444255,
+            "round_trip_z": 0.365783,
+            "net_z": 0.078472
+          }
+        }
+      },
+      "sentence": "Chinese stocks fell and the Australian dollar fell, a pattern consistent with a weaker China outlook."
+    },
+    {
+      "date": "2026-11-20",
+      "available_utc": "2026-11-20T23:30:00+00:00",
+      "singapore_date": "2026-11-21",
+      "name": "risk_aversion",
+      "polarity": 1,
+      "leader": "SPX",
+      "runner_up": "growth",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 2.067244,
+      "margin": 0.128447,
+      "signed_support": {
+        "anchors": {
+          "SPX": 2.750175,
+          "VIX": 1.770093
+        },
+        "confirmations": {
+          "US10Y": 2.273068,
+          "USDJPY": 2.085087,
+          "AUDUSD": 0.975569
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -369.908343,
+          "z": -2.750175
+        },
+        {
+          "market": "VIX",
+          "move_bp": 2619.549478,
+          "z": 1.770093
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -13.999987,
+          "z": -2.273068
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -72.587496,
+          "z": -2.085087
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -57.619675,
+          "z": -0.975569
+        }
+      ],
+      "like_days": 514,
+      "following": {
+        "5": {
+          "like": {
+            "n": 512,
+            "continued": 191,
+            "share": 0.373047,
+            "mean_z": -0.530967,
+            "round_trip_z": 0.026412,
+            "net_z": -0.557378
+          },
+          "normal": {
+            "n": 3115,
+            "continued": 1295,
+            "share": 0.41573,
+            "mean_z": -0.268015,
+            "round_trip_z": 0.025632,
+            "net_z": -0.293647
+          }
+        },
+        "20": {
+          "like": {
+            "n": 508,
+            "continued": 176,
+            "share": 0.346457,
+            "mean_z": -1.166134,
+            "round_trip_z": 0.026453,
+            "net_z": -1.192587
+          },
+          "normal": {
+            "n": 3098,
+            "continued": 1095,
+            "share": 0.353454,
+            "mean_z": -0.919885,
+            "round_trip_z": 0.025669,
+            "net_z": -0.945554
+          }
+        }
+      },
+      "sentence": "The S&P 500 fell and the VIX rose, a pattern consistent with risk aversion."
+    },
+    {
+      "date": "2026-11-23",
+      "available_utc": "2026-11-23T23:30:00+00:00",
+      "singapore_date": "2026-11-24",
+      "name": "energy_supply",
+      "polarity": -1,
+      "leader": "SPX",
+      "runner_up": "risk_aversion",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 1.777845,
+      "margin": 0.21878,
+      "signed_support": {
+        "anchors": {
+          "OIL": 1.278569,
+          "SPX": 3.165884
+        },
+        "confirmations": {
+          "USDNOK": 1.315241,
+          "USDCAD": 0.604727,
+          "NATGAS": 1.78709
+        }
+      },
+      "prices": [
+        {
+          "market": "BRENT",
+          "move_bp": -345.684018,
+          "z": -1.278569
+        },
+        {
+          "market": "SPX",
+          "move_bp": 472.881818,
+          "z": 3.165884
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 81.041011,
+          "z": 1.315241
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 15.063485,
+          "z": 0.604727
+        },
+        {
+          "market": "NATGAS",
+          "move_bp": -665.493982,
+          "z": -1.78709
+        }
+      ],
+      "like_days": 114,
+      "following": {
+        "5": {
+          "like": {
+            "n": 114,
+            "continued": 74,
+            "share": 0.649123,
+            "mean_z": 0.337807,
+            "round_trip_z": 0.029769,
+            "net_z": 0.308037
+          },
+          "normal": {
+            "n": 3613,
+            "continued": 2050,
+            "share": 0.567396,
+            "mean_z": 0.099645,
+            "round_trip_z": 0.025999,
+            "net_z": 0.073646
+          }
+        },
+        "20": {
+          "like": {
+            "n": 114,
+            "continued": 72,
+            "share": 0.631579,
+            "mean_z": 0.523527,
+            "round_trip_z": 0.029769,
+            "net_z": 0.493758
+          },
+          "normal": {
+            "n": 3601,
+            "continued": 2289,
+            "share": 0.635657,
+            "mean_z": 0.635184,
+            "round_trip_z": 0.026016,
+            "net_z": 0.609168
+          }
+        }
+      },
+      "sentence": "Crude oil fell and the S&P 500 rose, a pattern consistent with easier energy supply."
+    },
+    {
+      "date": "2026-11-24",
+      "available_utc": "2026-11-24T23:30:00+00:00",
+      "singapore_date": "2026-11-25",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "TAIEX",
+      "runner_up": "energy_supply",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.903399,
+      "margin": 0.326289,
+      "signed_support": {
+        "anchors": {
+          "OIL": 0.831897,
+          "SPX": 0.285705
+        },
+        "confirmations": {
+          "USDNOK": 0.687991,
+          "USDCAD": 2.510257,
+          "NATGAS": 1.06264
+        }
+      },
+      "prices": [
+        {
+          "market": "BRENT",
+          "move_bp": 227.145431,
+          "z": 0.850281
+        },
+        {
+          "market": "WTI",
+          "move_bp": 234.502298,
+          "z": 0.813512
+        },
+        {
+          "market": "SPX",
+          "move_bp": -49.85385,
+          "z": -0.285705
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -45.141117,
+          "z": -0.687991
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -64.133747,
+          "z": -2.510257
+        },
+        {
+          "market": "NATGAS",
+          "move_bp": 436.557595,
+          "z": 1.06264
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 899.291202,
+          "z": 2.63927
+        }
+      ],
+      "like_days": 1345,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1326,
+            "continued": 748,
+            "share": 0.564103,
+            "mean_z": 0.192386,
+            "round_trip_z": 0.083182,
+            "net_z": 0.109203
+          },
+          "normal": {
+            "n": 3283,
+            "continued": 1862,
+            "share": 0.567164,
+            "mean_z": 0.184502,
+            "round_trip_z": 0.08589,
+            "net_z": 0.098612
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1272,
+            "continued": 751,
+            "share": 0.590409,
+            "mean_z": 0.572923,
+            "round_trip_z": 0.083301,
+            "net_z": 0.489622
+          },
+          "normal": {
+            "n": 3131,
+            "continued": 1845,
+            "share": 0.589269,
+            "mean_z": 0.674727,
+            "round_trip_z": 0.086123,
+            "net_z": 0.588605
+          }
+        }
+      },
+      "sentence": "The oil supply pattern came closest, but the S&P 500 moved too little."
+    },
+    {
+      "date": "2026-11-25",
+      "available_utc": "2026-11-25T23:30:00+00:00",
+      "singapore_date": "2026-11-26",
+      "name": "term_premium",
+      "polarity": -1,
+      "leader": "US30Y",
+      "runner_up": "ai_chips",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.756538,
+      "margin": -0.038605,
+      "signed_support": {
+        "anchors": {
+          "US30Y": 1.350881,
+          "SLOPE": 0.653157
+        },
+        "confirmations": {
+          "US10Y": 0.975383,
+          "SPX": -0.14671,
+          "GOLD": 0.336278
+        }
+      },
+      "prices": [
+        {
+          "market": "US30Y",
+          "move_bp": -5.699968,
+          "z": -1.350881
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -5.599976,
+          "z": -0.975383
+        },
+        {
+          "market": "US2Y",
+          "move_bp": -2.0,
+          "z": -0.322226
+        },
+        {
+          "market": "SPX",
+          "move_bp": -25.426788,
+          "z": -0.14671
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -73.27509,
+          "z": -0.336278
+        }
+      ],
+      "like_days": 181,
+      "following": {
+        "5": {
+          "like": {
+            "n": 181,
+            "continued": 69,
+            "share": 0.381215,
+            "mean_z": -0.596928,
+            "round_trip_z": 0.141791,
+            "net_z": -0.738719
+          },
+          "normal": {
+            "n": 2890,
+            "continued": 1427,
+            "share": 0.493772,
+            "mean_z": -0.096275,
+            "round_trip_z": 0.133927,
+            "net_z": -0.230201
+          }
+        },
+        "20": {
+          "like": {
+            "n": 181,
+            "continued": 94,
+            "share": 0.519337,
+            "mean_z": -0.283433,
+            "round_trip_z": 0.141791,
+            "net_z": -0.425225
+          },
+          "normal": {
+            "n": 2865,
+            "continued": 1426,
+            "share": 0.497731,
+            "mean_z": 0.019828,
+            "round_trip_z": 0.133467,
+            "net_z": -0.113639
+          }
+        }
+      },
+      "sentence": "The US thirty-year yield fell and the ten-year move was below the two-year move after adjusting each for its usual volatility."
+    },
+    {
+      "date": "2026-11-27",
+      "available_utc": "2026-11-27T23:30:00+00:00",
+      "singapore_date": "2026-11-28",
+      "name": "growth",
+      "polarity": 1,
+      "leader": "COPPER",
+      "runner_up": "term_premium",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "medium",
+      "rule_score": 1.103737,
+      "margin": 0.203343,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 1.458461,
+          "SPX": 0.932467
+        },
+        "confirmations": {
+          "RUT": 0.941972,
+          "COPPER": 1.5405,
+          "USD": 0.415968
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 8.799982,
+          "z": 1.458461
+        },
+        {
+          "market": "SPX",
+          "move_bp": 159.702027,
+          "z": 0.932467
+        },
+        {
+          "market": "RUT",
+          "move_bp": 171.002083,
+          "z": 0.941972
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 338.236719,
+          "z": 1.5405
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": -31.718508,
+          "z": -0.844958
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 15.947724,
+          "z": 0.488681
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -6.156697,
+          "z": -0.151424
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 19.656045,
+          "z": 0.415968
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 20.616836,
+          "z": 0.349381
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -6.015305,
+          "z": -0.11522
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -0.702068,
+          "z": -0.024521
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 49.940161,
+          "z": 0.8617
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 39.114594,
+          "z": 0.605377
+        }
+      ],
+      "like_days": 205,
+      "following": {
+        "5": {
+          "like": {
+            "n": 160,
+            "continued": 88,
+            "share": 0.55,
+            "mean_z": 0.16046,
+            "round_trip_z": 0.065797,
+            "net_z": 0.094663
+          },
+          "normal": {
+            "n": 2338,
+            "continued": 1235,
+            "share": 0.528229,
+            "mean_z": 0.135573,
+            "round_trip_z": 0.06002,
+            "net_z": 0.075553
+          }
+        },
+        "20": {
+          "like": {
+            "n": 4,
+            "continued": 3,
+            "share": 0.75,
+            "mean_z": 1.444857,
+            "round_trip_z": 0.047672,
+            "net_z": 1.397185
+          },
+          "normal": {
+            "n": 75,
+            "continued": 40,
+            "share": 0.533333,
+            "mean_z": 0.549108,
+            "round_trip_z": 0.057959,
+            "net_z": 0.491149
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and the S&P 500 rose, a pattern consistent with stronger growth."
+    },
+    {
+      "date": "2026-11-30",
+      "available_utc": "2026-11-30T23:30:00+00:00",
+      "singapore_date": "2026-12-01",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDINR",
+      "runner_up": "ai_chips",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.753049,
+      "margin": 0.232101,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.451628,
+          "TECH": 0.433188
+        },
+        "confirmations": {
+          "TAIEX": 1.128728,
+          "KOSPI": 1.582132,
+          "N225": 0.946174
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 126.855537,
+          "z": 0.451628
+        },
+        {
+          "market": "RUT",
+          "move_bp": 3.490386,
+          "z": 0.018441
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 460.839792,
+          "z": 1.128728
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": 621.459768,
+          "z": 1.582132
+        },
+        {
+          "market": "N225",
+          "move_bp": 231.581491,
+          "z": 0.946174
+        },
+        {
+          "market": "USDINR",
+          "move_bp": -71.321114,
+          "z": -1.866554
+        }
+      ],
+      "like_days": 42,
+      "following": {
+        "5": {
+          "like": {
+            "n": 19,
+            "continued": 5,
+            "share": 0.263158,
+            "mean_z": -1.353513,
+            "round_trip_z": 0.375799,
+            "net_z": -1.729312
+          },
+          "normal": {
+            "n": 61,
+            "continued": 13,
+            "share": 0.213115,
+            "mean_z": -1.338739,
+            "round_trip_z": 0.40421,
+            "net_z": -1.742949
+          }
+        },
+        "20": {
+          "like": {
+            "n": 16,
+            "continued": 1,
+            "share": 0.0625,
+            "mean_z": -5.17829,
+            "round_trip_z": 0.381469,
+            "net_z": -5.559758
+          },
+          "normal": {
+            "n": 39,
+            "continued": 2,
+            "share": 0.051282,
+            "mean_z": -5.502274,
+            "round_trip_z": 0.40002,
+            "net_z": -5.902295
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-12-01",
+      "available_utc": "2026-12-01T23:30:00+00:00",
+      "singapore_date": "2026-12-02",
+      "name": "growth",
+      "polarity": 1,
+      "leader": "USDJPY",
+      "runner_up": "inflation",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.918498,
+      "margin": -0.421261,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 2.186261,
+          "SPX": 0.446872
+        },
+        "confirmations": {
+          "RUT": 0.293262,
+          "COPPER": 0.329335,
+          "USD": 0.341584
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 13.100004,
+          "z": 2.186261
+        },
+        {
+          "market": "SPX",
+          "move_bp": 80.969913,
+          "z": 0.446872
+        },
+        {
+          "market": "RUT",
+          "move_bp": 53.793712,
+          "z": 0.293262
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 76.89545,
+          "z": 0.329335
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": -23.89085,
+          "z": -0.601916
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 74.494721,
+          "z": 2.273329
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -19.394955,
+          "z": -0.476303
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 79.501235,
+          "z": 1.637624
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 13.251765,
+          "z": 0.21778
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -18.971323,
+          "z": -0.341584
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -4.482645,
+          "z": -0.154508
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 16.46627,
+          "z": 0.285566
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -18.367999,
+          "z": -0.280946
+        }
+      ],
+      "like_days": 211,
+      "following": {
+        "5": {
+          "like": {
+            "n": 209,
+            "continued": 105,
+            "share": 0.502392,
+            "mean_z": -0.026346,
+            "round_trip_z": 0.08693,
+            "net_z": -0.113276
+          },
+          "normal": {
+            "n": 3427,
+            "continued": 1798,
+            "share": 0.524657,
+            "mean_z": 0.018311,
+            "round_trip_z": 0.08495,
+            "net_z": -0.066638
+          }
+        },
+        "20": {
+          "like": {
+            "n": 208,
+            "continued": 104,
+            "share": 0.5,
+            "mean_z": 0.158798,
+            "round_trip_z": 0.08704,
+            "net_z": 0.071759
+          },
+          "normal": {
+            "n": 3379,
+            "continued": 1805,
+            "share": 0.534182,
+            "mean_z": 0.359456,
+            "round_trip_z": 0.085064,
+            "net_z": 0.274392
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and the S&P 500 rose, a pattern consistent with stronger growth."
+    },
+    {
+      "date": "2026-12-02",
+      "available_utc": "2026-12-02T23:30:00+00:00",
+      "singapore_date": "2026-12-03",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDMYR",
+      "runner_up": "inflation",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.318598,
+      "margin": 0.067253,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 0.342914,
+          "OIL": 0.21341
+        },
+        "confirmations": {
+          "SPX": 0.02267,
+          "GOLD": 0.663751,
+          "US5Y": 0.451334
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 2.200031,
+          "z": 0.342914
+        },
+        {
+          "market": "BRENT",
+          "move_bp": 56.968131,
+          "z": 0.193881
+        },
+        {
+          "market": "WTI",
+          "move_bp": 67.121187,
+          "z": 0.232939
+        },
+        {
+          "market": "SPX",
+          "move_bp": -3.9713,
+          "z": -0.02267
+        },
+        {
+          "market": "GOLD",
+          "move_bp": 142.790334,
+          "z": 0.663751
+        },
+        {
+          "market": "US5Y",
+          "move_bp": 3.200006,
+          "z": 0.451334
+        },
+        {
+          "market": "USDMYR",
+          "move_bp": 74.645227,
+          "z": 3.697888
+        }
+      ],
+      "like_days": 22,
+      "following": {
+        "5": {
+          "like": {
+            "n": 2,
+            "continued": 1,
+            "share": 0.5,
+            "mean_z": 0.174408,
+            "round_trip_z": 0.618419,
+            "net_z": -0.444011
+          },
+          "normal": {
+            "n": 9,
+            "continued": 4,
+            "share": 0.444444,
+            "mean_z": 1.00161,
+            "round_trip_z": 0.561628,
+            "net_z": 0.439983
+          }
+        },
+        "20": {
+          "like": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          },
+          "normal": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          }
+        }
+      },
+      "sentence": "The inflation pattern came closest, but crude oil moved too little."
+    },
+    {
+      "date": "2026-12-03",
+      "available_utc": "2026-12-03T23:30:00+00:00",
+      "singapore_date": "2026-12-04",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDIDR",
+      "runner_up": "ai_chips",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.47862,
+      "margin": 0.059853,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.335949,
+          "TECH": 0.387038
+        },
+        "confirmations": {
+          "TAIEX": 0.472489,
+          "KOSPI": 0.814589,
+          "N225": 0.675853
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 88.948259,
+          "z": 0.335949
+        },
+        {
+          "market": "RUT",
+          "move_bp": -9.132758,
+          "z": -0.051089
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 191.767163,
+          "z": 0.472489
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": 316.721994,
+          "z": 0.814589
+        },
+        {
+          "market": "N225",
+          "move_bp": 161.161795,
+          "z": 0.675853
+        },
+        {
+          "market": "USDIDR",
+          "move_bp": 72.578871,
+          "z": 2.573558
+        }
+      ],
+      "like_days": 24,
+      "following": {
+        "5": {
+          "like": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          },
+          "normal": {
+            "n": 2,
+            "continued": 2,
+            "share": 1.0,
+            "mean_z": 0.144678,
+            "round_trip_z": 0.684224,
+            "net_z": -0.539546
+          }
+        },
+        "20": {
+          "like": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          },
+          "normal": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but the Nasdaq 100 moved too little."
+    },
+    {
+      "date": "2026-12-04",
+      "available_utc": "2026-12-04T23:30:00+00:00",
+      "singapore_date": "2026-12-05",
+      "name": "risk_aversion",
+      "polarity": 1,
+      "leader": "AUDUSD",
+      "runner_up": "china",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 0.889782,
+      "margin": 0.0989,
+      "signed_support": {
+        "anchors": {
+          "SPX": 0.862136,
+          "VIX": 1.061353
+        },
+        "confirmations": {
+          "US10Y": 0.901213,
+          "USDJPY": 0.295214,
+          "AUDUSD": 1.149085
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": -147.057049,
+          "z": -0.862136
+        },
+        {
+          "market": "VIX",
+          "move_bp": 1738.895531,
+          "z": 1.061353
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -5.400038,
+          "z": -0.901213
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -9.511428,
+          "z": -0.295214
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -63.883094,
+          "z": -1.149085
+        }
+      ],
+      "like_days": 425,
+      "following": {
+        "5": {
+          "like": {
+            "n": 424,
+            "continued": 201,
+            "share": 0.474057,
+            "mean_z": 0.040315,
+            "round_trip_z": 0.065025,
+            "net_z": -0.02471
+          },
+          "normal": {
+            "n": 3231,
+            "continued": 1524,
+            "share": 0.471681,
+            "mean_z": -0.017686,
+            "round_trip_z": 0.067854,
+            "net_z": -0.08554
+          }
+        },
+        "20": {
+          "like": {
+            "n": 417,
+            "continued": 202,
+            "share": 0.484412,
+            "mean_z": 0.038674,
+            "round_trip_z": 0.065224,
+            "net_z": -0.026549
+          },
+          "normal": {
+            "n": 3178,
+            "continued": 1515,
+            "share": 0.476715,
+            "mean_z": -0.025198,
+            "round_trip_z": 0.067874,
+            "net_z": -0.093072
+          }
+        }
+      },
+      "sentence": "The S&P 500 fell and the VIX rose, a pattern consistent with risk aversion."
+    },
+    {
+      "date": "2026-12-07",
+      "available_utc": "2026-12-07T23:30:00+00:00",
+      "singapore_date": "2026-12-08",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDMYR",
+      "runner_up": "growth",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.56851,
+      "margin": 0.077882,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 0.301598,
+          "SPX": 0.601118
+        },
+        "confirmations": {
+          "RUT": 1.012547,
+          "COPPER": 0.895009,
+          "USD": 0.325158
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": -1.799965,
+          "z": -0.301598
+        },
+        {
+          "market": "SPX",
+          "move_bp": -102.136593,
+          "z": -0.601118
+        },
+        {
+          "market": "RUT",
+          "move_bp": -171.840788,
+          "z": -1.012547
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -195.410908,
+          "z": -0.895009
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": 40.234603,
+          "z": 1.019009
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -23.334537,
+          "z": -0.780986
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": 8.708918,
+          "z": 0.217117
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 3.403382,
+          "z": 0.070506
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 0.0,
+          "z": 0.0
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": 37.267216,
+          "z": 0.717128
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 11.80533,
+          "z": 0.403877
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": -46.526463,
+          "z": -0.893452
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -20.062606,
+          "z": -0.325158
+        },
+        {
+          "market": "USDMYR",
+          "move_bp": -59.406699,
+          "z": -2.169624
+        }
+      ],
+      "like_days": 23,
+      "following": {
+        "5": {
+          "like": {
+            "n": 5,
+            "continued": 2,
+            "share": 0.4,
+            "mean_z": -0.168635,
+            "round_trip_z": 0.634885,
+            "net_z": -0.80352
+          },
+          "normal": {
+            "n": 11,
+            "continued": 5,
+            "share": 0.454545,
+            "mean_z": 0.05885,
+            "round_trip_z": 0.598776,
+            "net_z": -0.539926
+          }
+        },
+        "20": {
+          "like": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          },
+          "normal": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          }
+        }
+      },
+      "sentence": "The growth pattern came closest, but the US ten-year yield moved too little."
+    },
+    {
+      "date": "2026-12-08",
+      "available_utc": "2026-12-08T23:30:00+00:00",
+      "singapore_date": "2026-12-09",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDMYR",
+      "runner_up": "ai_chips",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.395144,
+      "margin": 0.063604,
+      "signed_support": {
+        "anchors": {
+          "NDX": 0.361697,
+          "TECH": 0.571445
+        },
+        "confirmations": {
+          "TAIEX": 0.056509,
+          "KOSPI": 0.542668,
+          "N225": 0.264837
+        }
+      },
+      "prices": [
+        {
+          "market": "NDX",
+          "move_bp": 89.664913,
+          "z": 0.361697
+        },
+        {
+          "market": "RUT",
+          "move_bp": -32.180487,
+          "z": -0.209748
+        },
+        {
+          "market": "TAIEX",
+          "move_bp": 23.280021,
+          "z": 0.056509
+        },
+        {
+          "market": "KOSPI",
+          "move_bp": 199.983568,
+          "z": 0.542668
+        },
+        {
+          "market": "N225",
+          "move_bp": 65.237644,
+          "z": 0.264837
+        },
+        {
+          "market": "USDMYR",
+          "move_bp": -49.461696,
+          "z": -1.604795
+        }
+      ],
+      "like_days": 24,
+      "following": {
+        "5": {
+          "like": {
+            "n": 5,
+            "continued": 2,
+            "share": 0.4,
+            "mean_z": -0.168635,
+            "round_trip_z": 0.634885,
+            "net_z": -0.80352
+          },
+          "normal": {
+            "n": 11,
+            "continued": 5,
+            "share": 0.454545,
+            "mean_z": 0.05885,
+            "round_trip_z": 0.598776,
+            "net_z": -0.539926
+          }
+        },
+        "20": {
+          "like": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          },
+          "normal": {
+            "n": 0,
+            "continued": 0,
+            "share": null,
+            "mean_z": null,
+            "round_trip_z": null,
+            "net_z": null
+          }
+        }
+      },
+      "sentence": "The technology pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-12-09",
+      "available_utc": "2026-12-09T23:30:00+00:00",
+      "singapore_date": "2026-12-10",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "JCI",
+      "runner_up": "term_premium",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.629149,
+      "margin": 0.035211,
+      "signed_support": {
+        "anchors": {
+          "US30Y": 1.192203,
+          "SLOPE": 0.39768
+        },
+        "confirmations": {
+          "US10Y": 1.195573,
+          "SPX": 0.009033,
+          "GOLD": -0.063222
+        }
+      },
+      "prices": [
+        {
+          "market": "US30Y",
+          "move_bp": -5.50003,
+          "z": -1.192203
+        },
+        {
+          "market": "US10Y",
+          "move_bp": -6.700039,
+          "z": -1.195573
+        },
+        {
+          "market": "US2Y",
+          "move_bp": -5.0,
+          "z": -0.797894
+        },
+        {
+          "market": "SPX",
+          "move_bp": 1.363835,
+          "z": 0.009033
+        },
+        {
+          "market": "GOLD",
+          "move_bp": 12.377738,
+          "z": 0.063222
+        },
+        {
+          "market": "JCI",
+          "move_bp": -168.177591,
+          "z": -1.434475
+        }
+      ],
+      "like_days": 1123,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1117,
+            "continued": 474,
+            "share": 0.424351,
+            "mean_z": -0.272807,
+            "round_trip_z": 0.159139,
+            "net_z": -0.431947
+          },
+          "normal": {
+            "n": 2880,
+            "continued": 1263,
+            "share": 0.438542,
+            "mean_z": -0.160982,
+            "round_trip_z": 0.163234,
+            "net_z": -0.324216
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1096,
+            "continued": 432,
+            "share": 0.394161,
+            "mean_z": -0.932914,
+            "round_trip_z": 0.159212,
+            "net_z": -1.092126
+          },
+          "normal": {
+            "n": 2827,
+            "continued": 1107,
+            "share": 0.391581,
+            "mean_z": -0.785409,
+            "round_trip_z": 0.163287,
+            "net_z": -0.948696
+          }
+        }
+      },
+      "sentence": "The term premium pattern came closest, but too few other markets confirmed it."
+    },
+    {
+      "date": "2026-12-10",
+      "available_utc": "2026-12-10T23:30:00+00:00",
+      "singapore_date": "2026-12-11",
+      "name": "dollar_funding",
+      "polarity": 1,
+      "leader": "AUDUSD",
+      "runner_up": "risk_aversion",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "high",
+      "rule_score": 2.004475,
+      "margin": 0.476139,
+      "signed_support": {
+        "anchors": {
+          "USD": 3.597453,
+          "EM": 1.823
+        },
+        "confirmations": {
+          "SPX": 2.125962,
+          "GOLD": 0.772328,
+          "USDJPY": 1.28352
+        }
+      },
+      "prices": [
+        {
+          "market": "EURUSD",
+          "move_bp": -118.432264,
+          "z": -3.713754
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 32.971696,
+          "z": 1.28352
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -110.000101,
+          "z": -3.597453
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 141.035021,
+          "z": 3.108158
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -149.641056,
+          "z": -3.774657
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -148.399075,
+          "z": -3.59983
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 72.971613,
+          "z": 3.097949
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 160.505343,
+          "z": 3.769397
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 114.999504,
+          "z": 2.43854
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 13.546522,
+          "z": 1.242423
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": 81.178626,
+          "z": 2.377562
+        },
+        {
+          "market": "USDTHB",
+          "move_bp": 65.030267,
+          "z": 1.957465
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 41.743517,
+          "z": 3.059259
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": 13.333753,
+          "z": 0.39565
+        },
+        {
+          "market": "USDMYR",
+          "move_bp": 28.65128,
+          "z": 0.824751
+        },
+        {
+          "market": "USDBRL",
+          "move_bp": 135.869212,
+          "z": 1.284838
+        },
+        {
+          "market": "USDMXN",
+          "move_bp": 126.563052,
+          "z": 1.823
+        },
+        {
+          "market": "USDZAR",
+          "move_bp": 133.670458,
+          "z": 1.888781
+        },
+        {
+          "market": "SPX",
+          "move_bp": -291.399787,
+          "z": -2.125962
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -147.298646,
+          "z": -0.772328
+        }
+      ],
+      "like_days": 252,
+      "following": {
+        "5": {
+          "like": {
+            "n": 252,
+            "continued": 123,
+            "share": 0.488095,
+            "mean_z": 0.023896,
+            "round_trip_z": 0.072446,
+            "net_z": -0.04855
+          },
+          "normal": {
+            "n": 3233,
+            "continued": 1526,
+            "share": 0.472007,
+            "mean_z": -0.016434,
+            "round_trip_z": 0.067855,
+            "net_z": -0.084289
+          }
+        },
+        "20": {
+          "like": {
+            "n": 246,
+            "continued": 110,
+            "share": 0.447154,
+            "mean_z": 0.365483,
+            "round_trip_z": 0.072236,
+            "net_z": 0.293248
+          },
+          "normal": {
+            "n": 3181,
+            "continued": 1518,
+            "share": 0.477208,
+            "mean_z": -0.01821,
+            "round_trip_z": 0.067877,
+            "net_z": -0.086087
+          }
+        }
+      },
+      "sentence": "The dollar rose against both major and emerging currencies, consistent with tighter dollar funding."
+    },
+    {
+      "date": "2026-12-11",
+      "available_utc": "2026-12-11T23:30:00+00:00",
+      "singapore_date": "2026-12-12",
+      "name": "inflation",
+      "polarity": -1,
+      "leader": "WTI",
+      "runner_up": "energy_supply",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "medium",
+      "rule_score": 1.275852,
+      "margin": 0.343811,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 0.866028,
+          "OIL": 2.981343
+        },
+        "confirmations": {
+          "SPX": 0.182795,
+          "GOLD": 0.029936,
+          "US5Y": 0.699577
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": -4.6,
+          "z": -0.866028
+        },
+        {
+          "market": "BRENT",
+          "move_bp": -599.911693,
+          "z": -2.859216
+        },
+        {
+          "market": "WTI",
+          "move_bp": -575.022159,
+          "z": -3.10347
+        },
+        {
+          "market": "SPX",
+          "move_bp": 27.81509,
+          "z": 0.182795
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -5.60654,
+          "z": -0.029936
+        },
+        {
+          "market": "US5Y",
+          "move_bp": -4.099989,
+          "z": -0.699577
+        }
+      ],
+      "like_days": 169,
+      "following": {
+        "5": {
+          "like": {
+            "n": 165,
+            "continued": 79,
+            "share": 0.478788,
+            "mean_z": 0.095913,
+            "round_trip_z": 0.056836,
+            "net_z": 0.039077
+          },
+          "normal": {
+            "n": 3079,
+            "continued": 1417,
+            "share": 0.460214,
+            "mean_z": -0.013204,
+            "round_trip_z": 0.053433,
+            "net_z": -0.066637
+          }
+        },
+        "20": {
+          "like": {
+            "n": 145,
+            "continued": 70,
+            "share": 0.482759,
+            "mean_z": 0.089536,
+            "round_trip_z": 0.057307,
+            "net_z": 0.032229
+          },
+          "normal": {
+            "n": 2812,
+            "continued": 1265,
+            "share": 0.449858,
+            "mean_z": 0.044078,
+            "round_trip_z": 0.053748,
+            "net_z": -0.00967
+          }
+        }
+      },
+      "sentence": "The US ten-year yield fell and crude oil fell, a pattern consistent with less inflation pressure."
+    },
+    {
+      "date": "2026-12-14",
+      "available_utc": "2026-12-14T23:30:00+00:00",
+      "singapore_date": "2026-12-15",
+      "name": "dollar_funding",
+      "polarity": 1,
+      "leader": "AUDUSD",
+      "runner_up": "china",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.945368,
+      "margin": -0.210901,
+      "signed_support": {
+        "anchors": {
+          "USD": 1.41417,
+          "EM": 0.549282
+        },
+        "confirmations": {
+          "SPX": 0.79079,
+          "GOLD": 0.788718,
+          "USDJPY": 1.092979
+        }
+      },
+      "prices": [
+        {
+          "market": "EURUSD",
+          "move_bp": -36.538666,
+          "z": -1.069438
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 26.584921,
+          "z": 1.092979
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": -56.273184,
+          "z": -1.717664
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": 46.366155,
+          "z": 0.968129
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -106.527691,
+          "z": -2.348662
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": -66.320378,
+          "z": -1.41417
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 31.782513,
+          "z": 1.236301
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": 84.931033,
+          "z": 1.870523
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 107.86038,
+          "z": 2.073949
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 19.807874,
+          "z": 1.709443
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": -4.52822,
+          "z": -0.120258
+        },
+        {
+          "market": "USDTHB",
+          "move_bp": 44.24711,
+          "z": 1.335474
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 18.054126,
+          "z": 1.285622
+        },
+        {
+          "market": "USDTWD",
+          "move_bp": 3.329476,
+          "z": 0.105627
+        },
+        {
+          "market": "USDMYR",
+          "move_bp": 1.83685,
+          "z": 0.048737
+        },
+        {
+          "market": "USDBRL",
+          "move_bp": 59.8896,
+          "z": 0.549282
+        },
+        {
+          "market": "USDMXN",
+          "move_bp": -8.580325,
+          "z": -0.105123
+        },
+        {
+          "market": "USDZAR",
+          "move_bp": 73.792972,
+          "z": 1.009227
+        },
+        {
+          "market": "SPX",
+          "move_bp": -115.465443,
+          "z": -0.79079
+        },
+        {
+          "market": "GOLD",
+          "move_bp": -144.509053,
+          "z": -0.788718
+        }
+      ],
+      "like_days": 253,
+      "following": {
+        "5": {
+          "like": {
+            "n": 252,
+            "continued": 123,
+            "share": 0.488095,
+            "mean_z": 0.023896,
+            "round_trip_z": 0.072446,
+            "net_z": -0.04855
+          },
+          "normal": {
+            "n": 3234,
+            "continued": 1527,
+            "share": 0.472171,
+            "mean_z": -0.015925,
+            "round_trip_z": 0.067856,
+            "net_z": -0.083781
+          }
+        },
+        "20": {
+          "like": {
+            "n": 246,
+            "continued": 110,
+            "share": 0.447154,
+            "mean_z": 0.365483,
+            "round_trip_z": 0.072236,
+            "net_z": 0.293248
+          },
+          "normal": {
+            "n": 3183,
+            "continued": 1520,
+            "share": 0.477537,
+            "mean_z": -0.013935,
+            "round_trip_z": 0.067877,
+            "net_z": -0.081812
+          }
+        }
+      },
+      "sentence": "The dollar rose against both major and emerging currencies, consistent with tighter dollar funding."
+    },
+    {
+      "date": "2026-12-15",
+      "available_utc": "2026-12-15T23:30:00+00:00",
+      "singapore_date": "2026-12-16",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDKRW",
+      "runner_up": "china",
+      "runner_polarity": -1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.495808,
+      "margin": 0.003128,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 0.616018,
+          "AUDUSD": 0.583818
+        },
+        "confirmations": {
+          "USDCNH": 0.812761,
+          "COPPER": -0.071476,
+          "USDSGD": 0.277641
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": -17.307572,
+          "z": -0.197946
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": -68.702689,
+          "z": -0.616018
+        },
+        {
+          "market": "HSI",
+          "move_bp": -92.247161,
+          "z": -0.83907
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -28.327048,
+          "z": -0.583818
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 10.272385,
+          "z": 0.812761
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 16.237056,
+          "z": 0.071476
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 4.004798,
+          "z": 0.277641
+        },
+        {
+          "market": "USDKRW",
+          "move_bp": 115.752819,
+          "z": 3.058315
+        }
+      ],
+      "like_days": 108,
+      "following": {
+        "5": {
+          "like": {
+            "n": 95,
+            "continued": 46,
+            "share": 0.484211,
+            "mean_z": -0.182138,
+            "round_trip_z": 0.184662,
+            "net_z": -0.3668
+          },
+          "normal": {
+            "n": 280,
+            "continued": 139,
+            "share": 0.496429,
+            "mean_z": -0.080903,
+            "round_trip_z": 0.19683,
+            "net_z": -0.277733
+          }
+        },
+        "20": {
+          "like": {
+            "n": 64,
+            "continued": 39,
+            "share": 0.609375,
+            "mean_z": 0.54106,
+            "round_trip_z": 0.186147,
+            "net_z": 0.354913
+          },
+          "normal": {
+            "n": 179,
+            "continued": 101,
+            "share": 0.564246,
+            "mean_z": 0.18531,
+            "round_trip_z": 0.193143,
+            "net_z": -0.007833
+          }
+        }
+      },
+      "sentence": "The China pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-12-16",
+      "available_utc": "2026-12-16T23:30:00+00:00",
+      "singapore_date": "2026-12-17",
+      "name": "china",
+      "polarity": -1,
+      "leader": "USDSGD",
+      "runner_up": "dollar_funding",
+      "runner_polarity": 1,
+      "runner_fits": true,
+      "confidence": "medium",
+      "rule_score": 1.26249,
+      "margin": 0.382779,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 0.563574,
+          "AUDUSD": 1.616455
+        },
+        "confirmations": {
+          "USDCNH": 1.623015,
+          "COPPER": 0.183552,
+          "USDSGD": 2.757041
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": 9.696016,
+          "z": 0.116754
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": -63.299628,
+          "z": -0.563574
+        },
+        {
+          "market": "HSI",
+          "move_bp": -76.627531,
+          "z": -0.681071
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": -76.028047,
+          "z": -1.616455
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": 20.077025,
+          "z": 1.623015
+        },
+        {
+          "market": "COPPER",
+          "move_bp": -40.050318,
+          "z": -0.183552
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": 39.571238,
+          "z": 2.757041
+        }
+      ],
+      "like_days": 240,
+      "following": {
+        "5": {
+          "like": {
+            "n": 238,
+            "continued": 121,
+            "share": 0.508403,
+            "mean_z": -0.00012,
+            "round_trip_z": 0.195796,
+            "net_z": -0.195916
+          },
+          "normal": {
+            "n": 2676,
+            "continued": 1316,
+            "share": 0.491779,
+            "mean_z": -0.011188,
+            "round_trip_z": 0.194415,
+            "net_z": -0.205604
+          }
+        },
+        "20": {
+          "like": {
+            "n": 233,
+            "continued": 106,
+            "share": 0.454936,
+            "mean_z": -0.269121,
+            "round_trip_z": 0.195521,
+            "net_z": -0.464642
+          },
+          "normal": {
+            "n": 2638,
+            "continued": 1232,
+            "share": 0.46702,
+            "mean_z": -0.111335,
+            "round_trip_z": 0.194291,
+            "net_z": -0.305626
+          }
+        }
+      },
+      "sentence": "Chinese stocks fell and the Australian dollar fell, a pattern consistent with a weaker China outlook."
+    },
+    {
+      "date": "2026-12-17",
+      "available_utc": "2026-12-17T23:30:00+00:00",
+      "singapore_date": "2026-12-18",
+      "name": "growth",
+      "polarity": 1,
+      "leader": "SPX",
+      "runner_up": "dollar_funding",
+      "runner_polarity": -1,
+      "runner_fits": true,
+      "confidence": "low",
+      "rule_score": 1.352736,
+      "margin": 0.108743,
+      "signed_support": {
+        "anchors": {
+          "US10Y": 1.530579,
+          "SPX": 2.103413
+        },
+        "confirmations": {
+          "RUT": 1.649119,
+          "COPPER": 1.702752,
+          "USD": -1.382833
+        }
+      },
+      "prices": [
+        {
+          "market": "US10Y",
+          "move_bp": 7.600021,
+          "z": 1.530579
+        },
+        {
+          "market": "SPX",
+          "move_bp": 319.067199,
+          "z": 2.103413
+        },
+        {
+          "market": "RUT",
+          "move_bp": 234.351659,
+          "z": 1.649119
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 361.895903,
+          "z": 1.702752
+        },
+        {
+          "market": "EURUSD",
+          "move_bp": 54.715194,
+          "z": 1.382833
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": -39.715894,
+          "z": -1.560446
+        },
+        {
+          "market": "GBPUSD",
+          "move_bp": 26.091661,
+          "z": 0.705672
+        },
+        {
+          "market": "USDCHF",
+          "move_bp": -65.657174,
+          "z": -1.285789
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 96.761831,
+          "z": 1.879206
+        },
+        {
+          "market": "NZDUSD",
+          "move_bp": 57.238264,
+          "z": 1.091208
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -28.521549,
+          "z": -0.991643
+        },
+        {
+          "market": "USDSEK",
+          "move_bp": -101.349776,
+          "z": -1.96999
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -134.411465,
+          "z": -2.381516
+        }
+      ],
+      "like_days": 268,
+      "following": {
+        "5": {
+          "like": {
+            "n": 267,
+            "continued": 147,
+            "share": 0.550562,
+            "mean_z": 0.068805,
+            "round_trip_z": 0.026589,
+            "net_z": 0.042216
+          },
+          "normal": {
+            "n": 3620,
+            "continued": 2052,
+            "share": 0.566851,
+            "mean_z": 0.096879,
+            "round_trip_z": 0.025973,
+            "net_z": 0.070907
+          }
+        },
+        "20": {
+          "like": {
+            "n": 265,
+            "continued": 167,
+            "share": 0.630189,
+            "mean_z": 0.522342,
+            "round_trip_z": 0.026704,
+            "net_z": 0.495638
+          },
+          "normal": {
+            "n": 3608,
+            "continued": 2289,
+            "share": 0.634424,
+            "mean_z": 0.622755,
+            "round_trip_z": 0.026014,
+            "net_z": 0.596741
+          }
+        }
+      },
+      "sentence": "The US ten-year yield rose and the S&P 500 rose, a pattern consistent with stronger growth."
+    },
+    {
+      "date": "2026-12-18",
+      "available_utc": "2026-12-18T23:30:00+00:00",
+      "singapore_date": "2026-12-19",
+      "name": "risk_aversion",
+      "polarity": -1,
+      "leader": "VIX",
+      "runner_up": "growth",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "high",
+      "rule_score": 0.748027,
+      "margin": 0.419048,
+      "signed_support": {
+        "anchors": {
+          "SPX": 0.884061,
+          "VIX": 1.111549
+        },
+        "confirmations": {
+          "US10Y": 0.150612,
+          "USDJPY": 0.607133,
+          "AUDUSD": 0.362333
+        }
+      },
+      "prices": [
+        {
+          "market": "SPX",
+          "move_bp": 145.527025,
+          "z": 0.884061
+        },
+        {
+          "market": "VIX",
+          "move_bp": -1467.12458,
+          "z": -1.111549
+        },
+        {
+          "market": "US10Y",
+          "move_bp": 0.79999,
+          "z": 0.150612
+        },
+        {
+          "market": "USDJPY",
+          "move_bp": 16.841571,
+          "z": 0.607133
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 20.037673,
+          "z": 0.362333
+        }
+      ],
+      "like_days": 432,
+      "following": {
+        "5": {
+          "like": {
+            "n": 432,
+            "continued": 202,
+            "share": 0.467593,
+            "mean_z": -0.369701,
+            "round_trip_z": 0.1304,
+            "net_z": -0.500102
+          },
+          "normal": {
+            "n": 3634,
+            "continued": 1751,
+            "share": 0.481838,
+            "mean_z": -0.442591,
+            "round_trip_z": 0.130994,
+            "net_z": -0.573585
+          }
+        },
+        "20": {
+          "like": {
+            "n": 432,
+            "continued": 206,
+            "share": 0.476852,
+            "mean_z": -1.1234,
+            "round_trip_z": 0.1304,
+            "net_z": -1.253801
+          },
+          "normal": {
+            "n": 3619,
+            "continued": 1637,
+            "share": 0.452335,
+            "mean_z": -1.260123,
+            "round_trip_z": 0.131274,
+            "net_z": -1.391396
+          }
+        }
+      },
+      "sentence": "The S&P 500 rose and the VIX fell, a pattern consistent with a return of risk appetite."
+    },
+    {
+      "date": "2026-12-21",
+      "available_utc": "2026-12-21T23:30:00+00:00",
+      "singapore_date": "2026-12-22",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "STI",
+      "runner_up": "china",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.767368,
+      "margin": 0.336838,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 0.947543,
+          "AUDUSD": 0.879357
+        },
+        "confirmations": {
+          "USDCNH": 0.363732,
+          "COPPER": 0.301205,
+          "USDSGD": 0.979798
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": -8.118876,
+          "z": -0.098364
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": 117.845331,
+          "z": 1.19458
+        },
+        {
+          "market": "HSI",
+          "move_bp": 94.589701,
+          "z": 0.947543
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 45.451528,
+          "z": 0.879357
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": -4.232034,
+          "z": -0.363732
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 61.304093,
+          "z": 0.301205
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": -15.745331,
+          "z": -0.979798
+        },
+        {
+          "market": "STI",
+          "move_bp": 146.553999,
+          "z": 1.616916
+        }
+      ],
+      "like_days": 1338,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1336,
+            "continued": 748,
+            "share": 0.55988,
+            "mean_z": 0.276991,
+            "round_trip_z": 0.132347,
+            "net_z": 0.144644
+          },
+          "normal": {
+            "n": 3369,
+            "continued": 1881,
+            "share": 0.558326,
+            "mean_z": 0.278587,
+            "round_trip_z": 0.138369,
+            "net_z": 0.140218
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1332,
+            "continued": 768,
+            "share": 0.576577,
+            "mean_z": 0.346436,
+            "round_trip_z": 0.132423,
+            "net_z": 0.214012
+          },
+          "normal": {
+            "n": 3358,
+            "continued": 1955,
+            "share": 0.582192,
+            "mean_z": 0.446068,
+            "round_trip_z": 0.138462,
+            "net_z": 0.307606
+          }
+        }
+      },
+      "sentence": "The China pattern came closest, but neither main move reached a full normal day."
+    },
+    {
+      "date": "2026-12-22",
+      "available_utc": "2026-12-22T23:30:00+00:00",
+      "singapore_date": "2026-12-23",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "WTI",
+      "runner_up": "energy_supply",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.745139,
+      "margin": 0.314246,
+      "signed_support": {
+        "anchors": {
+          "OIL": 1.489288,
+          "SPX": 0.258288
+        },
+        "confirmations": {
+          "USDNOK": 0.464339,
+          "USDCAD": 0.613383,
+          "NATGAS": 0.578771
+        }
+      },
+      "prices": [
+        {
+          "market": "BRENT",
+          "move_bp": 363.09468,
+          "z": 1.46751
+        },
+        {
+          "market": "WTI",
+          "move_bp": 326.925215,
+          "z": 1.511067
+        },
+        {
+          "market": "SPX",
+          "move_bp": -42.304605,
+          "z": -0.258288
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": -27.428627,
+          "z": -0.464339
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": -19.273109,
+          "z": -0.613383
+        },
+        {
+          "market": "NATGAS",
+          "move_bp": 228.636531,
+          "z": 0.578771
+        }
+      ],
+      "like_days": 1375,
+      "following": {
+        "5": {
+          "like": {
+            "n": 1333,
+            "continued": 740,
+            "share": 0.555139,
+            "mean_z": 0.10321,
+            "round_trip_z": 0.05231,
+            "net_z": 0.0509
+          },
+          "normal": {
+            "n": 3356,
+            "continued": 1841,
+            "share": 0.54857,
+            "mean_z": 0.081041,
+            "round_trip_z": 0.053087,
+            "net_z": 0.027954
+          }
+        },
+        "20": {
+          "like": {
+            "n": 1230,
+            "continued": 709,
+            "share": 0.576423,
+            "mean_z": 0.124546,
+            "round_trip_z": 0.052806,
+            "net_z": 0.071739
+          },
+          "normal": {
+            "n": 3069,
+            "continued": 1755,
+            "share": 0.571848,
+            "mean_z": 0.131493,
+            "round_trip_z": 0.053573,
+            "net_z": 0.07792
+          }
+        }
+      },
+      "sentence": "The oil supply pattern came closest, but the S&P 500 moved too little."
+    },
+    {
+      "date": "2026-12-23",
+      "available_utc": "2026-12-23T23:30:00+00:00",
+      "singapore_date": "2026-12-24",
+      "name": "energy_supply",
+      "polarity": -1,
+      "leader": "WTI",
+      "runner_up": "china",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "low",
+      "rule_score": 0.717907,
+      "margin": 0.134787,
+      "signed_support": {
+        "anchors": {
+          "OIL": 1.420165,
+          "SPX": 0.571939
+        },
+        "confirmations": {
+          "USDNOK": 0.194538,
+          "USDCAD": 0.444603,
+          "NATGAS": 0.262925
+        }
+      },
+      "prices": [
+        {
+          "market": "BRENT",
+          "move_bp": -346.11288,
+          "z": -1.304786
+        },
+        {
+          "market": "WTI",
+          "move_bp": -361.630965,
+          "z": -1.535544
+        },
+        {
+          "market": "SPX",
+          "move_bp": 82.49459,
+          "z": 0.571939
+        },
+        {
+          "market": "USDNOK",
+          "move_bp": 10.868938,
+          "z": 0.194538
+        },
+        {
+          "market": "USDCAD",
+          "move_bp": 14.081572,
+          "z": 0.444603
+        },
+        {
+          "market": "NATGAS",
+          "move_bp": -100.586793,
+          "z": -0.262925
+        }
+      ],
+      "like_days": 111,
+      "following": {
+        "5": {
+          "like": {
+            "n": 107,
+            "continued": 48,
+            "share": 0.448598,
+            "mean_z": -0.124123,
+            "round_trip_z": 0.052784,
+            "net_z": -0.176908
+          },
+          "normal": {
+            "n": 3084,
+            "continued": 1420,
+            "share": 0.460441,
+            "mean_z": -0.014437,
+            "round_trip_z": 0.053423,
+            "net_z": -0.067859
+          }
+        },
+        "20": {
+          "like": {
+            "n": 93,
+            "continued": 43,
+            "share": 0.462366,
+            "mean_z": 0.155266,
+            "round_trip_z": 0.05313,
+            "net_z": 0.102136
+          },
+          "normal": {
+            "n": 2812,
+            "continued": 1265,
+            "share": 0.449858,
+            "mean_z": 0.044078,
+            "round_trip_z": 0.053748,
+            "net_z": -0.00967
+          }
+        }
+      },
+      "sentence": "Crude oil fell and the S&P 500 rose, a pattern consistent with easier energy supply."
+    },
+    {
+      "date": "2026-12-24",
+      "available_utc": "2026-12-24T23:30:00+00:00",
+      "singapore_date": "2026-12-25",
+      "name": "unnamed",
+      "polarity": 0,
+      "leader": "USDCNH",
+      "runner_up": "china",
+      "runner_polarity": 1,
+      "runner_fits": false,
+      "confidence": "none",
+      "rule_score": 0.848159,
+      "margin": 0.414783,
+      "signed_support": {
+        "anchors": {
+          "CHINA": 0.463263,
+          "AUDUSD": 0.322444
+        },
+        "confirmations": {
+          "USDCNH": 4.543717,
+          "COPPER": 0.459348,
+          "USDSGD": 1.134001
+        }
+      },
+      "prices": [
+        {
+          "market": "CSI300",
+          "move_bp": 0.127244,
+          "z": 0.001483
+        },
+        {
+          "market": "HSCEI",
+          "move_bp": 55.370395,
+          "z": 0.561052
+        },
+        {
+          "market": "HSI",
+          "move_bp": 45.995515,
+          "z": 0.463263
+        },
+        {
+          "market": "AUDUSD",
+          "move_bp": 16.295425,
+          "z": 0.322444
+        },
+        {
+          "market": "USDCNH",
+          "move_bp": -42.456973,
+          "z": -4.543717
+        },
+        {
+          "market": "COPPER",
+          "move_bp": 81.316116,
+          "z": 0.459348
+        },
+        {
+          "market": "USDSGD",
+          "move_bp": -16.223192,
+          "z": -1.134001
+        }
+      ],
+      "like_days": 684,
+      "following": {
+        "5": {
+          "like": {
+            "n": 677,
+            "continued": 342,
+            "share": 0.50517,
+            "mean_z": -0.039289,
+            "round_trip_z": 0.387647,
+            "net_z": -0.426936
+          },
+          "normal": {
+            "n": 1951,
+            "continued": 975,
+            "share": 0.499744,
+            "mean_z": -0.128428,
+            "round_trip_z": 0.392159,
+            "net_z": -0.520587
+          }
+        },
+        "20": {
+          "like": {
+            "n": 660,
+            "continued": 368,
+            "share": 0.557576,
+            "mean_z": 0.031043,
+            "round_trip_z": 0.387228,
+            "net_z": -0.356185
+          },
+          "normal": {
+            "n": 1896,
+            "continued": 1062,
+            "share": 0.560127,
+            "mean_z": 0.11587,
+            "round_trip_z": 0.392834,
+            "net_z": -0.276963
+          }
+        }
+      },
+      "sentence": "The China pattern came closest, but the Australian dollar moved too little."
+    }
+  ]
+}

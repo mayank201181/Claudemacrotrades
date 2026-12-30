@@ -1,0 +1,620 @@
+{
+  "as_of": "2026-12-24",
+  "cut": "18:30 America/New_York",
+  "calendar": "US cash sessions",
+  "units": "Price changes in bp of price, yields in bp. z uses only the prior 21 valid moves.",
+  "like": "Earlier same name and polarity, same sign in today's leader, including unnamed as its own group.",
+  "normal": "All earlier valid evenings with the same sign in today's leader.",
+  "outcome": "From the day's local close in that market, aligned to the starting sign, in starting normal days. Only paths published by the card time.",
+  "tests": "Signed z in support of the winner or nearest family. The two anchors need 0.35 each and one needs 1. Two other votes need 0.10 each.",
+  "runner": "On an unnamed date the runner is the closest pattern and the score refers to it.",
+  "confidence": "Rule margin and confirmations. Not a probability or an attribution of cause.",
+  "day": {
+    "date": "2026-12-24",
+    "available_utc": "2026-12-24T23:30:00+00:00",
+    "singapore_date": "2026-12-25",
+    "name": "unnamed",
+    "polarity": 0,
+    "leader": "USDCNH",
+    "runner_up": "china",
+    "runner_polarity": 1,
+    "runner_fits": false,
+    "confidence": "none",
+    "rule_score": 0.848159,
+    "margin": 0.414783,
+    "signed_support": {
+      "anchors": {
+        "CHINA": 0.463263,
+        "AUDUSD": 0.322444
+      },
+      "confirmations": {
+        "USDCNH": 4.543717,
+        "COPPER": 0.459348,
+        "USDSGD": 1.134001
+      }
+    },
+    "prices": [
+      {
+        "market": "CSI300",
+        "move_bp": 0.127244,
+        "z": 0.001483
+      },
+      {
+        "market": "HSCEI",
+        "move_bp": 55.370395,
+        "z": 0.561052
+      },
+      {
+        "market": "HSI",
+        "move_bp": 45.995515,
+        "z": 0.463263
+      },
+      {
+        "market": "AUDUSD",
+        "move_bp": 16.295425,
+        "z": 0.322444
+      },
+      {
+        "market": "USDCNH",
+        "move_bp": -42.456973,
+        "z": -4.543717
+      },
+      {
+        "market": "COPPER",
+        "move_bp": 81.316116,
+        "z": 0.459348
+      },
+      {
+        "market": "USDSGD",
+        "move_bp": -16.223192,
+        "z": -1.134001
+      }
+    ],
+    "like_days": 684,
+    "following": {
+      "5": {
+        "like": {
+          "n": 677,
+          "continued": 342,
+          "share": 0.50517,
+          "mean_z": -0.039289,
+          "round_trip_z": 0.387647,
+          "net_z": -0.426936
+        },
+        "normal": {
+          "n": 1951,
+          "continued": 975,
+          "share": 0.499744,
+          "mean_z": -0.128428,
+          "round_trip_z": 0.392159,
+          "net_z": -0.520587
+        }
+      },
+      "20": {
+        "like": {
+          "n": 660,
+          "continued": 368,
+          "share": 0.557576,
+          "mean_z": 0.031043,
+          "round_trip_z": 0.387228,
+          "net_z": -0.356185
+        },
+        "normal": {
+          "n": 1896,
+          "continued": 1062,
+          "share": 0.560127,
+          "mean_z": 0.11587,
+          "round_trip_z": 0.392834,
+          "net_z": -0.276963
+        }
+      }
+    },
+    "sentence": "The China pattern came closest, but the Australian dollar moved too little."
+  },
+  "coverage": {
+    "ASX200": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "TAIEX": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "AU10Y": {
+      "last": "2026-12-16",
+      "stale_calendar_days": 8,
+      "last_z": "2026-12-16",
+      "z_stale_calendar_days": 8,
+      "z_status": "stale by 8 days",
+      "eligible": false,
+      "role": "delayed target"
+    },
+    "JP10Y": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "delayed target"
+    },
+    "KOSPI": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "N225": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "TOPIX": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "CSI300": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "HSCEI": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "HSI": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "JCI": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "STI": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "NIFTY": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "DE10Y": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "delayed target"
+    },
+    "DE2Y": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "delayed target"
+    },
+    "GB10Y": {
+      "last": "2026-12-17",
+      "stale_calendar_days": 7,
+      "last_z": "2026-12-17",
+      "z_stale_calendar_days": 7,
+      "z_status": "stale by 7 days",
+      "eligible": false,
+      "role": "delayed target"
+    },
+    "SX5E": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "TTF": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "DAX": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "FTSE": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "COPPER": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "SILVER": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "GOLD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "BRENT": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "NATGAS": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "WTI": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "US2Y": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "IBOV": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "NDX": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "RUT": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "SPX": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "US10Y": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "US30Y": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "US5Y": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "VIX": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "AUDUSD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "EURUSD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "GBPUSD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "NZDUSD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDBRL": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDCAD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDCHF": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDCNH": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDIDR": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "USDINR": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "USDJPY": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDKRW": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDMXN": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDMYR": {
+      "last": "2026-12-23",
+      "stale_calendar_days": 1,
+      "last_z": "2026-12-23",
+      "z_stale_calendar_days": 1,
+      "z_status": "stale by 1 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "USDNOK": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDPHP": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-10-15",
+      "z_stale_calendar_days": 70,
+      "z_status": "stale by 70 days",
+      "eligible": false,
+      "role": "same evening"
+    },
+    "USDSEK": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDSGD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDTHB": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDTWD": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    },
+    "USDZAR": {
+      "last": "2026-12-24",
+      "stale_calendar_days": 0,
+      "last_z": "2026-12-24",
+      "z_stale_calendar_days": 0,
+      "z_status": "current",
+      "eligible": true,
+      "role": "same evening"
+    }
+  }
+}

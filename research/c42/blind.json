@@ -1,0 +1,235 @@
+{
+  "reader": "b10de2c4b4a95db5ecc7ab7349a35f8b288a5fba",
+  "schedule": "9565b1ed99593c02856414964d0bfcf63778697b",
+  "receipts": 204,
+  "sorted_body_hashes_sha256": "24c959f9b83f9a08c998a85746825a7e7e003f3e410a07b31c0acd699def88cc",
+  "start": "2000-02-03",
+  "last": "2026-12-24",
+  "early": {
+    "spx": {
+      "active": 4757,
+      "unnamed": 1992
+    },
+    "day_three": {
+      "runs": 45,
+      "known_day_four": 45,
+      "same_family": 13,
+      "same_polarity_too": 5
+    },
+    "fed": {
+      "raw_n": 151,
+      "raw_hits": 19,
+      "matched_n": 151,
+      "hits": 19,
+      "control_hits": 3
+    },
+    "risk_aversion_DE10Y_1": {
+      "raw_n": 480,
+      "raw_net": 0.3449499213461131,
+      "matched_n": 418,
+      "net": 0.34311670142333767,
+      "control_net": -0.07116647376521848,
+      "excess": 0.41428317518855606,
+      "common_n": 418,
+      "common_net": 0.34311670142333767,
+      "common_control_net": -0.07116647376521848,
+      "delayed_net": -0.17559417885815798,
+      "delayed_control_net": -0.2004928203199751
+    },
+    "unnamed_reversal_5": {
+      "pairs": 2656,
+      "matched_dates": 1213,
+      "unnamed": 0.4515234788111952,
+      "named": 0.4949942839060729,
+      "excess": -0.04347080509487765
+    },
+    "split_SPX_US10Y_5": {
+      "n": 255,
+      "yield_only": 74,
+      "spx_only": 66,
+      "both": 62,
+      "neither": 53
+    }
+  },
+  "late": {
+    "spx": {
+      "active": 2007,
+      "unnamed": 674
+    },
+    "day_three": {
+      "runs": 18,
+      "known_day_four": 18,
+      "same_family": 4,
+      "same_polarity_too": 2
+    },
+    "fed": {
+      "raw_n": 63,
+      "raw_hits": 9,
+      "matched_n": 62,
+      "hits": 9,
+      "control_hits": 3
+    },
+    "risk_aversion_DE10Y_1": {
+      "raw_n": 152,
+      "raw_net": 0.16647083146911898,
+      "matched_n": 118,
+      "net": 0.08055413526084028,
+      "control_net": -0.32792416184115625,
+      "excess": 0.4084782971019967,
+      "common_n": 118,
+      "common_net": 0.08055413526084028,
+      "common_control_net": -0.32792416184115625,
+      "delayed_net": -0.12410421291919989,
+      "delayed_control_net": 0.0768113521686259
+    },
+    "unnamed_reversal_5": {
+      "pairs": 750,
+      "matched_dates": 353,
+      "unnamed": 0.54857613271211,
+      "named": 0.4960947849758048,
+      "excess": 0.05248134773630525
+    },
+    "split_SPX_US10Y_5": {
+      "n": 200,
+      "yield_only": 37,
+      "spx_only": 52,
+      "both": 55,
+      "neither": 56
+    }
+  },
+  "all": {
+    "spx": {
+      "active": 6764,
+      "unnamed": 2666
+    },
+    "day_three": {
+      "runs": 63,
+      "known_day_four": 63,
+      "same_family": 17,
+      "same_polarity_too": 7
+    },
+    "fed": {
+      "raw_n": 214,
+      "raw_hits": 28,
+      "matched_n": 213,
+      "hits": 28,
+      "control_hits": 6
+    },
+    "risk_aversion_DE10Y_1": {
+      "raw_n": 632,
+      "raw_net": 0.30202457061620314,
+      "matched_n": 536,
+      "net": 0.2853137484248774,
+      "control_net": -0.12769148718492124,
+      "excess": 0.41300523560979857,
+      "common_n": 536,
+      "common_net": 0.2853137484248774,
+      "common_control_net": -0.12769148718492124,
+      "delayed_net": -0.16425870128204406,
+      "delayed_control_net": -0.13944451369002187
+    },
+    "unnamed_reversal_5": {
+      "pairs": 3406,
+      "matched_dates": 1566,
+      "unnamed": 0.4734006096075061,
+      "named": 0.4952423534320086,
+      "excess": -0.021841743824502446
+    },
+    "split_SPX_US10Y_5": {
+      "n": 455,
+      "yield_only": 111,
+      "spx_only": 118,
+      "both": 117,
+      "neither": 109
+    }
+  },
+  "previous_spx_evening": {
+    "early": {
+      "fed": {
+        "raw_n": 151,
+        "raw_hits": 19,
+        "matched_n": 151,
+        "hits": 19,
+        "control_hits": 3
+      },
+      "risk_aversion_DE10Y_1": {
+        "raw_n": 480,
+        "raw_net": 0.3449499213461131,
+        "matched_n": 418,
+        "net": 0.34311670142333767,
+        "control_net": -0.07116647376521848,
+        "excess": 0.41428317518855606,
+        "common_n": 418,
+        "common_net": 0.34311670142333767,
+        "common_control_net": -0.07116647376521848,
+        "delayed_net": -0.17559417885815798,
+        "delayed_control_net": -0.2004928203199751
+      },
+      "unnamed_reversal_5": {
+        "pairs": 2656,
+        "matched_dates": 1213,
+        "unnamed": 0.4515234788111952,
+        "named": 0.49540648506023605,
+        "excess": -0.04388300624904088
+      }
+    },
+    "late": {
+      "fed": {
+        "raw_n": 63,
+        "raw_hits": 9,
+        "matched_n": 62,
+        "hits": 9,
+        "control_hits": 3
+      },
+      "risk_aversion_DE10Y_1": {
+        "raw_n": 152,
+        "raw_net": 0.16647083146911898,
+        "matched_n": 118,
+        "net": 0.08055413526084028,
+        "control_net": -0.32792416184115625,
+        "excess": 0.4084782971019967,
+        "common_n": 118,
+        "common_net": 0.08055413526084028,
+        "common_control_net": -0.32792416184115625,
+        "delayed_net": -0.12410421291919989,
+        "delayed_control_net": 0.0768113521686259
+      },
+      "unnamed_reversal_5": {
+        "pairs": 749,
+        "matched_dates": 352,
+        "unnamed": 0.5501345876345877,
+        "named": 0.49750414516039515,
+        "excess": 0.05263044247419249
+      }
+    },
+    "all": {
+      "fed": {
+        "raw_n": 214,
+        "raw_hits": 28,
+        "matched_n": 213,
+        "hits": 28,
+        "control_hits": 6
+      },
+      "risk_aversion_DE10Y_1": {
+        "raw_n": 632,
+        "raw_net": 0.30202457061620314,
+        "matched_n": 536,
+        "net": 0.2853137484248774,
+        "control_net": -0.12769148718492124,
+        "excess": 0.41300523560979857,
+        "common_n": 536,
+        "common_net": 0.2853137484248774,
+        "common_control_net": -0.12769148718492124,
+        "delayed_net": -0.16425870128204406,
+        "delayed_control_net": -0.13944451369002187
+      },
+      "unnamed_reversal_5": {
+        "pairs": 3405,
+        "matched_dates": 1565,
+        "unnamed": 0.4737031020098112,
+        "named": 0.49587829103803543,
+        "excess": -0.02217518902822417
+      }
+    }
+  }
+}
