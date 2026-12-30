@@ -8,8 +8,10 @@
 // GROK_OK is renamed when a kind is added: the next run then reads the past week again and sends only what is missing.
 // Deleted mail is read like any other (owner's words, 27 Dec 2026: "always whenever checking emails, do check deleted
 // folder too"): Gmail leaves the Trash out unless the search says in:anywhere, which would add spam as well.
+// The writers' News pages come the same way (owner, 30 Dec 2026: a checked page must be up at once, not after 15 minutes);
+// Code.gs still collects them as a second route, and one id is sent once.
 const GROK_OK = 'grok_ok_trash';
-const GROK_LIVE = /^(GROK\b(?!.*(FULL CONSOLIDATED|CROWDING CHECK))|DESK INPUT\s*[—–-]+\s*Grok\b|VIRAL FINTWIT\b)/i;
+const GROK_LIVE = /^(GROK\b(?!.*(FULL CONSOLIDATED|CROWDING CHECK))|DESK INPUT\s*[—–-]+\s*Grok\b|VIRAL FINTWIT\b|SIX WRITERS \[)/i;
 
 function syncGrok() {
   const lock = LockService.getScriptLock();
@@ -20,7 +22,7 @@ function syncGrok() {
     // From an hour before the last clean run, so nothing is lost after an outage; the first run takes a week.
     const last = Number(props.getProperty(GROK_OK)) || started - 7 * 86400000;
     let clean = true;
-    GmailApp.search('in:anywhere -in:spam from:me {subject:grok subject:viral} after:' + Math.floor((last - 3600000) / 1000), 0, 300).forEach(function (thread) {
+    GmailApp.search('in:anywhere -in:spam from:me {subject:grok subject:viral subject:"SIX WRITERS"} after:' + Math.floor((last - 3600000) / 1000), 0, 300).forEach(function (thread) {
       if (Date.now() - started > 4 * 60 * 1000) { clean = false; return; } // the next run carries on
       thread.getMessages().forEach(function (m) {
         const subject = m.getSubject();

@@ -82,7 +82,7 @@
   // 28 Dec) left News on 28 Dec, 17:29 SGT; its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. A link with one tab keeps
   // its one switch.
-  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'];
+  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'];
   const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
   const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
@@ -927,7 +927,7 @@
   const readFeed = (family, d, text) => feedView(family) !== family && MAILED.includes(state.model) ? feedOf(state.model, d, text) : rpc('dash_feed', { p_family: family, p_d: d });
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity', grok: 'Grok', codex: 'Codex',
-    antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', neon_writer: 'Neon', antigravity_writer: 'Antigravity', opus_writer: 'Opus 5.6', carbon_writer: 'Carbon, same notes as the others', gemini_opus_writer: 'Gemini + Opus' };
+    antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', neon_writer: 'Neon', antigravity_writer: 'Antigravity', opus_writer: 'Opus 5.6', fable_writer: 'Fable 5.2 max', carbon_writer: 'Carbon, same notes as the others', gemini_opus_writer: 'Gemini + Opus' };
   const feedState = {};
 
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
@@ -940,7 +940,7 @@
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
     // The six writers start from one package at 09:20; the page of Opus is due about 10:15.
-    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: {}, grok_writer: {}, codex_writer: {}, neon_writer: {}, antigravity_writer: {}, opus_writer: { target: '10:15', limit: '10:30' }, carbon_writer: {} },
+    takeaways: { carbon: { start: '08:00' }, antigravity_opus_writer: {}, grok_writer: {}, codex_writer: {}, neon_writer: {}, antigravity_writer: {}, opus_writer: { target: '10:15', limit: '10:30' }, fable_writer: {}, carbon_writer: {} },
     deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
