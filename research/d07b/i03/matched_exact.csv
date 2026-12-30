@@ -1,0 +1,2 @@
+first_year,last_year,n,dates,dates_overlapping_holdout,combinations,at_least,mean_pct,exact_null_mean_pct,exact_p,mc_p,mc_se,mc_draws
+2017,2025,5,105,56,24033240,2029948,6.19365987948,3.61673116798,0.0844641837721,0.0709290709291,0.00879374695064,1000

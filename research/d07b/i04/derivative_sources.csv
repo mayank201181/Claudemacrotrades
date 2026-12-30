@@ -1,0 +1,6 @@
+file,source_date,url,fetched_utc,sha256
+report_20261218.md,2026-12-19,https://raw.githubusercontent.com/yoonjb020927/krx-daily-report/3f5696368d27b4b7036b32d51a58b90480f604a4/reports/20261218.md,2026-12-21T03:24:11.073457+00:00,5938e26d33664157d35ed428fa5bbb5828bab3570e50980d58a0bbeec13ed91c
+futures_options.csv,2026-12-19,https://raw.githubusercontent.com/yoonjb020927/krx-daily-report/3f5696368d27b4b7036b32d51a58b90480f604a4/summary.csv,2026-12-21T03:23:59.901354+00:00,4ff52fc0e610a266327f4bec9262dee0731e5e09a4b8f31446bc6ab20d749efd
+contracts.txt,2026-12-19,https://raw.githubusercontent.com/yoonjb020927/krx-daily-report/3f5696368d27b4b7036b32d51a58b90480f604a4/src/krxreport/config.py,2026-12-21T03:24:21.504483+00:00,ff0f78419091b5ce6aced053c04fefa1a9864f3690577bd62644ca653958d9cf
+calculations.txt,2026-12-19,https://raw.githubusercontent.com/yoonjb020927/krx-daily-report/3f5696368d27b4b7036b32d51a58b90480f604a4/src/krxreport/indicators.py,2026-12-21T03:24:11.064912+00:00,f578f888f17f683bf979ef851ad5185cd00771da5feb07d7d1b661d91f126d95
+contract_ticks.xlsx,2026-11-12,https://raw.githubusercontent.com/tanaym136-byte/asia-exchange-comparison/0da4118fbbe358f62fa3b69aca661123f07e8715/exchange_comparison.xlsx,2026-12-21T03:23:17.763467+00:00,8ef6250202fd0e40ddfbbe0ebc9f009c507d53a9d9904d014d0166b19c707255

@@ -1,0 +1,2 @@
+date,prior_first,prior_last,prior_n,spot,march_future,basis,tick,tick_bp,ticks_for_2bp,pcr_volume,pcr_volume_prior_median,pcr_volume_prior_lower,pcr_open_interest,pcr_open_interest_prior_median,pcr_open_interest_prior_lower
+2026-12-18,2025-12-08,2026-12-17,252,790.88,782.55,-8.33,0.05,0.63893680915,3.1302,0.413498788092,1.07306161786,8,1.02170861556,1.70150257636,1

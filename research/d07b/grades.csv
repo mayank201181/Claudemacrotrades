@@ -1,0 +1,7 @@
+item,variant,grade,holdout_pass,null_pass,bh_pass,q,robustness_pass,main_ex_best_mean,held_ex_best_mean,failed_checks
+i01,eurgbp_up,B,True,True,False,0.20859978961,True,0.144947020847,0.207951285198,
+i02,dxy_daily_10,D,False,False,False,1,False,0.0195683552471,-0.410247204987,holdout ex best
+i03,gold_up63,B,True,False,True,0.0159935047029,True,4.77816250849,5.70598483455,
+i04,i04_k10_h60,B,True,True,False,0.154317796083,True,5.22851763098,12.0378265349,
+i05,wti_1824,C,True,False,False,0.100805925146,True,1.08686885686,1.56730836859,
+i06,tw20,C,True,False,False,0.328072585354,True,3.10848081144,3.57248022323,

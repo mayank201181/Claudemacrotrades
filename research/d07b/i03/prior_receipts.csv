@@ -1,0 +1,30 @@
+use,file,url,status,sha256,fetched_utc
+Search,arxiv,https://arxiv.org/search/?query=gold+seasonality+January&searchtype=all&abstracts=show&order=-announced_date_first&size=50,200,1766980d54db15a3e63efba697e9a367c8f9f5f503cbbc53c41247318d167a13,2026-12-21T03:03:21+00:00
+Search,arxiv2,https://arxiv.org/search/?query=%22gold+prices%22+%22seasonality%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50,200,29f6d694770db1e2deff3f619c1d338b09f9ae0a92589f20700d98d7a0cc8775,2026-12-21T03:04:02+00:00
+Search,arxiv_real,https://arxiv.org/search/?query=%22gold%22+%22real+interest+rates%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50,200,3ca2b347bcc57f4f8852f28248ee26d94f75380adf0e57345cb69fbf2fc28884,2026-12-21T03:03:57+00:00
+Search,nber,https://www.nber.org/search?page=1&perPage=50&q=gold%20seasonality%20January%20real%20yields,200,4a143c806d60e21f165ebc046fc1eb05c48258db627d8d67940a3b29d444703e,2026-12-21T03:03:12+00:00
+Search,nber_api,https://www.nber.org/api/v1/search?page=1&perPage=20&q=gold%20seasonality%20January%20real%20yields,200,4faaf82d44432155f0d550c72f373fdb0193311f8992ea723977e0ea36705072,2026-12-21T03:03:57+00:00
+Search,ssrn,https://papers.ssrn.com/sol3/results.cfm?txtKey_Words=gold%20seasonality%20January%20real%20yields,500,d4e10078ed9a929b30b0a398aeab4b00e22e43624d6a77d96b9e9335e1a3776f,2026-12-21T03:03:12+00:00
+Search,git_real,https://api.github.com/search/repositories?q=gold+%22real+yields%22+seasonality&per_page=15,200,4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f,2026-12-21T03:03:12+00:00
+Search,git_real2,https://api.github.com/search/repositories?q=gold+%22real+yields%22&per_page=20,200,0965f571fb4f8c216655ea431de72d46ecf60651574ed36f9c7d857b93a7097f,2026-12-21T03:03:29+00:00
+Search,git_season,https://api.github.com/search/repositories?q=gold+seasonality+returns&per_page=20,200,4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f,2026-12-21T03:03:12+00:00
+Search,git_season2,https://api.github.com/search/repositories?q=gold+seasonality&per_page=40,200,b5d003331bbd722357abb3486465b76ccf370fa9ee637ced84748869c83681ef,2026-12-21T03:03:30+00:00
+Papers,arxiv.pdf,https://arxiv.org/pdf/2003.11027,200,2a6157e3699b90480c099572e72e3c01b0c513e50738bd72b244d98d385cc352,2026-12-21T03:04:06+00:00
+Papers,goldnber,https://www.nber.org/papers/w18706,200,e37eb8676ccf29e5f43fcbbf30ec987103c6bf2ee5d3806eebf4179a7837212e,2026-12-21T03:03:29+00:00
+Papers,gsw,https://www.federalreserve.gov/econres/feds/the-tips-yield-curve-and-inflation-compensation.htm,200,dc67df2228477f542230a971bcaba26cd7693bd81d27f5dc6a94ebfda5c2a5cd,2026-12-21T03:03:29+00:00
+Papers,dilemma.pdf,https://www.nber.org/system/files/working_papers/w18706/w18706.pdf,403,bd236160fa5bdbb8e9b16208d3b3daeb92f5fa1a4ac19f6370e8783d68991961,2026-12-21T03:03:12+00:00
+Papers,aqr,https://www.aqr.com/Insights/Research/Journal-Article/The-Golden-Dilemma,302,156dde129a7ba02b37d6c9ccf2d368816bb1d88b830543692657f6ec318b83b4,2026-12-21T03:03:13+00:00
+Repositories,econgpinned,https://raw.githubusercontent.com/Econ-G/Gold-Dashboard/4d466261d56555f35fdfdb17fee28497eef19a1f/README.md,200,865e8f67d38c6ddcab93a28d0adc46545d242b98cc2271f995d54a2cd53a126c,2026-12-21T03:06:23+00:00
+Repositories,goldfitpinned,https://raw.githubusercontent.com/Sastiazaran/GoldModel/0f15e90f9ea737cc86a0ddf5ecfb6a08f32e3d04/README.md,200,60d6600a4cf570eac5bc42b4df0c642549147f260933a3b9df0d15eba4a99737,2026-12-21T03:06:23+00:00
+Repositories,qmingpinned,https://raw.githubusercontent.com/sukezhong/gold-seasonal-analysis/08680ce0446df0966defb40c9ee80779b1f8b6ed/README.md,200,7503b94341949770b77390b017fe25fc4136ea7c9994f8141a61c067eb624986,2026-12-21T03:06:23+00:00
+Repositories,jacmil,https://raw.githubusercontent.com/jacmil/gold-return-prediction/main/README.md,200,2c1e215e95655c8b8fef9a47a919f4b444052118e88dea597135bb905f23f841,2026-12-21T03:03:57+00:00
+Repositories,breaks,https://raw.githubusercontent.com/nkshash/Gold-and-Real-Yields-A-Structural-Break-Study/main/README.md,200,7befdf863332b196654edff74bf305bb7c4a0a9dfa5fe76bd62b5c22ab1ae072,2026-12-21T03:03:57+00:00
+Repositories,centuriespinned,https://raw.githubusercontent.com/unbalancedparentheses/forex-centuries/6c55fac8986b651594580dd550109e0c8e9ddfc2/README.md,200,2db871a2b636b03a7c2665a3c2e0fdb42a4592bd4074ad8db96d3f8fcd62245e,2026-12-21T03:06:23+00:00
+Source checks,realcf,https://fred.stlouisfed.org/series/REAINTRATREARAT10Y,503,e482a48fef03d183029fa2edf995fc8e9ce023f18649fd1d9149958e977068a1,2026-12-21T03:04:35+00:00
+Source checks,prices,https://fred.stlouisfed.org/series/CPIAUCNS,503,e482a48fef03d183029fa2edf995fc8e9ce023f18649fd1d9149958e977068a1,2026-12-21T03:04:35+00:00
+Source checks,nominal,https://fred.stlouisfed.org/series/DGS10,503,e482a48fef03d183029fa2edf995fc8e9ce023f18649fd1d9149958e977068a1,2026-12-21T03:04:35+00:00
+Source checks,tth,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/docs/data.md,200,369a4ad64f2dd23b6720418d5c0af7a45f33ce6fb7351c4590207f55bc17f5e3,2026-12-21T03:05:16+00:00
+Source checks,config,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/instrumentconfig.csv,200,33d4cecb6eacebf8400e23727036b28cfead50b7c74030f28487e0c119a5776b,2026-12-21T03:04:34+00:00
+Source checks,spreads,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv,200,a3458c27842b0ff1057c565e7d067f1db7ced9ee9084643185abadd383d87175,2026-12-21T03:04:34+00:00
+Source checks,slip,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/sysobjects/instruments.py,200,fd991b94dd785c615c0502033ebb246d7ef17943c0dccbb9741bef855394c26d,2026-12-21T03:04:34+00:00
+Source checks,spreaduse,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/sysproduction/reporting/data/costs.py,200,ae170adee5a7cd078ca6e5b768dc10318750a8c676f9d32ee1350f429ab28d51,2026-12-21T03:04:34+00:00
