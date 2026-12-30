@@ -77,10 +77,10 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     await page.click('#mainTabs [data-tab="podcast"]'); await page.click('#mainTabs [data-tab="youtube"]');
     assert.equal(await page.getAttribute(about, 'aria-expanded'), 'false');
 
-    // Three buttons and no more (his words, 31 Dec 2026), each page with its day in sight. Grok's notes of today are not up: its button
+    // Four buttons and no more (his words, 31 Dec 2026), each page with its day in sight. Grok's notes of today are not up: its button
     // stays, with yesterday's notes under yesterday's date, and Opus is back on today's page after it.
     const names = () => page.$$eval('#sourceSeg button', (b) => b.map((x) => x.textContent));
-    assert.deepEqual(await names(), ['Opus 5.6', 'Codex', 'Grok']);
+    assert.deepEqual(await names(), ['Opus 5.6', 'Codex', 'Grok', 'Gemini']);
     assert.match(await text(page, '[data-day]'), /^Opus 5\.6, today, Wed,? 30 Dec · up since 08:10 SGT$/);
     await page.click('#sourceSeg [data-src="codex"]');
     await page.waitForSelector('#feedBody >> text=A made-up takeaway.');
@@ -92,7 +92,13 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     await shot(page, `youtube-grok-${width}`);
     await page.click('#sourceSeg [data-src="opus"]');
     await page.waitForFunction(() => /^Opus 5\.6, today/.test(document.querySelector('[data-day]')?.innerText || ''));
-    // A day with none of the three (Gemini alone) is not offered.
+    // Gemini's summary of the day stays in sight, its flags do not.
+    await page.click('#sourceSeg [data-src="gemini"]');
+    await page.waitForSelector('#feedBody >> text=The made-up story of the day');
+    assert.match(await text(page, '[data-day]'), /^Gemini, today/);
+    assert.doesNotMatch(await text(page, '#feedBody'), /ADMIN FLAGS|51 episodes/);
+    assert.equal(await page.isVisible('#feedWarn'), false, 'NOT stale is no warning');
+    await fits(page, 'Gemini'); await shot(page, `youtube-gemini-${width}`);
     assert.equal((await page.$$('#feedDate option')).length, DAYS.length);
 
     // Sources, with Analytics inside, at this width.
@@ -101,12 +107,12 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     if (width < 600) assert(await page.evaluate(() => document.querySelector('.topbar').offsetHeight) < 300, 'the top bar leaves the page two thirds of a phone');
     assert.deepEqual(errors, []); await ctx.close();
   }
-  // No Opus digest today: Codex's notes of today, never Gemini's page, and the page says that Opus is late.
+  // No Opus digest today: a digest of today all the same (Gemini's), and the page says that Opus is late.
   async function late() {
     const { page, ctx } = await open(390, {}, DAYS.slice(1));
     await page.click('#mainTabs [data-tab="youtube"]');
-    await page.waitForFunction(() => /^Codex, today/.test(document.querySelector('[data-day]')?.innerText || ''));
-    assert.deepEqual(await page.$$eval('#sourceSeg button', (b) => b.map((x) => x.textContent)), ['Codex', 'Grok']);
+    await page.waitForFunction(() => /^Gemini, today/.test(document.querySelector('[data-day]')?.innerText || ''));
+    assert.deepEqual(await page.$$eval('#sourceSeg button', (b) => b.map((x) => x.textContent)), ['Codex', 'Grok', 'Gemini']);
     await page.waitForFunction(() => document.querySelector('#feedWarn').textContent === "⚠ Today's digest by Opus 5.6 is late.");
     await ctx.close();
   }
