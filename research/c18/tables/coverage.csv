@@ -1,0 +1,30 @@
+series,source,first,last,n,latest,days_old,cut
+EURUSD,"OANDA NY, Yahoo NY from Dec 2026",1999-01-04,2026-12-24,7251,1.07054925,0,16:59 NY
+USDJPY,"OANDA NY, Yahoo NY from Dec 2026",1999-01-04,2026-12-24,7249,161.953995,0,16:59 NY
+GBPUSD,"OANDA NY, Yahoo NY from Dec 2026",1999-01-04,2026-12-24,7247,1.27916503,0,16:59 NY
+USDCHF,"OANDA NY, Yahoo NY from Dec 2026",1999-01-04,2026-12-24,7243,0.862150013,0,16:59 NY
+AUDUSD,"OANDA NY, Yahoo NY from Dec 2026",1999-01-04,2026-12-24,7245,0.651847959,0,16:58 NY
+NZDUSD,"OANDA NY, Yahoo NY from Dec 2026",2000-01-03,2026-12-24,6984,0.539257944,0,16:58 NY
+USDCAD,"OANDA NY, Yahoo NY from Dec 2026",1999-01-04,2026-12-24,7246,1.43449998,0,16:59 NY
+USDSEK,"OANDA NY, Yahoo NY from Dec 2026",2004-06-01,2026-12-24,5852,10.4779701,0,16:59 NY
+USDNOK,"OANDA NY, Yahoo NY from Dec 2026",2003-09-02,2026-12-24,6045,9.93229961,0,16:59 NY
+USDCNH,"OANDA NY, Yahoo NY from Dec 2026",2011-02-07,2026-12-24,4082,6.6795001,0,16:59 NY
+USDKRW,"ECB reference crosses, Fed H.10 before ECB",1988-01-04,2026-12-24,9886,1334.75456,0,ECB reference
+USDINR,"ECB reference crosses, Fed H.10 before ECB",1988-01-04,2026-12-24,9916,92.8943432,0,ECB reference
+USDIDR,ECB reference crosses,1999-01-04,2026-12-24,7164,18428.8546,0,ECB reference
+USDTHB,"OANDA NY, Yahoo NY from Dec 2026",2004-01-20,2026-12-24,5950,33.8899994,0,16:59 NY
+USDSGD,"OANDA NY, Yahoo NY from Dec 2026",2002-05-08,2026-12-24,6377,1.29849994,0,16:59 NY
+USDTWD,"Fed H.10 noon, Yahoo NY from Dec 2026",1988-01-05,2026-12-24,9594,32.9939995,0,16:48 NY
+USDMYR,"ECB reference crosses, Fed H.10 before ECB",1988-01-04,2026-12-24,9929,4.15904628,0,ECB reference
+DXY,"Yahoo DX-Y.NYB, early close at cut",1988-01-04,2026-12-24,9927,106.053001,0,13:00 NY
+US2,Fed H.15 + Treasury 2 Yr,1986-01-02,2026-12-24,10251,4.85,0,domestic daily or exchange close
+US10,Fed H.15 + Treasury 10 Yr,1986-01-02,2026-12-24,10251,5.04,0,domestic daily or exchange close
+UK2,BoE GLC nominal spot 2y,1990-01-02,2026-12-17,9343,4.48275659,7,domestic daily or exchange close
+JP2,Japan MoF JGB 2y,1974-09-24,2026-12-24,13006,1.892,0,domestic daily or exchange close
+EU2,ECB AAA 2y spot,2004-09-06,2026-12-23,5702,3.02666497,1,domestic daily or exchange close
+DE2,Bundesbank WT3401 archive to 2004 in model,1997-08-07,2015-02-27,4459,-0.24,4318,domestic daily or exchange close
+SPX,Yahoo ^GSPC,1984-01-03,2026-12-24,10830,7430.93018,0,domestic daily or exchange close
+Gold,Yahoo GC=F nearby,2000-08-30,2026-12-24,6606,3646.69995,0,domestic daily or exchange close
+MOVE,Yahoo ^MOVE,2002-11-12,2026-12-24,5964,82.7300034,0,domestic daily or exchange close
+VIX,Yahoo ^VIX,1990-01-02,2026-12-24,9317,14.8199997,0,domestic daily or exchange close
+Brent,D10 chain + BZG27.NYM final early hour,1989-08-11,2026-12-24,9558,90.8000031,0,domestic daily or exchange close
