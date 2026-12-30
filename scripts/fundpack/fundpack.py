@@ -15,7 +15,7 @@ Sources (official, free, no key)
 Usage: python3 -I fundpack.py --out /mnt/project-files/fundpack/
 Writes fund_pack_latest.md (and .json) in --out. Every source fails soft: a failed pull prints a line.
 """
-import argparse, csv, datetime as dt, io, json, os, statistics, sys, time, urllib.parse, urllib.request
+import argparse, csv, datetime as dt, io, json, os, statistics, sys, time, urllib.parse, urllib.request, zipfile
 
 SGT = dt.timezone(dt.timedelta(hours=8))
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -39,13 +39,14 @@ C = [
 BY = {c[0]: c for c in C}
 
 
-def get(url, headers=None, timeout=90, tries=3):
+def get(url, headers=None, timeout=90, tries=3, raw=False):
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={**UA, **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                body = r.read()
+                return body if raw else body.decode("utf-8", "replace")
         except Exception as e:  # noqa: BLE001
             last = e
             time.sleep(3 * (i + 1))
@@ -75,7 +76,7 @@ def _collect(rows, ckey, skey, cmap, pkey="TIME_PERIOD", vkey="OBS_VALUE"):
     out = {}
     for r in rows:
         v, p = r.get(vkey), r.get(pkey)
-        if not v or not p or r.get(ckey) not in cmap:
+        if not v or v == "NaN" or not p or r.get(ckey) not in cmap:  # BIS writes NaN on days not published yet
             continue
         try:
             out.setdefault((cmap[r[ckey]], skey(r)), []).append((norm_period(p), float(v)))
@@ -151,6 +152,34 @@ def eurostat_hicp():
 
 
 BIS = "https://stats.bis.org/api/v2/data/dataflow/BIS/"
+BIS_BULK = "https://data.bis.org/static/bulk/"  # the whole dataset as a zipped CSV, on another host than the API
+_BULK = {}
+
+
+def bulk_rows(blob, want, start):
+    """Rows of a BIS bulk file as the API gives them: 'REF_AREA:Reference area' -> 'REF_AREA', 'US: United States' -> 'US'.
+    want: {column: allowed codes}; start: first period kept."""
+    out = []
+    with zipfile.ZipFile(io.BytesIO(blob)) as z, z.open(z.namelist()[0]) as f:
+        rd = csv.reader(io.TextIOWrapper(f, encoding="utf-8", newline=""))
+        cols = [h.split(":")[0] for h in next(rd)]
+        per, val, idx = cols.index("TIME_PERIOD"), cols.index("OBS_VALUE"), [(cols.index(k), v) for k, v in want.items()]
+        for r in rd:
+            if r[per] >= start and all(r[i].split(":")[0] in v for i, v in idx):
+                row = {cols[i]: r[i].split(":")[0] for i, _ in idx}
+                out.append({**row, "TIME_PERIOD": r[per], "OBS_VALUE": r[val]})
+    return out
+
+
+def bis_rows(ds, path, want, start):
+    """BIS API rows; when the API is down (503 from 27 Dec 2026 for days) the same series from the bulk file."""
+    if ds not in _BULK:
+        try:
+            return _rows(get(f"{BIS}{path}?startPeriod={start}&format=csv", tries=2))
+        except Exception as e:  # noqa: BLE001
+            print(f"  BIS API {ds}: {type(e).__name__} {str(e)[:60]}, using the bulk file")
+            _BULK[ds] = get(f"{BIS_BULK}{ds}_csv_flat.zip", timeout=180, raw=True)
+    return bulk_rows(_BULK[ds], want, str(start))
 
 
 # Decisions the BIS daily file may not carry yet: country, decided, in force from, rate. A line is used only while that file
@@ -183,7 +212,7 @@ def policy_now(monthly, daily, decided, meetings, today):
 def bis_policy():
     m = {c[3]: c[0] for c in C}
     key = lambda r: "pol"  # noqa: E731
-    pull = lambda fq, start: _collect(_rows(get(f"{BIS}WS_CBPOL/1.0/{fq}." + "+".join(m) + f"?startPeriod={start}&format=csv")), "REF_AREA", key, m)  # noqa: E731
+    pull = lambda fq, start: _collect(bis_rows("WS_CBPOL", f"WS_CBPOL/1.0/{fq}." + "+".join(m), {"FREQ": {fq}, "REF_AREA": set(m)}, start), "REF_AREA", key, m)  # noqa: E731
     by_country = lambda d: {cc: s for (cc, _), s in d.items()}  # noqa: E731
     monthly = by_country(pull("M", START))
     daily = by_country(soft("BIS policy, daily", pull, "D", f"{NOW - dt.timedelta(days=60):%Y-%m-%d}"))
@@ -198,10 +227,12 @@ def bis_policy():
 
 def bis_credit():
     m = {c[3]: c[0] for c in C}
-    t = get(BIS + "WS_TC/2.0/Q." + "+".join(m) + f".P.A.M.770.A?startPeriod={NOW.year - 6}&format=csv")
-    out = _collect(_rows(t), "BORROWERS_CTY", lambda r: "credit", m)
-    t = get(BIS + "WS_CREDIT_GAP/1.0/Q." + "+".join(m) + f".P.A.C?startPeriod={NOW.year - 6}&format=csv")
-    out.update(_collect(_rows(t), "BORROWERS_CTY", lambda r: "gap", m))
+    base = {"FREQ": {"Q"}, "BORROWERS_CTY": set(m), "TC_BORROWERS": {"P"}, "TC_LENDERS": {"A"}}
+    t = bis_rows("WS_TC", "WS_TC/2.0/Q." + "+".join(m) + ".P.A.M.770.A",
+                 {**base, "VALUATION": {"M"}, "UNIT_TYPE": {"770"}, "TC_ADJUST": {"A"}}, NOW.year - 6)
+    out = _collect(t, "BORROWERS_CTY", lambda r: "credit", m)
+    t = bis_rows("WS_CREDIT_GAP", "WS_CREDIT_GAP/1.0/Q." + "+".join(m) + ".P.A.C", {**base, "CG_DTYPE": {"C"}}, NOW.year - 6)
+    out.update(_collect(t, "BORROWERS_CTY", lambda r: "gap", m))
     return out
 
 

@@ -23,6 +23,7 @@ The market pack takes `--fund PATH` (default `/mnt/project-files/fundpack/fund_p
 ## Limits and choices
 
 - Levels only, no consensus: an anchor for the top-down view and a theme's risks line, never a trigger or a p input.
+- BIS: when the API (stats.bis.org) fails, the script takes the same series from the bulk files on data.bis.org (API down with 503 from 27 to at least 30 Dec 2026).
 - Lags: IMF CPI and reserves 1-3 months, IMTS trade about 3 months, BIS credit about 2 quarters. Cells print their period;
   over 4 months (monthly) or 9 months (quarterly) prints STALE; core series over 12 months old are dropped.
 - PMIs (S&P Global, Caixin, ISM) are not free; OECD business confidence is the stand-in.
