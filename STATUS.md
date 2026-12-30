@@ -11,8 +11,8 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 | Piece | When | Current state |
 |---|---|---|
-| [News](docs/status/157.md) | Package closes when both source checks are in, about 08:25 | Opens on Opus 5.6. Buttons Opus 5.6 and Neon (Grok and Codex pages ended 30 Dec). 25 items a page, the rest in a closed list. Owner starts the Opus page in Duet on 31 Dec. Code publishes from Drive. |
-| Writers | 30–31 Dec, pages about 30 to 40 minutes after the package | From 31 Dec two: Opus 5.6 through Duet and Neon, from one shared package. The Opus mail carries the full page with charts. |
+| [News](docs/status/157.md) | Package closes when both source checks are in, about 08:25 | Opens on Opus 5.6. Buttons Opus 5.6 and Neon (Grok and Codex pages ended 30 Dec). 25 items a page, the rest in a closed list. Opus page written in its own thread from 31 Dec, no Duet. Code publishes from Drive. |
+| Writers | 30–31 Dec, pages about 30 to 40 minutes after the package | From 31 Dec two: Opus 5.6 high in its own thread and Neon, from one shared package. The Opus mail carries the full page with charts. |
 | Readers | Overnight | From 31 Dec Grok and Codex, each twice; Neon is the backup. Before writing, Neon checks Codex's notes and Codex checks Grok's. Lists on YouTube, Podcast and Substack. |
 | [Codex](docs/status/151.md) | 30–31 Dec 00:25, 05:05, 06:15, 07:10 | Shows, late shows, other sources in two rounds. Mac awake with Claude open. Keep 28–29 Dec drafts until told to delete. |
 | Gemini from 30 Dec | Writers expected 08:15, latest 08:40 | Neon alone reads and writes in Gemini. Start the fact checks by hand. Local and subject searches 23:00. |
