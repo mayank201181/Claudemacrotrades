@@ -592,5 +592,10 @@ def test_take_keeps_a_drive_answer_and_refuses_another_file(late, tmp_path, caps
     assert late.read_listened() == {V1: "Gold at 4,300."}
     got.write_bytes(b"\xef\xbb\xbf" + text.replace(V1, V2).replace("\n", "\r\n").encode())        # a Google Doc's export
     assert late.main(["take", str(got)]) == 0 and set(late.read_listened()) == {V1, V2}
+    # some documents come out with blank lines round every mark; six videos of 30 Dec were left out for that
+    (tmp_path / "listened" / "blank_lines.txt").write_text(
+        f"##### VIDEO {V3}\r\n\r\n\r\nSPEECH\r\n\r\n\r\n[00:00] Oil is up.\r\n\r\n\r\n##### END {V3}\r\n", newline="")
+    assert late.read_listened()[V3] == "[00:00] Oil is up."
+    (tmp_path / "listened" / "blank_lines.txt").unlink()
     got.write_text("nothing here")
     assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 2

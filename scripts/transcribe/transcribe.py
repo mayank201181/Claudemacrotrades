@@ -1078,10 +1078,12 @@ def read_listened():
         with open(path, encoding="utf-8-sig", errors="replace") as f:      # a Google Doc comes with a BOM
             body = f.read().replace("\r\n", "\n")
         for m in re.finditer(r"^##### VIDEO ([\w-]{11}) *\n(.*?)^##### END \1 *$", body, re.M | re.S):
-            status, _, text = m[2].partition("\n")
+            status, _, text = m[2].strip().partition("\n")     # Google Docs may put blank lines round the marks
             status, text = status.strip().upper(), text.strip()
             if status == "SPEECH" and text or status == "NO SPEECH":
                 out[m[1]] = ("(No speech; words on the screen:)\n" + text) if status == "NO SPEECH" and text else text
+            elif status != "NOT AVAILABLE":
+                log(f"listened file {os.path.basename(path)}: block {m[1]} not understood, first line {status[:30]!r}")
     return out
 
 
