@@ -36,6 +36,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | Watch | 01:42, 07:42, 09:42, 13:42, 17:42, 21:42 | Upcoming also follows Attention. Money due 07:03/19:03. Grok calendar every 3 h, 06:47 and after Countries. Forward table first Sun 12:17. |
 | Other data | Daily unless noted | Countries six slots from 01:17, Alt 01:30/06:15/22:30, Asia flows 06:20/09:50/18:20/22:20, foreign flows 06:37/20:37. |
 | Market jobs | Repeated slots | Hybrid 05:10/06:20/12:40, Drivers Tue–Sat 06:40 and Mon–Fri 18:40, 4H :12/:42, Milton Berg Tue–Sat 06:30/07:30. |
+| [Maps](docs/status/159.md) | With the Vol job | Analytics > Maps, Gamma 1M only. Vega, forward vol and correlation stay off: too few and too jumpy public trades. |
 | CFTC | Thu/Sat 04:45, 07:30 | Daily holiday catch-up 05:15. Separate monitor Tue/Thu/Sat 12:13. |
 | Health | :23/:53 and after jobs | Backup clock, automatic retries and silent repairs 09:37/17:37. Trend flagged 29 Dec for USDINR only. |
 | Watchdogs | 07:43/12:43/23:43 | Schedule checks with 18:47 backstop. Research Radar 19:43 and screen 20:07. |
@@ -123,7 +124,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 31 Dec · Wed done (Codex 25 points of its week, Grok 14). Codex as fact checker tried Wed: stricter and faster than Neon, 5 points. Repeat Thu with Mac awake and app open, then report both days together.
 - [156](docs/status/156.md) · 30 Dec 22:20 · Build the second caption check and Gemini listening for videos without captions (owner’s yes, 28 Dec 10:35).
-- [159](docs/status/159.md) · 30 Dec 22:15 · Check Codex’s vol percentile maps. A Maps tab goes live only if they work.
 - [158](docs/status/158.md) · 30 Dec · Opus YouTube and Podcast digests run on (he likes them), comparison closed. Watch transcription credits: 17,137 of 30,000 used 30 Dec, captions paid once a night since then. Searches stop below 2,000. Backup for failed YouTube feeds, at most 2,000 credits a day.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.
