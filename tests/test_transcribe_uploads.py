@@ -310,7 +310,10 @@ def outage(calls, lists, times=None, left=15000):
             return json.dumps(out).encode()
         if "/v1/youtube/video?" in url:
             vid = url.split("id=")[1]
-            when = NOW - dt.timedelta(hours=(times or {})[vid])
+            when = (times or {})[vid]
+            if when is None or isinstance(when, str):
+                return json.dumps({"title": vid, "uploadDate": when}).encode()
+            when = NOW - dt.timedelta(hours=when)
             return json.dumps({"title": vid + " exact", "uploadDate": when.strftime("%Y-%m-%dT%H:%M:%SZ")}).encode()
         return json.dumps({"title": "By name"}).encode()
     return get
@@ -431,3 +434,14 @@ def test_a_known_time_is_not_paid_for_on_the_next_day(tr, down, tmp_path):
     calls.clear()
     found, _ = down(base_state(tr), calls, BASE, TIMES)
     assert len(found) == 5 and credits(calls) == 5
+
+
+def test_a_day_without_a_time_or_no_date_at_all_does_not_make_a_new_video_old(tr, down):
+    # 30 Dec 2026: the provider gave midnight for 42 Macro's video of 21:00 UTC, and no date for others
+    day = (NOW - dt.timedelta(hours=3)).strftime("%Y-%m-%dT00:00:00.000Z")
+    old = (NOW - dt.timedelta(days=5)).strftime("%Y-%m-%dT00:00:00.000Z")
+    lists = {**BASE, ("quiet", "video"): ["q0", "q1", "q2", "q3"]}
+    found, _ = down(base_state(tr), [], lists, {**TIMES, "q0": None, "q1": day, "q2": old, "q3": 3})
+    quiet = {v["video_id"]: v for v in found if v["show"] == "Quiet"}
+    assert set(quiet) == {"q0", "q1"} and all(v["before"] for v in quiet.values())
+    assert all(v["published"] <= dt.datetime.now(dt.timezone.utc) for v in quiet.values())
