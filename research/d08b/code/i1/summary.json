@@ -1,0 +1,17 @@
+{
+  "topic": "Brent · original second delivery after a narrowing rally",
+  "headline": "Pass on the March Brent short. The 2026 holdout gained USD 1.58/bbl on average, with a USD 27.93 adverse close.",
+  "n": 9,
+  "caveat": "Nine public proxy trades, no verified ICE fills. All three holdout trades were in 2026 and the selection-adjusted p was 0.855.",
+  "assets": [
+    "Brent M1",
+    "Brent M2",
+    "WTI M2"
+  ],
+  "as_of": "2026-12-21",
+  "grade": "C",
+  "holdout": "2/3 · mean +1.58 USD/bbl gross",
+  "null_rank": "92.2% · selection p 0.855",
+  "state": "Proxy on · Feb–Mar 2.02, Mar 88.59 · ICE unverified",
+  "pm": "Pass. Worst adverse close 27.93/bbl, no prior match below both averages."
+}

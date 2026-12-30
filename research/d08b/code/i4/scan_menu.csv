@@ -1,0 +1,40 @@
+screen,n5,n12,n20,n60
+4%,47,47,47,47
+4% fresh,11,11,11,11
+4% recross,36,36,36,36
+4% between,3,3,3,3
+4.5%,45,45,45,45
+4.5% fresh,11,11,11,11
+4.5% recross,34,34,34,34
+4.5% between,9,9,9,9
+5%,26,26,25,22
+5% fresh,6,6,6,6
+5% recross,20,20,19,16
+5% between,5,5,4,2
+5.5%,15,15,15,15
+5.5% fresh,3,3,3,3
+5.5% recross,12,12,12,12
+5.5% between,0,0,0,0
+5% after at least 5 below,14,14,13,12
+5% after at least 10 below,8,8,8,8
+5% after at least 21 below,5,5,5,5
+5% after at least 60 below,5,5,5,5
+5% after 5 to 19 below,8,8,7,6
+5% exact,5,5,5,4
+5% overshoot,21,21,20,18
+"5% recross, other trend",15,15,15,14
+Between,17,17,16,14
+Between ex 4.5%,8,8,7,5
+Other trends,116,116,116,115
+Other trends on recross,85,85,85,84
+Between + 50d reclaim,7,7,7,5
+Between without reclaim,10,10,9,9
+Between spaced 12,13,13,12,10
+Between + 50d reclaim spaced 12,6,6,6,4
+5% spaced 12,16,16,15,13
+Between spaced 20,10,10,9,8
+Between + 50d reclaim spaced 20,5,5,5,4
+5% spaced 20,14,14,13,12
+Between spaced 60,8,8,8,7
+Between + 50d reclaim spaced 60,5,5,5,4
+5% spaced 60,10,10,10,10

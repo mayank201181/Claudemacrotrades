@@ -1,0 +1,19 @@
+{
+  "as_of": "2026-12-21",
+  "observed_ny": "16:59",
+  "price": 161.645996094,
+  "mean50": 159.36623942382002,
+  "mean200": 159.29828985595498,
+  "rv20": 3.851984974641924,
+  "rv_median": 7.236789302137323,
+  "ratio": 0.5322781711365112,
+  "leveraged_net": -27749,
+  "leveraged_pctile_3y": 64.012739,
+  "US_midpoint_pct": 4.125,
+  "JP_actual_pct": 1.5,
+  "JP_forecast_pct": 1.5,
+  "expected_exit5": "2027-01-08",
+  "expected_exit10": "2027-01-15",
+  "policy_bp": 15.821917808219178,
+  "reference_spread_bp": 1.2372715986339462
+}

@@ -1,0 +1,102 @@
+variant,scope,event,evidence,entry,exit,bp,week_bp,trend_bp,split
+annual,Annual financing reports,2017-12-19,Borrowing increase,2017-12-28,2018-01-19,6.07,-1.55,0.6605,fit
+annual,Annual financing reports,2020-12-17,Up to €471bn,2020-12-28,2021-01-20,-0.5,-1.7,-1.08,fit
+annual,Annual financing reports,2021-12-16,About €410bn,2021-12-23,2022-01-17,7.1,1.6,0.85,fit
+annual,Annual financing reports,2022-12-14,Record,2022-12-21,2023-01-12,11.8,-1.9,0.055,fit
+annual,Annual financing reports,2023-12-19,Smaller programme,2023-12-28,2024-01-19,8.7,-0.9,-0.775,holdout
+annual,Annual financing reports,2025-12-18,Record,2025-12-30,2026-01-22,5.4,3.81,1.9635,holdout
+next_close,D0 one session later,2017-12-19,Borrowing increase,2017-12-29,2018-01-22,5.48,-1.55,0.6605,fit
+next_close,D0 one session later,2020-12-17,Up to €471bn,2020-12-29,2021-01-21,-0.9,-1.7,-1.08,fit
+next_close,D0 one session later,2021-12-16,About €410bn,2021-12-27,2022-01-18,6.4,1.6,0.85,fit
+next_close,D0 one session later,2022-12-14,Record,2022-12-22,2023-01-13,7.7,-1.9,0.055,fit
+next_close,D0 one session later,2023-12-19,Smaller programme,2023-12-29,2024-01-22,4.4,-0.9,-0.775,holdout
+next_close,D0 one session later,2025-12-18,Record,2026-01-02,2026-01-23,4.8,3.81,1.9635,holdout
+alternate_swap,EUSA10 swap leg,2017-12-19,Borrowing increase,2017-12-28,2018-01-19,6.07,-1.55,0.6605,fit
+alternate_swap,EUSA10 swap leg,2020-12-17,Up to €471bn,2020-12-28,2021-01-20,0.13,-1.7,-1.08,fit
+alternate_swap,EUSA10 swap leg,2021-12-16,About €410bn,2021-12-23,2022-01-17,7.25,1.6,0.85,fit
+alternate_swap,EUSA10 swap leg,2022-12-14,Record,2022-12-21,2023-01-12,9.55,-1.9,0.055,fit
+alternate_swap,EUSA10 swap leg,2023-12-19,Smaller programme,2023-12-28,2024-01-19,6.63,-0.9,-0.775,holdout
+alternate_swap,EUSA10 swap leg,2025-12-18,Record,2025-12-30,2026-01-22,6.245,3.81,1.9635,holdout
+same_isin,Noon fixed Bund vs 10y IRS,2022-12-14,Record,2022-12-21,2023-01-12,16.76867466,-1.9,0.055,fit
+same_isin,Noon fixed Bund vs 10y IRS,2023-12-19,Smaller programme,2023-12-28,2024-01-19,10.1300537,-0.9,-0.775,fit
+same_isin,Noon fixed Bund vs 10y IRS,2025-12-18,Record,2025-12-30,2026-01-22,0.715,3.81,1.9635,holdout
+bobl,German 5y transfer,2020-12-17,Up to €471bn,2020-12-28,2021-01-20,-0.1,-1.7,-1.08,fit
+bobl,German 5y transfer,2021-12-16,About €410bn,2021-12-23,2022-01-17,2.3,1.6,0.85,fit
+bobl,German 5y transfer,2022-12-14,Record,2022-12-21,2023-01-12,11,-1.9,0.055,fit
+bobl,German 5y transfer,2023-12-19,Smaller programme,2023-12-28,2024-01-19,6.3,-0.9,-0.775,holdout
+bobl,German 5y transfer,2025-12-18,Record,2025-12-30,2026-01-22,3.5,3.81,1.9635,holdout
+oat,French 10y transfer,2017-12-19,Borrowing increase,2017-12-28,2018-01-19,-0.73,-1.55,0.6605,fit
+oat,French 10y transfer,2020-12-17,Up to €471bn,2020-12-28,2021-01-20,-0.9,-1.7,-1.08,fit
+oat,French 10y transfer,2021-12-16,About €410bn,2021-12-23,2022-01-17,8.5,1.6,0.85,fit
+oat,French 10y transfer,2022-12-14,Record,2022-12-21,2023-01-12,7.3,-1.9,0.055,fit
+oat,French 10y transfer,2023-12-19,Smaller programme,2023-12-28,2024-01-19,8,-0.9,-0.775,holdout
+oat,French 10y transfer,2025-12-18,Record,2025-12-30,2026-01-22,-2.6,3.81,1.9635,holdout
+quarterly,Named quarterly reports,2016-03-24,Quarter explicitly named,2016-04-04,2016-04-25,1.5,6.66,0.615,fit
+quarterly,Named quarterly reports,2017-09-21,Quarter explicitly named,2017-09-28,2017-10-20,-1.61,-0.85,-1.024,fit
+quarterly,Named quarterly reports,2019-03-21,Quarter explicitly named,2019-03-28,2019-04-18,3,-4.4,-3.805,fit
+quarterly,Named quarterly reports,2022-03-23,Quarter explicitly named,2022-03-30,2022-04-22,-10.5,-7.8,-5.775,fit
+quarterly,Named quarterly reports,2023-09-26,Quarter explicitly named,2023-10-03,2023-10-24,1.2,2.9,0.175,holdout
+quarterly,Named quarterly reports,2025-03-24,Quarter explicitly named,2025-03-31,2025-04-23,-6.05,2.7,0.635,holdout
+broad_-1_5,D08 including green,2017-12-19,Borrowing increase,2017-12-18,2017-12-28,2,-1.55,0.6605,fit
+broad_-1_5,D08 including green,2019-12-19,Green bond plans,2019-12-18,2020-01-02,1.5,-0.7,-0.625,fit
+broad_-1_5,D08 including green,2020-12-17,Up to €471bn,2020-12-16,2020-12-28,0.4,-1.7,-1.08,fit
+broad_-1_5,D08 including green,2021-12-16,About €410bn,2021-12-15,2021-12-23,-2.1,1.6,0.85,fit
+broad_-1_5,D08 including green,2022-12-14,Record,2022-12-13,2022-12-21,3.3,-1.9,0.055,holdout
+broad_-1_5,D08 including green,2023-12-19,Smaller programme,2023-12-18,2023-12-28,-1,-0.9,-0.775,holdout
+broad_-1_5,D08 including green,2025-12-18,Record,2025-12-17,2025-12-30,-1.09,3.81,1.9635,holdout
+broad_-1_20,D08 including green,2017-12-19,Borrowing increase,2017-12-18,2018-01-19,8.07,-1.55,0.6605,fit
+broad_-1_20,D08 including green,2019-12-19,Green bond plans,2019-12-18,2020-01-23,2.3,-0.7,-0.625,fit
+broad_-1_20,D08 including green,2020-12-17,Up to €471bn,2020-12-16,2021-01-20,-0.1,-1.7,-1.08,fit
+broad_-1_20,D08 including green,2021-12-16,About €410bn,2021-12-15,2022-01-17,5,1.6,0.85,fit
+broad_-1_20,D08 including green,2022-12-14,Record,2022-12-13,2023-01-12,15.1,-1.9,0.055,holdout
+broad_-1_20,D08 including green,2023-12-19,Smaller programme,2023-12-18,2024-01-19,7.7,-0.9,-0.775,holdout
+broad_-1_20,D08 including green,2025-12-18,Record,2025-12-17,2026-01-22,4.31,3.81,1.9635,holdout
+broad_0_5,D08 including green,2017-12-19,Borrowing increase,2017-12-19,2017-12-28,0.6,-1.55,0.6605,fit
+broad_0_5,D08 including green,2019-12-19,Green bond plans,2019-12-19,2020-01-02,0.6,-0.7,-0.625,fit
+broad_0_5,D08 including green,2020-12-17,Up to €471bn,2020-12-17,2020-12-28,0.3,-1.7,-1.08,fit
+broad_0_5,D08 including green,2021-12-16,About €410bn,2021-12-16,2021-12-23,-3.1,1.6,0.85,fit
+broad_0_5,D08 including green,2022-12-14,Record,2022-12-14,2022-12-21,-2.7,-1.9,0.055,holdout
+broad_0_5,D08 including green,2023-12-19,Smaller programme,2023-12-19,2023-12-28,-1.1,-0.9,-0.775,holdout
+broad_0_5,D08 including green,2025-12-18,Record,2025-12-18,2025-12-30,-0.38,3.81,1.9635,holdout
+broad_0_20,D08 including green,2017-12-19,Borrowing increase,2017-12-19,2018-01-19,6.67,-1.55,0.6605,fit
+broad_0_20,D08 including green,2019-12-19,Green bond plans,2019-12-19,2020-01-23,1.4,-0.7,-0.625,fit
+broad_0_20,D08 including green,2020-12-17,Up to €471bn,2020-12-17,2021-01-20,-0.2,-1.7,-1.08,fit
+broad_0_20,D08 including green,2021-12-16,About €410bn,2021-12-16,2022-01-17,4,1.6,0.85,fit
+broad_0_20,D08 including green,2022-12-14,Record,2022-12-14,2023-01-12,9.1,-1.9,0.055,holdout
+broad_0_20,D08 including green,2023-12-19,Smaller programme,2023-12-19,2024-01-19,7.6,-0.9,-0.775,holdout
+broad_0_20,D08 including green,2025-12-18,Record,2025-12-18,2026-01-22,5.02,3.81,1.9635,holdout
+broad_2_5,D08 including green,2017-12-19,Borrowing increase,2017-12-21,2017-12-28,0.2,-1.55,0.6605,fit
+broad_2_5,D08 including green,2019-12-19,Green bond plans,2019-12-23,2020-01-02,1.8,-0.7,-0.625,fit
+broad_2_5,D08 including green,2020-12-17,Up to €471bn,2020-12-21,2020-12-28,1.7,-1.7,-1.08,fit
+broad_2_5,D08 including green,2021-12-16,About €410bn,2021-12-20,2021-12-23,-0.8,1.6,0.85,fit
+broad_2_5,D08 including green,2022-12-14,Record,2022-12-16,2022-12-21,-3.1,-1.9,0.055,holdout
+broad_2_5,D08 including green,2023-12-19,Smaller programme,2023-12-21,2023-12-28,0.5,-0.9,-0.775,holdout
+broad_2_5,D08 including green,2025-12-18,Record,2025-12-22,2025-12-30,-1.81,3.81,1.9635,holdout
+broad_2_20,D08 including green,2017-12-19,Borrowing increase,2017-12-21,2018-01-19,6.27,-1.55,0.6605,fit
+broad_2_20,D08 including green,2019-12-19,Green bond plans,2019-12-23,2020-01-23,2.6,-0.7,-0.625,fit
+broad_2_20,D08 including green,2020-12-17,Up to €471bn,2020-12-21,2021-01-20,1.2,-1.7,-1.08,fit
+broad_2_20,D08 including green,2021-12-16,About €410bn,2021-12-20,2022-01-17,6.3,1.6,0.85,fit
+broad_2_20,D08 including green,2022-12-14,Record,2022-12-16,2023-01-12,8.7,-1.9,0.055,holdout
+broad_2_20,D08 including green,2023-12-19,Smaller programme,2023-12-21,2024-01-19,9.2,-0.9,-0.775,holdout
+broad_2_20,D08 including green,2025-12-18,Record,2025-12-22,2026-01-22,3.59,3.81,1.9635,holdout
+broad_5_20,D08 including green,2017-12-19,Borrowing increase,2017-12-28,2018-01-19,6.07,-1.55,0.6605,fit
+broad_5_20,D08 including green,2019-12-19,Green bond plans,2020-01-02,2020-01-23,0.8,-0.7,-0.625,fit
+broad_5_20,D08 including green,2020-12-17,Up to €471bn,2020-12-28,2021-01-20,-0.5,-1.7,-1.08,fit
+broad_5_20,D08 including green,2021-12-16,About €410bn,2021-12-23,2022-01-17,7.1,1.6,0.85,fit
+broad_5_20,D08 including green,2022-12-14,Record,2022-12-21,2023-01-12,11.8,-1.9,0.055,holdout
+broad_5_20,D08 including green,2023-12-19,Smaller programme,2023-12-28,2024-01-19,8.7,-0.9,-0.775,holdout
+broad_5_20,D08 including green,2025-12-18,Record,2025-12-30,2026-01-22,5.4,3.81,1.9635,holdout
+record_-1_5,D08 records,2022-12-14,Record,2022-12-13,2022-12-21,3.3,-1.9,0.055,fit
+record_-1_5,D08 records,2025-12-18,Record,2025-12-17,2025-12-30,-1.09,3.81,1.9635,holdout
+record_-1_20,D08 records,2022-12-14,Record,2022-12-13,2023-01-12,15.1,-1.9,0.055,fit
+record_-1_20,D08 records,2025-12-18,Record,2025-12-17,2026-01-22,4.31,3.81,1.9635,holdout
+record_0_5,D08 records,2022-12-14,Record,2022-12-14,2022-12-21,-2.7,-1.9,0.055,fit
+record_0_5,D08 records,2025-12-18,Record,2025-12-18,2025-12-30,-0.38,3.81,1.9635,holdout
+record_0_20,D08 records,2022-12-14,Record,2022-12-14,2023-01-12,9.1,-1.9,0.055,fit
+record_0_20,D08 records,2025-12-18,Record,2025-12-18,2026-01-22,5.02,3.81,1.9635,holdout
+record_2_5,D08 records,2022-12-14,Record,2022-12-16,2022-12-21,-3.1,-1.9,0.055,fit
+record_2_5,D08 records,2025-12-18,Record,2025-12-22,2025-12-30,-1.81,3.81,1.9635,holdout
+record_2_20,D08 records,2022-12-14,Record,2022-12-16,2023-01-12,8.7,-1.9,0.055,fit
+record_2_20,D08 records,2025-12-18,Record,2025-12-22,2026-01-22,3.59,3.81,1.9635,holdout
+record_5_20,D08 records,2022-12-14,Record,2022-12-21,2023-01-12,11.8,-1.9,0.055,fit
+record_5_20,D08 records,2025-12-18,Record,2025-12-30,2026-01-22,5.4,3.81,1.9635,holdout

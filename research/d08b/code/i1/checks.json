@@ -1,0 +1,46 @@
+{
+  "Brent": {
+    "dated_check": 106,
+    "early_check": 3890,
+    "early_equal": 11,
+    "early_events": 12,
+    "early_match": 3826,
+    "generic_check": 1376,
+    "generic_fallback": 4,
+    "generic_late": 4,
+    "net_contracts": 1139,
+    "net_pctile": 14.33121,
+    "recent": 73,
+    "released": "2026-12-18",
+    "report": "2026-12-16",
+    "seam_check": 18,
+    "sha256": "ed82f8165f28f3803dbfc3847d2e25375c2dbc85f535d02671504b4994105edf"
+  },
+  "WTI": {
+    "eia_common": 4783,
+    "eia_exact": 4780,
+    "incomplete_pairs": 363,
+    "observations": 10536,
+    "sha256": "a23d0fa47f4ed150ec7c0305bdfb3154d65f3aeee8f1df1663eaf93e42f0bd0c"
+  },
+  "cost_scenarios": {
+    "BRENT-LAST": {
+      "commission": 2.37,
+      "half": 0.012,
+      "round_trip": 0.02874,
+      "size": 1000
+    },
+    "BRENT_W": {
+      "commission": 1.05,
+      "half": 0.01,
+      "round_trip": 0.0221,
+      "size": 1000
+    },
+    "CRUDE_W": {
+      "commission": 2.37,
+      "half": 0.012,
+      "round_trip": 0.02874,
+      "size": 1000
+    }
+  }
+}

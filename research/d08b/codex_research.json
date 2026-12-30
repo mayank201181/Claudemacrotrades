@@ -1,0 +1,78 @@
+[
+  {
+    "topic": "Brent · original second delivery after a narrowing rally",
+    "headline": "Pass on the March Brent short. The 2026 holdout gained USD 1.58/bbl on average, with a USD 27.93 adverse close.",
+    "n": 9,
+    "caveat": "Nine public proxy trades, no verified ICE fills. All three holdout trades were in 2026 and the selection-adjusted p was 0.855.",
+    "assets": [
+      "Brent M1",
+      "Brent M2",
+      "WTI M2"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "C"
+  },
+  {
+    "topic": "EM carry over the turn",
+    "headline": "Re-ranking won 5/7 recent turns in spot, median +1.62 USD per 100 each side. The 21 Dec weights won 3/7, median −0.78.",
+    "n": 21,
+    "caveat": "B for spot only. The scan saw the holdout. Zero complete simultaneous forward or NDF trades. Confirm Jakarta’s 24 Dec closure.",
+    "assets": [
+      "USDBRL",
+      "USDMXN",
+      "USDZAR",
+      "USDINR",
+      "USDIDR"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "B"
+  },
+  {
+    "topic": "USDJPY in a quiet uptrend over the turn",
+    "headline": "USDJPY gained in 7 of 8 turns, but the last three averaged −0.07% before carry and costs.",
+    "n": 8,
+    "caveat": "The scan saw the holdout. Selection p=0.532. Historical tom-next and executable spreads unavailable.",
+    "assets": [
+      "USDJPY"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "D"
+  },
+  {
+    "topic": "US 10y · mixed-trend round-level crossings",
+    "headline": "All three recent longs gained on CMT, averaging +24 bp. The 21 Dec recross falls inside the 1 Dec window.",
+    "n": 9,
+    "caveat": "Nine completed CMT proxies. Earlier mean −4.6 bp, selection p 0.756. No same-CUSIP net test.",
+    "assets": [
+      "US10Y",
+      "US5Y"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "C"
+  },
+  {
+    "topic": "Bund cheapening after the annual financing outlook",
+    "headline": "Two selected holdouts averaged +7.05 bp on rolling marks. Keeping the original Bund left +0.72 bp in 2025 before costs.",
+    "n": 6,
+    "caveat": "Report dates and asynchronous marks. No documented borrow, paired 16:00 quotes or independent matched pass.",
+    "assets": [
+      "Bund10Y",
+      "EUR10YMinusBund"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "B"
+  },
+  {
+    "topic": "ES holiday volatility with wings",
+    "headline": "In the three high-RV holdout windows, two moves exhausted 2% wings. Intraday ES bars imply 140–147 bp mean break-even credit before costs.",
+    "n": 9,
+    "caveat": "Generic ES and continuous ATM geometry. No executable historical December fly credits or complete fixed-March signal archive. Zero strict trades.",
+    "assets": [
+      "ES",
+      "SPX",
+      "NDX"
+    ],
+    "as_of": "2026-12-21",
+    "grade": "C"
+  }
+]
