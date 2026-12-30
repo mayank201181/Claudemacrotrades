@@ -8,7 +8,7 @@ folder that was shared with its machine identity. A job is three files in that f
   job_<id>.json    last, because it starts the job (fields: see README.md)
 No job field is ever run as a shell command. Standard library only.
 """
-import html, io, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
+import html, io, json, os, re, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 
 META = "http://169.254.169.254/computeMetadata/v1/instance/"
 API = "https://www.googleapis.com/drive/v3/files"
@@ -164,18 +164,6 @@ def read_result(engine, text):
     return ok, cid, usage, err
 
 
-def pack(folder):
-    b = io.BytesIO()
-    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
-        for root, dirs, names in os.walk(folder):
-            dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(root, d))]
-            for n in names:
-                p = os.path.join(root, n)
-                if os.path.isfile(p) and not os.path.islink(p):  # a link could point at a sign-in file
-                    z.write(p, os.path.relpath(p, folder))
-    return b.getvalue()
-
-
 # env -i: the helper programs see nothing of this service's own surroundings
 AS_RUNNER = ["runuser", "-u", "runner", "--", "env", "-i", "HOME=/home/runner", "USER=runner", "LANG=C.UTF-8",
              "PATH=/home/runner/.local/bin:/usr/local/bin:/usr/bin:/bin"]
@@ -198,17 +186,47 @@ def lock_codex():
     os.chmod("/etc/codex/requirements.toml", 0o644)
 
 
-def written(d, since):
-    """What the job has written so far: names below its folder, newest last, without its inputs."""
-    names = []
-    for root, dirs, files in os.walk(d):
-        if root == d:
-            dirs[:] = [x for x in dirs if x != "in"]
-        for n in files:
+# Everything in a job's folder is touched only as the agents' own user: they can swap any file or folder there for a
+# link, and this service, which is root, would follow it.
+HANDS = r"""
+import io, os, shutil, sys, zipfile
+do, d = sys.argv[1:3]
+def files(top):
+    for root, dirs, names in os.walk(top):
+        for n in names:
             p = os.path.join(root, n)
-            if not os.path.islink(p) and os.path.getmtime(p) >= since:
-                names.append((os.path.getmtime(p), os.path.relpath(p, d)))
-    return [n for _, n in sorted(names)]
+            if os.path.isfile(p) and not os.path.islink(p):
+                yield p
+if do == "begin":
+    os.makedirs(d + "/in", exist_ok=True)
+    out = d + "/out"
+    if os.path.islink(out) or os.path.isfile(out):
+        os.remove(out)
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+elif do == "input":
+    p = d + "/in/" + sys.argv[3]
+    if os.path.lexists(p):
+        os.remove(p)
+    with open(p, "xb") as f:
+        shutil.copyfileobj(sys.stdin.buffer, f)
+elif do == "pack":
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in files(d + "/out"):
+            z.write(p, os.path.relpath(p, d + "/out"))
+    sys.stdout.buffer.write(b.getvalue())
+elif do == "written":
+    names = [(os.path.getmtime(p), os.path.relpath(p, d)) for p in files(d)]
+    for t, n in sorted(names):
+        if t >= float(sys.argv[3]) and not n.startswith("in/"):
+            print(n.encode("utf-8", "replace").decode())
+"""
+
+
+def hands(do, d, *more, data=b""):
+    return subprocess.run(AS_RUNNER + ["python3", "-I", "-c", HANDS, do, d, *map(str, more)], input=data, cwd="/",
+                          stdout=subprocess.PIPE, check=True, timeout=600).stdout
 
 
 def free_mb():
@@ -222,12 +240,12 @@ def watch(d, tell, out_file, stop):
     began, last = time.time(), None
     while not stop.wait(120):
         try:
-            names = written(d, began)
+            names = hands("written", d, began).decode("utf-8", "replace").splitlines()
             tell(minutes=int((time.time() - began) / 60), written=len(names), newest=names[-12:], free_mb=free_mb())
             now = [n for n in names if n.startswith("out/")]
             if out_file and now and len(now) != last:
                 last = len(now)
-                put(out_file["id"], pack(d + "/out"), "application/zip")
+                put(out_file["id"], hands("pack", d), "application/zip")
         except Exception as e:
             print("progress not written", repr(e)[:200], flush=True)
 
@@ -314,9 +332,7 @@ def run(jid, job, files):
             return login(job, jid, tell)
         chat = job.get("chat")
         d = f"{WORK}/{'chat_' + chat if chat else jid}"
-        os.makedirs(d + "/in", exist_ok=True)
-        shutil.rmtree(d + "/out", ignore_errors=True)
-        os.makedirs(d + "/out")
+        hands("begin", d)
         waited = time.time() + 60 * min(int(job.get("wait_min", 10)), 120)
         for n in job.get("files", []):  # an input may land after the job
             while n not in files and time.time() < waited:
@@ -325,9 +341,7 @@ def run(jid, job, files):
                 files = {**files, **listing(folder())}
             if n not in files:
                 return tell(state="failed", error=f"file never came: {n}")
-            with open(f"{d}/in/{n}", "wb") as f:
-                f.write(get(files[n]["id"]))
-        subprocess.run(["chown", "-R", "-h", "runner:runner", d], check=True)
+            hands("input", d, n, data=get(files[n]["id"]))
         status.pop("waiting_for", None)
         tell(state="running")
         memo = f"{STATE}/chat_{job['engine']}_{chat}" if chat else ""
@@ -343,12 +357,12 @@ def run(jid, job, files):
             eye.join(200)  # a half result must never land after the whole one
         if job.get("op", "run") == "run":
             ok, cid, usage, why = read_result(job["engine"], out)
-            if cid and memo:
+            if memo and ID.match(cid or ""):
                 with open(memo, "w") as f:
                     f.write(cid)
         else:
             ok, usage, why = code == 0, None, ""
-        data = pack(d + "/out")
+        data = hands("pack", d)
         b = io.BytesIO(data)
         with zipfile.ZipFile(b, "a", zipfile.ZIP_DEFLATED) as z:
             z.writestr("_printed.txt", out[-3_000_000:])
@@ -379,8 +393,7 @@ def age(f):
 def main():
     os.makedirs(STATE + "/seen", exist_ok=True)
     os.chmod(STATE, 0o700)
-    os.makedirs(WORK, exist_ok=True)
-    shutil.chown(WORK, "runner", "runner")
+    subprocess.run(AS_RUNNER + ["mkdir", "-p", WORK], cwd="/", check=True)
     lock_codex()
     live, busy = {}, {}
     print("night box up", flush=True)
