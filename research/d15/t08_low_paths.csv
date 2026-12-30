@@ -1,0 +1,1192 @@
+date,tomorrow,second,B20,asset,fresh,first
+2018-11-16,2.57,2.56,-0.47,CGB10,True,False
+2018-11-19,-0.01,-0.56,-0.59,CGB10,False,True
+2018-12-04,-3,-2.99,-7.85,CGB10,False,False
+2018-12-05,0.01,1.03,-4.85,CGB10,False,False
+2018-12-06,1.02,-0.73,,CGB10,False,False
+2018-12-07,-1.75,-2.01,,CGB10,False,False
+2018-12-10,-0.26,0.25,,CGB10,False,False
+2018-12-11,0.51,6.59,,CGB10,False,False
+2018-12-12,6.08,7.65,,CGB10,False,False
+2018-12-27,-3.94,-4.44,,CGB10,False,False
+2018-12-28,-0.5,-0.5,,CGB10,False,False
+2018-12-29,0,0,,CGB10,False,False
+2018-12-30,0,,,CGB10,False,False
+2018-12-31,,,,CGB10,False,False
+2019-01-02,-3.24,-2.21,-5.83,CGB10,False,False
+2019-03-29,6.49,9.98,33.6,CGB10,True,False
+2019-08-13,0.64,0.74,3.84,CGB10,True,False
+2019-08-14,0.1,1.12,4.2,CGB10,False,False
+2019-08-15,1.02,0.76,7.61,CGB10,False,False
+2020-01-23,-17.01,-13.81,-25.56,CGB10,True,False
+2020-02-03,3.2,2.09,-8.03,CGB10,False,False
+2020-02-07,-1.52,3.16,-17.44,CGB10,False,False
+2020-02-10,4.68,4.61,-26.67,CGB10,False,False
+2020-02-28,0.52,1.02,-12.86,CGB10,False,False
+2020-03-04,0.99,-4.5,-11.8,CGB10,False,False
+2020-03-06,-10.75,-1.5,-3.15,CGB10,False,True
+2020-03-09,9.25,8.74,-0.93,CGB10,False,False
+2021-11-26,0.5,0.5,0.03,CGB10,True,False
+2021-11-29,0,1.51,-1.22,CGB10,False,False
+2021-12-06,2.75,3.75,,CGB10,False,False
+2021-12-27,-1.24,-2.74,,CGB10,False,False
+2021-12-28,-1.5,-3.5,,CGB10,False,False
+2021-12-29,-2,-1,,CGB10,False,False
+2021-12-30,1,,,CGB10,False,False
+2022-01-18,-1.01,-1.44,5.6,CGB10,False,False
+2022-01-20,-1.71,-5.2,9.29,CGB10,False,False
+2022-01-21,-3.49,-1.21,8,CGB10,False,False
+2022-01-24,2.28,3.95,11.24,CGB10,False,False
+2022-05-26,-1.26,1.25,8.78,CGB10,True,False
+2022-08-03,-0.26,1.21,-9.93,CGB10,True,False
+2022-08-04,1.47,2.17,-10.67,CGB10,False,False
+2022-08-15,-2.36,-4.58,-1.55,CGB10,False,False
+2022-08-16,-2.22,-5.46,2.79,CGB10,False,False
+2022-08-17,-3.24,-2.49,5.01,CGB10,False,False
+2022-08-18,0.75,1.25,9.3,CGB10,False,False
+2022-08-19,0.5,2,8.75,CGB10,False,False
+2022-08-22,1.5,1.75,7.15,CGB10,False,False
+2022-09-05,-0.4,0.35,12.72,CGB10,False,False
+2022-09-06,0.75,1.16,12.62,CGB10,False,False
+2022-10-28,-2.2,-0.24,16.47,CGB10,True,False
+2022-10-31,1.96,4.21,21.67,CGB10,False,False
+2023-05-12,1.32,0.71,-3.55,CGB10,True,False
+2023-06-09,0.01,-4.76,-3,CGB10,False,False
+2023-06-12,-4.77,-5.26,-3.51,CGB10,False,False
+2023-06-13,-0.49,2.55,1.51,CGB10,False,False
+2023-06-14,3.04,4.48,2.35,CGB10,False,False
+2023-07-21,-1.45,5.51,-4.4,CGB10,True,False
+2023-07-24,6.96,4.96,-5.31,CGB10,False,False
+2023-08-15,-1.1,-0.81,4.71,CGB10,False,False
+2023-08-16,0.29,-0.1,5.01,CGB10,False,False
+2023-08-18,-2.36,-0.75,7.61,CGB10,False,False
+2023-08-21,1.61,1.32,10.97,CGB10,False,False
+2023-08-23,0.08,1.67,11.15,CGB10,False,False
+2023-08-24,1.59,2.94,10.33,CGB10,False,False
+2023-12-21,-0.24,-2.23,,CGB10,True,False
+2023-12-22,-1.99,-0.73,,CGB10,False,False
+2023-12-25,1.26,-1.01,,CGB10,False,False
+2024-01-05,-0.39,-3.13,-9.31,CGB10,False,False
+2024-01-08,-2.74,-1.54,-10.83,CGB10,False,False
+2024-01-09,1.2,1.3,-8.6,CGB10,False,False
+2024-01-19,-1.05,0.15,-9.08,CGB10,False,False
+2024-01-22,1.2,1.2,-8.89,CGB10,False,False
+2024-01-30,-2.27,-2.03,-8.82,CGB10,False,False
+2024-01-31,0.24,-0.86,-8.55,CGB10,False,False
+2024-02-01,-1.1,-3.01,-11.85,CGB10,False,False
+2024-02-02,-1.91,-2.42,-15.94,CGB10,False,False
+2024-02-04,-0.51,4.72,-12.77,CGB10,False,False
+2024-02-05,5.23,1.51,-11.77,CGB10,False,False
+2024-02-22,-0.24,-2.44,-11.82,CGB10,False,False
+2024-02-23,-2.2,-2,-9.58,CGB10,False,False
+2024-02-26,0.2,-4.13,-6.38,CGB10,False,False
+2024-02-27,-4.33,-4.34,-6.34,CGB10,False,False
+2024-02-28,-0.01,2.99,-5,CGB10,False,False
+2024-02-29,3,1,-3.49,CGB10,False,False
+2024-03-06,1.26,1.75,1.87,CGB10,False,False
+2024-04-23,4.67,3.52,8.63,CGB10,True,False
+2024-07-29,-0.94,-0.8,0.54,CGB10,True,False
+2024-07-30,0.14,-1.83,4.23,CGB10,False,False
+2024-08-01,-0.2,0.79,4.06,CGB10,False,False
+2024-08-02,0.99,2.14,4.27,CGB10,False,False
+2024-08-05,1.15,0.38,0.81,CGB10,False,False
+2024-08-07,3.96,5.72,-0.78,CGB10,False,False
+2024-09-04,0.02,0.52,4.24,CGB10,False,False
+2024-09-05,0.5,-0.71,1.03,CGB10,False,False
+2024-09-06,-1.21,-2.45,0.04,CGB10,False,False
+2024-09-09,-1.24,-2.23,1.74,CGB10,False,False
+2024-09-10,-0.99,-1.45,2.25,CGB10,False,False
+2024-09-11,-0.46,-3.2,2.1,CGB10,False,False
+2024-09-12,-2.74,-5.73,3.33,CGB10,False,False
+2024-09-13,-2.99,-3.21,3.6,CGB10,False,False
+2024-09-14,-0.22,0.25,7.84,CGB10,False,False
+2024-09-18,0.47,0.28,8.08,CGB10,False,False
+2024-09-20,-0.5,2.97,11.28,CGB10,False,False
+2024-09-23,3.47,0.56,12.8,CGB10,False,False
+2024-12-04,-1.5,-0.73,,CGB10,True,False
+2024-12-09,-7,-9.5,,CGB10,False,False
+2024-12-10,-2.5,-2.96,,CGB10,False,False
+2024-12-11,-0.46,-4.47,,CGB10,False,False
+2024-12-13,-5.56,-5.34,,CGB10,False,False
+2024-12-16,0.22,3.49,,CGB10,False,False
+2024-12-20,0.01,1.48,,CGB10,False,False
+2024-12-23,1.47,3.46,,CGB10,False,False
+2024-12-27,1.99,-1.77,,CGB10,False,False
+2024-12-30,-3.76,,,CGB10,False,False
+2024-12-31,,,,CGB10,False,False
+2025-01-02,-0.36,-1.11,-1.19,CGB10,False,False
+2025-01-06,1.27,1.03,0.91,CGB10,False,False
+2025-02-06,0.74,0.99,11.25,CGB10,False,False
+2025-02-07,0.25,3.1,14.23,CGB10,False,False
+2025-02-13,2,5.88,22.19,CGB10,False,False
+2026-12-28,,,,CGB10,True,False
+2018-11-16,-1,3,-3.97,CGB30,True,False
+2018-11-19,4,2,-1.97,CGB30,False,True
+2018-12-04,-1.52,-4.49,-13.6,CGB30,False,False
+2018-12-05,-2.97,-3.97,-12.08,CGB30,False,False
+2018-12-06,-1,-2,,CGB30,False,False
+2018-12-07,-1,-3.5,,CGB30,False,False
+2018-12-10,-2.5,-2.5,,CGB30,False,False
+2018-12-11,0,7,,CGB30,False,False
+2018-12-12,7,7.9,,CGB30,False,False
+2018-12-27,-3.5,-4,,CGB30,False,False
+2018-12-28,-0.5,-0.5,,CGB30,False,False
+2018-12-29,0,0,,CGB30,False,False
+2018-12-30,0,,,CGB30,False,False
+2018-12-31,,,,CGB30,False,False
+2019-01-02,0.5,2.51,5.48,CGB30,False,False
+2019-03-29,4.48,5.43,30.84,CGB30,True,False
+2019-08-13,-4,-5,-1.58,CGB30,True,False
+2019-08-14,-1,0.51,2.68,CGB30,False,False
+2019-08-15,1.51,0.52,6.67,CGB30,False,False
+2020-01-23,-14.94,-12.58,-20.21,CGB30,True,False
+2020-02-03,2.36,2.08,-4.16,CGB30,False,False
+2020-02-07,-0.66,3.04,-9.98,CGB30,False,False
+2020-02-10,3.7,3.96,-25.44,CGB30,False,False
+2020-02-28,1.11,1.21,-13.2,CGB30,False,False
+2020-03-04,1.05,-3.64,-15.68,CGB30,False,False
+2020-03-06,-16.12,-6.63,-5.54,CGB30,False,True
+2020-03-09,9.49,6.69,3.12,CGB30,False,False
+2021-11-26,0,0.11,-0.62,CGB30,True,False
+2021-11-29,0.11,1.01,-2.36,CGB30,False,False
+2021-12-06,1.25,2,,CGB30,False,False
+2021-12-27,-1.49,-3.24,,CGB30,False,False
+2021-12-28,-1.75,-2.23,,CGB30,False,False
+2021-12-29,-0.48,1.27,,CGB30,False,False
+2021-12-30,1.75,,,CGB30,False,False
+2022-01-18,0.12,-0.47,5.16,CGB30,False,False
+2022-01-20,-1.24,-3.46,9.27,CGB30,False,False
+2022-01-21,-2.22,-0.46,8.86,CGB30,False,False
+2022-01-24,1.76,2.63,11.56,CGB30,False,False
+2022-05-26,0.02,1.77,6.09,CGB30,True,False
+2022-08-03,-0.06,1.22,-10.35,CGB30,True,False
+2022-08-04,1.28,2.25,-11.59,CGB30,False,False
+2022-08-15,-1.24,-1.74,-8.72,CGB30,False,False
+2022-08-16,-0.5,-3.81,-6.7,CGB30,False,False
+2022-08-17,-3.31,-5.68,-6.49,CGB30,False,False
+2022-08-18,-2.37,-3.93,-3.19,CGB30,False,False
+2022-08-19,-1.56,-0.36,-1.02,CGB30,False,False
+2022-08-22,1.2,1.44,0.25,CGB30,False,False
+2022-09-05,-0.54,-0.14,7.4,CGB30,False,False
+2022-09-06,0.4,0.55,7.91,CGB30,False,False
+2022-10-28,-1.23,-0.23,13.86,CGB30,True,False
+2022-10-31,1,2,16.84,CGB30,False,False
+2023-05-12,0.41,0.52,-1.68,CGB30,True,False
+2023-06-09,-0.49,-3.76,-3.49,CGB30,False,False
+2023-06-12,-3.27,-4.28,-3.8,CGB30,False,False
+2023-06-13,-1.01,2.03,-0.53,CGB30,False,False
+2023-06-14,3.04,4.56,1.21,CGB30,False,False
+2023-07-21,-2.4,3.28,-6.03,CGB30,True,False
+2023-07-24,5.68,4.15,-6.94,CGB30,False,False
+2023-08-15,-0.83,-0.57,4.82,CGB30,False,False
+2023-08-16,0.26,-0.34,4.73,CGB30,False,False
+2023-08-18,-3.31,-2.87,6.15,CGB30,False,False
+2023-08-21,0.44,-0.6,9.47,CGB30,False,False
+2023-08-23,-0.22,0.43,10.85,CGB30,False,False
+2023-08-24,0.65,1.43,10.28,CGB30,False,False
+2023-12-21,-1.51,-4.15,,CGB30,True,False
+2023-12-22,-2.64,-0.74,,CGB30,False,False
+2023-12-25,1.9,0.9,,CGB30,False,False
+2024-01-05,-0.23,-3.5,-16.9,CGB30,False,False
+2024-01-08,-3.27,-2.62,-19.44,CGB30,False,False
+2024-01-09,0.65,0.76,-17.19,CGB30,False,False
+2024-01-19,-3.59,-2.56,-15.73,CGB30,False,False
+2024-01-22,1.03,1.56,-13.14,CGB30,False,False
+2024-01-30,-3.49,-3.59,-19.16,CGB30,False,False
+2024-01-31,-0.1,-1.29,-17.44,CGB30,False,False
+2024-02-01,-1.19,-3.96,-16.78,CGB30,False,False
+2024-02-02,-2.77,-3.79,-20.79,CGB30,False,False
+2024-02-04,-1.02,5.03,-17.66,CGB30,False,False
+2024-02-05,6.05,2.4,-16.39,CGB30,False,False
+2024-02-22,-1.01,-5.1,-12.95,CGB30,False,False
+2024-02-23,-4.09,-5.85,-9.77,CGB30,False,False
+2024-02-26,-1.76,-5.32,-4.38,CGB30,False,False
+2024-02-27,-3.56,-6.08,-2.42,CGB30,False,False
+2024-02-28,-2.52,0.47,-2.32,CGB30,False,False
+2024-02-29,2.99,1.22,0.48,CGB30,False,False
+2024-03-06,0.36,0.61,3.61,CGB30,False,False
+2024-04-23,5.8,6.3,14.89,CGB30,True,False
+2024-07-29,-1.35,-0.75,-4.25,CGB30,True,False
+2024-07-30,0.6,-1.14,0.6,CGB30,False,False
+2024-08-01,-1.86,-2.76,-0.01,CGB30,False,False
+2024-08-02,-0.9,0.85,1.86,CGB30,False,False
+2024-08-05,1.75,-0.25,0.5,CGB30,False,False
+2024-08-07,3.5,4.5,-1.25,CGB30,False,False
+2024-09-04,-1,-1.35,3.51,CGB30,False,False
+2024-09-05,-0.35,-2.25,-2.25,CGB30,False,False
+2024-09-06,-1.9,-4.2,-0.9,CGB30,False,False
+2024-09-09,-2.3,-2.7,1,CGB30,False,False
+2024-09-10,-0.4,-1.99,4.56,CGB30,False,False
+2024-09-11,-1.59,-4.54,4.95,CGB30,False,False
+2024-09-12,-2.95,-6.41,8.09,CGB30,False,False
+2024-09-13,-3.46,-5.26,7.74,CGB30,False,False
+2024-09-14,-1.8,-1.3,12.2,CGB30,False,False
+2024-09-18,0.5,-1.5,14.25,CGB30,False,False
+2024-09-20,-1,4,20.5,CGB30,False,False
+2024-09-23,5,1.5,21.5,CGB30,False,False
+2024-12-04,0.5,2.1,,CGB30,True,False
+2024-12-09,-6,-7.5,,CGB30,False,False
+2024-12-10,-1.5,-1.21,,CGB30,False,False
+2024-12-11,0.29,-3.51,,CGB30,False,False
+2024-12-13,-5.24,-4.59,,CGB30,False,False
+2024-12-16,0.65,4.35,,CGB30,False,False
+2024-12-20,0,4,,CGB30,False,False
+2024-12-23,4,5.44,,CGB30,False,False
+2024-12-27,0,-3.55,,CGB30,False,False
+2024-12-30,-3.55,,,CGB30,False,False
+2024-12-31,,,,CGB30,False,False
+2025-01-02,1.04,-0.7,-3.47,CGB30,False,False
+2025-01-06,2.75,3.75,-2.77,CGB30,False,False
+2025-02-06,-0.25,0,8.75,CGB30,False,False
+2025-02-07,0.25,2.25,13,CGB30,False,False
+2025-02-13,2.1,6.1,24.1,CGB30,False,False
+2026-12-28,,,,CGB30,True,False
+2018-11-16,,,,AAA1,True,False
+2018-11-19,,,,AAA1,False,True
+2018-12-04,,,,AAA1,False,False
+2018-12-05,,,,AAA1,False,False
+2018-12-06,,,,AAA1,False,False
+2018-12-07,,,,AAA1,False,False
+2018-12-10,,,,AAA1,False,False
+2018-12-11,,,,AAA1,False,False
+2018-12-12,,,,AAA1,False,False
+2018-12-27,,,,AAA1,False,False
+2018-12-28,,,,AAA1,False,False
+2018-12-29,,,,AAA1,False,False
+2018-12-30,,,,AAA1,False,False
+2018-12-31,,,,AAA1,False,False
+2019-01-02,,,,AAA1,False,False
+2019-03-29,,,,AAA1,True,False
+2019-08-13,,,,AAA1,True,False
+2019-08-14,,,,AAA1,False,False
+2019-08-15,,,,AAA1,False,False
+2020-01-23,-9.88,-11.84,-37.17,AAA1,True,False
+2020-02-03,-1.96,-2.35,-27.16,AAA1,False,False
+2020-02-07,-2.71,-1.21,-23.84,AAA1,False,False
+2020-02-10,1.5,-2.79,-26.47,AAA1,False,False
+2020-02-28,0.13,0.36,-24.27,AAA1,False,False
+2020-03-04,-2.4,-2.84,-25.67,AAA1,False,False
+2020-03-06,-5.34,-6.71,-29.54,AAA1,False,True
+2020-03-09,-1.37,-0.05,-46.2,AAA1,False,False
+2021-11-26,-0.01,-0.27,4.96,AAA1,True,False
+2021-11-29,-0.26,-0.42,4.82,AAA1,False,False
+2021-12-06,0.49,-0.02,,AAA1,False,False
+2021-12-27,-1.33,-2.33,,AAA1,False,False
+2021-12-28,-1,-3.37,,AAA1,False,False
+2021-12-29,-2.37,-1.68,,AAA1,False,False
+2021-12-30,0.69,,,AAA1,False,False
+2022-01-18,-2.95,-5,-12.7,AAA1,False,False
+2022-01-20,0.26,-2.96,-2.13,AAA1,False,False
+2022-01-21,-3.22,-5.06,-2.22,AAA1,False,False
+2022-01-24,-1.84,-3.58,0.85,AAA1,False,False
+2022-05-26,-0.56,-0.2,10.39,AAA1,True,False
+2022-08-03,-3.32,-4.29,-0.51,AAA1,True,False
+2022-08-04,-0.97,-0.97,1.89,AAA1,False,False
+2022-08-15,-2.43,-3.77,-4.24,AAA1,False,False
+2022-08-16,-1.34,-2.26,0.04,AAA1,False,False
+2022-08-17,-0.92,-1.06,0.87,AAA1,False,False
+2022-08-18,-0.14,-0.08,3.39,AAA1,False,False
+2022-08-19,0.06,0.77,4.65,AAA1,False,False
+2022-08-22,0.71,1.9,5.73,AAA1,False,False
+2022-09-05,1.89,1.77,10.84,AAA1,False,False
+2022-09-06,-0.12,-1.25,6.81,AAA1,False,False
+2022-10-28,0.11,0.82,49.03,AAA1,True,False
+2022-10-31,0.71,1.71,49.65,AAA1,False,False
+2023-05-12,-1.58,-1.31,-14.35,AAA1,True,False
+2023-06-09,-0.68,-2.37,-0.77,AAA1,False,False
+2023-06-12,-1.69,-2.33,-2.19,AAA1,False,False
+2023-06-13,-0.64,0.7,-2.49,AAA1,False,False
+2023-06-14,1.34,5.12,-0.8,AAA1,False,False
+2023-07-21,-0.4,5.31,-6.63,AAA1,True,False
+2023-07-24,5.71,6.79,-7.45,AAA1,False,False
+2023-08-15,-0.9,-1.6,28.11,AAA1,False,False
+2023-08-16,-0.7,-2.11,27.35,AAA1,False,False
+2023-08-18,-1.22,0.64,28.77,AAA1,False,False
+2023-08-21,1.86,2.62,32.46,AAA1,False,False
+2023-08-23,1.02,2.88,29.01,AAA1,False,False
+2023-08-24,1.86,3.98,26.86,AAA1,False,False
+2023-12-21,-1.8,-1.78,,AAA1,True,False
+2023-12-22,0.02,-1.92,,AAA1,False,False
+2023-12-25,-1.94,-7.13,,AAA1,False,False
+2024-01-05,-1.42,-1.88,-11.21,AAA1,False,False
+2024-01-08,-0.46,-0.45,-11.55,AAA1,False,False
+2024-01-09,0.01,-0.13,-13.05,AAA1,False,False
+2024-01-19,-0.13,0.12,-19.47,AAA1,False,False
+2024-01-22,0.25,0.38,-19.43,AAA1,False,False
+2024-01-30,-2.79,-4.91,-21.44,AAA1,False,False
+2024-01-31,-2.12,-2.12,-18.56,AAA1,False,False
+2024-02-01,0,-1.76,-16.14,AAA1,False,False
+2024-02-02,-1.76,-3.72,-16.14,AAA1,False,False
+2024-02-04,-1.96,0.56,-14.27,AAA1,False,False
+2024-02-05,2.52,1.99,-12.2,AAA1,False,False
+2024-02-22,-2.35,-3.32,-0.42,AAA1,False,False
+2024-02-23,-0.97,-2.46,2.56,AAA1,False,False
+2024-02-26,-1.49,-2.02,3.63,AAA1,False,False
+2024-02-27,-0.53,-2.14,5.12,AAA1,False,False
+2024-02-28,-1.61,-0.39,5.95,AAA1,False,False
+2024-02-29,1.22,1.31,7.12,AAA1,False,False
+2024-03-06,0.11,0.22,1.58,AAA1,False,False
+2024-04-23,2,2.8,0.86,AAA1,True,False
+2024-07-29,0.13,-0.76,10.1,AAA1,True,False
+2024-07-30,-0.89,-1.93,14.62,AAA1,False,False
+2024-08-01,-1,-2.07,15.14,AAA1,False,False
+2024-08-02,-1.07,-1.57,14.05,AAA1,False,False
+2024-08-05,-0.5,-0.36,13.96,AAA1,False,False
+2024-08-07,0.3,2.25,12.02,AAA1,False,False
+2024-09-04,-0.61,0.15,29.09,AAA1,False,False
+2024-09-05,0.76,1.26,25.27,AAA1,False,False
+2024-09-06,0.5,0.87,12.98,AAA1,False,False
+2024-09-09,0.37,0.43,7.41,AAA1,False,False
+2024-09-10,0.06,-0.81,2.16,AAA1,False,False
+2024-09-11,-0.87,-0.93,0,AAA1,False,False
+2024-09-12,-0.06,-0.06,0.19,AAA1,False,False
+2024-09-13,0,-0.22,0.12,AAA1,False,False
+2024-09-14,-0.22,-0.23,0.59,AAA1,False,False
+2024-09-18,-0.01,0.3,1.52,AAA1,False,False
+2024-09-20,-0.08,-1.07,3.51,AAA1,False,False
+2024-09-23,-0.99,-2.44,4.28,AAA1,False,False
+2024-12-04,-0.17,-0.52,,AAA1,True,False
+2024-12-09,-2.91,-2.94,,AAA1,False,False
+2024-12-10,-0.03,-1.04,,AAA1,False,False
+2024-12-11,-1.01,-4.51,,AAA1,False,False
+2024-12-13,-2,-0.5,,AAA1,False,False
+2024-12-16,1.5,1.88,,AAA1,False,False
+2024-12-20,0.11,-0.33,,AAA1,False,False
+2024-12-23,-0.44,0.5,,AAA1,False,False
+2024-12-27,-1.23,-3.62,,AAA1,False,False
+2024-12-30,-2.39,,,AAA1,False,False
+2024-12-31,,,,AAA1,False,False
+2025-01-02,-1.13,-2.63,15.15,AAA1,False,False
+2025-01-06,1.04,1.71,14.96,AAA1,False,False
+2025-02-06,-2.67,-2.82,24.5,AAA1,False,False
+2025-02-07,-0.15,0.36,28.24,AAA1,False,False
+2025-02-13,2.59,5.12,25.77,AAA1,False,False
+2026-12-28,,,,AAA1,True,False
+2018-11-16,,,,AA1,True,False
+2018-11-19,,,,AA1,False,True
+2018-12-04,,,,AA1,False,False
+2018-12-05,,,,AA1,False,False
+2018-12-06,,,,AA1,False,False
+2018-12-07,,,,AA1,False,False
+2018-12-10,,,,AA1,False,False
+2018-12-11,,,,AA1,False,False
+2018-12-12,,,,AA1,False,False
+2018-12-27,,,,AA1,False,False
+2018-12-28,,,,AA1,False,False
+2018-12-29,,,,AA1,False,False
+2018-12-30,,,,AA1,False,False
+2018-12-31,,,,AA1,False,False
+2019-01-02,,,,AA1,False,False
+2019-03-29,,,,AA1,True,False
+2019-08-13,,,,AA1,True,False
+2019-08-14,,,,AA1,False,False
+2019-08-15,,,,AA1,False,False
+2020-01-23,-9.88,-11.84,-37.17,AA1,True,False
+2020-02-03,-1.96,-2.35,-26.16,AA1,False,False
+2020-02-07,1.29,2.79,-25.84,AA1,False,False
+2020-02-10,1.5,-2.79,-32.47,AA1,False,False
+2020-02-28,1.13,1.36,-5.27,AA1,False,False
+2020-03-04,-2.4,-2.84,-6.67,AA1,False,False
+2020-03-06,-5.34,-6.71,-8.54,AA1,False,True
+2020-03-09,-1.37,-0.05,-15.2,AA1,False,False
+2021-11-26,-1.01,-4.27,0.88,AA1,True,False
+2021-11-29,-3.26,-3.42,1.74,AA1,False,False
+2021-12-06,0.49,-0.02,,AA1,False,False
+2021-12-27,-1.33,-2.33,,AA1,False,False
+2021-12-28,-1,-3.37,,AA1,False,False
+2021-12-29,-2.37,-1.68,,AA1,False,False
+2021-12-30,0.69,,,AA1,False,False
+2022-01-18,-2.95,-6,-23.41,AA1,False,False
+2022-01-20,0.25,-2.97,-12.84,AA1,False,False
+2022-01-21,-3.22,-5.06,-13.92,AA1,False,False
+2022-01-24,-1.84,-3.58,-9.85,AA1,False,False
+2022-05-26,-0.56,-0.2,10.39,AA1,True,False
+2022-08-03,-4.32,-4.29,1.5,AA1,True,False
+2022-08-04,0.03,0.03,4.9,AA1,False,False
+2022-08-15,-2.43,-3.77,-2.22,AA1,False,False
+2022-08-16,-1.34,-1.26,2.06,AA1,False,False
+2022-08-17,0.08,-0.06,3.89,AA1,False,False
+2022-08-18,-0.14,-0.08,5.41,AA1,False,False
+2022-08-19,0.06,-0.23,6.67,AA1,False,False
+2022-08-22,-0.29,0.9,7.75,AA1,False,False
+2022-09-05,0.89,-0.22,10.84,AA1,False,False
+2022-09-06,-1.11,-1.24,9.81,AA1,False,False
+2022-10-28,1.11,1.82,52.06,AA1,True,False
+2022-10-31,0.71,0.71,53.68,AA1,False,False
+2023-05-12,-1.58,-3.31,-15.33,AA1,True,False
+2023-06-09,-1.68,-3.37,1.22,AA1,False,False
+2023-06-12,-1.69,-2.33,-0.19,AA1,False,False
+2023-06-13,-0.64,0.7,0.51,AA1,False,False
+2023-06-14,1.34,5.12,2.02,AA1,False,False
+2023-07-21,-0.4,4.31,-6.62,AA1,True,False
+2023-07-24,4.71,5.79,-9.44,AA1,False,False
+2023-08-15,0.1,0.4,26.1,AA1,False,False
+2023-08-16,0.3,-1.11,23.34,AA1,False,False
+2023-08-18,-3.22,-1.36,22.76,AA1,False,False
+2023-08-21,1.86,1.62,28.45,AA1,False,False
+2023-08-23,-1.98,-0.13,26,AA1,False,False
+2023-08-24,1.85,3.97,26.85,AA1,False,False
+2023-12-21,-1.8,-2.31,,AA1,True,False
+2023-12-22,-0.51,-2.45,,AA1,False,False
+2023-12-25,-1.94,-7.14,,AA1,False,False
+2024-01-05,-1.42,-1.88,-13.2,AA1,False,False
+2024-01-08,-0.46,-0.45,-13.55,AA1,False,False
+2024-01-09,0.01,-0.13,-15.04,AA1,False,False
+2024-01-19,-0.12,0.12,-19.46,AA1,False,False
+2024-01-22,0.24,0.37,-19.44,AA1,False,False
+2024-01-30,-2.79,-4.9,-21.44,AA1,False,False
+2024-01-31,-2.11,-2.11,-18.55,AA1,False,False
+2024-02-01,0,-1.77,-16.15,AA1,False,False
+2024-02-02,-1.77,-3.72,-16.15,AA1,False,False
+2024-02-04,-1.95,0.56,-14.27,AA1,False,False
+2024-02-05,2.51,1.98,-12.21,AA1,False,False
+2024-02-22,-2.35,-3.32,-0.3,AA1,False,False
+2024-02-23,-0.97,-2.46,2.68,AA1,False,False
+2024-02-26,-1.49,-2.02,3.94,AA1,False,False
+2024-02-27,-0.53,-2.14,5.12,AA1,False,False
+2024-02-28,-1.61,-0.39,5.52,AA1,False,False
+2024-02-29,1.22,1.32,6.69,AA1,False,False
+2024-03-06,0.11,0.22,1.75,AA1,False,False
+2024-04-23,2,2.8,1.36,AA1,True,False
+2024-07-29,0.12,-0.77,10.59,AA1,True,False
+2024-07-30,-0.89,-1.92,15.12,AA1,False,False
+2024-08-01,-1,-2.08,17.64,AA1,False,False
+2024-08-02,-1.08,-0.57,16.55,AA1,False,False
+2024-08-05,0.51,0.64,16.46,AA1,False,False
+2024-08-07,0.31,2.26,13.28,AA1,False,False
+2024-09-04,0.39,0.15,44.59,AA1,False,False
+2024-09-05,-0.24,0.26,43.77,AA1,False,False
+2024-09-06,0.5,0.88,35.48,AA1,False,False
+2024-09-09,0.38,-0.06,31.92,AA1,False,False
+2024-09-10,-0.44,-0.61,22.15,AA1,False,False
+2024-09-11,-0.17,-0.24,17.99,AA1,False,False
+2024-09-12,-0.07,-0.07,16.79,AA1,False,False
+2024-09-13,0,-0.21,15.22,AA1,False,False
+2024-09-14,-0.21,-1.22,13.69,AA1,False,False
+2024-09-18,-1.01,-0.71,14.61,AA1,False,False
+2024-09-20,-0.08,-0.07,17.61,AA1,False,False
+2024-09-23,0.01,-1.43,17.39,AA1,False,False
+2024-12-04,-0.69,-2.04,,AA1,True,False
+2024-12-09,-4.41,-4.44,,AA1,False,False
+2024-12-10,-0.03,-1.04,,AA1,False,False
+2024-12-11,-1.01,-4.51,,AA1,False,False
+2024-12-13,-3,-2,,AA1,False,False
+2024-12-16,1,1.38,,AA1,False,False
+2024-12-20,-1.03,-0.47,,AA1,False,False
+2024-12-23,0.56,2.5,,AA1,False,False
+2024-12-27,-0.72,-2.11,,AA1,False,False
+2024-12-30,-1.39,,,AA1,False,False
+2024-12-31,,,,AA1,False,False
+2025-01-02,-2.13,-3.43,11.73,AA1,False,False
+2025-01-06,0.61,0.77,12.34,AA1,False,False
+2025-02-06,-2.66,-2.82,23.48,AA1,False,False
+2025-02-07,-0.16,0.35,26.22,AA1,False,False
+2025-02-13,3,5.52,26.79,AA1,False,False
+2026-12-28,,,,AA1,True,False
+2018-11-16,,,,AAA spread,True,False
+2018-11-19,,,,AAA spread,False,True
+2018-12-04,,,,AAA spread,False,False
+2018-12-05,,,,AAA spread,False,False
+2018-12-06,,,,AAA spread,False,False
+2018-12-07,,,,AAA spread,False,False
+2018-12-10,,,,AAA spread,False,False
+2018-12-11,,,,AAA spread,False,False
+2018-12-12,,,,AAA spread,False,False
+2018-12-27,,,,AAA spread,False,False
+2018-12-28,,,,AAA spread,False,False
+2018-12-29,,,,AAA spread,False,False
+2018-12-30,,,,AAA spread,False,False
+2018-12-31,,,,AAA spread,False,False
+2019-01-02,,,,AAA spread,False,False
+2019-03-29,,,,AAA spread,True,False
+2019-08-13,,,,AAA spread,True,False
+2019-08-14,,,,AAA spread,False,False
+2019-08-15,,,,AAA spread,False,False
+2020-01-23,-0.88,-3.74,-11.98,AAA spread,True,False
+2020-02-03,-2.86,-0.98,-10.57,AAA spread,False,False
+2020-02-07,2.54,5.04,-9.89,AAA spread,False,False
+2020-02-10,2.5,-1.79,-14.53,AAA spread,False,False
+2020-02-28,0.53,-2.53,-5.48,AAA spread,False,False
+2020-03-04,-2.4,0.16,0.85,AAA spread,False,False
+2020-03-06,-2.1,-6.09,-3.72,AAA spread,False,True
+2020-03-09,-3.99,-3.53,7.38,AAA spread,False,False
+2021-11-26,-0.34,-0.63,-4.63,AAA spread,True,False
+2021-11-29,-0.29,-0.25,-5.99,AAA spread,False,False
+2021-12-06,-0.09,-2.08,,AAA spread,False,False
+2021-12-27,-0.35,-0.45,,AAA spread,False,False
+2021-12-28,-0.1,1.7,,AAA spread,False,False
+2021-12-29,1.8,7.56,,AAA spread,False,False
+2021-12-30,5.76,,,AAA spread,False,False
+2022-01-18,-1.95,-2.03,-5.5,AAA spread,False,False
+2022-01-20,2.12,4.06,-11.71,AAA spread,False,False
+2022-01-21,1.94,-1.43,-11.39,AAA spread,False,False
+2022-01-24,-3.37,-6.63,-13.61,AAA spread,False,False
+2022-05-26,0.57,0.85,6.32,AAA spread,True,False
+2022-08-03,2.89,-0.17,0.99,AAA spread,True,False
+2022-08-04,-3.06,-5.06,-1.47,AAA spread,False,False
+2022-08-15,-2.75,-4,-9.54,AAA spread,False,False
+2022-08-16,-1.25,-0.31,-8.12,AAA spread,False,False
+2022-08-17,0.94,-1.64,-7.81,AAA spread,False,False
+2022-08-18,-2.58,-5.74,-9.55,AAA spread,False,False
+2022-08-19,-3.16,-2.46,-7.93,AAA spread,False,False
+2022-08-22,0.7,2.65,-3.4,AAA spread,False,False
+2022-09-05,1.94,-0.56,-0.74,AAA spread,False,False
+2022-09-06,-2.5,-4.88,-1,AAA spread,False,False
+2022-10-28,1.09,-0.38,16.21,AAA spread,True,False
+2022-10-31,-1.47,-1.57,15.71,AAA spread,False,False
+2023-05-12,-3.19,-3.43,3.7,AAA spread,True,False
+2023-06-09,-0.95,-1.15,2.8,AAA spread,False,False
+2023-06-12,-0.2,0.65,2.13,AAA spread,False,False
+2023-06-13,0.85,-0.32,0.82,AAA spread,False,False
+2023-06-14,-1.17,0.6,-0.99,AAA spread,False,False
+2023-07-21,0.1,1.34,-16.01,AAA spread,True,False
+2023-07-24,1.24,1.32,-21.15,AAA spread,False,False
+2023-08-15,-2.2,-3.12,-1.96,AAA spread,False,False
+2023-08-16,-0.92,-1.59,0.83,AAA spread,False,False
+2023-08-18,-5.04,-6.03,-1.27,AAA spread,False,False
+2023-08-21,-0.99,0.03,2.24,AAA spread,False,False
+2023-08-23,2.94,3.01,-2.12,AAA spread,False,False
+2023-08-24,0.07,-0.75,-4.19,AAA spread,False,False
+2023-12-21,0.95,3.77,,AAA spread,True,False
+2023-12-22,2.82,2.88,,AAA spread,False,False
+2023-12-25,0.06,-0.13,,AAA spread,False,False
+2024-01-05,-2.42,-0.88,10.67,AAA spread,False,False
+2024-01-08,1.54,0.55,12.33,AAA spread,False,False
+2024-01-09,-0.99,0.37,8.57,AAA spread,False,False
+2024-01-19,0.15,0.12,7.45,AAA spread,False,False
+2024-01-22,-0.03,1.6,11.39,AAA spread,False,False
+2024-01-30,-3.3,-5.42,-12.26,AAA spread,False,False
+2024-01-31,-2.12,-3.13,-6.66,AAA spread,False,False
+2024-02-01,-1.01,-1.77,-5.44,AAA spread,False,False
+2024-02-02,-0.76,-2.98,-2.85,AAA spread,False,False
+2024-02-04,-2.22,-4.1,-2.02,AAA spread,False,False
+2024-02-05,-1.88,-2.59,0.84,AAA spread,False,False
+2024-02-22,-2.03,-2.71,0.64,AAA spread,False,False
+2024-02-23,-0.68,-2.86,3.3,AAA spread,False,False
+2024-02-26,-2.18,-3.95,1.58,AAA spread,False,False
+2024-02-27,-1.77,-3.46,3.51,AAA spread,False,False
+2024-02-28,-1.69,-0.09,9.33,AAA spread,False,False
+2024-02-29,1.6,3.9,10.58,AAA spread,False,False
+2024-03-06,0.07,0.71,5.07,AAA spread,False,False
+2024-04-23,1.37,8.67,6.67,AAA spread,True,False
+2024-07-29,2.13,2.23,4.68,AAA spread,True,False
+2024-07-30,0.1,0.06,6.89,AAA spread,False,False
+2024-08-01,1,-0.08,7.03,AAA spread,False,False
+2024-08-02,-1.08,-3.59,4.06,AAA spread,False,False
+2024-08-05,-2.51,-1.99,6.48,AAA spread,False,False
+2024-08-07,-1.73,-2.72,7.17,AAA spread,False,False
+2024-09-04,0.14,2.13,31.8,AAA spread,False,False
+2024-09-05,1.99,4.49,26.23,AAA spread,False,False
+2024-09-06,2.5,8.87,12.21,AAA spread,False,False
+2024-09-09,6.37,9.1,7.14,AAA spread,False,False
+2024-09-10,2.73,2.11,-7.11,AAA spread,False,False
+2024-09-11,-0.62,-0.68,-12.19,AAA spread,False,False
+2024-09-12,-0.06,-0.56,-12.25,AAA spread,False,False
+2024-09-13,-0.5,-4.22,-10.07,AAA spread,False,False
+2024-09-14,-3.72,-6.23,-9.6,AAA spread,False,False
+2024-09-18,-2.51,-2.2,-5.42,AAA spread,False,False
+2024-09-20,0.23,-3.76,0.07,AAA spread,False,False
+2024-09-23,-3.99,-2.44,0.05,AAA spread,False,False
+2024-12-04,-0.64,-1.05,,AAA spread,True,False
+2024-12-09,1.04,4.06,,AAA spread,False,False
+2024-12-10,3.02,8.41,,AAA spread,False,False
+2024-12-11,5.39,7.49,,AAA spread,False,False
+2024-12-13,2,4.51,,AAA spread,False,False
+2024-12-16,2.51,5.88,,AAA spread,False,False
+2024-12-20,5.11,4.67,,AAA spread,False,False
+2024-12-23,-0.44,-5.5,,AAA spread,False,False
+2024-12-27,-8.23,-8.12,,AAA spread,False,False
+2024-12-30,0.11,,,AAA spread,False,False
+2024-12-31,,,,AAA spread,False,False
+2025-01-02,4.03,0.39,1.08,AAA spread,False,False
+2025-01-06,-3.05,-6.38,-3.84,AAA spread,False,False
+2025-02-06,-3.96,-4.53,1.03,AAA spread,False,False
+2025-02-07,-0.57,-3.17,3.56,AAA spread,False,False
+2025-02-13,-6.9,-8.32,-3.56,AAA spread,False,False
+2026-12-28,,,,AAA spread,True,False
+2018-11-16,,,,AA spread,True,False
+2018-11-19,,,,AA spread,False,True
+2018-12-04,,,,AA spread,False,False
+2018-12-05,,,,AA spread,False,False
+2018-12-06,,,,AA spread,False,False
+2018-12-07,,,,AA spread,False,False
+2018-12-10,,,,AA spread,False,False
+2018-12-11,,,,AA spread,False,False
+2018-12-12,,,,AA spread,False,False
+2018-12-27,,,,AA spread,False,False
+2018-12-28,,,,AA spread,False,False
+2018-12-29,,,,AA spread,False,False
+2018-12-30,,,,AA spread,False,False
+2018-12-31,,,,AA spread,False,False
+2019-01-02,,,,AA spread,False,False
+2019-03-29,,,,AA spread,True,False
+2019-08-13,,,,AA spread,True,False
+2019-08-14,,,,AA spread,False,False
+2019-08-15,,,,AA spread,False,False
+2020-01-23,-0.88,-3.74,-11.98,AA spread,True,False
+2020-02-03,-2.86,-0.98,-9.57,AA spread,False,False
+2020-02-07,6.54,9.04,-11.89,AA spread,False,False
+2020-02-10,2.5,-1.79,-20.53,AA spread,False,False
+2020-02-28,1.53,-1.53,13.52,AA spread,False,False
+2020-03-04,-2.4,0.16,19.85,AA spread,False,False
+2020-03-06,-2.1,-6.09,17.28,AA spread,False,True
+2020-03-09,-3.99,-3.53,38.38,AA spread,False,False
+2021-11-26,-1.34,-4.63,-8.71,AA spread,True,False
+2021-11-29,-3.29,-3.25,-9.07,AA spread,False,False
+2021-12-06,-0.09,-2.08,,AA spread,False,False
+2021-12-27,-0.35,-0.45,,AA spread,False,False
+2021-12-28,-0.1,1.7,,AA spread,False,False
+2021-12-29,1.8,7.56,,AA spread,False,False
+2021-12-30,5.76,,,AA spread,False,False
+2022-01-18,-1.95,-3.03,-16.21,AA spread,False,False
+2022-01-20,2.11,4.05,-22.42,AA spread,False,False
+2022-01-21,1.94,-1.43,-23.09,AA spread,False,False
+2022-01-24,-3.37,-6.63,-24.31,AA spread,False,False
+2022-05-26,0.57,0.85,6.32,AA spread,True,False
+2022-08-03,1.89,-0.17,3,AA spread,True,False
+2022-08-04,-2.06,-4.06,1.54,AA spread,False,False
+2022-08-15,-2.75,-4,-7.52,AA spread,False,False
+2022-08-16,-1.25,0.69,-6.1,AA spread,False,False
+2022-08-17,1.94,-0.64,-4.79,AA spread,False,False
+2022-08-18,-2.58,-5.74,-7.53,AA spread,False,False
+2022-08-19,-3.16,-3.46,-5.91,AA spread,False,False
+2022-08-22,-0.3,1.65,-1.38,AA spread,False,False
+2022-09-05,0.94,-2.55,-0.74,AA spread,False,False
+2022-09-06,-3.49,-4.87,2,AA spread,False,False
+2022-10-28,2.09,0.62,19.24,AA spread,True,False
+2022-10-31,-1.47,-2.57,19.74,AA spread,False,False
+2023-05-12,-3.19,-5.43,2.72,AA spread,True,False
+2023-06-09,-1.95,-2.15,4.79,AA spread,False,False
+2023-06-12,-0.2,0.65,4.13,AA spread,False,False
+2023-06-13,0.85,-0.32,3.82,AA spread,False,False
+2023-06-14,-1.17,0.6,1.83,AA spread,False,False
+2023-07-21,0.1,0.34,-16,AA spread,True,False
+2023-07-24,0.24,0.32,-23.14,AA spread,False,False
+2023-08-15,-1.2,-1.12,-3.97,AA spread,False,False
+2023-08-16,0.08,-0.59,-3.18,AA spread,False,False
+2023-08-18,-7.04,-8.03,-7.28,AA spread,False,False
+2023-08-21,-0.99,-0.97,-1.77,AA spread,False,False
+2023-08-23,-0.06,4.440892e-14,-5.13,AA spread,False,False
+2023-08-24,0.06,-0.76,-4.2,AA spread,False,False
+2023-12-21,0.95,3.24,,AA spread,True,False
+2023-12-22,2.29,2.35,,AA spread,False,False
+2023-12-25,0.06,-0.14,,AA spread,False,False
+2024-01-05,-2.42,-0.88,8.68,AA spread,False,False
+2024-01-08,1.54,0.55,10.33,AA spread,False,False
+2024-01-09,-0.99,0.37,6.58,AA spread,False,False
+2024-01-19,0.16,0.12,7.46,AA spread,False,False
+2024-01-22,-0.04,1.59,11.38,AA spread,False,False
+2024-01-30,-3.3,-5.41,-12.26,AA spread,False,False
+2024-01-31,-2.11,-3.12,-6.65,AA spread,False,False
+2024-02-01,-1.01,-1.78,-5.45,AA spread,False,False
+2024-02-02,-0.77,-2.98,-2.86,AA spread,False,False
+2024-02-04,-2.21,-4.1,-2.02,AA spread,False,False
+2024-02-05,-1.89,-2.6,0.83,AA spread,False,False
+2024-02-22,-2.03,-2.71,0.76,AA spread,False,False
+2024-02-23,-0.68,-2.86,3.42,AA spread,False,False
+2024-02-26,-2.18,-3.95,1.89,AA spread,False,False
+2024-02-27,-1.77,-3.46,3.51,AA spread,False,False
+2024-02-28,-1.69,-0.09,8.9,AA spread,False,False
+2024-02-29,1.6,3.91,10.15,AA spread,False,False
+2024-03-06,0.07,0.71,5.24,AA spread,False,False
+2024-04-23,1.37,8.67,7.17,AA spread,True,False
+2024-07-29,2.12,2.22,5.17,AA spread,True,False
+2024-07-30,0.1,0.07,7.39,AA spread,False,False
+2024-08-01,1,-0.09,9.53,AA spread,False,False
+2024-08-02,-1.09,-2.59,6.56,AA spread,False,False
+2024-08-05,-1.5,-0.99,8.98,AA spread,False,False
+2024-08-07,-1.72,-2.71,8.43,AA spread,False,False
+2024-09-04,1.14,2.13,47.3,AA spread,False,False
+2024-09-05,0.99,3.49,44.73,AA spread,False,False
+2024-09-06,2.5,8.88,34.71,AA spread,False,False
+2024-09-09,6.38,8.61,31.65,AA spread,False,False
+2024-09-10,2.23,2.31,12.88,AA spread,False,False
+2024-09-11,0.08,0.01,5.8,AA spread,False,False
+2024-09-12,-0.07,-0.57,4.35,AA spread,False,False
+2024-09-13,-0.5,-4.21,5.03,AA spread,False,False
+2024-09-14,-3.71,-7.22,3.5,AA spread,False,False
+2024-09-18,-3.51,-3.21,7.67,AA spread,False,False
+2024-09-20,0.23,-2.76,14.17,AA spread,False,False
+2024-09-23,-2.99,-1.43,13.16,AA spread,False,False
+2024-12-04,-1.16,-2.57,,AA spread,True,False
+2024-12-09,-0.46,2.56,,AA spread,False,False
+2024-12-10,3.02,8.41,,AA spread,False,False
+2024-12-11,5.39,7.49,,AA spread,False,False
+2024-12-13,1,3.01,,AA spread,False,False
+2024-12-16,2.01,5.38,,AA spread,False,False
+2024-12-20,3.97,4.53,,AA spread,False,False
+2024-12-23,0.56,-3.5,,AA spread,False,False
+2024-12-27,-7.72,-6.61,,AA spread,False,False
+2024-12-30,1.11,,,AA spread,False,False
+2024-12-31,,,,AA spread,False,False
+2025-01-02,3.03,-0.41,-2.34,AA spread,False,False
+2025-01-06,-3.48,-7.32,-6.46,AA spread,False,False
+2025-02-06,-3.95,-4.53,0.01,AA spread,False,False
+2025-02-07,-0.58,-3.18,1.54,AA spread,False,False
+2025-02-13,-6.49,-7.92,-2.54,AA spread,False,False
+2026-12-28,,,,AA spread,True,False
+2018-11-16,4,9,19,FR007,True,False
+2018-11-19,5,10,5,FR007,False,True
+2018-12-04,-3,-3,,FR007,False,False
+2018-12-05,0,1,,FR007,False,False
+2018-12-06,1,0,,FR007,False,False
+2018-12-07,-1,1,,FR007,False,False
+2018-12-10,2,3,,FR007,False,False
+2018-12-11,1,0,,FR007,False,False
+2018-12-12,-1,17,,FR007,False,False
+2018-12-27,146,-58,,FR007,False,False
+2018-12-28,-204,,,FR007,False,False
+2018-12-29,,,,FR007,False,False
+2018-12-30,,,,FR007,False,False
+2018-12-31,,,,FR007,False,False
+2019-01-02,-10,-17,10,FR007,False,False
+2019-03-29,-35,-50,-30,FR007,True,False
+2019-08-13,0,-5,-15,FR007,True,False
+2019-08-14,-5,-10,-18,FR007,False,False
+2019-08-15,-5,-10,-15,FR007,False,False
+2020-01-23,0,-10,-22,FR007,True,False
+2020-02-03,-10,-20,-40,FR007,False,False
+2020-02-07,7,10,-18,FR007,False,False
+2020-02-10,3,11,-26,FR007,False,False
+2020-02-28,-18,-18,-58,FR007,False,False
+2020-03-04,0,-8,-16,FR007,False,False
+2020-03-06,-1,22,-52,FR007,False,True
+2020-03-09,23,29,-61,FR007,False,False
+2021-11-26,5,5,-52,FR007,True,False
+2021-11-29,0,-27,-20,FR007,False,False
+2021-12-06,1.05,8.82,,FR007,False,False
+2021-12-27,70,60,,FR007,False,False
+2021-12-28,-10,0,,FR007,False,False
+2021-12-29,10,-50,,FR007,False,False
+2021-12-30,-60,,,FR007,False,False
+2022-01-18,-3.4,-3,-10,FR007,False,False
+2022-01-20,-2,-9,23,FR007,False,False
+2022-01-21,-7,-15,30,FR007,False,False
+2022-01-24,-8,-4,37,FR007,False,False
+2022-05-26,-2,-2,63,FR007,True,False
+2022-08-03,0,0,30,FR007,True,False
+2022-08-04,0,-3,10,FR007,False,False
+2022-08-15,-1,9,14,FR007,False,False
+2022-08-16,10,10,20,FR007,False,False
+2022-08-17,0,0,10,FR007,False,False
+2022-08-18,0,0,13,FR007,False,False
+2022-08-19,0,-5,20,FR007,False,False
+2022-08-22,-5,-5,25,FR007,False,False
+2022-09-05,0,1,-10,FR007,False,False
+2022-09-06,1,0,4.01,FR007,False,False
+2022-10-28,-5,-14,16,FR007,True,False
+2022-10-31,-9,-14,11,FR007,False,False
+2023-05-12,5,10,0,FR007,True,False
+2023-06-09,5,10,1,FR007,False,False
+2023-06-12,5,-5,0,FR007,False,False
+2023-06-13,-10,-10,-10,FR007,False,False
+2023-06-14,0,10,0,FR007,False,False
+2023-07-21,-4,30,10,FR007,True,False
+2023-07-24,34,34,14,FR007,False,False
+2023-08-15,-3,2,7,FR007,False,False
+2023-08-16,5,5,8,FR007,False,False
+2023-08-18,0,0,5,FR007,False,False
+2023-08-21,0,-2,13,FR007,False,False
+2023-08-23,-8,22,22,FR007,False,False
+2023-08-24,30,35,30,FR007,False,False
+2023-12-21,3,-20.83,,FR007,True,False
+2023-12-22,-23.83,230,,FR007,False,False
+2023-12-25,253.83,218.83,,FR007,False,False
+2024-01-05,5,14,6,FR007,False,False
+2024-01-08,9,0,-24.56,FR007,False,False
+2024-01-09,-9,-9,-35.9,FR007,False,False
+2024-01-19,-5,0,-15,FR007,False,False
+2024-01-22,5,2,-10,FR007,False,False
+2024-01-30,0,-40,-35,FR007,False,False
+2024-01-31,-40,-14,-35,FR007,False,False
+2024-02-01,26,0.44,9,FR007,False,False
+2024-02-02,-25.56,-27.9,-16,FR007,False,False
+2024-02-04,-2.34,-0.44,4.56,FR007,False,False
+2024-02-05,1.9,1.9,6.9,FR007,False,False
+2024-02-22,20,15,0,FR007,False,False
+2024-02-23,-5,-5,-15,FR007,False,False
+2024-02-26,0,-5,25,FR007,False,False
+2024-02-27,-5,-10,25,FR007,False,False
+2024-02-28,-5,-10,35,FR007,False,False
+2024-02-29,-5,-5,30,FR007,False,False
+2024-03-06,-5,-5,-5,FR007,False,False
+2024-04-23,0,8,-5,FR007,True,False
+2024-07-29,-2,-5,10,FR007,True,False
+2024-07-30,-3,-8,7,FR007,False,False
+2024-08-01,-3,-5,5,FR007,False,False
+2024-08-02,-2,2,5,FR007,False,False
+2024-08-05,4,3,5,FR007,False,False
+2024-08-07,2,3,7,FR007,False,False
+2024-09-04,-1,0,15,FR007,False,False
+2024-09-05,1,4,21,FR007,False,False
+2024-09-06,3,5,0,FR007,False,False
+2024-09-09,2,1,-36,FR007,False,False
+2024-09-10,-1,-5,-3,FR007,False,False
+2024-09-11,-4,1,-6,FR007,False,False
+2024-09-12,5,-10,0,FR007,False,False
+2024-09-13,-15,-5,-7,FR007,False,False
+2024-09-14,10,20,5,FR007,False,False
+2024-09-18,10,10,2,FR007,False,False
+2024-09-20,0,5,-10,FR007,False,False
+2024-09-23,5,0,-10,FR007,False,False
+2024-12-04,3,6,,FR007,True,False
+2024-12-09,5,-2,,FR007,False,False
+2024-12-10,-7,2,,FR007,False,False
+2024-12-11,9,7,,FR007,False,False
+2024-12-13,2,12,,FR007,False,False
+2024-12-16,10,-2,,FR007,False,False
+2024-12-20,-7,-7,,FR007,False,False
+2024-12-23,0,32,,FR007,False,False
+2024-12-27,-10,-10,,FR007,False,False
+2024-12-30,0,,,FR007,False,False
+2024-12-31,,,,FR007,False,False
+2025-01-02,3,-13,5,FR007,False,False
+2025-01-06,-7,-4,3,FR007,False,False
+2025-02-06,-5,-15,-5,FR007,False,False
+2025-02-07,-10,0,0,FR007,False,False
+2025-02-13,20,28,2,FR007,False,False
+2026-12-28,,,,FR007,True,False
+2018-11-16,0.4524912,-1.111694,-2.119659,HSCEI,True,False
+2018-11-19,-1.55714,-1.369399,-2.632238,HSCEI,False,True
+2018-12-04,-1.380603,-3.913076,,HSCEI,False,False
+2018-12-05,-2.567926,-3.602785,,HSCEI,False,False
+2018-12-06,-1.062134,-1.980012,,HSCEI,False,False
+2018-12-07,-0.9277315,-1.199593,,HSCEI,False,False
+2018-12-10,-0.2744075,1.401316,,HSCEI,False,False
+2018-12-11,1.680334,3.043822,,HSCEI,False,False
+2018-12-12,1.340955,-0.5541862,,HSCEI,False,False
+2018-12-27,0.01161194,1.338101,,HSCEI,False,False
+2018-12-28,1.326335,,,HSCEI,False,False
+2018-12-31,,,,HSCEI,False,False
+2019-01-02,0.01789527,1.992741,10.81425,HSCEI,False,False
+2019-03-29,1.564286,1.467888,1.556288,HSCEI,True,False
+2019-08-13,0.1984437,0.576547,5.653707,HSCEI,True,False
+2019-08-14,0.3773545,0.9945097,7.083087,HSCEI,False,False
+2019-08-15,0.6148352,2.077469,6.956795,HSCEI,False,False
+2020-01-23,0.2188662,-3.045045,-3.505131,HSCEI,True,False
+2020-02-03,1.628733,2.198353,2.113822,HSCEI,False,False
+2020-02-07,-0.4739788,0.9654177,-2.318882,HSCEI,False,False
+2020-02-10,1.446251,2.161174,-6.288363,HSCEI,False,False
+2020-02-28,1.774444,1.774349,-7.740366,HSCEI,False,False
+2020-03-04,1.9606,-0.6163461,-10.61417,HSCEI,False,False
+2020-03-06,-4.518432,-2.902951,-9.236268,HSCEI,False,True
+2020-03-09,1.691929,0.8616336,-3.326484,HSCEI,False,False
+2021-11-26,-0.9072984,-2.420457,-4.362372,HSCEI,True,False
+2021-11-29,-1.527013,-0.8474621,-3.574962,HSCEI,False,False
+2021-12-06,3.049639,2.998644,,HSCEI,False,False
+2021-12-28,-1.167747,-1.196056,,HSCEI,False,False
+2021-12-29,-0.02864419,1.6989,,HSCEI,False,False
+2021-12-30,1.728039,,,HSCEI,False,False
+2022-01-18,-0.08651403,3.699368,1.053021,HSCEI,False,False
+2022-01-20,0.293786,-1.180717,-5.602532,HSCEI,False,False
+2022-01-21,-1.470184,-3.23137,-5.34954,HSCEI,False,False
+2022-01-24,-1.787466,-1.684205,-7.244196,HSCEI,False,False
+2022-05-26,2.983331,5.495251,10.93249,HSCEI,True,False
+2022-08-03,2.118611,2.452445,1.902344,HSCEI,True,False
+2022-08-04,0.3269077,-0.8455312,-2.000815,HSCEI,False,False
+2022-08-15,-1.269802,-0.8681549,-2.662282,HSCEI,False,False
+2022-08-16,0.4068127,-0.4090408,-3.824202,HSCEI,False,False
+2022-08-17,-0.812548,-0.5244789,-3.646314,HSCEI,False,False
+2022-08-18,0.290429,-0.07656062,-4.175257,HSCEI,False,False
+2022-08-19,-0.3659268,-1.05701,-5.678376,HSCEI,False,False
+2022-08-22,-0.6936211,-1.935691,-4.330061,HSCEI,False,False
+2022-09-05,-0.3303669,-0.9777161,-5.365539,HSCEI,False,False
+2022-09-06,-0.649495,-1.818233,-5.647209,HSCEI,False,False
+2022-10-28,-1.797977,3.591586,18.73382,HSCEI,True,False
+2022-10-31,5.48824,8.433019,18.90875,HSCEI,False,False
+2023-05-12,1.748772,1.888187,-1.168591,HSCEI,True,False
+2023-06-09,-0.05523557,0.4396541,-5.373538,HSCEI,False,False
+2023-06-12,0.4951632,-0.1349919,-4.400913,HSCEI,False,False
+2023-06-13,-0.6270502,2.331717,-3.630844,HSCEI,False,False
+2023-06-14,2.977438,3.895669,-0.4999382,HSCEI,False,False
+2023-07-21,-2.24458,2.949019,-4.17816,HSCEI,True,False
+2023-07-24,5.31285,4.435638,-3.833336,HSCEI,False,False
+2023-08-15,-1.470516,-1.164692,-1.434546,HSCEI,False,False
+2023-08-16,0.3103882,-2.006575,0.585538,HSCEI,False,False
+2023-08-18,-1.892798,-0.8036517,1.442326,HSCEI,False,False
+2023-08-21,1.110159,1.436496,2.50537,HSCEI,False,False
+2023-08-23,2.463193,0.9484626,2.375894,HSCEI,False,False
+2023-08-24,-1.478317,-0.346684,-2.196894,HSCEI,False,False
+2023-12-21,-2.329573,-0.2884381,,HSCEI,True,False
+2023-12-22,2.089819,5.024235,,HSCEI,False,False
+2024-01-05,-2.250055,-2.804009,-6.919763,HSCEI,False,False
+2024-01-08,-0.5667046,-1.087243,-4.806944,HSCEI,False,False
+2024-01-09,-0.5235054,0.8205906,0.4402072,HSCEI,False,False
+2024-01-19,-2.443616,0.2670041,7.645239,HSCEI,False,False
+2024-01-22,2.778516,7.019254,12.81159,HSCEI,False,False
+2024-01-30,-1.541694,-0.9836303,7.629982,HSCEI,False,False
+2024-01-31,0.5668024,0.480362,10.29641,HSCEI,False,False
+2024-02-01,-0.08595316,-0.1171655,9.368277,HSCEI,False,False
+2024-02-02,-0.03123921,4.8814,6.586327,HSCEI,False,False
+2024-02-05,4.914174,3.91328,8.732584,HSCEI,False,False
+2024-02-22,0.115311,-0.6095397,2.549467,HSCEI,False,False
+2024-02-23,-0.7240158,0.7250491,-0.128882,HSCEI,False,False
+2024-02-26,1.459633,-0.60978,0.5467075,HSCEI,False,False
+2024-02-27,-2.039642,-2.22184,0.3189313,HSCEI,False,False
+2024-02-28,-0.185992,0.7098561,0.6973754,HSCEI,False,False
+2024-02-29,0.8975174,0.6155501,2.340841,HSCEI,False,False
+2024-03-06,-1.04249,-0.2864461,3.45498,HSCEI,False,False
+2024-04-23,2.445162,2.783553,12.54756,HSCEI,True,False
+2024-07-29,-1.543774,0.4374613,3.257427,HSCEI,True,False
+2024-07-30,2.012301,1.665527,5.339677,HSCEI,False,False
+2024-08-01,-1.832772,-3.446368,2.640805,HSCEI,False,False
+2024-08-02,-1.643723,-2.045913,5.963163,HSCEI,False,False
+2024-08-05,-0.4089118,0.9619406,5.700021,HSCEI,False,False
+2024-08-07,0.1398964,1.427233,3.384532,HSCEI,False,False
+2024-09-04,-0.4636458,-2.136783,35.81475,HSCEI,False,False
+2024-09-05,-1.68093,-1.297186,22.57179,HSCEI,False,False
+2024-09-09,0.3903055,-0.3391747,22.70032,HSCEI,False,False
+2024-09-10,-0.726644,-0.1461925,26.45719,HSCEI,False,False
+2024-09-11,0.5847002,1.487162,26.70082,HSCEI,False,False
+2024-09-12,0.8972159,1.20698,20.94381,HSCEI,False,False
+2024-09-13,0.3070094,1.721311,19.7061,HSCEI,False,False
+2024-09-20,0.1187821,5.217742,15.3804,HSCEI,False,False
+2024-09-23,5.092911,5.89318,17.04705,HSCEI,False,False
+2024-12-04,-1.000284,0.7275908,,HSCEI,True,False
+2024-12-09,-0.7405544,-1.511955,,HSCEI,False,False
+2024-12-10,-0.7771562,0.7382803,,HSCEI,False,False
+2024-12-11,1.527306,-0.8661436,,HSCEI,False,False
+2024-12-13,-0.7500067,-1.129185,,HSCEI,False,False
+2024-12-16,-0.3820438,0.6743613,,HSCEI,False,False
+2024-12-20,0.9794428,2.24024,,HSCEI,False,False
+2024-12-23,1.248568,1.268529,,HSCEI,False,False
+2024-12-27,-0.3405703,-0.2117586,,HSCEI,False,False
+2024-12-30,0.1292519,,,HSCEI,False,False
+2024-12-31,,,,HSCEI,False,False
+2025-01-02,0.9691721,0.6335173,7.800087,HSCEI,False,False
+2025-01-06,-1.202022,-2.029717,7.776213,HSCEI,False,False
+2025-02-06,1.218667,3.334828,16.22475,HSCEI,False,False
+2025-02-07,2.090683,0.7534669,14.51632,HSCEI,False,False
+2025-02-13,4.108281,4.011682,7.972135,HSCEI,False,False
+2026-12-28,,,,HSCEI,True,False
+2018-11-16,0.1840695,0.3461777,-0.2875182,USDCNH,True,False
+2018-11-19,0.1618104,-0.1075852,-0.475913,USDCNH,False,True
+2018-12-04,0.1451205,0.4649988,,USDCNH,False,False
+2018-12-05,0.3194148,0.388371,,USDCNH,False,False
+2018-12-06,0.06873671,0.4882777,,USDCNH,False,False
+2018-12-07,0.4192528,0.313532,,USDCNH,False,False
+2018-12-10,-0.1052794,-0.656695,,USDCNH,False,False
+2018-12-11,-0.5519967,-0.423154,,USDCNH,False,False
+2018-12-12,0.1295578,0.464079,,USDCNH,False,False
+2018-12-27,0.1121544,-0.06560525,,USDCNH,False,False
+2018-12-28,-0.1775605,,,USDCNH,False,False
+2018-12-31,,,,USDCNH,False,False
+2019-01-02,0.04433481,-0.2004515,-2.435362,USDCNH,False,False
+2019-03-29,-0.05354553,0.03658945,0.236939,USDCNH,True,False
+2019-08-13,0.6027344,0.5382678,1.396301,USDCNH,True,False
+2019-08-14,-0.06408039,-0.1359582,0.7752026,USDCNH,False,False
+2019-08-15,-0.07192387,0.3560728,0.275921,USDCNH,False,False
+2020-01-23,0.02698826,0.8115238,1.673993,USDCNH,True,False
+2020-02-03,-0.3335947,-0.5575593,-0.7446005,USDCNH,False,False
+2020-02-07,-0.3195371,-0.5167682,-1.069358,USDCNH,False,False
+2020-02-10,-0.1978633,-0.1457488,-0.4542838,USDCNH,False,False
+2020-02-28,-0.230284,-0.430045,1.565272,USDCNH,False,False
+2020-03-04,0.2542067,0.1239258,2.877302,USDCNH,False,False
+2020-03-06,0.3001985,0.4650841,2.592151,USDCNH,False,True
+2020-03-09,0.1643921,0.2296887,2.218214,USDCNH,False,False
+2021-11-26,-0.1728935,-0.5046115,-0.3739253,USDCNH,True,False
+2021-11-29,-0.3322925,-0.1954293,-0.1688084,USDCNH,False,False
+2021-12-06,-0.1807099,-0.4658926,,USDCNH,False,False
+2021-12-27,-0.009097811,-0.0845469,,USDCNH,False,False
+2021-12-28,-0.07545595,0.01553043,,USDCNH,False,False
+2021-12-29,0.09105509,-0.08179259,,USDCNH,False,False
+2021-12-30,-0.1726904,,,USDCNH,False,False
+2022-01-18,-0.1292571,-0.1849225,-0.3317913,USDCNH,False,False
+2022-01-20,-0.08696118,-0.2260676,-0.2161426,USDCNH,False,False
+2022-01-21,-0.1392275,-0.1718663,-0.2630027,USDCNH,False,False
+2022-01-24,-0.03268433,0.02636852,-0.1094215,USDCNH,False,False
+2022-05-26,-0.6890276,-1.435228,-1.009756,USDCNH,True,False
+2022-08-03,-0.1130351,0.113331,2.196196,USDCNH,True,False
+2022-08-04,0.2266223,0.1540439,2.432117,USDCNH,False,False
+2022-08-15,-0.3443707,-0.3697547,1.510418,USDCNH,False,False
+2022-08-16,-0.02547167,0.1570998,2.793933,USDCNH,False,False
+2022-08-17,0.182618,0.6425503,2.701568,USDCNH,False,False
+2022-08-18,0.4590939,0.9374453,3.120457,USDCNH,False,False
+2022-08-19,0.4761654,0.3033469,2.398387,USDCNH,False,False
+2022-08-22,-0.1719995,0.141124,2.023215,USDCNH,False,False
+2022-09-05,0.4248651,0.1996146,2.294272,USDCNH,False,False
+2022-09-06,-0.2242976,-0.1743899,0.9918427,USDCNH,False,False
+2022-10-28,0.9073417,0.5425895,-1.059459,USDCNH,True,False
+2022-10-31,-0.3614724,0.1170833,-1.215539,USDCNH,False,False
+2023-05-12,-0.1811381,0.3754708,2.462073,USDCNH,True,False
+2023-06-09,0.1620884,0.4221577,1.240158,USDCNH,False,False
+2023-06-12,0.2596484,0.2905323,1.031327,USDCNH,False,False
+2023-06-13,0.03080393,-0.7483542,0.5515436,USDCNH,False,False
+2023-06-14,-0.7789182,-0.6735761,-0.1281941,USDCNH,False,False
+2023-07-21,-0.03102635,-0.7059537,1.684466,USDCNH,True,False
+2023-07-24,-0.6751368,-0.4848849,1.449227,USDCNH,False,False
+2023-08-15,0.170552,-0.2736479,-0.3181634,USDCNH,False,False
+2023-08-16,-0.4434436,-0.3716038,-0.8668483,USDCNH,False,False
+2023-08-18,-0.262297,-0.04720524,-0.3668326,USDCNH,False,False
+2023-08-21,0.2156574,-0.0359429,0.01673677,USDCNH,False,False
+2023-08-23,-0.08124369,0.1196698,0.2859997,USDCNH,False,False
+2023-08-24,0.2010768,0.1648171,0.4584661,USDCNH,False,False
+2023-12-21,0.2016377,-0.02324435,,USDCNH,True,False
+2023-12-22,-0.2244296,-0.05058749,,USDCNH,False,False
+2024-01-05,-0.06028047,0.2490756,0.6893184,USDCNH,False,False
+2024-01-08,0.3095426,0.309403,0.8103678,USDCNH,False,False
+2024-01-09,-0.0001391914,-0.1319535,0.2331457,USDCNH,False,False
+2024-01-19,-0.1218913,-0.5138037,0.1209195,USDCNH,False,False
+2024-01-22,-0.3923907,-0.4634186,0.2385202,USDCNH,False,False
+2024-01-30,-0.03046685,-0.003060597,0.3541945,USDCNH,False,False
+2024-01-31,0.02741461,0.4167855,0.3860311,USDCNH,False,False
+2024-02-01,0.3892642,0.449365,0.2863137,USDCNH,False,False
+2024-02-02,0.05986779,-0.2051026,-0.08592137,USDCNH,False,False
+2024-02-05,-0.2648119,-0.09764245,-0.1396079,USDCNH,False,False
+2024-02-22,0.04901689,0.131082,0.2807709,USDCNH,False,False
+2024-02-23,0.08202489,0.1175551,0.9766652,USDCNH,False,False
+2024-02-26,0.03550112,0.03674921,0.5843817,USDCNH,False,False
+2024-02-27,0.001247643,-0.07069979,0.4854719,USDCNH,False,False
+2024-02-28,-0.07194653,-0.0553115,0.5565806,USDCNH,False,False
+2024-02-29,0.01664701,0.02275092,0.7464799,USDCNH,False,False
+2024-03-06,-0.1438224,-0.1303694,0.5350694,USDCNH,False,False
+2024-04-23,0.166646,-0.07946673,-0.1917118,USDCNH,True,False
+2024-07-29,-0.3814757,-0.6151193,-2.044347,USDCNH,True,False
+2024-07-30,-0.2345383,0.09525098,-1.69602,USDCNH,False,False
+2024-08-01,-1.190745,-1.546562,-2.159174,USDCNH,False,False
+2024-08-02,-0.3601048,-0.07816229,-1.024903,USDCNH,False,False
+2024-08-05,0.2829615,0.4813147,-0.3034132,USDCNH,False,False
+2024-08-07,0.1656178,0.02788179,-0.8342232,USDCNH,False,False
+2024-09-04,-0.3357092,-0.2569834,-1.078824,USDCNH,False,False
+2024-09-05,0.07899095,0.4361429,-0.5188013,USDCNH,False,False
+2024-09-06,0.35687,0.5726552,0.02875256,USDCNH,False,False
+2024-09-09,0.2150178,0.1387574,-0.6794619,USDCNH,False,False
+2024-09-10,-0.07609678,-0.2395017,-0.8676154,USDCNH,False,False
+2024-09-11,-0.1635293,-0.4203236,-0.5133081,USDCNH,False,False
+2024-09-12,-0.2572149,-0.3093322,-0.5067036,USDCNH,False,False
+2024-09-13,-0.05225168,0.1604169,-0.416605,USDCNH,False,False
+2024-09-18,-0.3347645,-0.7459257,0.590595,USDCNH,False,False
+2024-09-20,0.2855877,-0.4462041,1.08583,USDCNH,False,False
+2024-09-23,-0.7297079,-0.406416,1.059372,USDCNH,False,False
+2024-12-04,-0.1943018,0.0791498,,USDCNH,True,False
+2024-12-09,-0.1351177,0.1689659,,USDCNH,False,False
+2024-12-10,0.304495,0.2559962,,USDCNH,False,False
+2024-12-11,-0.04835152,-0.002884607,,USDCNH,False,False
+2024-12-13,0.1800871,0.1089314,,USDCNH,False,False
+2024-12-16,-0.07102779,0.4245213,,USDCNH,False,False
+2024-12-20,0.2085576,0.1885382,,USDCNH,False,False
+2024-12-23,-0.01997767,-0.08497351,,USDCNH,False,False
+2024-12-27,0.2038379,0.504937,,USDCNH,False,False
+2024-12-30,0.3004867,,,USDCNH,False,False
+2024-12-31,,,,USDCNH,False,False
+2025-01-02,0.2381348,0.08010484,-0.6389315,USDCNH,False,False
+2025-01-06,-0.06969533,0.1020928,-0.4816056,USDCNH,False,False
+2025-02-06,0.2084094,0.3039017,-0.6160356,USDCNH,False,False
+2025-02-07,0.09529377,0.07475632,-0.824921,USDCNH,False,False
+2025-02-13,-0.1216006,-0.05447267,-0.299187,USDCNH,False,False
+2026-12-28,,,,USDCNH,True,False
+2018-11-16,0.01783888,-1.337372,,Copper,True,False
+2018-11-19,-1.354969,-0.3565694,,Copper,False,True
+2018-12-04,-0.2910728,0.3274449,,Copper,False,False
+2018-12-06,0.6203233,-0.8027759,,Copper,False,False
+2018-12-07,-1.414326,0.3082538,,Copper,False,False
+2018-12-10,1.747292,1.839257,,Copper,False,False
+2018-12-11,0.09038529,-0.126536,,Copper,False,False
+2018-12-12,-0.2167254,-0.28897,,Copper,False,False
+2018-12-27,0.4311108,-1.480787,,Copper,False,False
+2018-12-28,-1.903691,,,Copper,False,False
+2018-12-31,,,,Copper,False,False
+2019-01-02,-2.076194,1.009523,,Copper,False,False
+2019-03-29,-0.5279315,-1.08992,-1.396462,Copper,True,False
+2019-08-13,-1.447899,-1.333591,,Copper,True,False
+2019-08-14,0.1159877,0.1353174,,Copper,False,False
+2019-08-15,0.01930735,0.2896286,,Copper,False,False
+2020-01-23,-1.485699,-4.750556,,Copper,True,False
+2020-02-03,1.372856,2.626342,,Copper,False,False
+2020-02-07,-0.05862172,1.152794,,Copper,False,False
+2020-02-10,1.212127,1.896386,,Copper,False,False
+2020-02-28,2.160254,1.315788,-13.70778,Copper,False,False
+2020-03-04,-0.4049346,-0.7713066,-15.46471,Copper,False,False
+2020-03-06,-1.904393,-1.515742,-14.10804,Copper,False,True
+2020-03-09,0.3961961,-0.4754297,-11.45008,Copper,False,False
+2021-11-26,1.296275,-0.0817467,4.285888,Copper,True,False
+2021-11-29,-1.360388,-2.063637,1.91377,Copper,False,False
+2021-12-06,0.02305574,1.245098,,Copper,False,False
+2021-12-27,-1.00784,-1.410979,,Copper,False,False
+2021-12-28,-0.4072427,-0.8031685,,Copper,False,False
+2021-12-29,-0.3975448,1.203998,,Copper,False,False
+2021-12-30,1.607935,,,Copper,False,False
+2022-01-18,1.976695,4.58181,3.553472,Copper,False,False
+2022-01-20,-1.398451,-3.791108,-1.125311,Copper,False,False
+2022-01-21,-2.426591,-1.540166,0.155124,Copper,False,False
+2022-01-24,0.9084707,2.305247,,Copper,False,False
+2022-05-26,1.151581,,,Copper,True,False
+2022-08-03,0.3891043,2.406684,1.412308,Copper,True,False
+2022-08-04,2.00976,3.000289,-1.966697,Copper,False,False
+2022-08-15,0.2066667,-0.854227,,Copper,False,False
+2022-08-16,-1.058706,0.274996,,Copper,False,False
+2022-08-17,1.347973,2.37632,,Copper,False,False
+2022-08-18,1.01467,0.6581634,,Copper,False,False
+2022-08-19,-0.3529255,0.5701075,,Copper,False,False
+2022-08-22,0.9263021,-0.2724422,,Copper,False,False
+2022-09-05,,,,Copper,False,False
+2022-09-06,-0.8936332,1.93139,1.412505,Copper,False,False
+2022-10-28,-1.514715,1.255047,,Copper,True,False
+2022-10-31,2.812361,2.695181,,Copper,False,False
+2023-05-12,0.5650453,-1.668237,,Copper,True,False
+2023-06-09,-1.016101,1.042491,,Copper,False,False
+2023-06-12,2.079725,3.079589,,Copper,False,False
+2023-06-13,0.9794934,1.776155,,Copper,False,False
+2023-06-14,0.7889336,0.4785331,,Copper,False,False
+2023-07-21,0.9860674,2.603207,-2.734686,Copper,True,False
+2023-07-24,1.60135,1.301913,-3.345924,Copper,False,False
+2023-08-15,-0.2731119,0.6554671,,Copper,False,False
+2023-08-16,0.931122,1.300832,,Copper,False,False
+2023-08-18,0.3514467,1.39227,,Copper,False,False
+2023-08-21,1.037179,2.46498,,Copper,False,False
+2023-08-23,-0.946497,-1.143682,,Copper,False,False
+2023-08-24,-0.1990692,-0.3583272,,Copper,False,False
+2023-12-21,-0.3326087,-0.3326087,,Copper,True,False
+2023-12-22,0,1.232194,,Copper,False,False
+2024-01-05,0.1317664,-1.212281,,Copper,False,False
+2024-01-08,-1.342279,-0.4869085,,Copper,False,False
+2024-01-09,0.8670078,0.7469622,,Copper,False,False
+2024-01-19,-0.607341,0.09242104,1.346716,Copper,False,False
+2024-01-22,0.7040379,3.148246,,Copper,False,False
+2024-01-30,-0.1023982,-1.382315,,Copper,False,False
+2024-01-31,-1.281229,-2.075589,,Copper,False,False
+2024-02-01,-0.8046697,-2.089549,,Copper,False,False
+2024-02-02,-1.295303,-1.020543,,Copper,False,False
+2024-02-05,0.2783657,-0.9146374,,Copper,False,False
+2024-02-22,-0.3976926,-1.885828,3.822968,Copper,False,False
+2024-02-23,-1.494077,-1.313753,2.936633,Copper,False,False
+2024-02-26,0.1830598,0.09153304,4.785567,Copper,False,False
+2024-02-27,-0.09135956,0.09135956,4.306968,Copper,False,False
+2024-02-28,0.1828862,0.7184824,4.310907,Copper,False,False
+2024-02-29,0.5346184,0.4563808,4.407352,Copper,False,False
+2024-03-06,1.265987,0.3746261,9.714505,Copper,False,False
+2024-04-23,-0.5233263,1.781537,13.99621,Copper,True,False
+2024-07-29,0.02462837,2.412606,3.680462,Copper,True,False
+2024-07-30,2.38739,0.08614286,4.12257,Copper,False,False
+2024-08-01,0.4303436,-2.028777,1.991881,Copper,False,False
+2024-08-02,-2.448583,-1.775226,1.49363,Copper,False,False
+2024-08-05,0.6902589,-1.167168,,Copper,False,False
+2024-08-07,0.1904745,1.079366,,Copper,False,False
+2024-09-04,1.442968,-0.1243846,14.34259,Copper,False,False
+2024-09-05,-1.545058,0.1716731,10.41079,Copper,False,False
+2024-09-06,1.743671,0.6476528,12.65413,Copper,False,False
+2024-09-09,-1.077235,-0.0367157,10.63778,Copper,False,False
+2024-09-10,1.05185,2.289314,9.194407,Copper,False,False
+2024-09-11,1.224583,2.253245,6.661764,Copper,False,False
+2024-09-12,1.016218,1.935638,6.097274,Copper,False,False
+2024-09-13,0.9101707,0.9221516,6.622748,Copper,False,False
+2024-09-18,1.132606,1.026426,2.206233,Copper,False,False
+2024-09-20,0.1751763,3.456738,1.506489,Copper,False,False
+2024-09-23,3.275823,3.240847,0.7927237,Copper,False,False
+2024-12-04,-0.1689997,-0.08449987,,Copper,True,False
+2024-12-09,0,-0.2249213,,Copper,False,False
+2024-12-10,-0.2249213,-0.6747864,,Copper,False,False
+2024-12-11,-0.4508793,-1.542479,,Copper,False,False
+2024-12-13,-0.1325697,-1.385885,,Copper,False,False
+2024-12-16,-1.254979,-1.049836,,Copper,False,False
+2024-12-20,-0.4454374,0.2103464,,Copper,False,False
+2024-12-23,0.658718,1.218003,,Copper,False,False
+2024-12-27,-0.4184664,-1.883075,,Copper,False,False
+2024-12-30,-1.470764,,,Copper,False,False
+2024-12-31,,,,Copper,False,False
+2025-01-02,1.278679,3.472477,,Copper,False,False
+2025-01-06,0.8117324,2.435186,,Copper,False,False
+2025-02-06,2.87415,5.546205,,Copper,False,False
+2025-02-07,2.597402,0.2837501,,Copper,False,False
+2025-02-13,-2.358989,,,Copper,False,False
+2026-12-28,,,,Copper,True,False

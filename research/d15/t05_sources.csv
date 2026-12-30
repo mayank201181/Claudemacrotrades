@@ -1,0 +1,9 @@
+id,url,utc,sha256,file
+tv_current,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/36ae8785135229c551a781135fc1da0bcac40b61/data.json,2026-12-29T00:34:41.362102+00:00,14c5566cedabf64da10b08e9a8cbaf86d84a3f9fa06864cba8e67a6b6d4a3323,
+fred1,https://raw.githubusercontent.com/cool1990/Invest_Dashboard_V2/32d0e0db3b511672cabc7ddece2dcd9a0d798600/data/raw/fred/GDPNOW.csv,2026-12-29T00:36:21.794029+00:00,c0039ecbe9c13300f61b5d25d343f06f705ff8981ae998f4627bf334704196f8,
+dxy5,https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=5m&period1=1793404800&period2=1798502400,2026-12-29T00:35:37.127040+00:00,901fee0c7f811be211d0b34fcd8ab9b0379c0ec59b114ad347847c6a3cca7bfd,
+dxyhour,https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?interval=1h&period1=1735689600&period2=1798502400,2026-12-29T00:35:37.255025+00:00,afa5d1eab72f1d5d98d06f43296bfd906b2b632d244f14fd185365dff38d62a3,
+ust10hour,https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX?interval=1h&period1=1735689600&period2=1798502400,2026-12-29T00:35:37.178894+00:00,762063a3ea82c04841ae5151b5bf3311afd6b15d0bd07c6633b4c9a1105b404a,
+Atlanta Fed,https://github.com/mayank201181/Claudemacrotrades/blob/7347b50e9ea982b251341c058608c93cbc1b2d0a/us_surveys/gdpnow_history.xlsx,2026-12-26 via codex-inputs,bd3609b7b25829084779ea5f12cee5b62fd38c9c666d29769af4cbfbc56c1e0b,
+TradingView preliminary,https://github.com/mayank201181/Claudemacrotrades/blob/7347b50e9ea982b251341c058608c93cbc1b2d0a/us_surveys/us_calendar_tradingview_20261226.csv,2026-12-26 via codex-inputs,249c1efb56c8977facff466f8400d220a6915cca166df4f42aa0b90d3104d6a8,
+ForexFactory,https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv,2026-12-29T00:18:45.647639+00:00,bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5,ff.csv

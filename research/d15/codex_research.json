@@ -1,0 +1,205 @@
+[
+  {
+    "topic": 1,
+    "headline": "After USDJPY fell from just before 08:30 to 09:30 New York on a payroll miss of at least 50k, it rose from 09:30 to 17:00 in 26/43 cases. Only 9/43 recovered the initial loss by that close.",
+    "n": 43,
+    "base_rate": "After first-hour declines on all payrolls, 49/107 rose from 09:30 to 17:00 and 21/107 recovered fully. Ordinary releases below 50k absolute surprise gave 17/48 and 9/48.",
+    "caveat": "January 2007 to December 2026. Archive forecasts lack a verified panel median. A same-day rebound need not persist. The 28 December state can change before 8 January.",
+    "assets": [
+      "USDJPY",
+      "EURUSD",
+      "Gold",
+      "2y Treasury futures",
+      "10y Treasury futures"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The 09:30 to 17:00 bounce looked distinctive. From 17:00 to the next close USDJPY rose in 24/43 cases versus 28/48 ordinary and 59/107 all first-hour falls."
+  },
+  {
+    "topic": 2,
+    "headline": "USDJPY traded at least 4% below the last Tokyo close in two of 24 New Year shutdowns, January 2008 and 2019.",
+    "n": 24,
+    "base_rate": "10/735 matching ordinary windows from 17:00 to 09:00 JST. Median absolute excursion 1.14% over closures vs 1.11% matched.",
+    "caveat": "THIN. Both extremes came after 31 Dec. Overlapping controls, no Tokyo minutes before 1999, three incomplete later turns.",
+    "assets": [
+      "USDJPY"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The 2019 flash move stood out, but the usual maximum absolute excursion exceeded comparable dates by only 0.03 percentage points."
+  },
+  {
+    "topic": 3,
+    "headline": "VIX rose in 29 of 36 final three-session runs to year-end. The 28 Dec MOVE jump came one close after the VIX low.",
+    "n": 36,
+    "base_rate": "4,190/8,859 (47.3%) positive over comparable three-session VIX windows",
+    "caveat": "No prior combined episode matched this exact turn. The 28 Dec Yahoo MOVE quote lacks independent ICE confirmation.",
+    "assets": [
+      "VIX",
+      "MOVE",
+      "S&P 500",
+      "USDJPY",
+      "US HY OAS",
+      "Nikkei 225",
+      "KOSPI",
+      "DXY",
+      "US 2y",
+      "US 10y"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "C32 had 13/15 quiet S&P periods. At a 63-session VIX low, MOVE up at least 5% in one or five sessions gave 11/20 or 29/45 quiet next weeks, versus 93/138 for the VIX low alone and 4,392/8,785 overall."
+  },
+  {
+    "topic": 4,
+    "headline": "The Fed hiked at 8 of 9 meetings with >15 through 25 bp priced before the cluster’s last activity release. Measuring before the first release gives 3 of 5.",
+    "n": 9,
+    "base_rate": "More than 15 through 25 bp priced before ordinary activity days led to 9 hikes in 12 decisions. All activity days in that band gave 12/20. All observable clusters before the first release gave 9/57.",
+    "caveat": "THIN. January 2007 to December 2026. Only 125 of 622 clusters have a prior futures estimate. A month-end fixing distorts June 2016 and two 2008 holds drop out at the later cutoff. Dallas and inventory surveys unverified.",
+    "assets": [
+      "US fed funds futures",
+      "US 2y yield",
+      "DXY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The apparent dollar resilience was ordinary for that pricing. DXY rose from prior close to release close in 9/12 episodes versus 20/27 ordinary days. From just before the last release it rose only 4/7 times versus 22/41 all observable clusters."
+  },
+  {
+    "topic": 5,
+    "headline": "GDPNow fell on the first update after 26/30 advance goods misses of at least one historical standard deviation. Only 6/30 lost a full point.",
+    "n": 30,
+    "base_rate": "72/108 lower and 7/108 down at least 1 pp across matched releases with a surprise history",
+    "caveat": "Concurrent data and uncertain survey provenance. Last verified Q4 estimate +0.78% on 23 Dec, before the 28 Dec release.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "GDPNow"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "A one-point model cut did little to separate first GDP misses, 13/22 affected quarters against 26/48 overall."
+  },
+  {
+    "topic": 6,
+    "headline": "After finance ministers predicted a recovery near decade lows, MXN and TRY both strengthened from the prior fix through +1. Only TRY held the gain through +2.",
+    "n": 2,
+    "base_rate": "Through +1 MXN rose on 79/162 comparable dates and TRY on 284/1,388. Through +2 the counts were 72/162 and 234/1,381.",
+    "caveat": "THIN. Mexico 22 Jan 2016 and Turkey 14 Aug 2018. The two +1 gains have about a 10% independent-draw probability. The Indonesian speaker and Turkish sales are unverified.",
+    "assets": [
+      "USDMXN",
+      "USDTRY",
+      "USDIDR",
+      "USDMYR"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": ""
+  },
+  {
+    "topic": 7,
+    "headline": "After a year with at least 15 fresh one-year USD highs and a finish within 1% of the peak, USD was higher by January session 20 in 15/19, including 8/8 against TRY.",
+    "n": 19,
+    "base_rate": "209/311 same-state other month-ends. Excluding TRY, January 7/11 versus 134/228 elsewhere.",
+    "caveat": "THIN in TRY. At the 75/83 other-month frequency, eight straight has a 44% chance assuming independence. Twenty sessions must fit within January. Early fixes and VND are incomplete. December 2026 is provisional.",
+    "assets": [
+      "USDPHP",
+      "USDIDR",
+      "USDINR",
+      "USDKRW",
+      "USDTWD",
+      "USDMYR",
+      "USDTHB",
+      "USDVND",
+      "USDBRL",
+      "USDMXN",
+      "USDTRY"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The pooled January median was +1.07% vs +0.60% elsewhere. Removing TRY left +0.15% vs +0.25%."
+  },
+  {
+    "topic": 8,
+    "headline": "China 10y yield fell through +2 on only 2/15 initial issuer dates after a five-session US 2y rise. Including repeat reports and comparators gave 25/50.",
+    "n": 15,
+    "base_rate": "821/1,490 lower, prior close to +2 on rising-US-2y dates",
+    "caveat": "Issuer coverage thin after June 2021. Huafa is a repeat. Its match to the Nikkei report is unconfirmed.",
+    "assets": [
+      "China 10y",
+      "China 30y",
+      "AAA",
+      "AA",
+      "FR007",
+      "USDCNH",
+      "HSCEI",
+      "copper"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The 30y closing low looked exceptional. Two sessions after any 17-month low, the 30y yield was lower in 62/115 cases versus 1,137/2,124 ordinarily."
+  },
+  {
+    "topic": 9,
+    "headline": "SGS two-year direction over 20 sessions to the prior close matched 17 of 19 MAS changes. After a rise, 12 of 23 statements held, 10 tightened and one eased.",
+    "n": 41,
+    "base_rate": "11 tightenings, 22 holds, eight easings since April 2011. US two-year sign alone matched 14/19 changes. A ±5 bp hold band for SGS matched 22/41, tying always hold.",
+    "caveat": "All four 2022 decisions tightened. Only two changes occurred when SGS and US signs opposed. Singapore closed 28 December at 2.08%. MAS calendar gives 29 January as the latest date. No January survey tally verified.",
+    "assets": [
+      "SGS 2y",
+      "SGS minus UST 2y",
+      "USDSGD",
+      "SGD basket proxy"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "An outright yield rise did not make tightening the most common outcome. Removing 2022 leaves six tightenings in 19 rises versus seven in 37 statements."
+  },
+  {
+    "topic": 10,
+    "headline": "EURUSD fell in 9/9 complete Spain-first holiday windows from release-day NY close to the second following close, after four beats and five misses.",
+    "n": 9,
+    "base_rate": "19/32 all Spain-first releases and 14/18 unconditional 30 December or prior-weekday windows. Through the last December close, 5/7 falls in nonempty legs versus 10/14 calendar controls, then 8/9 versus 13/18.",
+    "caveat": "THIN. About 10% for nine straight at the calendar frequency under independence. Missing 2 January 2017. French flash series from 2016. German import prices may precede the 30 December release.",
+    "assets": [
+      "EURUSD",
+      "Schatz futures",
+      "Bund futures"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The holiday pattern fits a calendar effect. By the Spain-first holiday release close EURUSD had fallen in only 5/10. A large CPI beat saw the euro rise in 11/21 solo first hours versus 15/26 ordinary."
+  },
+  {
+    "topic": 11,
+    "headline": "S&P direction through the fifth US session matched the remaining year in 30/51 Januaries.",
+    "n": 51,
+    "base_rate": "37/51 always up, 314/561 using the same rule in other months to December",
+    "caveat": "1975–2025 complete years. Other months have shorter remaining horizons. Drift is measured in hindsight.",
+    "assets": [
+      "S&P 500",
+      "Nikkei 225",
+      "KOSPI",
+      "HSCEI",
+      "DXY",
+      "USDJPY",
+      "US 10y yield",
+      "Brent",
+      "Gold"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "A positive start continued in 24/32 years, close to 37/51 up overall. A negative start continued in just 6/19 vs 14/51 down overall. None of nine opening five-day rules beat drift."
+  },
+  {
+    "topic": 12,
+    "headline": "THIN. Following US list relief, seven of eight announcement baskets rose from the prior close to the first local close. Six beat their domestic indexes.",
+    "n": 8,
+    "base_rate": "Raw advances 5,070/10,711 basket days. Above local indexes 4,991/10,711.",
+    "caveat": "Eight of 14 issuers shared two dates. The chance of six or more outperforming is roughly 10% under independent draws. Commerce coverage is incomplete. The 28 Dec CXMT report came after the cash close.",
+    "assets": [
+      "688825.SS",
+      "000660.KS",
+      "005930.KS",
+      "2408.TW",
+      "2344.TW",
+      "MU",
+      "HSTECH",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "Thirteen of 14 listed issuers rose on day zero. All five names on 9 June 2026 rose, yet their equal-weight gain trailed their markets by 0.37 percentage points."
+  }
+]

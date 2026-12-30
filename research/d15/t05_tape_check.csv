@@ -1,0 +1,36 @@
+series,date,clock,last,source
+dxyhour,2026-12-22,23:00,106.31,Yahoo last bar by NY date
+dxyhour,2026-12-23,23:00,106.262,Yahoo last bar by NY date
+dxyhour,2026-12-24,13:00,106.064,Yahoo last bar by NY date
+dxyhour,2026-12-25,,,Yahoo last bar by NY date
+dxyhour,2026-12-26,,,Yahoo last bar by NY date
+dxyhour,2026-12-27,23:00,106.274,Yahoo last bar by NY date
+dxyhour,2026-12-28,18:00,106.422,Yahoo last bar by NY date
+dxy5,2026-12-22,23:55,106.31,Yahoo last bar by NY date
+dxy5,2026-12-23,23:55,106.262,Yahoo last bar by NY date
+dxy5,2026-12-24,13:00,106.049,Yahoo last bar by NY date
+dxy5,2026-12-25,,,Yahoo last bar by NY date
+dxy5,2026-12-26,,,Yahoo last bar by NY date
+dxy5,2026-12-27,23:55,106.274,Yahoo last bar by NY date
+dxy5,2026-12-28,18:00,106.422,Yahoo last bar by NY date
+ust10hour,2026-12-22,14:20,5.011,Yahoo last bar by NY date
+ust10hour,2026-12-23,14:20,5.028,Yahoo last bar by NY date
+ust10hour,2026-12-24,14:00,5.028,Yahoo last bar by NY date
+ust10hour,2026-12-25,,,Yahoo last bar by NY date
+ust10hour,2026-12-26,,,Yahoo last bar by NY date
+ust10hour,2026-12-27,,,Yahoo last bar by NY date
+ust10hour,2026-12-28,14:20,5.036,Yahoo last bar by NY date
+TU,2026-12-22,15:00,101.7617,Yahoo M5
+TU,2026-12-23,15:00,101.7266,Yahoo M5
+TU,2026-12-24,daily,101.8906,Yahoo D
+TU,2026-12-25,,,
+TU,2026-12-26,,,
+TU,2026-12-27,,,
+TU,2026-12-28,15:00,101.75,Yahoo M5
+TY,2026-12-22,15:00,105.9844,Yahoo M5
+TY,2026-12-23,15:00,105.9062,Yahoo M5
+TY,2026-12-24,daily,105.8906,Yahoo D
+TY,2026-12-25,,,
+TY,2026-12-26,,,
+TY,2026-12-27,,,
+TY,2026-12-28,15:00,105.875,Yahoo M5

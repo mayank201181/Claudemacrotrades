@@ -1,0 +1,10 @@
+source,sha256
+https://www.mof.go.jp/english/policy/international_policy/reference/feio/foreign_exchange_intervention_operations.csv,5d3483e2ebcb339c6a3c5a1c0ff9205fcd2c12d6b96d25feef5dc3a5e8f7748f
+https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20261030e.html,ca6778fb7fdd724ee35dd614d3be4c6101da27221c10506f1f9d0ac8ecfd330c
+https://www.mof.go.jp/english/policy/international_policy/reference/feio/monthly/20261130e.html,f7c5582550515ddd8e1f31803f03798970f6c2df9660b89c3aed5cb97151773c
+https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv,166877f5c89305d085ebe8c013376e86904088c85938d2165d8544e84308a965
+https://codeload.github.com/bunqii/OANDA_USDJPY_USDJPY/zip/4b79b8f4e6b74e295e4ba61a9d6f5c9cc0900cf5,1d6cb33c4cd91c2dbc14385e5267084dda7f8d2087de84d9938839a8d304f2e1
+https://query1.finance.yahoo.com/v8/finance/chart/JPY=X?period1=1793491200&period2=1798502400&interval=1h,5357b71d34b88f297580a7159220f586b2695d0f56145150faed673f1918b9d8
+https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm,a50549ed805b1663ffed194fb7daadd1018542038a8c2fe37bbd91d80b6e1220
+https://www.rba.gov.au/publications/smp/2019/feb/box-b-the-recent-japanese-yen-flash-event.html,f4a4f196b74dda60895f56e50b28c2109466de4430d86f9d31f615c2460e16ce
+git:7347b50e9ea982b251341c058608c93cbc1b2d0a:jp/mof_jgb_yields.csv,85710e5037db557a8e1a81455f477c0e07738e3b041c7dda6d7c8248eda15908

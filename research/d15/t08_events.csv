@@ -1,0 +1,131 @@
+id,date,issuer,owner,kind,clock,ref,register,core,first,asia_day
+CN001,2015-04-21,保定天威集团有限公司,central,default register,unknown,1182127.IB,True,True,True,2015-04-21
+CN002,2015-07-31,吉林粮食集团收储经销有限公司,local,default register,unknown,125359.SH,True,True,True,2015-07-31
+CN003,2015-09-15,中国第二重型机械集团有限公司,central,default register,unknown,1282369.IB,True,True,True,2015-09-15
+CN004,2015-10-14,国机重型装备集团股份有限公司,central,default register,unknown,088047.IB,True,True,True,2015-10-14
+CN005,2015-10-19,中国中钢股份有限公司,central,default register,unknown,1080129.IB,True,True,True,2015-10-19
+CN006,2015-12-30,保定天威集团有限公司,central,default register,unknown,031290117.IB,True,True,False,2015-12-30
+CN007,2016-02-24,保定天威集团有限公司,central,default register,unknown,1182040.IB,True,True,False,2016-02-24
+CN008,2016-02-29,上海云峰(集团)有限公司,local,default register,unknown,031490575.IB 031564052.IB 031564128.IB 031565001.IB 031490678.IB 031490430.IB,True,True,True,2016-02-29
+CN009,2016-03-09,广西有色金属集团有限公司,local,default register,unknown,031390044.IB,True,True,True,2016-03-09
+CN010,2016-03-28,东北特殊钢集团股份有限公司,local,default register,unknown,041556006.IB,True,True,True,2016-03-28
+CN011,2016-03-28,保定天威集团有限公司,central,default register,unknown,031390104.IB,True,True,False,2016-03-28
+CN012,2016-04-05,东北特殊钢集团股份有限公司,local,default register,unknown,011598155.IB,True,True,False,2016-04-05
+CN013,2016-04-06,中煤集团山西华昱能源有限公司,central,default register,unknown,041564019.IB,True,True,True,2016-04-06
+CN014,2016-04-12,东北特殊钢集团股份有限公司,local,default register,unknown,1382158.IB,True,True,False,2016-04-12
+CN015,2016-04-21,保定天威集团有限公司,central,default register,unknown,1182127.IB,True,True,False,2016-04-21
+CN016,2016-04-22,广西有色金属集团有限公司,local,default register,unknown,031390139.IB,True,True,False,2016-04-22
+CN017,2016-05-05,东北特殊钢集团股份有限公司,local,default register,unknown,041556016.IB,True,True,False,2016-05-05
+CN018,2016-06-06,东北特殊钢集团股份有限公司,local,default register,unknown,031490458.IB,True,True,False,2016-06-06
+CN019,2016-06-15,四川省煤炭产业集团有限责任公司,local,default register,unknown,041576001.IB,True,True,True,2016-06-15
+CN020,2016-07-11,东北特殊钢集团股份有限公司,local,default register,unknown,031390225.IB,True,True,False,2016-07-11
+CN021,2016-07-18,东北特殊钢集团股份有限公司,local,default register,unknown,031572013.IB,True,True,False,2016-07-18
+CN022,2016-08-01,上海云峰(集团)有限公司,local,default register,unknown,031565005.IB,True,True,False,2016-08-01
+CN023,2016-09-06,东北特殊钢集团股份有限公司,local,default register,unknown,031390290.IB,True,True,False,2016-09-06
+CN024,2016-09-26,东北特殊钢集团股份有限公司,local,default register,unknown,041556036.IB,True,True,False,2016-09-26
+CN025,2016-11-17,河北省物流产业集团有限公司,local,default register,unknown,041562060.IB,True,True,True,2016-11-17
+CN026,2016-12-26,四川省煤炭产业集团有限责任公司,local,default register,unknown,031390443.IB,True,True,False,2016-12-26
+CN027,2017-01-16,东北特殊钢集团股份有限公司,local,default register,unknown,1382014.IB,True,True,False,2017-01-16
+CN028,2017-04-12,东北特殊钢集团股份有限公司,local,default register,unknown,1382158.IB,True,True,False,2017-04-12
+CN029,2017-05-15,四川省煤炭产业集团有限责任公司,local,default register,unknown,1282153.IB,True,True,False,2017-05-15
+CN030,2017-05-19,四川省煤炭产业集团有限责任公司,local,default register,unknown,031490367.IB,True,True,False,2017-05-19
+CN031,2017-07-17,东北特殊钢集团股份有限公司,local,default register,unknown,031572013.IB,True,True,False,2017-07-17
+CN032,2017-09-12,新密市财源投资集团有限公司,local,default register,unknown,124978.SH 1480479.IB,True,True,True,2017-09-12
+CN033,2017-09-28,四川省煤炭产业集团有限责任公司,local,default register,unknown,031490870.IB,True,True,False,2017-09-28
+CN034,2017-09-29,陕西通海绒业股份有限公司,local,default register,unknown,72002204.XEE,True,True,True,2017-09-29
+CN035,2018-01-09,四川省煤炭产业集团有限责任公司,local,default register,unknown,031560001.IB,True,True,False,2018-01-09
+CN036,2018-05-17,新疆金特钢铁股份有限公司,central,default register,unknown,124287.SH 1380202.IB,True,True,True,2018-05-17
+CN037,2018-05-21,四川省煤炭产业集团有限责任公司,local,default register,unknown,1282153.IB,True,True,False,2018-05-21
+CN038,2018-08-13,中城投集团第六工程局有限公司,central,default register,unknown,125877.SH,True,True,True,2018-08-13
+CN039,2018-08-13,新疆生产建设兵团第六师国有资产经营有限责任公司,local,default register,unknown,011758127.IB,True,True,True,2018-08-13
+CN040,2018-08-24,海口美兰国际机场有限责任公司,local,default register,unknown,011752084.IB,True,True,True,2018-08-24
+CN041,2018-09-25,四川省煤炭产业集团有限责任公司,local,default register,unknown,031572019.IB,True,True,False,2018-09-25
+CN042,2018-09-30,中国华阳经贸集团有限公司,central,default register,unknown,101556037.IB,True,True,True,2018-09-30
+CN043,2018-10-08,中国华阳经贸集团有限公司,central,default register,unknown,041800194.IB 041800014.IB,True,True,False,2018-10-08
+CN044,2018-10-11,中国华阳经贸集团有限公司,central,default register,unknown,011800798.IB 011800490.IB,True,True,False,2018-10-11
+CN045,2018-10-15,四川省煤炭产业集团有限责任公司,local,default register,unknown,1080120.IB,True,True,False,2018-10-15
+CN046,2018-10-30,中国华阳经贸集团有限公司,central,default register,unknown,011800168.IB,True,True,False,2018-10-30
+CN047,2018-11-06,中国华阳经贸集团有限公司,central,additional flag,unknown,145212.SH,False,False,False,2018-11-06
+CN048,2018-11-13,中国华阳经贸集团有限公司,central,default register,unknown,041800014.IB 041800194.IB,True,True,False,2018-11-13
+CN049,2018-11-19,中科建设开发总公司,local,default register,unknown,031667025.IB,True,True,True,2018-11-19
+CN050,2018-12-16,中国华阳经贸集团有限公司,central,default register,unknown,011800490.IB,True,True,False,2018-12-16
+CN051,2019-01-14,中国华阳经贸集团有限公司,central,default register,unknown,041800014.IB,True,True,False,2019-01-14
+CN052,2019-01-21,中国华阳经贸集团有限公司,central,default register,unknown,011800798.IB,True,True,False,2019-01-21
+CN053,2019-02-12,北京东方园林环境股份有限公司,local,default register,unknown,041800060.IB,True,True,True,2019-02-12
+CN054,2019-05-07,中国华阳经贸集团有限公司,central,default register,unknown,041800194.IB,True,True,False,2019-05-07
+CN055,2019-05-24,Baoshang Bank,private,takeover,evening,"baoshang 2019-05-27, global2019oct",False,False,False,2019-05-25
+CN056,2019-06-17,中国华阳经贸集团有限公司,central,default register,unknown,101456038.IB,True,True,False,2019-06-17
+CN057,2019-07-17,沈阳机床(集团)有限责任公司,local,default register,unknown,101560055.IB,True,True,True,2019-07-17
+CN058,2019-07-25,天津市浩通物产有限公司,local,default register,unknown,150570.SH,True,True,True,2019-07-25
+CN059,2019-07-29,海口美兰国际机场有限责任公司,local,additional flag,unknown,135705.SH,False,False,False,2019-07-29
+CN060,2019-08-16,沈阳机床股份有限公司,central,default register,unknown,101564007.IB,True,True,True,2019-08-16
+CN061,2019-08-30,天津物产能源资源发展有限公司,local,default register,unknown,150660.SH,True,True,True,2019-08-30
+CN062,2019-09-24,沈阳机床(集团)有限责任公司,local,default register,unknown,101560055.IB,True,True,False,2019-09-24
+CN063,2019-09-30,中国华阳经贸集团有限公司,central,default register,unknown,101556037.IB,True,True,False,2019-09-30
+CN064,2019-09-30,青海盐湖工业股份有限公司,local,default register,unknown,101551031.IB 101651033.IB 112154.SZ,True,True,True,2019-09-30
+CN065,2019-11-03,郴州市金贵银业股份有限公司,local,default register,unknown,112231.SZ,True,True,True,2019-11-03
+CN066,2019-11-14,海口美兰国际机场有限责任公司,local,additional flag,unknown,145172.SH,False,False,False,2019-11-14
+CN067,2019-11-22,中国华阳经贸集团有限公司,central,additional flag,unknown,136794.SH,False,False,False,2019-11-22
+CN068,2019-12-02,北大方正集团有限公司,central,default register,unknown,011900493.IB,True,True,True,2019-12-02
+CN069,2019-12-06,呼和浩特经济技术开发区投资开发集团有限责任公司,local,default register,unknown,031667031.IB,True,True,True,2019-12-06
+CN070,2019-12-16,海口美兰国际机场有限责任公司,local,additional flag,unknown,011900659.IB,False,False,False,2019-12-16
+CN071,2019-12-16,郴州市金贵银业股份有限公司,local,default register,unknown,114274.SZ,True,True,False,2019-12-16
+CN072,2019-12-20,青海省投资集团有限公司,local,additional flag,unknown,150056.SH,False,False,False,2019-12-20
+CN073,2020-02-19,北大方正集团有限公司,central,default register,unknown,135292.SH 151605.SH 151699.SH 135240.SH 101901338.IB 135670.SH 150110.SH 150262.SH 150428.SH 143735.SH 150857.SH 101801258.IB 143675.SH 150024.SH 150109.SH 150497.SH 143847.SH 041900355.IB 101800922.IB 031669009.IB 101900144.IB 151221.SH 150598.SH,True,True,False,2020-02-19
+CN074,2020-02-20,青海省投资集团有限公司,local,additional flag,unknown,150056.SH,False,False,False,2020-02-20
+CN075,2020-03-06,北京北大科技园建设开发有限公司,local,default register,unknown,081800037.IB,True,True,True,2020-03-06
+CN076,2020-03-20,三亚凤凰国际机场有限责任公司,local,additional flag,unknown,041900122.IB,False,False,False,2020-03-20
+CN077,2020-04-17,海南航空控股股份有限公司,local,additional flag,unknown,011901639.IB,False,False,False,2020-04-17
+CN078,2020-04-27,郴州市金贵银业股份有限公司,local,default register,unknown,114332.SZ,True,True,False,2020-04-27
+CN079,2020-05-18,中国吉林森林工业集团有限责任公司,local,default register,unknown,101560002.IB,True,True,True,2020-05-18
+CN080,2020-06-05,三亚凤凰国际机场有限责任公司,local,additional flag,unknown,011902068.IB,False,False,False,2020-06-05
+CN081,2020-06-11,青海盐湖工业股份有限公司,local,default register,unknown,101551031.IB,True,True,False,2020-06-11
+CN082,2020-06-19,青海省投资集团有限公司,local,default register,unknown,124024.SH 1280306.IB,True,True,True,2020-06-19
+CN083,2020-06-24,青海盐湖工业股份有限公司,local,default register,unknown,101651033.IB,True,True,False,2020-06-24
+CN084,2020-08-17,吉林市铁路投资开发有限公司,local,default register,unknown,031575011.IB,True,True,True,2020-08-17
+CN085,2020-08-24,北大方正集团有限公司,central,default register,unknown,101800922.IB,True,True,False,2020-08-24
+CN086,2020-08-24,天津市房地产信托集团有限公司,local,default register,unknown,136412.SH,True,True,True,2020-08-24
+CN087,2020-08-25,海南航空控股股份有限公司,local,additional flag,unknown,011902819.IB,False,False,False,2020-08-25
+CN088,2020-08-26,天津航空有限责任公司,local,additional flag,unknown,031790001.IB,False,False,False,2020-08-26
+CN089,2020-09-08,天津房地产集团有限公司,local,default register,unknown,135823.SH,True,True,True,2020-09-08
+CN090,2020-09-09,海口美兰国际机场有限责任公司,local,additional flag,unknown,011900659.IB,False,False,False,2020-09-09
+CN091,2020-09-14,北大方正集团有限公司,central,default register,unknown,041900355.IB,True,True,False,2020-09-14
+CN092,2020-09-24,沈阳机床(集团)有限责任公司,local,default register,unknown,101560055.IB,True,True,False,2020-09-24
+CN093,2020-10-15,北大方正集团有限公司,central,default register,unknown,101901338.IB,True,True,False,2020-10-15
+CN094,2020-10-23,华晨汽车集团控股有限公司,local,default register,unknown,145860.SH,True,True,True,2020-10-23
+CN095,2020-10-23,沈阳盛京能源发展集团有限公司,local,default register,unknown,031773018.IB 031800452.IB,True,True,True,2020-10-23
+CN096,2020-10-26,天津房地产集团有限公司,local,default register,unknown,135430.SH,True,True,False,2020-10-26
+CN097,2020-10-29,华晨汽车集团控股有限公司,local,default register,unknown,155651.SH,True,True,False,2020-10-29
+CN098,2020-11-02,北大方正集团有限公司,central,default register,unknown,101801258.IB,True,True,False,2020-11-02
+CN099,2020-11-10,Yongcheng Coal,local,missed payment,unknown,study0.pdf p37 20永煤SCP003,False,True,True,2020-11-10
+CN100,2020-11-16,紫光集团有限公司,central,default register,unknown,031770014.IB,True,True,True,2020-11-16
+CN101,2020-11-20,华晨汽车集团控股有限公司,local,default register,unknown,127893.SH 151408.SH 1980191.IB 152218.SH 1980085.IB 1880227.IB 152134.SH 155651.SH 127860.SH 127859.SH 143017.SH 1880183.IB 166202.SH 151123.SH 151236.SH 151595.SH 163118.SH 1880184.IB,True,True,False,2020-11-20
+CN102,2020-12-10,紫光集团有限公司,central,default register,unknown,155085.SH,True,True,False,2020-12-10
+CN103,2020-12-14,云南祥鹏航空有限责任公司,local,additional flag,unknown,162767.SH,False,False,False,2020-12-14
+CN104,2020-12-14,郴州市金贵银业股份有限公司,local,default register,unknown,114274.SZ,True,True,False,2020-12-14
+CN105,2020-12-28,紫光集团有限公司,central,default register,unknown,031800806.IB,True,True,False,2020-12-28
+CN106,2021-01-14,紫光集团有限公司,central,default register,unknown,118463.SZ,True,True,False,2021-01-14
+CN107,2021-01-25,紫光集团有限公司,central,default register,unknown,155169.SH,True,True,False,2021-01-25
+CN108,2021-01-26,天津房地产集团有限公司,local,default register,unknown,135430.SH,True,True,False,2021-01-26
+CN109,2021-01-28,北大方正集团有限公司,central,default register,unknown,101900144.IB,True,True,False,2021-01-28
+CN110,2021-02-01,天津房地产集团有限公司,local,default register,unknown,118531.SZ,True,True,False,2021-02-01
+CN111,2021-02-04,中国吉林森林工业集团有限责任公司,local,default register,unknown,101560002.IB,True,True,False,2021-02-04
+CN112,2021-02-10,三亚凤凰国际机场有限责任公司,local,default register,unknown,101761022.IB 041900122.IB 011902068.IB 101761049.IB,True,True,True,2021-02-10
+CN113,2021-02-10,云南祥鹏航空有限责任公司,local,default register,unknown,101758019.IB 143144.SH,True,True,True,2021-02-10
+CN114,2021-02-10,海南航空控股股份有限公司,local,default register,unknown,011902819.IB 101664005.IB 101564049.IB 011901639.IB 122071.SH,True,True,True,2021-02-10
+CN115,2021-02-10,海口美兰国际机场有限责任公司,local,default register,unknown,101761024.IB 101661036.IB 011900659.IB,True,True,False,2021-02-10
+CN116,2021-03-02,三亚凤凰国际机场有限责任公司,local,default register,unknown,011902068.IB,True,True,False,2021-03-02
+CN117,2021-03-08,天津市房地产信托集团有限公司,local,default register,unknown,143485.SH,True,True,False,2021-03-08
+CN118,2021-03-13,天津航空有限责任公司,local,default register,unknown,101651054.IB 101769005.IB 101651019.IB 031790001.IB,True,True,True,2021-03-13
+CN119,2021-03-16,天津房地产集团有限公司,local,default register,unknown,118563.SZ,True,True,False,2021-03-16
+CN120,2021-03-16,紫光集团有限公司,central,default register,unknown,031800147.IB,True,True,False,2021-03-16
+CN121,2021-03-25,紫光集团有限公司,central,default register,unknown,155279.SH,True,True,False,2021-03-25
+CN122,2021-03-29,紫光集团有限公司,central,default register,unknown,114139.SZ,True,True,False,2021-03-29
+CN123,2021-04-01,China Huarong,state,trading halt proxy,09:30,"huarong 2799.HK activity, global2021oct",False,True,True,2021-04-01
+CN124,2021-04-06,紫光集团有限公司,central,default register,unknown,118607.SZ,True,True,False,2021-04-06
+CN125,2021-04-26,北京紫光通信科技集团有限公司,central,default register,unknown,031800278.IB,True,True,True,2021-04-26
+CN126,2021-04-26,天津房地产集团有限公司,local,default register,unknown,135430.SH,True,True,False,2021-04-26
+CN127,2026-11-04,Zhuhai Huafa,state-linked,city support,16:07,2026-11-04.json 1c5820m,False,False,False,2026-11-05
+CN128,2026-12-21,Zhuhai Huafa,state-linked,equity freeze,evening,current db28cdcf6f0696523b89,False,True,True,2026-12-22
+CN129,2026-12-23,Zhuhai Huafa,state-linked,subsidiary downgrade,20:34,current 09a017a9f46367b07e54,False,False,False,2026-12-24
+CN130,2026-12-28,Zhuhai Huafa,state-linked,additional freeze report,11:23,current 75cd15e9675316b2d32d,False,False,False,2026-12-28

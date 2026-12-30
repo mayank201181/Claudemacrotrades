@@ -1,0 +1,16 @@
+file,url,sha256,utc
+ZQ=F1d,https://query1.finance.yahoo.com/v8/finance/chart/ZQ=F?period1=1072915200&period2=1798502400&interval=1d,b76332b5b2cd65f5cf44e56178cbd112a2160edf6d845266d8575d8a13a94691,2026-12-29T00:34:23.459564+00:00
+ZQ=F5m,https://query1.finance.yahoo.com/v8/finance/chart/ZQ=F?period1=1796083200&period2=1798502400&interval=5m,6fdf9e9c99f0333beccf5e38512e1f9a1d698cd07378c1a6df31efa0c4e393e3,2026-12-29T00:34:23.755979+00:00
+ZQF27.CBT1d,https://query1.finance.yahoo.com/v8/finance/chart/ZQF27.CBT?period1=1796083200&period2=1798502400&interval=1d,7dcd9a0ddd6645f4aa2dba513e5c36a380de2933c6470d0ad26f3d05de592103,2026-12-29T00:34:23.862384+00:00
+ZQF27.CBT5m,https://query1.finance.yahoo.com/v8/finance/chart/ZQF27.CBT?period1=1796083200&period2=1798502400&interval=5m,c239b1de5cf4d4b53b2e368ba8009087f6ddffd6527a4cbd7e647860097a80d9,2026-12-29T00:34:23.945004+00:00
+ZQG27.CBT1d,https://query1.finance.yahoo.com/v8/finance/chart/ZQG27.CBT?period1=1796083200&period2=1798502400&interval=1d,2f26966bd8fcceb6f067a0e39a4ccaebc0904f9a9f39fe2bd66a8afef22ba06b,2026-12-29T00:34:23.956436+00:00
+ZQG27.CBT5m,https://query1.finance.yahoo.com/v8/finance/chart/ZQG27.CBT?period1=1796083200&period2=1798502400&interval=5m,59352ab71c9f4b2be7e6ecef739373e56ea7d75eb0cefb0ac8f8047022bda0c6,2026-12-29T00:34:24.112756+00:00
+dxy.csv,https://raw.githubusercontent.com/codetestlearn/gold-backtester/b3cdcc94990434087d951731144482c2521c919a/data/dxy/dxy_2018_2026_5m.csv,4a6b29abff0ba010d343967b32c82b42b2ba741992a445fa6346f3253b71ee77,2026-12-29T00:36:26.881290+00:00
+dxy_5m.json,https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=1796083200&period2=1798502400&interval=5m,dbd3d2a0b2697f608e9ed5a8e23dc9ab0d093d52ea20b9913340f6c4fa27fb15,2026-12-29T00:36:25.212958+00:00
+fed.zip,https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip,5359b57d0a6920a28201116fb58f3d6a8bda249b561d4a3217d2ff533819c1d6,2026-12-29T00:34:24.152325+00:00
+op_current.html,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,486f7ae68e915a0f9fe5c5ee1e3dded4088421aa8cc6d7dda176289c6cdbf016,2026-12-29T00:35:58.249942+00:00
+pre.json,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/9e365453584bfade99bc40d0ce903eaee9402d4d/data.json,f6bae4042ebc1455a64230073c43b2f4afcd0d6e36efb94b092d6b4b342457ba,2026-12-29T00:35:24.216927+00:00
+schedule.html,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm,bd9db01e7324c18d77aa477aa5cb815e20ac1ec0feea5f674fa1a2fb5389a44b,2026-12-29T00:36:25.372471+00:00
+spx.csv,https://raw.githubusercontent.com/JoyWu-302121/TS-Volatility/d9b788bcbed790b50049d62fa2f811c36eab6b71/extensions/data/raw/SPX_1min.csv,33f287609635e2cf7d473dacdbb8885186b9716cf32e2aacddd0c4d189d0967e,2026-12-29T00:36:30.063819+00:00
+spx_5m.json,https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1796083200&period2=1798502400&interval=5m,ade05e3d29a48ba2af148a058ee3fe3f9513f19342aa3be947310e39341c3121,2026-12-29T00:36:25.162189+00:00
+trade.json,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/36ae8785135229c551a781135fc1da0bcac40b61/data.json,14c5566cedabf64da10b08e9a8cbaf86d84a3f9fa06864cba8e67a6b6d4a3323,2026-12-29T00:34:24.291336+00:00

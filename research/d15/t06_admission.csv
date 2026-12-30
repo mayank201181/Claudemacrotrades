@@ -1,0 +1,36 @@
+date,ccy,role,speaker,tier,reading,source,session,past_or_today,future_only_check,near,primary
+2003-01-05,BRL,president,Lula,conditional,USD decline in joke about wages,br6.zip 04 Lula/2003/01-05-2003.txt,2003-01-06,,,False,False
+2013-08-30,INR,governor,Subbarao,exclude,"Cites conflicting IMF models of real value, no own view",BIS r130903d,2013-08-30,2013-08-27 2013-08-28,,False,False
+2015-08-18,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 176315b,2015-08-18,2015-08-13 2015-08-17,2015-08-20 2015-08-21,True,False
+2015-09-22,MYR,governor,Bank Negara chief,conditional,"Could recover conditional on resolving 1MDB, headline only",20150922.pkl 03:14 UTC L4N11R1HX,2015-09-22,,2015-09-23 2015-09-25,True,False
+2015-12-21,CLP,governor,Vergara,exclude,"Real exchange rate assumption, not nominal peso",BIS r160223c,2015-12-21,,,False,False
+2016-01-22,MXN,finance minister,Mexican finance minister,direct,"Peso undervalued, newspaper report. Repeated wire updates are one remark.",20160122.pkl 08:54 UTC L2N1550V7,2016-01-22,2016-01-20 2016-01-21,2016-01-26,True,True
+2016-02-19,MXN,finance minister,Videgaray,conditional,Peso could appreciate further,20160219.pkl 09:32 UTC,2016-02-19,,,False,False
+2017-11-17,MYR,governor,Muhammad bin Ibrahim,exclude,Attribution to analyst valuations,BIS r171122c,2017-11-17,,,False,False
+2018-04-13,TRY,other,Elvan,exclude,Development minister,tr.zip 2018-04-13,2018-04-13,2018-04-10 2018-04-11,,False,False
+2018-08-10,TRY,other,Private business speaker,exclude,Private-sector prediction,tr.zip record 149359,2018-08-10,2018-08-07 2018-08-09 2018-08-10,2018-08-13,False,False
+2018-08-14,TRY,finance minister,Berat Albayrak,direct,We will see the lira strengthen further,tr.zip nayn.co-2018.csv record 149999,2018-08-14,2018-08-09 2018-08-10 2018-08-13,,True,True
+2020-03-09,MXN,president,López Obrador,exclude,"Collective recovery, ambiguous referent",mex.zip corpus/2020-03-09.md,2020-03-09,,2020-03-12,False,False
+2020-03-10,MXN,president,López Obrador,expectation,"Expects the peso to strengthen going forward, softer than a pledge",mex.zip corpus/2020-03-10.md and mex_marzo10.csv,2020-03-10,,2020-03-12,True,False
+2020-04-10,MXN,president,López Obrador,conditional,Oil agreement could help currencies including peso,mex.zip corpus/2020-04-10.md,2020-04-14,,,False,False
+2020-04-14,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 223020,2020-04-14,,,False,False
+2020-04-16,MXN,president,López Obrador,expectation,Hopes peso strengthens by year end,mex_abril16.csv,2020-04-16,,,False,False
+2020-05-19,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 223920,2020-05-19,,,False,False
+2020-05-25,MXN,president,López Obrador,expectation,Hopes dollar keeps falling,mex.zip corpus/2020-05-25.md,2020-05-25,,,False,False
+2020-06-18,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 224620,2020-06-18,,,False,False
+2020-07-16,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 225220,2020-07-16,,,False,False
+2020-08-19,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 226420,2020-08-19,,,False,False
+2020-09-17,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 227120,2020-09-17,,,False,False
+2020-10-13,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 227520,2020-10-13,,,False,False
+2020-11-19,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 228720,2020-11-19,,,False,False
+2020-12-03,IDR,governor,Perry Warjiyo,direct,Fundamentally undervalued,BIS r201223n,2020-12-03,,,False,False
+2020-12-17,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 229520,2020-12-17,,,False,False
+2021-01-21,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 232021,2021-01-21,,,False,False
+2022-11-30,IDR,governor,Perry Warjiyo,direct,"Rupiah will appreciate and stabilize, two-column extraction noisy",BIS r230111c,2022-11-30,,,False,False
+2023-07-25,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 2519723,2023-07-25,,,False,False
+2024-01-30,MYR,other,Adnan Zaylani,exclude,Deputy governor,BIS r240130d,2024-01-30,,,False,False
+2024-03-06,MYR,governor,Abdul Rasheed Ghaffour,direct,Current ringgit undervalued,BIS r240306d,2024-03-06,,,False,False
+2024-05-09,MYR,other,Adnan Zaylani,exclude,Assistant governor,BIS r240510e,2024-05-09,,,False,False
+2025-11-28,IDR,governor,Perry Warjiyo,expectation,Rupiah should strengthen,BIS r251209g,2025-11-28,,,False,False
+2026-02-19,IDR,institution,Bank Indonesia,board,"Collective BI statement, no personal attribution",bi.csv 284326,2026-02-19,,,False,False
+2026-12-28,IDR,unknown,Unverified,exclude,Brief only. No dated attribution or text in public inputs.,"D15 brief, not admitted",2026-12-28,2026-12-28,,False,False

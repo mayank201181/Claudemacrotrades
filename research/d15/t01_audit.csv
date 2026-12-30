@@ -1,0 +1,36 @@
+asset,date,mark,time_NY,state_filled
+USDJPY,2026-12-22,Yahoo H1,17:00,True
+USDJPY,2026-12-23,Yahoo H1,17:00,True
+USDJPY,2026-12-24,Yahoo H1,17:00,True
+USDJPY,2026-12-25,closed,,
+USDJPY,2026-12-26,closed,,
+USDJPY,2026-12-27,closed,,
+USDJPY,2026-12-28,Yahoo H1,17:00,True
+EURUSD,2026-12-22,Yahoo H1,17:00,True
+EURUSD,2026-12-23,Yahoo H1,17:00,True
+EURUSD,2026-12-24,Yahoo H1,17:00,True
+EURUSD,2026-12-25,closed,,
+EURUSD,2026-12-26,closed,,
+EURUSD,2026-12-27,closed,,
+EURUSD,2026-12-28,Yahoo H1,17:00,True
+Gold,2026-12-22,Yahoo M5,13:30,True
+Gold,2026-12-23,Yahoo M5,13:30,True
+Gold,2026-12-24,Yahoo D,daily,True
+Gold,2026-12-25,closed,,
+Gold,2026-12-26,closed,,
+Gold,2026-12-27,closed,,
+Gold,2026-12-28,Yahoo M5,13:30,True
+TU,2026-12-22,Yahoo M5,15:00,True
+TU,2026-12-23,Yahoo M5,15:00,True
+TU,2026-12-24,Yahoo D,daily,True
+TU,2026-12-25,closed,,
+TU,2026-12-26,closed,,
+TU,2026-12-27,closed,,
+TU,2026-12-28,Yahoo M5,15:00,True
+TY,2026-12-22,Yahoo M5,15:00,True
+TY,2026-12-23,Yahoo M5,15:00,True
+TY,2026-12-24,Yahoo D,daily,True
+TY,2026-12-25,closed,,
+TY,2026-12-26,closed,,
+TY,2026-12-27,closed,,
+TY,2026-12-28,Yahoo M5,15:00,True

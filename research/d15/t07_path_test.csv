@@ -1,0 +1,13 @@
+clock,threshold_pct,code,jan_n,jan_hits,matched_n,matched_hits,all_jan_n,all_jan_hits,all_other_n,all_other_hits
+BIS / ECB,0.0,Both,3,3,64,13,51,7,546,98
+BIS / ECB,0.0,PHP,2,2,42,9,25,5,269,55
+BIS / ECB,0.0,IDR,1,1,22,4,26,2,277,43
+BIS / ECB,0.1,Both,3,2,64,8,51,4,546,69
+BIS / ECB,0.1,PHP,2,2,42,5,25,4,269,36
+BIS / ECB,0.1,IDR,1,0,22,3,26,0,277,33
+Yahoo previous weekday,0.0,Both,3,2,56,10,41,5,456,74
+Yahoo previous weekday,0.0,PHP,2,2,36,7,20,3,222,41
+Yahoo previous weekday,0.0,IDR,1,0,20,3,21,2,234,33
+Yahoo previous weekday,0.1,Both,3,0,56,5,41,3,456,49
+Yahoo previous weekday,0.1,PHP,2,0,36,4,20,1,222,26
+Yahoo previous weekday,0.1,IDR,1,0,20,1,21,2,234,23

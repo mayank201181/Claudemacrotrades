@@ -1,0 +1,217 @@
+scope,feature,side,horizon,n,usd_down,median_pct,all_n,all_usd_down,all_median_pct,dates
+Direct only,w5,>0,D0,2,2,-2.88469,2,2,-2.88469,2016-01-22 2018-08-14
+Direct only,w5,>0,D1,2,2,-5.75258,2,2,-5.75258,2016-01-22 2018-08-14
+Direct only,w5,>0,D2,2,1,-7.64181,2,1,-7.64181,2016-01-22 2018-08-14
+Direct only,w5,>0,D20,2,2,-3.77365,2,2,-3.77365,2016-01-22 2018-08-14
+Direct only,w5,<=0,D0,0,0,,2,2,-2.88469,
+Direct only,w5,<=0,D1,0,0,,2,2,-5.75258,
+Direct only,w5,<=0,D2,0,0,,2,1,-7.64181,
+Direct only,w5,<=0,D20,0,0,,2,2,-3.77365,
+Direct only,w5,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,w5,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,w5,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,w5,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,w21,>0,D0,2,2,-2.88469,2,2,-2.88469,2016-01-22 2018-08-14
+Direct only,w21,>0,D1,2,2,-5.75258,2,2,-5.75258,2016-01-22 2018-08-14
+Direct only,w21,>0,D2,2,1,-7.64181,2,1,-7.64181,2016-01-22 2018-08-14
+Direct only,w21,>0,D20,2,2,-3.77365,2,2,-3.77365,2016-01-22 2018-08-14
+Direct only,w21,<=0,D0,0,0,,2,2,-2.88469,
+Direct only,w21,<=0,D1,0,0,,2,2,-5.75258,
+Direct only,w21,<=0,D2,0,0,,2,1,-7.64181,
+Direct only,w21,<=0,D20,0,0,,2,2,-3.77365,
+Direct only,w21,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,w21,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,w21,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,w21,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,ma50,>0,D0,2,2,-2.88469,2,2,-2.88469,2016-01-22 2018-08-14
+Direct only,ma50,>0,D1,2,2,-5.75258,2,2,-5.75258,2016-01-22 2018-08-14
+Direct only,ma50,>0,D2,2,1,-7.64181,2,1,-7.64181,2016-01-22 2018-08-14
+Direct only,ma50,>0,D20,2,2,-3.77365,2,2,-3.77365,2016-01-22 2018-08-14
+Direct only,ma50,<=0,D0,0,0,,2,2,-2.88469,
+Direct only,ma50,<=0,D1,0,0,,2,2,-5.75258,
+Direct only,ma50,<=0,D2,0,0,,2,1,-7.64181,
+Direct only,ma50,<=0,D20,0,0,,2,2,-3.77365,
+Direct only,ma50,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,ma50,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,ma50,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,ma50,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,ma200,>0,D0,2,2,-2.88469,2,2,-2.88469,2016-01-22 2018-08-14
+Direct only,ma200,>0,D1,2,2,-5.75258,2,2,-5.75258,2016-01-22 2018-08-14
+Direct only,ma200,>0,D2,2,1,-7.64181,2,1,-7.64181,2016-01-22 2018-08-14
+Direct only,ma200,>0,D20,2,2,-3.77365,2,2,-3.77365,2016-01-22 2018-08-14
+Direct only,ma200,<=0,D0,0,0,,2,2,-2.88469,
+Direct only,ma200,<=0,D1,0,0,,2,2,-5.75258,
+Direct only,ma200,<=0,D2,0,0,,2,1,-7.64181,
+Direct only,ma200,<=0,D20,0,0,,2,2,-3.77365,
+Direct only,ma200,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,ma200,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,ma200,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,ma200,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,y5,>0,D0,0,0,,2,2,-2.88469,
+Direct only,y5,>0,D1,0,0,,2,2,-5.75258,
+Direct only,y5,>0,D2,0,0,,2,1,-7.64181,
+Direct only,y5,>0,D20,0,0,,2,2,-3.77365,
+Direct only,y5,<=0,D0,2,2,-2.88469,2,2,-2.88469,2016-01-22 2018-08-14
+Direct only,y5,<=0,D1,2,2,-5.75258,2,2,-5.75258,2016-01-22 2018-08-14
+Direct only,y5,<=0,D2,2,1,-7.64181,2,1,-7.64181,2016-01-22 2018-08-14
+Direct only,y5,<=0,D20,2,2,-3.77365,2,2,-3.77365,2016-01-22 2018-08-14
+Direct only,y5,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,y5,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,y5,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,y5,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,y21,>0,D0,1,1,-5.57849,2,2,-2.88469,2018-08-14
+Direct only,y21,>0,D1,1,1,-11.15498,2,2,-5.75258,2018-08-14
+Direct only,y21,>0,D2,1,1,-15.37218,2,1,-7.64181,2018-08-14
+Direct only,y21,>0,D20,1,1,-6.10977,2,2,-3.77365,2018-08-14
+Direct only,y21,<=0,D0,1,1,-0.19089,2,2,-2.88469,2016-01-22
+Direct only,y21,<=0,D1,1,1,-0.35017,2,2,-5.75258,2016-01-22
+Direct only,y21,<=0,D2,1,0,0.08856,2,1,-7.64181,2016-01-22
+Direct only,y21,<=0,D20,1,1,-1.43752,2,2,-3.77365,2016-01-22
+Direct only,y21,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,y21,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,y21,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,y21,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,rv,>1,D0,1,1,-5.57849,2,2,-2.88469,2018-08-14
+Direct only,rv,>1,D1,1,1,-11.15498,2,2,-5.75258,2018-08-14
+Direct only,rv,>1,D2,1,1,-15.37218,2,1,-7.64181,2018-08-14
+Direct only,rv,>1,D20,1,1,-6.10977,2,2,-3.77365,2018-08-14
+Direct only,rv,<=1,D0,1,1,-0.19089,2,2,-2.88469,2016-01-22
+Direct only,rv,<=1,D1,1,1,-0.35017,2,2,-5.75258,2016-01-22
+Direct only,rv,<=1,D2,1,0,0.08856,2,1,-7.64181,2016-01-22
+Direct only,rv,<=1,D20,1,1,-1.43752,2,2,-3.77365,2016-01-22
+Direct only,rv,unknown,D0,0,0,,2,2,-2.88469,
+Direct only,rv,unknown,D1,0,0,,2,2,-5.75258,
+Direct only,rv,unknown,D2,0,0,,2,1,-7.64181,
+Direct only,rv,unknown,D20,0,0,,2,2,-3.77365,
+Direct only,pos,>0,D0,0,0,,2,2,-2.88469,
+Direct only,pos,>0,D1,0,0,,2,2,-5.75258,
+Direct only,pos,>0,D2,0,0,,2,1,-7.64181,
+Direct only,pos,>0,D20,0,0,,2,2,-3.77365,
+Direct only,pos,<=0,D0,1,1,-0.19089,2,2,-2.88469,2016-01-22
+Direct only,pos,<=0,D1,1,1,-0.35017,2,2,-5.75258,2016-01-22
+Direct only,pos,<=0,D2,1,0,0.08856,2,1,-7.64181,2016-01-22
+Direct only,pos,<=0,D20,1,1,-1.43752,2,2,-3.77365,2016-01-22
+Direct only,pos,unknown,D0,1,1,-5.57849,2,2,-2.88469,2018-08-14
+Direct only,pos,unknown,D1,1,1,-11.15498,2,2,-5.75258,2018-08-14
+Direct only,pos,unknown,D2,1,1,-15.37218,2,1,-7.64181,2018-08-14
+Direct only,pos,unknown,D20,1,1,-6.10977,2,2,-3.77365,2018-08-14
+Direct only,pctile,>50,D0,0,0,,2,2,-2.88469,
+Direct only,pctile,>50,D1,0,0,,2,2,-5.75258,
+Direct only,pctile,>50,D2,0,0,,2,1,-7.64181,
+Direct only,pctile,>50,D20,0,0,,2,2,-3.77365,
+Direct only,pctile,<=50,D0,1,1,-0.19089,2,2,-2.88469,2016-01-22
+Direct only,pctile,<=50,D1,1,1,-0.35017,2,2,-5.75258,2016-01-22
+Direct only,pctile,<=50,D2,1,0,0.08856,2,1,-7.64181,2016-01-22
+Direct only,pctile,<=50,D20,1,1,-1.43752,2,2,-3.77365,2016-01-22
+Direct only,pctile,unknown,D0,1,1,-5.57849,2,2,-2.88469,2018-08-14
+Direct only,pctile,unknown,D1,1,1,-11.15498,2,2,-5.75258,2018-08-14
+Direct only,pctile,unknown,D2,1,1,-15.37218,2,1,-7.64181,2018-08-14
+Direct only,pctile,unknown,D20,1,1,-6.10977,2,2,-3.77365,2018-08-14
+All sensitivity rows,w5,>0,D0,4,4,-0.84212,5,4,-0.39118,2015-08-18 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w5,>0,D1,4,4,-0.52711,5,4,-0.35017,2015-08-18 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w5,>0,D2,4,1,0.19393,5,1,0.29930,2015-08-18 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w5,>0,D20,4,2,1.27990,5,2,0.16296,2015-08-18 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w5,<=0,D0,1,0,1.03259,5,4,-0.39118,2015-09-22
+All sensitivity rows,w5,<=0,D1,1,0,2.03360,5,4,-0.35017,2015-09-22
+All sensitivity rows,w5,<=0,D2,1,0,2.02400,5,1,0.29930,2015-09-22
+All sensitivity rows,w5,<=0,D20,1,0,0.16296,5,2,0.16296,2015-09-22
+All sensitivity rows,w5,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,w5,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,w5,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,w5,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,w21,>0,D0,5,4,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w21,>0,D1,5,4,-0.35017,5,4,-0.35017,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w21,>0,D2,5,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w21,>0,D20,5,2,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,w21,<=0,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,w21,<=0,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,w21,<=0,D2,0,0,,5,1,0.29930,
+All sensitivity rows,w21,<=0,D20,0,0,,5,2,0.16296,
+All sensitivity rows,w21,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,w21,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,w21,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,w21,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,ma50,>0,D0,5,4,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma50,>0,D1,5,4,-0.35017,5,4,-0.35017,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma50,>0,D2,5,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma50,>0,D20,5,2,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma50,<=0,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,ma50,<=0,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,ma50,<=0,D2,0,0,,5,1,0.29930,
+All sensitivity rows,ma50,<=0,D20,0,0,,5,2,0.16296,
+All sensitivity rows,ma50,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,ma50,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,ma50,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,ma50,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,ma200,>0,D0,5,4,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma200,>0,D1,5,4,-0.35017,5,4,-0.35017,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma200,>0,D2,5,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma200,>0,D20,5,2,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,ma200,<=0,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,ma200,<=0,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,ma200,<=0,D2,0,0,,5,1,0.29930,
+All sensitivity rows,ma200,<=0,D20,0,0,,5,2,0.16296,
+All sensitivity rows,ma200,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,ma200,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,ma200,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,ma200,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,y5,>0,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,y5,>0,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,y5,>0,D2,0,0,,5,1,0.29930,
+All sensitivity rows,y5,>0,D20,0,0,,5,2,0.16296,
+All sensitivity rows,y5,<=0,D0,5,4,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,y5,<=0,D1,5,4,-0.35017,5,4,-0.35017,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,y5,<=0,D2,5,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,y5,<=0,D20,5,2,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2016-01-22 2018-08-14 2020-03-10
+All sensitivity rows,y5,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,y5,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,y5,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,y5,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,y21,>0,D0,3,2,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,y21,>0,D1,3,2,-0.18391,5,4,-0.35017,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,y21,>0,D2,3,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,y21,>0,D20,3,1,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,y21,<=0,D0,2,2,-0.74198,5,4,-0.39118,2016-01-22 2020-03-10
+All sensitivity rows,y21,<=0,D1,2,2,-0.52711,5,4,-0.35017,2016-01-22 2020-03-10
+All sensitivity rows,y21,<=0,D2,2,0,2.00228,5,1,0.29930,2016-01-22 2020-03-10
+All sensitivity rows,y21,<=0,D20,2,1,6.42469,5,2,0.16296,2016-01-22 2020-03-10
+All sensitivity rows,y21,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,y21,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,y21,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,y21,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,rv,>1,D0,3,2,-1.29306,5,4,-0.39118,2015-09-22 2018-08-14 2020-03-10
+All sensitivity rows,rv,>1,D1,3,2,-0.70406,5,4,-0.35017,2015-09-22 2018-08-14 2020-03-10
+All sensitivity rows,rv,>1,D2,3,1,2.02400,5,1,0.29930,2015-09-22 2018-08-14 2020-03-10
+All sensitivity rows,rv,>1,D20,3,1,0.16296,5,2,0.16296,2015-09-22 2018-08-14 2020-03-10
+All sensitivity rows,rv,<=1,D0,2,2,-0.29104,5,4,-0.39118,2015-08-18 2016-01-22
+All sensitivity rows,rv,<=1,D1,2,2,-0.26704,5,4,-0.35017,2015-08-18 2016-01-22
+All sensitivity rows,rv,<=1,D2,2,0,0.19393,5,1,0.29930,2015-08-18 2016-01-22
+All sensitivity rows,rv,<=1,D20,2,1,1.27990,5,2,0.16296,2015-08-18 2016-01-22
+All sensitivity rows,rv,unknown,D0,0,0,,5,4,-0.39118,
+All sensitivity rows,rv,unknown,D1,0,0,,5,4,-0.35017,
+All sensitivity rows,rv,unknown,D2,0,0,,5,1,0.29930,
+All sensitivity rows,rv,unknown,D20,0,0,,5,2,0.16296,
+All sensitivity rows,pos,>0,D0,1,1,-1.29306,5,4,-0.39118,2020-03-10
+All sensitivity rows,pos,>0,D1,1,1,-0.70406,5,4,-0.35017,2020-03-10
+All sensitivity rows,pos,>0,D2,1,0,3.91600,5,1,0.29930,2020-03-10
+All sensitivity rows,pos,>0,D20,1,0,14.28691,5,2,0.16296,2020-03-10
+All sensitivity rows,pos,<=0,D0,1,1,-0.19089,5,4,-0.39118,2016-01-22
+All sensitivity rows,pos,<=0,D1,1,1,-0.35017,5,4,-0.35017,2016-01-22
+All sensitivity rows,pos,<=0,D2,1,0,0.08856,5,1,0.29930,2016-01-22
+All sensitivity rows,pos,<=0,D20,1,1,-1.43752,5,2,0.16296,2016-01-22
+All sensitivity rows,pos,unknown,D0,3,2,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pos,unknown,D1,3,2,-0.18391,5,4,-0.35017,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pos,unknown,D2,3,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pos,unknown,D20,3,1,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pctile,>50,D0,1,1,-1.29306,5,4,-0.39118,2020-03-10
+All sensitivity rows,pctile,>50,D1,1,1,-0.70406,5,4,-0.35017,2020-03-10
+All sensitivity rows,pctile,>50,D2,1,0,3.91600,5,1,0.29930,2020-03-10
+All sensitivity rows,pctile,>50,D20,1,0,14.28691,5,2,0.16296,2020-03-10
+All sensitivity rows,pctile,<=50,D0,1,1,-0.19089,5,4,-0.39118,2016-01-22
+All sensitivity rows,pctile,<=50,D1,1,1,-0.35017,5,4,-0.35017,2016-01-22
+All sensitivity rows,pctile,<=50,D2,1,0,0.08856,5,1,0.29930,2016-01-22
+All sensitivity rows,pctile,<=50,D20,1,1,-1.43752,5,2,0.16296,2016-01-22
+All sensitivity rows,pctile,unknown,D0,3,2,-0.39118,5,4,-0.39118,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pctile,unknown,D1,3,2,-0.18391,5,4,-0.35017,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pctile,unknown,D2,3,1,0.29930,5,1,0.29930,2015-08-18 2015-09-22 2018-08-14
+All sensitivity rows,pctile,unknown,D20,3,1,0.16296,5,2,0.16296,2015-08-18 2015-09-22 2018-08-14

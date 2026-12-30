@@ -1,0 +1,17 @@
+asset,pool,timing,observed,n,ordinary_pct,ordinary_weight
+CGB10,first,before,8,17,52.98482,same lag mix
+CGB10,first,same day,1,17,17.02472,same lag mix
+CGB10,first,after,1,17,7.842019,same lag mix
+CGB10,first,none by +2,7,17,22.14844,same lag mix
+CGB10,all,before,29,48,60.46551,same lag mix
+CGB10,all,same day,3,48,12.11693,same lag mix
+CGB10,all,after,4,48,6.323603,same lag mix
+CGB10,all,none by +2,12,48,21.09395,same lag mix
+CGB30,first,before,7,15,47.94128,same lag mix
+CGB30,first,same day,3,15,18.67882,same lag mix
+CGB30,first,after,1,15,8.526879,same lag mix
+CGB30,first,none by +2,4,15,24.85303,same lag mix
+CGB30,all,before,27,42,57.22232,same lag mix
+CGB30,all,same day,4,42,13.03874,same lag mix
+CGB30,all,after,3,42,6.62739,same lag mix
+CGB30,all,none by +2,8,42,23.11155,same lag mix

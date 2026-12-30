@@ -1,0 +1,16 @@
+series,first,last,holes_between,2026-12-22,2026-12-23,2026-12-24,2026-12-25,2026-12-26,2026-12-27,2026-12-28
+VIX,1990-01-02,2026-12-28,0,present,present,present,closed,closed,closed,present
+MOVE,1990-01-02,2026-12-28,17,present,present,present,closed,closed,closed,present
+SPX,1990-01-02,2026-12-28,0,present,present,present,closed,closed,closed,present
+JPYRV,1999-02-01,2026-12-28,172,present,present,present,closed,closed,closed,present
+HY,1996-12-31,2026-12-24,2,present,present,present,closed,closed,closed,unknown
+NKY,1997-01-06,2026-12-28,3,present,present,present,present,closed,closed,present
+KOSPI,1996-12-11,2026-12-28,106,present,present,present,closed,closed,closed,present
+USDJPY,1999-01-04,2026-12-28,9,present,present,present,closed,closed,closed,present
+DXY,1990-01-02,2026-12-28,2,present,present,present,closed,closed,closed,present
+US2,1976-06-01,2026-12-28,0,present,present,present,closed,closed,closed,present
+US10,1962-01-02,2026-12-28,0,present,present,present,closed,closed,closed,present
+VIX TFF 1170E1,2010-07-23,2026-12-23,weekly,no release,released,no release,no release,no release,no release,no release
+SPX TFF 13874+,2010-07-23,2026-12-23,weekly,no release,released,no release,no release,no release,no release,no release
+JPYRV TFF 097741,2010-07-23,2026-12-23,weekly,no release,released,no release,no release,no release,no release,no release
+NKY TFF 240743,2010-07-23,2026-12-23,weekly,no release,released,no release,no release,no release,no release,no release

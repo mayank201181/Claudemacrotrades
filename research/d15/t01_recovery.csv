@@ -1,0 +1,61 @@
+asset,initial,filter,window,miss_n,miss_back_to_P_or_through,beat_n,beat_back_to_P_or_through,ordinary_n,ordinary_back_to_P_or_through,all_n,all_back_to_P_or_through
+EURUSD,down,H1,"08:30− NY to C0, same session",15,4,52,9,59,11,126,24
+EURUSD,down,H1,"08:30− NY to C1, next close",15,3,52,12,59,15,126,30
+EURUSD,down,H1,"08:30− NY to C2, second following close",15,4,52,17,59,20,126,41
+EURUSD,down,H1 and C0,"08:30− NY to C0, same session",11,0,43,0,48,0,102,0
+EURUSD,down,H1 and C0,"08:30− NY to C1, next close",11,1,43,7,48,8,102,16
+EURUSD,down,H1 and C0,"08:30− NY to C2, second following close",11,1,43,12,48,14,102,27
+EURUSD,up,H1,"08:30− NY to C0, same session",41,6,17,5,55,13,113,24
+EURUSD,up,H1,"08:30− NY to C1, next close",41,12,17,7,55,20,113,39
+EURUSD,up,H1,"08:30− NY to C2, second following close",41,10,17,9,55,21,113,40
+EURUSD,up,H1 and C0,"08:30− NY to C0, same session",35,0,12,0,42,0,89,0
+EURUSD,up,H1 and C0,"08:30− NY to C1, next close",35,7,12,3,42,10,89,20
+EURUSD,up,H1 and C0,"08:30− NY to C2, second following close",35,6,12,4,42,14,89,24
+Gold,down,H1,"08:30− NY to C0, same session",11,3,35,3,43,11,89,17
+Gold,down,H1,"08:30− NY to C1, next close",11,7,35,5,39,13,85,25
+Gold,down,H1,"08:30− NY to C2, second following close",11,5,35,10,39,15,85,30
+Gold,down,H1 and C0,"08:30− NY to C0, same session",8,0,32,0,32,0,72,0
+Gold,down,H1 and C0,"08:30− NY to C1, next close",8,4,32,2,29,6,69,12
+Gold,down,H1 and C0,"08:30− NY to C2, second following close",8,2,32,8,29,7,69,17
+Gold,up,H1,"08:30− NY to C0, same session",39,10,27,4,52,10,118,24
+Gold,up,H1,"08:30− NY to C1, next close",35,12,24,8,48,13,107,33
+Gold,up,H1,"08:30− NY to C2, second following close",35,9,23,9,48,19,106,37
+Gold,up,H1 and C0,"08:30− NY to C0, same session",29,0,23,0,42,0,94,0
+Gold,up,H1 and C0,"08:30− NY to C1, next close",25,4,20,4,38,9,83,17
+Gold,up,H1 and C0,"08:30− NY to C2, second following close",25,2,19,5,38,15,82,22
+TU,down,H1,"08:30− NY to C0, same session",17,8,49,6,52,6,118,20
+TU,down,H1,"08:30− NY to C1, next close",17,6,49,6,51,14,117,26
+TU,down,H1,"08:30− NY to C2, second following close",17,8,49,10,51,18,117,36
+TU,down,H1 and C0,"08:30− NY to C0, same session",9,0,43,0,46,0,98,0
+TU,down,H1 and C0,"08:30− NY to C1, next close",9,2,43,2,45,10,97,14
+TU,down,H1 and C0,"08:30− NY to C2, second following close",9,4,43,6,45,14,97,24
+TU,up,H1,"08:30− NY to C0, same session",35,3,17,3,59,9,111,15
+TU,up,H1,"08:30− NY to C1, next close",35,4,17,4,59,16,111,24
+TU,up,H1,"08:30− NY to C2, second following close",35,7,17,4,59,19,111,30
+TU,up,H1 and C0,"08:30− NY to C0, same session",32,0,14,0,50,0,96,0
+TU,up,H1 and C0,"08:30− NY to C1, next close",32,1,14,3,50,10,96,14
+TU,up,H1 and C0,"08:30− NY to C2, second following close",32,6,14,2,50,13,96,21
+TY,down,H1,"08:30− NY to C0, same session",16,3,48,4,59,14,123,21
+TY,down,H1,"08:30− NY to C1, next close",16,4,48,6,58,18,122,28
+TY,down,H1,"08:30− NY to C2, second following close",16,6,48,14,58,23,122,43
+TY,down,H1 and C0,"08:30− NY to C0, same session",13,0,44,0,45,0,102,0
+TY,down,H1 and C0,"08:30− NY to C1, next close",13,2,44,3,44,10,101,15
+TY,down,H1 and C0,"08:30− NY to C2, second following close",13,4,44,10,44,15,101,29
+TY,up,H1,"08:30− NY to C0, same session",36,4,17,3,55,10,108,17
+TY,up,H1,"08:30− NY to C1, next close",36,5,17,6,55,17,108,28
+TY,up,H1,"08:30− NY to C2, second following close",36,9,17,7,55,19,108,35
+TY,up,H1 and C0,"08:30− NY to C0, same session",32,0,14,0,45,0,91,0
+TY,up,H1 and C0,"08:30− NY to C1, next close",32,3,14,3,45,9,91,15
+TY,up,H1 and C0,"08:30− NY to C2, second following close",32,7,14,4,45,10,91,21
+USDJPY,down,H1,"08:30− NY to C0, same session",43,9,16,3,48,9,107,21
+USDJPY,down,H1,"08:30− NY to C1, next close",43,13,16,4,48,12,107,29
+USDJPY,down,H1,"08:30− NY to C2, second following close",43,14,16,5,48,19,107,38
+USDJPY,down,H1 and C0,"08:30− NY to C0, same session",34,0,13,0,39,0,86,0
+USDJPY,down,H1 and C0,"08:30− NY to C1, next close",34,6,13,2,39,7,86,15
+USDJPY,down,H1 and C0,"08:30− NY to C2, second following close",34,10,13,3,39,13,86,26
+USDJPY,up,H1,"08:30− NY to C0, same session",13,5,53,5,66,10,132,20
+USDJPY,up,H1,"08:30− NY to C1, next close",13,4,53,14,66,18,132,36
+USDJPY,up,H1,"08:30− NY to C2, second following close",13,4,53,13,66,26,132,43
+USDJPY,up,H1 and C0,"08:30− NY to C0, same session",8,0,48,0,56,0,112,0
+USDJPY,up,H1 and C0,"08:30− NY to C1, next close",8,2,48,9,56,10,112,21
+USDJPY,up,H1 and C0,"08:30− NY to C2, second following close",8,3,48,8,56,18,112,29

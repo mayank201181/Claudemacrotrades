@@ -1,0 +1,13 @@
+code,anchor,dec,state,clock,threshold_pct,r5,r20,path
+IDR,2013-12-31,True,True,BIS / ECB,0.000000,-0.930395,0.036516,True
+IDR,2013-12-31,True,True,BIS / ECB,0.100000,-0.930395,0.036516,False
+IDR,2013-12-31,True,True,Yahoo previous weekday,0.000000,-0.666228,-0.106925,False
+IDR,2013-12-31,True,True,Yahoo previous weekday,0.100000,-0.666228,-0.106925,False
+PHP,2003-12-31,True,True,BIS / ECB,0.000000,-0.729734,0.873461,True
+PHP,2003-12-31,True,True,BIS / ECB,0.100000,-0.729734,0.873461,True
+PHP,2003-12-31,True,True,Yahoo previous weekday,0.000000,-0.054313,1.004700,True
+PHP,2003-12-31,True,True,Yahoo previous weekday,0.100000,-0.054313,1.004700,False
+PHP,2016-12-30,True,True,BIS / ECB,0.000000,-0.474250,0.488658,True
+PHP,2016-12-30,True,True,BIS / ECB,0.100000,-0.474250,0.488658,True
+PHP,2016-12-30,True,True,Yahoo previous weekday,0.000000,-0.086699,0.086699,True
+PHP,2016-12-30,True,True,Yahoo previous weekday,0.100000,-0.086699,0.086699,False
