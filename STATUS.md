@@ -115,7 +115,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [107](docs/status/107.md) · 29 Dec 06:29 · Check Vol in the next desk list. All five input rows expired in this edition.
 - [154](docs/status/154.md) · 30 Dec 10:10 · Check that the daily mail lists no unread account (cap 60 calls from that run).
 - [140](docs/status/140.md) · 29 Dec 10:15 · Check delivery of the writing-only proposal for 31 Dec — no result recorded.
-- [62](docs/status/62.md) · 29 Dec · Trend shows 23 Dec because of USDINR alone (no late quote on Yahoo). Clears with the next full session. Bank Indonesia, India trade and IMF port calls still open.
+- [62](docs/status/62.md) · 30 Dec · Weekly yield, gold and silver studies on Technicals skip holiday weeks and stay at 18 Dec until after 8 Jan; the fix changes the frozen bar builder. Bank Indonesia and IMF port calls still open.
 - [136](docs/status/136.md) · 30 Dec · First full check of the notes done 30 Dec 09:41 (Neon and Codex). Decide who checks from 1 Jan and how to automate overnight starts. Trial of web searches on Neon 31 Dec; move 1 Jan if it holds.
 - [153](docs/status/153.md) · 30 Dec · Inspect the first full Opus email with embedded post charts.
 - [140](docs/status/140.md) · 30 Dec 09:00 · First morning run of Antigravity's 50 web searches on their own (06:40) and of its check of the four finished News pages.
