@@ -80,14 +80,16 @@
     const all = async (list, one) => (await Promise.all(list.map(one))).flat();
     const list = async (fn, args) => { const x = await d.rpc(fn, args); if (!Array.isArray(x)) throw new Error('no list'); return x; };
     const feedHtml = (r) => `${r.intro || ''}${(r.sections || []).map((s) => `<h4>${d.esc(s.title || '')}</h4>${s.html || ''}`).join('')}`;
+    // Podcast and YouTube show Opus 5.6, Codex and Grok only (his words, 31 Dec 2026); a hidden page gives no hits.
+    const shows = (family) => ['youtube', 'podcast'].includes(family);
     const feed = (family, name, more) => ({ tab: family, name, says: `the last ${DAYS} editions of ${name}`, load: async () => {
-      const days = recent((await list('dash_feed_index', { p_family: family })).map((x) => x.d));
-      const got = await all(days, async (day) => (await list('dash_feed', { p_family: family, p_d: day })).flatMap((r) =>
+      const days = recent((await list('dash_feed_index', { p_family: family })).filter((x) => !shows(family) || !Array.isArray(x.sources) || x.sources.includes('opus')).map((x) => x.d));
+      const got = await all(days, async (day) => (await list('dash_feed', { p_family: family, p_d: day })).filter((r) => !shows(family) || r.source === 'opus').flatMap((r) =>
         fromHtml(feedHtml(r), { d: day, at: r.sent_at, from: d.sourceName(r.source), go: () => d.goFeed(family, day, r.source) })));
       return more ? [...got, ...await more()] : got;
     } });
     // The readers' lists on YouTube, Podcast and Substack (owner only).
-    const listed = (family) => (d.share ? null : async () => (await Promise.all(['grok', 'codex', 'neon'].map((r) => [r, `${family}_${r}`]).map(async ([reader, key]) => {
+    const listed = (family) => (d.share ? null : async () => (await Promise.all((shows(family) ? ['codex', 'grok'] : ['grok', 'codex', 'neon']).map((r) => [r, `${family}_${r}`]).map(async ([reader, key]) => {
       const days = recent((await list('dash_source_lists')).filter((x) => x.family === key).map((x) => x.d));
       return all(days, async (day) => fromHtml(window.MacroDeskSourceLists.html(await d.rpc('dash_source_list', { p_family: key, p_d: day })),
         { d: day, from: d.sourceName(reader), go: () => d.goFeed(family, day, reader) }));
