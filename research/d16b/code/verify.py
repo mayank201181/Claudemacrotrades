@@ -13,6 +13,7 @@ from scipy.stats import false_discovery_control
 import jgb_verify
 import jobs_verify
 import gold_verify
+import path_verify
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = ("jgb", "jobs", "gold")
@@ -69,6 +70,13 @@ def check_joint():
 def check_details():
     jp = read("jgb_sessions")
     assert jp.hike.nunique()==8
+    for tab in (jp, read("jgb_sales")):
+        turn = tab.date.str[:4]!=tab.prior.str[:4]
+        assert turn.sum()==1
+        assert tab.dec_bp.notna().equals(turn) and tab.jan_bp.notna().equals(turn)
+        assert tab.loc[turn,"dec_bp"].eq(0).all()
+        assert tab.loc[turn,"jan_bp"].equals(tab.loc[turn,"bp"])
+
     for flag, n, wins in [("ten",303,155),("regular",237,119)]:
         others = jp.loc[~jp[flag],"hit"]
         assert (others.size, others.sum()) == (n,wins)
@@ -107,6 +115,14 @@ def check_details():
                                     ("real5_bp",24,1,16),("basket_bp",24,1,21),("dxy_bp",5,1,5),
                                     ("dx_bp",21,1,17),("slv_bp",24,-1,16)]:
         assert (x[field].count(), (sign*x[field]>0).sum()) == (total,hits)
+    supplement = read("gold_silver_gaps").set_index("date")
+    missing = x.silver_bp.isna() & x.silver_supplement_bp.isna()
+    assert x.loc[missing,"date"].tolist()==supplement.index.tolist()
+    assert (supplement.complete_marks.eq(31)==supplement.xag_bp.notna()).all()
+    assert np.allclose((supplement.exit/supplement.entry-1)*1e4, supplement.xag_bp, equal_nan=True)
+    silver = x.silver_bp.fillna(x.silver_supplement_bp).fillna(x.date.map(supplement.xag_bp))
+    assert (silver.count(),silver.lt(0).sum())==(23,17)
+    assert silver.isna().equals(x.siH27_bp.notna())
     events = read("gold_events")
     assert events.condition.sum()==48
     mirror = events[(events.headline<0) & (events.prices>0)].m30.dropna()
@@ -121,7 +137,7 @@ def check_details():
 
 
 def check_receipts():
-    for stem in ("jgb_sources","jobs_sources","gold_sources","additional_sources","forecasts","jgb_market_quote"):
+    for stem in ("jgb_sources","jobs_sources","gold_sources","additional_sources","forecasts","jgb_market_quote","gold_silver_gaps"):
         a = read(stem)
         assert a.sha256.str.fullmatch("[0-9a-f]{64}").all() and a.url.str.startswith("https://").all()
         assert a.groupby("url").sha256.nunique().eq(1).all()
@@ -180,6 +196,7 @@ if __name__=="__main__":
     jgb_verify.main()
     jobs_verify.main()
     gold_verify.check()
+    path_verify.check()
     check_joint()
     check_details()
     check_receipts()

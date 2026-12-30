@@ -1,6 +1,6 @@
 # D16b coverage · 30 December 2026
 
-These are three selections from a twelve-topic scan with many splits each. **Done** means the test ran as specified, even if it failed or no match existed in one stratum. **Partial** identifies missing coverage, a proxy, or an unverified clock or forecast. **Not done** would mean no usable test. See [verdicts](verdicts.md), [source notes](code/README.md) and [joint calculations](joint_chance.csv).
+These are three selections from a twelve-topic scan with many splits each. **Done** means the test ran as specified, even if it failed or no match existed in one stratum. **Partial** identifies missing coverage, a proxy, or an unverified clock or forecast. **Not done** would mean no usable test. See [verdicts](verdicts.md), [source notes](code/README.md) and [joint calculations](joint_chance.csv). The [path ledger](path_marks.csv) and [offline verifier](code/verify.py) reproduce all 108 measured paths.
 
 | Item | Test | Status | Evidence or limitation |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ These are three selections from a twelve-topic scan with many splits each. **Don
 | 1 | 5 Jan 2027 offer | done | About ¥2.6tn per the 28 Dec MOF announcement. |
 | 1 | Latest published 10y close | partial | MOF stops at 2.765% on 25 Dec, three sessions stale. A separate 30 Dec 2.776% Naver mark is excluded from MOF. |
 | 1 | One-year range | done | The 242 observations through the last MOF close span 2.039–3.111%. Calendar legs in jgb_lookbacks.csv. |
-| 1 | Turn split | done | Both calendar legs, empty legs, the prior 20-session changes and the one cross-year daily comparison are explicit. |
+| 1 | Turn split | done | Both calendar legs, empty legs, the prior 20-session changes and the two cross-year daily comparisons are explicit. The opening gap belongs to January. |
 | 1 | Grade and holder impact | done | C. Fresh domestic direction and matched controls pass. Search and joint tests fail. |
 | 2 | Prior research | done | Five studies distinguish headline, unemployment, wages and revision effects. None validates the exact cell. |
 | 2 | Frozen sample and clock | done | D16's 239 reports, 112 small gaps priced, 13 joint cases with all TU bars. Both 12/13 at 09:30 and 7/13 by the next 15:00 reconcile. |
@@ -65,7 +65,7 @@ These are three selections from a twelve-topic scan with many splits each. **Don
 | 2 | Grade and holder impact | done | C. Fresh rates direction and matched controls pass. Both probability tests fail. Execution is reported separately. |
 | 3 | Prior studies | done | Four public papers cover attention, growth and price news, TIPS and release details. None tests this exact gold condition. |
 | 3 | D16 replication | done | 20/24, 36/52, 60/113 and next 11/24 reconcile to the dated scan. Refetched 1 Dec prices differ in size, with identical sign. |
-| 3 | Silver | partial | 11/16 spot declines plus 5/6 from the supplementary tape. Dated SI covers one more, SLV daily covers all 24. The 1 Feb 2019 pre-release mark is absent. |
+| 3 | Silver | partial | Spot fell 11/16 in the original panel, 5/6 on added Dukascopy dates and 1/1 on HistData. On 1 Dec 2026 dated SI covers the remaining spot gap. Daily SLV covers 24/24. |
 | 3 | Cash DXY | partial | Index marks cover 5/24 half-hours, DX futures 21/24, and a separately labelled OANDA reconstruction 24/24. |
 | 3 | Five-year real yield | partial | US Treasury real constant-maturity changes on 24/24 dates. No public half-hour TIPS tape found. |
 | 3 | ISM services | partial | 116 gold windows and 37 paired forecasts yield seven qualifying releases. No substitution for missing price forecasts. |

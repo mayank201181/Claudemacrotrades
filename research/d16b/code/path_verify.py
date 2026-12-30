@@ -26,8 +26,15 @@ def check():
         def compare(tag,offset,row,columns):
             anchor = v.gross_close.iat[offset]
             future = v.iloc[offset+1:]
-            pnl = np.array([min(anchor,future.gross_low.min()),max(anchor,future.gross_high.max()),
-                            future.gross_close.iat[-1]])-anchor-v.cost.iat[0]
+            gross = np.array([min(anchor,future.gross_low.min()),max(anchor,future.gross_high.max()),
+                              future.gross_close.iat[-1]])-anchor
+            if asset=="TU":
+                # jobs.py expresses TU changes on a half-unit grid. The archived
+                # decimal quotes round each endpoint to 1e-7 point on some dates.
+                rounded = np.rint(2*gross)/2
+                assert np.max(np.abs(gross-rounded)) <= 128*1e-7 + 1e-9
+                gross = rounded
+            pnl = gross-v.cost.iat[0]
             np.testing.assert_allclose(pnl,row[columns].astype(float),rtol=0,atol=1e-6,err_msg=str((date,asset,tag)))
             actual.add((date,tag))
 
