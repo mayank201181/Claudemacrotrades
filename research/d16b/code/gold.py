@@ -7,7 +7,7 @@ from subprocess import check_output
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
-from gold_inputs import dukascopy, CACHE, D16, ROOT, daily_context, fetch, reports, scan, services, silver, spot, yahoo
+from gold_inputs import dukascopy, silver_2023, CACHE, D16, ROOT, daily_context, fetch, reports, scan, services, silver, spot, yahoo
 from gold_chance import chance
 from jobs_fx import basket
 
@@ -79,6 +79,15 @@ def fresh(g, xau, gc):
     fill = cross.silver_bp.isna() & alt.notna()
     cross.loc[fill,'silver_bp'] = alt[fill]
     cross.loc[fill,'xag_source'] = 'Dukascopy 5m'
+    extra = silver_2023()
+    alt = pd.Series([move(slice_bars(extra,d,1)) for d in dates],index=dates)
+    fill = cross.silver_bp.isna() & alt.notna()
+    cross.loc[fill,'silver_bp'] = alt[fill]
+    cross.loc[fill,'xag_source'] = 'Dukascopy 1m'
+    si = bars('SIH27.CMX.5m.json',5)
+    cross['siH27_bp'] = [move(slice_bars(si.close,d,5)) if pd.isna(v) else np.nan
+                         for d,v in cross.silver_bp.items()]
+    cross['siH27_roll_bp'] = np.where(cross.siH27_bp.notna(),0.,np.nan)
     cross['dx_roll_bp_assumed'] = np.where(cross.dx_bp.notna(),0.,np.nan)
     for key in ['real5','slv']:
         # For a one-session move crossing the year, the previous observation
@@ -93,6 +102,11 @@ def fresh(g, xau, gc):
     s['source_gold'] = np.where(s.index<=xau.index.max(),'XAU','GC')
     s['m30_bp'] = [move(slice_bars(xau.close,d,1) if d<=xau.index.max()
                         else slice_bars(gc.close,d,5)) for d in s.index]
+    aux = dukascopy('goldduk.csv',1)
+    alt = pd.Series([move(slice_bars(aux.close,d,1)) for d in s.index],index=s.index)
+    fill = s.m30_bp.isna() & alt.notna()
+    s.loc[fill,'m30_bp'] = alt[fill]
+    s.loc[fill,'source_gold'] = 'Dukascopy XAU M1'
     s['gc_roll_bp_assumed'] = np.where((s.source_gold=='GC') & s.m30_bp.notna(),0.,np.nan)
     save(s,'services')
     return cross, s

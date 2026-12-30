@@ -11,3 +11,5 @@ Selected from twelve D16 topics and many splits. Preserve D16 topic 2 dates, clo
 7. Show 5 January forecasts by source and timestamp and GC continuous close versus simple trailing 50/200 observed closes through 29 December (background only). Treat 5% search and 10% BH as separate tests in the assignment grade.
 
 Coverage note filed before any item 3 calculation. Use the additional SilverAI Dukascopy UTC archive for missing XAG observations, requiring all seven M5 marks from the same source. Where the D16 future lacks a one-minute tape, retain the original futures verdict and show the entire 10:01 to 10:30 leg using Dukascopy gold spot as a separate supplement. Report matched-instrument delayed outcomes separately. Never combine spot and futures levels within a leg.
+
+Final input note before running. Fill 2023 XAG gaps from a second Dukascopy UTC tape requiring all 31 minute marks. If a late-2026 XAG print is still absent, report SIH27 separately, outside the fresh vote. Apply the same complete-minute requirement to the additional Dukascopy XAU tape on services dates missing from the original intraday feeds.

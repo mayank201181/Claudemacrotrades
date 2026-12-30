@@ -41,7 +41,9 @@ def fetch():
         ('silverduk.csv','xagusd_5m','76fde8b1ad0c801f777189f2402577fea2a1fe776e591ac92bcab5446254650d'),
         ('goldduk.csv','xauusd_1m','312f8f21e922a29f3df6c9d2b0d6c9b89aba58324397d85460465735d16b33b8')]:
         requests.append((name, RAW+'ravi-kumar0025/SilverAI/8e55eeb54e501515f7341a53fd17ffee5b366610/data/raw/dukascopy/'+symbol+'.csv', pin))
-    for ticker in ['GCZ26.CMX', 'GCG27.CMX']:
+    requests.append(('xag2023.csv.gz', RAW+'super3461/Trading-data/a97fb0414afadab47f4c8d82ea81e990f96aa133/m1/SILVER_XAG/SILVER_XAG_1m_2023.csv.gz',
+                     '3591a550b7ea221f89fd09c71dbcdde18a250df057893b9501883c413aa66e59'))
+    for ticker in ['GCZ26.CMX', 'GCG27.CMX', 'SIH27.CMX']:
         requests.append((ticker+'.5m.json', f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=5m&period1=1793577600&period2=1798588800', None))
     requests.append(('GCG27.CMX.1m.json', 'https://query1.finance.yahoo.com/v8/finance/chart/GCG27.CMX?interval=1m&period1=1796083200&period2=1796169600', None))
     for y in range(2016,2027):
@@ -144,3 +146,11 @@ def dukascopy(name, step):
     x = x[x.close.between(x.low,x.high) & x.low.gt(0)].between_time('10:00','10:30')
     assert x.index.is_unique
     return x
+
+
+def silver_2023():
+    x = pd.read_csv(CACHE/'xag2023.csv.gz')
+    x.index = pd.DatetimeIndex(pd.to_datetime(x.t,unit='s',utc=True)).tz_convert(NY).tz_localize(None) + pd.Timedelta('1min')
+    x = x[x.c.between(x.l,x.h) & x.l.gt(0)].between_time('10:00','10:30')
+    assert x.index.is_unique
+    return x.c
