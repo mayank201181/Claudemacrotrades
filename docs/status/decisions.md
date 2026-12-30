@@ -1,6 +1,6 @@
 # Decisions
 
-- 30 Dec: a fresh Trade ideas tab after Themes: Fable 5.2 max (its only job) and Neon, 2 days to 3 months, cash and plain vanilla options, probability judged and never from the stop and target distances, two rounds a day, no compulsion (his words 15:21, 15:22, 15:25 SGT; Open items 160). The pause of the old books stands.
+- 30 Dec: a fresh Trade ideas tab after Themes: Fable 5.2 max (its only job) and Neon, 2 days to 3 months, cash and plain vanilla options, probability judged and never from the stop and target distances, two rounds a day, no compulsion; 50R a year for each book, 1R a trade as a rule, halved after 25R lost, counted as 2027 from 31 Dec (his words 15:21, 15:22, 15:25, 15:40 SGT; Open items 160). The pause of the old books stands.
 - 29 Dec: `STATUS.md` becomes one short page, everything else stays word for word in `docs/status/`, one file per item (his card yes, 07:49 SGT; PR #1286).
 
 <!-- word for word from STATUS.md at 0a89510; new text goes ABOVE this line -->

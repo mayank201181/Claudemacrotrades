@@ -6,7 +6,7 @@
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, type Change, change, checkIdea, type Idea, type Market, market, type Prices, type Row } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, type Prices, reviewDue, type Row, sizeBad } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -79,11 +79,15 @@ async function post(b: any) {
     }
     changed++; said.push(`ok change ${c.n} ${c.do}`);
   }
+  const rows = (await sql<Rec[]>`select * from dash.trade_ideas where model = ${model}`).map(row);
   for (const i of ideas) {
     const bad = checkIdea(i, today), m = market(i?.market)!;
     if (bad) { said.push(`REFUSED ${i?.id}: ${bad}`); continue; }
+    const big = sizeBad(book(rows), i.size);
     if (JSON.stringify(i).length > 40000) { said.push(`REFUSED ${i.id}: too long`); continue; }
     if ((await sql`select 1 from dash.trade_ideas where model = ${model} and uid = ${i.id}`).length) { said.push(`already there: ${i.id}`); continue; }
+    if (big) { said.push(`REFUSED ${i.id}: ${big}`); continue; }
+    rows.push({ status: 'waiting', body: i, posted: now, s: {} });
     if (b.dry) { fresh++; said.push(`ok ${i.id}`); continue; }
     const [r] = await sql`insert into dash.trade_ideas (model, n, uid, d, round, body)
       select ${model}, coalesce(max(n), 0) + 1, ${i.id}, ${today}, ${b.round}, ${sql.json({ ...i, market: m.code, name: m.name, cls: m.cls, dp: m.dp } as never)} from dash.trade_ideas where model = ${model} returning n`;
@@ -91,6 +95,7 @@ async function post(b: any) {
   }
   if (!b.dry) await sql`insert into dash.trade_rounds (model, d, round, note, fresh, changed) values (${model}, ${today}, ${b.round}, ${String(b.note ?? '').slice(0, 1500)}, ${fresh}, ${changed})
     on conflict (model, d, round) do update set at = now(), note = excluded.note, fresh = trade_rounds.fresh + excluded.fresh, changed = trade_rounds.changed + excluded.changed`;
+  for (const r of await sql<Rec[]>`select * from dash.trade_ideas where model = ${model}`) if (reviewDue({ ...row(r), log: r.log as { at: number }[] }, now)) said.push(`DECIDE: the review of hedge ${r.n} is due. Send a change for it: keep, close, stop, target or until, with why`);
   return json({ said, dry: !!b.dry, priced: b.dry ? null : await price(model) });
 }
 
@@ -108,7 +113,8 @@ Deno.serve(async (req) => {
     if (b.act === 'post') return await post(b);
     if (b.act === 'book') {
       const rows = await sql`select n, uid, status, posted_at, body, s, log from dash.trade_ideas where model = ${b.model} and (status in ('waiting', 'open') or updated_at > now() - interval '7 days') order by n`;
-      return json({ model: b.model, ideas: rows });
+      const all = (await sql<Rec[]>`select * from dash.trade_ideas where model = ${b.model}`).map(row);
+      return json({ model: b.model, budget: book(all), review_due: rows.filter((r) => reviewDue({ ...row(r as unknown as Rec), log: r.log }, Date.now())).map((r) => r.n), ideas: rows });
     }
     if (b.act === 'news') {
       // Grok's live mails as they reached the dashboard since a moment, as plain text: what a night round reads instead of the whole package.

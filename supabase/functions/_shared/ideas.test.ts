@@ -3,11 +3,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, bars, baseRate, bs, change, checkIdea, DAY, endOf, type Idea, market, MARKETS, type Row, weekdays } from './ideas.ts';
+import { advance, atRisk, bars, baseRate, book, bs, change, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, type Row, sizeBad, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
-const idea = (x: Partial<Idea> = {}): Idea => ({ id: 'test-one', market: 'HSI', side: 'long', until: '2027-02-01', stop: { atr: 1 }, target: { atr: 2 }, odds: { target: .45, stop: .4, time: .15, time_r: 0 }, why: { fundamental: 'A made-up reason that is long enough.' }, wrong: 'A made-up event.', ...x });
+const idea = (x: Partial<Idea> = {}): Idea => ({ id: 'test-one', size: 1, bet: 'long zebras', market: 'HSI', side: 'long', until: '2027-02-01', stop: { atr: 1 }, target: { atr: 2 }, odds: { target: .45, stop: .4, time: .15, time_r: 0 }, why: { fundamental: 'A made-up reason that is long enough.' }, wrong: 'A made-up event.', ...x });
 const hour = (i: number, c: number, h = c + 5, l = c - 5): Bar => ({ ts: T0 + i * HOUR, o: c - 1, h, l, c, live: true });
 // Past sessions of range 100, all closed before T0.
 const daily: Bar[] = Array.from({ length: 45 }, (_, i) => ({ ts: T0 - (45 - i) * DAY, o: 1000, h: 1050, l: 950, c: 1000, sd: new Date(T0 - (45 - i) * DAY).toISOString().slice(0, 10), ce: T0 - (45 - i) * DAY + 8 * HOUR }));
@@ -77,13 +77,17 @@ test('a change of mind counts from the next hour on, and a stop may only be tigh
 });
 test('options: textbook price, spread, expiry, premium is the most that can be lost', () => {
   near(bs('call', 100, 100, 1, .2, .05, 0), 10.4506, 1e-3); near(bs('put', 100, 100, 1, .2, .05, 0), 5.5735, 1e-3);
-  const FXI = market('FXI')!, o = idea({ market: 'FXI', stop: undefined, target: undefined, odds: undefined, option: { legs: [{ cp: 'call', side: 'buy', pct: 100 }, { cp: 'call', side: 'sell', pct: 110 }], ends: [{ p: .3, pct: 92 }, { p: .3, pct: 102 }, { p: .4, pct: 112 }] } });
+  const FXI = market('FXI')!, o = idea({ market: 'FXI', stop: undefined, target: undefined, odds: undefined, option: { quoted_at: new Date(T0 + HOUR).toISOString(), legs: [{ cp: 'call', side: 'buy', level: 40, iv: .32 }, { cp: 'call', side: 'sell', level: 44, iv: .28 }], ends: [{ p: .3, pct: 92 }, { p: .3, pct: 102 }, { p: .4, pct: 112 }] } });
+  const now = Date.now; Date.now = () => T0 + 2 * HOUR; // the quote must be fresh
   assert.equal(checkIdea(o, '2027-01-04'), '');
+  assert.match(checkIdea({ ...o, option: { ...o.option!, legs: [{ cp: 'call', side: 'buy', level: 40 } as never] } }, '2027-01-04'), /needs iv/);
   assert.match(checkIdea({ ...o, market: 'HSI' }, '2027-01-04'), /priced only on/);
-  assert.match(checkIdea({ ...o, option: { ...o.option!, legs: [{ cp: 'call', side: 'sell', pct: 105 }] } }, '2027-01-04'), /bought options only/);
+  assert.match(checkIdea({ ...o, option: { ...o.option!, legs: [{ cp: 'call', side: 'sell', level: 42, iv: .3 }] } }, '2027-01-04'), /bought options only/); Date.now = now;
   const b = (i: number, c: number): Bar => ({ ts: T0 + i * HOUR, o: c, h: c + .1, l: c - .1, c, live: true }), vol = [b(0, 30)], p = { d: [], vol, rate: .04, div: .02 };
   const r = advance(row(o), FXI, { ...p, h: [b(1, 40), b(2, 41)] }, T0 + 9 * HOUR) as Row;
-  assert.deepEqual(r.s.K!.map((k) => k.k), [40, 44]); assert.ok(r.s.prem! > .5 && r.s.prem! < 1.5 && r.s.r! > 0 && r.s.ev! > 0);
+  assert.deepEqual(r.s.K!.map((k) => k.k), [40, 44]); near(r.s.K![0].dv, .02); near(r.s.K![1].dv, -.02);
+  const jump = advance(row(o), FXI, { ...p, vol: [...vol, b(2, 60)], h: [b(1, 40)] }, T0 + 9 * HOUR) as Row; near(jump.s.prem!, r.s.prem!, 1e-12); // the hour after the entry is not known yet
+  assert.ok(r.s.prem! > .5 && r.s.prem! < 1.5 && r.s.r! > 0 && r.s.ev! > 0);
   const end = endOf('2027-02-01'), at = (c: number) => advance(r, FXI, { ...p, h: [{ ...b(0, c), ts: end - 2 * HOUR }] }, end + HOUR) as Row;
   near(at(35).s.r!, -1); near(at(60).s.val!, 4); assert.equal(at(60).s.exit_why, 'time');
 });
@@ -99,4 +103,22 @@ test('a closing snapshot off the hour grid is not a bar', () => {
   const t = Array.from({ length: 8 }, (_, i) => T0 / 1000 + i * 3600), p = t.map((_, i) => 100 + i);
   const j = { chart: { result: [{ timestamp: [...t, t[7] + 1500], meta: {}, indicators: { quote: [{ open: [...p, 1], high: [...p, 1], low: [...p, 1], close: [...p, 1] }] } }] } };
   assert.equal(bars(j, '^HSI', false).length, 8);
+});
+test('risk budget: 50R a book, sizes cut after 25R lost, a stop at the entry frees its risk', () => {
+  const closed = (r: number, size: number): Row => ({ ...row(idea({ size })), status: 'closed', s: { r } });
+  assert.match(checkIdea(idea({ size: 3 }), '2027-01-04'), /size is the risk/); assert.match(checkIdea(idea({ bet: '' }), '2027-01-04'), /bet is empty/);
+  let b = book([]); assert.deepEqual([b.left, b.max, sizeBad(b, 2)], [50, 2, '']);
+  b = book([closed(-1, 2), closed(1.5, 1), row(idea({ size: .5 }))]); near(b.net, -.5); near(b.risk, .5); near(b.left, 49);
+  b = book(Array.from({ length: 13 }, () => closed(-1, 2))); assert.equal(b.max, 1); assert.match(sizeBad(b, 2), /1R is the largest size now and 0.5R the rule/); assert.equal(sizeBad(b, 1), '');
+  b = book([...Array.from({ length: 20 }, () => closed(-1, 2)), ...Array.from({ length: 10 }, () => row())]); near(b.left, 0); assert.match(sizeBad(b, .5), /only 0.0R/);
+  assert.equal(book([closed(5, 2)]).left, 50, 'profit does not add to the budget');
+  const o = go([hour(1, 1000), hour(2, 1050)], row(idea({ size: 2 }))); near(atRisk(o), 2);
+  near(atRisk({ ...o, s: { ...o.s, lv: [...o.s.lv!, { at: T0, stop: 950, target: 1200 }] } }), 1); near(atRisk({ ...o, s: { ...o.s, lv: [...o.s.lv!, { at: T0, stop: 1010, target: 1200 }] } }), 0);
+});
+test('a hedge may cost money, says what it is for, and must be decided on after its review', () => {
+  const h = { covers: 'Ideas 1 and 2', cost: '0.2R if nothing happens', saves: 'About 2R', review: '2027-01-13T14:00:00Z', plan: 'Close after the number.' }, bad = { stop: { atr: 1 }, target: { atr: 1 }, odds: { target: .4, stop: .5, time: .1 } };
+  assert.equal(checkIdea(idea({ ...bad, hedge: h }), '2027-01-04'), ''); assert.match(checkIdea(idea({ ...bad, hedge: { ...h, saves: '' } }), '2027-01-04'), /missing: saves/); assert.match(checkIdea(idea({ hedge: { ...h, review: '2027-03-01T00:00:00Z' } }), '2027-01-04'), /review/);
+  const r = go([hour(1, 1000)], row(idea({ ...bad, hedge: h }))); assert.equal(r.status, 'open'); const at = Date.parse(h.review);
+  assert.equal(reviewDue({ ...r, log: [] }, at - 1), false); assert.equal(reviewDue({ ...r, log: [{ at: at - 5 }] }, at), true); assert.equal(reviewDue({ ...r, log: [{ at: at + 5 }] }, at + 9), false);
+  assert.equal(typeof change(r, HSI, { n: 1, do: 'keep', why: 'x' }, at), 'object'); assert.match(change(go([hour(1, 1000)]), HSI, { n: 1, do: 'keep', why: 'x' }, at) as string, /for a hedge/);
 });

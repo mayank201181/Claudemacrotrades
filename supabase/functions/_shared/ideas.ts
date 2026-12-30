@@ -77,15 +77,16 @@ export const market = (code: unknown) => MARKETS.find((m) => m.code === String(c
 
 // ---------- what a model hands in ----------
 export type Lvl = { atr?: number; level?: number };
-export type Leg = { cp: 'call' | 'put'; side: 'buy' | 'sell'; pct?: number; level?: number };
+export type Leg = { cp: 'call' | 'put'; side: 'buy' | 'sell'; level: number; iv: number }; // a listed strike and its own quoted volatility, 0.21 = 21%
 export type Idea = {
-  id: string; market: string; side: 'long' | 'short'; until: string; stop?: Lvl; target?: Lvl;
+  id: string; size: number; bet: string; market: string; side: 'long' | 'short'; until: string; stop?: Lvl; target?: Lvl;
   odds?: { target: number; stop: number; time: number; time_r?: number };
-  option?: { legs: Leg[]; ends: { p: number; pct: number }[] };
+  option?: { quoted_at: string; legs: Leg[]; ends: { p: number; pct: number }[] };
   why: Record<string, string>; steps?: string[]; wrong: string; links?: { t: string; u: string }[];
+  hedge?: { covers: string; cost: string; saves: string; review: string; plan: string }; // his words 30 Dec 2026, 15:42 SGT
   base?: unknown; name?: string; cls?: string; dp?: number;
 };
-export type Change = { n: number; do: 'close' | 'stop' | 'target' | 'until'; level?: number; until?: string; why: string; odds?: { target: number; stop: number; time: number; time_r?: number } };
+export type Change = { n: number; do: 'close' | 'stop' | 'target' | 'until' | 'keep'; level?: number; until?: string; why: string; odds?: { target: number; stop: number; time: number; time_r?: number } };
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isDay = (s: unknown) => typeof s === 'string' && /^20\d\d-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));
@@ -99,6 +100,8 @@ export function checkIdea(i: Idea, today: string): string {
   const m = market(i?.market);
   if (!m) return `market ${i?.market} is not on the sheet`;
   if (!/^[a-z0-9-]{3,40}$/.test(String(i.id ?? ''))) return 'id: 3 to 40 small letters, digits or dashes';
+  if (!num(i.size) || i.size <= 0 || i.size > 2) return 'size is the risk in R: 1 as a rule, 0.5 for low conviction, 2 for very high';
+  if (!String(i.bet ?? '').trim()) return 'bet is empty: name in two to four words what this is really a bet on, the same words for the same bet';
   if (!isDay(i.until)) return 'until is YYYY-MM-DD';
   const days = (Date.parse(i.until) - Date.parse(today)) / DAY;
   if (days < 2 || days > 92) return `it would run ${days} days; the limits are 2 days and 3 months`;
@@ -107,13 +110,20 @@ export function checkIdea(i: Idea, today: string): string {
   if (odd.length) return `why has ${odd.join(', ')}; the parts are ${WHY.join(', ')}`;
   if (!i.why || typeof i.why !== 'object' || !Object.values(i.why).some((x) => String(x ?? '').trim().length > 20)) return 'why is empty';
   if (!String(i.wrong ?? '').trim()) return 'wrong (what would prove it wrong) is empty';
+  if (i.hedge) {
+    const h = i.hedge, gap = (['covers', 'cost', 'saves', 'plan'] as const).filter((k) => !String(h[k] ?? '').trim());
+    if (gap.length) return `a hedge says what it covers, what it costs, what loss it saves and the plan; missing: ${gap.join(', ')}`;
+    if (!(Date.parse(h.review) > 0) || !/T/.test(h.review) || Date.parse(h.review) > endOf(i.until)) return 'hedge.review is the time it will be looked at again, before its last day, such as 2027-01-13T14:00:00Z';
+  }
   if (i.option) {
     if (!m.vol) return `options are priced only on ${MARKETS.filter((x) => x.vol).map((x) => x.code).join(', ')}`;
     const L = i.option.legs, E = i.option.ends;
     if (!Array.isArray(L) || !L.length || L.length > 2) return 'an option has one leg, or two for a spread';
-    for (const l of L) if (!['call', 'put'].includes(l.cp) || !['buy', 'sell'].includes(l.side) || num(l.pct) === num(l.level) || (l.pct ?? 1) <= 0 || (l.level ?? 1) <= 0) return 'a leg needs cp, side, and either pct (100 = at the money) or level';
+    for (const l of L) if (!['call', 'put'].includes(l.cp) || !['buy', 'sell'].includes(l.side) || !num(l.level) || l.level <= 0) return 'a leg needs cp, side and level (a listed strike)';
+    if (!L.every((l) => num(l.iv) && l.iv > 0.02 && l.iv < 3)) return 'each leg needs iv, the quoted volatility of that strike and expiry (0.21 = 21%); without a real one there is no option idea';
+    if (!(Math.abs(Date.now() - Date.parse(i.option.quoted_at)) < 4 * DAY)) return 'quoted_at is the time of those volatilities, at most 4 days ago';
     if (L[0].side !== 'buy' || (L[1] && (L[1].side !== 'sell' || L[1].cp !== L[0].cp))) return 'bought options only: buy one, or buy one and sell a further one of the same type';
-    if (L[1] && num(L[0].pct) && num(L[1].pct) && (L[0].cp === 'call' ? L[1].pct! <= L[0].pct! : L[1].pct! >= L[0].pct!)) return 'the sold strike must lie further out than the bought one';
+    if (L[1] && (L[0].cp === 'call' ? L[1].level <= L[0].level : L[1].level >= L[0].level)) return 'the sold strike must lie further out than the bought one';
     if (!Array.isArray(E) || E.length < 3 || !E.every((e) => num(e.p) && num(e.pct) && e.p >= 0 && e.pct > 0) || Math.abs(E.reduce((s, e) => s + e.p, 0) - 1) > 0.011) return 'ends: at least three possible prices at expiry (pct of the entry price) whose p add up to 1';
     if (Math.abs(E.reduce((s, e) => s + e.p * e.pct, 0) - 100) > 25) return 'ends are far from the entry price; is pct written as 105 for +5%?';
     return '';
@@ -122,8 +132,32 @@ export function checkIdea(i: Idea, today: string): string {
   for (const [k, v] of [['stop', i.stop], ['target', i.target]] as const) if (!v || num(v.atr) === num(v.level) || (v.atr ?? 1) <= 0) return `${k} needs either atr (above 0) or level`;
   const bad = oddsBad(i.odds);
   if (bad) return bad;
-  if (num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!) > 0)) return 'EV is not positive at these odds';
+  if (!i.hedge && num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!) > 0)) return 'EV is not positive at these odds';
   return '';
+}
+
+// A hedge whose review time has passed and about which nothing was decided since. The first round after the event must say keep, close or change.
+export const reviewDue = (r: Row & { log: { at: number }[] }, now: number) => ['waiting', 'open'].includes(r.status) && !!r.body.hedge && Date.parse(r.body.hedge.review) <= now && !r.log.some((l) => l.at >= Date.parse(r.body.hedge!.review));
+
+// ---------- risk budget ----------
+// His words, 30 Dec 2026, 15:40 SGT: 50R a year for each book; 1R a trade as a rule, 0.5R or 2R by conviction, no number of trades to reach;
+// once 25R are lost, 0.5R as a rule, 1R for high conviction. 1R of a trade = its size: the loss at the first stop, or the premium.
+export const BUDGET = 50, CUT = 25;
+// What an open or waiting idea can still lose, in R of the budget: to its present stop, or its premium.
+export function atRisk(r: Row): number {
+  if (!['waiting', 'open'].includes(r.status)) return 0;
+  const lv = r.s.lv;
+  if (!lv) return r.body.size;
+  const dir = r.body.side === 'short' ? -1 : 1;
+  return r.body.size * Math.max(0, (dir * (r.s.entry! - lv.at(-1)!.stop)) / Math.abs(r.s.entry! - lv[0].stop));
+}
+export function book(rows: Row[]): { net: number; risk: number; left: number; max: number } {
+  const net = rows.filter((r) => r.status === 'closed').reduce((x, r) => x + r.s.r! * r.body.size, 0), risk = rows.reduce((x, r) => x + atRisk(r), 0);
+  return { net, risk, left: BUDGET + Math.min(0, net) - risk, max: net <= -CUT ? 1 : 2 };
+}
+export function sizeBad(b: ReturnType<typeof book>, size: number): string {
+  if (size > b.max) return `the book has lost ${(-b.net).toFixed(1)}R, so ${b.max}R is the largest size now and ${b.max / 2}R the rule`;
+  return size > b.left + 1e-9 ? `only ${Math.max(0, b.left).toFixed(1)}R of the 50R budget is free (net loss plus open risk)` : '';
 }
 
 // ---------- prices ----------
@@ -192,7 +226,8 @@ export type State = {
 };
 export type Row = { status: 'waiting' | 'open' | 'closed' | 'void'; body: Idea; posted: number; s: State };
 export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: number };
-const nearest = (h: Bar[] | undefined, at: number) => { const b = h?.filter((x) => x.ts <= at).at(-1); return b && at - b.ts < 4 * DAY ? b.c / 100 : null; };
+// The last volatility whose hour was over at that moment, never one from an hour still to come.
+const nearest = (h: Bar[] | undefined, at: number) => { const b = h?.filter((x) => x.ts + HOUR <= at).at(-1); return b && at - b.ts < 4 * DAY ? b.c / 100 : null; };
 const YEAR = 365 * DAY;
 // Brings one idea up to `now`. Returns the new row, or a reason why nothing could be done (left as it was, never guessed).
 export function advance(row: Row, m: Market, p: Prices, now: number): Row | string {
@@ -208,17 +243,19 @@ export function advance(row: Row, m: Market, p: Prices, now: number): Row | stri
     if (i.option) {
       const vol = nearest(p.vol, at);
       if (vol == null || p.rate == null || p.div == null) return 'no volatility, rate or dividend to price the option with';
-      const K = strikes(i.option.legs, b.c), prem = value(K, b.c, (endOf(until) - at) / YEAR, vol, p.rate, p.div);
+      const then = nearest(p.vol, Date.parse(i.option.quoted_at));
+      if (then == null) return 'no volatility index at the time of the quote';
+      const K = strikes(i.option.legs, then), prem = value(K, b.c, (endOf(until) - at) / YEAR, vol, p.rate, p.div);
       if (!(prem > 0)) return gone('the structure has no premium at the entry price');
       const ev = optionEV(K, b.c, i.option.ends, prem);
-      if (!(ev > 0)) return gone(`at the entry price the option costs too much: EV ${ev.toFixed(2)} of the premium`);
+      if (!i.hedge && !(ev > 0)) return gone(`at the entry price the option costs too much: EV ${ev.toFixed(2)} of the premium`);
       Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(atr ? { atr } : {}) });
     } else {
       if (atr == null) return 'fewer than 21 daily sessions for the ATR';
       const L = levels(i, b.c, atr, m.dp);
       if (typeof L === 'string') return gone(L);
       const ev = EVof(L.rr, i.odds!);
-      if (!(ev > 0)) return gone(`at the entry price the odds no longer pay: EV ${ev.toFixed(2)}R`);
+      if (!i.hedge && !(ev > 0)) return gone(`at the entry price the odds no longer pay: EV ${ev.toFixed(2)}R`);
       Object.assign(s, { entry: b.c, entry_at: at, atr, rr: L.rr, ev, lv: [{ at, stop: L.stop, target: L.target }], r: 0, last: b.c, last_at: at });
     }
     status = 'open';
@@ -243,6 +280,7 @@ export function change(row: Row, m: Market, c: Change, now: number): { s: State;
   if (!['waiting', 'open'].includes(row.status)) return `it is already ${row.status}`;
   if (!String(c.why ?? '').trim()) return 'why is empty';
   if (c.odds && oddsBad(c.odds)) return oddsBad(c.odds);
+  if (c.do === 'keep') return i.hedge ? { s, was: null, to: null } : 'keep is for a hedge whose review is due; an idea you do not change needs no entry';
   if (c.do === 'close') return { s: { ...s, ask: s.ask ?? now }, was: null, to: null };
   if (c.do === 'until') {
     const today = new Date(now + 8 * HOUR).toISOString().slice(0, 10), from = new Date(s.entry_at ?? row.posted).toISOString().slice(0, 10);
@@ -252,7 +290,7 @@ export function change(row: Row, m: Market, c: Change, now: number): { s: State;
     if (m.last && c.until! > m.last) return `${m.code} must end by ${m.last}`;
     return { s: { ...s, until: c.until }, was: s.until ?? i.until, to: c.until! };
   }
-  if (!['stop', 'target'].includes(c.do)) return 'do is close, stop, target or until';
+  if (!['stop', 'target'].includes(c.do)) return 'do is close, stop, target, until or keep';
   if (i.option) return 'an option has no stop or target; close it instead';
   if (row.status !== 'open') return 'it is not entered yet; close it and post it again with new levels';
   if (!num(c.level) || c.level <= 0) return 'level is a price';
@@ -312,17 +350,15 @@ export function baseRate(d: Bar[], side: 'long' | 'short', stopAtr: number, targ
 export const weekdays = (a: string, b: string) => { let n = 0; for (let t = Date.parse(a) + DAY; t <= Date.parse(b); t += DAY) if (new Date(t).getUTCDay() % 6) n++; return n; };
 
 // ---------- options ----------
-// Black-Scholes at one volatility for all strikes (the published volatility index of that market): no skew. Said on the card.
+// Black-Scholes, each strike at its own quoted volatility. After the quote a strike keeps its distance (dv) to the market's published volatility
+// index, which the live job can read every hour: the skew is the quoted one, the level moves with the index. American exercise is left out.
 export function bs(cp: 'call' | 'put', s: number, k: number, t: number, v: number, r: number, q: number): number {
   const w = cp === 'call' ? 1 : -1;
   if (!(t > 0) || !(v > 0)) return Math.max(0, w * (s - k));
   const d1 = (Math.log(s / k) + (r - q + (v * v) / 2) * t) / (v * Math.sqrt(t)), d2 = d1 - v * Math.sqrt(t);
   return w * (s * Math.exp(-q * t) * normCdf(w * d1) - k * Math.exp(-r * t) * normCdf(w * d2));
 }
-export type Strike = { cp: 'call' | 'put'; w: 1 | -1; k: number };
-export const strikes = (legs: Leg[], spot: number): Strike[] => {
-  const step = spot > 10000 ? 50 : spot > 2000 ? 25 : spot > 100 ? 1 : 0.5;
-  return legs.map((l) => ({ cp: l.cp, w: l.side === 'buy' ? 1 : -1, k: num(l.level) ? l.level! : Math.round((spot * l.pct!) / 100 / step) * step }));
-};
-export const value = (K: Strike[], s: number, t: number, v: number, r: number, q: number) => K.reduce((x, l) => x + l.w * bs(l.cp, s, l.k, t, v, r, q), 0);
+export type Strike = { cp: 'call' | 'put'; w: 1 | -1; k: number; dv: number };
+export const strikes = (legs: Leg[], index: number): Strike[] => legs.map((l) => ({ cp: l.cp, w: l.side === 'buy' ? 1 : -1, k: l.level, dv: l.iv - index }));
+export const value = (K: Strike[], s: number, t: number, v: number, r: number, q: number) => K.reduce((x, l) => x + l.w * bs(l.cp, s, l.k, t, Math.max(0.03, v + l.dv), r, q), 0);
 export const optionEV = (K: Strike[], spot: number, ends: { p: number; pct: number }[], premium: number) => ends.reduce((x, e) => x + e.p * value(K, (spot * e.pct) / 100, 0, 0, 0, 0), 0) / premium - 1;

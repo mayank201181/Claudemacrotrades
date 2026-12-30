@@ -53,7 +53,7 @@ if (act === 'book') {
     const [s, t] = atrs(i, x), b = base(x, i.side, s, t, i.until);
     if (b) i.base = { from: b.from, all: b.all, alike: b.alike, season: b.season, alike_is: b.alike_is, stop_atr: +s.toFixed(2), target_atr: +t.toFixed(2), days: weekdays(today, i.until) };
     const ev = EVof(t / s, i.odds!), note = b ? `history: target first ${pc(b.all.target)}, stop first ${pc(b.all.stop)}${b.alike ? `; days like now ${pc(b.alike.target)}, ${pc(b.alike.stop)} (${b.alike.apart} apart)` : ''}` : 'no history to count';
-    said.push(`${ev > 0 ? 'ok' : 'REFUSED'} ${i.id}: ${i.market} ${i.side} at ${x.last.c}, stop ${s.toFixed(2)} ATR, target ${t.toFixed(2)} ATR, your odds ${pc(i.odds!.target)}, ${pc(i.odds!.stop)}, ${pc(i.odds!.time)}, EV ${ev.toFixed(2)}R; ${note}`);
+    said.push(`${ev > 0 || i.hedge ? 'ok' : 'REFUSED'} ${i.id}: ${i.market} ${i.side} at ${x.last.c}, stop ${s.toFixed(2)} ATR, target ${t.toFixed(2)} ATR, your odds ${pc(i.odds!.target)}, ${pc(i.odds!.stop)}, ${pc(i.odds!.time)}, EV ${ev.toFixed(2)}R; ${note}`);
   }
   console.log(said.join('\n') || 'no new ideas');
   if (act === 'post') console.log(JSON.stringify(await call({ ...R, act: 'post', key: key() }), null, 1));

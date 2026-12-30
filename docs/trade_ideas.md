@@ -10,6 +10,11 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 - The probability is a judgment. It is **never** worked out from the distances of stop and target.
 - Entry is the close of the first hour of trading. A model may change its mind any day; the card changes only then.
 - Two rounds a day, Asia (on the page by 11:00 SGT) and New York (by 11:00 New York time). No compulsion: a round with no idea is a good round.
+- Risk budget (30 Dec 2026, 15:40 SGT): each book has 50R for the year. 1R a trade as a rule, 0.5R for low and 2R for very high conviction; no number of
+  trades to reach, none to stay under. Once a book has lost 25R net: 0.5R as a rule, 1R for high conviction, less than 0.5R for low.
+- Portfolio construction (30 Dec 2026, 15:42 SGT): a model may add a hedge, also one that is not its view, when its ideas lean one way or before a big number.
+  Never compulsory. A hedge needs a clear plan, and the model must look at it again after the number.
+- Both books start empty on 31 Dec 2026 and count as 2027 from the first trade. A split into YTD and since inception comes only at the end of 2027.
 - No order is ever sent to a broker.
 
 ## What the code does with them
@@ -18,12 +23,16 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 - **Exit**: target when touched, stop on an hourly close (the exit rule of 23 Oct 2026), both in one hour counts as the stop; last day, 22:00 UTC;
   or the first hourly close after the model asks to close. A stop may only be tightened. New levels count from the next hour.
 - **R**: 1R = entry to the first stop, or the premium. Price only, no carry and no costs.
+- **Budget**: a new idea is refused when net loss plus open risk would pass 50R, or when it is over 2R (1R once 25R are lost). Open risk = to the present stop.
+- **Hedge**: may have a negative expected value; says what it covers, costs and saves. Once its `review` time has passed, every post answers DECIDE until a change
+  is sent for it (`keep`, `close`, `stop`, `target`, `until`). The stats count hedges apart; the risk budget holds them.
 - **ATR**: average true range of 20 full sessions before entry (FX on the 17:00 New York cut).
 - **Past cases**: from every session since 2000, how often this stop or this target came first within the same number of sessions; the same for
   days with the same trend, and for the same time of year. Shown on the card beside the model's own odds, with the number of cases that do not
   overlap, and beside stop / (stop + target), which is what no edge gives.
-- **Options** are priced by the code from the market's Cboe volatility index (SPX, NDX, EEM, FXI, EWZ, TLT, GLD, USO), one volatility for all strikes.
-  Free option quotes cannot be read (Cboe refuses programs), so these are model prices, not quotes; low strikes are too cheap in them.
+- **Options** need the quoted volatility of every strike, read from Interactive Brokers market data (delayed, middle), so the skew is real. The live job
+  cannot reach that quote feed: between quotes it moves each strike's volatility with the market's Cboe index, so only SPX, NDX, EEM, FXI, EWZ, TLT, GLD
+  and USO are possible. Without a quoted volatility an option idea is refused. Middle price, no dealing spread, European exercise.
 - An idea that has no positive expected value, or is past its stop or target, at the entry hour is not entered, and the card says why.
 
 ## Parts
@@ -47,16 +56,18 @@ Futures are dated contracts with a last day in `MARKETS`. **By mid February 2027
                { "n": 5, "do": "target", "level": 101.2, "why": "...", "odds": { "target": 0.5, "stop": 0.3, "time": 0.2, "time_r": 0.1 } },
                { "n": 6, "do": "until", "until": "2027-02-26", "why": "..." } ],
   "ideas": [
-    { "id": "short-xxxyyy-31dec", "market": "EURUSD", "side": "short", "until": "2027-01-29",
+    { "id": "short-xxxyyy-31dec", "size": 1, "bet": "Dollar up on ...", "market": "EURUSD", "side": "short", "until": "2027-01-29",
       "stop": { "atr": 1.5 }, "target": { "level": 1.0123 },
       "odds": { "target": 0.45, "stop": 0.40, "time": 0.15, "time_r": 0.1 }, "steps": ["Start: ...", "Plus 5: ...", "Minus 3: ..."],
       "why": { "fundamental": "", "catalyst": "", "trigger": "", "technical": "", "trend": "", "positioning": "", "priced": "", "seasonality": "", "options": "" },
       "wrong": "What would prove it wrong.", "links": [ { "t": "name", "u": "https://..." } ] },
-    { "id": "fxi-callspread-31dec", "market": "FXI", "side": "long", "until": "2027-02-19",
-      "option": { "legs": [ { "cp": "call", "side": "buy", "pct": 100 }, { "cp": "call", "side": "sell", "pct": 108 } ],
+    { "id": "fxi-callspread-31dec", "size": 0.5, "bet": "China policy", "market": "FXI", "side": "long", "until": "2027-02-19",
+      "option": { "quoted_at": "2026-12-30T21:00:00Z",
+                  "legs": [ { "cp": "call", "side": "buy", "level": 31, "iv": 0.207 }, { "cp": "call", "side": "sell", "level": 34, "iv": 0.203 } ],
                   "ends": [ { "p": 0.35, "pct": 94 }, { "p": 0.30, "pct": 101 }, { "p": 0.35, "pct": 110 } ] },
       "steps": [], "why": {}, "wrong": "", "links": [] } ] }
 ```
 
 `stop` and `target` take `atr` (distance) or `level` (price). `time_r` is the average result in R when time runs out. `ends` are the prices the model
-expects at expiry, in % of the entry price. Leave out parts of `why` that say nothing. `id` is yours and never used twice.
+expects at expiry, in % of the entry price. A hedge adds `"hedge": { "covers": "", "cost": "", "saves": "", "review": "2027-01-13T14:00:00Z", "plan": "" }`. Leave out parts of `why` that say nothing. `id` is yours and never used twice. `size` is the risk in R. `bet`
+names in a few words what the idea is really a bet on; the same words for the same bet, so that the stats can add them up.

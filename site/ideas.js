@@ -20,16 +20,25 @@
   const pc = (v) => (v == null || !Number.isFinite(v) ? '–' : `${Math.round(100 * v)}%`);
   const tone = (v) => (v > 0.005 ? 'pos' : v < -0.005 ? 'neg' : '');
   const atr = (x, level) => (x.s.atr ? `${(Math.abs(level - x.s.entry) / x.s.atr).toFixed(1)} ATR` : '');
+  const size = (x) => x.body.size ?? 1, won = (x) => (x.s.r == null ? null : x.s.r * size(x)); // the result in R of the book's budget
   const lv = (x) => x.s.lv?.[x.s.lv.length - 1];
   const option = (x) => !!x.body.option;
   const until = (x) => x.s.until || x.body.until;
   const safe = (u) => (/^https:\/\//.test(u || '') ? u : '');
+  // An open idea whose market gave no price for a day or more (weekends left out) says so in its own row.
+  function stale(x) {
+    let t = x.s.last_at, n = 0;
+    while (t + 864e5 <= Date.now()) { t += 864e5; if (new Date(t).getUTCDay() % 6) n++; }
+    return n ? `<em class="warn">price of ${day(x.s.last_at)}, stale by ${n} day${n > 1 ? 's' : ''}</em>` : '';
+  }
   const id = (x) => `${x.model[0].toUpperCase()}${x.n}`;
   function legs(x) {
-    const k = x.s.K, L = x.body.option.legs, at = (l, i) => (k ? px(x, k[i].k) : l.level ? px(x, l.level) : `${l.pct}%`);
+    const k = x.s.K, L = x.body.option.legs, at = (l, i) => (k ? px(x, k[i].k) : px(x, l.level));
     return L.length > 1 ? `${L[0].cp} spread ${at(L[0], 0)} / ${at(L[1], 1)}` : `${L[0].cp} ${at(L[0], 0)}`;
   }
-  const title = (x) => (option(x) ? `${x.body.name}: ${legs(x)}` : `${x.body.side === 'short' ? 'Short' : 'Long'} ${x.body.name}`);
+  const name = (x) => (option(x) ? `${x.body.name}: ${legs(x)}` : `${x.body.side === 'short' ? 'Short' : 'Long'} ${x.body.name}`);
+
+  const title = (x) => `${x.body.hedge ? 'Hedge: ' : ''}${name(x)}`;
 
   // ---------- the table ----------
   const asked = (l) => (l?.atr ? `${l.atr} ATR` : '');
@@ -37,18 +46,18 @@
     const s = x.s, wait = x.status === 'waiting', L = lv(x), first = s.lv?.[0];
     if (option(x)) {
       const width = s.K?.length > 1 ? Math.abs(s.K[0].k - s.K[1].k) : null;
-      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}`] : ['', ''], stop: ['−1.0R', 'the premium, most it can lose'],
-        target: width && s.prem ? [`+${(width / s.prem - 1).toFixed(1)}R`, 'most it can make'] : ['None', 'held to expiry'] };
+      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}`] : ['', ''], stop: [`−${size(x).toFixed(1)}R`, 'the premium, most it can lose'],
+        target: width && s.prem ? [`+${((width / s.prem - 1) * size(x)).toFixed(1)}R`, 'most it can make'] : ['None', 'held to expiry'] };
     }
     const far = (k) => (L ? [px(x, L[k]), atr(x, L[k]) + (L[k] !== first[k] ? ', moved' : '')] : x.body[k]?.level ? [px(x, x.body[k].level), ''] : ['', asked(x.body[k])]);
     return { entry: s.entry ? [px(x, s.entry), ''] : ['', wait ? 'first hour close' : ''], stop: far('stop'), target: far('target') };
   }
   function state(x) {
     const s = x.s;
-    if (x.status === 'waiting') return `<small>to ${day(until(x))}</small>`;
+    if (x.status === 'waiting') return `<small>to ${day(until(x))}, size ${size(x)}R</small>`;
     if (x.status === 'void') return `<small>Not entered: ${x.esc(s.void_why || '')}</small>`;
-    if (x.status === 'closed') return `<small>${ENDS[s.exit_why] || 'Closed'} ${day(s.exit_at)} at ${px(x, s.exit)} <b class="${tone(s.r)}">${R(s.r)}</b></small>`;
-    return `<small>to ${day(until(x))}, now ${px(x, s.last)} <b class="${tone(s.r)}">${R(s.r)}</b>${s.ask ? ', closing' : ''}</small>`;
+    if (x.status === 'closed') return `<small>${ENDS[s.exit_why] || 'Closed'} ${day(s.exit_at)} at ${px(x, s.exit)} <b class="${tone(s.r)}">${R(won(x))}</b></small>`;
+    return `<small>to ${day(until(x))}, ${stale(x) || 'now'} ${px(x, s.last)} <b class="${tone(s.r)}">${R(won(x))}</b>${size(x) === 1 ? '' : ` on ${size(x)}R`}${s.ask ? ', closing' : ''}</small>`;
   }
   const two = (c) => `${c[0] ? `<span>${c[0]}</span>` : ''}${c[1] ? `<small>${c[1]}</small>` : ''}`;
   function table(rows, esc, empty) {
@@ -60,12 +69,12 @@
   }
 
   // ---------- what changed ----------
-  const WORD = { stop: 'Stop tightened', target: 'Target moved', until: 'Last day moved', close: 'The model decided to close' };
+  const WORD = { stop: 'Stop tightened', target: 'Target moved', until: 'Last day moved', close: 'The model decided to close', keep: 'Hedge looked at again and kept' };
   function events(x) {
     const out = [{ at: +new Date(x.posted), t: 'New idea', y: '' }], s = x.s;
     if (s.entry_at) out.push({ at: s.entry_at, t: `Entered at ${px(x, s.entry)}`, y: '' });
-    for (const l of x.log) out.push({ at: l.at, t: `${WORD[l.do]}${l.do === 'close' ? '' : ` from ${l.do === 'until' ? day(l.was) : px(x, l.was)} to ${l.do === 'until' ? day(l.to) : px(x, l.to)}`}`, y: l.why });
-    if (x.status === 'closed') out.push({ at: s.exit_at, t: `${ENDS[s.exit_why]} at ${px(x, s.exit)}, ${R(s.r)}`, y: '' });
+    for (const l of x.log) out.push({ at: l.at, t: `${WORD[l.do]}${['close', 'keep'].includes(l.do) ? '' : ` from ${l.do === 'until' ? day(l.was) : px(x, l.was)} to ${l.do === 'until' ? day(l.to) : px(x, l.to)}`}`, y: l.why });
+    if (x.status === 'closed') out.push({ at: s.exit_at, t: `${ENDS[s.exit_why]} at ${px(x, s.exit)}, ${R(won(x))}`, y: '' });
     if (x.status === 'void') out.push({ at: +new Date(x.posted) + 1, t: `Not entered: ${s.void_why || ''}`, y: '' });
     return out;
   }
@@ -83,21 +92,22 @@
     if (option(x)) {
       return `<h3>Odds and expected value</h3><p>Where the model sees the price at expiry, against the entry price:</p>
         <table class="ti-mini"><tr><th>Price at expiry</th><th>Chance</th></tr>${b.option.ends.map((e) => `<tr><td>${e.pct >= 100 ? '+' : '−'}${Math.abs(e.pct - 100).toFixed(1).replace(/\.0$/, '')}%</td><td>${pc(e.p)}</td></tr>`).join('')}</table>
-        ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b>, where 1R is the premium paid.</p>` : ''}
-        <p class="muted small">Model price from the market's volatility index${x.s.vol ? ` (${(100 * x.s.vol).toFixed(1)} at entry)` : ''}, the same for every strike. It is not a dealer quote: out of the money puts usually cost more than this.</p>`;
+        ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b>, for each 1R of premium paid.</p>` : ''}
+        <p class="muted small">Priced from the quoted volatility of each strike (${b.option.legs.map((l) => `${px(x, l.level)} at ${(100 * l.iv).toFixed(1)}%`).join(', ')}, Interactive Brokers, ${when(b.option.quoted_at)}), moved with the market's volatility index since. Middle price, without the dealing spread.</p>`;
     }
     const rr = x.s.rr ?? (b.stop?.atr && b.target?.atr ? b.target.atr / b.stop.atr : null), coin = rr ? 1 / (1 + rr) : null;
     const line = (n, c) => (c ? `<tr><td>${n}</td><td>${pc(c.target)}</td><td>${pc(c.stop)}</td><td>${pc(c.time)}</td><td>${c.apart ?? ''}</td></tr>` : '');
     return `<h3>Odds and expected value</h3><table class="ti-mini"><tr><th></th><th>Target first</th><th>Stop first</th><th>Time out</th><th>Cases</th></tr>
       ${line('<b>The model</b>', o)}${h ? line('Past, all days', h.all) + line('Past, trend like now', h.alike) + line('Past, time of year', h.season) : ''}</table>
-      ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b>, reward to risk ${rr.toFixed(1)} to 1.${coin ? ` With no edge the target would come first ${pc(coin)} of the time; the model says ${pc(o.target / (o.target + o.stop))}.` : ''}</p>` : ''}
+      ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b> for each 1R at risk, reward to risk ${rr.toFixed(1)} to 1.${coin ? ` With no edge the target would come first ${pc(coin)} of the time; the model says ${pc(o.target / (o.target + o.stop))}.` : ''}</p>` : ''}
       ${b.steps?.length ? `<p>How the model got to its odds:</p><ul>${b.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${h ? `<p class="muted small">Past = every session since ${esc(h.from.slice(0, 4))} with a stop ${h.stop_atr} and a target ${h.target_atr} ATR away, over ${h.days} sessions. Cases = those that do not overlap. Trend like now: ${esc(h.alike_is || 'not known')}.</p>` : ''}`;
   }
   function card(x, esc) {
     const s = x.s, c = cells(x), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
     return `<p class="muted small">${id(x)}, ${WHO[x.model]}, ${esc(x.body.cls)}, posted ${when(x.posted)}</p><h2>${esc(title(x))}</h2><p>${state(x)}</p>
-      <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
+      <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
+      ${x.body.hedge ? `<h3>Why this hedge</h3><p><b>Covers:</b> ${esc(x.body.hedge.covers)}</p><p><b>Costs:</b> ${esc(x.body.hedge.cost)}</p><p><b>Saves:</b> ${esc(x.body.hedge.saves)}</p><p><b>Plan:</b> ${esc(x.body.hedge.plan)} Looked at again ${when(x.body.hedge.review)}.</p>` : ''}
       ${WHY.filter(([k]) => String(x.body.why?.[k] || '').trim()).map(([k, n]) => `<h3>${n}</h3>${paras(x.body.why[k], esc)}`).join('')}
       <h3>What would prove it wrong</h3>${paras(x.body.wrong, esc)}${odds(x, esc)}
       ${links.length ? `<h3>Sources</h3><ul>${links.map((l) => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t || l.u)}</a></li>`).join('')}</ul>` : ''}
@@ -106,33 +116,44 @@
 
   // ---------- stats ----------
   const mean = (a) => (a.length ? a.reduce((p, v) => p + v, 0) / a.length : null), sum = (a) => a.reduce((p, v) => p + v, 0);
+  // Hedges are counted apart: they are bought to lose a little, and would distort the hit rate. The risk budget holds both.
+  const views = (rows) => rows.filter((x) => !x.body.hedge);
   function stats(rows) {
-    const inn = rows.filter((x) => x.s.entry_at), done = inn.filter((x) => x.status === 'closed').sort((a, b) => a.s.exit_at - b.s.exit_at), r = done.map((x) => x.s.r), win = r.filter((v) => v > 0), loss = r.filter((v) => v <= 0);
+    const inn = rows.filter((x) => x.s.entry_at), done = inn.filter((x) => x.status === 'closed').sort((a, b) => a.s.exit_at - b.s.exit_at), r = done.map(won), win = r.filter((v) => v > 0), loss = r.filter((v) => v <= 0);
     let run = 0, worst = 0; for (const v of r) { run = v > 0 ? 0 : run + 1; worst = Math.max(worst, run); }
     let top = 0, now = 0, dip = 0; for (const v of r) { now += v; top = Math.max(top, now); dip = Math.max(dip, top - now); }
     const cash = done.filter((x) => !option(x)), open = inn.filter((x) => x.status === 'open');
     return { entered: inn.length, open: open.length, waiting: rows.filter((x) => x.status === 'waiting').length, void: rows.filter((x) => x.status === 'void').length, done: done.length, win: win.length, loss: loss.length,
-      hit: done.length ? win.length / done.length : null, avgWin: mean(win), avgLoss: mean(loss), total: done.length ? sum(r) : null, avg: mean(r), openR: open.length ? sum(open.map((x) => x.s.r)) : null, worst, dip: done.length ? dip : null,
-      best: r.length ? Math.max(...r) : null, bad: r.length ? Math.min(...r) : null, held: mean(done.map((x) => (x.s.exit_at - x.s.entry_at) / 864e5)), ev: mean(done.map((x) => x.s.ev)),
+      hit: done.length ? win.length / done.length : null, avgWin: mean(win), avgLoss: mean(loss), total: done.length ? sum(r) : null, avg: mean(r), openR: open.length ? sum(open.map(won)) : null, worst, dip: done.length ? dip : null,
+      best: r.length ? Math.max(...r) : null, bad: r.length ? Math.min(...r) : null, held: mean(done.map((x) => (x.s.exit_at - x.s.entry_at) / 864e5)), ev: mean(done.map((x) => x.s.ev * size(x))),
       said: mean(cash.map((x) => x.body.odds.target)), was: cash.length ? cash.filter((x) => x.s.exit_why === 'target').length / cash.length : null, saidStop: mean(cash.map((x) => x.body.odds.stop)), wasStop: cash.length ? cash.filter((x) => x.s.exit_why === 'stop').length / cash.length : null,
       cash: cash.length, ends: Object.fromEntries(Object.keys(ENDS).map((k) => [k, done.filter((x) => x.s.exit_why === k).length])) };
   }
-  const mention = (rows) => { const s = stats(rows); return `${s.entered} entered, ${s.win} profitable, ${s.loss} unprofitable, ${s.open} still open`; };
+  // As in the live job: an open or waiting idea can still lose the way to its present stop, or its premium.
+  const risk = (x) => (!['open', 'waiting'].includes(x.status) ? 0 : !x.s.lv ? size(x) : size(x) * Math.max(0, ((x.body.side === 'short' ? -1 : 1) * (x.s.entry - lv(x).stop)) / Math.abs(x.s.entry - x.s.lv[0].stop)));
+  function budget(cols, head) {
+    const both = cols.map(([, , r], i) => ({ i, net: Math.min(0, sum(r.filter((x) => x.status === 'closed').map(won))), risk: sum(r.map(risk)) }));
+    const line = (n, f) => `<tr><td>${n}</td>${both.map((s) => `<td>${f(s)}</td>`).join('')}</tr>`, live = cols[0][2].filter((x) => risk(x) > 0), bets = [...new Set(live.map((x) => x.body.bet || 'Not named'))];
+    const of = (rows, b) => sum(rows.filter((x) => (x.body.bet || 'Not named') === b).map(risk)), abs = (v) => `${v.toFixed(1)}R`;
+    return `<h3>Risk budget for 2027</h3><table class="ti-mini">${head}${line('Budget for the year', (s) => abs(s.i ? 50 : 100))}${line('Lost so far, net', (s) => (s.i ? abs(-s.net) : '–'))}${line('At risk now', (s) => abs(s.risk))}${line('Still free', (s) => (s.i ? abs(50 + s.net - s.risk) : '–'))}</table>
+      ${bets.length ? `<h3>At risk now, by bet</h3><table class="ti-mini">${head}${bets.sort((a, b) => of(live, b) - of(live, a)).map((b) => `<tr><td>${live[0].esc(b)}</td>${cols.map(([, , r]) => `<td>${abs(of(r, b))}</td>`).join('')}</tr>`).join('')}</table>` : ''}`;
+  }
+  const mention = (rows) => { const s = stats(views(rows)), h = rows.filter((x) => x.body.hedge && x.s.entry_at).length; return `${s.entered} entered, ${s.win} profitable, ${s.loss} unprofitable, ${s.open} still open${h ? `, and ${h} hedge${h > 1 ? 's' : ''}` : ''}`; };
   function statCard(all) {
-    const cols = [['Both', all], ['Fable', all.filter((x) => x.model === 'fable')], ['Neon', all.filter((x) => x.model === 'neon')]].map(([n, r]) => [n, stats(r), r]);
+    const cols = [['Both', all], ['Fable', all.filter((x) => x.model === 'fable')], ['Neon', all.filter((x) => x.model === 'neon')]].map(([n, r]) => [n, stats(views(r)), r]);
     const row = (n, f) => `<tr><td>${n}</td>${cols.map(([, s]) => `<td>${f(s) ?? '–'}</td>`).join('')}</tr>`, rr = (k) => (s) => (s[k] == null ? '–' : `<span class="${tone(s[k])}">${R(s[k])}</span>`), n = (k) => (s) => s[k];
     const head = `<tr><th></th>${cols.map(([c]) => `<th>${c}</th>`).join('')}</tr>`, one = cols[0][1];
-    const split = (name, groups) => { const g = groups.map(([label, test]) => [label, cols.map(([, , r]) => stats(r.filter(test)))]).filter(([, s]) => s[0].entered);
+    const split = (name, groups, hedges) => { const g = groups.map(([label, test]) => [label, cols.map(([, , r]) => stats((hedges ? r : views(r)).filter(test)))]).filter(([, s]) => s[0].entered);
       return g.length ? `<h3>${name}</h3><table class="ti-mini">${head}${g.map(([l, s]) => `<tr><td>${l}</td>${s.map((v) => `<td>${v.entered ? `${v.win} of ${v.done} won${v.done ? `, <span class="${tone(v.total)}">${R(v.total)}</span>` : ''}` : '–'}</td>`).join('')}</tr>`).join('')}</table>` : ''; };
     const span = (x) => (Date.parse(x.body.until) - Date.parse(x.d)) / 864e5;
-    return `<h2>All stats</h2><p class="muted small">1R is what an idea risks: entry to its first stop, or the premium of an option. Price only: no carry, no costs.</p>
+    return `<h2>All stats</h2><p class="muted small">Each book has 50R for 2027, counted from the first idea on 31 Dec 2026. An idea risks 1R as a rule, 0.5R or 2R by conviction, from entry to its first stop, or the premium of an option. Price only: no carry, no costs.</p>
       <table class="ti-mini">${head}${row('Entered', n('entered'))}${row('Still open', n('open'))}${row('Profitable', n('win'))}${row('Unprofitable', n('loss'))}${row('Waiting to enter', n('waiting'))}${row('Never entered', n('void'))}</table>
-      <h3>Closed ideas</h3><table class="ti-mini">${head}${row('Share that made money', (s) => pc(s.hit))}${row('Total', rr('total'))}${row('Average', rr('avg'))}${row('Average win', rr('avgWin'))}${row('Average loss', rr('avgLoss'))}${row('Best', rr('best'))}${row('Worst', rr('bad'))}${row('Longest losing run', n('worst'))}${row('Deepest fall from a high', (s) => (s.dip == null ? '–' : R(-s.dip)))}${row('Average days held', (s) => (s.held == null ? '–' : s.held.toFixed(1)))}</table>
+      ${budget(cols, head)}<h3>Closed ideas</h3><table class="ti-mini">${head}${row('Share that made money', (s) => pc(s.hit))}${row('Total', rr('total'))}${row('Average', rr('avg'))}${row('Average win', rr('avgWin'))}${row('Average loss', rr('avgLoss'))}${row('Best', rr('best'))}${row('Worst', rr('bad'))}${row('Longest losing run', n('worst'))}${row('Deepest fall from a high', (s) => (s.dip == null ? '–' : R(-s.dip)))}${row('Average days held', (s) => (s.held == null ? '–' : s.held.toFixed(1)))}</table>
       <h3>Open ideas</h3><table class="ti-mini">${head}${row('Result so far', rr('openR'))}</table>
       <h3>How they ended</h3><table class="ti-mini">${head}${Object.entries(ENDS).map(([k, l]) => row(l, (s) => s.ends[k])).join('')}</table>
       <h3>Are the odds honest?</h3>${one.done < FEW ? `<p class="small warn">Only ${one.done} closed so far. Under ${FEW} this says very little, and quick exits are counted first.</p>` : ''}
       <table class="ti-mini">${head}${row('Target first, as claimed', (s) => pc(s.said))}${row('Target first, in fact', (s) => pc(s.was))}${row('Stop first, as claimed', (s) => pc(s.saidStop))}${row('Stop first, in fact', (s) => pc(s.wasStop))}${row('Expected value claimed', rr('ev'))}${row('Average result', rr('avg'))}</table>
-      ${split('By asset class', CLASSES.map((c) => [c, (x) => x.body.cls === c]))}${split('By length', [['Up to 2 weeks', (x) => span(x) <= 14], ['2 to 6 weeks', (x) => span(x) > 14 && span(x) <= 42], ['Longer', (x) => span(x) > 42]])}${split('Cash or option', [['Cash', (x) => !option(x)], ['Option', option]])}`;
+      ${split('By asset class', CLASSES.map((c) => [c, (x) => x.body.cls === c]))}${split('By length', [['Up to 2 weeks', (x) => span(x) <= 14], ['2 to 6 weeks', (x) => span(x) > 14 && span(x) <= 42], ['Longer', (x) => span(x) > 42]])}${split('By size', [['Under 1R', (x) => size(x) < 1], ['1R', (x) => size(x) === 1], ['Over 1R', (x) => size(x) > 1]])}${split('Cash or option', [['Cash', (x) => !option(x)], ['Option', option]])}${split('Hedges, not counted above', [['Hedges', (x) => !!x.body.hedge]], true)}`;
   }
 
   // ---------- the page ----------
