@@ -189,33 +189,42 @@ def as_runner(cmd, cwd, stdin, minutes):
 
 def login(job, jid, tell):
     """The owner signs in from any device: the address goes into the status file, and the code that Antigravity asks
-    for comes back through a Google Doc named answer_<id>, which only the owner fills in. The code is never logged."""
-    c = ["codex", "login", "--device-auth"] if job["engine"] == "codex" else ["agy", "login", "--no-browser"]
-    words = AS_RUNNER + ["timeout", "--kill-after=30", str(int(job.get("timeout_min", 60)) * 60)] + c
-    p = subprocess.Popen(words, cwd="/home/runner", stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, text=True, errors="replace")
-    lines = []
-    threading.Thread(target=lambda: [lines.append(x) for x in p.stdout], daemon=True).start()
-    shown = sent = 0
-    while p.poll() is None:
+    for comes back through a Google Doc named answer_<id>, which only the owner fills in. The code is never logged.
+    ChatGPT's code lasts a quarter of an hour, so a fresh one is asked for until he is in or the time is up."""
+    codex = job["engine"] == "codex"
+    end, used = time.time() + 60 * int(job.get("timeout_min", 60)), ""
+    ask = ["codex", "login", "status"] if codex else ["agy", "login", "--status"]
+    text = ""
+    while time.time() < end:
+        if as_runner(ask, "/home/runner", None, 2)[0] == 0:
+            return tell(state="done", printed="", error="")
+        p = subprocess.Popen(
+            AS_RUNNER + ["timeout", "--kill-after=30", str(int(max(end - time.time(), 60)))]
+            + (["codex", "login", "--device-auth"] if codex else ["agy", "login", "--no-browser"]),
+            cwd="/home/runner", stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        lines = []
+        threading.Thread(target=lambda out=p.stdout, to=lines: [to.append(x) for x in out], daemon=True).start()
+        shown = 0
+        while p.poll() is None:
+            time.sleep(5)
+            if len(lines) != shown:
+                shown = len(lines)
+                text = re.sub(r"\x1b\[[0-9;]*m", "", b"".join(lines).decode("utf-8", "replace"))[-3000:]
+                tell(state="signin", printed=text)
+            if not codex:
+                try:
+                    doc = listing(folder()).get(f"answer_{jid}")
+                    code = call(f"{API}/{doc['id']}/export?mimeType=text/plain").decode("utf-8-sig") if doc else ""
+                    code = re.sub(r"\s", "", code)
+                except Exception:
+                    code = ""
+                if code and code != used:
+                    used = code
+                    p.stdin.write(code.encode() + b"\n")
+                    p.stdin.flush()
         time.sleep(5)
-        if len(lines) != shown:
-            shown = len(lines)
-            tell(state="signin", printed="".join(lines)[-3000:])
-        if job["engine"] == "agy" and not sent:
-            try:
-                doc = listing(folder()).get(f"answer_{jid}")
-                code = re.sub(r"\s", "", call(f"{API}/{doc['id']}/export?mimeType=text/plain").decode("utf-8-sig")) if doc else ""
-            except Exception:
-                code = ""
-            if code:
-                p.stdin.write(code + "\n")
-                p.stdin.flush()
-                sent = 1
-    check_cmd = ["codex", "login", "status"] if job["engine"] == "codex" else ["agy", "login", "--status"]
-    code, _, _ = as_runner(check_cmd, "/home/runner", None, 2)
-    tell(state="done" if code == 0 else "failed", printed="" if code == 0 else "".join(lines)[-1500:],
-         error="" if code == 0 else "not signed in")
+    ok = as_runner(ask, "/home/runner", None, 2)[0] == 0
+    tell(state="done" if ok else "failed", printed="" if ok else text, error="" if ok else "not signed in")
 
 
 def run(jid, job, files):
