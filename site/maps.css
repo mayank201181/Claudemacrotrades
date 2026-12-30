@@ -92,7 +92,7 @@
 @media (max-width: 560px) {
   .mp h1 { font-size: 20px; }
   .mp h1 span { font-size: 14px; }
-  .mp-controls { gap: 6px; grid-template-columns: minmax(0,1fr) 89px; margin: 10px 0; }
+  .mp-controls { gap: 6px; grid-template-columns: 1fr 1fr; margin: 10px 0; }
   .mp-controls select { padding-inline: 4px; font-size: 13px; }
   .mp-currencies { grid-column: auto; }
   .mp-currencies summary { padding: 3px 6px; font-size: 12px; }
