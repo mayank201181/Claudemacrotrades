@@ -1,0 +1,13 @@
+[
+  {
+    "topic": "Ten-year Treasury futures after record leveraged-fund shorts",
+    "headline": "The direction reversed in confirmation. ZN fell over ten settlements in 8/25 fresh, non-overlapping episodes (median +0.500 points), versus 7/8 original episodes (−0.867) from the first settlement after publication.",
+    "n": 25,
+    "base_rate": "On the adjusted ZN series, 430/912 eligible release dates from June 2009 and 405/836 from 3 Dec 2010 were lower over ten settlements. Original trend matches fell 28/40 times and fresh matches 56/125.",
+    "caveat": "D11 selected this idea from nine topics. The six-choice correction is within topic. Four fresh triggers predate the public backfill. Excluding those leaves 7/21 lower. All ZN outcomes are observed. One secondary TN settlement pair is missing.",
+    "assets": ["ZN", "US10Y", "ZT", "ZF", "TN", "ZB", "UB"],
+    "as_of": "2026-12-24",
+    "why_rejected": "The original result survives the entry delay, trend comparison and six-choice shift test (2.48%). Fresh ZN medians are positive in all six samples and 92.41% of calendar shifts equal or beat the fresh result in the predicted direction.",
+    "grade": "D"
+  }
+]
