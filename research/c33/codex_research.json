@@ -1,0 +1,11 @@
+{
+  "topic": "C33 | When this kind of news hit before",
+  "headline": "USDJPY fell in the first hour after 43 of 55 weak US payroll reports, versus 49% of matched hours. From 2019 it fell in 17 of 21 first hours but in just 4 of 21 windows from the first close through five more sessions.",
+  "n": 55,
+  "base_rate": 0.490909090909,
+  "caveat": "Grade A covers the first-hour hit rate after a first print at least 50,000 below the archived poll. The window includes the release jump. All discoveries tie at the resolution limit of 2,000 shifts. The later leg is descriptive.",
+  "assets": ["USDJPY"],
+  "as_of": "2026-12-24",
+  "grade": "A",
+  "why_rejected": "Reject persistent dollar weakness after the first close. In the later period the 4 of 21 downward moves trailed 47.6% on matched windows. The reversal does not establish an opposite signal."
+}

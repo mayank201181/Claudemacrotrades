@@ -1,0 +1,11 @@
+id,url,retrieved_utc,sha256
+yields,https://www.bis.org/publications/working-paper-527-expectations-and-risk-premia-8-30am-macroeconomic-announcements-and-yield-curve,2026-12-26T18:09:42.889610+00:00,346a956bb0f5244fdd5b835abe88caeb40bbbafa236fac0748d64dce3d0d3914
+cpi,https://www.federalreserve.gov/econres/feds/how-markets-process-macro-news-the-importance-of-investor-attention.htm,2026-12-26T18:09:42.348538+00:00,6c6c8af684870338e13f2503f0fc75229acd88ac0721b882f7229413a212ab65
+china,https://www.federalreserve.gov/econres/ifdp/files/ifdp1360.pdf,2026-12-26T18:09:43.211047+00:00,cc02d312834bb02e15cb6a1b7912a40b4e04b72a49af19c48a04c64556a27ca9
+trade,https://www.federalreserve.gov/econres/ifdp/files/ifdp1256.pdf,2026-12-26T18:09:43.274518+00:00,cda6ca17b32f77744c948cfd148ff5beda267de7ee4d219eae77e4c55b76436f
+monetary,https://www.federalreserve.gov/pubs/feds/2004/200466/200466pap.pdf,2026-12-26T18:09:42.918666+00:00,4b643f650f39cba24957d05dba10627d3eae53024c496345789e7c3ddc14ce9a
+cost,https://www.bis.org/publications/working-paper-1094-foreign-exchange-market,2026-12-26T18:09:43.888170+00:00,ea31d2f7c214b54c1d501bd2724f8c1feed30887dd97a9e38fd70236eed2b5fd
+treasury,https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html,2026-12-26T18:14:08.915194+00:00,eca41b643c5a4b5ca3937deb547ff5824f212fb261d63d5adda96518c7ed20e5
+bis93,https://www.bis.org/publications/working-paper-93-trading-volumes-volatility-and-spreads-foreign-exchange-markets-evidence-emerging-market-countries,2026-12-26T18:14:09.788494+00:00,5c0f0765f336866e4a1139b6490d625eeca9db69063ff4ce96efc703967f83cd
+pst,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv,2026-12-26T18:14:09.118175+00:00,a3458c27842b0ff1057c565e7d067f1db7ced9ee9084643185abadd383d87175
+fxfed,https://www.federalreserve.gov/pubs/ifdp/2007/903/ifdp903.htm,2026-12-26T18:14:09.140994+00:00,5967e824e2dc4307e030ee6b72c7292b66a231abc2a4c1e2ff5dbaa529f06790
