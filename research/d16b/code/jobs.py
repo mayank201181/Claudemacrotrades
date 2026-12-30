@@ -90,6 +90,23 @@ def yahoo(sym, width):
     return x
 
 
+def polygon(sym, dates):
+    # The public writer takes window_start UTC, stitches at 00:00 UTC
+    # on third Fridays and can retain an illiquid delivery contract.
+    # Never bridge an absent mark or substitute this for a D16 market.
+    hashes = {"ZT":"e661c825defe29e976cf64236200d0fd82b8bcda037a459f6d080339b5a2a8c9",
+              "ZF":"d8afdb373d5b74341a7d34470190d1d534527ff4295e53e7bf00aabc11e5b68b",
+              "ZN":"60ee15f6b682b4ae2ea7874c5e299bd51366c7bcaeac9983585662c18d08dc3b"}
+    name = sym+"_5min.csv"
+    url = ("https://raw.githubusercontent.com/kyewellsthebest/FutureTradingBot/"
+           "80ca34f0a1f12ea452ba86ba62600514691cba2d/data/polygon/"+name)
+    p = pd.read_csv(BytesIO(get(name, url, hashes[sym])))
+    p.index = pd.to_datetime(p.ts, utc=True).dt.tz_convert(NY).dt.tz_localize(None) + pd.Timedelta("5min")
+    p = p[(p.volume > 0) & p.close.between(p.low,p.high) & ~p.index.duplicated(keep=False)]
+    p = p[p.index.normalize().isin(dates)].sort_index()
+    return p
+
+
 def futures(sym, dates):
     # Adapt D16 t04_prices.five and mark. Preserve highs/lows and never mix feeds within an hour.
     blocks = []
@@ -102,6 +119,8 @@ def futures(sym, dates):
         z.columns = z.columns.str.lower()
         ok = ((z.volume > 0) | (z.high > z.low)) & z.close.between(z.low, z.high)
         blocks.append(("M5", z[ok & ~z.index.duplicated(keep=False)].sort_index()))
+    if sym == "FV":
+        blocks.append(("Polygon M5", polygon("ZF", dates)))
     blocks.append(("Yahoo M5", yahoo({"TU":"ZT", "TY":"ZN", "FV":"ZF"}[sym], "5m")))
     out = {}
     for date in dates:
@@ -170,6 +189,15 @@ def path(t, q):
         cases = cases.join(futures(a, dates))
     assert np.allclose(cases.TU_hour, cases.m60)
     cases = cases.join(rolls(dates))
+    # Record independent timing audit columns without using agreement as a filter.
+    for sym, unit in [("ZT",128), ("ZN",64)]:
+        p = polygon(sym, dates)
+        for date in dates:
+            steps = pd.date_range(date+pd.Timedelta("8h30min"), periods=13, freq="5min")
+            z = p.close.reindex(steps)
+            if z.notna().all():
+                cases.loc[date, sym+"_polygon_check"] = round((z.iloc[-1]-z.iloc[0])*unit*2)/2
+    cases["FV_roll_in_hour"] = 0.0 * cases.FV_hour.where(cases.FV_source.eq("Polygon M5"))
     for a in ["TU", "TY", "FV"]:
         k = a+"_intraday_roll_assumed"
         cases[k] = cases[k].where(cases[a+"_hour"].notna() & ~cases[a+"_IDs_day"].gt(1))
