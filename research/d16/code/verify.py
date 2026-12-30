@@ -188,6 +188,12 @@ def asia():
     assert np.allclose(a.cover,a.bids_bn/a.accepted_bn)
     assert np.allclose(a.tail_sen,(a.avg_price-a.low_price)*100,equal_nan=True,atol=.0001)
     assert a.tail_sen.count()==469
+    assert (a.tail_sen.isna()==(a.tenor.eq(30)&a.date.lt('2007-04-01'))).all()
+    check=frame('t11_crosscheck')
+    assert check.difference_bp.count()==18 and check[check.status=='stale'].naver_pct.isna().all()
+    ref=check.pivot(index='session',columns='tenor',values='naver_pct')
+    assert np.allclose(100*ref.diff().loc['2026-12-29',['2Y','10Y','30Y']],[2,5.8,5.8])
+    assert np.allclose(100*(ref['30Y']-ref['10Y']).iloc[-2:],130.2)
     w=frame('t11_windows')
     for tenor,expected in [(10,(264,149,137,16,14,9)),(30,(214,92,92,13,4,6))]:
         z=w[(w.tenor==tenor)&w.market.eq('yield')]

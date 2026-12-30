@@ -174,7 +174,7 @@
 | 11 | Check the complete 2005–26 auction list before returns | done | [264-month grid](details/t11_calendar.csv), [478 sales](details/t11_auctions.csv) frozen by hash. January 2005 and 2010 have no regular 30y in the early sparse MOF history. |
 | 11 | January 2027 MOF dates | done | [MOF calendar and both 28 Dec notices](details/t11_notes.md). 5 Jan 10y and 7 Jan 30y. Future outcomes pending. |
 | 11 | Cover | done | Competitive bids over competitive accepted, all 264 ten-year and 214 thirty-year auctions. |
-| 11 | Tail | partial | Price and yield tails on 264/264 and 205/214. MOF omits the average on nine early 30y sales, including January 2006 and 2007. |
+| 11 | Tail | partial | Price and yield tails on 264/264 and 205/214. MOF omits the average on nine early 30y sales, including January 2006 and 2007. [All precede the April 2007 switch](details/t11_notes.md#roster-frozen-before-price-matching). |
 | 11 | Own-tenor yields in five pre-sale sessions, D0, +1, +2 | done | [D−6→D−1, three daily increments and two cumulative changes](details/t11_windows.csv). All 478 auctions, Tokyo closes. |
 | 11 | JGB futures over the same windows | partial | All January windows use dated 10y JGB futures around both tenors. Vendor clock unverified. Some other-month rolls, 98 missing dates and no marks after 1 May 2026. |
 | 11 | USD/JPY same five pre-sale sessions | partial | [FX ledger](details/t11_windows.csv). NY 17:00. At least one pre-sale leg unknown on 6 Jan 2005 and 5 Jan 2017. |
@@ -185,7 +185,7 @@
 | 11 | BoJ rise within two months | done | [Decision dates and BIS effective-date cross-check](details/t11_boj.csv). All post-hike cases listed. One qualifying January per tenor. |
 | 11 | Pre-event price, trend, 2y, volatility and positioning | done | [C12 splits](details/t11_summary.csv). Separate unknown groups, local 2y, CFTC JPY only where public at the time. No corresponding JGB TFF used. |
 | 11 | Nearest five setups and outcomes | partial | [January and all months](details/t11_nearest.csv) from 25 Dec yields and 29 Dec FX. Futures responses shown on matched dates, current futures state missing. |
-| 11 | 22–29 Dec audit and latest state | partial | [Day-by-day grid](details/t11_audit.csv). FX through 29 Dec. Tokyo yields 28–29 Dec and all late-December futures missing. No carry across blanks. |
+| 11 | 22–29 Dec audit and latest state | partial | [Day-by-day grid](details/t11_audit.csv). FX through 29 Dec. MOF 28–29 Dec and late-December futures missing. [Independent quotes](details/t11_crosscheck.csv) on both dates have a material level difference on overlap. No splice. |
 | 11 | January mechanism | done | Story unknown. [Cover and tails](details/t11_notes.md) describe bidding conditions without identifying flows. |
 | 11 | Chart | done | [Every post-hike auction](charts/t11.png), D−1 to D0 and D−1 to D+2, both tenors and bases. |
 | 12 | Verify the December date, amount and record at HKMA | partial | [29 December reports](details/t12_reports.csv) support HK$35.3bn overnight on 28 December. [HKMA balance](details/t12_snapshot.csv) rose and reversed by HK$35.308bn. Direct gross loan and record unavailable. |
@@ -219,5 +219,5 @@
 - **Dollar funding** · Daily 1m and 3m JPY and EUR cross-currency basis, facility-specific repo totals and missing 26 Dec 2022 spot closes. NY Fed and Fiscal Data original hosts excluded. [Evidence and publication clocks](details/t08_notes.md#sources-wanted).
 - **Sovereign plans** · Dated historical funding remits, original timestamps and surveys, especially Korea, Italy, Indonesia, India, Germany and the UK. BoE ZIP downloads returned 403. [Other gaps](details/t09_notes.md#sources-wanted).
 - **China equity purchases** · Complete timestamped agency, issuer and local disclosures, particularly 2015–18. Dated mainland bond fix times and a matched SOE portfolio. [Gaps](details/t10.md#sources-wanted).
-- **JGBs** · MOF average prices and yields on nine early 30y sales, 28–29 Dec cash marks and continuous current OSE settlements. [Specific sources](details/t11_notes.md).
+- **JGBs** · Pre-April 2007 competitive bid distributions, official 28–29 Dec cash marks and continuous current OSE settlements. [Specific sources](details/t11_notes.md).
 - **Hong Kong** · Direct HKMA gross drawings after 26 Nov 2025 and the incident statement, current HKAB overnight and three-month fixings, and observed USDHKD one-year forward points. [Search and missing cases](details/t12.md#sources-wanted).

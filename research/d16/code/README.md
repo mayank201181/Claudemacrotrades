@@ -40,7 +40,7 @@ After the four releases, use the order **5 → 6 → 8 → 10 → 11 → 9 → 7
 8. **Dollar funding** • `t08_inputs`, `t08_calendar`, `t08_marks`, `t08_turns`, `t08_tables`, `t08_chart`, after the euro and common inputs. [Effective dates and coverage](../details/t08_notes.md). D05 at `5c360926425611cf7117ed200e3d19459bcc9025`.
 9. **Sovereign plans** • `t09_inputs`, `t09_japan`, `t09_early`, `t09_news`, `t09_roster`, `t09_windows`, `t09_report`. Run after 10 and 11. [Plan definitions, documents and country-year search](../details/t09_notes.md). D08 at `590753c4ef3c796014085b8ae2d3c936c4069d47`.
 10. **China buying** • `t10_inputs`, `t10_search`, `t10_wire`, `t10_roster`, `t10_scan`, `t10_report` after the PMI downloads. [Search limits](../details/t10.md). D13 at `7ca615b072d241188df8533797212739fd9c3918`.
-11. **Japanese auctions** • `t11_roster`, `t11_windows`, `t11_report`. [MOF sales and clocks](../details/t11_notes.md). C27 at `4a10de3a9f53ac256c8c67fccc5097e8358c1712`.
+11. **Japanese auctions** • `t11_roster`, `t11_windows`, `t11_report`, `t11_crosscheck`. [MOF sales and clocks](../details/t11_notes.md). C27 at `4a10de3a9f53ac256c8c67fccc5097e8358c1712`.
 12. **Hong Kong payments** • `t12_inputs`, `t12_news`, `t12_roster`, `t12_scan`, `t12_crosscheck`, `t12_report`. Run last. [Case definitions, alternative timestamps and balance check](../details/t12.md).
 
 ## Check the saved study offline

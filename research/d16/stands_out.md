@@ -221,7 +221,7 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 
 [MOF, 28 Dec](details/t11_notes.md) · **Tue 5 Jan, 10y about ¥2.6tn. Thu 7 Jan, 30y about ¥0.6tn.** The 18 Dec BoJ hike puts both inside the two-month window. Across all months after hikes, 10y yields rose on **14/16** auction days vs 149/264, but only **9/16** through the second subsequent close vs 137/264. Median tail widened to 5 sen from 3 on all 264, cover slipped to 3.14× vs 3.30×. THIN. Drawing 14 or more positives at random gives 0.74%, an optimistic comparison across just eight hikes. Only January 2026 qualifies, and its 6 Jan 10y move swung from +1.2bp to −2.8bp by the 8 Jan 30y sale.
 
-**Own-tenor yields, 2005–26** · higher / n and median bp from previous Tokyo close. Tail and cover are auction medians. Missing nine early 30y tails, including two Januaries.
+**Own-tenor yields, 2005–26** · higher / n and median bp from previous Tokyo close. Tail and cover are auction medians. The nine unreported 30y tails, including two Januaries, all predate the [April 2007 change to multiple-price bidding](details/t11_notes.md#roster-frozen-before-price-matching).
 
 | Sale | D0 | Through +2 | Tail sen (n) | Cover × |
 |---|---:|---:|---:|---:|
@@ -232,7 +232,7 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 | 30y Feb–Dec | 83/194 · −0.40 | 84/194 · −0.15 | 12 (187) | 3.46 |
 | 30y all | 92/214 · −0.35 | 92/214 · −0.25 | 12 (205) | 3.47 |
 
-- **Prior state** · At a 756-session high on D−1, yields rose on 5/10 and 6/12 sale days respectively. After hikes, 30y rose on only 4/13. December highs through 25 Dec were 2.810% and 4.043%, below October's 3.111% and 4.168%. [28–29 Dec missing](details/t11_audit.csv). After a positive prior week in January, 10y rose on 7/12 vs 14/22 and 30y on 4/9 vs 9/20.
+- **Prior state** · At a 756-session high on D−1, yields rose on 5/10 and 6/12 sale days respectively. After hikes, 30y rose on only 4/13. December highs through 25 Dec were 2.810% and 4.043%, below October's 3.111% and 4.168%. MOF marks are missing on 28–29 Dec. [A separate 29 Dec feed](details/t11_notes.md#second-source-for-the-last-two-sessions) shows 2.780% and 4.082%. Both rose 5.8bp from the 28th. After a positive prior week in January, 10y rose on 7/12 vs 14/22 and 30y on 4/9 vs 9/20.
 - **January story unknown.** [Five-session run-up by year-end leg](details/t11_turn_comps.csv) · [Futures, USD/JPY and daily changes](details/t11_tables.md) · [State splits](details/t11_summary.csv) · [Five nearest](details/t11_nearest.csv). Futures end 1 May. Provisional cash matches use 25 Dec and FX uses 29 Dec.
 
 ![Japan auction-day and cumulative second-close yield changes for every auction within two months of a BoJ hike](charts/t11.png)
