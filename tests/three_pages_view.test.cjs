@@ -1,6 +1,6 @@
-// News shows a button per daily page: Opus 5.6 and, from their first page, Grok, Codex and Neon (owner's
-// words, 28 Dec 2026). Opus alone moved to the older pages that day; Carbon is hidden since 29 Dec
-// and Antigravity since 30 Dec, their pages are kept.
+// News shows a button per daily page: Opus 5.6 and, from its first page, Neon (owner's
+// words, 30 Dec 2026). Opus alone moved to the older pages that day; Carbon is hidden since 29 Dec
+// and Antigravity, Grok and Codex since 30 Dec, their pages are kept.
 // The older pages and the Comparison are sub-tabs of Sources. Made-up rows only; no page text here.
 // Run: cd tests && npm ci && node three_pages_view.test.cjs
 const assert = require('node:assert/strict');
@@ -107,12 +107,12 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   $('#mainTabs [data-group="sources"]').click(); $('#sourceTabs [data-tab="questions"]').click(); o.press('gemini');
   await until(() => o.d.querySelectorAll('#sourceSeg button').length === 3, 'all sources of the day on Questions');
 
-  // Codex: a button from the first page on, with the day once it is not today's.
-  const g = load('https://desk.test/', { feeds: [feed('2026-12-26', 'grok_writer'), feed('2026-12-25', 'codex_writer'), ...FEEDS] });
+  // Grok's and Codex's pages are hidden since 30 Dec 2026, also when they have one; a button names its last day once it is not today's.
+  const g = load('https://desk.test/', { feeds: [feed('2026-12-26', 'grok_writer'), feed('2026-12-26', 'codex_writer'), ...FEEDS.filter((x) => x.source !== 'neon_writer' || x.d < '2026-12-26')] });
   await until(() => /Made-up opus_writer 2026-12-26/.test(g.feedText()), 'Opus 5.6 still opens first');
-  assert.deepEqual(g.seg(), ['Opus 5.6', 'Codex last Fri 25 Dec', 'Neon'], "Grok's page is hidden since 30 Dec 2026");
-  g.press('codex_writer');
-  await until(() => /Made-up codex_writer 2026-12-25/.test(g.feedText()), 'Codex');
+  assert.deepEqual(g.seg(), ['Opus 5.6', 'Neon last Fri 25 Dec']);
+  g.press('neon_writer');
+  await until(() => /Made-up neon_writer 2026-12-25/.test(g.feedText()), 'Neon of the day before');
 
   // Fable 5.2 max writes one page (30 Dec 2026): its button comes with that page, beside Opus.
   const f = load('https://desk.test/', { feeds: [feed('2026-12-26', 'fable_writer'), ...FEEDS] });
