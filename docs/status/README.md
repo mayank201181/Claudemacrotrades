@@ -172,6 +172,7 @@
 | [159](159.md) | Vol percentile maps (C60) | live | Gamma 1M on Analytics > Maps since 30 Dec. 5-day median vols first, latest day one tap away. Other maps off, reasons inside. |
 | [160](160.md) | Trade ideas tab | live | Fable 5.2 max and Neon, two rounds a day from 31 Dec. |
 | [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube show Opus 5.6, Codex, Grok, Neon and open on Opus. |
+| [162](162.md) | Opus digests from Codex's notes | open | Trial of 31 Dec done. Normal digests run unchanged until he chooses. |
 
 ## Sections
 
