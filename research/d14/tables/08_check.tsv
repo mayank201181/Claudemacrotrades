@@ -1,0 +1,13 @@
+December meeting, hike and multiple-dissent coverage	done	176 distinct published dates. D12 dates reconciled to Fed calendars, FF from 2007, C12 actions and named directive dissenters. Co-published calls counted once.
+Current meeting and scheduled release	done	9 December 2026 decision +25 bp, 12–0. 30 December 14:00 NY scheduled and excluded from outcomes.
+List gaps before outcomes	done	Eight focal meetings per decision year 2005–26, no gap over 60 days, 2004 December decision included by publication date.
+14:00 publication timestamp	partial	2005 nominal. Three conflicts and 10 April 2013 early release daily only.
+TU and TY 30 and 60 minutes	partial	Exact endpoint M5 and H1 with unknown intervals retained. Same-day 15:00 settlement proxy equals 60-minute mark.
+S&P 500 and DXY 30 and 60 minutes	partial	Cash SPX from 2010. USD index bid proxy from 2018 then Yahoo. Earlier daily only.
+Same-day and next close	partial	Daily and exact intraday paths where available. Next capped at two calendar days. Missing bars invalidate paths.
+First move retained or extended	done	08_retention reports nonzero first signs, 30 and 60 minute retention, daily fallback and extension with controls.
+Ordinary release comparisons and base rates	done	Signed and absolute medians and positive counts versus 109 ordinary and all 176 releases as available at each clock.
+Hawkish versus same-meeting press conference	done	94 paired texts, reproducible directional sentence counts against Chair and separate opening-only comparison. No numeric consensus.
+C12 pre-event splits	done	08_intraday_splits includes n and base for all states, same-day and next, plus shared daily splits.
+Five nearest state matches	done	08_intraday_nearest lists ranked states, coverage and subsequent results. Daily fallback retained where clock missing.
+Turn windows and holiday mechanism	done	Legs separated. One prior 26–31 December publication, story unknown.

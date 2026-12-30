@@ -1,0 +1,62 @@
+id,issuer,announce,start,kind,measure,signed,sources,clock,notice_days
+R01,US,2018-03-08,2018-03-23,tariff,Steel and aluminium §232,,2018.csv 201803710002a.pdf,,15
+R02,US,2018-05-08,2018-08-07,sanction,Iran first sanctions wave,,th382 th383 iran,,91
+R03,US,2018-05-08,2018-11-05,sanction,Iran second wave after November 4 wind-down,,th382 iran,,181
+R04,US,2018-06-15,2018-07-06,tariff,China list 1,,2018.csv 201803710002b.pdf tv20180616,,21
+R05,CN,2018-06-16,2018-07-06,tariff,US goods counterlist 1,,tv20180616,,20
+R06,CN,2018-07-16,2018-08-01,tariff,"Sugar duties, archive 66b8f9e4e38460e5",,wire.zip,,16
+R07,US,2018-08-07,2018-08-23,tariff,China list 2,,2018.csv 201806710002a.pdf tv20180809,,16
+R08,CN,2018-08-08,2018-08-23,tariff,US goods counterlist 2,,201806710002a.pdf tv20180809,late,15
+R09,US,2018-09-17,2018-09-24,tariff,China list 3,,2018.csv 201806710002b.pdf tv20180918 wire.zip,late,7
+R10,CN,2018-09-18,2018-09-24,tariff,"US counterlist 3, Beijing news date, same start as US",,201806710002b.pdf tv20180918 2018.csv wire.zip,late,6
+R11,US,2019-05-05,2019-05-10,tariff,"China list 3 rate increase, tweet 1125069835044573186",,trump 2019.csv tv20190514,,5
+R12,CN,2019-05-13,2019-06-01,tariff,List 3 counter-increase,,201806710002b.pdf tv20190514,late,19
+R13,US,2019-08-01,2019-09-01,tariff,"China list 4A, tweet 1156979446877962243, rate later changed",,trump 2019.csv tv20190824,,31
+R14,CN,2019-08-23,2019-09-01,tariff,US counterlist 4A,,201905710002a.pdf tv20190824,late,9
+R15,US,2020-01-24,2020-02-08,tariff,Derivative metals §232,,2020.csv,,15
+R16,US,2020-04-27,2020-06-29,export,Military end-use and CIV,,2020-07241 2020-07240,,63
+R17,US,2020-08-06,2020-08-16,tariff,Canadian aluminium,,2020.csv,,10
+R18,US,2020-11-12,2021-01-11,investment,"EO13959, Chinese military companies",2020-11-12,2022-03378,,60
+R19,US,2021-01-14,2021-03-16,export,Military intelligence and microprocessor controls,,2021-00977,,61
+R20,US,2021-04-15,2021-06-15,sanction,Russian sovereign primary bonds issued after June 14,,sov,,61
+R21,US,2021-06-03,2021-08-02,investment,"EO14032, military complex and surveillance",2021-06-03,2022-03378,,60
+R22,US,2022-02-22,2022-03-02,sanction,Russian sovereign secondary bonds issued after March 1,,debt,,8
+R23,US,2022-02-24,2022-03-26,sanction,Sberbank CAPTA,,gov,,30
+R24,US,2022-06-27,2022-07-27,tariff,Russian goods,,2022.csv,,30
+R25,US,2022-08-12,2022-10-14,export,ECCN 3D006 design software,,2022-17125,,63
+R26,US,2022-10-07,2022-10-12,export,US persons phase of chip controls,,2022-21658 asia,,5
+R27,US,2022-10-07,2022-10-21,export,Computing phase of chip controls,,2022-21658 asia,,14
+R28,US,2023-02-24,2023-03-10,tariff,Russian aluminium,,2023.csv,,14
+R29,US,2023-02-24,2023-04-10,tariff,Russian aluminium second phase,,2023.csv,,45
+R30,CN,2023-07-03,2023-08-01,export,Gallium and germanium licences,,20230331710002.pdf china.csv,late,29
+R31,US,2023-10-17,2023-11-17,export,Advanced computing and equipment rules,,2023-23049 2023-23055 asia,,31
+R32,CN,2023-10-20,2023-12-01,export,Graphite licences,,202312710002a.pdf china.csv,,42
+R33,CN,2024-05-30,2024-07-01,export,Aerospace licences,,202407710002.pdf china.csv,,32
+R34,US,2024-06-12,2024-09-12,sanction,Russia IT services,,ruslaws,,92
+R35,US,2024-09-13,2024-09-27,tariff,China 301 September phase,,2024.csv,,14
+R36,US,2024-09-13,2025-01-01,tariff,China 301 semiconductor phase,,2025q1.csv,,110
+R37,US,2024-10-28,2025-01-02,investment,"Outbound AI, quantum and semiconductors",,treas 2024-25422,,66
+R38,US,2024-12-11,2025-01-01,tariff,"China tungsten, wafers and polysilicon",,2025q1.csv,,21
+R39,US,2025-01-03,2025-04-08,export,Sensitive US data transfers,,2024-31486,,95
+R40,US,2025-01-10,2025-02-27,sanction,Russia petroleum services,,rus25,,48
+R41,US,2025-01-14,2025-03-17,export,"Connected vehicles rule, model-year phase-ins",,2025-00592,,62
+R42,CN,2025-02-04,2025-02-10,tariff,"US coal, gas and equipment",,202502710002a.pdf china.csv,,6
+R43,US,2025-02-10,2025-03-12,tariff,Section 232 steel and aluminium derivatives,,2025q1.csv diebg,,30
+R44,US,2025-02-27,2025-03-04,tariff,Additional China fentanyl and Canada/Mexico duties 4dafeff2df523864,,wire.zip c33.csv diebg,,5
+R45,CN,2025-03-04,2025-03-10,tariff,US agricultural goods,,tv20250304 china.csv,,6
+R46,US,2025-03-26,2025-04-03,tariff,Autos,,2025q2.csv,,8
+R47,US,2025-03-26,2025-05-03,tariff,Auto parts,,2025q2.csv,,38
+R48,US,2025-04-02,2025-04-09,tariff,"Reciprocal schedules, rates revised or suspended",2025-04-02,2025q2.csv exec diebg,late,7
+R49,US,2025-04-02,2025-05-02,tariff,"China parcel exemption withdrawal, rates revised",,2025q2.csv,late,30
+R50,CN,2025-04-04,2025-04-10,tariff,"US imports, rate changed before implementation",,tv20250404 china.csv,late,6
+R51,US,2025-06-12,2025-06-23,tariff,Steel derivatives,,2025q2.csv,,11
+R52,US,2025-07-30,2025-08-29,tariff,"Parcel exemption withdrawal, 94cdfea81900a4d9",,diebg wire.zip,,30
+R53,US,2025-07-31,2025-08-07,tariff,Revised country schedules,,diebg,late,7
+R54,US,2025-08-29,2025-12-31,export,Removal of China fab waivers,,2025-16735,,124
+R55,US,2025-09-29,2025-10-14,tariff,Timber and wooden furniture,,diebg,,15
+R56,US,2025-10-06,2025-11-01,tariff,"Heavy trucks, archive cc05ab5a8d61d2e9 and a28fb9ef5d796e2b",,wire.zip,,26
+R57,US,2026-04-02,2026-07-31,tariff,Patented drugs first tranche,2026-04-02,diebg,,120
+R58,US,2026-04-02,2026-09-29,tariff,Patented drugs second tranche,2026-04-02,diebg,,180
+R59,US,2026-06-01,2026-06-08,tariff,"Steel, aluminium and copper revision",2026-06-01,diebg,,7
+R60,US,2026-08-06,2026-12-04,tariff,Polysilicon and derivatives,2026-08-06,diebg,,120
+R61,US,2026-08-13,2026-09-03,tariff,Unmanned aircraft first tranche,2026-08-13,diebg archive,late,21

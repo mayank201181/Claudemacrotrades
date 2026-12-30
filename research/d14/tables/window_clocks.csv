@@ -1,0 +1,28 @@
+ny,sgt,event,source,id
+2026-12-28 11:30,2026-12-29 00:30,2y competitive cutoff,09_schedule,A_20261223_4.pdf
+2026-12-28 13:00,2026-12-29 02:00,5y competitive cutoff,09_schedule,A_20261223_5.pdf
+2026-12-29 13:00,2026-12-30 02:00,7y competitive cutoff,09_schedule,A_20261223_6.pdf
+2026-12-30 14:00,2026-12-31 03:00,FOMC minutes,08_calendar,https://www.federalreserve.gov/newsevents/2026-december.htm
+2026-12-31 08:30,2026-12-31 21:30,USDA Corn Net Export Sales,01_sources tv.csv,1001695206708
+2026-12-31 08:30,2026-12-31 21:30,USDA Soybean Net Export Sales,01_sources tv.csv,1001695206716
+2026-12-31 08:30,2026-12-31 21:30,Initial Jobless Claims,01_sources tv.csv,1001695589302
+2026-12-31 08:30,2026-12-31 21:30,Continuing Jobless Claims,01_sources tv.csv,1001695592001
+2027-01-07 08:30,2027-01-07 21:30,Initial Jobless Claims,01_sources tv.csv,1001695589402
+2027-01-07 08:30,2027-01-07 21:30,Continuing Jobless Claims,01_sources tv.csv,1001695592101
+2027-01-07 08:30,2027-01-07 21:30,Balance of Trade,01_sources tv.csv,1001697406702
+2027-01-07 08:30,2027-01-07 21:30,USDA Corn Net Export Sales,01_sources tv.csv,1001699769508
+2027-01-07 08:30,2027-01-07 21:30,USDA Soybean Net Export Sales,01_sources tv.csv,1001699769516
+2027-01-08 08:30,2027-01-08 21:30,Non Farm Payrolls,01_sources tv.csv,1001696953206
+2027-01-13 08:30,2027-01-13 21:30,Inflation Rate MoM,01_sources tv.csv,1001694372903
+2027-01-14 08:30,2027-01-14 21:30,Initial Jobless Claims,01_sources tv.csv,1001695589502
+2027-01-14 08:30,2027-01-14 21:30,Continuing Jobless Claims,01_sources tv.csv,1001695592201
+2027-01-14 08:30,2027-01-14 21:30,PPI MoM,01_sources tv.csv,1001696961803
+2027-01-14 08:30,2027-01-14 21:30,USDA Corn Net Export Sales,01_sources tv.csv,1001699769608
+2027-01-14 08:30,2027-01-14 21:30,USDA Soybean Net Export Sales,01_sources tv.csv,1001699769616
+2027-01-21 08:30,2027-01-21 21:30,Initial Jobless Claims,01_sources tv.csv,1001695589602
+2027-01-21 08:30,2027-01-21 21:30,Continuing Jobless Claims,01_sources tv.csv,1001695592301
+2027-01-21 08:30,2027-01-21 21:30,USDA Corn Net Export Sales,01_sources tv.csv,1001699769708
+2027-01-21 08:30,2027-01-21 21:30,USDA Soybean Net Export Sales,01_sources tv.csv,1001699769716
+2027-01-21 08:30,2027-01-21 21:30,Philadelphia Fed Manufacturing Index,01_sources tv.csv,1001699799003
+2027-01-22 08:30,2027-01-22 21:30,USDA Corn Net Export Sales,01_sources tv.csv,1001701706808
+2027-01-22 08:30,2027-01-22 21:30,USDA Soybean Net Export Sales,01_sources tv.csv,1001701706816

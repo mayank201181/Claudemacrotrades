@@ -1,0 +1,30 @@
+date,action,beijing,time_basis,D11_keys
+2018-06-16,US goods counterlist 1,12:00,"Day only, late approximate",R05
+2018-08-08,US goods counterlist 2,18:00,"Day only, late approximate",R08
+2018-09-18,"US counterlist 3, Beijing news date, same start as US",18:00,"Day only, late approximate",R10
+2019-05-13,List 3 counter-increase,18:00,"Day only, late approximate",R12
+2019-06-01,FedEx parcel probe,12:00,Weekend,0f49930e8e29 201905710002b
+2019-08-23,US counterlist 4A,18:00,"Day only, late approximate",R14
+2020-09-19,Unreliable Entity List rules,12:00,Weekend,f9399454abab 201905710002b 202209710002
+2022-12-12,WTO case on US chip controls,12:00,Day only,06ae1e3c337d
+2023-03-31,Micron security review,21:18,Snapshot 21:18,20230331710002 time2023-03-31
+2023-05-21,Micron purchase curb,21:14,Weekend,20230331710002 time2023-05-21
+2023-07-03,Gallium and germanium licences,20:11,Snapshot 20:11,20230331710002 USCN time2023-07-03
+2023-10-20,Graphite licences,12:00,Day only,202312710002a a9a6d2cdc831
+2023-12-21,Rare-earth processing technology ban,19:02,Snapshot 19:02,d95e19524f80 202312710002a time2023-12-21
+2024-05-30,Aerospace technology licences,12:00,Day only,202407710002 bec8fc3d9577
+2024-08-15,Antimony controls,12:00,Day only,6f1bace0ad3e
+2024-12-03,US minerals ban,17:19,Snapshot 17:19,202411710002 USCN 00f3f5e90b70 time2024-12-03
+2024-12-09,Nvidia antitrust probe,20:15,Snapshot 20:15,4edb699a6fa7 1b7486288e53 202412710002 time2024-12-09
+2025-02-04,"Google probe, metals and list",14:24,Snapshot 14:24,202502710002a 182aa2912710 UEL time2025-02-04
+2025-03-04,US listings and fibre probe,13:00,Snapshot 13h,202503710002a UEL time2025-03-04
+2025-04-04,"Rare earths, DuPont and list",18:00,Snapshot 18h,USCN UEL time2025-04-04
+2025-04-09,US entity listings,12:00,Day only,UEL
+2025-07-31,Nvidia security summons,12:00,Day only,9234932cfd1f
+2025-09-13,US analogue-chip dumping case,20:33,Weekend,time2025-09-13
+2025-09-15,Nvidia deal scrutiny,12:00,Day only,9205b5410a68
+2025-09-25,US defence technology listings,12:00,Day only,UEL
+2025-10-09,Rare-earth controls and listings,10:59,Snapshot 10:59,USCN 65adf5e936ba 777306f71bbb UEL time2025-10-09
+2026-03-27,US trade probes,12:00,Day only,d50763f1d48a
+2026-06-22,US rare-earth company listings,12:00,Day only,250128195248 UEL
+2026-08-05,Drone export curbs and sanctions,12:00,Day only,8a0f57cc1080 UEL

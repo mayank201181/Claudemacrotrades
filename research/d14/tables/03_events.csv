@@ -1,0 +1,52 @@
+id,news_date,date,brl_date,group,clock_ET,topic
+F01,2018-02-04,2018-02-04,2018-02-04,tariff,.,Sorghum dumping probe
+F02,2018-02-09,2018-02-09,2018-02-09,casualty,.,GMO issue prompts cancellation of corn cargoes
+F03,2018-03-09,2018-03-09,2018-03-09,casualty,.,Industry warns of Beijing targeting US soy
+F04,2018-03-23,2018-03-23,2018-03-23,tariff,.,Pork warning
+F05,2018-03-29,2018-03-29,2018-03-29,casualty,.,Soy council reports possible import curbs
+F06,2018-04-02,2018-04-02,2018-04-02,tariff,.,Ethanol duties threaten trade
+F07,2018-04-04,2018-04-04,2018-04-04,tariff,.,Soy added to reciprocal list
+F08,2018-04-17,2018-04-17,2018-04-17,tariff,.,Sorghum import deposits
+F09,2018-04-25,2018-04-25,2018-04-25,casualty,.,Reported soy buying halt amid sorghum dispute
+F10,2018-05-02,2018-05-02,2018-05-02,echo,.,Bunge confirms no new soy business
+F11,2018-05-18,2018-05-18,2018-05-18,casualty,.,Soy shipments scrapped as Brazil displaces US
+F12,2018-05-19,2018-05-19,2018-05-19,pledge,.,Washington joint statement to expand farm and energy trade
+F13,2018-05-23,2018-05-23,2018-05-23,pledge,.,Reported buying signal to state companies for grain
+F14,2018-06-16,2018-06-16,2018-06-16,tariff,.,Confirmation of first retaliatory list
+F15,2018-07-12,2018-07-12,2018-07-12,casualty,.,Post-duty stoppage in soy purchases
+F16,2018-09-26,2018-09-26,2018-09-26,echo,.,Continued US soy avoidance in favour of Brazil
+F17,2018-12-01,2018-12-01,2018-12-01,pledge,.,Buenos Aires truce with immediate farm purchases claimed Dec 3
+F18,2019-02-22,2019-02-23,2019-02-23,pledge,late,Perdue reports another 10 Mt of soy promised
+F19,2019-05-16,2019-05-16,2019-05-16,casualty,.,Pork order cancellation
+F20,2019-06-29,2019-06-29,2019-06-29,pledge,.,Osaka deal includes agricultural purchases per Trump
+F21,2019-07-11,2019-07-11,2019-07-12,echo,10:04,US criticism of unfulfilled purchases
+F22,2019-07-30,2019-07-30,2019-07-30,echo,07:09,US again cites lack of buying
+F23,2019-07-31,2019-07-31,2019-07-31,pledge,.,White House anticipates expanded farm orders
+F24,2019-08-05,2019-08-05,2019-08-05,casualty,.,Halt of new orders confirmed by China alongside existing shipments
+F25,2019-08-13,2019-08-13,2019-08-14,echo,10:10,US complaint about missing orders
+F26,2019-08-23,2019-08-23,2019-08-23,tariff,.,Soy corn and cotton on additional list
+F27,2019-09-13,2019-09-13,2019-09-13,support,.,China supports new purchases with tariff exemptions
+F28,2019-09-24,2019-09-24,2019-09-24,support,.,China encourages farm orders
+F29,2019-10-11,2019-10-12,2019-10-12,pledge,late,Phase One outline with immediate purchases claimed Oct 13
+F30,2019-10-22,2019-10-22,2019-10-22,support,.,Additional duty-free soy quota
+F31,2019-10-30,2019-10-30,2019-10-30,casualty,.,Report of resistance to mandated purchases
+F32,2019-12-13,2019-12-13,2019-12-14,pledge,10:25,Phase One terms with quantified commitment
+F33,2020-01-15,2020-01-15,2020-01-15,pledge,.,Signing with market conditions caveat
+F34,2020-06-01,2020-06-01,2020-06-01,casualty,.,Report of halt at state firms contradicted by new orders same day
+F35,2020-06-19,2020-06-19,2020-06-19,pledge,.,Report of faster farm buying
+F36,2020-11-25,2020-11-25,2020-11-25,casualty,.,Margin squeeze drives proposed soybean cancellations
+F37,2021-12-02,2021-12-02,2021-12-02,casualty,.,Soy import cuts expected on shipping delays
+F38,2022-01-18,2022-01-18,2022-01-18,casualty,.,Anticipated curb on US farm buying
+F39,2023-04-27,2023-04-27,2023-04-27,recap,.,Cancellation referenced in corn coverage after prior news
+F40,2023-05-05,2023-05-05,2023-05-05,recap,.,Corn cargo cancellation coverage may lag announcement
+F41,2025-03-03,2025-03-03,2025-03-03,tariff,.,Chinese media warn of farm retaliation
+F42,2025-03-04,2025-03-04,2025-03-04,tariff,.,Farm duties confirmed
+F43,2025-09-19,2025-09-19,2025-09-19,casualty,.,Reported absence of new US crop soy purchases
+F44,2025-10-01,2025-10-01,2025-10-02,echo,13:53,Trump attributes skipped soy orders to bargaining
+F45,2025-10-14,2025-10-15,2025-10-15,echo,15:37,Trump links missing soy orders to cooking oil retaliation
+F46,2025-10-26,2025-10-26,2025-10-26,pledge,.,Bessent says big soy purchases in framework
+F47,2025-10-30,2025-10-30,2025-10-30,pledge,04:09,Trump reports Xi authorization of soy and sorghum buying
+F48,2026-02-04,2026-02-04,2026-02-05,pledge,10:38,Increased soy claim but US post calls in-season increase under consideration
+F49,2026-05-17,2026-05-17,2026-05-17,pledge,.,US announces agricultural targets with conflicting May 18 amounts
+F50,2026-12-10,2026-12-10,2026-12-11,pledge,09:24,Trump claims more soy buying
+F51,2026-12-23,2026-12-24,2026-12-24,pledge,16:24,Trump claims expanded farm agreement

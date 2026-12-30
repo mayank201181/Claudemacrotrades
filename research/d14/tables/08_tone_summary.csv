@@ -1,0 +1,27 @@
+sample,comparison,n,hawkish,flat,dovish,ordinary_n,ordinary_hawkish,ordinary_flat,ordinary_dovish,base_n,base_hawkish,base_flat,base_dovish
+all,chair_comparison,94,52,21,21,52,25,14,13,94,52,21,21
+all,opening_comparison,94,45,27,22,52,28,13,11,94,45,27,22
+ordinary,chair_comparison,52,25,14,13,52,25,14,13,94,52,21,21
+ordinary,opening_comparison,52,28,13,11,52,28,13,11,94,45,27,22
+selected,chair_comparison,42,27,7,8,52,25,14,13,94,52,21,21
+selected,opening_comparison,42,17,14,11,52,28,13,11,94,45,27,22
+December,chair_comparison,14,7,3,4,52,25,14,13,94,52,21,21
+December,opening_comparison,14,5,4,5,52,28,13,11,94,45,27,22
+hike,chair_comparison,21,19,2,0,52,25,14,13,94,52,21,21
+hike,opening_comparison,21,10,6,5,52,28,13,11,94,45,27,22
+two or more dissents,chair_comparison,15,6,3,6,52,25,14,13,94,52,21,21
+two or more dissents,opening_comparison,15,5,6,4,52,28,13,11,94,45,27,22
+December hike,chair_comparison,5,4,1,0,52,25,14,13,94,52,21,21
+December hike,opening_comparison,5,2,2,1,52,28,13,11,94,45,27,22
+unanimous December hike,chair_comparison,4,3,1,0,52,25,14,13,94,52,21,21
+unanimous December hike,opening_comparison,4,1,2,1,52,28,13,11,94,45,27,22
+26-31 December,chair_comparison,1,0,0,1,52,25,14,13,94,52,21,21
+26-31 December,opening_comparison,1,0,0,1,52,28,13,11,94,45,27,22
+hike confirmed clock,chair_comparison,21,19,2,0,52,25,14,13,94,52,21,21
+hike confirmed clock,opening_comparison,21,10,6,5,52,28,13,11,94,45,27,22
+December hike confirmed clock,chair_comparison,5,4,1,0,52,25,14,13,94,52,21,21
+December hike confirmed clock,opening_comparison,5,2,2,1,52,28,13,11,94,45,27,22
+hawkish vs chair,chair_comparison,52,52,0,0,52,25,14,13,94,52,21,21
+hawkish vs chair,opening_comparison,52,38,10,4,52,28,13,11,94,45,27,22
+other vs chair,chair_comparison,42,0,21,21,52,25,14,13,94,52,21,21
+other vs chair,opening_comparison,42,7,17,18,52,28,13,11,94,45,27,22

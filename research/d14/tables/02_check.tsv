@@ -1,0 +1,21 @@
+US and China restrictions since 2017 with ≥5 calendar days of notice	partial	61 frozen measures and 89 additional technical date pairs. Coverage by year and gaps in 02_coverage. No full official worldwide register.
+Tariff inventory	partial	39 main rows plus 151 GTA technical records. GTA files stop in 2025 Q2. Later dated chronologies are selective.
+Export controls	partial	12 technology or export rules including phased chip restrictions and China mineral licensing. Individual and third-country licences incomplete.
+Entity listings	partial	62 US listing documents checked. None reached five days between filing and first effective date. China list data lack systematic advance notice.
+Investment bans	partial	Two executive orders and one Treasury outbound-investment rule. Later designations and enforcement actions incomplete.
+Sanctions	partial	Seven dated Iran and Russia phases. No full global sanctions history.
+Missing stretches and roster freeze	done	Year counts, 213-day longest internal gap, missing China years, source hashes and pre-price calendar pins. No additions after inspection.
+Eight markets and December mark check	done	SOX, NDX, KOSPI, TAIEX, HSCEI, USDCNH, USDKRW, USDTWD checked on 22–25 Dec. End 24 Dec. ECB KRW and TWD daily dating are approximations.
+Announcement D0, +1, +2	partial	All eight local-session panels with signed and absolute returns. Some USDTWD gaps and uncertain statement times.
+Between announcement and start	partial	Notice close to prior start close with equal-session controls and both year-turn legs. Missing observations invalidate some returns.
+First start close, one more, +2	partial	Nominal date inclusive, three cumulative windows and incremental second day. Missing USDTWD bars stay unknown.
+US closures and smaller-move comparison	done	8 shut and 48 open SOX first closes, one overlap. Matched notice and start D0 differences in 02_paired_summary with chance and controls.
+Beijing action form and lag from notice or start	partial	29 dated candidate actions. Twelve unique matches for 18 of 22 China-facing phases, with exact signed lags relative to implementation. Linkage is chronological.
+Lag after legal signature	partial	Only three China-facing executive-order dates established as signature clocks. Filing dates are not substituted.
+Chinese action reaction	done	All eight markets on 12 distinct actions at D0, +1 and +2, with earliest and latest D0 eligibility sensitivity and ordinary controls.
+S.6088 calendar	partial	Dated public record and archive support presentment and conditional 2 Jan enactment after day ten. Outcome and precise implementation unverified.
+Two Chinese trade-barrier probes	partial	27 Dec archived report says findings to be revealed. Final texts, completion and remedy unverified.
+C12 pre-event states	partial	Week, month, 50/200-day means, yields and relative RV. Direct leveraged-fund history only where available. 24 Dec proxy for the future setup.
+Nearest five and subsequent paths	done	02_nearest includes per-market and per-phase ranking to the 24 Dec state.
+Ordinary bases, chance and turns	done	Window counts, direction, size, matched lags, last December close legs and sparse-case dates in linked tables.
+Chart	done	t02.png compares paired SOX one-session moves around the eight starts on US non-sessions.

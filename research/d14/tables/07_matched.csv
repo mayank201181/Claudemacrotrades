@@ -1,0 +1,625 @@
+sample,reference,metric,unit,n,median,positive,base_n,base_median,base_positive,iid_tail,dates
+all highs,all prints,CNH=X d0,pct,73,-0.00141267547,36,615,0.00734346072,316,0.406316279,
+all highs,all prints,CNH=X d1,pct,73,0.0155056068,39,615,0.0231354588,327,0.530367508,
+all highs,all prints,CNH=X d2,pct,73,0.0075774372,37,615,-0.00238165412,307,0.494438783,
+all highs,all prints,CNH=X one_mark_later,pct,73,0.0188202885,39,615,-0.00251041036,304,0.285933831,
+all highs,all prints,CNH=X d4,pct,72,0.0349428765,37,614,0.00535726129,312,0.508364371,
+all highs,all prints,CNH=X d19,pct,68,-0.208006991,27,602,-0.0564222846,280,0.157781187,
+all highs,all prints,EURCNH d0,pct,73,-0.0381226937,33,614,0.030604177,335,0.0687137689,
+all highs,all prints,EURCNH d1,pct,73,-0.0929364844,30,614,0.00139930653,308,0.0757994728,
+all highs,all prints,EURCNH d2,pct,73,-0.207235858,26,614,-0.0120460519,303,0.0124765117,
+all highs,all prints,EURCNH one_mark_later,pct,73,-0.16647543,28,614,-0.0560478141,286,0.0978257499,
+all highs,all prints,EURCNH d4,pct,72,-0.241939111,28,612,-0.029981886,293,0.0790000556,
+all highs,all prints,EURCNH d19,pct,68,-0.521501709,17,596,-0.156619025,267,0.000595467809,
+all highs,all prints,CNHJPY d0,pct,73,0.0948040721,41,615,0.0743751527,353,0.459943565,
+all highs,all prints,CNHJPY d1,pct,73,0.121109933,43,615,0.0999941806,347,0.380335202,
+all highs,all prints,CNHJPY d2,pct,73,0.192030873,48,615,0.153638668,361,0.13411748,
+all highs,all prints,CNHJPY one_mark_later,pct,73,0.178715104,50,615,0.0871030498,348,0.0252403101,
+all highs,all prints,CNHJPY d4,pct,72,0.121618022,43,614,0.134294182,343,0.29563184,
+all highs,all prints,CNHJPY d19,pct,68,0.703416654,42,602,0.504238812,361,0.4322701,
+all highs,all prints,SGDCNH d0,pct,73,0.0122099313,37,614,0.0302771831,343,0.219267394,
+all highs,all prints,SGDCNH d1,pct,73,-0.0116310708,35,614,0.0173657304,326,0.222144211,
+all highs,all prints,SGDCNH d2,pct,73,-0.0547662046,34,614,0.0107908149,311,0.281151335,
+all highs,all prints,SGDCNH one_mark_later,pct,73,-0.0381354171,35,614,-0.00373462621,305,0.429370919,
+all highs,all prints,SGDCNH d4,pct,72,-0.0642845429,28,612,-0.00869720065,300,0.0541542188,
+all highs,all prints,SGDCNH d19,pct,68,-0.152851977,32,596,0.0219205648,303,0.307738123,
+all highs,all prints,est0,fix minus estimate in pips,21,215,15,145,-204,49,0.000478650916,
+all highs,all prints,est1,fix minus estimate in pips,24,187.5,19,150,-174,56,3.55326316e-05,
+all highs,all prints,est2,fix minus estimate in pips,22,219.5,19,151,-196,55,2.00196909e-06,
+all highs,all prints,est3,fix minus estimate in pips,23,116,18,148,-153.5,58,0.000158752875,
+all highs,all prints,est4,fix minus estimate in pips,22,201,19,140,-121,57,1.3704643e-05,
+all highs,all prints,est_first3,fix minus estimate in pips,18,200.5,15,134,-215.166667,45,2.05017749e-05,
+all highs,all prints,named0,fix minus estimate in pips,12,123.5,7,126,-319,32,0.0155718583,2024-04-19 2024-12-20 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+all highs,all prints,named1,fix minus estimate in pips,14,97,9,129,-281,36,0.00489757985,
+all highs,all prints,named2,fix minus estimate in pips,12,102,9,126,-341,33,0.000571149047,2024-04-19 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+all highs,all prints,named3,fix minus estimate in pips,14,93.5,10,124,-293.5,37,0.00159084134,
+all highs,all prints,named4,fix minus estimate in pips,12,129.5,9,116,-254,35,0.00176997801,2024-12-20 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+all highs,all prints,named_first3,fix minus estimate in pips,9,102.666667,6,115,-313.666667,28,0.00870934727,2024-04-19 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+all highs,all prints,wire0,fix minus estimate in pips,11,314,10,22,440.5,21,0.400536489,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+all highs,all prints,wire1,fix minus estimate in pips,11,387,11,22,422,22,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+all highs,all prints,wire2,fix minus estimate in pips,12,352.5,12,23,409,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+all highs,all prints,wire3,fix minus estimate in pips,10,380.5,10,22,425.5,22,1,2026-07-24 2026-09-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+all highs,all prints,wire4,fix minus estimate in pips,11,400,11,23,406,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+all highs,all prints,wire_first3,fix minus estimate in pips,10,330.833333,10,19,417,19,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+all highs,all prints,broad0,fix minus estimate in pips,24,215.5,18,151,-186,55,0.000136926856,
+all highs,all prints,broad1,fix minus estimate in pips,27,216,22,156,-125.5,62,1.13646894e-05,
+all highs,all prints,broad2,fix minus estimate in pips,25,272,22,154,-150.5,58,2.82172585e-07,
+all highs,all prints,broad3,fix minus estimate in pips,27,161,22,152,-131,62,1.85651525e-05,
+all highs,all prints,broad4,fix minus estimate in pips,26,261.5,23,144,-112.5,61,1.43794576e-06,
+all highs,all prints,broad_first3,fix minus estimate in pips,21,223.333333,18,141,-191.333333,52,5.8479142e-06,
+episode,all prints,CNH=X d0,pct,13,-0.00606771013,6,615,0.00734346072,316,0.459529762,
+episode,all prints,CNH=X d1,pct,13,-0.0171253483,6,615,0.0231354588,327,0.407757949,
+episode,all prints,CNH=X d2,pct,13,-0.0846751533,5,615,-0.00238165412,307,0.292574295,
+episode,all prints,CNH=X one_mark_later,pct,13,-0.0849735091,4,615,-0.00251041036,304,0.142568023,
+episode,all prints,CNH=X d4,pct,13,0.0159262412,7,614,0.00535726129,312,0.523868583,
+episode,all prints,CNH=X d19,pct,13,-0.35143529,1,602,-0.0564222846,280,0.00360936286,
+episode,all prints,EURCNH d0,pct,13,0.000153468666,7,614,0.030604177,335,0.58586629,
+episode,all prints,EURCNH d1,pct,13,0.0100036214,7,614,0.00139930653,308,0.504776148,
+episode,all prints,EURCNH d2,pct,13,-0.0125125325,6,614,-0.0120460519,303,0.519098513,
+episode,all prints,EURCNH one_mark_later,pct,13,-0.0126659817,6,614,-0.0560478141,286,0.59936916,
+episode,all prints,EURCNH d4,pct,13,0.0822600725,8,612,-0.029981886,293,0.239518877,
+episode,all prints,EURCNH d19,pct,13,-0.808723555,4,596,-0.156619025,267,0.232422242,
+episode,all prints,CNHJPY d0,pct,13,0.130231739,7,615,0.0743751527,353,0.502786952,
+episode,all prints,CNHJPY d1,pct,13,0.113347578,8,615,0.0999941806,347,0.468368337,
+episode,all prints,CNHJPY d2,pct,13,0.192030873,9,615,0.153638668,361,0.317864597,
+episode,all prints,CNHJPY one_mark_later,pct,13,0.21906859,11,615,0.0871030498,348,0.0346885612,
+episode,all prints,CNHJPY d4,pct,13,-0.0169773734,6,614,0.134294182,343,0.332687514,
+episode,all prints,CNHJPY d19,pct,13,0.135164798,7,602,0.504238812,361,0.426584241,
+episode,all prints,SGDCNH d0,pct,13,0.0350752561,7,614,0.0302771831,343,0.548066359,
+episode,all prints,SGDCNH d1,pct,13,0.0280514873,8,614,0.0173657304,326,0.37268404,
+episode,all prints,SGDCNH d2,pct,13,0.0659520552,8,614,0.0107908149,311,0.307112624,
+episode,all prints,SGDCNH one_mark_later,pct,13,0.0389281826,7,614,-0.00373462621,305,0.490448312,
+episode,all prints,SGDCNH d4,pct,13,-0.0385663728,6,612,-0.00869720065,300,0.528729054,
+episode,all prints,SGDCNH d19,pct,13,-0.201993531,4,596,0.0219205648,303,0.120682566,
+episode,all prints,est0,fix minus estimate in pips,3,-1010,1,145,-204,49,0.734589528,2024-04-19 2024-12-20 2026-09-24
+episode,all prints,est1,fix minus estimate in pips,5,91,3,150,-174,56,0.272465839,2024-04-19 2024-12-20 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,est2,fix minus estimate in pips,4,209.5,3,151,-196,55,0.140489802,2024-04-19 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,est3,fix minus estimate in pips,4,109.5,3,148,-153.5,58,0.169986096,2024-04-19 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,est4,fix minus estimate in pips,4,238,3,140,-121,57,0.187526231,2024-12-20 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,est_first3,fix minus estimate in pips,2,-522.5,1,134,-215.166667,45,0.558866117,2024-04-19 2026-09-24
+episode,all prints,named0,fix minus estimate in pips,2,-1163,0,126,-319,32,0.556563366,2024-04-19 2024-12-20
+episode,all prints,named1,fix minus estimate in pips,4,-532,2,129,-281,36,0.31160398,2024-04-19 2024-12-20 2026-03-06 2026-06-05
+episode,all prints,named2,fix minus estimate in pips,3,93,2,126,-341,33,0.169852068,2024-04-19 2026-03-06 2026-06-05
+episode,all prints,named3,fix minus estimate in pips,3,106,2,124,-293.5,37,0.213970872,2024-04-19 2026-03-06 2026-06-05
+episode,all prints,named4,fix minus estimate in pips,3,119,2,116,-254,35,0.218175971,2024-12-20 2026-03-06 2026-06-05
+episode,all prints,named_first3,fix minus estimate in pips,1,-1336.33333,0,115,-313.666667,28,0.756521739,2024-04-19
+episode,all prints,wire0,fix minus estimate in pips,1,314,1,22,440.5,21,0.954545455,2026-09-24
+episode,all prints,wire1,fix minus estimate in pips,1,234,1,22,422,22,1,2026-09-24
+episode,all prints,wire2,fix minus estimate in pips,1,326,1,23,409,23,1,2026-09-24
+episode,all prints,wire3,fix minus estimate in pips,1,113,1,22,425.5,22,1,2026-09-24
+episode,all prints,wire4,fix minus estimate in pips,1,357,1,23,406,23,1,2026-09-24
+episode,all prints,wire_first3,fix minus estimate in pips,1,291.333333,1,19,417,19,1,2026-09-24
+episode,all prints,broad0,fix minus estimate in pips,3,-1010,1,151,-186,55,0.698637884,2024-04-19 2024-12-20 2026-09-24
+episode,all prints,broad1,fix minus estimate in pips,5,91,3,156,-125.5,62,0.313018772,2024-04-19 2024-12-20 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,broad2,fix minus estimate in pips,4,209.5,3,154,-150.5,58,0.153328669,2024-04-19 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,broad3,fix minus estimate in pips,4,109.5,3,152,-131,62,0.188413999,2024-04-19 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,broad4,fix minus estimate in pips,4,238,3,144,-112.5,61,0.207458908,2024-12-20 2026-03-06 2026-06-05 2026-09-24
+episode,all prints,broad_first3,fix minus estimate in pips,2,-522.5,1,141,-191.333333,52,0.601579397,2024-04-19 2026-09-24
+repeat,all prints,CNH=X d0,pct,60,0.000606063065,30,615,0.00734346072,316,0.465685798,
+repeat,all prints,CNH=X d1,pct,60,0.018423783,33,615,0.0231354588,327,0.43971369,
+repeat,all prints,CNH=X d2,pct,60,0.0606676252,32,615,-0.00238165412,307,0.344772247,
+repeat,all prints,CNH=X one_mark_later,pct,60,0.0648518715,35,615,-0.00251041036,304,0.105501229,
+repeat,all prints,CNH=X d4,pct,59,0.0539595118,30,614,0.00535726129,312,0.549991401,
+repeat,all prints,CNH=X d19,pct,55,-0.047807516,26,602,-0.0564222846,280,0.507500629,
+repeat,all prints,EURCNH d0,pct,60,-0.0787275453,26,614,0.030604177,335,0.053245481,
+repeat,all prints,EURCNH d1,pct,60,-0.0966791766,23,614,0.00139930653,308,0.043837177,
+repeat,all prints,EURCNH d2,pct,60,-0.213019488,20,614,-0.0120460519,303,0.00889091353,
+repeat,all prints,EURCNH one_mark_later,pct,60,-0.17492549,22,614,-0.0560478141,286,0.0785525706,
+repeat,all prints,EURCNH d4,pct,59,-0.364319992,20,612,-0.029981886,293,0.020984779,
+repeat,all prints,EURCNH d19,pct,55,-0.437549156,13,596,-0.156619025,267,0.000954913071,
+repeat,all prints,CNHJPY d0,pct,60,0.0812202847,34,615,0.0743751527,353,0.503754033,
+repeat,all prints,CNHJPY d1,pct,60,0.12694454,35,615,0.0999941806,347,0.435423818,
+repeat,all prints,CNHJPY d2,pct,60,0.18727468,39,615,0.153638668,361,0.195498704,
+repeat,all prints,CNHJPY one_mark_later,pct,60,0.168415569,39,615,0.0871030498,348,0.117442305,
+repeat,all prints,CNHJPY d4,pct,59,0.136419849,37,614,0.134294182,343,0.176857248,
+repeat,all prints,CNHJPY d19,pct,55,0.807440986,35,602,0.504238812,361,0.341034652,
+repeat,all prints,SGDCNH d0,pct,60,0.0058338991,30,614,0.0302771831,343,0.215878138,
+repeat,all prints,SGDCNH d1,pct,60,-0.0406705407,27,614,0.0173657304,326,0.129926766,
+repeat,all prints,SGDCNH d2,pct,60,-0.0682101847,26,614,0.0107908149,311,0.157524063,
+repeat,all prints,SGDCNH one_mark_later,pct,60,-0.0444382137,28,614,-0.00373462621,305,0.368372685,
+repeat,all prints,SGDCNH d4,pct,59,-0.102336118,22,612,-0.00869720065,300,0.0466533747,
+repeat,all prints,SGDCNH d19,pct,55,0.0700001703,28,596,0.0219205648,303,0.549741602,
+repeat,all prints,est0,fix minus estimate in pips,18,215.5,14,145,-204,49,0.000171239238,
+repeat,all prints,est1,fix minus estimate in pips,19,216,16,150,-174,56,3.77752346e-05,
+repeat,all prints,est2,fix minus estimate in pips,18,219.5,16,151,-196,55,6.34821847e-06,
+repeat,all prints,est3,fix minus estimate in pips,19,159,15,148,-153.5,58,0.00049428086,
+repeat,all prints,est4,fix minus estimate in pips,18,201,16,140,-121,57,3.32292368e-05,
+repeat,all prints,est_first3,fix minus estimate in pips,16,200.5,14,134,-215.166667,45,1.3135881e-05,
+repeat,all prints,named0,fix minus estimate in pips,10,150.5,7,126,-319,32,0.00386292496,2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+repeat,all prints,named1,fix minus estimate in pips,10,109.5,7,129,-281,36,0.00686449234,2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-27 2026-03-31 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+repeat,all prints,named2,fix minus estimate in pips,9,111,7,126,-341,33,0.00181065664,2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-27 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+repeat,all prints,named3,fix minus estimate in pips,11,81,8,124,-293.5,37,0.00413362058,2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-27 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+repeat,all prints,named4,fix minus estimate in pips,9,134,7,116,-254,35,0.00444840642,2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+repeat,all prints,named_first3,fix minus estimate in pips,8,133.166667,6,115,-313.666667,28,0.00365792808,2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+repeat,all prints,wire0,fix minus estimate in pips,10,323.5,9,22,440.5,21,0.371990607,2026-07-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+repeat,all prints,wire1,fix minus estimate in pips,10,398,10,22,422,22,1,2026-07-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+repeat,all prints,wire2,fix minus estimate in pips,11,369,11,23,409,23,1,2026-07-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+repeat,all prints,wire3,fix minus estimate in pips,9,388,9,22,425.5,22,1,2026-07-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+repeat,all prints,wire4,fix minus estimate in pips,10,403,10,23,406,23,1,2026-07-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+repeat,all prints,wire_first3,fix minus estimate in pips,9,370.333333,9,19,417,19,1,2026-07-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+repeat,all prints,broad0,fix minus estimate in pips,21,216,17,151,-186,55,3.8950847e-05,
+repeat,all prints,broad1,fix minus estimate in pips,22,224,19,156,-125.5,62,9.05941294e-06,
+repeat,all prints,broad2,fix minus estimate in pips,21,272,19,154,-150.5,58,7.5883322e-07,
+repeat,all prints,broad3,fix minus estimate in pips,23,216,19,152,-131,62,4.99724184e-05,
+repeat,all prints,broad4,fix minus estimate in pips,22,261.5,20,144,-112.5,61,2.84917755e-06,
+repeat,all prints,broad_first3,fix minus estimate in pips,19,223.333333,17,141,-191.333333,52,3.13906072e-06,
+monthly or weekly mirror,mirror observations,CNH=X d0,pct,33,-0.0423203428,14,172,-0.00113803837,85,0.264966352,
+monthly or weekly mirror,mirror observations,CNH=X d1,pct,33,-0.00523010279,15,172,0.0216024967,89,0.291401245,
+monthly or weekly mirror,mirror observations,CNH=X d2,pct,33,-0.00558201846,16,172,-0.0159455763,82,0.531134085,
+monthly or weekly mirror,mirror observations,CNH=X one_mark_later,pct,33,0.0645743317,19,172,-0.00304144577,84,0.203319002,
+monthly or weekly mirror,mirror observations,CNH=X d4,pct,32,0.0349428765,17,171,0.000137686238,86,0.443155804,
+monthly or weekly mirror,mirror observations,CNH=X d19,pct,28,-0.294834133,10,165,-0.105213131,69,0.325037151,
+monthly or weekly mirror,mirror observations,EURCNH d0,pct,33,-0.0584822488,15,172,0.00847918056,89,0.291401245,
+monthly or weekly mirror,mirror observations,EURCNH d1,pct,33,-0.0500253748,16,172,-0.0232204279,83,0.557827403,
+monthly or weekly mirror,mirror observations,EURCNH d2,pct,33,-0.20542523,11,172,-0.063877609,79,0.0998274269,
+monthly or weekly mirror,mirror observations,EURCNH one_mark_later,pct,33,-0.16647543,11,172,-0.0742712493,74,0.171736326,
+monthly or weekly mirror,mirror observations,EURCNH d4,pct,32,-0.348165245,8,171,-0.0814440071,75,0.0221672931,
+monthly or weekly mirror,mirror observations,EURCNH d19,pct,28,-0.709635338,7,164,-0.401763896,69,0.047857669,
+monthly or weekly mirror,mirror observations,CNHJPY d0,pct,33,0.0304759431,18,172,0.0696465669,97,0.481556669,
+monthly or weekly mirror,mirror observations,CNHJPY d1,pct,33,0.121109933,19,172,0.10573972,98,0.545463544,
+monthly or weekly mirror,mirror observations,CNHJPY d2,pct,33,0.17003859,21,172,0.175459347,99,0.300556837,
+monthly or weekly mirror,mirror observations,CNHJPY one_mark_later,pct,33,0.0740623552,20,172,0.0387877439,96,0.354844603,
+monthly or weekly mirror,mirror observations,CNHJPY d4,pct,32,0.121618022,20,171,0.132144359,100,0.392828491,
+monthly or weekly mirror,mirror observations,CNHJPY d19,pct,28,0.915966519,21,165,0.648889692,105,0.145434311,
+monthly or weekly mirror,mirror observations,SGDCNH d0,pct,33,0.0246667287,19,172,0.0144180351,89,0.310771857,
+monthly or weekly mirror,mirror observations,SGDCNH d1,pct,33,0.0280514873,18,172,-0.0266496768,81,0.246939703,
+monthly or weekly mirror,mirror observations,SGDCNH d2,pct,33,-0.0995801215,13,172,-0.0364703929,77,0.330043439,
+monthly or weekly mirror,mirror observations,SGDCNH one_mark_later,pct,33,-0.055263774,14,172,-0.0200772855,81,0.359753929,
+monthly or weekly mirror,mirror observations,SGDCNH d4,pct,32,-0.0934283087,10,171,-0.0491234952,74,0.115182685,
+monthly or weekly mirror,mirror observations,SGDCNH d19,pct,28,-0.304515339,8,164,-0.0643686713,79,0.0282113133,
+monthly or weekly mirror,mirror observations,est0,fix minus estimate in pips,18,244,15,64,149.5,41,0.0671435523,
+monthly or weekly mirror,mirror observations,est1,fix minus estimate in pips,21,232,19,68,224,46,0.0160934606,
+monthly or weekly mirror,mirror observations,est2,fix minus estimate in pips,20,299,19,68,281.5,47,0.00615173937,
+monthly or weekly mirror,mirror observations,est3,fix minus estimate in pips,21,159,18,68,204,46,0.05572797,
+monthly or weekly mirror,mirror observations,est4,fix minus estimate in pips,20,244.5,19,67,219,48,0.0113117872,
+monthly or weekly mirror,mirror observations,est_first3,fix minus estimate in pips,16,240.666667,15,58,170.833333,38,0.0108589811,
+monthly or weekly mirror,mirror observations,named0,fix minus estimate in pips,9,167,7,46,19,24,0.113156052,2024-12-31 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+monthly or weekly mirror,mirror observations,named1,fix minus estimate in pips,11,116,9,48,48.5,26,0.0585181604,2024-12-31 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-03-31 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+monthly or weekly mirror,mirror observations,named2,fix minus estimate in pips,10,122.5,9,45,92,25,0.0252067851,2024-12-31 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+monthly or weekly mirror,mirror observations,named3,fix minus estimate in pips,12,111,10,46,69.5,25,0.0382809249,2024-12-31 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+monthly or weekly mirror,mirror observations,named4,fix minus estimate in pips,10,142.5,9,44,96,26,0.0411244959,2024-12-31 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+monthly or weekly mirror,mirror observations,named_first3,fix minus estimate in pips,7,163.666667,6,41,1.66666667,21,0.0709013733,2024-12-31 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+monthly or weekly mirror,mirror observations,wire0,fix minus estimate in pips,11,314,10,22,440.5,21,0.400536489,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+monthly or weekly mirror,mirror observations,wire1,fix minus estimate in pips,11,387,11,22,422,22,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+monthly or weekly mirror,mirror observations,wire2,fix minus estimate in pips,12,352.5,12,23,409,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+monthly or weekly mirror,mirror observations,wire3,fix minus estimate in pips,10,380.5,10,22,425.5,22,1,2026-07-24 2026-09-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+monthly or weekly mirror,mirror observations,wire4,fix minus estimate in pips,11,400,11,23,406,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+monthly or weekly mirror,mirror observations,wire_first3,fix minus estimate in pips,10,330.833333,10,19,417,19,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+monthly or weekly mirror,mirror observations,broad0,fix minus estimate in pips,21,272,18,70,198.5,47,0.0506189625,
+monthly or weekly mirror,mirror observations,broad1,fix minus estimate in pips,24,233,22,74,270.5,52,0.0127255828,
+monthly or weekly mirror,mirror observations,broad2,fix minus estimate in pips,23,326,22,71,291,50,0.00335062083,
+monthly or weekly mirror,mirror observations,broad3,fix minus estimate in pips,25,216,22,72,233,50,0.0292297135,
+monthly or weekly mirror,mirror observations,broad4,fix minus estimate in pips,24,292,23,71,262,52,0.00554294088,
+monthly or weekly mirror,mirror observations,broad_first3,fix minus estimate in pips,19,268.666667,18,65,223.333333,45,0.00872690808,
+full component period,from Mar 2018,CNH=X d0,pct,68,0.000606063065,34,493,0.00287855381,249,0.514828322,
+full component period,from Mar 2018,CNH=X d1,pct,68,0.00631726312,35,493,0.0235365004,261,0.450780261,
+full component period,from Mar 2018,CNH=X d2,pct,68,0.0117871655,35,493,-0.011098455,243,0.405691772,
+full component period,from Mar 2018,CNH=X one_mark_later,pct,68,0.0160843478,36,493,-0.000469716589,245,0.339523022,
+full component period,from Mar 2018,CNH=X d4,pct,67,0.0539595118,35,492,0.00535726129,250,0.456022171,
+full component period,from Mar 2018,CNH=X d19,pct,63,-0.288120182,24,484,-0.0724371177,223,0.125962017,
+full component period,from Mar 2018,EURCNH d0,pct,68,-0.0351799248,31,492,0.0260083893,268,0.0888942317,
+full component period,from Mar 2018,EURCNH d1,pct,68,-0.0847501476,28,492,-0.0116003489,241,0.1215297,
+full component period,from Mar 2018,EURCNH d2,pct,68,-0.206330544,25,492,-0.0360438711,237,0.0384606194,
+full component period,from Mar 2018,EURCNH one_mark_later,pct,68,-0.155023001,27,492,-0.0745975721,223,0.209733295,
+full component period,from Mar 2018,EURCNH d4,pct,67,-0.253484025,25,490,-0.0688049083,228,0.0815952464,
+full component period,from Mar 2018,EURCNH d19,pct,63,-0.44584302,15,478,-0.223345566,198,0.00266313545,
+full component period,from Mar 2018,CNHJPY d0,pct,68,0.110536413,39,493,0.0892408072,290,0.448192418,
+full component period,from Mar 2018,CNHJPY d1,pct,68,0.144110062,41,493,0.121109933,285,0.387484218,
+full component period,from Mar 2018,CNHJPY d2,pct,68,0.215483172,47,493,0.179502836,301,0.106526713,
+full component period,from Mar 2018,CNHJPY one_mark_later,pct,68,0.222342779,47,493,0.0922653554,285,0.037174948,
+full component period,from Mar 2018,CNHJPY d4,pct,67,0.136419849,42,492,0.14849624,281,0.213097057,
+full component period,from Mar 2018,CNHJPY d19,pct,63,0.888109829,42,484,0.624478321,304,0.310619606,
+full component period,from Mar 2018,SGDCNH d0,pct,68,0.0058338991,34,492,0.027592268,271,0.235127227,
+full component period,from Mar 2018,SGDCNH d1,pct,68,-0.0102142123,33,492,0.0121967312,257,0.311568844,
+full component period,from Mar 2018,SGDCNH d2,pct,68,-0.0506604703,32,492,-0.00227743909,244,0.383565571,
+full component period,from Mar 2018,SGDCNH one_mark_later,pct,68,-0.0268686704,33,492,-0.0141985789,236,0.510740378,
+full component period,from Mar 2018,SGDCNH d4,pct,67,-0.0623856995,26,490,-0.0210306359,230,0.112492084,
+full component period,from Mar 2018,SGDCNH d19,pct,63,-0.159871446,29,478,-0.0147080786,238,0.319138469,
+full component period,from Mar 2018,est0,fix minus estimate in pips,21,215,15,145,-204,49,0.000478650916,
+full component period,from Mar 2018,est1,fix minus estimate in pips,24,187.5,19,150,-174,56,3.55326316e-05,
+full component period,from Mar 2018,est2,fix minus estimate in pips,22,219.5,19,151,-196,55,2.00196909e-06,
+full component period,from Mar 2018,est3,fix minus estimate in pips,23,116,18,148,-153.5,58,0.000158752875,
+full component period,from Mar 2018,est4,fix minus estimate in pips,22,201,19,140,-121,57,1.3704643e-05,
+full component period,from Mar 2018,est_first3,fix minus estimate in pips,18,200.5,15,134,-215.166667,45,2.05017749e-05,
+full component period,from Mar 2018,named0,fix minus estimate in pips,12,123.5,7,126,-319,32,0.0155718583,2024-04-19 2024-12-20 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+full component period,from Mar 2018,named1,fix minus estimate in pips,14,97,9,129,-281,36,0.00489757985,
+full component period,from Mar 2018,named2,fix minus estimate in pips,12,102,9,126,-341,33,0.000571149047,2024-04-19 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+full component period,from Mar 2018,named3,fix minus estimate in pips,14,93.5,10,124,-293.5,37,0.00159084134,
+full component period,from Mar 2018,named4,fix minus estimate in pips,12,129.5,9,116,-254,35,0.00176997801,2024-12-20 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+full component period,from Mar 2018,named_first3,fix minus estimate in pips,9,102.666667,6,115,-313.666667,28,0.00870934727,2024-04-19 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+full component period,from Mar 2018,wire0,fix minus estimate in pips,11,314,10,22,440.5,21,0.400536489,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+full component period,from Mar 2018,wire1,fix minus estimate in pips,11,387,11,22,422,22,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+full component period,from Mar 2018,wire2,fix minus estimate in pips,12,352.5,12,23,409,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+full component period,from Mar 2018,wire3,fix minus estimate in pips,10,380.5,10,22,425.5,22,1,2026-07-24 2026-09-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+full component period,from Mar 2018,wire4,fix minus estimate in pips,11,400,11,23,406,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+full component period,from Mar 2018,wire_first3,fix minus estimate in pips,10,330.833333,10,19,417,19,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+full component period,from Mar 2018,broad0,fix minus estimate in pips,24,215.5,18,151,-186,55,0.000136926856,
+full component period,from Mar 2018,broad1,fix minus estimate in pips,27,216,22,156,-125.5,62,1.13646894e-05,
+full component period,from Mar 2018,broad2,fix minus estimate in pips,25,272,22,154,-150.5,58,2.82172585e-07,
+full component period,from Mar 2018,broad3,fix minus estimate in pips,27,161,22,152,-131,62,1.85651525e-05,
+full component period,from Mar 2018,broad4,fix minus estimate in pips,26,261.5,23,144,-112.5,61,1.43794576e-06,
+full component period,from Mar 2018,broad_first3,fix minus estimate in pips,21,223.333333,18,141,-191.333333,52,5.8479142e-06,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNH=X d0,pct,42,-0.0418985152,16,121,-0.0182180371,54,0.244216948,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNH=X d1,pct,42,0.0133658687,23,121,-0.00339316616,60,0.302921197,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNH=X d2,pct,42,-0.00932426203,20,121,-0.0132184948,57,0.533857161,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNH=X one_mark_later,pct,42,0.0749740576,25,121,0.0268680237,67,0.351750119,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNH=X d4,pct,41,0.112227899,25,120,0.0066163006,60,0.105511799,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNH=X d19,pct,37,-0.243397918,13,115,-0.0733218949,52,0.142744132,
+"stronger against EUR JPY SGD, flat USD",same FX setup,EURCNH d0,pct,42,-0.0623341616,19,121,-0.0304647132,60,0.341526203,
+"stronger against EUR JPY SGD, flat USD",same FX setup,EURCNH d1,pct,42,-0.0714809296,19,121,-0.00688539002,60,0.341526203,
+"stronger against EUR JPY SGD, flat USD",same FX setup,EURCNH d2,pct,42,-0.191078711,15,121,-0.114322103,50,0.282822056,
+"stronger against EUR JPY SGD, flat USD",same FX setup,EURCNH one_mark_later,pct,42,-0.173574375,14,121,-0.0940451307,55,0.0762722062,
+"stronger against EUR JPY SGD, flat USD",same FX setup,EURCNH d4,pct,41,-0.230394197,16,120,-0.0517717832,55,0.237186407,
+"stronger against EUR JPY SGD, flat USD",same FX setup,EURCNH d19,pct,37,-0.608489327,11,115,-0.174782133,49,0.0763460671,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNHJPY d0,pct,42,0.133485521,27,121,0.109771385,76,0.490264529,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNHJPY d1,pct,42,0.224216034,28,121,0.163493766,78,0.451658629,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNHJPY d2,pct,42,0.27344758,31,121,0.21133317,81,0.219428282,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNHJPY one_mark_later,pct,42,0.227418558,31,121,0.0975859632,78,0.133769114,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNHJPY d4,pct,41,0.227255305,29,120,0.198118198,72,0.105485604,
+"stronger against EUR JPY SGD, flat USD",same FX setup,CNHJPY d19,pct,37,0.911718144,27,115,0.707922937,70,0.0880074996,
+"stronger against EUR JPY SGD, flat USD",same FX setup,SGDCNH d0,pct,42,0.0210863007,23,121,0.0246667287,65,0.509181895,
+"stronger against EUR JPY SGD, flat USD",same FX setup,SGDCNH d1,pct,42,0.0597305015,24,121,0.0199652791,65,0.387371787,
+"stronger against EUR JPY SGD, flat USD",same FX setup,SGDCNH d2,pct,42,-0.0506604703,19,121,-0.0568948325,53,0.48462482,
+"stronger against EUR JPY SGD, flat USD",same FX setup,SGDCNH one_mark_later,pct,42,-0.0444382137,19,121,-0.0533650799,50,0.357175539,
+"stronger against EUR JPY SGD, flat USD",same FX setup,SGDCNH d4,pct,41,-0.0505847237,16,120,-0.0412603759,53,0.308404346,
+"stronger against EUR JPY SGD, flat USD",same FX setup,SGDCNH d19,pct,37,-0.304042629,14,115,-0.0490950815,55,0.146367074,
+"stronger against EUR JPY SGD, flat USD",same FX setup,est0,fix minus estimate in pips,17,216,13,47,-8,22,0.0128344914,
+"stronger against EUR JPY SGD, flat USD",same FX setup,est1,fix minus estimate in pips,19,216,17,48,14,24,0.000364303589,
+"stronger against EUR JPY SGD, flat USD",same FX setup,est2,fix minus estimate in pips,18,203,16,46,-12.5,22,0.000347425553,
+"stronger against EUR JPY SGD, flat USD",same FX setup,est3,fix minus estimate in pips,19,159,15,47,4,25,0.019374284,
+"stronger against EUR JPY SGD, flat USD",same FX setup,est4,fix minus estimate in pips,18,201,17,45,52,27,0.00132027944,
+"stronger against EUR JPY SGD, flat USD",same FX setup,est_first3,fix minus estimate in pips,15,188.333333,13,42,-9.5,20,0.00212191838,
+"stronger against EUR JPY SGD, flat USD",same FX setup,named0,fix minus estimate in pips,10,150.5,7,37,-265,13,0.0266022032,2024-04-19 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+"stronger against EUR JPY SGD, flat USD",same FX setup,named1,fix minus estimate in pips,11,116,9,37,-230,13,0.00210286839,2024-04-19 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+"stronger against EUR JPY SGD, flat USD",same FX setup,named2,fix minus estimate in pips,10,102,8,35,-249,12,0.00416319883,2024-04-19 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+"stronger against EUR JPY SGD, flat USD",same FX setup,named3,fix minus estimate in pips,12,93.5,9,37,-123,16,0.0268462428,2024-04-19 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+"stronger against EUR JPY SGD, flat USD",same FX setup,named4,fix minus estimate in pips,10,142.5,9,34,-24,16,0.00652449263,2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+"stronger against EUR JPY SGD, flat USD",same FX setup,named_first3,fix minus estimate in pips,8,133.166667,6,32,-238.5,10,0.0140171323,2024-04-19 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+"stronger against EUR JPY SGD, flat USD",same FX setup,wire0,fix minus estimate in pips,9,336,8,11,336,10,0.575902382,2026-07-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+"stronger against EUR JPY SGD, flat USD",same FX setup,wire1,fix minus estimate in pips,9,409,9,11,409,11,1,2026-07-24 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+"stronger against EUR JPY SGD, flat USD",same FX setup,wire2,fix minus estimate in pips,10,376,10,12,352.5,12,1,2026-07-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+"stronger against EUR JPY SGD, flat USD",same FX setup,wire3,fix minus estimate in pips,9,388,9,11,377,11,1,2026-07-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+"stronger against EUR JPY SGD, flat USD",same FX setup,wire4,fix minus estimate in pips,9,406,9,12,398,12,1,2026-07-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+"stronger against EUR JPY SGD, flat USD",same FX setup,wire_first3,fix minus estimate in pips,8,388.5,8,10,388.5,10,1,2026-07-24 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+"stronger against EUR JPY SGD, flat USD",same FX setup,broad0,fix minus estimate in pips,20,244,16,50,-1.5,25,0.00590896606,
+"stronger against EUR JPY SGD, flat USD",same FX setup,broad1,fix minus estimate in pips,22,224,20,51,63,27,0.00017026031,
+"stronger against EUR JPY SGD, flat USD",same FX setup,broad2,fix minus estimate in pips,21,272,19,49,10,25,0.000156475538,
+"stronger against EUR JPY SGD, flat USD",same FX setup,broad3,fix minus estimate in pips,23,216,19,51,20,29,0.00888710747,
+"stronger against EUR JPY SGD, flat USD",same FX setup,broad4,fix minus estimate in pips,22,261.5,21,49,119,31,0.000581714226,
+"stronger against EUR JPY SGD, flat USD",same FX setup,broad_first3,fix minus estimate in pips,18,218,16,45,7.66666667,23,0.000896372464,
+level >= 100,same level,CNH=X d0,pct,40,-0.00420751807,18,133,0.00862938574,68,0.268595823,
+level >= 100,same level,CNH=X d1,pct,40,-0.0148775821,17,133,0.0213419592,69,0.151735717,
+level >= 100,same level,CNH=X d2,pct,40,-0.0159455763,19,133,0.0193417267,68,0.381573002,
+level >= 100,same level,CNH=X one_mark_later,pct,40,0.0160843478,22,133,0.0133484072,71,0.4829451,
+level >= 100,same level,CNH=X d4,pct,39,0.10562967,21,132,-0.00334451748,65,0.339130364,
+level >= 100,same level,CNH=X d19,pct,35,-0.299524552,11,128,-0.100323046,57,0.0809340557,
+level >= 100,same level,EURCNH d0,pct,40,-0.086305432,16,133,-0.0157663813,64,0.192521431,
+level >= 100,same level,EURCNH d1,pct,40,-0.0966791766,17,133,-0.0517958133,61,0.395985473,
+level >= 100,same level,EURCNH d2,pct,40,-0.163104442,16,133,-0.120783654,59,0.34820315,
+level >= 100,same level,EURCNH one_mark_later,pct,40,-0.0605453398,18,133,-0.0126659817,66,0.335158696,
+level >= 100,same level,EURCNH d4,pct,39,-0.314835791,14,132,-0.0802036447,58,0.198171013,
+level >= 100,same level,EURCNH d19,pct,35,-0.371282723,12,128,-0.0468953419,61,0.0777109322,
+level >= 100,same level,CNHJPY d0,pct,40,0.133485521,25,133,0.16522358,88,0.367486628,
+level >= 100,same level,CNHJPY d1,pct,40,0.197277138,24,133,0.268320635,91,0.164228632,
+level >= 100,same level,CNHJPY d2,pct,40,0.174155057,27,133,0.229036779,89,0.543202782,
+level >= 100,same level,CNHJPY one_mark_later,pct,40,0.0945752025,26,133,0.122521638,83,0.435714751,
+level >= 100,same level,CNHJPY d4,pct,39,0.111903336,24,132,0.208511529,79,0.483637979,
+level >= 100,same level,CNHJPY d19,pct,35,0.897931693,25,128,0.659660235,74,0.0701275957,
+level >= 100,same level,SGDCNH d0,pct,40,0.027463731,22,133,0.00722341559,68,0.370679408,
+level >= 100,same level,SGDCNH d1,pct,40,0.0359918887,21,133,0.0230124981,71,0.5170549,
+level >= 100,same level,SGDCNH d2,pct,40,-0.0125278232,20,133,0.0385140341,76,0.224892006,
+level >= 100,same level,SGDCNH one_mark_later,pct,40,0.00995747236,20,133,0.0422067837,72,0.355925839,
+level >= 100,same level,SGDCNH d4,pct,39,-0.0661833863,13,132,0.000117291214,66,0.026625957,
+level >= 100,same level,SGDCNH d19,pct,35,-0.193549142,14,128,0.256886455,77,0.0126154761,
+level >= 100,same level,est0,fix minus estimate in pips,21,215,15,50,150.5,31,0.256804053,
+level >= 100,same level,est1,fix minus estimate in pips,23,216,18,55,211,35,0.10457713,
+level >= 100,same level,est2,fix minus estimate in pips,21,272,18,55,272,36,0.0362901615,
+level >= 100,same level,est3,fix minus estimate in pips,22,137.5,17,55,194,36,0.174002573,
+level >= 100,same level,est4,fix minus estimate in pips,21,216,18,52,267.5,37,0.104437921,
+level >= 100,same level,est_first3,fix minus estimate in pips,18,200.5,15,45,178,29,0.0715093926,
+level >= 100,same level,named0,fix minus estimate in pips,12,123.5,7,32,-372,14,0.232511644,2024-04-19 2024-12-20 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+level >= 100,same level,named1,fix minus estimate in pips,13,103,8,35,-447,15,0.140166372,
+level >= 100,same level,named2,fix minus estimate in pips,11,111,8,32,-698.5,14,0.0513373825,2024-04-19 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+level >= 100,same level,named3,fix minus estimate in pips,13,81,9,33,-333,15,0.0744581722,
+level >= 100,same level,named4,fix minus estimate in pips,11,134,8,30,-157.5,15,0.11328125,2024-12-20 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+level >= 100,same level,named_first3,fix minus estimate in pips,9,102.666667,6,28,-624.666667,12,0.134676808,2024-04-19 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+level >= 100,same level,wire0,fix minus estimate in pips,11,314,10,22,440.5,21,0.400536489,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 100,same level,wire1,fix minus estimate in pips,11,387,11,22,422,22,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 100,same level,wire2,fix minus estimate in pips,12,352.5,12,23,409,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 100,same level,wire3,fix minus estimate in pips,10,380.5,10,22,425.5,22,1,2026-07-24 2026-09-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+level >= 100,same level,wire4,fix minus estimate in pips,11,400,11,23,406,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+level >= 100,same level,wire_first3,fix minus estimate in pips,10,330.833333,10,19,417,19,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 100,same level,broad0,fix minus estimate in pips,24,215.5,18,56,215.5,37,0.243556423,
+level >= 100,same level,broad1,fix minus estimate in pips,26,224,21,61,232,41,0.0997663209,
+level >= 100,same level,broad2,fix minus estimate in pips,24,299,21,58,298.5,39,0.0227906504,
+level >= 100,same level,broad3,fix minus estimate in pips,26,188.5,21,59,216,40,0.111043808,
+level >= 100,same level,broad4,fix minus estimate in pips,25,273,22,56,292,41,0.0671269172,
+level >= 100,same level,broad_first3,fix minus estimate in pips,21,223.333333,18,52,232.666667,36,0.0746589569,
+level >= 105,same level,CNH=X d0,pct,7,0.0213057064,5,10,0.0238095114,7,0.6470695,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNH=X d1,pct,7,0.139306636,6,10,0.140715083,8,0.5767168,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNH=X d2,pct,7,0.121778999,5,10,0.122631691,7,0.6470695,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNH=X one_mark_later,pct,7,0,3,10,0.0510784557,5,0.5,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNH=X d4,pct,6,0.256344721,6,9,0.26540195,8,0.493270184,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11
+level >= 105,same level,CNH=X d19,pct,2,0.422381036,2,5,0.690960435,5,1,2022-03-04 2022-03-11
+level >= 105,same level,EURCNH d0,pct,7,-0.0584822488,3,10,-0.113256963,4,0.580096,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,EURCNH d1,pct,7,0.117424713,4,10,0.19907478,6,0.580096,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,EURCNH d2,pct,7,0.0644418132,4,10,0.393960088,6,0.580096,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,EURCNH one_mark_later,pct,7,-0.202917639,3,10,0.248944637,6,0.289792,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,EURCNH d4,pct,6,-0.00367922466,3,9,0.116228632,5,0.547221611,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11
+level >= 105,same level,EURCNH d19,pct,2,0.77270156,1,5,0.483235087,3,0.64,2022-03-04 2022-03-11
+level >= 105,same level,CNHJPY d0,pct,7,0.0948040721,5,10,0.230152962,8,0.4232832,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNHJPY d1,pct,7,0.493959459,4,10,0.619493728,7,0.3529305,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNHJPY d2,pct,7,0.661205957,6,10,0.423071975,9,0.5217031,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNHJPY one_mark_later,pct,7,0.345315354,6,10,0.221450659,7,0.3294172,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,CNHJPY d4,pct,6,0.402799706,5,9,0.578344106,7,0.600881377,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11
+level >= 105,same level,CNHJPY d19,pct,2,5.89581834,2,5,5.8052812,4,0.64,2022-03-04 2022-03-11
+level >= 105,same level,SGDCNH d0,pct,7,0.0730701372,5,10,-0.0488250688,5,0.2265625,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,SGDCNH d1,pct,7,0.0542830033,4,10,0.00866853212,5,0.5,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,SGDCNH d2,pct,7,0.0645150104,4,10,0.100839193,7,0.3529305,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,SGDCNH one_mark_later,pct,7,-0.0507410103,3,10,0.153073075,6,0.289792,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,SGDCNH d4,pct,6,0.143227259,4,9,0.10575615,6,0.680384088,2022-03-04 2022-03-11 2026-11-27 2026-11-30 2026-12-04 2026-12-11
+level >= 105,same level,SGDCNH d19,pct,2,0.544000009,2,5,0.986363733,5,1,2022-03-04 2022-03-11
+level >= 105,same level,est0,fix minus estimate in pips,3,215,2,3,215,2,0.740740741,2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,est1,fix minus estimate in pips,3,133,3,3,133,3,1,2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,est2,fix minus estimate in pips,3,101,3,3,101,3,1,2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,est3,fix minus estimate in pips,3,4,2,3,4,2,0.740740741,2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,est4,fix minus estimate in pips,3,186,3,3,186,3,1,2026-11-30 2026-12-04 2026-12-11
+level >= 105,same level,est_first3,fix minus estimate in pips,3,149.666667,3,3,149.666667,3,1,2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,named0,fix minus estimate in pips,0,,0,0,,0,,
+level >= 105,same level,named1,fix minus estimate in pips,0,,0,0,,0,,
+level >= 105,same level,named2,fix minus estimate in pips,0,,0,0,,0,,
+level >= 105,same level,named3,fix minus estimate in pips,0,,0,0,,0,,
+level >= 105,same level,named4,fix minus estimate in pips,0,,0,0,,0,,
+level >= 105,same level,named_first3,fix minus estimate in pips,0,,0,0,,0,,
+level >= 105,same level,wire0,fix minus estimate in pips,4,312.5,3,4,312.5,3,0.73828125,2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,wire1,fix minus estimate in pips,5,409,5,5,409,5,1,2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,wire2,fix minus estimate in pips,5,383,5,5,383,5,1,2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,wire3,fix minus estimate in pips,4,417,4,4,417,4,1,2026-11-27 2026-11-30 2026-12-04 2026-12-18
+level >= 105,same level,wire4,fix minus estimate in pips,4,330,4,4,330,4,1,2026-11-27 2026-11-30 2026-12-11 2026-12-18
+level >= 105,same level,wire_first3,fix minus estimate in pips,4,278.166667,4,4,278.166667,4,1,2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,broad0,fix minus estimate in pips,4,312.5,3,4,312.5,3,0.73828125,2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,broad1,fix minus estimate in pips,5,409,5,5,409,5,1,2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,broad2,fix minus estimate in pips,5,383,5,5,383,5,1,2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,broad3,fix minus estimate in pips,5,388,4,5,388,4,0.73728,2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,broad4,fix minus estimate in pips,5,250,5,5,250,5,1,2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+level >= 105,same level,broad_first3,fix minus estimate in pips,4,278.166667,4,4,278.166667,4,1,2026-11-30 2026-12-04 2026-12-11 2026-12-18
+28d >= 1pct,same speed,CNH=X d0,pct,46,0.00148926929,23,112,0.00282274116,57,0.510131379,
+28d >= 1pct,same speed,CNH=X d1,pct,46,-0.00099238528,23,112,0.00848795032,58,0.461590963,
+28d >= 1pct,same speed,CNH=X d2,pct,46,-0.00405855282,22,112,0.00134791434,56,0.441497956,
+28d >= 1pct,same speed,CNH=X one_mark_later,pct,46,0.0160843478,25,112,0.0279295666,61,0.55074945,
+28d >= 1pct,same speed,CNH=X d4,pct,45,0.0993082349,26,111,0.0533475593,58,0.277383477,
+28d >= 1pct,same speed,CNH=X d19,pct,41,-0.243397918,15,105,-0.0733034481,47,0.185570805,
+28d >= 1pct,same speed,EURCNH d0,pct,46,-0.0313509346,21,112,-0.0313509346,52,0.518226214,
+28d >= 1pct,same speed,EURCNH d1,pct,46,-0.0714809296,21,112,-0.0343589627,54,0.421458304,
+28d >= 1pct,same speed,EURCNH d2,pct,46,-0.128231459,18,112,-0.0708169902,48,0.361317341,
+28d >= 1pct,same speed,EURCNH one_mark_later,pct,46,-0.0607106784,20,112,-0.0586533197,52,0.401437054,
+28d >= 1pct,same speed,EURCNH d4,pct,45,-0.123587081,18,111,-0.123587081,44,0.53674195,
+28d >= 1pct,same speed,EURCNH d19,pct,41,-0.355257123,12,105,-0.436896297,30,0.51953506,
+28d >= 1pct,same speed,CNHJPY d0,pct,46,0.133485521,27,112,0.128250246,72,0.259291324,
+28d >= 1pct,same speed,CNHJPY d1,pct,46,0.172775546,27,112,0.216747611,69,0.395481978,
+28d >= 1pct,same speed,CNHJPY d2,pct,46,0.171381581,31,112,0.163514293,74,0.493438296,
+28d >= 1pct,same speed,CNHJPY one_mark_later,pct,46,0.0945752025,31,112,0.0893337458,70,0.300491876,
+28d >= 1pct,same speed,CNHJPY d4,pct,45,0.0515930099,25,111,0.232028228,71,0.153997888,
+28d >= 1pct,same speed,CNHJPY d19,pct,41,0.736402531,26,105,0.707922937,67,0.537709958,
+28d >= 1pct,same speed,SGDCNH d0,pct,46,0.0393948467,29,112,0.0301364965,64,0.256256626,
+28d >= 1pct,same speed,SGDCNH d1,pct,46,0.0385113833,26,112,0.0206252281,60,0.401437054,
+28d >= 1pct,same speed,SGDCNH d2,pct,46,-0.00399680512,23,112,0.0164447777,56,0.558502044,
+28d >= 1pct,same speed,SGDCNH one_mark_later,pct,46,-0.0562110804,21,112,-0.047278995,50,0.502084495,
+28d >= 1pct,same speed,SGDCNH d4,pct,45,-0.0387399993,20,111,-0.0426157888,48,0.492412981,
+28d >= 1pct,same speed,SGDCNH d19,pct,41,-0.145832509,19,105,-3.56306874e-05,52,0.401135028,
+28d >= 1pct,same speed,est0,fix minus estimate in pips,20,191,14,33,1,17,0.075075283,
+28d >= 1pct,same speed,est1,fix minus estimate in pips,22,146,17,35,34,19,0.0231948854,
+28d >= 1pct,same speed,est2,fix minus estimate in pips,20,150.5,17,33,59,18,0.00439844061,
+28d >= 1pct,same speed,est3,fix minus estimate in pips,21,113,16,33,12,20,0.105605336,
+28d >= 1pct,same speed,est4,fix minus estimate in pips,21,186,18,31,119,22,0.101194089,
+28d >= 1pct,same speed,est_first3,fix minus estimate in pips,17,188.333333,14,30,4.66666667,16,0.0131540375,
+28d >= 1pct,same speed,named0,fix minus estimate in pips,12,123.5,7,25,-5,10,0.158212293,2024-04-19 2024-12-20 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+28d >= 1pct,same speed,named1,fix minus estimate in pips,14,97,9,27,-6,11,0.0654188458,
+28d >= 1pct,same speed,named2,fix minus estimate in pips,12,102,9,25,-17,10,0.0152672666,2024-04-19 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+28d >= 1pct,same speed,named3,fix minus estimate in pips,14,93.5,10,26,5,14,0.146310703,
+28d >= 1pct,same speed,named4,fix minus estimate in pips,12,129.5,9,22,10,13,0.206502682,2024-12-20 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+28d >= 1pct,same speed,named_first3,fix minus estimate in pips,9,102.666667,6,22,-9.5,8,0.064168616,2024-04-19 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+28d >= 1pct,same speed,wire0,fix minus estimate in pips,8,312.5,7,8,312.5,7,0.73630482,2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+28d >= 1pct,same speed,wire1,fix minus estimate in pips,8,372,8,8,372,8,1,2026-09-24 2026-09-30 2026-10-16 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+28d >= 1pct,same speed,wire2,fix minus estimate in pips,9,336,9,9,336,9,1,2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+28d >= 1pct,same speed,wire3,fix minus estimate in pips,7,388,7,7,388,7,1,2026-09-24 2026-10-09 2026-10-16 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+28d >= 1pct,same speed,wire4,fix minus estimate in pips,8,342,8,8,342,8,1,2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+28d >= 1pct,same speed,wire_first3,fix minus estimate in pips,7,291.333333,7,7,291.333333,7,1,2026-09-24 2026-09-30 2026-10-16 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+28d >= 1pct,same speed,broad0,fix minus estimate in pips,21,215,15,34,7,18,0.067963559,
+28d >= 1pct,same speed,broad1,fix minus estimate in pips,24,187.5,19,37,87,21,0.0194383213,
+28d >= 1pct,same speed,broad2,fix minus estimate in pips,22,219.5,19,35,92,20,0.00358665298,
+28d >= 1pct,same speed,broad3,fix minus estimate in pips,24,137.5,19,36,39,23,0.0856588281,
+28d >= 1pct,same speed,broad4,fix minus estimate in pips,23,216,20,33,125,24,0.0913666514,
+28d >= 1pct,same speed,broad_first3,fix minus estimate in pips,18,200.5,15,31,7.66666667,17,0.01157428,
+28d < 1pct,same speed,CNH=X d0,pct,27,-0.00141267547,13,503,0.00862938574,259,0.437846716,
+28d < 1pct,same speed,CNH=X d1,pct,27,0.0753687964,16,503,0.0254239997,269,0.342995616,
+28d < 1pct,same speed,CNH=X d2,pct,27,0.0683381629,15,503,-0.00238165412,251,0.346699333,
+28d < 1pct,same speed,CNH=X one_mark_later,pct,27,0.0645743317,14,503,-0.0103224771,243,0.429636558,
+28d < 1pct,same speed,CNH=X d4,pct,27,-0.0310619297,11,503,0.00290418231,254,0.205894029,
+28d < 1pct,same speed,CNH=X d19,pct,27,-0.030702201,12,497,-0.0506233976,233,0.477410132,
+28d < 1pct,same speed,EURCNH d0,pct,27,-0.0912690162,12,502,0.0467143843,283,0.145618679,
+28d < 1pct,same speed,EURCNH d1,pct,27,-0.150772074,9,502,0.00454178607,254,0.0538788072,
+28d < 1pct,same speed,EURCNH d2,pct,27,-0.381401784,8,502,0.00335538615,255,0.021494706,
+28d < 1pct,same speed,EURCNH one_mark_later,pct,27,-0.18420048,8,502,-0.0493003877,234,0.0558706385,
+28d < 1pct,same speed,EURCNH d4,pct,27,-0.386763594,10,501,-0.0165599353,249,0.130408028,
+28d < 1pct,same speed,EURCNH d19,pct,27,-0.960871472,5,491,-0.0557743308,237,0.00136542493,
+28d < 1pct,same speed,CNHJPY d0,pct,27,0.00245525811,14,503,0.0681059994,281,0.407975372,
+28d < 1pct,same speed,CNHJPY d1,pct,27,0.102201747,16,503,0.0770989108,278,0.414391658,
+28d < 1pct,same speed,CNHJPY d2,pct,27,0.273283989,17,503,0.145137306,287,0.338456202,
+28d < 1pct,same speed,CNHJPY one_mark_later,pct,27,0.335249313,19,503,0.0835581128,278,0.0814705047,
+28d < 1pct,same speed,CNHJPY d4,pct,27,0.162275161,18,503,0.105287913,272,0.130952167,
+28d < 1pct,same speed,CNHJPY d19,pct,27,0.581309828,16,497,0.402298948,294,0.577643087,
+28d < 1pct,same speed,SGDCNH d0,pct,27,-0.0892118694,8,502,0.0336954432,279,0.00581388651,
+28d < 1pct,same speed,SGDCNH d1,pct,27,-0.124699336,9,502,0.0155389054,266,0.0315868211,
+28d < 1pct,same speed,SGDCNH d2,pct,27,-0.100233539,11,502,0.0107908149,255,0.19706436,
+28d < 1pct,same speed,SGDCNH one_mark_later,pct,27,0.0342079659,14,502,0.00739660112,255,0.533305869,
+28d < 1pct,same speed,SGDCNH d4,pct,27,-0.214586083,8,501,0.0043119379,252,0.0242931161,
+28d < 1pct,same speed,SGDCNH d19,pct,27,-0.185877124,13,491,0.046455991,251,0.453228684,
+28d < 1pct,same speed,est0,fix minus estimate in pips,1,521,1,112,-296,32,0.285714286,2026-10-30
+28d < 1pct,same speed,est1,fix minus estimate in pips,2,539,2,115,-238,37,0.103516068,2026-10-30 2026-11-13
+28d < 1pct,same speed,est2,fix minus estimate in pips,2,416.5,2,118,-299,37,0.0983194484,2026-10-30 2026-11-13
+28d < 1pct,same speed,est3,fix minus estimate in pips,2,408.5,2,115,-254,38,0.109187146,2026-10-30 2026-11-13
+28d < 1pct,same speed,est4,fix minus estimate in pips,1,400,1,109,-238,35,0.321100917,2026-11-13
+28d < 1pct,same speed,est_first3,fix minus estimate in pips,1,517,1,104,-281.166667,29,0.278846154,2026-10-30
+28d < 1pct,same speed,named0,fix minus estimate in pips,0,,0,101,-339,22,,
+28d < 1pct,same speed,named1,fix minus estimate in pips,0,,0,102,-335,25,,
+28d < 1pct,same speed,named2,fix minus estimate in pips,0,,0,101,-409,23,,
+28d < 1pct,same speed,named3,fix minus estimate in pips,0,,0,98,-355,23,,
+28d < 1pct,same speed,named4,fix minus estimate in pips,0,,0,94,-286.5,22,,
+28d < 1pct,same speed,named_first3,fix minus estimate in pips,0,,0,93,-321.666667,20,,
+28d < 1pct,same speed,wire0,fix minus estimate in pips,3,370,3,14,498,14,1,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,wire1,fix minus estimate in pips,3,417,3,14,482.5,14,1,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,wire2,fix minus estimate in pips,3,369,3,14,442.5,14,1,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,wire3,fix minus estimate in pips,3,373,3,15,433,15,1,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,wire4,fix minus estimate in pips,3,406,3,15,456,15,1,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,wire_first3,fix minus estimate in pips,3,417,3,12,450.333333,12,1,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,broad0,fix minus estimate in pips,3,370,3,117,-262,37,0.0316262418,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,broad1,fix minus estimate in pips,3,417,3,119,-230,41,0.0408988113,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,broad2,fix minus estimate in pips,3,369,3,119,-297,38,0.0325619126,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,broad3,fix minus estimate in pips,3,373,3,116,-250.5,39,0.0380031725,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,broad4,fix minus estimate in pips,3,406,3,111,-232,37,0.037037037,2026-07-24 2026-10-30 2026-11-13
+28d < 1pct,same speed,broad_first3,fix minus estimate in pips,3,417,3,110,-266.666667,35,0.0322126221,2026-07-24 2026-10-30 2026-11-13
+2024 onward,from 2024,CNH=X d0,pct,28,-0.0477505353,11,165,-0.0155796174,76,0.299874999,
+2024 onward,from 2024,CNH=X d1,pct,28,-0.0445385132,10,165,-0.0155000055,72,0.258247364,
+2024 onward,from 2024,CNH=X d2,pct,28,-0.0305724949,12,165,-0.0423203428,74,0.493943014,
+2024 onward,from 2024,CNH=X one_mark_later,pct,28,0.0419748499,16,165,0.00909945707,84,0.319627523,
+2024 onward,from 2024,CNH=X d4,pct,27,0.0159262412,14,164,-0.029933558,76,0.350393272,
+2024 onward,from 2024,CNH=X d19,pct,23,-0.35143529,4,160,-0.242001217,60,0.0330392416,
+2024 onward,from 2024,EURCNH d0,pct,28,-0.0214487451,13,165,-0.00183725925,82,0.437993672,
+2024 onward,from 2024,EURCNH d1,pct,28,-0.0200108767,14,165,-0.0583132863,75,0.382936172,
+2024 onward,from 2024,EURCNH d2,pct,28,-0.079264892,12,165,-0.0343416124,78,0.391775948,
+2024 onward,from 2024,EURCNH one_mark_later,pct,28,-0.155023001,11,165,-0.0801762327,73,0.370593024,
+2024 onward,from 2024,EURCNH d4,pct,27,-0.253484025,9,164,-0.0717058598,73,0.164897434,
+2024 onward,from 2024,EURCNH d19,pct,23,-0.608489327,8,160,-0.323053692,63,0.412197326,
+2024 onward,from 2024,CNHJPY d0,pct,28,0.133485521,19,165,0.128977503,104,0.375651279,
+2024 onward,from 2024,CNHJPY d1,pct,28,0.155610024,17,165,0.161036357,100,0.577118844,
+2024 onward,from 2024,CNHJPY d2,pct,28,0.174155057,20,165,0.191037076,102,0.198463274,
+2024 onward,from 2024,CNHJPY one_mark_later,pct,28,0.0828133985,18,165,0.0835581128,96,0.325037151,
+2024 onward,from 2024,CNHJPY d4,pct,27,0.213225711,17,164,0.210656143,98,0.448134762,
+2024 onward,from 2024,CNHJPY d19,pct,23,0.890919596,17,160,0.779217406,103,0.233868339,
+2024 onward,from 2024,SGDCNH d0,pct,28,0.0274801809,16,165,0.0193862159,87,0.391775948,
+2024 onward,from 2024,SGDCNH d1,pct,28,0.0411672453,16,165,-0.0109006637,82,0.274905626,
+2024 onward,from 2024,SGDCNH d2,pct,28,-0.0730674288,12,165,-0.00522236498,80,0.343075108,
+2024 onward,from 2024,SGDCNH one_mark_later,pct,28,-0.0562110804,11,165,-0.0150197509,78,0.256544686,
+2024 onward,from 2024,SGDCNH d4,pct,27,-0.0623856995,8,164,-0.0440880607,73,0.0849608396,
+2024 onward,from 2024,SGDCNH d19,pct,23,-0.304042629,6,160,-0.122690572,67,0.0907119617,
+2024 onward,from 2024,est0,fix minus estimate in pips,21,215,15,144,-206.5,49,0.000520978522,
+2024 onward,from 2024,est1,fix minus estimate in pips,24,187.5,19,149,-173,56,3.96160902e-05,
+2024 onward,from 2024,est2,fix minus estimate in pips,22,219.5,19,150,-189,55,2.24750509e-06,
+2024 onward,from 2024,est3,fix minus estimate in pips,23,116,18,147,-153,58,0.000175824328,
+2024 onward,from 2024,est4,fix minus estimate in pips,22,201,19,139,-120,57,1.5492628e-05,
+2024 onward,from 2024,est_first3,fix minus estimate in pips,18,200.5,15,133,-209.666667,45,2.27040925e-05,
+2024 onward,from 2024,named0,fix minus estimate in pips,12,123.5,7,125,-319,32,0.0162824379,2024-04-19 2024-12-20 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+2024 onward,from 2024,named1,fix minus estimate in pips,14,97,9,128,-270.5,36,0.00518576247,
+2024 onward,from 2024,named2,fix minus estimate in pips,12,102,9,125,-314,33,0.000609119661,2024-04-19 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+2024 onward,from 2024,named3,fix minus estimate in pips,14,93.5,10,123,-291,37,0.00170450506,
+2024 onward,from 2024,named4,fix minus estimate in pips,12,129.5,9,115,-244,35,0.00189506475,2024-12-20 2024-12-31 2025-01-03 2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+2024 onward,from 2024,named_first3,fix minus estimate in pips,9,102.666667,6,114,-307,28,0.00911525647,2024-04-19 2024-12-31 2025-01-03 2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+2024 onward,from 2024,wire0,fix minus estimate in pips,11,314,10,22,440.5,21,0.400536489,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2024 onward,from 2024,wire1,fix minus estimate in pips,11,387,11,22,422,22,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2024 onward,from 2024,wire2,fix minus estimate in pips,12,352.5,12,23,409,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2024 onward,from 2024,wire3,fix minus estimate in pips,10,380.5,10,22,425.5,22,1,2026-07-24 2026-09-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+2024 onward,from 2024,wire4,fix minus estimate in pips,11,400,11,23,406,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+2024 onward,from 2024,wire_first3,fix minus estimate in pips,10,330.833333,10,19,417,19,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2024 onward,from 2024,broad0,fix minus estimate in pips,24,215.5,18,150,-177.5,55,0.000151138421,
+2024 onward,from 2024,broad1,fix minus estimate in pips,27,216,22,155,-119,62,1.28369422e-05,
+2024 onward,from 2024,broad2,fix minus estimate in pips,25,272,22,153,-119,58,3.2208583e-07,
+2024 onward,from 2024,broad3,fix minus estimate in pips,27,161,22,151,-126,62,2.1019567e-05,
+2024 onward,from 2024,broad4,fix minus estimate in pips,26,261.5,23,143,-106,61,1.66393123e-06,
+2024 onward,from 2024,broad_first3,fix minus estimate in pips,21,223.333333,18,140,-188.5,52,6.57138431e-06,
+2024 and 2025,2024 and 2025,CNH=X d0,pct,4,0.0215000685,2,112,0.0132663778,58,0.660247663,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNH=X d1,pct,4,0.159083299,3,112,0.00222563486,56,0.3125,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNH=X d2,pct,4,0.126309425,3,112,-0.00571540308,56,0.3125,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNH=X one_mark_later,pct,4,0.0910988051,3,112,0.0199533734,59,0.353714803,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNH=X d4,pct,4,0.238658421,4,112,-0.0020046555,56,0.0625,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNH=X d19,pct,4,-0.422664448,0,112,-0.0926213818,52,0.082363143,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,EURCNH d0,pct,4,-0.0214487451,1,112,0.00668241656,57,0.299228126,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,EURCNH d1,pct,4,-0.0249470835,2,112,-0.061994067,51,0.617736098,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,EURCNH d2,pct,4,0.272579806,4,112,0.044860585,59,0.0770080198,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,EURCNH one_mark_later,pct,4,0.40124639,3,112,-0.0373671718,54,0.286203685,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,EURCNH d4,pct,4,-0.0101507725,2,112,0.00118452558,56,0.6875,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,EURCNH d19,pct,4,-0.1751233,2,112,-0.168728917,50,0.603170208,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNHJPY d0,pct,4,0.219388253,4,112,0.0964319916,66,0.120587878,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNHJPY d1,pct,4,0.155867079,2,112,0.0853369968,61,0.617736098,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNHJPY d2,pct,4,0.4441488,4,112,0.161129824,64,0.106622241,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNHJPY one_mark_later,pct,4,0.185419103,3,112,0.0741813312,61,0.382263902,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNHJPY d4,pct,4,0.35640357,3,112,0.192344784,64,0.426488963,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,CNHJPY d19,pct,4,-0.23834121,1,112,0.745894638,68,0.171069671,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,SGDCNH d0,pct,4,0.00202288571,2,112,0.0270163362,61,0.617736098,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,SGDCNH d1,pct,4,0.0346937493,2,112,0.0179768389,59,0.646285197,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,SGDCNH d2,pct,4,0.199935431,3,112,0.025576597,59,0.353714803,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,SGDCNH one_mark_later,pct,4,0.0488866706,2,112,0.0217128918,58,0.660247663,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,SGDCNH d4,pct,4,0.015983729,2,112,-0.000350494747,56,0.6875,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,SGDCNH d19,pct,4,0.275361373,3,112,-0.0292486896,55,0.299228126,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,est0,fix minus estimate in pips,4,-1098,0,104,-510.5,12,0.612375705,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,est1,fix minus estimate in pips,4,-1135,0,104,-489.5,12,0.612375705,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,est2,fix minus estimate in pips,3,-1315,0,105,-553,11,0.717489688,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,est3,fix minus estimate in pips,3,-1273,0,100,-498,13,0.658503,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,est4,fix minus estimate in pips,3,-1247,0,94,-365.5,12,0.663831714,2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,est_first3,fix minus estimate in pips,3,-1274,0,98,-468.333333,10,0.724052053,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,named0,fix minus estimate in pips,4,-1098,0,103,-510,12,0.609279647,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,named1,fix minus estimate in pips,4,-1135,0,103,-487,12,0.609279647,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,named2,fix minus estimate in pips,3,-1315,0,103,-553,11,0.712609828,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,named3,fix minus estimate in pips,3,-1273,0,98,-473.5,13,0.652497046,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,named4,fix minus estimate in pips,3,-1247,0,92,-365.5,12,0.657516232,2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,named_first3,fix minus estimate in pips,3,-1274,0,96,-468.333333,10,0.718921803,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,wire0,fix minus estimate in pips,0,,0,0,,0,,
+2024 and 2025,2024 and 2025,wire1,fix minus estimate in pips,0,,0,0,,0,,
+2024 and 2025,2024 and 2025,wire2,fix minus estimate in pips,0,,0,0,,0,,
+2024 and 2025,2024 and 2025,wire3,fix minus estimate in pips,0,,0,0,,0,,
+2024 and 2025,2024 and 2025,wire4,fix minus estimate in pips,0,,0,0,,0,,
+2024 and 2025,2024 and 2025,wire_first3,fix minus estimate in pips,0,,0,0,,0,,
+2024 and 2025,2024 and 2025,broad0,fix minus estimate in pips,4,-1098,0,104,-510.5,12,0.612375705,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,broad1,fix minus estimate in pips,4,-1135,0,104,-489.5,12,0.612375705,2024-04-19 2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,broad2,fix minus estimate in pips,3,-1315,0,105,-553,11,0.717489688,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,broad3,fix minus estimate in pips,3,-1273,0,100,-498,13,0.658503,2024-04-19 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,broad4,fix minus estimate in pips,3,-1247,0,94,-365.5,12,0.663831714,2024-12-20 2024-12-31 2025-01-03
+2024 and 2025,2024 and 2025,broad_first3,fix minus estimate in pips,3,-1274,0,98,-468.333333,10,0.724052053,2024-04-19 2024-12-31 2025-01-03
+2026,2026 only,CNH=X d0,pct,24,-0.053484094,9,53,-0.0485646692,18,0.431398046,
+2026,2026 only,CNH=X d1,pct,24,-0.049450144,7,53,-0.0500616937,16,0.556602332,
+2026,2026 only,CNH=X d2,pct,24,-0.0625150481,9,53,-0.0712286573,18,0.431398046,
+2026,2026 only,CNH=X one_mark_later,pct,24,0.0160843478,13,53,-0.00357248118,25,0.314247334,
+2026,2026 only,CNH=X d4,pct,23,-0.0303998008,10,52,-0.0554266552,20,0.384111537,
+2026,2026 only,CNH=X d19,pct,19,-0.302747421,4,48,-0.325000297,8,0.393013646,
+2026,2026 only,EURCNH d0,pct,24,-0.0291643901,12,53,-0.0880435012,25,0.469338604,
+2026,2026 only,EURCNH d1,pct,24,-0.0200108767,12,53,-0.057110217,24,0.395722507,
+2026,2026 only,EURCNH d2,pct,24,-0.21055802,8,53,-0.180859212,19,0.490605605,
+2026,2026 only,EURCNH one_mark_later,pct,24,-0.184696535,8,53,-0.157089701,19,0.490605605,
+2026,2026 only,EURCNH d4,pct,23,-0.314835791,7,52,-0.284159908,17,0.507056435,
+2026,2026 only,EURCNH d19,pct,19,-0.808723555,6,48,-1.22732017,13,0.412564524,
+2026,2026 only,CNHJPY d0,pct,24,0.0812202847,15,53,0.173819129,38,0.215746501,
+2026,2026 only,CNHJPY d1,pct,24,0.155610024,15,53,0.229279318,39,0.158133062,
+2026,2026 only,CNHJPY d2,pct,24,0.174155057,16,53,0.273611172,38,0.363389311,
+2026,2026 only,CNHJPY one_mark_later,pct,24,0.0828133985,15,53,0.0922653554,35,0.431398046,
+2026,2026 only,CNHJPY d4,pct,23,0.125340665,14,52,0.262630869,34,0.398693159,
+2026,2026 only,CNHJPY d19,pct,19,0.911718144,16,48,0.87234158,35,0.201283725,
+2026,2026 only,SGDCNH d0,pct,24,0.0274801809,14,53,-0.0149445481,26,0.240646935,
+2026,2026 only,SGDCNH d1,pct,24,0.0411672453,14,53,-0.0386381043,23,0.102459741,
+2026,2026 only,SGDCNH d2,pct,24,-0.106870962,9,53,-0.0995801215,21,0.504304257,
+2026,2026 only,SGDCNH one_mark_later,pct,24,-0.0562110804,9,53,-0.055263774,20,0.580413842,
+2026,2026 only,SGDCNH d4,pct,23,-0.0845204998,6,52,-0.0598680151,17,0.333436914,
+2026,2026 only,SGDCNH d19,pct,19,-0.364976515,3,48,-0.439866523,12,0.263093139,
+2026,2026 only,est0,fix minus estimate in pips,17,272,15,40,325,37,0.368038815,
+2026,2026 only,est1,fix minus estimate in pips,20,233,19,45,357,44,0.362025597,
+2026,2026 only,est2,fix minus estimate in pips,19,326,19,45,381,44,0.652473821,
+2026,2026 only,est3,fix minus estimate in pips,20,160,18,47,341,45,0.208411404,
+2026,2026 only,est4,fix minus estimate in pips,19,273,19,45,357,45,1,
+2026,2026 only,est_first3,fix minus estimate in pips,15,268.666667,15,35,380,35,1,
+2026,2026 only,named0,fix minus estimate in pips,8,191.5,7,22,267,20,0.53349262,2026-03-13 2026-03-20 2026-03-31 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+2026,2026 only,named1,fix minus estimate in pips,10,137.5,9,25,323,24,0.335167364,2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-03-31 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+2026,2026 only,named2,fix minus estimate in pips,9,134,9,22,331.5,22,1,2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-06-05 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+2026,2026 only,named3,fix minus estimate in pips,11,116,10,25,304,24,0.361760669,2026-03-06 2026-03-13 2026-03-20 2026-03-27 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30 2026-07-03
+2026,2026 only,named4,fix minus estimate in pips,9,151,9,23,353,23,1,2026-03-06 2026-03-13 2026-03-20 2026-03-31 2026-06-05 2026-06-12 2026-06-18 2026-06-26 2026-06-30
+2026,2026 only,named_first3,fix minus estimate in pips,6,176,6,18,346.833333,18,1,2026-03-13 2026-03-20 2026-06-12 2026-06-26 2026-06-30 2026-07-03
+2026,2026 only,wire0,fix minus estimate in pips,11,314,10,22,440.5,21,0.400536489,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2026,2026 only,wire1,fix minus estimate in pips,11,387,11,22,422,22,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2026,2026 only,wire2,fix minus estimate in pips,12,352.5,12,23,409,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2026,2026 only,wire3,fix minus estimate in pips,10,380.5,10,22,425.5,22,1,2026-07-24 2026-09-24 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-04 2026-12-18
+2026,2026 only,wire4,fix minus estimate in pips,11,400,11,23,406,23,1,2026-07-24 2026-09-24 2026-09-30 2026-10-09 2026-10-16 2026-10-30 2026-11-13 2026-11-27 2026-11-30 2026-12-11 2026-12-18
+2026,2026 only,wire_first3,fix minus estimate in pips,10,330.833333,10,19,417,19,1,2026-07-24 2026-09-24 2026-09-30 2026-10-16 2026-10-30 2026-11-13 2026-11-30 2026-12-04 2026-12-11 2026-12-18
+2026,2026 only,broad0,fix minus estimate in pips,20,291.5,18,46,347,43,0.378299456,
+2026,2026 only,broad1,fix minus estimate in pips,23,234,22,51,387,50,0.365844082,
+2026,2026 only,broad2,fix minus estimate in pips,22,326.5,22,48,382,47,0.629282497,
+2026,2026 only,broad3,fix minus estimate in pips,24,246,22,51,356,49,0.242125406,
+2026,2026 only,broad4,fix minus estimate in pips,23,311,23,49,381,49,1,
+2026,2026 only,broad_first3,fix minus estimate in pips,18,280,18,42,398,42,1,

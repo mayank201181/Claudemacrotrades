@@ -1,0 +1,13 @@
+Every one-year high from 2015	partial	73 weekly and month-end highs, 13 episode starts. 40 reconstructed highs. Pre-Feb 2018 components incomplete. 2015 is the initial lookback.
+Coverage and frozen dates	done	674 grid rows, expected dates checked, event and policy digests fixed before outcomes. 25 Dec basket unavailable.
+Next fixing versus market estimate	partial	Actuals, mirrored Reuters estimates from 2024 and pre-fix wire cross-check since July 2026. First five fixes, missing estimates kept blank. Official factor unobservable.
+USDCNH, EURCNH and CNHJPY D0 / +1 / +2	done	All 73 paths including matching SGDCNH. Index observation date, next NY close and two subsequent closes. Delayed-entry comparison included.
+Current flat USD and stronger crosses	done	21 matched NY sessions ending 24 Dec and prior state for all highs. 42 comparable highs.
+Official remarks and rule changes	partial	45 archived dates across guidance, remarks, deposit steps, rules and index weights. Press coverage thinner in 2024–25.
+FX deposit reserve steps	done	Six announcement and effective date pairs since 2015, levels and 7 / 28-day speeds.
+Level or speed of action	partial	Policy rates over 7 / 28 days by speed and level. Three hikes and overlapping windows limit interpretation.
+22–25 Dec checks and turns	done	07_audit, 07_turns, 07_pre_cross_legs, 07_fix_turns and 07_formation_turns retain end dates and calendar splits.
+C12 pre-event states	partial	Price, trend, yields and relative volatility. No usable leveraged-fund history. Intermittent prior blanks invalidate affected states.
+Five nearest setups	done	07_nearest by pair and group from the 24 Dec state.
+Base rates and thin counts	done	07_matched uses the Friday and month-end grid. 07_splits uses all NY sessions. Regime checks compare within-year.
+Chart	done	t07.png shows the basket-high comparison.

@@ -1,0 +1,5 @@
+date,state,week_ending,metric,status,value,source_url,source_table,estimate_note,event_note
+2018-01-03,CA,2017-12-29,initial_claims,estimated,37562,https://oui.doleta.gov/press/2018/010318.pdf,advance_state_claims,state estimate,
+2018-01-03,CA,2017-12-22,continued_claims,estimated,312535,https://oui.doleta.gov/press/2018/010318.pdf,advance_state_claims,state estimate,
+2018-01-03,VA,2017-12-29,initial_claims,estimated,3194,https://oui.doleta.gov/press/2018/010318.pdf,advance_state_claims,state estimate,
+2018-01-03,VA,2017-12-22,continued_claims,estimated,19198,https://oui.doleta.gov/press/2018/010318.pdf,advance_state_claims,state estimate,

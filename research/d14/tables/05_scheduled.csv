@@ -1,0 +1,802 @@
+date,release,source
+2007-01-03,minutes,"Fed, 08_calendar"
+2007-01-05,payrolls,FF
+2007-01-18,CPI,FF headline monthly or annual
+2007-01-31,FOMC,"Fed, 08_calendar"
+2007-02-02,payrolls,FF
+2007-02-21,CPI,FF headline monthly or annual
+2007-02-21,minutes,"Fed, 08_calendar"
+2007-03-09,payrolls,FF
+2007-03-16,CPI,FF headline monthly or annual
+2007-03-21,FOMC,"Fed, 08_calendar"
+2007-04-06,payrolls,FF
+2007-04-11,minutes,"Fed, 08_calendar"
+2007-04-17,CPI,FF headline monthly or annual
+2007-05-04,payrolls,FF
+2007-05-09,FOMC,"Fed, 08_calendar"
+2007-05-15,CPI,FF headline monthly or annual
+2007-05-30,minutes,"Fed, 08_calendar"
+2007-06-01,payrolls,FF
+2007-06-15,CPI,FF headline monthly or annual
+2007-06-28,FOMC,"Fed, 08_calendar"
+2007-07-06,payrolls,FF
+2007-07-18,CPI,FF headline monthly or annual
+2007-07-19,minutes,"Fed, 08_calendar"
+2007-08-03,payrolls,FF
+2007-08-07,FOMC,"Fed, 08_calendar"
+2007-08-15,CPI,FF headline monthly or annual
+2007-08-28,minutes,"Fed, 08_calendar"
+2007-09-07,payrolls,FF
+2007-09-18,FOMC,"Fed, 08_calendar"
+2007-09-19,CPI,FF headline monthly or annual
+2007-10-05,payrolls,FF
+2007-10-09,minutes,"Fed, 08_calendar"
+2007-10-17,CPI,FF headline monthly or annual
+2007-10-31,FOMC,"Fed, 08_calendar"
+2007-11-02,payrolls,FF
+2007-11-15,CPI,FF headline monthly or annual
+2007-11-20,minutes,"Fed, 08_calendar"
+2007-12-07,payrolls,FF
+2007-12-11,FOMC,"Fed, 08_calendar"
+2007-12-14,CPI,FF headline monthly or annual
+2008-01-02,minutes,"Fed, 08_calendar"
+2008-01-04,payrolls,FF
+2008-01-16,CPI,FF headline monthly or annual
+2008-01-30,FOMC,"Fed, 08_calendar"
+2008-02-01,payrolls,FF
+2008-02-20,CPI,FF headline monthly or annual
+2008-02-20,minutes,"Fed, 08_calendar"
+2008-03-07,payrolls,FF
+2008-03-14,CPI,FF headline monthly or annual
+2008-03-18,FOMC,"Fed, 08_calendar"
+2008-04-04,payrolls,FF
+2008-04-08,minutes,"Fed, 08_calendar"
+2008-04-16,CPI,FF headline monthly or annual
+2008-04-30,FOMC,"Fed, 08_calendar"
+2008-05-02,payrolls,FF
+2008-05-14,CPI,FF headline monthly or annual
+2008-05-21,minutes,"Fed, 08_calendar"
+2008-06-06,payrolls,FF
+2008-06-13,CPI,FF headline monthly or annual
+2008-06-25,FOMC,"Fed, 08_calendar"
+2008-07-03,payrolls,FF
+2008-07-16,CPI,FF headline monthly or annual
+2008-07-16,minutes,"Fed, 08_calendar"
+2008-08-01,payrolls,FF
+2008-08-05,FOMC,"Fed, 08_calendar"
+2008-08-14,CPI,FF headline monthly or annual
+2008-08-26,minutes,"Fed, 08_calendar"
+2008-09-05,payrolls,FF
+2008-09-16,CPI,FF headline monthly or annual
+2008-09-16,FOMC,"Fed, 08_calendar"
+2008-10-03,payrolls,FF
+2008-10-07,minutes,"Fed, 08_calendar"
+2008-10-16,CPI,FF headline monthly or annual
+2008-10-29,FOMC,"Fed, 08_calendar"
+2008-11-07,payrolls,FF
+2008-11-19,CPI,FF headline monthly or annual
+2008-11-19,minutes,"Fed, 08_calendar"
+2008-12-05,payrolls,FF
+2008-12-16,CPI,FF headline monthly or annual
+2008-12-16,FOMC,"Fed, 08_calendar"
+2009-01-06,minutes,"Fed, 08_calendar"
+2009-01-09,payrolls,FF
+2009-01-16,CPI,FF headline monthly or annual
+2009-01-28,FOMC,"Fed, 08_calendar"
+2009-02-06,payrolls,FF
+2009-02-18,minutes,"Fed, 08_calendar"
+2009-02-20,CPI,FF headline monthly or annual
+2009-03-06,payrolls,FF
+2009-03-18,CPI,FF headline monthly or annual
+2009-03-18,FOMC,"Fed, 08_calendar"
+2009-04-03,payrolls,FF
+2009-04-08,minutes,"Fed, 08_calendar"
+2009-04-15,CPI,FF headline monthly or annual
+2009-04-29,FOMC,"Fed, 08_calendar"
+2009-05-08,payrolls,FF
+2009-05-15,CPI,FF headline monthly or annual
+2009-05-20,minutes,"Fed, 08_calendar"
+2009-06-05,payrolls,FF
+2009-06-17,CPI,FF headline monthly or annual
+2009-06-24,FOMC,"Fed, 08_calendar"
+2009-07-02,payrolls,FF
+2009-07-15,CPI,FF headline monthly or annual
+2009-07-15,minutes,"Fed, 08_calendar"
+2009-08-07,payrolls,FF
+2009-08-12,FOMC,"Fed, 08_calendar"
+2009-08-14,CPI,FF headline monthly or annual
+2009-09-02,minutes,"Fed, 08_calendar"
+2009-09-04,payrolls,FF
+2009-09-16,CPI,FF headline monthly or annual
+2009-09-23,FOMC,"Fed, 08_calendar"
+2009-10-02,payrolls,FF
+2009-10-14,minutes,"Fed, 08_calendar"
+2009-10-15,CPI,FF headline monthly or annual
+2009-11-04,FOMC,"Fed, 08_calendar"
+2009-11-06,payrolls,FF
+2009-11-18,CPI,FF headline monthly or annual
+2009-11-24,minutes,"Fed, 08_calendar"
+2009-12-04,payrolls,FF
+2009-12-16,CPI,FF headline monthly or annual
+2009-12-16,FOMC,"Fed, 08_calendar"
+2010-01-06,minutes,"Fed, 08_calendar"
+2010-01-08,payrolls,FF
+2010-01-15,CPI,FF headline monthly or annual
+2010-01-27,FOMC,"Fed, 08_calendar"
+2010-02-05,payrolls,FF
+2010-02-17,minutes,"Fed, 08_calendar"
+2010-02-19,CPI,FF headline monthly or annual
+2010-03-05,payrolls,FF
+2010-03-16,FOMC,"Fed, 08_calendar"
+2010-03-18,CPI,FF headline monthly or annual
+2010-04-02,payrolls,FF
+2010-04-06,minutes,"Fed, 08_calendar"
+2010-04-14,CPI,FF headline monthly or annual
+2010-04-28,FOMC,"Fed, 08_calendar"
+2010-05-07,payrolls,FF
+2010-05-19,CPI,FF headline monthly or annual
+2010-05-19,minutes,"Fed, 08_calendar"
+2010-06-04,payrolls,FF
+2010-06-17,CPI,FF headline monthly or annual
+2010-06-23,FOMC,"Fed, 08_calendar"
+2010-07-02,payrolls,FF
+2010-07-14,minutes,"Fed, 08_calendar"
+2010-07-16,CPI,FF headline monthly or annual
+2010-08-06,payrolls,FF
+2010-08-10,FOMC,"Fed, 08_calendar"
+2010-08-13,CPI,FF headline monthly or annual
+2010-08-31,minutes,"Fed, 08_calendar"
+2010-09-03,payrolls,FF
+2010-09-17,CPI,FF headline monthly or annual
+2010-09-21,FOMC,"Fed, 08_calendar"
+2010-10-08,payrolls,FF
+2010-10-12,minutes,"Fed, 08_calendar"
+2010-10-15,CPI,FF headline monthly or annual
+2010-11-03,FOMC,"Fed, 08_calendar"
+2010-11-05,payrolls,FF
+2010-11-17,CPI,FF headline monthly or annual
+2010-11-23,minutes,"Fed, 08_calendar"
+2010-12-03,payrolls,FF
+2010-12-14,FOMC,"Fed, 08_calendar"
+2010-12-15,CPI,FF headline monthly or annual
+2011-01-04,minutes,"Fed, 08_calendar"
+2011-01-07,payrolls,FF
+2011-01-14,CPI,FF headline monthly or annual
+2011-01-26,FOMC,"Fed, 08_calendar"
+2011-02-04,payrolls,FF
+2011-02-16,minutes,"Fed, 08_calendar"
+2011-02-17,CPI,FF headline monthly or annual
+2011-03-04,payrolls,FF
+2011-03-15,FOMC,"Fed, 08_calendar"
+2011-03-17,CPI,FF headline monthly or annual
+2011-04-01,payrolls,FF
+2011-04-05,minutes,"Fed, 08_calendar"
+2011-04-15,CPI,FF headline monthly or annual
+2011-04-27,FOMC,"Fed, 08_calendar"
+2011-05-06,payrolls,FF
+2011-05-13,CPI,FF headline monthly or annual
+2011-05-18,minutes,"Fed, 08_calendar"
+2011-06-03,payrolls,FF
+2011-06-15,CPI,FF headline monthly or annual
+2011-06-22,FOMC,"Fed, 08_calendar"
+2011-07-08,payrolls,FF
+2011-07-12,minutes,"Fed, 08_calendar"
+2011-07-15,CPI,FF headline monthly or annual
+2011-08-05,payrolls,FF
+2011-08-09,FOMC,"Fed, 08_calendar"
+2011-08-18,CPI,FF headline monthly or annual
+2011-08-30,minutes,"Fed, 08_calendar"
+2011-09-02,payrolls,FF
+2011-09-15,CPI,FF headline monthly or annual
+2011-09-21,FOMC,"Fed, 08_calendar"
+2011-10-07,payrolls,FF
+2011-10-12,minutes,"Fed, 08_calendar"
+2011-10-19,CPI,FF headline monthly or annual
+2011-11-02,FOMC,"Fed, 08_calendar"
+2011-11-04,payrolls,FF
+2011-11-16,CPI,FF headline monthly or annual
+2011-11-22,minutes,"Fed, 08_calendar"
+2011-12-02,payrolls,FF
+2011-12-13,FOMC,"Fed, 08_calendar"
+2011-12-16,CPI,FF headline monthly or annual
+2012-01-03,minutes,"Fed, 08_calendar"
+2012-01-06,payrolls,FF
+2012-01-19,CPI,FF headline monthly or annual
+2012-01-25,FOMC,"Fed, 08_calendar"
+2012-02-03,payrolls,FF
+2012-02-15,minutes,"Fed, 08_calendar"
+2012-02-17,CPI,FF headline monthly or annual
+2012-03-09,payrolls,FF
+2012-03-13,FOMC,"Fed, 08_calendar"
+2012-03-16,CPI,FF headline monthly or annual
+2012-04-03,minutes,"Fed, 08_calendar"
+2012-04-06,payrolls,FF
+2012-04-13,CPI,FF headline monthly or annual
+2012-04-25,FOMC,"Fed, 08_calendar"
+2012-05-04,payrolls,FF
+2012-05-15,CPI,FF headline monthly or annual
+2012-05-16,minutes,"Fed, 08_calendar"
+2012-06-01,payrolls,FF
+2012-06-14,CPI,FF headline monthly or annual
+2012-06-20,FOMC,"Fed, 08_calendar"
+2012-07-06,payrolls,FF
+2012-07-11,minutes,"Fed, 08_calendar"
+2012-07-17,CPI,FF headline monthly or annual
+2012-08-01,FOMC,"Fed, 08_calendar"
+2012-08-03,payrolls,FF
+2012-08-15,CPI,FF headline monthly or annual
+2012-08-22,minutes,"Fed, 08_calendar"
+2012-09-07,payrolls,FF
+2012-09-13,FOMC,"Fed, 08_calendar"
+2012-09-14,CPI,FF headline monthly or annual
+2012-10-04,minutes,"Fed, 08_calendar"
+2012-10-05,payrolls,FF
+2012-10-16,CPI,FF headline monthly or annual
+2012-10-24,FOMC,"Fed, 08_calendar"
+2012-11-02,payrolls,FF
+2012-11-14,minutes,"Fed, 08_calendar"
+2012-11-15,CPI,FF headline monthly or annual
+2012-12-07,payrolls,FF
+2012-12-12,FOMC,"Fed, 08_calendar"
+2012-12-14,CPI,FF headline monthly or annual
+2013-01-03,minutes,"Fed, 08_calendar"
+2013-01-04,payrolls,FF
+2013-01-16,CPI,FF headline monthly or annual
+2013-01-30,FOMC,"Fed, 08_calendar"
+2013-02-01,payrolls,FF
+2013-02-20,minutes,"Fed, 08_calendar"
+2013-02-21,CPI,FF headline monthly or annual
+2013-03-08,payrolls,FF
+2013-03-15,CPI,FF headline monthly or annual
+2013-03-20,FOMC,"Fed, 08_calendar"
+2013-04-05,payrolls,FF
+2013-04-10,minutes,"Fed, 08_calendar"
+2013-04-16,CPI,FF headline monthly or annual
+2013-05-01,FOMC,"Fed, 08_calendar"
+2013-05-03,payrolls,FF
+2013-05-16,CPI,FF headline monthly or annual
+2013-05-22,minutes,"Fed, 08_calendar"
+2013-06-07,payrolls,FF
+2013-06-18,CPI,FF headline monthly or annual
+2013-06-19,FOMC,"Fed, 08_calendar"
+2013-07-05,payrolls,FF
+2013-07-10,minutes,"Fed, 08_calendar"
+2013-07-16,CPI,FF headline monthly or annual
+2013-07-31,FOMC,"Fed, 08_calendar"
+2013-08-02,payrolls,FF
+2013-08-15,CPI,FF headline monthly or annual
+2013-08-21,minutes,"Fed, 08_calendar"
+2013-09-06,payrolls,FF
+2013-09-17,CPI,FF headline monthly or annual
+2013-09-18,FOMC,"Fed, 08_calendar"
+2013-10-09,minutes,"Fed, 08_calendar"
+2013-10-22,payrolls,FF
+2013-10-30,CPI,FF headline monthly or annual
+2013-10-30,FOMC,"Fed, 08_calendar"
+2013-11-08,payrolls,FF
+2013-11-20,CPI,FF headline monthly or annual
+2013-11-20,minutes,"Fed, 08_calendar"
+2013-12-06,payrolls,FF
+2013-12-17,CPI,FF headline monthly or annual
+2013-12-18,FOMC,"Fed, 08_calendar"
+2014-01-08,minutes,"Fed, 08_calendar"
+2014-01-10,payrolls,FF
+2014-01-16,CPI,FF headline monthly or annual
+2014-01-29,FOMC,"Fed, 08_calendar"
+2014-02-07,payrolls,FF
+2014-02-19,minutes,"Fed, 08_calendar"
+2014-02-20,CPI,FF headline monthly or annual
+2014-03-07,payrolls,FF
+2014-03-18,CPI,FF headline monthly or annual
+2014-03-19,FOMC,"Fed, 08_calendar"
+2014-04-04,payrolls,FF
+2014-04-09,minutes,"Fed, 08_calendar"
+2014-04-15,CPI,FF headline monthly or annual
+2014-04-30,FOMC,"Fed, 08_calendar"
+2014-05-02,payrolls,FF
+2014-05-15,CPI,FF headline monthly or annual
+2014-05-21,minutes,"Fed, 08_calendar"
+2014-06-06,payrolls,FF
+2014-06-17,CPI,FF headline monthly or annual
+2014-06-18,FOMC,"Fed, 08_calendar"
+2014-07-03,payrolls,FF
+2014-07-09,minutes,"Fed, 08_calendar"
+2014-07-22,CPI,FF headline monthly or annual
+2014-07-30,FOMC,"Fed, 08_calendar"
+2014-08-01,payrolls,FF
+2014-08-19,CPI,FF headline monthly or annual
+2014-08-20,minutes,"Fed, 08_calendar"
+2014-09-05,payrolls,FF
+2014-09-17,CPI,FF headline monthly or annual
+2014-09-17,FOMC,"Fed, 08_calendar"
+2014-10-03,payrolls,FF
+2014-10-08,minutes,"Fed, 08_calendar"
+2014-10-22,CPI,FF headline monthly or annual
+2014-10-29,FOMC,"Fed, 08_calendar"
+2014-11-07,payrolls,FF
+2014-11-19,minutes,"Fed, 08_calendar"
+2014-11-20,CPI,FF headline monthly or annual
+2014-12-05,payrolls,FF
+2014-12-17,CPI,FF headline monthly or annual
+2014-12-17,FOMC,"Fed, 08_calendar"
+2015-01-07,minutes,"Fed, 08_calendar"
+2015-01-09,payrolls,FF
+2015-01-16,CPI,FF headline monthly or annual
+2015-01-28,FOMC,"Fed, 08_calendar"
+2015-02-06,payrolls,FF
+2015-02-18,minutes,"Fed, 08_calendar"
+2015-02-26,CPI,FF headline monthly or annual
+2015-03-06,payrolls,FF
+2015-03-18,FOMC,"Fed, 08_calendar"
+2015-03-24,CPI,FF headline monthly or annual
+2015-04-03,payrolls,FF
+2015-04-08,minutes,"Fed, 08_calendar"
+2015-04-17,CPI,FF headline monthly or annual
+2015-04-29,FOMC,"Fed, 08_calendar"
+2015-05-08,payrolls,FF
+2015-05-20,minutes,"Fed, 08_calendar"
+2015-05-22,CPI,FF headline monthly or annual
+2015-06-05,payrolls,FF
+2015-06-17,FOMC,"Fed, 08_calendar"
+2015-06-18,CPI,FF headline monthly or annual
+2015-07-02,payrolls,FF
+2015-07-08,minutes,"Fed, 08_calendar"
+2015-07-17,CPI,FF headline monthly or annual
+2015-07-29,FOMC,"Fed, 08_calendar"
+2015-08-07,payrolls,FF
+2015-08-19,CPI,FF headline monthly or annual
+2015-08-19,minutes,"Fed, 08_calendar"
+2015-09-04,payrolls,FF
+2015-09-16,CPI,FF headline monthly or annual
+2015-09-17,FOMC,"Fed, 08_calendar"
+2015-10-02,payrolls,FF
+2015-10-08,minutes,"Fed, 08_calendar"
+2015-10-15,CPI,FF headline monthly or annual
+2015-10-28,FOMC,"Fed, 08_calendar"
+2015-11-06,payrolls,FF
+2015-11-17,CPI,FF headline monthly or annual
+2015-11-18,minutes,"Fed, 08_calendar"
+2015-12-04,payrolls,FF
+2015-12-15,CPI,FF headline monthly or annual
+2015-12-16,FOMC,"Fed, 08_calendar"
+2016-01-06,minutes,"Fed, 08_calendar"
+2016-01-08,payrolls,FF
+2016-01-20,CPI,FF headline monthly or annual
+2016-01-27,FOMC,"Fed, 08_calendar"
+2016-02-05,payrolls,FF
+2016-02-17,minutes,"Fed, 08_calendar"
+2016-02-19,CPI,FF headline monthly or annual
+2016-03-04,payrolls,FF
+2016-03-16,CPI,FF headline monthly or annual
+2016-03-16,FOMC,"Fed, 08_calendar"
+2016-04-01,payrolls,FF
+2016-04-06,minutes,"Fed, 08_calendar"
+2016-04-14,CPI,FF headline monthly or annual
+2016-04-27,FOMC,"Fed, 08_calendar"
+2016-05-06,payrolls,FF
+2016-05-17,CPI,FF headline monthly or annual
+2016-05-18,minutes,"Fed, 08_calendar"
+2016-06-03,payrolls,FF
+2016-06-15,FOMC,"Fed, 08_calendar"
+2016-06-16,CPI,FF headline monthly or annual
+2016-07-06,minutes,"Fed, 08_calendar"
+2016-07-08,payrolls,FF
+2016-07-15,CPI,FF headline monthly or annual
+2016-07-27,FOMC,"Fed, 08_calendar"
+2016-08-05,payrolls,FF
+2016-08-16,CPI,FF headline monthly or annual
+2016-08-17,minutes,"Fed, 08_calendar"
+2016-09-02,payrolls,FF
+2016-09-16,CPI,FF headline monthly or annual
+2016-09-21,FOMC,"Fed, 08_calendar"
+2016-10-07,payrolls,FF
+2016-10-12,minutes,"Fed, 08_calendar"
+2016-10-18,CPI,FF headline monthly or annual
+2016-11-02,FOMC,"Fed, 08_calendar"
+2016-11-04,payrolls,FF
+2016-11-17,CPI,FF headline monthly or annual
+2016-11-23,minutes,"Fed, 08_calendar"
+2016-12-02,payrolls,FF
+2016-12-14,FOMC,"Fed, 08_calendar"
+2016-12-15,CPI,FF headline monthly or annual
+2017-01-04,minutes,"Fed, 08_calendar"
+2017-01-06,payrolls,FF
+2017-01-18,CPI,FF headline monthly or annual
+2017-02-01,FOMC,"Fed, 08_calendar"
+2017-02-03,payrolls,FF
+2017-02-15,CPI,FF headline monthly or annual
+2017-02-22,minutes,"Fed, 08_calendar"
+2017-03-10,payrolls,FF
+2017-03-15,CPI,FF headline monthly or annual
+2017-03-15,FOMC,"Fed, 08_calendar"
+2017-04-05,minutes,"Fed, 08_calendar"
+2017-04-07,payrolls,FF
+2017-04-14,CPI,FF headline monthly or annual
+2017-05-03,FOMC,"Fed, 08_calendar"
+2017-05-05,payrolls,FF
+2017-05-12,CPI,FF headline monthly or annual
+2017-05-24,minutes,"Fed, 08_calendar"
+2017-06-02,payrolls,FF
+2017-06-14,CPI,FF headline monthly or annual
+2017-06-14,FOMC,"Fed, 08_calendar"
+2017-07-05,minutes,"Fed, 08_calendar"
+2017-07-07,payrolls,FF
+2017-07-14,CPI,FF headline monthly or annual
+2017-07-26,FOMC,"Fed, 08_calendar"
+2017-08-04,payrolls,FF
+2017-08-11,CPI,FF headline monthly or annual
+2017-08-16,minutes,"Fed, 08_calendar"
+2017-09-01,payrolls,FF
+2017-09-14,CPI,FF headline monthly or annual
+2017-09-20,FOMC,"Fed, 08_calendar"
+2017-10-06,payrolls,FF
+2017-10-11,minutes,"Fed, 08_calendar"
+2017-10-13,CPI,FF headline monthly or annual
+2017-11-01,FOMC,"Fed, 08_calendar"
+2017-11-03,payrolls,FF
+2017-11-15,CPI,FF headline monthly or annual
+2017-11-22,minutes,"Fed, 08_calendar"
+2017-12-08,payrolls,FF
+2017-12-13,CPI,FF headline monthly or annual
+2017-12-13,FOMC,"Fed, 08_calendar"
+2018-01-03,minutes,"Fed, 08_calendar"
+2018-01-05,payrolls,FF
+2018-01-12,CPI,FF headline monthly or annual
+2018-01-31,FOMC,"Fed, 08_calendar"
+2018-02-02,payrolls,FF
+2018-02-14,CPI,FF headline monthly or annual
+2018-02-21,minutes,"Fed, 08_calendar"
+2018-03-09,payrolls,FF
+2018-03-13,CPI,FF headline monthly or annual
+2018-03-21,FOMC,"Fed, 08_calendar"
+2018-04-06,payrolls,FF
+2018-04-11,CPI,FF headline monthly or annual
+2018-04-11,minutes,"Fed, 08_calendar"
+2018-05-02,FOMC,"Fed, 08_calendar"
+2018-05-04,payrolls,FF
+2018-05-10,CPI,FF headline monthly or annual
+2018-05-23,minutes,"Fed, 08_calendar"
+2018-06-01,payrolls,FF
+2018-06-12,CPI,FF headline monthly or annual
+2018-06-13,FOMC,"Fed, 08_calendar"
+2018-07-05,minutes,"Fed, 08_calendar"
+2018-07-06,payrolls,FF
+2018-07-12,CPI,FF headline monthly or annual
+2018-08-01,FOMC,"Fed, 08_calendar"
+2018-08-03,payrolls,FF
+2018-08-10,CPI,FF headline monthly or annual
+2018-08-22,minutes,"Fed, 08_calendar"
+2018-09-07,payrolls,FF
+2018-09-13,CPI,FF headline monthly or annual
+2018-09-26,FOMC,"Fed, 08_calendar"
+2018-10-05,payrolls,FF
+2018-10-11,CPI,FF headline monthly or annual
+2018-10-17,minutes,"Fed, 08_calendar"
+2018-11-02,payrolls,FF
+2018-11-08,FOMC,"Fed, 08_calendar"
+2018-11-14,CPI,FF headline monthly or annual
+2018-11-29,minutes,"Fed, 08_calendar"
+2018-12-07,payrolls,FF
+2018-12-12,CPI,FF headline monthly or annual
+2018-12-19,FOMC,"Fed, 08_calendar"
+2019-01-04,payrolls,FF
+2019-01-09,minutes,"Fed, 08_calendar"
+2019-01-11,CPI,FF headline monthly or annual
+2019-01-30,FOMC,"Fed, 08_calendar"
+2019-02-01,payrolls,FF
+2019-02-13,CPI,FF headline monthly or annual
+2019-02-20,minutes,"Fed, 08_calendar"
+2019-03-08,payrolls,FF
+2019-03-12,CPI,FF headline monthly or annual
+2019-03-20,FOMC,"Fed, 08_calendar"
+2019-04-05,payrolls,FF
+2019-04-10,CPI,FF headline monthly or annual
+2019-04-10,minutes,"Fed, 08_calendar"
+2019-05-01,FOMC,"Fed, 08_calendar"
+2019-05-03,payrolls,FF
+2019-05-10,CPI,FF headline monthly or annual
+2019-05-22,minutes,"Fed, 08_calendar"
+2019-06-07,payrolls,FF
+2019-06-12,CPI,FF headline monthly or annual
+2019-06-19,FOMC,"Fed, 08_calendar"
+2019-07-05,payrolls,FF
+2019-07-10,minutes,"Fed, 08_calendar"
+2019-07-11,CPI,FF headline monthly or annual
+2019-07-31,FOMC,"Fed, 08_calendar"
+2019-08-02,payrolls,FF
+2019-08-13,CPI,FF headline monthly or annual
+2019-08-21,minutes,"Fed, 08_calendar"
+2019-09-06,payrolls,FF
+2019-09-12,CPI,FF headline monthly or annual
+2019-09-18,FOMC,"Fed, 08_calendar"
+2019-10-04,payrolls,FF
+2019-10-09,minutes,"Fed, 08_calendar"
+2019-10-10,CPI,FF headline monthly or annual
+2019-10-30,FOMC,"Fed, 08_calendar"
+2019-11-01,payrolls,FF
+2019-11-13,CPI,FF headline monthly or annual
+2019-11-20,minutes,"Fed, 08_calendar"
+2019-12-06,payrolls,FF
+2019-12-11,CPI,FF headline monthly or annual
+2019-12-11,FOMC,"Fed, 08_calendar"
+2020-01-03,minutes,"Fed, 08_calendar"
+2020-01-10,payrolls,FF
+2020-01-14,CPI,FF headline monthly or annual
+2020-01-29,FOMC,"Fed, 08_calendar"
+2020-02-07,payrolls,FF
+2020-02-13,CPI,FF headline monthly or annual
+2020-02-19,minutes,"Fed, 08_calendar"
+2020-03-06,payrolls,FF
+2020-03-11,CPI,FF headline monthly or annual
+2020-04-03,payrolls,FF
+2020-04-08,minutes,"Fed, 08_calendar"
+2020-04-10,CPI,FF headline monthly or annual
+2020-04-29,FOMC,"Fed, 08_calendar"
+2020-05-08,payrolls,FF
+2020-05-12,CPI,FF headline monthly or annual
+2020-05-20,minutes,"Fed, 08_calendar"
+2020-06-05,payrolls,FF
+2020-06-10,CPI,FF headline monthly or annual
+2020-06-10,FOMC,"Fed, 08_calendar"
+2020-07-01,minutes,"Fed, 08_calendar"
+2020-07-02,payrolls,FF
+2020-07-14,CPI,FF headline monthly or annual
+2020-07-29,FOMC,"Fed, 08_calendar"
+2020-08-07,payrolls,FF
+2020-08-12,CPI,FF headline monthly or annual
+2020-08-19,minutes,"Fed, 08_calendar"
+2020-09-04,payrolls,FF
+2020-09-11,CPI,FF headline monthly or annual
+2020-09-16,FOMC,"Fed, 08_calendar"
+2020-10-02,payrolls,FF
+2020-10-07,minutes,"Fed, 08_calendar"
+2020-10-13,CPI,FF headline monthly or annual
+2020-11-05,FOMC,"Fed, 08_calendar"
+2020-11-06,payrolls,FF
+2020-11-12,CPI,FF headline monthly or annual
+2020-11-25,minutes,"Fed, 08_calendar"
+2020-12-04,payrolls,FF
+2020-12-10,CPI,FF headline monthly or annual
+2020-12-16,FOMC,"Fed, 08_calendar"
+2021-01-06,minutes,"Fed, 08_calendar"
+2021-01-08,payrolls,FF
+2021-01-13,CPI,FF headline monthly or annual
+2021-01-27,FOMC,"Fed, 08_calendar"
+2021-02-05,payrolls,FF
+2021-02-10,CPI,FF headline monthly or annual
+2021-02-17,minutes,"Fed, 08_calendar"
+2021-03-05,payrolls,FF
+2021-03-10,CPI,FF headline monthly or annual
+2021-03-17,FOMC,"Fed, 08_calendar"
+2021-04-02,payrolls,FF
+2021-04-07,minutes,"Fed, 08_calendar"
+2021-04-13,CPI,FF headline monthly or annual
+2021-04-28,FOMC,"Fed, 08_calendar"
+2021-05-07,payrolls,FF
+2021-05-12,CPI,FF headline monthly or annual
+2021-05-19,minutes,"Fed, 08_calendar"
+2021-06-04,payrolls,FF
+2021-06-10,CPI,FF headline monthly or annual
+2021-06-16,FOMC,"Fed, 08_calendar"
+2021-07-02,payrolls,FF
+2021-07-07,minutes,"Fed, 08_calendar"
+2021-07-13,CPI,FF headline monthly or annual
+2021-07-28,FOMC,"Fed, 08_calendar"
+2021-08-06,payrolls,FF
+2021-08-11,CPI,FF headline monthly or annual
+2021-08-18,minutes,"Fed, 08_calendar"
+2021-09-03,payrolls,FF
+2021-09-14,CPI,FF headline monthly or annual
+2021-09-22,FOMC,"Fed, 08_calendar"
+2021-10-08,payrolls,FF
+2021-10-13,CPI,FF headline monthly or annual
+2021-10-13,minutes,"Fed, 08_calendar"
+2021-11-03,FOMC,"Fed, 08_calendar"
+2021-11-05,payrolls,FF
+2021-11-10,CPI,FF headline monthly or annual
+2021-11-24,minutes,"Fed, 08_calendar"
+2021-12-03,payrolls,FF
+2021-12-10,CPI,FF headline monthly or annual
+2021-12-15,FOMC,"Fed, 08_calendar"
+2022-01-05,minutes,"Fed, 08_calendar"
+2022-01-07,payrolls,FF
+2022-01-12,CPI,FF headline monthly or annual
+2022-01-26,FOMC,"Fed, 08_calendar"
+2022-02-04,payrolls,FF
+2022-02-10,CPI,FF headline monthly or annual
+2022-02-16,minutes,"Fed, 08_calendar"
+2022-03-04,payrolls,FF
+2022-03-10,CPI,FF headline monthly or annual
+2022-03-16,FOMC,"Fed, 08_calendar"
+2022-04-01,payrolls,FF
+2022-04-06,minutes,"Fed, 08_calendar"
+2022-04-12,CPI,FF headline monthly or annual
+2022-05-04,FOMC,"Fed, 08_calendar"
+2022-05-06,payrolls,FF
+2022-05-11,CPI,FF headline monthly or annual
+2022-05-25,minutes,"Fed, 08_calendar"
+2022-06-03,payrolls,FF
+2022-06-10,CPI,FF headline monthly or annual
+2022-06-15,FOMC,"Fed, 08_calendar"
+2022-07-06,minutes,"Fed, 08_calendar"
+2022-07-08,payrolls,FF
+2022-07-13,CPI,FF headline monthly or annual
+2022-07-27,FOMC,"Fed, 08_calendar"
+2022-08-05,payrolls,FF
+2022-08-10,CPI,FF headline monthly or annual
+2022-08-17,minutes,"Fed, 08_calendar"
+2022-09-02,payrolls,FF
+2022-09-13,CPI,FF headline monthly or annual
+2022-09-21,FOMC,"Fed, 08_calendar"
+2022-10-07,payrolls,FF
+2022-10-12,minutes,"Fed, 08_calendar"
+2022-10-13,CPI,FF headline monthly or annual
+2022-11-02,FOMC,"Fed, 08_calendar"
+2022-11-04,payrolls,FF
+2022-11-10,CPI,FF headline monthly or annual
+2022-11-23,minutes,"Fed, 08_calendar"
+2022-12-02,payrolls,FF
+2022-12-13,CPI,FF headline monthly or annual
+2022-12-14,FOMC,"Fed, 08_calendar"
+2023-01-04,minutes,"Fed, 08_calendar"
+2023-01-06,payrolls,FF
+2023-01-12,CPI,FF headline monthly or annual
+2023-02-01,FOMC,"Fed, 08_calendar"
+2023-02-03,payrolls,FF
+2023-02-14,CPI,FF headline monthly or annual
+2023-02-22,minutes,"Fed, 08_calendar"
+2023-03-10,payrolls,FF
+2023-03-14,CPI,FF headline monthly or annual
+2023-03-22,FOMC,"Fed, 08_calendar"
+2023-04-07,payrolls,FF
+2023-04-12,CPI,FF headline monthly or annual
+2023-04-12,minutes,"Fed, 08_calendar"
+2023-05-03,FOMC,"Fed, 08_calendar"
+2023-05-05,payrolls,FF
+2023-05-10,CPI,FF headline monthly or annual
+2023-05-24,minutes,"Fed, 08_calendar"
+2023-06-02,payrolls,FF
+2023-06-13,CPI,FF headline monthly or annual
+2023-06-14,FOMC,"Fed, 08_calendar"
+2023-07-05,minutes,"Fed, 08_calendar"
+2023-07-07,payrolls,FF
+2023-07-12,CPI,FF headline monthly or annual
+2023-07-26,FOMC,"Fed, 08_calendar"
+2023-08-04,payrolls,FF
+2023-08-10,CPI,FF headline monthly or annual
+2023-08-16,minutes,"Fed, 08_calendar"
+2023-09-01,payrolls,FF
+2023-09-13,CPI,FF headline monthly or annual
+2023-09-20,FOMC,"Fed, 08_calendar"
+2023-10-06,payrolls,FF
+2023-10-11,minutes,"Fed, 08_calendar"
+2023-10-12,CPI,FF headline monthly or annual
+2023-11-01,FOMC,"Fed, 08_calendar"
+2023-11-03,payrolls,FF
+2023-11-14,CPI,FF headline monthly or annual
+2023-11-21,minutes,"Fed, 08_calendar"
+2023-12-08,payrolls,FF
+2023-12-12,CPI,FF headline monthly or annual
+2023-12-13,FOMC,"Fed, 08_calendar"
+2024-01-03,minutes,"Fed, 08_calendar"
+2024-01-05,payrolls,FF
+2024-01-11,CPI,FF headline monthly or annual
+2024-01-31,FOMC,"Fed, 08_calendar"
+2024-02-02,payrolls,FF
+2024-02-13,CPI,FF headline monthly or annual
+2024-02-21,minutes,"Fed, 08_calendar"
+2024-03-08,payrolls,FF
+2024-03-12,CPI,FF headline monthly or annual
+2024-03-20,FOMC,"Fed, 08_calendar"
+2024-04-05,payrolls,FF
+2024-04-10,CPI,FF headline monthly or annual
+2024-04-10,minutes,"Fed, 08_calendar"
+2024-05-01,FOMC,"Fed, 08_calendar"
+2024-05-03,payrolls,FF
+2024-05-15,CPI,FF headline monthly or annual
+2024-05-22,minutes,"Fed, 08_calendar"
+2024-06-07,payrolls,FF
+2024-06-12,CPI,FF headline monthly or annual
+2024-06-12,FOMC,"Fed, 08_calendar"
+2024-07-03,minutes,"Fed, 08_calendar"
+2024-07-05,payrolls,FF
+2024-07-11,CPI,FF headline monthly or annual
+2024-07-31,FOMC,"Fed, 08_calendar"
+2024-08-02,payrolls,FF
+2024-08-14,CPI,FF headline monthly or annual
+2024-08-21,minutes,"Fed, 08_calendar"
+2024-09-06,payrolls,FF
+2024-09-11,CPI,FF headline monthly or annual
+2024-09-18,FOMC,"Fed, 08_calendar"
+2024-10-04,payrolls,FF
+2024-10-09,minutes,"Fed, 08_calendar"
+2024-10-10,CPI,FF headline monthly or annual
+2024-11-01,payrolls,FF
+2024-11-07,FOMC,"Fed, 08_calendar"
+2024-11-13,CPI,FF headline monthly or annual
+2024-11-26,minutes,"Fed, 08_calendar"
+2024-12-06,payrolls,FF
+2024-12-11,CPI,FF headline monthly or annual
+2024-12-18,FOMC,"Fed, 08_calendar"
+2025-01-08,minutes,"Fed, 08_calendar"
+2025-01-10,payrolls,FF
+2025-01-15,CPI,FF headline monthly or annual
+2025-01-29,FOMC,"Fed, 08_calendar"
+2025-02-07,payrolls,FF
+2025-02-12,CPI,FF headline monthly or annual
+2025-02-19,minutes,"Fed, 08_calendar"
+2025-03-07,payrolls,FF
+2025-03-12,CPI,FF headline monthly or annual
+2025-03-19,FOMC,"Fed, 08_calendar"
+2025-04-04,payrolls,FF
+2025-04-09,minutes,"Fed, 08_calendar"
+2025-04-10,CPI,FF headline monthly or annual
+2025-05-02,payrolls,FF
+2025-05-07,FOMC,"Fed, 08_calendar"
+2025-05-13,CPI,FF headline monthly or annual
+2025-05-28,minutes,"Fed, 08_calendar"
+2025-06-06,payrolls,FF
+2025-06-11,CPI,FF headline monthly or annual
+2025-06-18,FOMC,"Fed, 08_calendar"
+2025-07-03,payrolls,FF
+2025-07-09,minutes,"Fed, 08_calendar"
+2025-07-15,CPI,FF headline monthly or annual
+2025-07-30,FOMC,"Fed, 08_calendar"
+2025-08-01,payrolls,FF
+2025-08-12,CPI,FF headline monthly or annual
+2025-08-20,minutes,"Fed, 08_calendar"
+2025-09-05,payrolls,FF
+2025-09-11,CPI,FF headline monthly or annual
+2025-09-17,FOMC,"Fed, 08_calendar"
+2025-10-08,minutes,"Fed, 08_calendar"
+2025-10-24,CPI,FF headline monthly or annual
+2025-10-29,FOMC,"Fed, 08_calendar"
+2025-11-19,minutes,"Fed, 08_calendar"
+2025-11-20,payrolls,FF
+2025-12-10,FOMC,"Fed, 08_calendar"
+2025-12-16,payrolls,FF
+2025-12-18,CPI,FF headline monthly or annual
+2025-12-30,minutes,"Fed, 08_calendar"
+2026-01-09,payrolls,FF
+2026-01-13,CPI,FF headline monthly or annual
+2026-01-28,FOMC,"Fed, 08_calendar"
+2026-02-11,payrolls,FF
+2026-02-13,CPI,FF headline monthly or annual
+2026-02-18,minutes,"Fed, 08_calendar"
+2026-03-06,payrolls,FF
+2026-03-11,CPI,FF headline monthly or annual
+2026-03-18,FOMC,"Fed, 08_calendar"
+2026-04-03,payrolls,FF
+2026-04-08,minutes,"Fed, 08_calendar"
+2026-04-10,CPI,FF headline monthly or annual
+2026-04-29,FOMC,"Fed, 08_calendar"
+2026-05-08,payrolls,FF
+2026-05-12,CPI,FF headline monthly or annual
+2026-05-20,minutes,"Fed, 08_calendar"
+2026-06-05,payrolls,FF
+2026-06-10,CPI,FF headline monthly or annual
+2026-06-17,FOMC,"Fed, 08_calendar"
+2026-07-02,payrolls,FF
+2026-07-08,minutes,"Fed, 08_calendar"
+2026-07-14,CPI,FF headline monthly or annual
+2026-07-29,FOMC,"Fed, 08_calendar"
+2026-08-07,payrolls,FF
+2026-08-12,CPI,FF headline monthly or annual
+2026-08-19,minutes,"Fed, 08_calendar"
+2026-09-04,payrolls,FF
+2026-09-11,CPI,FF headline monthly or annual
+2026-09-16,FOMC,"Fed, 08_calendar"
+2026-10-02,payrolls,FF
+2026-10-07,minutes,"Fed, 08_calendar"
+2026-10-14,CPI,FF headline monthly or annual
+2026-10-28,FOMC,"Fed, 08_calendar"
+2026-11-06,payrolls,FF
+2026-11-10,CPI,FF headline monthly or annual
+2026-11-18,minutes,"Fed, 08_calendar"
+2026-12-04,payrolls,FF
+2026-12-09,FOMC,"Fed, 08_calendar"
+2026-12-10,CPI,"TradingView, codex-inputs Dec 26"
+2026-12-30,minutes,"Fed, 08_calendar"
+2027-01-08,payrolls,"TradingView, codex-inputs Dec 26"
+2027-01-13,CPI,"TradingView, codex-inputs Dec 26"
+2027-01-27,FOMC,"Fed fomccalendars.htm, 2027 January, 08_receipts"

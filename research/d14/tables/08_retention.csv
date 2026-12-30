@@ -1,0 +1,417 @@
+asset,sample,metric,n,held,ordinary_n,ordinary_held,base_n,base_held,thin,dates,iid_chance
+TU,all,keep_m30_m60,150,126,96,77,150,126,,,
+TU,all,keep_m30_release_close,150,126,96,77,150,126,,,
+TU,all,keep_m30_release_next,142,93,93,64,142,93,,,
+TU,all,keep_m60_release_close,156,156,95,95,156,156,,,
+TU,all,keep_m60_release_next,147,101,91,64,147,101,,,
+TU,all,keep_D0_D1,167,133,105,84,167,133,,,
+TU,all,extend_m30_release_close,150,64,96,37,150,64,,,
+TU,all,extend_m30_release_next,142,70,93,46,142,70,,,
+TU,ordinary,keep_m30_m60,96,77,96,77,150,126,,,
+TU,ordinary,keep_m30_release_close,96,77,96,77,150,126,,,
+TU,ordinary,keep_m30_release_next,93,64,93,64,142,93,,,
+TU,ordinary,keep_m60_release_close,95,95,95,95,156,156,,,
+TU,ordinary,keep_m60_release_next,91,64,91,64,147,101,,,
+TU,ordinary,keep_D0_D1,105,84,105,84,167,133,,,
+TU,ordinary,extend_m30_release_close,96,37,96,37,150,64,,,
+TU,ordinary,extend_m30_release_next,93,46,93,46,142,70,,,
+TU,selected,keep_m30_m60,54,49,96,77,150,126,,,
+TU,selected,keep_m30_release_close,54,49,96,77,150,126,,,
+TU,selected,keep_m30_release_next,49,29,93,64,142,93,,,
+TU,selected,keep_m60_release_close,61,61,95,95,156,156,,,
+TU,selected,keep_m60_release_next,56,37,91,64,147,101,,,
+TU,selected,keep_D0_D1,62,49,105,84,167,133,,,
+TU,selected,extend_m30_release_close,54,27,96,37,150,64,,,
+TU,selected,extend_m30_release_next,49,24,93,46,142,70,,,
+TU,December,keep_m30_m60,19,18,96,77,150,126,,,
+TU,December,keep_m30_release_close,19,18,96,77,150,126,,,
+TU,December,keep_m30_release_next,17,14,93,64,142,93,,,
+TU,December,keep_m60_release_close,20,20,95,95,156,156,,,
+TU,December,keep_m60_release_next,18,15,91,64,147,101,,,
+TU,December,keep_D0_D1,20,15,105,84,167,133,,,
+TU,December,extend_m30_release_close,19,10,96,37,150,64,,,
+TU,December,extend_m30_release_next,17,11,93,46,142,70,,,
+TU,hike,keep_m30_m60,27,26,96,77,150,126,,,
+TU,hike,keep_m30_release_close,27,26,96,77,150,126,,,
+TU,hike,keep_m30_release_next,25,15,93,64,142,93,,,
+TU,hike,keep_m60_release_close,31,31,95,95,156,156,,,
+TU,hike,keep_m60_release_next,29,20,91,64,147,101,,,
+TU,hike,keep_D0_D1,30,25,105,84,167,133,,,
+TU,hike,extend_m30_release_close,27,14,96,37,150,64,,,
+TU,hike,extend_m30_release_next,25,12,93,46,142,70,,,
+TU,two or more dissents,keep_m30_m60,17,14,96,77,150,126,,,
+TU,two or more dissents,keep_m30_release_close,17,14,96,77,150,126,,,
+TU,two or more dissents,keep_m30_release_next,16,7,93,64,142,93,,,
+TU,two or more dissents,keep_m60_release_close,19,19,95,95,156,156,,,
+TU,two or more dissents,keep_m60_release_next,18,9,91,64,147,101,,,
+TU,two or more dissents,keep_D0_D1,21,16,105,84,167,133,,,
+TU,two or more dissents,extend_m30_release_close,17,8,96,37,150,64,,,
+TU,two or more dissents,extend_m30_release_next,16,7,93,46,142,70,,,
+TU,December hike,keep_m30_m60,6,6,96,77,150,126,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.351298
+TU,December hike,keep_m30_release_close,6,6,96,77,150,126,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.351298
+TU,December hike,keep_m30_release_next,6,6,93,64,142,93,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.07891647
+TU,December hike,keep_m60_release_close,6,6,95,95,156,156,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,1
+TU,December hike,keep_m60_release_next,6,6,91,64,147,101,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.1052021
+TU,December hike,keep_D0_D1,6,4,105,84,167,133,THIN,2005-01-04 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.3534691
+TU,December hike,extend_m30_release_close,6,4,96,37,150,64,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2180771
+TU,December hike,extend_m30_release_next,6,5,93,46,142,70,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.1029115
+TU,unanimous December hike,keep_m30_m60,5,5,96,77,150,126,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.4182119
+TU,unanimous December hike,keep_m30_release_close,5,5,96,77,150,126,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.4182119
+TU,unanimous December hike,keep_m30_release_next,5,5,93,64,142,93,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.1204961
+TU,unanimous December hike,keep_m60_release_close,5,5,95,95,156,156,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,1
+TU,unanimous December hike,keep_m60_release_next,5,5,91,64,147,101,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.1531159
+TU,unanimous December hike,keep_D0_D1,5,3,105,84,167,133,THIN,2005-01-04 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.2700942
+TU,unanimous December hike,extend_m30_release_close,5,3,96,37,150,64,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.3644591
+TU,unanimous December hike,extend_m30_release_next,5,4,93,46,142,70,THIN,2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.1788212
+TU,26-31 December,keep_m30_m60,1,1,96,77,150,126,THIN,2025-12-30,0.84
+TU,26-31 December,keep_m30_release_close,1,1,96,77,150,126,THIN,2025-12-30,0.84
+TU,26-31 December,keep_m30_release_next,1,0,93,64,142,93,THIN,2025-12-30,0.3450704
+TU,26-31 December,keep_m60_release_close,1,1,95,95,156,156,THIN,2025-12-30,1
+TU,26-31 December,keep_m60_release_next,1,0,91,64,147,101,THIN,2025-12-30,0.3129252
+TU,26-31 December,keep_D0_D1,1,1,105,84,167,133,THIN,2025-12-30,0.7964072
+TU,26-31 December,extend_m30_release_close,1,0,96,37,150,64,THIN,2025-12-30,0.5733333
+TU,26-31 December,extend_m30_release_next,1,0,93,46,142,70,THIN,2025-12-30,0.5070423
+TU,hike confirmed clock,keep_m30_m60,22,22,96,77,150,126,,,
+TU,hike confirmed clock,keep_m30_release_close,22,22,96,77,150,126,,,
+TU,hike confirmed clock,keep_m30_release_next,21,13,93,64,142,93,,,
+TU,hike confirmed clock,keep_m60_release_close,26,26,95,95,156,156,,,
+TU,hike confirmed clock,keep_m60_release_next,25,17,91,64,147,101,,,
+TU,hike confirmed clock,keep_D0_D1,22,17,105,84,167,133,,,
+TU,hike confirmed clock,extend_m30_release_close,22,12,96,37,150,64,,,
+TU,hike confirmed clock,extend_m30_release_next,21,10,93,46,142,70,,,
+TU,December hike confirmed clock,keep_m30_m60,6,6,96,77,150,126,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.351298
+TU,December hike confirmed clock,keep_m30_release_close,6,6,96,77,150,126,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.351298
+TU,December hike confirmed clock,keep_m30_release_next,6,6,93,64,142,93,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.07891647
+TU,December hike confirmed clock,keep_m60_release_close,6,6,95,95,156,156,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,1
+TU,December hike confirmed clock,keep_m60_release_next,6,6,91,64,147,101,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.1052021
+TU,December hike confirmed clock,keep_D0_D1,5,3,105,84,167,133,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2700942
+TU,December hike confirmed clock,extend_m30_release_close,6,4,96,37,150,64,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2180771
+TU,December hike confirmed clock,extend_m30_release_next,6,5,93,46,142,70,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.1029115
+TU,hawkish vs chair,keep_m30_m60,41,34,96,77,150,126,,,
+TU,hawkish vs chair,keep_m30_release_close,41,34,96,77,150,126,,,
+TU,hawkish vs chair,keep_m30_release_next,39,27,93,64,142,93,,,
+TU,hawkish vs chair,keep_m60_release_close,47,47,95,95,156,156,,,
+TU,hawkish vs chair,keep_m60_release_next,44,31,91,64,147,101,,,
+TU,hawkish vs chair,keep_D0_D1,49,35,105,84,167,133,,,
+TU,hawkish vs chair,extend_m30_release_close,41,17,96,37,150,64,,,
+TU,hawkish vs chair,extend_m30_release_next,39,25,93,46,142,70,,,
+TU,other vs chair,keep_m30_m60,38,31,96,77,150,126,,,
+TU,other vs chair,keep_m30_release_close,38,31,96,77,150,126,,,
+TU,other vs chair,keep_m30_release_next,37,20,93,64,142,93,,,
+TU,other vs chair,keep_m60_release_close,38,38,95,95,156,156,,,
+TU,other vs chair,keep_m60_release_next,37,19,91,64,147,101,,,
+TU,other vs chair,keep_D0_D1,40,32,105,84,167,133,,,
+TU,other vs chair,extend_m30_release_close,38,15,96,37,150,64,,,
+TU,other vs chair,extend_m30_release_next,37,14,93,46,142,70,,,
+TY,all,keep_m30_m60,158,132,100,82,158,132,,,
+TY,all,keep_m30_release_close,158,132,100,82,158,132,,,
+TY,all,keep_m30_release_next,149,90,96,60,149,90,,,
+TY,all,keep_m60_release_close,166,166,101,101,166,166,,,
+TY,all,keep_m60_release_next,157,100,97,65,157,100,,,
+TY,all,keep_D0_D1,167,121,104,77,167,121,,,
+TY,all,extend_m30_release_close,158,61,100,34,158,61,,,
+TY,all,extend_m30_release_next,149,71,96,49,149,71,,,
+TY,ordinary,keep_m30_m60,100,82,100,82,158,132,,,
+TY,ordinary,keep_m30_release_close,100,82,100,82,158,132,,,
+TY,ordinary,keep_m30_release_next,96,60,96,60,149,90,,,
+TY,ordinary,keep_m60_release_close,101,101,101,101,166,166,,,
+TY,ordinary,keep_m60_release_next,97,65,97,65,157,100,,,
+TY,ordinary,keep_D0_D1,104,77,104,77,167,121,,,
+TY,ordinary,extend_m30_release_close,100,34,100,34,158,61,,,
+TY,ordinary,extend_m30_release_next,96,49,96,49,149,71,,,
+TY,selected,keep_m30_m60,58,50,100,82,158,132,,,
+TY,selected,keep_m30_release_close,58,50,100,82,158,132,,,
+TY,selected,keep_m30_release_next,53,30,96,60,149,90,,,
+TY,selected,keep_m60_release_close,65,65,101,101,166,166,,,
+TY,selected,keep_m60_release_next,60,35,97,65,157,100,,,
+TY,selected,keep_D0_D1,63,44,104,77,167,121,,,
+TY,selected,extend_m30_release_close,58,27,100,34,158,61,,,
+TY,selected,extend_m30_release_next,53,22,96,49,149,71,,,
+TY,December,keep_m30_m60,19,15,100,82,158,132,,,
+TY,December,keep_m30_release_close,19,15,100,82,158,132,,,
+TY,December,keep_m30_release_next,17,9,96,60,149,90,,,
+TY,December,keep_m60_release_close,21,21,101,101,166,166,,,
+TY,December,keep_m60_release_next,19,15,97,65,157,100,,,
+TY,December,keep_D0_D1,19,14,104,77,167,121,,,
+TY,December,extend_m30_release_close,19,9,100,34,158,61,,,
+TY,December,extend_m30_release_next,17,6,96,49,149,71,,,
+TY,hike,keep_m30_m60,31,26,100,82,158,132,,,
+TY,hike,keep_m30_release_close,31,26,100,82,158,132,,,
+TY,hike,keep_m30_release_next,29,15,96,60,149,90,,,
+TY,hike,keep_m60_release_close,34,34,101,101,166,166,,,
+TY,hike,keep_m60_release_next,32,21,97,65,157,100,,,
+TY,hike,keep_D0_D1,31,23,104,77,167,121,,,
+TY,hike,extend_m30_release_close,31,12,100,34,158,61,,,
+TY,hike,extend_m30_release_next,29,9,96,49,149,71,,,
+TY,two or more dissents,keep_m30_m60,16,13,100,82,158,132,,,
+TY,two or more dissents,keep_m30_release_close,16,13,100,82,158,132,,,
+TY,two or more dissents,keep_m30_release_next,15,9,96,60,149,90,,,
+TY,two or more dissents,keep_m60_release_close,20,20,101,101,166,166,,,
+TY,two or more dissents,keep_m60_release_next,19,8,97,65,157,100,,,
+TY,two or more dissents,keep_D0_D1,21,12,104,77,167,121,,,
+TY,two or more dissents,extend_m30_release_close,16,7,100,34,158,61,,,
+TY,two or more dissents,extend_m30_release_next,15,9,96,49,149,71,,,
+TY,December hike,keep_m30_m60,5,2,100,82,158,132,THIN,2005-01-04 2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.03428528
+TY,December hike,keep_m30_release_close,5,2,100,82,158,132,THIN,2005-01-04 2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.03428528
+TY,December hike,keep_m30_release_next,5,2,96,60,149,90,THIN,2005-01-04 2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.3105052
+TY,December hike,keep_m60_release_close,7,7,101,101,166,166,THIN,2005-01-04 2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,1
+TY,December hike,keep_m60_release_next,7,7,97,65,157,100,THIN,2005-01-04 2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.04253069
+TY,December hike,keep_D0_D1,5,4,104,77,167,121,THIN,2005-01-04 2016-01-06 2018-01-03 2019-01-09 2023-01-04,0.5792503
+TY,December hike,extend_m30_release_close,5,0,100,34,158,61,THIN,2005-01-04 2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.0872114
+TY,December hike,extend_m30_release_next,5,1,96,49,149,71,THIN,2005-01-04 2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.2182403
+TY,unanimous December hike,keep_m30_m60,4,1,100,82,158,132,THIN,2005-01-04 2006-01-03 2019-01-09 2023-01-04,0.01562433
+TY,unanimous December hike,keep_m30_release_close,4,1,100,82,158,132,THIN,2005-01-04 2006-01-03 2019-01-09 2023-01-04,0.01562433
+TY,unanimous December hike,keep_m30_release_next,4,1,96,60,149,90,THIN,2005-01-04 2006-01-03 2019-01-09 2023-01-04,0.1745923
+TY,unanimous December hike,keep_m60_release_close,6,6,101,101,166,166,THIN,2005-01-04 2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,1
+TY,unanimous December hike,keep_m60_release_next,6,6,97,65,157,100,THIN,2005-01-04 2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.06677318
+TY,unanimous December hike,keep_D0_D1,4,4,104,77,167,121,THIN,2005-01-04 2016-01-06 2019-01-09 2023-01-04,0.2755977
+TY,unanimous December hike,extend_m30_release_close,4,0,100,34,158,61,THIN,2005-01-04 2006-01-03 2019-01-09 2023-01-04,0.1420557
+TY,unanimous December hike,extend_m30_release_next,4,0,96,49,149,71,THIN,2005-01-04 2006-01-03 2019-01-09 2023-01-04,0.07509886
+TY,26-31 December,keep_m30_m60,1,0,100,82,158,132,THIN,2025-12-30,0.164557
+TY,26-31 December,keep_m30_release_close,1,0,100,82,158,132,THIN,2025-12-30,0.164557
+TY,26-31 December,keep_m30_release_next,1,0,96,60,149,90,THIN,2025-12-30,0.3959732
+TY,26-31 December,keep_m60_release_close,1,1,101,101,166,166,THIN,2025-12-30,1
+TY,26-31 December,keep_m60_release_next,1,1,97,65,157,100,THIN,2025-12-30,0.6369427
+TY,26-31 December,keep_D0_D1,1,1,104,77,167,121,THIN,2025-12-30,0.7245509
+TY,26-31 December,extend_m30_release_close,1,0,100,34,158,61,THIN,2025-12-30,0.6139241
+TY,26-31 December,extend_m30_release_next,1,0,96,49,149,71,THIN,2025-12-30,0.5234899
+TY,hike confirmed clock,keep_m30_m60,23,18,100,82,158,132,,,
+TY,hike confirmed clock,keep_m30_release_close,23,18,100,82,158,132,,,
+TY,hike confirmed clock,keep_m30_release_next,22,11,96,60,149,90,,,
+TY,hike confirmed clock,keep_m60_release_close,26,26,101,101,166,166,,,
+TY,hike confirmed clock,keep_m60_release_next,25,17,97,65,157,100,,,
+TY,hike confirmed clock,keep_D0_D1,23,17,104,77,167,121,,,
+TY,hike confirmed clock,extend_m30_release_close,23,7,100,34,158,61,,,
+TY,hike confirmed clock,extend_m30_release_next,22,8,96,49,149,71,,,
+TY,December hike confirmed clock,keep_m30_m60,4,1,100,82,158,132,THIN,2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.01562433
+TY,December hike confirmed clock,keep_m30_release_close,4,1,100,82,158,132,THIN,2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.01562433
+TY,December hike confirmed clock,keep_m30_release_next,4,1,96,60,149,90,THIN,2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.1745923
+TY,December hike confirmed clock,keep_m60_release_close,6,6,101,101,166,166,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,1
+TY,December hike confirmed clock,keep_m60_release_next,6,6,97,65,157,100,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.06677318
+TY,December hike confirmed clock,keep_D0_D1,4,3,104,77,167,121,THIN,2016-01-06 2018-01-03 2019-01-09 2023-01-04,0.6946884
+TY,December hike confirmed clock,extend_m30_release_close,4,0,100,34,158,61,THIN,2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.1420557
+TY,December hike confirmed clock,extend_m30_release_next,4,1,96,49,149,71,THIN,2006-01-03 2018-01-03 2019-01-09 2023-01-04,0.3485357
+TY,hawkish vs chair,keep_m30_m60,45,36,100,82,158,132,,,
+TY,hawkish vs chair,keep_m30_release_close,45,36,100,82,158,132,,,
+TY,hawkish vs chair,keep_m30_release_next,42,23,96,60,149,90,,,
+TY,hawkish vs chair,keep_m60_release_close,50,50,101,101,166,166,,,
+TY,hawkish vs chair,keep_m60_release_next,47,30,97,65,157,100,,,
+TY,hawkish vs chair,keep_D0_D1,51,32,104,77,167,121,,,
+TY,hawkish vs chair,extend_m30_release_close,45,15,100,34,158,61,,,
+TY,hawkish vs chair,extend_m30_release_next,42,21,96,49,149,71,,,
+TY,other vs chair,keep_m30_m60,36,29,100,82,158,132,,,
+TY,other vs chair,keep_m30_release_close,36,29,100,82,158,132,,,
+TY,other vs chair,keep_m30_release_next,34,15,96,60,149,90,,,
+TY,other vs chair,keep_m60_release_close,38,38,101,101,166,166,,,
+TY,other vs chair,keep_m60_release_next,36,18,97,65,157,100,,,
+TY,other vs chair,keep_D0_D1,39,26,104,77,167,121,,,
+TY,other vs chair,extend_m30_release_close,36,15,100,34,158,61,,,
+TY,other vs chair,extend_m30_release_next,34,14,96,49,149,71,,,
+SPX,all,keep_m30_m60,132,105,83,67,132,105,,,
+SPX,all,keep_m30_release_close,132,90,83,56,132,90,,,
+SPX,all,keep_m30_release_next,126,68,80,45,126,68,,,
+SPX,all,keep_m60_release_close,132,89,83,56,132,89,,,
+SPX,all,keep_m60_release_next,126,79,80,48,126,79,,,
+SPX,all,keep_D0_D1,175,121,109,76,175,121,,,
+SPX,all,extend_m30_release_close,132,59,83,40,132,59,,,
+SPX,all,extend_m30_release_next,126,58,80,38,126,58,,,
+SPX,ordinary,keep_m30_m60,83,67,83,67,132,105,,,
+SPX,ordinary,keep_m30_release_close,83,56,83,56,132,90,,,
+SPX,ordinary,keep_m30_release_next,80,45,80,45,126,68,,,
+SPX,ordinary,keep_m60_release_close,83,56,83,56,132,89,,,
+SPX,ordinary,keep_m60_release_next,80,48,80,48,126,79,,,
+SPX,ordinary,keep_D0_D1,109,76,109,76,175,121,,,
+SPX,ordinary,extend_m30_release_close,83,40,83,40,132,59,,,
+SPX,ordinary,extend_m30_release_next,80,38,80,38,126,58,,,
+SPX,selected,keep_m30_m60,49,38,83,67,132,105,,,
+SPX,selected,keep_m30_release_close,49,34,83,56,132,90,,,
+SPX,selected,keep_m30_release_next,46,23,80,45,126,68,,,
+SPX,selected,keep_m60_release_close,49,33,83,56,132,89,,,
+SPX,selected,keep_m60_release_next,46,31,80,48,126,79,,,
+SPX,selected,keep_D0_D1,66,45,109,76,175,121,,,
+SPX,selected,extend_m30_release_close,49,19,83,40,132,59,,,
+SPX,selected,extend_m30_release_next,46,20,80,38,126,58,,,
+SPX,December,keep_m30_m60,17,13,83,67,132,105,,,
+SPX,December,keep_m30_release_close,17,13,83,56,132,90,,,
+SPX,December,keep_m30_release_next,16,6,80,45,126,68,,,
+SPX,December,keep_m60_release_close,17,11,83,56,132,89,,,
+SPX,December,keep_m60_release_next,16,9,80,48,126,79,,,
+SPX,December,keep_D0_D1,21,14,109,76,175,121,,,
+SPX,December,extend_m30_release_close,17,6,83,40,132,59,,,
+SPX,December,extend_m30_release_next,16,5,80,38,126,58,,,
+SPX,hike,keep_m30_m60,21,16,83,67,132,105,,,
+SPX,hike,keep_m30_release_close,21,15,83,56,132,90,,,
+SPX,hike,keep_m30_release_next,20,9,80,45,126,68,,,
+SPX,hike,keep_m60_release_close,21,14,83,56,132,89,,,
+SPX,hike,keep_m60_release_next,20,14,80,48,126,79,,,
+SPX,hike,keep_D0_D1,34,23,109,76,175,121,,,
+SPX,hike,extend_m30_release_close,21,7,83,40,132,59,,,
+SPX,hike,extend_m30_release_next,20,7,80,38,126,58,,,
+SPX,two or more dissents,keep_m30_m60,19,14,83,67,132,105,,,
+SPX,two or more dissents,keep_m30_release_close,19,12,83,56,132,90,,,
+SPX,two or more dissents,keep_m30_release_next,18,12,80,45,126,68,,,
+SPX,two or more dissents,keep_m60_release_close,19,13,83,56,132,89,,,
+SPX,two or more dissents,keep_m60_release_next,18,15,80,48,126,79,,,
+SPX,two or more dissents,keep_D0_D1,21,17,109,76,175,121,,,
+SPX,two or more dissents,extend_m30_release_close,19,8,83,40,132,59,,,
+SPX,two or more dissents,extend_m30_release_next,18,11,80,38,126,58,,,
+SPX,December hike,keep_m30_m60,5,3,83,67,132,105,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2720546
+SPX,December hike,keep_m30_release_close,5,5,83,56,132,90,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.1473475
+SPX,December hike,keep_m30_release_next,5,3,80,45,126,68,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5740929
+SPX,December hike,keep_m60_release_close,5,3,83,56,132,89,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5240471
+SPX,December hike,keep_m60_release_next,5,5,80,48,126,79,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.09689084
+SPX,December hike,keep_D0_D1,7,6,109,76,175,121,THIN,2005-01-04 2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.3115634
+SPX,December hike,extend_m30_release_close,5,1,83,40,132,59,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2607772
+SPX,December hike,extend_m30_release_next,5,2,80,38,126,58,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5740929
+SPX,unanimous December hike,keep_m30_m60,4,2,83,67,132,105,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.187821
+SPX,unanimous December hike,keep_m30_release_close,4,4,83,56,132,90,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.2161097
+SPX,unanimous December hike,keep_m30_release_next,4,2,80,45,126,68,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.6257466
+SPX,unanimous December hike,keep_m60_release_close,4,2,83,56,132,89,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.3939411
+SPX,unanimous December hike,keep_m60_release_next,4,4,80,48,126,79,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.1545348
+SPX,unanimous December hike,keep_D0_D1,6,5,109,76,175,121,THIN,2005-01-04 2006-01-03 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.401845
+SPX,unanimous December hike,extend_m30_release_close,4,0,83,40,132,59,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.09353964
+SPX,unanimous December hike,extend_m30_release_next,4,1,80,38,126,58,THIN,2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.3742534
+SPX,26-31 December,keep_m30_m60,1,0,83,67,132,105,THIN,2025-12-30,0.2045455
+SPX,26-31 December,keep_m30_release_close,1,0,83,56,132,90,THIN,2025-12-30,0.3181818
+SPX,26-31 December,keep_m30_release_next,1,0,80,45,126,68,THIN,2025-12-30,0.4603175
+SPX,26-31 December,keep_m60_release_close,1,1,83,56,132,89,THIN,2025-12-30,0.6742424
+SPX,26-31 December,keep_m60_release_next,1,1,80,48,126,79,THIN,2025-12-30,0.6269841
+SPX,26-31 December,keep_D0_D1,1,1,109,76,175,121,THIN,2025-12-30,0.6914286
+SPX,26-31 December,extend_m30_release_close,1,0,83,40,132,59,THIN,2025-12-30,0.5530303
+SPX,26-31 December,extend_m30_release_next,1,0,80,38,126,58,THIN,2025-12-30,0.5396825
+SPX,hike confirmed clock,keep_m30_m60,21,16,83,67,132,105,,,
+SPX,hike confirmed clock,keep_m30_release_close,21,15,83,56,132,90,,,
+SPX,hike confirmed clock,keep_m30_release_next,20,9,80,45,126,68,,,
+SPX,hike confirmed clock,keep_m60_release_close,21,14,83,56,132,89,,,
+SPX,hike confirmed clock,keep_m60_release_next,20,14,80,48,126,79,,,
+SPX,hike confirmed clock,keep_D0_D1,26,18,109,76,175,121,,,
+SPX,hike confirmed clock,extend_m30_release_close,21,7,83,40,132,59,,,
+SPX,hike confirmed clock,extend_m30_release_next,20,7,80,38,126,58,,,
+SPX,December hike confirmed clock,keep_m30_m60,5,3,83,67,132,105,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2720546
+SPX,December hike confirmed clock,keep_m30_release_close,5,5,83,56,132,90,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.1473475
+SPX,December hike confirmed clock,keep_m30_release_next,5,3,80,45,126,68,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5740929
+SPX,December hike confirmed clock,keep_m60_release_close,5,3,83,56,132,89,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5240471
+SPX,December hike confirmed clock,keep_m60_release_next,5,5,80,48,126,79,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.09689084
+SPX,December hike confirmed clock,keep_D0_D1,6,5,109,76,175,121,THIN,2006-01-03 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.401845
+SPX,December hike confirmed clock,extend_m30_release_close,5,1,83,40,132,59,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.2607772
+SPX,December hike confirmed clock,extend_m30_release_next,5,2,80,38,126,58,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5740929
+SPX,hawkish vs chair,keep_m30_m60,51,42,83,67,132,105,,,
+SPX,hawkish vs chair,keep_m30_release_close,51,36,83,56,132,90,,,
+SPX,hawkish vs chair,keep_m30_release_next,49,24,80,45,126,68,,,
+SPX,hawkish vs chair,keep_m60_release_close,51,35,83,56,132,89,,,
+SPX,hawkish vs chair,keep_m60_release_next,49,26,80,48,126,79,,,
+SPX,hawkish vs chair,keep_D0_D1,52,32,109,76,175,121,,,
+SPX,hawkish vs chair,extend_m30_release_close,51,23,83,40,132,59,,,
+SPX,hawkish vs chair,extend_m30_release_next,49,21,80,38,126,58,,,
+SPX,other vs chair,keep_m30_m60,40,30,83,67,132,105,,,
+SPX,other vs chair,keep_m30_release_close,40,26,83,56,132,90,,,
+SPX,other vs chair,keep_m30_release_next,38,20,80,45,126,68,,,
+SPX,other vs chair,keep_m60_release_close,40,20,83,56,132,89,,,
+SPX,other vs chair,keep_m60_release_next,38,23,80,48,126,79,,,
+SPX,other vs chair,keep_D0_D1,41,33,109,76,175,121,,,
+SPX,other vs chair,extend_m30_release_close,40,17,83,40,132,59,,,
+SPX,other vs chair,extend_m30_release_next,38,16,80,38,126,58,,,
+DXY,all,keep_m30_m60,71,53,39,28,71,53,,,
+DXY,all,keep_m30_release_close,57,42,32,22,57,42,,,
+DXY,all,keep_m30_release_next,55,28,31,12,55,28,,,
+DXY,all,keep_m60_release_close,58,48,32,26,58,48,,,
+DXY,all,keep_m60_release_next,56,32,31,12,56,32,,,
+DXY,all,keep_D0_D1,172,126,108,76,172,126,,,
+DXY,all,extend_m30_release_close,57,21,32,10,57,21,,,
+DXY,all,extend_m30_release_next,55,25,31,10,55,25,,,
+DXY,ordinary,keep_m30_m60,39,28,39,28,71,53,,,
+DXY,ordinary,keep_m30_release_close,32,22,32,22,57,42,,,
+DXY,ordinary,keep_m30_release_next,31,12,31,12,55,28,,,
+DXY,ordinary,keep_m60_release_close,32,26,32,26,58,48,,,
+DXY,ordinary,keep_m60_release_next,31,12,31,12,56,32,,,
+DXY,ordinary,keep_D0_D1,108,76,108,76,172,126,,,
+DXY,ordinary,extend_m30_release_close,32,10,32,10,57,21,,,
+DXY,ordinary,extend_m30_release_next,31,10,31,10,55,25,,,
+DXY,selected,keep_m30_m60,32,25,39,28,71,53,,,
+DXY,selected,keep_m30_release_close,25,20,32,22,57,42,,,
+DXY,selected,keep_m30_release_next,24,16,31,12,55,28,,,
+DXY,selected,keep_m60_release_close,26,22,32,26,58,48,,,
+DXY,selected,keep_m60_release_next,25,20,31,12,56,32,,,
+DXY,selected,keep_D0_D1,64,50,108,76,172,126,,,
+DXY,selected,extend_m30_release_close,25,11,32,10,57,21,,,
+DXY,selected,extend_m30_release_next,24,15,31,10,55,25,,,
+DXY,December,keep_m30_m60,9,6,39,28,71,53,THIN,2018-01-03 2019-01-09 2020-01-03 2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.4091919
+DXY,December,keep_m30_release_close,6,4,32,22,57,42,THIN,2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.4969962
+DXY,December,keep_m30_release_next,6,5,31,12,55,28,THIN,2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.118132
+DXY,December,keep_m60_release_close,6,4,32,26,58,48,THIN,2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.277127
+DXY,December,keep_m60_release_next,6,5,31,12,56,32,THIN,2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.1914848
+DXY,December,keep_D0_D1,20,16,108,76,172,126,,,
+DXY,December,extend_m30_release_close,6,2,32,10,57,21,THIN,2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.6095728
+DXY,December,extend_m30_release_next,6,5,31,10,55,25,THIN,2021-01-06 2022-01-05 2023-01-04 2024-01-03 2025-01-08 2025-12-30,0.07232322
+DXY,hike,keep_m30_m60,17,13,39,28,71,53,,,
+DXY,hike,keep_m30_release_close,14,11,32,22,57,42,,,
+DXY,hike,keep_m30_release_next,13,8,31,12,55,28,,,
+DXY,hike,keep_m60_release_close,14,13,32,26,58,48,,,
+DXY,hike,keep_m60_release_next,13,10,31,12,56,32,,,
+DXY,hike,keep_D0_D1,32,24,108,76,172,126,,,
+DXY,hike,extend_m30_release_close,14,6,32,10,57,21,,,
+DXY,hike,extend_m30_release_next,13,7,31,10,55,25,,,
+DXY,two or more dissents,keep_m30_m60,11,10,39,28,71,53,,,
+DXY,two or more dissents,keep_m30_release_close,7,6,32,22,57,42,THIN,2020-10-07 2025-08-20 2025-11-19 2025-12-30 2026-02-18 2026-05-20 2026-11-18,0.4127519
+DXY,two or more dissents,keep_m30_release_next,7,5,31,12,55,28,THIN,2020-10-07 2025-08-20 2025-11-19 2025-12-30 2026-02-18 2026-05-20 2026-11-18,0.2417467
+DXY,two or more dissents,keep_m60_release_close,8,7,32,26,58,48,THIN,2020-10-07 2025-08-20 2025-11-19 2025-12-30 2026-02-18 2026-05-20 2026-08-19 2026-11-18,0.5867792
+DXY,two or more dissents,keep_m60_release_next,8,6,31,12,56,32,THIN,2020-10-07 2025-08-20 2025-11-19 2025-12-30 2026-02-18 2026-05-20 2026-08-19 2026-11-18,0.2586289
+DXY,two or more dissents,keep_D0_D1,21,16,108,76,172,126,,,
+DXY,two or more dissents,extend_m30_release_close,7,4,32,10,57,21,THIN,2020-10-07 2025-08-20 2025-11-19 2025-12-30 2026-02-18 2026-05-20 2026-11-18,0.2312892
+DXY,two or more dissents,extend_m30_release_next,7,5,31,10,55,25,THIN,2020-10-07 2025-08-20 2025-11-19 2025-12-30 2026-02-18 2026-05-20 2026-11-18,0.1589187
+DXY,December hike,keep_m30_m60,3,2,39,28,71,53,THIN,2018-01-03 2019-01-09 2023-01-04,0.584039
+DXY,December hike,keep_m30_release_close,1,0,32,22,57,42,THIN,2023-01-04,0.2631579
+DXY,December hike,keep_m30_release_next,1,1,31,12,55,28,THIN,2023-01-04,0.5090909
+DXY,December hike,keep_m60_release_close,1,1,32,26,58,48,THIN,2023-01-04,0.8275862
+DXY,December hike,keep_m60_release_next,1,0,31,12,56,32,THIN,2023-01-04,0.4285714
+DXY,December hike,keep_D0_D1,6,4,108,76,172,126,THIN,2005-01-04 2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.5069305
+DXY,December hike,extend_m30_release_close,1,0,32,10,57,21,THIN,2023-01-04,0.6315789
+DXY,December hike,extend_m30_release_next,1,1,31,10,55,25,THIN,2023-01-04,0.4545455
+DXY,unanimous December hike,keep_m30_m60,2,1,39,28,71,53,THIN,2019-01-09 2023-01-04,0.4427693
+DXY,unanimous December hike,keep_m30_release_close,1,0,32,22,57,42,THIN,2023-01-04,0.2631579
+DXY,unanimous December hike,keep_m30_release_next,1,1,31,12,55,28,THIN,2023-01-04,0.5090909
+DXY,unanimous December hike,keep_m60_release_close,1,1,32,26,58,48,THIN,2023-01-04,0.8275862
+DXY,unanimous December hike,keep_m60_release_next,1,0,31,12,56,32,THIN,2023-01-04,0.4285714
+DXY,unanimous December hike,keep_D0_D1,5,4,108,76,172,126,THIN,2005-01-04 2016-01-06 2017-01-04 2019-01-09 2023-01-04,0.59606
+DXY,unanimous December hike,extend_m30_release_close,1,0,32,10,57,21,THIN,2023-01-04,0.6315789
+DXY,unanimous December hike,extend_m30_release_next,1,1,31,10,55,25,THIN,2023-01-04,0.4545455
+DXY,26-31 December,keep_m30_m60,1,1,39,28,71,53,THIN,2025-12-30,0.7464789
+DXY,26-31 December,keep_m30_release_close,1,1,32,22,57,42,THIN,2025-12-30,0.7368421
+DXY,26-31 December,keep_m30_release_next,1,1,31,12,55,28,THIN,2025-12-30,0.5090909
+DXY,26-31 December,keep_m60_release_close,1,1,32,26,58,48,THIN,2025-12-30,0.8275862
+DXY,26-31 December,keep_m60_release_next,1,1,31,12,56,32,THIN,2025-12-30,0.5714286
+DXY,26-31 December,keep_D0_D1,1,1,108,76,172,126,THIN,2025-12-30,0.7325581
+DXY,26-31 December,extend_m30_release_close,1,1,32,10,57,21,THIN,2025-12-30,0.3684211
+DXY,26-31 December,extend_m30_release_next,1,1,31,10,55,25,THIN,2025-12-30,0.4545455
+DXY,hike confirmed clock,keep_m30_m60,17,13,39,28,71,53,,,
+DXY,hike confirmed clock,keep_m30_release_close,14,11,32,22,57,42,,,
+DXY,hike confirmed clock,keep_m30_release_next,13,8,31,12,55,28,,,
+DXY,hike confirmed clock,keep_m60_release_close,14,13,32,26,58,48,,,
+DXY,hike confirmed clock,keep_m60_release_next,13,10,31,12,56,32,,,
+DXY,hike confirmed clock,keep_D0_D1,24,18,108,76,172,126,,,
+DXY,hike confirmed clock,extend_m30_release_close,14,6,32,10,57,21,,,
+DXY,hike confirmed clock,extend_m30_release_next,13,7,31,10,55,25,,,
+DXY,December hike confirmed clock,keep_m30_m60,3,2,39,28,71,53,THIN,2018-01-03 2019-01-09 2023-01-04,0.584039
+DXY,December hike confirmed clock,keep_m30_release_close,1,0,32,22,57,42,THIN,2023-01-04,0.2631579
+DXY,December hike confirmed clock,keep_m30_release_next,1,1,31,12,55,28,THIN,2023-01-04,0.5090909
+DXY,December hike confirmed clock,keep_m60_release_close,1,1,32,26,58,48,THIN,2023-01-04,0.8275862
+DXY,December hike confirmed clock,keep_m60_release_next,1,0,31,12,56,32,THIN,2023-01-04,0.4285714
+DXY,December hike confirmed clock,keep_D0_D1,5,3,108,76,172,126,THIN,2016-01-06 2017-01-04 2018-01-03 2019-01-09 2023-01-04,0.40394
+DXY,December hike confirmed clock,extend_m30_release_close,1,0,32,10,57,21,THIN,2023-01-04,0.6315789
+DXY,December hike confirmed clock,extend_m30_release_next,1,1,31,10,55,25,THIN,2023-01-04,0.4545455
+DXY,hawkish vs chair,keep_m30_m60,35,25,39,28,71,53,,,
+DXY,hawkish vs chair,keep_m30_release_close,29,21,32,22,57,42,,,
+DXY,hawkish vs chair,keep_m30_release_next,28,14,31,12,55,28,,,
+DXY,hawkish vs chair,keep_m60_release_close,30,24,32,26,58,48,,,
+DXY,hawkish vs chair,keep_m60_release_next,29,19,31,12,56,32,,,
+DXY,hawkish vs chair,keep_D0_D1,52,34,108,76,172,126,,,
+DXY,hawkish vs chair,extend_m30_release_close,29,10,32,10,57,21,,,
+DXY,hawkish vs chair,extend_m30_release_next,28,13,31,10,55,25,,,
+DXY,other vs chair,keep_m30_m60,31,26,39,28,71,53,,,
+DXY,other vs chair,keep_m30_release_close,24,18,32,22,57,42,,,
+DXY,other vs chair,keep_m30_release_next,23,11,31,12,55,28,,,
+DXY,other vs chair,keep_m60_release_close,24,21,32,26,58,48,,,
+DXY,other vs chair,keep_m60_release_next,23,10,31,12,56,32,,,
+DXY,other vs chair,keep_D0_D1,41,32,108,76,172,126,,,
+DXY,other vs chair,extend_m30_release_close,24,9,32,10,57,21,,,
+DXY,other vs chair,extend_m30_release_next,23,9,31,10,55,25,,,

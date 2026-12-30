@@ -1,0 +1,46 @@
+case,group,phase,target,window,horizon,context,part,of,start,end,segment_sessions,buyer_bp,target_bp
+avanir,filing only,C,USD,C-10 to C,10,"background, not caused by the event",1,2,2014-12-29,2014-12-31,2,31.78225,-13.28303
+avanir,filing only,C,USD,C-10 to C,10,"background, not caused by the event",2,2,2014-12-31,2015-01-13,8,116.3733,126.8637
+avanir,filing only,C,USD,C-10 to C+10,20,"background, not caused by the event",1,2,2014-12-29,2014-12-31,2,31.78225,-13.28303
+avanir,filing only,C,USD,C-10 to C+10,20,"background, not caused by the event",2,2,2014-12-31,2015-01-27,18,271.2203,327.6165
+avanir,filing only,C,USD,A to C,27,"background, not caused by the event",1,2,2014-12-02,2014-12-31,19,39.47453,336.162
+avanir,filing only,C,USD,A to C,27,"background, not caused by the event",2,2,2014-12-31,2015-01-13,8,116.3733,126.8637
+digital,documented,C,USD,A to C,193,"background, not caused by the event",1,2,2025-12-29,2025-12-31,2,1.137834,12.35133
+digital,documented,C,USD,A to C,193,"background, not caused by the event",2,2,2025-12-31,2026-09-30,191,-392.6209,218.5899
+endurance,filing only,C,USD,A to C,124,"background, not caused by the event",1,2,2016-10-04,2016-12-30,62,-670.305,438.8449
+endurance,filing only,C,USD,A to C,124,"background, not caused by the event",2,2,2016-12-30,2017-03-28,62,36.6242,-475.3777
+fortress,filing only,C,USD,+2,3,dated shock,1,2,2017-12-27,2017-12-29,2,6.583158,-48.91067
+fortress,filing only,C,USD,+2,3,dated shock,2,2,2017-12-29,2018-01-02,1,-4.020479,-53.18497
+fortress,filing only,C,USD,C-5 to C+5,10,"background, not caused by the event",1,2,2017-12-19,2017-12-29,6,-128.3689,50.52063
+fortress,filing only,C,USD,C-5 to C+5,10,"background, not caused by the event",2,2,2017-12-29,2018-01-05,4,-105.153,-104.8223
+fortress,filing only,C,USD,C to C+10,10,"background, not caused by the event",1,2,2017-12-28,2017-12-29,1,3.579031,-11.47598
+fortress,filing only,C,USD,C to C+10,10,"background, not caused by the event",2,2,2017-12-29,2018-01-12,9,67.18074,-167.4558
+fortress,filing only,C,USD,C-10 to C+10,20,"background, not caused by the event",1,2,2017-12-12,2017-12-29,11,-130.2035,50.5915
+fortress,filing only,C,USD,C-10 to C+10,20,"background, not caused by the event",2,2,2017-12-29,2018-01-12,9,67.18074,-167.4558
+idt,deregistration only,C,USD,A to C,141,"background, not caused by the event",1,2,2018-09-10,2018-12-31,78,50.99837,253.2935
+idt,deregistration only,C,USD,A to C,141,"background, not caused by the event",2,2,2018-12-31,2019-03-29,63,-56.58509,-189.4812
+intersil,filing only,C,USD,A to C,119,"background, not caused by the event",1,2,2016-09-12,2016-12-30,78,-798.8378,521.7945
+intersil,filing only,C,USD,A to C,119,"background, not caused by the event",2,2,2016-12-30,2017-02-27,41,-79.87547,-341.5179
+mgi,filing only,C,USD,A to C,29,"background, not caused by the event",1,2,2007-12-10,2007-12-31,13,26.33286,-74.75913
+mgi,filing only,C,USD,A to C,29,"background, not caused by the event",2,2,2007-12-31,2008-01-23,16,738.5625,249.408
+nimbus,reported,C,USD,A to C,40,"background, not caused by the event",1,2,2022-12-13,2022-12-30,12,241.333,-100.6284
+nimbus,reported,C,USD,A to C,40,"background, not caused by the event",2,2,2022-12-30,2023-02-08,28,-70.64182,-217.6718
+protective,documented,C,USD,A to C,171,"background, not caused by the event",1,2,2014-06-03,2014-12-31,149,-763.2982,948.268
+protective,documented,C,USD,A to C,171,"background, not caused by the event",2,2,2014-12-31,2015-02-02,22,440.4112,519.4241
+shire,reported,C,GBP,C-5 to C+5,10,"background, not caused by the event",1,2,2018-12-31,2018-12-31,0,0,0
+shire,reported,C,GBP,C-5 to C+5,10,"background, not caused by the event",2,2,2018-12-31,2019-01-15,10,65.46802,42.3571
+shire,reported,C,GBP,C-10 to C,10,"background, not caused by the event",1,2,2018-12-20,2018-12-31,5,163.6925,80.41236
+shire,reported,C,GBP,C-10 to C,10,"background, not caused by the event",2,2,2018-12-31,2019-01-08,5,93.05687,-65.9318
+shire,reported,C,GBP,C-10 to C+10,20,"background, not caused by the event",1,2,2018-12-20,2018-12-31,5,163.6925,80.41236
+shire,reported,C,GBP,C-10 to C+10,20,"background, not caused by the event",2,2,2018-12-31,2019-01-22,15,54.2916,180.2582
+shriram,minority,C,INR,A to C,73,"background, not caused by the event",1,2,2025-12-19,2025-12-31,6,-102.8756,-94.33392
+shriram,minority,C,INR,A to C,73,"background, not caused by the event",2,2,2025-12-31,2026-04-08,67,-239.4019,-201.7077
+sprint,filing only,C,USD,A to C,187,"background, not caused by the event",1,2,2012-10-15,2012-12-31,53,-1076.507,170.1426
+sprint,filing only,C,USD,A to C,187,"background, not caused by the event",2,2,2012-12-31,2013-07-11,134,-746.2276,145.4097
+stancorp,filing only,C,USD,A to C,160,"background, not caused by the event",1,2,2015-07-23,2015-12-31,114,492.9624,726.4267
+stancorp,filing only,C,USD,A to C,160,"background, not caused by the event",2,2,2015-12-31,2016-03-07,46,528.2042,-56.87553
+symetra,filing only,C,USD,A to C,122,"background, not caused by the event",1,2,2015-08-11,2015-12-31,101,399.872,629.1953
+symetra,filing only,C,USD,A to C,122,"background, not caused by the event",2,2,2015-12-31,2016-02-01,21,129.9481,297.0716
+ussteel,documented,C,USD,A to C,380,"background, not caused by the event",1,3,2023-12-18,2023-12-29,7,27.74329,-132.991
+ussteel,documented,C,USD,A to C,380,"background, not caused by the event",2,3,2023-12-29,2024-12-31,256,-196.2966,1423.427
+ussteel,documented,C,USD,A to C,380,"background, not caused by the event",3,3,2024-12-31,2025-06-18,117,213.628,-713.7785

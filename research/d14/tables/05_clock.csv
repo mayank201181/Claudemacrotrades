@@ -1,0 +1,10 @@
+entry,h,start_leg,end_leg,n,known,groups
+2026-12-23,1,2026-12-23,2026-12-24,1,True,A B C AB AC BC ABC two_plus cluster relaxed
+2026-12-23,5,2026-12-23,2026-12-31,5,False,A B C AB AC BC ABC two_plus cluster relaxed
+2026-12-23,10,2026-12-23,2026-12-31,5,False,A B C AB AC BC ABC two_plus cluster relaxed
+2026-12-23,10,2026-12-31,2027-01-08,5,False,A B C AB AC BC ABC two_plus cluster relaxed
+2026-12-24,1,2026-12-24,2026-12-28,1,False,A B AB two_plus relaxed
+2026-12-24,5,2026-12-24,2026-12-31,4,False,A B AB two_plus relaxed
+2026-12-24,5,2026-12-31,2027-01-04,1,False,A B AB two_plus relaxed
+2026-12-24,10,2026-12-24,2026-12-31,4,False,A B AB two_plus relaxed
+2026-12-24,10,2026-12-31,2027-01-11,6,False,A B AB two_plus relaxed

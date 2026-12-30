@@ -1,0 +1,13 @@
+USD3bn Asian control-deal universe since 2003	partial	Two Japanese control bids for India and Philippine assets. A separate Indian minority stake is outside the pool. No verified event dates for Thai or Indonesian targets or for Korean, Chinese or Gulf buyers.
+40 largest Japanese outbound acquisitions	partial	40 public candidates with heterogeneous valuations. No defensible top-40 ranking. 36 dated announcement cases.
+Event freeze and missing years	done	11_ledger.csv and 11_gaps.csv fixed before reaction join. No announcements in 2003–05, 2009, 2013 and 2020. Search and exclusions in topics/11.md.
+Target and buyer versus regional peers at announcement D0, +1 and +2	done	11_peer_paths.csv shows both legs from last pre-fix on 36 dated announcements. 11_peer_stats.csv compares USD, non-USD, ex-US and cash subsets. Exact release clocks uncertain.
+Announcement to completion	partial	Ten pairs with both dates. Other 8-K, notice and deregistration endpoints expressly separate. Full December segments in 11_peer_turns.csv.
+Completion D0, +1 and +2 and ten sessions round closing	partial	Six documented and five secondary close dates. C−5 to C+5 and both ten-session wings plus ±10. Dated filing proxies separate.
+Open-offer payment windows	not done	Ranbaxy launch was delayed. No reliable exact open-offer payment date retrieved.
+Cash, shares and hedge disclosures	partial	Terms in 11_ledger.csv. Cash, mixed structure and uncertain cases retained. Nippon Steel forwards disclosed without dates or notionals. No presumption of unhedged exposure.
+Size vs daily BIS spot on both currencies	partial	11_turnover.csv uses published gross amounts over one April 2025 BIS spot day. PHP unavailable, scale is retrospective.
+Pre-event splits and n for each leg	done	11_peer_state.csv and 11_peer_splits.csv. C12 across both legs through the prior ECB fix. Earlier US two-year rate and available TFF only, USD index proxy.
+Nearest five setups per currency	partial	11_peer_nearest.csv contains five buyer analogues per stage and available target matches, fewer where a target has little history. USDJPY separately.
+All-date bases, chance and thin dates	done	11_peer_stats.csv and 11_peer_splits.csv have direction, median, same-pair and duration controls and explicit dates. Binomial chance is illustrative.
+22–25 December checks, clocks and year-turn separation	done	11_fix_audit.csv verifies 14 currencies including reference legs. 11_peer_turns.csv and 11_peer_state_turns.csv show every crossing in pieces. ECB calendar only.

@@ -1,0 +1,397 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme,type,ordinary_n,ordinary_above,ordinary_median,below,base_below,ordinary_below,iid_tail_below
+FX,all,d0,prior close to first responsive mark +0 local sessions,0,6,3,-0.0246159347,129,56,-0.0859235628,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.526126333,hike day,123,53,-0.0859235628,3,72,69,0.541964426
+FX,all,d1,prior close to first responsive mark +1 local sessions,0,6,5,0.51145695,129,59,-0.146779485,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.0743117194,hike day,123,54,-0.160745861,1,70,69,0.0743117194
+FX,all,d2,prior close to first responsive mark +2 local sessions,0,6,4,0.689222796,129,59,-0.103970448,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.267578461,hike day,123,55,-0.118471484,2,70,68,0.267578461
+FX,strict,d0,prior close to first responsive mark +0 local sessions,0,5,3,0.299333982,129,56,-0.0859235628,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.377876436,hike day,123,53,-0.0859235628,2,72,69,0.391967004
+FX,strict,d1,prior close to first responsive mark +1 local sessions,0,5,5,0.851015545,129,59,-0.146779485,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.0200129683,hike day,123,54,-0.160745861,0,70,69,0.0200129683
+FX,strict,d2,prior close to first responsive mark +2 local sessions,0,5,4,0.921242775,129,59,-0.103970448,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.138733966,hike day,123,55,-0.118471484,1,70,68,0.138733966
+FX,week > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.299333982,71,28,-0.14862137,THIN,2022-08-04 2023-03-16 2023-06-07,0.343906725,hike day,68,26,-0.155284565,1,42,41,0.364210656
+FX,week > 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.171898356,71,30,-0.291407351,THIN,2022-08-04 2023-03-16 2023-06-07,0.384732517,hike day,68,28,-0.300285913,1,41,40,0.384732517
+FX,week > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.457202818,71,29,-0.262906551,THIN,2022-08-04 2023-03-16 2023-06-07,0.364210656,hike day,68,27,-0.267933687,1,42,41,0.364210656
+FX,week <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.348565851,58,28,-0.0073389827,THIN,2006-05-24 2010-11-02 2026-11-03,0.525851818,hike day,55,27,-0.00620482524,2,30,28,0.525851818
+FX,week <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,0.88961169,58,29,0.0139304263,THIN,2006-05-24 2010-11-02 2026-11-03,0.125,hike day,55,26,-0.028024459,0,29,29,0.125
+FX,week <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.921242775,58,30,0.0321689262,THIN,2006-05-24 2010-11-02 2026-11-03,0.525851818,hike day,55,28,0.00763358779,1,28,27,0.525851818
+FX,month > 0,d0,prior close to first responsive mark +0 local sessions,0,5,2,-0.348565851,72,25,-0.163127523,THIN,2006-05-24 2010-11-02 2022-08-04 2023-06-07 2026-11-03,0.566232113,hike day,67,23,-0.161947759,3,46,43,0.592730852
+FX,month > 0,d1,prior close to first responsive mark +1 local sessions,0,5,4,0.171898356,72,31,-0.23999117,THIN,2006-05-24 2010-11-02 2022-08-04 2023-06-07 2026-11-03,0.112640948,hike day,67,27,-0.309164475,1,41,40,0.112640948
+FX,month > 0,d2,prior close to first responsive mark +2 local sessions,0,5,3,0.457202818,72,33,-0.0828762539,THIN,2006-05-24 2010-11-02 2022-08-04 2023-06-07 2026-11-03,0.422235936,hike day,67,30,-0.103970448,2,39,37,0.422235936
+FX,month <= 0,d0,prior close to first responsive mark +0 local sessions,0,1,1,0.347970801,53,29,0.0689348468,THIN,2023-03-16,0.547169811,hike day,52,28,0.066340997,0,24,24,0.547169811
+FX,month <= 0,d1,prior close to first responsive mark +1 local sessions,0,1,1,0.851015545,53,27,0.0304924531,THIN,2023-03-16,0.509433962,hike day,52,26,0.0139304263,0,26,26,0.509433962
+FX,month <= 0,d2,prior close to first responsive mark +2 local sessions,0,1,1,1.40133893,53,25,-0.135579495,THIN,2023-03-16,0.471698113,hike day,52,24,-0.137875266,0,28,28,0.471698113
+FX,ma50 > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.299333982,67,22,-0.161947759,THIN,2006-05-24 2010-11-02 2023-06-07,0.252650758,hike day,64,20,-0.163127523,1,45,44,0.252650758
+FX,ma50 > 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,0.88961169,67,30,-0.160745861,THIN,2006-05-24 2010-11-02 2023-06-07,0.0897716807,hike day,64,27,-0.23999117,0,37,37,0.0897716807
+FX,ma50 > 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,0.921242775,67,31,-0.0617820596,THIN,2006-05-24 2010-11-02 2023-06-07,0.0990514126,hike day,64,28,-0.111220966,0,36,36,0.0990514126
+FX,ma50 <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.348565851,52,29,0.066340997,THIN,2022-08-04 2023-03-16 2026-11-03,0.413845585,hike day,49,28,0.0689348468,2,23,21,0.413845585
+FX,ma50 <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.098196862,52,26,0.0139304263,THIN,2022-08-04 2023-03-16 2026-11-03,0.5,hike day,49,24,-0.00263160043,1,26,25,0.5
+FX,ma50 <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.109679279,52,25,-0.0768628371,THIN,2022-08-04 2023-03-16 2026-11-03,0.52883193,hike day,49,24,-0.0440463955,2,27,25,0.52883193
+FX,ma200 > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.299333982,57,22,-0.116617222,THIN,2006-05-24 2010-11-02 2023-06-07,0.331913193,hike day,54,20,-0.121653106,1,35,34,0.331913193
+FX,ma200 > 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,0.88961169,57,28,-0.0111088081,THIN,2006-05-24 2010-11-02 2023-06-07,0.118535798,hike day,54,25,-0.148619391,0,29,29,0.118535798
+FX,ma200 > 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,0.921242775,57,29,0.0104416863,THIN,2006-05-24 2010-11-02 2023-06-07,0.131695042,hike day,54,26,-0.0461020758,0,28,28,0.131695042
+FX,ma200 <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,0,-0.594940828,54,25,-0.0666338245,THIN,2022-08-04 2026-11-03,0.288408779,hike day,52,25,-0.0472858839,2,29,27,0.288408779
+FX,ma200 <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,1,-0.140210592,54,24,-0.127532341,THIN,2022-08-04 2026-11-03,0.691358025,hike day,52,23,-0.127532341,1,30,29,0.691358025
+FX,ma200 <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,0,-0.348893738,54,23,-0.160413983,THIN,2022-08-04 2026-11-03,0.329561043,hike day,52,23,-0.160413983,2,31,29,0.329561043
+FX,y2w > 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.348565851,72,29,-0.109691057,THIN,2022-08-04 2023-06-07 2026-11-03,0.643995413,hike day,69,28,-0.102764891,2,42,40,0.623842593
+FX,y2w > 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.098196862,72,34,-0.167677237,THIN,2022-08-04 2023-06-07 2026-11-03,0.4583762,hike day,69,32,-0.188574988,1,38,37,0.4583762
+FX,y2w > 0,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.109679279,72,31,-0.106824863,THIN,2022-08-04 2023-06-07 2026-11-03,0.603496871,hike day,69,30,-0.103970448,2,41,39,0.603496871
+FX,y2w <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.347970801,46,21,-0.0829330021,THIN,2006-05-24 2010-11-02 2023-03-16,0.434946988,hike day,43,19,-0.0859235628,1,25,24,0.434946988
+FX,y2w <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,0.88961169,46,23,0.0287362073,THIN,2006-05-24 2010-11-02 2023-03-16,0.125,hike day,43,20,-0.160745861,0,23,23,0.125
+FX,y2w <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,1.40133893,46,23,-0.0120398619,THIN,2006-05-24 2010-11-02 2023-03-16,0.125,hike day,43,20,-0.135579495,0,23,23,0.125
+FX,y2m > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.299333982,72,28,-0.109691057,THIN,2010-11-02 2022-08-04 2023-06-07,0.336076818,hike day,69,26,-0.116617222,1,43,42,0.356004587
+FX,y2m > 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.171898356,72,36,0.00969182249,THIN,2010-11-02 2022-08-04 2023-06-07,0.5,hike day,69,34,-0.0111088081,1,36,35,0.5
+FX,y2m > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.457202818,72,33,-0.0582008122,THIN,2010-11-02 2022-08-04 2023-06-07,0.437644676,hike day,69,31,-0.06049084,1,39,38,0.437644676
+FX,y2m <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,1,-0.0664848526,41,18,-0.102942634,THIN,2006-05-24 2023-03-16,0.685306365,hike day,39,17,-0.102942634,1,23,22,0.685306365
+FX,y2m <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,2,0.88612916,41,16,-0.38409967,THIN,2006-05-24 2023-03-16,0.152290303,hike day,39,14,-0.464456199,0,25,25,0.152290303
+FX,y2m <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,2,1.16129085,41,19,-0.154163988,THIN,2006-05-24 2023-03-16,0.214753123,hike day,39,17,-0.185299883,0,22,22,0.214753123
+FX,rv > 1,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.348565851,56,24,-0.109691057,THIN,2010-11-02 2022-08-04 2026-11-03,0.606413994,hike day,53,23,-0.102764891,2,32,30,0.606413994
+FX,rv > 1,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.098196862,56,27,-0.00687020428,THIN,2010-11-02 2022-08-04 2026-11-03,0.473225674,hike day,53,25,-0.0111088081,1,29,28,0.473225674
+FX,rv > 1,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.109679279,56,26,-0.122629387,THIN,2010-11-02 2022-08-04 2026-11-03,0.553480321,hike day,53,25,-0.135579495,2,30,28,0.553480321
+FX,rv <= 1,d0,prior close to first responsive mark +0 local sessions,0,2,1,-0.090803262,51,21,-0.0959530537,THIN,2006-05-24 2023-06-07,0.653979239,hike day,49,20,-0.0959530537,1,30,29,0.653979239
+FX,rv <= 1,d1,prior close to first responsive mark +1 local sessions,0,2,2,0.546570565,51,23,-0.150459297,THIN,2006-05-24 2023-06-07,0.203383314,hike day,49,21,-0.28879769,0,28,28,0.203383314
+FX,rv <= 1,d2,prior close to first responsive mark +2 local sessions,0,2,2,0.689222796,51,24,-0.06049084,THIN,2006-05-24 2023-06-07,0.221453287,hike day,49,22,-0.0617820596,0,27,27,0.221453287
+FX,net > 0,d0,prior close to first responsive mark +0 local sessions,0,4,2,-0.000297525258,38,14,-0.146849135,THIN,2010-11-02 2022-08-04 2023-03-16 2026-11-03,0.46961733,hike day,34,12,-0.146849135,2,24,22,0.46961733
+FX,net > 0,d1,prior close to first responsive mark +1 local sessions,0,4,3,0.474606204,38,17,-0.174660425,THIN,2010-11-02 2022-08-04 2023-03-16 2026-11-03,0.237976324,hike day,34,14,-0.284147179,1,21,20,0.237976324
+FX,net > 0,d2,prior close to first responsive mark +2 local sessions,0,4,2,0.645829826,38,16,-0.169731935,THIN,2010-11-02 2022-08-04 2023-03-16 2026-11-03,0.560830565,hike day,34,14,-0.229130353,2,22,20,0.560830565
+FX,net <= 0,d0,prior close to first responsive mark +0 local sessions,0,1,1,0.299333982,37,12,-0.19942922,THIN,2023-06-07,0.324324324,hike day,36,11,-0.222050837,0,25,25,0.324324324
+FX,net <= 0,d1,prior close to first responsive mark +1 local sessions,0,1,1,0.171898356,37,16,-0.28879769,THIN,2023-06-07,0.432432432,hike day,36,15,-0.29010252,0,21,21,0.432432432
+FX,net <= 0,d2,prior close to first responsive mark +2 local sessions,0,1,1,0.457202818,37,15,-0.180656931,THIN,2023-06-07,0.405405405,hike day,36,14,-0.236022814,0,22,22,0.405405405
+FX,pctile > 50,d0,prior close to first responsive mark +0 local sessions,0,4,2,-0.0246159347,37,13,-0.180938163,THIN,2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.439416358,hike day,33,11,-0.180938163,2,24,22,0.439416358
+FX,pctile > 50,d1,prior close to first responsive mark +1 local sessions,0,4,3,0.135047609,37,18,-0.0111088081,THIN,2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.292508488,hike day,33,15,-0.160745861,1,19,18,0.292508488
+FX,pctile > 50,d2,prior close to first responsive mark +2 local sessions,0,4,2,0.17376177,37,18,-0.109679279,THIN,2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.666960843,hike day,33,16,-0.154163988,2,19,17,0.666960843
+FX,pctile <= 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,35,10,-0.161947759,,,,hike day,35,10,-0.161947759,0,25,25,
+FX,pctile <= 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,35,13,-0.342799686,,,,hike day,35,13,-0.342799686,0,22,22,
+FX,pctile <= 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,35,11,-0.340109555,,,,hike day,35,11,-0.340109555,0,24,24,
+FX,change > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.299333982,33,13,-0.19942922,THIN,2022-08-04 2023-03-16 2023-06-07,0.343295211,hike day,30,11,-0.200698793,1,20,19,0.343295211
+FX,change > 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.171898356,33,16,-0.150459297,THIN,2022-08-04 2023-03-16 2023-06-07,0.477279684,hike day,30,14,-0.155602579,1,17,16,0.477279684
+FX,change > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.457202818,33,16,-0.0317133117,THIN,2022-08-04 2023-03-16 2023-06-07,0.477279684,hike day,30,14,-0.0378798536,1,17,16,0.477279684
+FX,change <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,1,0.418078056,42,13,-0.145094774,THIN,2010-11-02 2026-11-03,0.52324263,hike day,40,12,-0.145094774,1,29,28,0.52324263
+FX,change <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,2,0.493904276,42,17,-0.383145143,THIN,2010-11-02 2026-11-03,0.1638322,hike day,40,15,-0.385989491,0,25,25,0.1638322
+FX,change <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,1,1.22516988,42,15,-0.346665712,THIN,2010-11-02 2026-11-03,0.586734694,hike day,40,14,-0.358870958,1,27,26,0.586734694
+index,all,d0,prior close to first responsive mark +0 local sessions,0,6,4,0.0469759024,123,53,-0.120211572,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.224601763,hike day,117,49,-0.138215898,2,70,68,0.224601763
+index,all,d1,prior close to first responsive mark +1 local sessions,0,6,3,0.216174157,122,56,-0.0844676685,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.576620993,hike day,116,53,-0.0967016972,3,66,63,0.576620993
+index,all,d2,prior close to first responsive mark +2 local sessions,0,6,5,1.46380624,122,61,-0.00320084443,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.109375,hike day,116,56,-0.0526365767,1,61,60,0.109375
+index,strict,d0,prior close to first responsive mark +0 local sessions,0,5,3,0.0617197477,123,53,-0.120211572,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.372067477,hike day,117,49,-0.138215898,2,70,68,0.372067477
+index,strict,d1,prior close to first responsive mark +1 local sessions,0,5,3,0.512931737,122,56,-0.0844676685,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.423499236,hike day,116,53,-0.0967016972,2,66,63,0.423499236
+index,strict,d2,prior close to first responsive mark +2 local sessions,0,5,4,1.93155406,122,61,-0.00320084443,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.1875,hike day,116,56,-0.0526365767,1,61,60,0.1875
+index,week > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.0322320572,62,22,-0.159118495,THIN,2022-08-04 2023-06-07 2026-11-03,0.288375684,hike day,59,20,-0.172814875,1,40,39,0.288375684
+index,week > 0,d1,prior close to first responsive mark +1 local sessions,0,3,0,-0.248405126,62,22,-0.202982797,THIN,2022-08-04 2023-06-07 2026-11-03,0.268537478,hike day,59,22,-0.19354715,3,40,37,0.268537478
+index,week > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.492897996,62,30,-0.0473435361,THIN,2022-08-04 2023-06-07 2026-11-03,0.475814843,hike day,59,28,-0.0541946691,1,32,31,0.475814843
+index,week <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.0617197477,61,31,0.00809760772,THIN,2006-05-24 2010-11-02 2023-03-16,0.512293981,hike day,58,29,-0.038472033,1,30,29,0.512293981
+index,week <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,0.745245728,60,34,0.184276883,THIN,2006-05-24 2010-11-02 2023-03-16,0.181962963,hike day,57,31,0.0983420004,0,26,26,0.181962963
+index,week <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,1.93155406,60,31,0.23870896,THIN,2006-05-24 2010-11-02 2023-03-16,0.137921296,hike day,57,28,-0.0510784843,0,29,29,0.137921296
+index,month > 0,d0,prior close to first responsive mark +0 local sessions,0,3,3,0.0617197477,70,29,-0.110341524,THIN,2010-11-02 2022-08-04 2026-11-03,0.0711049563,hike day,67,26,-0.138215898,0,41,41,0.0711049563
+index,month > 0,d1,prior close to first responsive mark +1 local sessions,0,3,1,-0.0805834219,70,35,0.00422228579,THIN,2010-11-02 2022-08-04 2026-11-03,0.5,hike day,67,34,0.0370266167,2,35,33,0.5
+index,month > 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,0.996058416,70,39,0.196260644,THIN,2010-11-02 2022-08-04 2026-11-03,0.172941691,hike day,67,36,0.0900803447,0,31,31,0.172941691
+index,month <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.358505315,52,24,-0.133720282,THIN,2006-05-24 2023-03-16 2023-06-07,0.557578516,hike day,49,23,-0.0851853622,2,28,26,0.557578516
+index,month <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.745245728,51,21,-0.435383192,THIN,2006-05-24 2023-03-16 2023-06-07,0.369020965,hike day,48,19,-0.48776918,1,30,29,0.369020965
+index,month <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,1.93155406,51,22,-0.713591381,THIN,2006-05-24 2023-03-16 2023-06-07,0.397705257,hike day,48,20,-0.732959632,1,29,28,0.397705257
+index,ma50 > 0,d0,prior close to first responsive mark +0 local sessions,0,3,3,0.0617197477,64,27,-0.100027277,THIN,2010-11-02 2022-08-04 2026-11-03,0.0750846863,hike day,61,24,-0.120211572,0,37,37,0.0750846863
+index,ma50 > 0,d1,prior close to first responsive mark +1 local sessions,0,3,1,-0.0805834219,64,29,-0.0844676685,THIN,2010-11-02 2022-08-04 2026-11-03,0.570106506,hike day,61,28,-0.088351915,2,35,33,0.570106506
+index,ma50 > 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,0.996058416,64,33,0.0545117177,THIN,2010-11-02 2022-08-04 2026-11-03,0.137088776,hike day,61,30,-0.0404924031,0,31,31,0.137088776
+index,ma50 <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.358505315,57,25,-0.184398988,THIN,2006-05-24 2023-03-16 2023-06-07,0.591642233,hike day,54,24,-0.183327095,2,32,30,0.591642233
+index,ma50 <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.745245728,56,27,-0.0175925455,THIN,2006-05-24 2023-03-16 2023-06-07,0.473225674,hike day,53,25,-0.0285820452,1,29,28,0.473225674
+index,ma50 <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,1.93155406,56,28,0.0456749543,THIN,2006-05-24 2023-03-16 2023-06-07,0.5,hike day,53,26,-0.0510784843,1,28,27,0.5
+index,ma200 > 0,d0,prior close to first responsive mark +0 local sessions,0,5,3,0.0322320572,71,24,-0.248169857,THIN,2006-05-24 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.216880489,hike day,66,21,-0.284901749,2,47,45,0.216880489
+index,ma200 > 0,d1,prior close to first responsive mark +1 local sessions,0,5,2,-0.0805834219,71,32,-0.0805834219,THIN,2006-05-24 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.591832362,hike day,66,30,-0.0843818846,3,39,36,0.591832362
+index,ma200 > 0,d2,prior close to first responsive mark +2 local sessions,0,5,4,1.93155406,71,38,0.0900803447,THIN,2006-05-24 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.234605765,hike day,66,34,0.0545117177,1,33,32,0.234605765
+index,ma200 <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,47,25,0.0136383516,,,,hike day,47,25,0.0136383516,0,22,22,
+index,ma200 <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,47,23,-0.0285820452,,,,hike day,47,23,-0.0285820452,0,24,24,
+index,ma200 <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,47,21,-0.0938967621,,,,hike day,47,21,-0.0938967621,0,26,26,
+index,y2w > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.0322320572,69,27,-0.201457835,THIN,2022-08-04 2023-06-07 2026-11-03,0.339524945,hike day,66,25,-0.224813846,1,42,41,0.339524945
+index,y2w > 0,d1,prior close to first responsive mark +1 local sessions,0,3,0,-0.248405126,68,28,-0.285862497,THIN,2022-08-04 2023-06-07 2026-11-03,0.203541624,hike day,65,28,-0.323319868,3,40,37,0.203541624
+index,y2w > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.492897996,68,29,-0.276525834,THIN,2022-08-04 2023-06-07 2026-11-03,0.390500967,hike day,65,27,-0.295047638,1,39,38,0.390500967
+index,y2w <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.0617197477,43,20,-0.0472957091,THIN,2006-05-24 2010-11-02 2023-03-16,0.447759317,hike day,40,18,-0.0661686914,1,23,22,0.447759317
+index,y2w <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,0.745245728,43,20,-0.0285820452,THIN,2006-05-24 2010-11-02 2023-03-16,0.100620071,hike day,40,17,-0.0967016972,0,23,23,0.100620071
+index,y2w <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,1.93155406,43,25,0.439169205,THIN,2006-05-24 2010-11-02 2023-03-16,0.196523577,hike day,40,22,0.337105425,0,18,18,0.196523577
+index,y2m > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.0322320572,70,27,-0.177535038,THIN,2010-11-02 2022-08-04 2023-06-07,0.331556851,hike day,67,25,-0.182255201,1,43,42,0.331556851
+index,y2m > 0,d1,prior close to first responsive mark +1 local sessions,0,3,1,-0.0805834219,69,28,-0.166096803,THIN,2010-11-02 2022-08-04 2023-06-07,0.6396324,hike day,66,27,-0.189257623,2,41,39,0.6396324
+index,y2m > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.492897996,69,32,-0.125280232,THIN,2010-11-02 2022-08-04 2023-06-07,0.445747301,hike day,66,30,-0.18203536,1,37,36,0.445747301
+index,y2m <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,1,0.514269455,37,17,-0.0851853622,THIN,2006-05-24 2023-03-16,0.707815924,hike day,35,16,-0.0851853622,1,20,19,0.707815924
+index,y2m <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,2,0.862660064,37,18,-0.105051479,THIN,2006-05-24 2023-03-16,0.236669102,hike day,35,16,-0.118051497,0,19,19,0.236669102
+index,y2m <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,2,2.01288579,37,20,0.411546478,THIN,2006-05-24 2023-03-16,0.292184076,hike day,35,18,0.404650997,0,17,17,0.292184076
+index,rv > 1,d0,prior close to first responsive mark +0 local sessions,0,2,1,0.514269455,54,20,-0.183327095,THIN,2006-05-24 2023-03-16,0.603566529,hike day,52,19,-0.183327095,1,34,33,0.603566529
+index,rv > 1,d1,prior close to first responsive mark +1 local sessions,0,2,2,0.862660064,54,24,-0.130752183,THIN,2006-05-24 2023-03-16,0.197530864,hike day,52,22,-0.161274845,0,30,30,0.197530864
+index,rv > 1,d2,prior close to first responsive mark +2 local sessions,0,2,2,2.01288579,54,26,-0.087744605,THIN,2006-05-24 2023-03-16,0.231824417,hike day,52,24,-0.109588497,0,28,28,0.231824417
+index,rv <= 1,d0,prior close to first responsive mark +0 local sessions,0,3,2,0.0322320572,58,26,-0.141819006,THIN,2022-08-04 2023-06-07 2026-11-03,0.422690557,hike day,55,24,-0.145422115,1,32,31,0.422690557
+index,rv <= 1,d1,prior close to first responsive mark +1 local sessions,0,3,0,-0.248405126,58,28,-0.0300555352,THIN,2022-08-04 2023-06-07 2026-11-03,0.138382057,hike day,55,28,0.0403544997,3,30,27,0.138382057
+index,rv <= 1,d2,prior close to first responsive mark +2 local sessions,0,3,2,0.492897996,58,29,0.0247939708,THIN,2022-08-04 2023-06-07 2026-11-03,0.5,hike day,55,27,-0.0404924031,1,29,28,0.5
+index,net > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,1,0,-1.53957145,,,,hike day,1,0,-1.53957145,0,1,1,
+index,net > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,1,0,-3.0924998,,,,hike day,1,0,-3.0924998,0,1,1,
+index,net > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,1,0,-5.08765354,,,,hike day,1,0,-5.08765354,0,1,1,
+index,net <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,18,6,-0.141991034,,,,hike day,18,6,-0.141991034,0,12,12,
+index,net <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,18,3,-0.671549023,,,,hike day,18,3,-0.671549023,0,15,15,
+index,net <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,18,6,-0.447954825,,,,hike day,18,6,-0.447954825,0,12,12,
+index,pctile > 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,10,3,-0.141991034,,,,hike day,10,3,-0.141991034,0,7,7,
+index,pctile > 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,10,1,-0.440367785,,,,hike day,10,1,-0.440367785,0,9,9,
+index,pctile > 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,10,2,-0.447954825,,,,hike day,10,2,-0.447954825,0,8,8,
+index,pctile <= 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,9,3,-0.605272463,,,,hike day,9,3,-0.605272463,0,6,6,
+index,pctile <= 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,9,2,-1.41665185,,,,hike day,9,2,-1.41665185,0,7,7,
+index,pctile <= 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,9,4,-0.796431711,,,,hike day,9,4,-0.796431711,0,5,5,
+index,change > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,9,3,-0.402612787,,,,hike day,9,3,-0.402612787,0,6,6,
+index,change > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,9,2,-0.454189098,,,,hike day,9,2,-0.454189098,0,7,7,
+index,change > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,9,4,-0.258004029,,,,hike day,9,4,-0.258004029,0,5,5,
+index,change <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,10,3,-0.141991034,,,,hike day,10,3,-0.141991034,0,7,7,
+index,change <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,10,1,-2.18968507,,,,hike day,10,1,-2.18968507,0,9,9,
+index,change <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,10,2,-1.92095671,,,,hike day,10,2,-1.92095671,0,8,8,
+yield,all,d0,prior close to first responsive mark +0 local sessions,0,6,3,0.211744994,122,59,0,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.625030961,hike day,116,56,0,3,58,55,0.609086706
+yield,all,d1,prior close to first responsive mark +1 local sessions,0,6,4,5.55070174,122,67,1.48984095,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.439861414,hike day,116,63,1.36597032,2,52,50,0.490058854
+yield,all,d2,prior close to first responsive mark +2 local sessions,0,6,3,1.39731046,122,69,2,THIN,2006-05-24 2010-11-02 2022-08-04 2023-03-16 2023-06-07 2026-11-03,0.526777241,hike day,116,66,2,3,52,49,0.509941146
+yield,strict,d0,prior close to first responsive mark +0 local sessions,0,5,3,3,122,59,0,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.469284316,hike day,116,56,0,2,58,55,0.546032266
+yield,strict,d1,prior close to first responsive mark +1 local sessions,0,5,3,2,122,67,1.48984095,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.591620078,hike day,116,63,1.36597032,2,52,50,0.636325454
+yield,strict,d2,prior close to first responsive mark +2 local sessions,0,5,3,3,122,69,2,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07 2026-11-03,0.621548285,hike day,116,66,2,2,52,49,0.636325454
+yield,week > 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-2.57651001,71,34,0,THIN,2022-08-04 2023-06-07 2026-11-03,0.531671281,hike day,68,33,0,2,35,33,0.489437318
+yield,week > 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,9.10140348,71,38,2.55127961,THIN,2022-08-04 2023-06-07 2026-11-03,0.552729589,hike day,68,36,2.2756398,1,31,30,0.594561218
+yield,week > 0,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.205379077,71,39,2,THIN,2022-08-04 2023-06-07 2026-11-03,0.426295923,hike day,68,38,2,2,31,29,0.405438782
+yield,week <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,3,47,23,0,THIN,2006-05-24 2010-11-02 2023-03-16,0.484044961,hike day,44,21,0,1,21,20,0.579486241
+yield,week <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,2,47,28,1.4796819,THIN,2006-05-24 2010-11-02 2023-03-16,0.64186163,hike day,44,26,1.36597032,1,18,17,0.672326941
+yield,week <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,3,47,27,2,THIN,2006-05-24 2010-11-02 2023-03-16,0.610876203,hike day,44,25,1.9,1,20,19,0.610876203
+yield,month > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,11.5,72,34,0,THIN,2010-11-02 2022-08-04 2023-06-07,0.4583762,hike day,69,32,0,1,34,33,0.5416238
+yield,month > 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,10.5,72,41,2.95306611,THIN,2010-11-02 2022-08-04 2023-06-07,0.184652028,hike day,69,38,2,0,29,29,0.213013867
+yield,month > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,11,72,37,1,THIN,2010-11-02 2022-08-04 2023-06-07,0.520827975,hike day,69,35,1,1,34,33,0.5416238
+yield,month <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,1,-3.64720633,41,20,0,THIN,2006-05-24 2023-03-16,0.737656157,hike day,39,19,0,1,20,19,0.737656157
+yield,month <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,1,-9.03072167,41,21,0.23474196,THIN,2006-05-24 2023-03-16,0.737656157,hike day,39,20,0.23474196,1,19,18,0.712076145
+yield,month <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,1,0.609724646,41,25,2,THIN,2006-05-24 2023-03-16,0.628197501,hike day,39,24,2,1,16,15,0.628197501
+yield,ma50 > 0,d0,prior close to first responsive mark +0 local sessions,0,3,3,11.5,77,38,0,THIN,2006-05-24 2010-11-02 2023-06-07,0.120192845,hike day,74,35,0,0,35,35,0.162283997
+yield,ma50 > 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,10.5,77,43,2,THIN,2006-05-24 2010-11-02 2023-06-07,0.174153895,hike day,74,40,1.5,0,32,32,0.199602219
+yield,ma50 > 0,d2,prior close to first responsive mark +2 local sessions,0,3,3,11,77,41,1,THIN,2006-05-24 2010-11-02 2023-06-07,0.150966086,hike day,74,38,1,0,35,35,0.162283997
+yield,ma50 <= 0,d0,prior close to first responsive mark +0 local sessions,0,1,0,-10.2944127,27,12,-0.2,THIN,2023-03-16,0.555555556,hike day,26,12,-0.1,1,14,13,0.518518519
+yield,ma50 <= 0,d1,prior close to first responsive mark +1 local sessions,0,1,0,-20.0614433,27,14,1,THIN,2023-03-16,0.481481481,hike day,26,14,1.12612937,1,12,11,0.444444444
+yield,ma50 <= 0,d2,prior close to first responsive mark +2 local sessions,0,1,0,-1.78055071,27,17,2.04176329,THIN,2023-03-16,0.37037037,hike day,26,17,2.47088164,1,10,9,0.37037037
+yield,ma200 > 0,d0,prior close to first responsive mark +0 local sessions,0,4,3,7.25,88,43,0,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07,0.295651129,hike day,84,40,0,1,40,39,0.383580357
+yield,ma200 > 0,d1,prior close to first responsive mark +1 local sessions,0,4,3,6.25,88,50,1.75,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07,0.421047113,hike day,84,47,1.37612937,1,35,34,0.479130954
+yield,ma200 > 0,d2,prior close to first responsive mark +2 local sessions,0,4,3,7,88,48,1.3761438,THIN,2006-05-24 2010-11-02 2023-03-16 2023-06-07,0.383580357,hike day,84,45,1,1,39,38,0.402171613
+yield,ma200 <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,4,2,-2,,,,hike day,4,2,-2,0,2,2,
+yield,ma200 <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,4,2,0.9,,,,hike day,4,2,0.9,0,2,2,
+yield,ma200 <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,4,3,2.9,,,,hike day,4,3,2.9,0,1,1,
+yield,y2w > 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-2.57651001,71,34,0,THIN,2022-08-04 2023-06-07 2026-11-03,0.531671281,hike day,68,33,0,2,35,33,0.489437318
+yield,y2w > 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,9.10140348,71,38,2.55127961,THIN,2022-08-04 2023-06-07 2026-11-03,0.552729589,hike day,68,36,2.2756398,1,31,30,0.594561218
+yield,y2w > 0,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.205379077,71,39,2,THIN,2022-08-04 2023-06-07 2026-11-03,0.426295923,hike day,68,38,2,2,31,29,0.405438782
+yield,y2w <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,3,47,23,0,THIN,2006-05-24 2010-11-02 2023-03-16,0.484044961,hike day,44,21,0,1,21,20,0.579486241
+yield,y2w <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,2,47,28,1.4796819,THIN,2006-05-24 2010-11-02 2023-03-16,0.64186163,hike day,44,26,1.36597032,1,18,17,0.672326941
+yield,y2w <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,3,47,27,2,THIN,2006-05-24 2010-11-02 2023-03-16,0.610876203,hike day,44,25,1.9,1,20,19,0.610876203
+yield,y2m > 0,d0,prior close to first responsive mark +0 local sessions,0,3,2,11.5,72,34,0,THIN,2010-11-02 2022-08-04 2023-06-07,0.4583762,hike day,69,32,0,1,34,33,0.5416238
+yield,y2m > 0,d1,prior close to first responsive mark +1 local sessions,0,3,3,10.5,72,41,2.95306611,THIN,2010-11-02 2022-08-04 2023-06-07,0.184652028,hike day,69,38,2,0,29,29,0.213013867
+yield,y2m > 0,d2,prior close to first responsive mark +2 local sessions,0,3,2,11,72,37,1,THIN,2010-11-02 2022-08-04 2023-06-07,0.520827975,hike day,69,35,1,1,34,33,0.5416238
+yield,y2m <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,1,-3.64720633,41,20,0,THIN,2006-05-24 2023-03-16,0.737656157,hike day,39,19,0,1,20,19,0.737656157
+yield,y2m <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,1,-9.03072167,41,21,0.23474196,THIN,2006-05-24 2023-03-16,0.737656157,hike day,39,20,0.23474196,1,19,18,0.712076145
+yield,y2m <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,1,0.609724646,41,25,2,THIN,2006-05-24 2023-03-16,0.628197501,hike day,39,24,2,1,16,15,0.628197501
+yield,rv > 1,d0,prior close to first responsive mark +0 local sessions,0,3,2,3,53,23,0,THIN,2006-05-24 2010-11-02 2023-03-16,0.401519375,hike day,50,21,-1,1,26,25,0.514149264
+yield,rv > 1,d1,prior close to first responsive mark +1 local sessions,0,3,2,2,53,25,0,THIN,2006-05-24 2010-11-02 2023-03-16,0.457592509,hike day,50,23,0,1,25,24,0.542407491
+yield,rv > 1,d2,prior close to first responsive mark +2 local sessions,0,3,2,3,53,25,-1,THIN,2006-05-24 2010-11-02 2023-03-16,0.457592509,hike day,50,23,-1.05,1,28,27,0.457592509
+yield,rv <= 1,d0,prior close to first responsive mark +0 local sessions,0,1,1,22,36,22,1,THIN,2023-06-07,0.611111111,hike day,35,21,1,0,13,13,0.638888889
+yield,rv <= 1,d1,prior close to first responsive mark +1 local sessions,0,1,1,15,36,25,3.24414106,THIN,2023-06-07,0.694444444,hike day,35,24,3,0,11,11,0.694444444
+yield,rv <= 1,d2,prior close to first responsive mark +2 local sessions,0,1,1,11,36,25,2.83315158,THIN,2023-06-07,0.694444444,hike day,35,24,2.66630315,0,10,10,0.722222222
+yield,net > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,6,1,-5,,,,hike day,6,1,-5,0,5,5,
+yield,net > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,6,1,-4,,,,hike day,6,1,-4,0,5,5,
+yield,net > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,6,2,-6,,,,hike day,6,2,-6,0,4,4,
+yield,net <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,13,4,-3,,,,hike day,13,4,-3,0,8,8,
+yield,net <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,13,6,0,,,,hike day,13,6,0,0,6,6,
+yield,net <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,13,5,-2,,,,hike day,13,5,-2,0,8,8,
+yield,pctile > 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,5,1,-6,,,,hike day,5,1,-6,0,4,4,
+yield,pctile > 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,5,1,-7,,,,hike day,5,1,-7,0,4,4,
+yield,pctile > 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,5,1,-9,,,,hike day,5,1,-9,0,4,4,
+yield,pctile <= 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,14,4,-3,,,,hike day,14,4,-3,0,9,9,
+yield,pctile <= 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,14,6,-0.5,,,,hike day,14,6,-0.5,0,7,7,
+yield,pctile <= 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,14,6,-2,,,,hike day,14,6,-2,0,8,8,
+yield,change > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,4,0,-2.5,,,,hike day,4,0,-2.5,0,3,3,
+yield,change > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,4,1,-1.5,,,,hike day,4,1,-1.5,0,2,2,
+yield,change > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,4,0,-4,,,,hike day,4,0,-4,0,4,4,
+yield,change <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,15,5,-4,,,,hike day,15,5,-4,0,10,10,
+yield,change <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,15,6,-5,,,,hike day,15,6,-5,0,9,9,
+yield,change <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,15,7,-5,,,,hike day,15,7,-5,0,8,8,
+FX,all,d0,prior close to first responsive mark +0 local sessions,0,12,3,-0.134239221,255,113,-0.0682283375,,,,hold,243,110,-0.0513241634,9,142,133,0.145118172
+FX,all,d1,prior close to first responsive mark +1 local sessions,0,12,3,-0.137268518,255,110,-0.0485627382,,,,hold,243,107,-0.0485627382,9,145,136,0.164705581
+FX,all,d2,prior close to first responsive mark +2 local sessions,0,12,4,-0.239677853,255,121,-0.0281346713,,,,hold,243,117,-0.0170350755,8,134,126,0.246843382
+FX,strict,d0,prior close to first responsive mark +0 local sessions,0,11,2,-0.142748382,255,113,-0.0682283375,,,,hold,243,110,-0.0513241634,9,142,133,0.0711862144
+FX,strict,d1,prior close to first responsive mark +1 local sessions,0,11,2,-0.250467402,255,110,-0.0485627382,,,,hold,243,107,-0.0485627382,9,145,136,0.0823881414
+FX,strict,d2,prior close to first responsive mark +2 local sessions,0,11,4,-0.228888305,255,121,-0.0281346713,,,,hold,243,117,-0.0170350755,7,134,126,0.334683359
+FX,week > 0,d0,prior close to first responsive mark +0 local sessions,0,2,0,-0.562514407,109,43,-0.151274004,THIN,2007-09-05 2013-10-23,0.366635805,hold,107,43,-0.151274004,2,66,64,0.366635805
+FX,week > 0,d1,prior close to first responsive mark +1 local sessions,0,2,0,-0.861530496,109,44,-0.124347087,THIN,2007-09-05 2013-10-23,0.355609797,hold,107,44,-0.0961156273,2,65,63,0.355609797
+FX,week > 0,d2,prior close to first responsive mark +2 local sessions,0,2,0,-1.05039964,109,51,-0.0747521951,THIN,2007-09-05 2013-10-23,0.28314115,hold,107,51,-0.0493259829,2,58,56,0.28314115
+FX,week <= 0,d0,prior close to first responsive mark +0 local sessions,0,10,3,-0.121049104,146,70,-0.00800394811,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19 2024-10-09,0.207659786,hold,136,67,-0.00166695419,7,76,69,0.207659786
+FX,week <= 0,d1,prior close to first responsive mark +1 local sessions,0,10,3,-0.0231549887,146,66,-0.0229477554,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19 2024-10-09,0.261703243,hold,136,63,-0.0222032597,7,80,73,0.261703243
+FX,week <= 0,d2,prior close to first responsive mark +2 local sessions,0,10,4,-0.179925773,146,70,-0.012620009,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19 2024-10-09,0.428442187,hold,136,66,-0.0064212581,6,76,70,0.428442187
+FX,month > 0,d0,prior close to first responsive mark +0 local sessions,0,6,1,-0.134239221,120,52,-0.10443562,THIN,2007-09-05 2013-10-23 2024-01-11 2024-01-31 2024-02-01 2024-03-19,0.185029376,hold,114,51,-0.0651833318,5,68,63,0.185029376
+FX,month > 0,d1,prior close to first responsive mark +1 local sessions,0,6,2,-0.363852844,120,55,-0.0432119627,THIN,2007-09-05 2013-10-23 2024-01-11 2024-01-31 2024-02-01 2024-03-19,0.424746719,hold,114,53,-0.0334098611,4,65,61,0.424746719
+FX,month > 0,d2,prior close to first responsive mark +2 local sessions,0,6,2,-0.365724259,120,53,-0.113630058,THIN,2007-09-05 2013-10-23 2024-01-11 2024-01-31 2024-02-01 2024-03-19,0.458430336,hold,114,51,-0.101865689,4,67,63,0.458430336
+FX,month <= 0,d0,prior close to first responsive mark +0 local sessions,0,6,2,-0.168677998,129,60,-0.03287494,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-24 2024-10-09,0.411215592,hold,123,58,-0.03287494,4,69,65,0.411215592
+FX,month <= 0,d1,prior close to first responsive mark +1 local sessions,0,6,1,-0.0231549887,129,54,-0.0471987204,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-24 2024-10-09,0.205466466,hold,123,53,-0.0485627382,5,75,70,0.205466466
+FX,month <= 0,d2,prior close to first responsive mark +2 local sessions,0,6,2,-0.190715322,129,67,0.01120586,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-24 2024-10-09,0.30815232,hold,123,65,0.013059252,4,62,58,0.30815232
+FX,ma50 > 0,d0,prior close to first responsive mark +0 local sessions,0,4,1,-0.129558265,119,53,-0.100887813,THIN,2007-09-05 2013-10-23 2024-01-24 2024-02-01,0.398555454,hold,115,52,-0.0513241634,3,66,63,0.398555454
+FX,ma50 > 0,d1,prior close to first responsive mark +1 local sessions,0,4,1,-0.205728108,119,54,-0.0427658064,THIN,2007-09-05 2013-10-23 2024-01-24 2024-02-01,0.384820805,hold,115,53,-0.0427658064,3,65,62,0.384820805
+FX,ma50 > 0,d2,prior close to first responsive mark +2 local sessions,0,4,1,-0.763816577,119,53,-0.122146262,THIN,2007-09-05 2013-10-23 2024-01-24 2024-02-01,0.398555454,hold,115,52,-0.105113855,3,66,63,0.398555454
+FX,ma50 <= 0,d0,prior close to first responsive mark +0 local sessions,0,5,2,-0.0031562194,125,59,-0.0208213059,THIN,2011-09-07 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.552390343,hold,120,57,-0.0268481229,3,66,63,0.552390343
+FX,ma50 <= 0,d1,prior close to first responsive mark +1 local sessions,0,5,2,-0.0128623149,125,55,-0.0591377458,THIN,2011-09-07 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.611424666,hold,120,53,-0.0632389066,3,70,67,0.611424666
+FX,ma50 <= 0,d2,prior close to first responsive mark +2 local sessions,0,5,1,-0.228888305,125,64,0.00986510191,THIN,2011-09-07 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.172859897,hold,120,63,0.012132556,4,61,57,0.172859897
+FX,ma200 > 0,d0,prior close to first responsive mark +0 local sessions,0,4,0,-0.321845574,127,57,-0.100887813,THIN,2007-09-05 2019-01-30 2024-02-01 2024-03-19,0.0922948092,hold,123,57,-0.0513241634,4,70,66,0.0922948092
+FX,ma200 > 0,d1,prior close to first responsive mark +1 local sessions,0,4,1,-0.319841637,127,56,-0.0432593699,THIN,2007-09-05 2019-01-30 2024-02-01 2024-03-19,0.405865539,hold,123,55,-0.0431645555,3,71,68,0.405865539
+FX,ma200 > 0,d2,prior close to first responsive mark +2 local sessions,0,4,1,-0.376513807,127,59,-0.0923455777,THIN,2007-09-05 2019-01-30 2024-02-01 2024-03-19,0.367439159,hold,123,58,-0.0747521951,3,68,65,0.367439159
+FX,ma200 <= 0,d0,prior close to first responsive mark +0 local sessions,0,5,3,0.051932636,98,49,0.00164106969,THIN,2011-09-07 2013-10-23 2024-01-11 2024-01-24 2024-10-09,0.5,hold,93,46,-0.000165504082,2,49,47,0.5
+FX,ma200 <= 0,d1,prior close to first responsive mark +1 local sessions,0,5,2,-0.0128623149,98,47,-0.00566001371,THIN,2011-09-07 2013-10-23 2024-01-11 2024-01-24 2024-10-09,0.538222828,hold,93,45,-0.00280222047,3,51,48,0.538222828
+FX,ma200 <= 0,d2,prior close to first responsive mark +2 local sessions,0,5,1,-0.228888305,98,50,0.010535481,THIN,2011-09-07 2013-10-23 2024-01-11 2024-01-24 2024-10-09,0.175005152,hold,93,49,0.0677851212,4,48,44,0.175005152
+FX,y2w > 0,d0,prior close to first responsive mark +0 local sessions,0,6,1,-0.134239221,111,46,-0.153592672,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.211535514,hold,105,45,-0.16199604,5,65,60,0.211535514
+FX,y2w > 0,d1,prior close to first responsive mark +1 local sessions,0,6,0,-0.181279724,111,51,-0.0240696334,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.0249442028,hold,105,51,-0.0236551668,6,60,54,0.0249442028
+FX,y2w > 0,d2,prior close to first responsive mark +2 local sessions,0,6,4,0.213747427,111,60,0.129802867,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.422492436,hold,105,56,0.0991684541,2,51,49,0.422492436
+FX,y2w <= 0,d0,prior close to first responsive mark +0 local sessions,0,6,2,-0.225283963,133,63,-0.0220913108,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.394295943,hold,127,61,-0.0208213059,4,70,66,0.394295943
+FX,y2w <= 0,d1,prior close to first responsive mark +1 local sessions,0,6,3,0.0315852541,133,55,-0.125055171,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.483726017,hold,127,52,-0.125055171,3,78,75,0.483726017
+FX,y2w <= 0,d2,prior close to first responsive mark +2 local sessions,0,6,0,-0.455817262,133,56,-0.233105899,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.0376560277,hold,127,56,-0.132401618,6,77,71,0.0376560277
+FX,y2m > 0,d0,prior close to first responsive mark +0 local sessions,0,4,1,-0.121049104,104,47,-0.10443562,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.387844194,hold,100,46,-0.0840828717,3,57,54,0.387844194
+FX,y2m > 0,d1,prior close to first responsive mark +1 local sessions,0,4,1,-0.18036508,104,50,-0.0229477554,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.341886253,hold,100,49,-0.0222032597,3,54,51,0.341886253
+FX,y2m > 0,d2,prior close to first responsive mark +2 local sessions,0,4,2,-0.0334100287,104,51,-0.00644154609,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.672940043,hold,100,49,-0.00644154609,2,53,51,0.672940043
+FX,y2m <= 0,d0,prior close to first responsive mark +0 local sessions,0,8,2,-0.275924766,125,52,-0.137599801,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.282863775,hold,117,50,-0.127049701,6,73,67,0.282863775
+FX,y2m <= 0,d1,prior close to first responsive mark +1 local sessions,0,8,2,-0.137268518,125,50,-0.0703871292,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.31539456,hold,117,48,-0.0703871292,6,75,69,0.31539456
+FX,y2m <= 0,d2,prior close to first responsive mark +2 local sessions,0,8,2,-0.239677853,125,57,-0.0986175232,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.210000728,hold,117,55,-0.0402333535,6,68,62,0.210000728
+FX,rv > 1,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.142748382,85,38,-0.0672779306,THIN,2007-09-05 2019-01-30 2024-01-11,0.579115001,hold,82,37,-0.0446846207,2,47,45,0.579115001
+FX,rv > 1,d1,prior close to first responsive mark +1 local sessions,0,3,1,-0.250467402,85,38,-0.0431645555,THIN,2007-09-05 2019-01-30 2024-01-11,0.579115001,hold,82,37,-0.0429651809,2,47,45,0.579115001
+FX,rv > 1,d2,prior close to first responsive mark +2 local sessions,0,3,0,-0.250467402,85,43,0.00378988858,THIN,2007-09-05 2019-01-30 2024-01-11,0.120639935,hold,82,43,0.00978628016,3,42,39,0.120639935
+FX,rv <= 1,d0,prior close to first responsive mark +0 local sessions,0,6,2,-0.059762184,135,66,-0.0043332757,THIN,2011-09-07 2013-10-23 2024-01-24 2024-02-01 2024-03-19 2024-10-09,0.364807843,hold,129,64,-0.0043332757,4,69,65,0.364807843
+FX,rv <= 1,d1,prior close to first responsive mark +1 local sessions,0,6,2,-0.0175513294,135,63,-0.022240344,THIN,2011-09-07 2013-10-23 2024-01-24 2024-02-01 2024-03-19 2024-10-09,0.40813915,hold,129,61,-0.0236551668,4,72,68,0.40813915
+FX,rv <= 1,d2,prior close to first responsive mark +2 local sessions,0,6,2,-0.376414419,135,63,-0.0391299837,THIN,2011-09-07 2013-10-23 2024-01-24 2024-02-01 2024-03-19 2024-10-09,0.40813915,hold,129,61,-0.0281346713,4,72,68,0.40813915
+FX,net > 0,d0,prior close to first responsive mark +0 local sessions,0,2,1,0.0733682431,79,35,-0.0790425002,THIN,2011-09-07 2024-02-01,0.689793302,hold,77,34,-0.0790425002,1,44,43,0.689793302
+FX,net > 0,d1,prior close to first responsive mark +1 local sessions,0,2,2,0.577327085,79,33,-0.124347087,THIN,2011-09-07 2024-02-01,0.174491267,hold,77,31,-0.170599951,0,46,46,0.174491267
+FX,net > 0,d2,prior close to first responsive mark +2 local sessions,0,2,0,-0.823469269,79,39,-0.0402333535,THIN,2011-09-07 2024-02-01,0.256369172,hold,77,39,0.00836670028,2,40,38,0.256369172
+FX,net <= 0,d0,prior close to first responsive mark +0 local sessions,0,4,1,-0.229964918,71,28,-0.137599801,THIN,2019-04-24 2024-01-24 2024-01-31 2024-03-19,0.484957489,hold,67,27,-0.137599801,3,43,40,0.484957489
+FX,net <= 0,d1,prior close to first responsive mark +1 local sessions,0,4,0,-0.443440847,71,30,-0.125055171,THIN,2019-04-24 2024-01-24 2024-01-31 2024-03-19,0.111199295,hold,67,30,-0.0673400673,4,41,37,0.111199295
+FX,net <= 0,d2,prior close to first responsive mark +2 local sessions,0,4,3,0.325678861,71,36,0.0713584872,THIN,2019-04-24 2024-01-24 2024-01-31 2024-03-19,0.323137064,hold,67,33,-0.00248830252,1,35,34,0.323137064
+FX,pctile > 50,d0,prior close to first responsive mark +0 local sessions,0,1,0,-0.116368149,64,31,-0.0119948551,THIN,2024-02-01,0.515625,hold,63,31,-0.0031684043,1,33,32,0.515625
+FX,pctile > 50,d1,prior close to first responsive mark +1 local sessions,0,1,1,0.627056767,64,29,-0.0192545515,THIN,2024-02-01,0.453125,hold,63,28,-0.0249070977,0,35,35,0.453125
+FX,pctile > 50,d2,prior close to first responsive mark +2 local sessions,0,1,0,-1.02507294,64,34,0.0261165147,THIN,2024-02-01,0.46875,hold,63,34,0.0410271694,1,30,29,0.46875
+FX,pctile <= 50,d0,prior close to first responsive mark +0 local sessions,0,5,2,-0.125730059,68,27,-0.171964098,THIN,2011-09-07 2019-04-24 2024-01-24 2024-01-31 2024-03-19,0.657939024,hold,63,25,-0.190335525,3,41,38,0.657939024
+FX,pctile <= 50,d1,prior close to first responsive mark +1 local sessions,0,5,1,-0.338489815,68,28,-0.143591074,THIN,2011-09-07 2019-04-24 2024-01-24 2024-01-31 2024-03-19,0.316933325,hold,63,27,-0.135882753,4,40,36,0.316933325
+FX,pctile <= 50,d2,prior close to first responsive mark +2 local sessions,0,5,3,0.22294887,68,34,0.0344350923,THIN,2011-09-07 2019-04-24 2024-01-24 2024-01-31 2024-03-19,0.5,hold,63,31,-0.00248830252,2,34,32,0.5
+FX,change > 0,d0,prior close to first responsive mark +0 local sessions,0,4,2,-0.0322177563,74,29,-0.132324751,THIN,2011-09-07 2019-04-24 2024-01-24 2024-02-01,0.510743574,hold,70,27,-0.163967663,2,45,43,0.510743574
+FX,change > 0,d1,prior close to first responsive mark +1 local sessions,0,4,2,0.252678529,74,31,-0.139821393,THIN,2011-09-07 2019-04-24 2024-01-24 2024-02-01,0.557212901,hold,70,29,-0.168743282,2,43,41,0.557212901
+FX,change > 0,d2,prior close to first responsive mark +2 local sessions,0,4,1,-0.455817262,74,33,-0.147916283,THIN,2011-09-07 2019-04-24 2024-01-24 2024-02-01,0.397622356,hold,70,32,-0.118757737,3,41,38,0.397622356
+FX,change <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,0,-0.440784541,76,34,-0.059301047,THIN,2024-01-31 2024-03-19,0.305401662,hold,74,34,-0.0420995517,2,42,40,0.305401662
+FX,change <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,0,-0.539231355,76,32,-0.0858700506,THIN,2024-01-31 2024-03-19,0.335180055,hold,74,32,-0.0688635983,2,44,42,0.335180055
+FX,change <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,2,0.465653476,76,42,0.0630895852,THIN,2024-01-31 2024-03-19,0.305401662,hold,74,40,0.0489158149,0,34,34,0.305401662
+index,all,d0,prior close to first responsive mark +0 local sessions,0,12,4,-0.0545495607,246,118,-0.0398415467,,,,hold,234,114,-0.0323858359,8,128,120,0.2355157
+index,all,d1,prior close to first responsive mark +1 local sessions,0,12,7,0.277496634,246,122,-0.00798953556,,,,hold,234,115,-0.0106473816,5,124,119,0.376248776
+index,all,d2,prior close to first responsive mark +2 local sessions,0,12,6,0.117850585,246,120,-0.0123606904,,,,hold,234,114,-0.0123606904,6,126,120,0.579411106
+index,strict,d0,prior close to first responsive mark +0 local sessions,0,11,3,-0.0672688593,246,118,-0.0398415467,,,,hold,234,114,-0.0323858359,8,128,120,0.141651401
+index,strict,d1,prior close to first responsive mark +1 local sessions,0,11,6,0.260559167,246,122,-0.00798953556,,,,hold,234,115,-0.0106473816,5,124,119,0.48899702
+index,strict,d2,prior close to first responsive mark +2 local sessions,0,11,6,0.431199897,246,120,-0.0123606904,,,,hold,234,114,-0.0123606904,5,126,120,0.467020132
+index,week > 0,d0,prior close to first responsive mark +0 local sessions,0,9,3,-0.041830262,146,79,0.101381816,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.179945941,hold,137,76,0.105672477,6,67,61,0.179945941
+index,week > 0,d1,prior close to first responsive mark +1 local sessions,0,9,6,0.318049271,146,77,0.0251668592,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.310678884,hold,137,71,0.0120252697,3,69,66,0.310678884
+index,week > 0,d2,prior close to first responsive mark +2 local sessions,0,9,5,0.431199897,146,76,0.0935557045,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.550453513,hold,137,71,0.0872154924,4,70,66,0.550453513
+index,week <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.0672688593,98,38,-0.135693451,THIN,2024-01-11 2024-03-19 2024-10-09,0.665539019,hold,95,37,-0.184071287,2,60,58,0.665539019
+index,week <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,1,-0.0587737716,98,45,-0.0732752116,THIN,2024-01-11 2024-03-19 2024-10-09,0.561088492,hold,95,44,-0.0829144551,2,53,51,0.561088492
+index,week <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.195498727,98,43,-0.2143447,THIN,2024-01-11 2024-03-19 2024-10-09,0.591377742,hold,95,42,-0.231124807,2,55,53,0.591377742
+index,month > 0,d0,prior close to first responsive mark +0 local sessions,0,9,3,-0.041830262,147,76,0.0302007005,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.221586805,hold,138,73,0.0381596511,6,71,65,0.221586805
+index,month > 0,d1,prior close to first responsive mark +1 local sessions,0,9,5,0.260559167,147,76,0.0120252697,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.541788185,hold,138,71,0.0115173027,4,71,67,0.541788185
+index,month > 0,d2,prior close to first responsive mark +2 local sessions,0,9,5,0.431199897,147,75,0.0643756674,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.525097667,hold,138,70,0.044746951,4,72,68,0.525097667
+index,month <= 0,d0,prior close to first responsive mark +0 local sessions,0,3,1,-0.110081805,90,36,-0.149540486,THIN,2007-03-21 2007-09-05 2024-02-01,0.648,hold,87,35,-0.152433143,2,54,52,0.648
+index,month <= 0,d1,prior close to first responsive mark +1 local sessions,0,3,2,0.294434101,90,40,-0.198191225,THIN,2007-03-21 2007-09-05 2024-02-01,0.417009602,hold,87,38,-0.269828401,1,50,49,0.417009602
+index,month <= 0,d2,prior close to first responsive mark +2 local sessions,0,3,1,-0.231963346,90,38,-0.317603188,THIN,2007-03-21 2007-09-05 2024-02-01,0.615725652,hold,87,37,-0.340908414,2,52,50,0.615725652
+index,ma50 > 0,d0,prior close to first responsive mark +0 local sessions,0,8,2,-0.0545495607,148,71,-0.031571134,THIN,2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.172766123,hold,140,69,-0.0146334449,6,77,71,0.172766123
+index,ma50 > 0,d1,prior close to first responsive mark +1 local sessions,0,8,4,0.0313352181,148,76,0.0297028052,THIN,2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.60678049,hold,140,72,0.0297028052,4,72,68,0.60678049
+index,ma50 > 0,d2,prior close to first responsive mark +2 local sessions,0,8,5,0.557121287,148,72,-0.00696054534,THIN,2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.334141056,hold,140,67,-0.0123606904,3,76,73,0.334141056
+index,ma50 <= 0,d0,prior close to first responsive mark +0 local sessions,0,4,2,0.74483424,79,38,-0.050119736,THIN,2007-03-21 2007-09-05 2011-09-07 2024-10-09,0.658492289,hold,75,36,-0.050119736,2,41,39,0.658492289
+index,ma50 <= 0,d1,prior close to first responsive mark +1 local sessions,0,4,3,0.808238738,79,35,-0.128529856,THIN,2007-03-21 2007-09-05 2011-09-07 2024-10-09,0.232262033,hold,75,32,-0.19849372,1,44,43,0.232262033
+index,ma50 <= 0,d2,prior close to first responsive mark +2 local sessions,0,4,1,-0.475788209,79,35,-0.15284342,THIN,2007-03-21 2007-09-05 2011-09-07 2024-10-09,0.402408817,hold,75,34,-0.115502519,3,44,41,0.402408817
+index,ma200 > 0,d0,prior close to first responsive mark +0 local sessions,0,10,2,-0.0886753323,154,82,0.0452042345,THIN,2007-03-21 2007-09-05 2013-10-23 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19 2024-10-09,0.0353091145,hold,144,80,0.0910059312,8,72,64,0.0353091145
+index,ma200 > 0,d1,prior close to first responsive mark +1 local sessions,0,10,5,0.100892698,154,80,0.0297028052,THIN,2007-03-21 2007-09-05 2013-10-23 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19 2024-10-09,0.574272359,hold,144,75,0.0297028052,5,74,69,0.574272359
+index,ma200 > 0,d2,prior close to first responsive mark +2 local sessions,0,10,5,0.117850585,154,73,-0.02489693,THIN,2007-03-21 2007-09-05 2013-10-23 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19 2024-10-09,0.557704522,hold,144,68,-0.02489693,5,81,76,0.557704522
+index,ma200 <= 0,d0,prior close to first responsive mark +0 local sessions,0,2,2,1.58466682,52,21,-0.241871193,THIN,2011-09-07 2019-01-30,0.163091716,hold,50,19,-0.293414475,0,31,31,0.163091716
+index,ma200 <= 0,d1,prior close to first responsive mark +1 local sessions,0,2,2,1.87503869,52,22,-0.326607742,THIN,2011-09-07 2019-01-30,0.178994083,hold,50,20,-0.410411051,0,30,30,0.178994083
+index,ma200 <= 0,d2,prior close to first responsive mark +2 local sessions,0,2,1,0.736812808,52,25,-0.0697982085,THIN,2011-09-07 2019-01-30,0.730399408,hold,50,24,-0.0697982085,1,27,26,0.730399408
+index,y2w > 0,d0,prior close to first responsive mark +0 local sessions,0,6,2,-0.0832846674,104,48,-0.0650987245,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.4183387,hold,98,46,-0.0650987245,4,56,52,0.4183387
+index,y2w > 0,d1,prior close to first responsive mark +1 local sessions,0,6,4,0.277496634,104,53,0.00833303479,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.361947692,hold,98,49,-0.0017703784,2,51,49,0.361947692
+index,y2w > 0,d2,prior close to first responsive mark +2 local sessions,0,6,4,0.557121287,104,53,0.082135792,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.361947692,hold,98,49,0.0307343836,2,51,49,0.361947692
+index,y2w <= 0,d0,prior close to first responsive mark +0 local sessions,0,6,2,-0.0517494984,131,65,-0.0250422101,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.350933524,hold,125,63,0.029836349,4,66,62,0.350933524
+index,y2w <= 0,d1,prior close to first responsive mark +1 local sessions,0,6,3,0.190531852,131,64,-0.0131132065,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.634542335,hold,125,61,-0.0131132065,3,67,64,0.634542335
+index,y2w <= 0,d2,prior close to first responsive mark +2 local sessions,0,6,2,-0.283655343,131,61,-0.039835421,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.410158088,hold,125,59,-0.0325374762,4,70,66,0.410158088
+index,y2m > 0,d0,prior close to first responsive mark +0 local sessions,0,4,0,-0.303701288,95,42,-0.104035153,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.096874407,hold,91,42,-0.0962020965,4,53,49,0.096874407
+index,y2m > 0,d1,prior close to first responsive mark +1 local sessions,0,4,1,-0.289608193,95,47,-0.00779751439,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.320435994,hold,91,46,0.00464079993,3,48,45,0.320435994
+index,y2m > 0,d2,prior close to first responsive mark +2 local sessions,0,4,2,0.0996182755,95,47,-0.00290690023,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.679564006,hold,91,45,-0.00290690023,2,48,46,0.679564006
+index,y2m <= 0,d0,prior close to first responsive mark +0 local sessions,0,8,4,0.160370505,125,64,0.0302007005,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.610169137,hold,117,60,0.0302007005,4,61,57,0.610169137
+index,y2m <= 0,d1,prior close to first responsive mark +1 local sessions,0,8,6,0.436693268,125,62,-0.0131132065,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.139344135,hold,117,56,-0.0286167989,2,63,61,0.139344135
+index,y2m <= 0,d2,prior close to first responsive mark +2 local sessions,0,8,4,0.473278881,125,59,-0.0325374762,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.573953519,hold,117,55,-0.0325374762,4,66,62,0.573953519
+index,rv > 1,d0,prior close to first responsive mark +0 local sessions,0,6,3,0.743828616,95,44,-0.0605811125,THIN,2007-03-21 2007-09-05 2011-09-07 2019-01-30 2024-01-11 2024-10-09,0.584889461,hold,89,41,-0.0605811125,3,51,48,0.584889461
+index,rv > 1,d1,prior close to first responsive mark +1 local sessions,0,6,4,0.808238738,95,45,-0.0418135496,THIN,2007-03-21 2007-09-05 2011-09-07 2019-01-30 2024-01-11 2024-10-09,0.295793823,hold,89,41,-0.0690299265,2,50,48,0.295793823
+index,rv > 1,d2,prior close to first responsive mark +2 local sessions,0,6,2,-0.412267777,95,42,-0.115502519,THIN,2007-03-21 2007-09-05 2011-09-07 2019-01-30 2024-01-11 2024-10-09,0.457537019,hold,89,40,-0.0553786515,4,53,49,0.457537019
+index,rv <= 1,d0,prior close to first responsive mark +0 local sessions,0,6,1,-0.0759560337,105,57,0.0819425526,THIN,2013-10-23 2019-04-24 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.0741540712,hold,99,56,0.109406736,5,48,43,0.0741540712
+index,rv <= 1,d1,prior close to first responsive mark +1 local sessions,0,6,3,0.0313352181,105,55,0.0298061262,THIN,2013-10-23 2019-04-24 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.610614068,hold,99,52,0.0298061262,3,50,47,0.610614068
+index,rv <= 1,d2,prior close to first responsive mark +2 local sessions,0,6,4,0.557121287,105,54,0.0643756674,THIN,2013-10-23 2019-04-24 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.370903481,hold,99,50,0.0251182347,2,51,49,0.370903481
+index,net > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,2,0,-0.485738998,,,,hold,2,0,-0.485738998,0,2,2,
+index,net > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,2,0,-1.05640743,,,,hold,2,0,-1.05640743,0,2,2,
+index,net > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,2,1,-1.39546149,,,,hold,2,1,-1.39546149,0,1,1,
+index,net <= 0,d0,prior close to first responsive mark +0 local sessions,0,1,0,-1.61057446,27,16,0.0488985373,THIN,2024-01-31,0.407407407,hold,26,16,0.0561666594,1,11,10,0.407407407
+index,net <= 0,d1,prior close to first responsive mark +1 local sessions,0,1,0,-0.381327655,27,16,0.128651089,THIN,2024-01-31,0.407407407,hold,26,16,0.153444466,1,11,10,0.407407407
+index,net <= 0,d2,prior close to first responsive mark +2 local sessions,0,1,1,0.683042678,27,16,0.488497397,THIN,2024-01-31,0.592592593,hold,26,15,0.414042512,0,11,11,0.592592593
+index,pctile > 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,15,8,0.0282663948,,,,hold,15,8,0.0282663948,0,7,7,
+index,pctile > 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,15,7,-0.0159419785,,,,hold,15,7,-0.0159419785,0,8,8,
+index,pctile > 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,15,8,0.203771294,,,,hold,15,8,0.203771294,0,7,7,
+index,pctile <= 50,d0,prior close to first responsive mark +0 local sessions,0,1,0,-1.61057446,14,8,0.179395399,THIN,2024-01-31,0.428571429,hold,13,8,0.276848245,1,6,5,0.428571429
+index,pctile <= 50,d1,prior close to first responsive mark +1 local sessions,0,1,0,-0.381327655,14,9,0.377263339,THIN,2024-01-31,0.357142857,hold,13,9,0.566163808,1,5,4,0.357142857
+index,pctile <= 50,d2,prior close to first responsive mark +2 local sessions,0,1,1,0.683042678,14,9,0.987914465,THIN,2024-01-31,0.642857143,hold,13,8,1.04701256,0,5,5,0.642857143
+index,change > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,16,8,-0.0370994018,,,,hold,16,8,-0.0370994018,0,8,8,
+index,change > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,16,8,0.0123161004,,,,hold,16,8,0.0123161004,0,8,8,
+index,change > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,16,8,0.0986576002,,,,hold,16,8,0.0986576002,0,8,8,
+index,change <= 0,d0,prior close to first responsive mark +0 local sessions,0,1,0,-1.61057446,13,8,0.0634347816,THIN,2024-01-31,0.384615385,hold,12,8,0.0726886671,1,5,4,0.384615385
+index,change <= 0,d1,prior close to first responsive mark +1 local sessions,0,1,0,-0.381327655,13,8,0.566163808,THIN,2024-01-31,0.384615385,hold,12,8,0.826495245,1,5,4,0.384615385
+index,change <= 0,d2,prior close to first responsive mark +2 local sessions,0,1,1,0.683042678,13,9,1.04701256,THIN,2024-01-31,0.692307692,hold,12,8,1.06102009,0,4,4,0.692307692
+yield,all,d0,prior close to first responsive mark +0 local sessions,0,12,1,-5.57785,249,83,-1.26410419,,,,hold,237,82,-1,11,149,138,0.0190839705
+yield,all,d1,prior close to first responsive mark +1 local sessions,0,11,2,-6.5,246,97,-1.7723948,,,,hold,235,95,-1.20271536,9,143,134,0.0959281238
+yield,all,d2,prior close to first responsive mark +2 local sessions,0,11,1,-2,245,109,-1,,,,hold,234,108,-1,7,129,122,0.337252924
+yield,strict,d0,prior close to first responsive mark +0 local sessions,0,11,0,-5.9,249,83,-1.26410419,,,,hold,237,82,-1,11,149,138,0.00352254163
+yield,strict,d1,prior close to first responsive mark +1 local sessions,0,10,1,-6.85,246,97,-1.7723948,THIN,2007-03-21 2007-09-05 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.0499063067,hold,235,95,-1.20271536,9,143,134,0.0361385962
+yield,strict,d2,prior close to first responsive mark +2 local sessions,0,10,1,-1.95,245,109,-1,THIN,2007-03-21 2007-09-05 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-02-01 2024-03-19,0.0250426222,hold,234,108,-1,6,129,122,0.443721287
+yield,week > 0,d0,prior close to first responsive mark +0 local sessions,0,6,0,-7.45,110,29,-3,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.15942411,hold,104,29,-2.1982435,6,73,67,0.0854242255
+yield,week > 0,d1,prior close to first responsive mark +1 local sessions,0,5,0,-7.2,108,43,-1.76552734,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19,0.0789674303,hold,103,43,-1,5,64,59,0.0730770643
+yield,week > 0,d2,prior close to first responsive mark +2 local sessions,0,5,0,0,108,47,-1,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19,0.0574818051,hold,103,47,-1,2,57,55,0.448023735
+yield,week <= 0,d0,prior close to first responsive mark +0 local sessions,0,6,1,-4.1,135,54,-0.7,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.23328,hold,129,53,-0.4,5,72,67,0.143837586
+yield,week <= 0,d1,prior close to first responsive mark +1 local sessions,0,6,2,-4.25,134,52,-1.7723948,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.569067088,hold,128,50,-1.46957639,4,77,73,0.491822515
+yield,week <= 0,d2,prior close to first responsive mark +2 local sessions,0,6,1,-5.9,133,60,-1,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.162178153,hold,127,59,-0.9,5,70,65,0.136037414
+yield,month > 0,d0,prior close to first responsive mark +0 local sessions,0,4,0,-5,105,31,-1.26410419,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.246700303,hold,101,31,-1.15189687,4,64,60,0.138026571
+yield,month > 0,d1,prior close to first responsive mark +1 local sessions,0,4,1,-3.5,104,42,-1,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.468564678,hold,100,41,-1,3,59,56,0.419585604
+yield,month > 0,d2,prior close to first responsive mark +2 local sessions,0,4,1,0,104,50,-0.3925838,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.341886253,hold,100,49,-0.8925838,1,52,51,0.3125
+yield,month <= 0,d0,prior close to first responsive mark +0 local sessions,0,8,1,-5.57785,125,44,-1.53642042,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.166189249,hold,117,43,-1,7,74,67,0.0982627631
+yield,month <= 0,d1,prior close to first responsive mark +1 local sessions,0,7,1,-7.2,123,45,-2,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19,0.207789877,hold,116,44,-2,6,75,69,0.171740856
+yield,month <= 0,d2,prior close to first responsive mark +2 local sessions,0,7,0,-7.8,123,50,-1.63850369,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19,0.0259372687,hold,116,50,-1,6,68,62,0.105151603
+yield,ma50 > 0,d0,prior close to first responsive mark +0 local sessions,0,1,0,-5.9,102,32,-1.35178981,THIN,2024-03-19,0.68627451,hold,101,32,-1.26410419,1,60,59,0.588235294
+yield,ma50 > 0,d1,prior close to first responsive mark +1 local sessions,0,1,0,-7.2,101,40,-1,THIN,2024-03-19,0.603960396,hold,100,40,-1,1,58,57,0.574257426
+yield,ma50 > 0,d2,prior close to first responsive mark +2 local sessions,0,1,0,-1.9,101,47,-1.09293054,THIN,2024-03-19,0.534653465,hold,100,47,-1.04646527,1,54,53,0.534653465
+yield,ma50 <= 0,d0,prior close to first responsive mark +0 local sessions,0,10,1,-5.62785,109,38,-1,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31 2024-10-09,0.0873447288,hold,99,37,-0.879266996,9,64,55,0.0391127098
+yield,ma50 <= 0,d1,prior close to first responsive mark +1 local sessions,0,9,1,-6.5,107,37,-2,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31,0.126367492,hold,98,36,-2,8,67,59,0.0943131603
+yield,ma50 <= 0,d2,prior close to first responsive mark +2 local sessions,0,9,0,-4,107,43,-1,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31,0.0097986392,hold,98,43,-0.8425838,6,57,51,0.32230688
+yield,ma200 > 0,d0,prior close to first responsive mark +0 local sessions,0,2,0,-9.5,97,32,-1.43947542,THIN,2007-09-05 2013-10-23,0.449038155,hold,95,32,-1.26410419,2,58,56,0.357530024
+yield,ma200 > 0,d1,prior close to first responsive mark +1 local sessions,0,2,0,-8.5,97,33,-2,THIN,2007-09-05 2013-10-23,0.435327878,hold,95,33,-2,2,63,61,0.421830163
+yield,ma200 > 0,d2,prior close to first responsive mark +2 local sessions,0,2,0,-14.5,97,41,-2,THIN,2007-09-05 2013-10-23,0.333297906,hold,95,41,-1.85786289,2,55,53,0.321500691
+yield,ma200 <= 0,d0,prior close to first responsive mark +0 local sessions,0,7,1,-4.2,93,32,-1,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31,0.244030006,hold,86,31,-0.730699625,6,51,45,0.100892646
+yield,ma200 <= 0,d1,prior close to first responsive mark +1 local sessions,0,7,1,-5,93,37,-1,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31,0.161457445,hold,86,36,-0.85835724,6,51,45,0.100892646
+yield,ma200 <= 0,d2,prior close to first responsive mark +2 local sessions,0,7,0,-2,93,43,0,THIN,2007-03-21 2011-09-07 2019-01-30 2019-04-24 2024-01-11 2024-01-24 2024-01-31,0.0129840264,hold,86,43,0.15,4,44,40,0.441365915
+yield,y2w > 0,d0,prior close to first responsive mark +0 local sessions,0,6,0,-7.45,110,29,-3,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19 2024-10-09,0.15942411,hold,104,29,-2.1982435,6,73,67,0.0854242255
+yield,y2w > 0,d1,prior close to first responsive mark +1 local sessions,0,5,0,-7.2,108,43,-1.76552734,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19,0.0789674303,hold,103,43,-1,5,64,59,0.0730770643
+yield,y2w > 0,d2,prior close to first responsive mark +2 local sessions,0,5,0,0,108,47,-1,THIN,2007-03-21 2007-09-05 2024-01-24 2024-01-31 2024-03-19,0.0574818051,hold,103,47,-1,2,57,55,0.448023735
+yield,y2w <= 0,d0,prior close to first responsive mark +0 local sessions,0,6,1,-4.1,135,54,-0.7,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.23328,hold,129,53,-0.4,5,72,67,0.143837586
+yield,y2w <= 0,d1,prior close to first responsive mark +1 local sessions,0,6,2,-4.25,134,52,-1.7723948,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.569067088,hold,128,50,-1.46957639,4,77,73,0.491822515
+yield,y2w <= 0,d2,prior close to first responsive mark +2 local sessions,0,6,1,-5.9,133,60,-1,THIN,2011-09-07 2013-10-23 2019-01-30 2019-04-24 2024-01-11 2024-02-01,0.162178153,hold,127,59,-0.9,5,70,65,0.136037414
+yield,y2m > 0,d0,prior close to first responsive mark +0 local sessions,0,4,0,-5,105,31,-1.26410419,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.246700303,hold,101,31,-1.15189687,4,64,60,0.138026571
+yield,y2m > 0,d1,prior close to first responsive mark +1 local sessions,0,4,1,-3.5,104,42,-1,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.468564678,hold,100,41,-1,3,59,56,0.419585604
+yield,y2m > 0,d2,prior close to first responsive mark +2 local sessions,0,4,1,0,104,50,-0.3925838,THIN,2019-04-24 2024-01-24 2024-01-31 2024-02-01,0.341886253,hold,100,49,-0.8925838,1,52,51,0.3125
+yield,y2m <= 0,d0,prior close to first responsive mark +0 local sessions,0,8,1,-5.57785,125,44,-1.53642042,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19 2024-10-09,0.166189249,hold,117,43,-1,7,74,67,0.0982627631
+yield,y2m <= 0,d1,prior close to first responsive mark +1 local sessions,0,7,1,-7.2,123,45,-2,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19,0.207789877,hold,116,44,-2,6,75,69,0.171740856
+yield,y2m <= 0,d2,prior close to first responsive mark +2 local sessions,0,7,0,-7.8,123,50,-1.63850369,THIN,2007-03-21 2007-09-05 2011-09-07 2013-10-23 2019-01-30 2024-01-11 2024-03-19,0.0259372687,hold,116,50,-1,6,68,62,0.105151603
+yield,rv > 1,d0,prior close to first responsive mark +0 local sessions,0,6,1,-5.1,80,27,-2.68009318,THIN,2007-03-21 2007-09-05 2011-09-07 2019-01-30 2019-04-24 2024-01-11,0.342987179,hold,74,26,-1.63205209,5,47,42,0.214346034
+yield,rv > 1,d1,prior close to first responsive mark +1 local sessions,0,6,1,-4.25,80,30,-2,THIN,2007-03-21 2007-09-05 2011-09-07 2019-01-30 2019-04-24 2024-01-11,0.274181366,hold,74,29,-1.64718159,5,49,44,0.253226027
+yield,rv > 1,d2,prior close to first responsive mark +2 local sessions,0,6,0,-5.9,80,35,-2,THIN,2007-03-21 2007-09-05 2011-09-07 2019-01-30 2019-04-24 2024-01-11,0.031676352,hold,74,35,-1.59302362,5,43,38,0.148610067
+yield,rv <= 1,d0,prior close to first responsive mark +0 local sessions,0,3,0,-6,105,34,-1,THIN,2013-10-23 2024-01-24 2024-01-31,0.309176979,hold,102,34,-1,3,60,57,0.186588921
+yield,rv <= 1,d1,prior close to first responsive mark +1 local sessions,0,3,0,-8,105,38,-2,THIN,2013-10-23 2024-01-24 2024-01-31,0.259810388,hold,102,38,-1.49173283,3,62,59,0.205876687
+yield,rv <= 1,d2,prior close to first responsive mark +2 local sessions,0,3,0,0,105,47,-1,THIN,2013-10-23 2024-01-24 2024-01-31,0.168545082,hold,102,47,-1,1,53,52,0.492857359
+yield,net > 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,12,4,-1.5,,,,hold,12,4,-1.5,0,7,7,
+yield,net > 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,12,4,-2,,,,hold,12,4,-2,0,7,7,
+yield,net > 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,12,4,-3.5,,,,hold,12,4,-3.5,0,8,8,
+yield,net <= 0,d0,prior close to first responsive mark +0 local sessions,0,1,0,-9,17,5,-6,THIN,2024-01-31,0.705882353,hold,16,5,-4.5,1,11,10,0.647058824
+yield,net <= 0,d1,prior close to first responsive mark +1 local sessions,0,1,0,-16,17,3,-6,THIN,2024-01-31,0.823529412,hold,16,3,-5.5,1,14,13,0.823529412
+yield,net <= 0,d2,prior close to first responsive mark +2 local sessions,0,1,0,0,17,5,-9,THIN,2024-01-31,0.705882353,hold,16,5,-9,0,11,11,0.352941176
+yield,pctile > 50,d0,prior close to first responsive mark +0 local sessions,0,0,0,,4,2,-0.5,,,,hold,4,2,-0.5,0,2,2,
+yield,pctile > 50,d1,prior close to first responsive mark +1 local sessions,0,0,0,,4,2,-0.5,,,,hold,4,2,-0.5,0,2,2,
+yield,pctile > 50,d2,prior close to first responsive mark +2 local sessions,0,0,0,,4,2,-5.55111512e-15,,,,hold,4,2,-5.55111512e-15,0,2,2,
+yield,pctile <= 50,d0,prior close to first responsive mark +0 local sessions,0,1,0,-9,25,7,-3,THIN,2024-01-31,0.72,hold,24,7,-2.5,1,16,15,0.64
+yield,pctile <= 50,d1,prior close to first responsive mark +1 local sessions,0,1,0,-16,25,5,-4,THIN,2024-01-31,0.8,hold,24,5,-4,1,19,18,0.76
+yield,pctile <= 50,d2,prior close to first responsive mark +2 local sessions,0,1,0,0,25,7,-7,THIN,2024-01-31,0.72,hold,24,7,-7.5,0,17,17,0.32
+yield,change > 0,d0,prior close to first responsive mark +0 local sessions,0,1,0,-9,15,5,-2,THIN,2024-01-31,0.666666667,hold,14,5,-1.5,1,9,8,0.6
+yield,change > 0,d1,prior close to first responsive mark +1 local sessions,0,1,0,-16,15,5,-3,THIN,2024-01-31,0.666666667,hold,14,5,-2.5,1,10,9,0.666666667
+yield,change > 0,d2,prior close to first responsive mark +2 local sessions,0,1,0,0,15,5,-4,THIN,2024-01-31,0.666666667,hold,14,5,-5,0,9,9,0.4
+yield,change <= 0,d0,prior close to first responsive mark +0 local sessions,0,0,0,,14,4,-4,,,,hold,14,4,-4,0,9,9,
+yield,change <= 0,d1,prior close to first responsive mark +1 local sessions,0,0,0,,14,2,-5,,,,hold,14,2,-5,0,11,11,
+yield,change <= 0,d2,prior close to first responsive mark +2 local sessions,0,0,0,,14,4,-8,,,,hold,14,4,-8,0,10,10,

@@ -1,0 +1,25 @@
+asset,group,window,n,smaller,base_smaller_pct,median_difference_pp,base_median_difference_pp,control_n_low,control_n_high,thin,start_closes,iid_chance
+HSCEI,all,absolute start D0 minus absolute first notice D0 in pp,55,25,49.89024,0.1007855,0.003326904,2332,2452,,,0.300692
+HSCEI,open,absolute start D0 minus absolute first notice D0 in pp,48,21,49.96317,0.1649693,0.0006030959,2274,2391,,,0.2370191
+HSCEI,shut,absolute start D0 minus absolute first notice D0 in pp,8,4,47.18204,-0.049021,0.08466183,535,549,THIN,2019-06-03 2019-09-02 2020-02-10 2020-08-17 2022-03-28 2025-01-02 2025-05-06 2025-11-03,0.5735425
+KOSPI,all,absolute start D0 minus absolute first notice D0 in pp,55,25,49.49141,0.06556733,0.005945048,2324,2442,,,0.3216767
+KOSPI,open,absolute start D0 minus absolute first notice D0 in pp,48,21,49.2728,0.09135672,0.01204552,2254,2368,,,0.2676757
+KOSPI,shut,absolute start D0 minus absolute first notice D0 in pp,8,5,48.90574,-0.5152717,0.02580317,546,559,THIN,2019-06-03 2019-09-02 2020-02-10 2020-08-18 2022-03-28 2025-01-02 2025-05-07 2025-11-03,0.3396175
+Nasdaq100,all,absolute start D0 minus absolute first notice D0 in pp,55,27,49.6751,0.05323097,0.004246141,2383,2506,,,0.5193056
+Nasdaq100,open,absolute start D0 minus absolute first notice D0 in pp,48,21,49.63545,0.1347277,0.004268181,2383,2506,,,0.251327
+Nasdaq100,shut,absolute start D0 minus absolute first notice D0 in pp,8,6,50.43175,-0.3160456,-0.01930598,532,546,THIN,2019-06-03 2019-09-03 2020-02-10 2020-08-17 2022-03-28 2025-01-02 2025-05-05 2025-11-03,0.1502716
+SOX,all,absolute start D0 minus absolute first notice D0 in pp,55,26,49.70835,0.04688389,0.009792874,2383,2506,,,0.4106632
+SOX,open,absolute start D0 minus absolute first notice D0 in pp,48,20,49.74625,0.07592441,0.009792874,2383,2506,,,0.1647623
+SOX,shut,absolute start D0 minus absolute first notice D0 in pp,8,6,50.82374,-1.572864,-0.02964314,532,546,THIN,2019-06-03 2019-09-03 2020-02-10 2020-08-17 2022-03-28 2025-01-02 2025-05-05 2025-11-03,0.1556109
+TAIEX,all,absolute start D0 minus absolute first notice D0 in pp,55,30,49.25135,-0.160999,0.01095552,2297,2419,,,0.2577573
+TAIEX,open,absolute start D0 minus absolute first notice D0 in pp,48,26,49.02637,-0.1242559,0.01361012,2223,2342,,,0.2850255
+TAIEX,shut,absolute start D0 minus absolute first notice D0 in pp,8,5,46.28403,-0.2578529,0.05449815,535,550,THIN,2019-06-03 2019-09-02 2020-02-10 2020-08-17 2022-03-28 2025-01-02 2025-05-05 2025-11-03,0.2854376
+USDCNH,all,absolute start D0 minus absolute first notice D0 in pp,55,25,50.49705,0.03159188,-0.00156586,2456,2582,,,0.2700064
+USDCNH,open,absolute start D0 minus absolute first notice D0 in pp,48,20,50.27435,0.04213853,-0.00116418,2380,2502,,,0.147204
+USDCNH,shut,absolute start D0 minus absolute first notice D0 in pp,8,6,51.49296,-0.08321645,-0.007148639,546,561,THIN,2019-06-03 2019-09-02 2020-02-10 2020-08-17 2022-03-28 2025-01-02 2025-05-05 2025-11-03,0.1650091
+USDKRW,all,absolute start D0 minus absolute first notice D0 in pp,55,27,50.20071,0.02843614,-0.003364921,2427,2553,,,0.4880712
+USDKRW,open,absolute start D0 minus absolute first notice D0 in pp,48,23,50.13815,0.03373863,-0.003311349,2361,2484,,,0.4351303
+USDKRW,shut,absolute start D0 minus absolute first notice D0 in pp,8,4,46.88788,-0.1180217,0.01761384,536,550,THIN,2019-06-03 2019-09-02 2020-02-10 2020-08-17 2022-03-28 2025-01-02 2025-05-05 2025-11-03,0.5667979
+USDTWD,all,absolute start D0 minus absolute first notice D0 in pp,51,27,50.10136,-0.03844155,-0.0006044666,2418,2541,,,0.3954759
+USDTWD,open,absolute start D0 minus absolute first notice D0 in pp,44,24,49.93208,-0.05432284,0.0005718523,2332,2453,,,0.3225369
+USDTWD,shut,absolute start D0 minus absolute first notice D0 in pp,7,3,53.04904,0.05191738,-0.0144636,544,548,THIN,2019-06-03 2019-09-02 2020-02-10 2020-08-17 2022-03-28 2025-05-05 2025-11-03,0.4335496

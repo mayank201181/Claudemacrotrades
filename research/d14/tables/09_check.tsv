@@ -1,0 +1,12 @@
+Historical 2y, 5y and 7y sale list and gaps	done	784 advance-announced nominal auctions, 37 after Christmas. Fiscal Data plus TreasuryDirect archives checked against a second export. Explicit gap and frequency checks.
+Actual 2026 dates, sizes and bid clocks	done	23 Dec TreasuryDirect notice records confirm 28 Dec 2y $69bn at 11:30 NY, 5y $70bn at 13:00 and 29 Dec 7y $44bn at 13:00. TV 2y clock is late. Jan calendar separate.
+Stop or tail against best public pre-auction yield	partial	All 784 stops against prior Treasury par mark. 760 futures-updated estimates, 657 with verified bid clock. No authenticated when-issued series.
+Bid-to-cover versus five prior sales	done	All 37 holiday comparisons, 779/784 total. No five prior 7y sales at restart.
+Dealers versus five prior sales	partial	31/37 holiday comparisons and 647/784 overall. Accepted competitive awards split absent before Apr 2008. Five prior observations required.
+Yield change into sale	partial	36/37 holiday prebid estimates. Separate futures check and 37 observed prior close to stop changes.
+Auction close, next close and second following close	done	784/784 official Treasury observations, D0 and cumulative +1/+2, separate stop and incremental next legs.
+Fed raising versus other	done	Prior scheduled decision strictly before sale, last-move 92-day sensitivity and same-regime references.
+Ordinary and all-sales base rates	done	Same-tenor controls, ordinary and regime-matched counts in 09_summary.
+C12 pre-event splits	done	09_auction_splits includes volume, proxy gaps, price windows and matched controls. No 7y futures positioning.
+Nearest five past setups	done	09_auction_nearest includes all, holiday and holiday after hikes with outcomes.
+Year-turn and seasonal mechanism	done	No D0 or next-day crossing. Eight +2 legs separated in 09_marks. Common settlement observed, mechanism unknown.

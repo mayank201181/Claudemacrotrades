@@ -1,0 +1,24 @@
+State failures and delays inventory	partial	Four system changes, 23 storm-state labels, all dated DOL estimates and disaster notes in the available archive. No comprehensive state service log.
+California and Nevada upgrades in 2013	partial	All September releases plus two October releases and ETA 539 changes. Service start and restoration dates unverified.
+Hurricanes and DOL disaster footnotes	partial	Five-week FEMA windows and each matched DOL hurricane note. Smaller storms and unmarked failures may be absent.
+Fraud holds in 2020–21	partial	Includes California estimates and revisions. Cannot isolate fraud holds from other causes.
+Texas, Massachusetts and New York holidays	partial	Every matched estimate for each state and following advances. No official causation or holiday-delay ledger.
+Cyberattacks and shutdown weeks	partial	Current public incident records, October 2013, 2018–19 and 2025 shutdown contexts. No normal release in the 2025 gap.
+Release gaps and fixed roster	done	01_calendar_audit, 01_events and 01_cases preserve the search and the unmatched dates. Current press checks do not extend the historical sample.
+Initial claims versus consensus during and after	done	For the identified sample, FF and tail sources give 1,036 surveyed releases. First and second full weeks after transitions and after estimate runs are separate.
+Continuing claims versus consensus during and after	partial	Only 30 TradingView pairs from 4 June through 23 December 2026. No earlier survey, historical national surprises unknown.
+Separate standardisation and first vintages	partial	Own trailing three-year SD, minimum 12 earlier observations. FF initial first prints preferred. TradingView continued levels may include revisions.
+State estimates, footnotes, revisions and catch-up	partial	Matched DOL archive, advance versus revised counts, later reporting and national calendar revisions. Filing and residence differences obscure exact catch-up.
+Current official state availability	partial	The 19-state matrix indexes dated agency notices via the incident register, including phone-only Maine, paused new claims in Maryland and restored New Jersey. No direct state access or confirmed national loss.
+Latest two releases, national results	done	17 and 23 December initial and continued actual, survey and z. Excludes the duplicate empty 24 December placeholder.
+Latest two releases, state tables and NSA changes	not done	17 and 23 December DOL state tables outside allowlist. Latest available vintage is 10 December with state changes, status and notes.
+Same-week historical state shares	done	17 year turns using ETA 539, all 53 reporting areas in denominator. State and group weights with 53-area denominators. Last five turns for stress.
+31 December and January headline distortion	partial	Gross absence and held-flow scenarios through 28 January use historical mix and conversion proxies. 01_intake uses staggered disruption dates and separates year-end volumes. Actual estimation and backlog unknown.
+Last December and first January releases	done	19 completed Decembers and 20 Januaries from 2007, signed and absolute surprise versus all surveyed dates. 31 December 2026 pending.
+Seasonal factors and story	partial	Story unknown. Historical SA to later-vintage NSA conversion proxy, no official vintage seasonal factors or isolated holiday mechanism.
+TU, TY and EURUSD first 30 and 60 minutes	partial	Exact grids for 1,000–1,027 surveyed reactions per asset and window. Separate broad hourly proxy and daily fallback for gaps.
+TU, TY and EURUSD to close and next	partial	NY 15:00 futures proxy and 17:00 FX. Missing intraday bars void a window. Daily D0 and next session within two calendar days.
+Directional and absolute comparisons	done	01_market_stats and 01_surprise_stats report unflagged and all surveyed bases with n alongside each group.
+Pre-event splits	done	01_intraday_splits supplements the daily state files with n, direction, signed and absolute medians and controls at each release clock.
+Five nearest prior setups	done	01_intraday_nearest applies C12 distance without conditioning on future availability. Groups with fewer than five show all available.
+Year-turn windows	done	Separate daily return legs, pre-state lookback legs and Dec versus Jan held-flow contributions. Intraday windows remain on the same date.

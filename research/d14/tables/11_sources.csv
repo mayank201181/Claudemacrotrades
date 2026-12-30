@@ -1,0 +1,26 @@
+code,url
+DMA,https://raw.githubusercontent.com/padelson/dma_corpus/7708ce0bbe7142b16ecc88b58765d22ea30906ee/dma_corpus_metadata.csv
+FILING,https://raw.githubusercontent.com/pablowilliams/longstop/050f564d7d11a84ea6c28ada22c57f4137114804/data/universe.jsonl
+PROXY,https://raw.githubusercontent.com/Surojitc/l3vlup-skills/cd8b29d9933158640562f64fbd975bc1845146b6/data/precedent-transactions.auto.json
+MA,https://raw.githubusercontent.com/abkd855/ma-tracker/390127c1944fb1bd1ba6061730eaeb5c343ec5e4/deals.csv
+CROSS,https://raw.githubusercontent.com/SimonStenelid/Crossborder_M-A_Deals/c9e2143edd897e2be5cc84cf10dcfe2dcc78b3b9/All_data_cleaned_2.xlsx
+PRESS,https://raw.githubusercontent.com/Busineessfree/mergers-acquisitions-2019-2026/fb8623e190b18eed1018394620c4297cb22a837f/mergers_acquisitions_2019_2026_sample.csv
+BIS,https://www.bis.org/publications/202509-commentary-otc-derivatives.pdf
+C29,https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/85e0eaee1f104a1478f2aaca121d048fb825d427/research/c29/sources/deals_evidence.csv
+R1,https://raw.githubusercontent.com/rcuevass/Reuters-news-NLP-work/796ce5c8ef4228afd7103cd875e5a2dcc63ac27d/data/output/news_data_frame_batch_01.rds
+R2,https://raw.githubusercontent.com/rcuevass/Reuters-news-NLP-work/796ce5c8ef4228afd7103cd875e5a2dcc63ac27d/data/output/news_data_frame_batch_02.rds
+R3,https://raw.githubusercontent.com/rcuevass/Reuters-news-NLP-work/796ce5c8ef4228afd7103cd875e5a2dcc63ac27d/data/output/news_data_frame_batch_03.rds
+R4,https://raw.githubusercontent.com/rcuevass/Reuters-news-NLP-work/796ce5c8ef4228afd7103cd875e5a2dcc63ac27d/data/output/news_data_frame_batch_04.rds
+R5,https://raw.githubusercontent.com/rcuevass/Reuters-news-NLP-work/796ce5c8ef4228afd7103cd875e5a2dcc63ac27d/data/output/news_data_frame_batch_05.rds
+R6,https://raw.githubusercontent.com/rcuevass/Reuters-news-NLP-work/796ce5c8ef4228afd7103cd875e5a2dcc63ac27d/data/output/news_data_frame_batch_06.rds
+T1,"https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20260213/1911_住友林_米国Tri Pointe Homes, Inc.の株式取得（子会社化）及び特定子会社の異動に関するお知らせ.pdf"
+T2,https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20260507/1911_住友林_財務上の特約が付された金銭消費貸借契約の締結に関するお知らせ.pdf
+T3,"https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20260514_Part1/1911_住友林_(開示事項の経過)米国Tri Pointe Homes, Inc.の株式取得(子会社化)完了に関するお知らせ.pdf"
+T4,https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20260212/9984_ソフトバンクグループ_2026年3月期 第3四半期決算短信〔IFRS〕（連結）.pdf
+T5,https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20261110/9984_ソフトバンクグループ_2027年3月期 第2四半期（中間期）決算短信〔IFRS〕（連結）.pdf
+T6,https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20260515_Part1/8306_三菱UFJ_2026年3月期 決算短信〔日本基準〕（連結）.pdf
+T7,https://raw.githubusercontent.com/yukizi1113/tdnet/dcdc3d7ff3a9d7d4f6cdd52cd75a995c7f92aaea/tekigikaizi/20260514_Part3/5020_ENEOS_シンガポール・マレーシア・フィリピン・オーストラリア・ベトナムおよびインドネシアにおけるChevron子会社株式の取得に関するお知らせ.pdf
+INDIA,https://raw.githubusercontent.com/NAV-ON-WINDOWS/india-analyzer/686faba0b84fe9bd3a4cbfcf7ec70011324f8c9f/dataset.zip
+phly,https://raw.githubusercontent.com/padelson/dma_corpus/7708ce0bbe7142b16ecc88b58765d22ea30906ee/contracts/909109..000095013308002427..w63791exv2w1.htm
+avanir,https://raw.githubusercontent.com/padelson/dma_corpus/7708ce0bbe7142b16ecc88b58765d22ea30906ee/contracts/858803..000119312514430241..d829607dex21.htm
+ariad,https://raw.githubusercontent.com/padelson/dma_corpus/7708ce0bbe7142b16ecc88b58765d22ea30906ee/contracts/884731..000110465917001730..a17-1652_1ex2d1.htm

@@ -1,0 +1,210 @@
+[
+  {
+    "topic": 1,
+    "headline": "THIN · At the 190k survey scale for 31 Dec, a full Connecticut week is 2.4–6.1k versus 2.7–3.2k for Maine and Maryland combined.",
+    "n": 5,
+    "base_rate": "Five corresponding weeks in 2021–25. Median absolute miss 9k in 19 final-December releases and 9k in 1,036 surveyed prints.",
+    "caveat": "The four-state gross omission scenario reaches 10.66k. Alternative intake and federal estimates could erase it. Agency notices checked indirectly. The latest two DOL state tables are missing.",
+    "assets": [
+      "US initial claims",
+      "US continuing claims",
+      "TU",
+      "TY",
+      "EURUSD"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The 23 Dec initial miss was 9k, larger than the 2.6–2.8k gross sensitivity to Maine and Maryland for that week."
+  },
+  {
+    "topic": 2,
+    "headline": "THIN · In 6/8 known US-closure starts the absolute SOX move on reopening was smaller than the first response to notice.",
+    "n": 8,
+    "base_rate": "50.8% on same-lag comparison dates, preceding close to first responsive close on each leg. All starts 26/55 versus 49.7%.",
+    "caveat": "Seven tariffs and one sanction. No export control. Conditional unsigned enactment on 2 Jan does not establish a shipment cutoff.",
+    "assets": [
+      "SOX",
+      "Nasdaq 100",
+      "KOSPI",
+      "TAIEX",
+      "HSCEI",
+      "USDCNH",
+      "USDKRW",
+      "USDTWD"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A known start did not reliably exhaust the move. Only 26/55 starts were smaller than their notices against 49.7% normally."
+  },
+  {
+    "topic": 3,
+    "headline": "THIN · Soybeans opened higher after 7/7 closed-market pledges with Monday as the first session. Only 3/7 rose from that open to settlement.",
+    "n": 7,
+    "base_rate": "On 423 Mondays in 2018–24 Dec 2026, 214 higher opens versus last settlement and 188 gains from open to close.",
+    "caveat": "Timing inferred in places. Seven observations include repeated rounds of the same negotiation. A continuous front price can change contract.",
+    "assets": [
+      "Soybeans",
+      "Soybean meal",
+      "Corn",
+      "USDBRL"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Six of 14 threats, suspensions or cancellations saw soybeans close lower at D0 against 1,080/2,255 normally. Three of those six had fully recovered by +2."
+  },
+  {
+    "topic": 4,
+    "headline": "Five sessions after chips fell ≥3% and the S&P rose ≥2%, 19/25 gaps narrowed but only 3/25 fully recovered.",
+    "n": 25,
+    "base_rate": "624/1,128 opposite weeks narrowed and 358/1,128 recovered. Among all chip lags of ≥5 points, 68/589 recovered.",
+    "caveat": "Only one completed fixed case after 2015. SMH fell 3.94% after the 21 Dec distribution.",
+    "assets": [
+      "SOX",
+      "SMH",
+      "SPX",
+      "KOSPI",
+      "TAIEX",
+      "USDKRW",
+      "USDTWD",
+      "Nikkei",
+      "RSP"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A partial rebound looked common. Only 3/25 regained the starting chip/S&P ratio by day five, almost exactly the rate for other large lags."
+  },
+  {
+    "topic": 5,
+    "headline": "23 Dec was the only strict volatility triple. On 24 Dec SKEW missed the top decile by 0.142 points.",
+    "n": 1,
+    "base_rate": "Zero completed five-session triples versus 4,267 eligible dates. For VIX collapses alone, ten-session median drawdown −0.87% (48) versus −1.83% (4,766).",
+    "caveat": "The prior S&P close was below its 200-day mean on both occasions, unlike all 48 completed VIX collapses. Options modelled.",
+    "assets": [
+      "VIX",
+      "VVIX",
+      "SKEW",
+      "SPX",
+      "SPY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The −2.98% ten-session drawdown after eight holiday-week VIX collapses looks striking. The five losses of at least 2% came from two overlapping clusters."
+  },
+  {
+    "topic": 6,
+    "headline": "Weak Asian currencies beat the leading third in 12/25 wide months over the next 20 reference fixes. The median relative return was −0.62 percentage points.",
+    "n": 25,
+    "base_rate": "124/247 valid month ends from January 2005 to November 2026, median +0.04 points. At five fixes 11/25 versus 128/250.",
+    "caveat": "Nine selected months in 2008–09. Spot only. Eleven incomplete formation months. December to the 24th was 0.54 points wide versus a 3.78-point cutoff.",
+    "assets": [
+      "KRW",
+      "TWD",
+      "THB",
+      "SGD",
+      "MYR",
+      "IDR",
+      "PHP",
+      "INR"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The apparent IDR/PHP versus KRW/THB split depends on the start date. USDKRW and USDTHB were both up since 30 Nov and the cross-section was far below the qualifying spread."
+  },
+  {
+    "topic": 7,
+    "headline": "USDCNH rose over 20 New York closes after 1/13 first CFETS one-year highs, but 26/55 repeats. The 18 Dec reading was a repeat.",
+    "n": 13,
+    "base_rate": "280/602 comparable basket dates, from 17:00 New York on the observation date to the twentieth later close. At five closes, 7/13 first highs versus 312/614.",
+    "caveat": "Background, not caused by the event. Reconstructed weeks and reporting lags. Basket last observed 18 Dec at 106.19. FX through 24 Dec. Fixes through 25 Dec.",
+    "assets": [
+      "CFETS RMB index",
+      "USDCNY fixing",
+      "USDCNH",
+      "EURCNH",
+      "CNHJPY",
+      "SGDCNH"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "The next three fixings averaged above estimate after 15/15 complete 2026 highs, but also on all 35 comparable dates. Median +269 pips versus +380, offering no evidence of stronger resistance at a high."
+  },
+  {
+    "topic": 8,
+    "headline": "THIN · TU retained the 14:00–14:30 New York sign through the next 15:00 in 6/6 measurable December-hike minutes releases.",
+    "n": 6,
+    "base_rate": "93/142 all nonzero first moves, 64/93 ordinary minutes. Both returns start at 14:00, next close within two calendar days.",
+    "caveat": "All six were published in January. The only previous 26–31 December release followed a cut. The scheduled 30 Dec 2026 release is pending.",
+    "assets": [
+      "TU",
+      "TY",
+      "S&P 500",
+      "DXY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Hike minutes scored more hawkish in 19/21 versus the Chair’s full remarks. Against the opening alone 10/21 were hawkish versus 45/94 for all paired texts."
+  },
+  {
+    "topic": 9,
+    "headline": "All 13 two-year sales on 26–31 Dec stopped above the prior Treasury par close, median +4.5 bp. Just 3/13 sale-day closes were above the stop.",
+    "n": 13,
+    "base_rate": "160/287 above prior close, median +0.4 bp. 85/287 par closes above the stop, 2003–Nov 2026.",
+    "caveat": "THIN. Rounding can erase the smallest gap. A true when-issued yield was unavailable. 28 Dec 2026 two-year cutoff is 11:30 New York.",
+    "assets": [
+      "US 2y",
+      "US 5y",
+      "US 7y",
+      "TU",
+      "TY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The apparent 13/13 auction tail uses yesterday’s close. Against an estimated pre-bid level only 8/12 stopped higher, versus 161/274 overall."
+  },
+  {
+    "topic": 10,
+    "headline": "After a hike, 11/12 holds dropping tightening language saw front-end yields fall by the first responsive close. Median −5.58 bp.",
+    "n": 12,
+    "base_rate": "149/249 down, median −1.26 bp. From the prior close through +2 the sample median was −2 bp versus −1 bp over 245 comparable holds.",
+    "caveat": "Seven banks. No annual plans. The current Korean text is unverified. Two Canadian cases share one later cut.",
+    "assets": [
+      "Domestic 2y",
+      "KTB 3y",
+      "KRW",
+      "KOSPI",
+      "Local FX",
+      "Home equities"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A blanket end to tightening misses the difference between holds and hikes. After 0/12 holds but 4/5 resolved simultaneous hikes the next move was another hike."
+  },
+  {
+    "topic": 11,
+    "headline": "The target currency beat peers through one fix after announcement in 24/36 Japanese outbound deals. JPY lagged in 17/36.",
+    "n": 36,
+    "base_rate": "Last prior ECB fix to A+1, same currency mix and horizon. Target stronger 48.6%, JPY weaker 54.3%. Both at completion 22.8% over one fix.",
+    "caveat": "USD in 27 cases. No proven top-40 ranking. Two Asian control bids and eleven usable completion dates. Hedge execution largely unknown.",
+    "assets": [
+      "JPY",
+      "USD",
+      "INR",
+      "PHP",
+      "AUD",
+      "GBP",
+      "CHF",
+      "EUR"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A cheque did not reliably produce both signs at completion. Only 2/11 had a stronger target and weaker yen, versus 22.8% matched."
+  },
+  {
+    "topic": 12,
+    "headline": "At +20, 117/236 December range lows rose. Median return −0.04% overall, +4.02% across 21 equity index observations.",
+    "n": 236,
+    "base_rate": "Other low month-ends 1,267/2,556 and 0.00%. All eligible December closes 1,007/1,918 and +0.13%.",
+    "caveat": "34 years contribute. Contracts roll, countries cluster and 2026 has not ended. Gold and silver qualify provisionally, copper and AUD do not.",
+    "assets": [
+      "GC",
+      "SI",
+      "HG",
+      "AUDUSD",
+      "FX",
+      "bonds",
+      "equities",
+      "BTC"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The equity median looked strong. Outside equities, 103/215 rose with a −0.08% median against −0.03% at other lows. No Russell 2000 year-end qualified."
+  }
+]
