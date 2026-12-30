@@ -367,6 +367,9 @@ def request_body(key, raw=None):
             path=raw/(info['sha256']+'.body')
             if not path.exists():path.write_bytes(body)
         if status!=200: info['error']='HTTP '+str(status)
+        if status==400 and urlsplit(url).netloc=='api.mospi.gov.in':
+            # India's statistics gateway refuses about four valid requests in ten at random (30 Dec 2026).
+            info['retryable']=True
         if (urlsplit(url).netloc=='eng.stat.gov.tw' and urlsplit(url).path.lower()=='/point.aspx'
                 and urlsplit(response.url).path.lower()=='/default.aspx'):
             info.update(error='DGBAS redirected its indicator to the home page',retryable=True)
