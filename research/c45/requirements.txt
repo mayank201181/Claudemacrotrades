@@ -1,0 +1,4 @@
+# Offline replay. The CSV updater alone only needs the first two packages.
+numpy==2.3.5
+pandas==2.2.3
+requests==2.32.3

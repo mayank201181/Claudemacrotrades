@@ -1,0 +1,188 @@
+series,source,stamp,issue,detail
+it,XAU,2012-01-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Italian CPI (YoY) (Dec)
+it,XAU,2012-02-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Italian CPI (YoY) (Jan)
+ea,XAU,2012-02-29 10:00:00+00:00,not the dated FF flash,CPI (YoY)
+ec,XAU,2012-02-29 10:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+it,XAU,2012-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Italian CPI (YoY) (Feb)
+es,XAU,2012-04-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Mar)
+es,XAU,2012-05-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Apr)
+es,XAU,2012-06-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (May)
+be,XAU,2012-07-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Jun)
+es,XAU,2012-07-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Jun)
+es,XAU,2012-08-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Jul)
+es,XAU,2012-09-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Aug)
+es,XAU,2012-10-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Sep)
+es,XAU,2012-11-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Oct)
+es,XAU,2012-12-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Nov)
+be,XAU,2013-01-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Dec)
+es,XAU,2013-01-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Dec)
+es,XAU,2013-02-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Jan)
+ea,XAU,2013-02-28 10:00:00+00:00,not the dated FF flash,CPI (YoY)
+ec,XAU,2013-02-28 10:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+es,XAU,2013-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Feb)
+es,XAU,2013-04-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Mar)
+es,XAU,2013-05-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Spanish CPI (YoY) (Apr)
+be,XAU,2013-06-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (May)
+be,XAU,2013-07-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Jun)
+be,XAU,2013-08-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Jul)
+be,XAU,2013-09-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Aug)
+ph,XAU,2013-09-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,CPI (YoY) (Aug)
+be,XAU,2013-10-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Sep)
+be,XAU,2013-11-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Oct)
+ph,XAU,2013-11-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,CPI (YoY) (Oct)
+be,XAU,2013-12-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Nov)
+ph,XAU,2013-12-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,CPI (YoY) (Nov)
+be,XAU,2014-01-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Dec)
+ph,XAU,2014-01-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,CPI (YoY) (Dec)
+be,XAU,2014-02-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Jan)
+ph,XAU,2014-02-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,CPI (YoY) (Jan)
+ea,XAU,2014-02-24 10:00:00+00:00,not the dated FF flash,CPI (YoY)
+ec,XAU,2014-02-24 10:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+be,XAU,2014-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Feb)
+ph,XAU,2014-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,CPI (YoY) (Feb)
+be,XAU,2014-04-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Mar)
+be,XAU,2014-05-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Apr)
+be,XAU,2014-06-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (May)
+selling,XAU,2014-06-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Selling Price Expectations (May)
+be,XAU,2014-07-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Belgium CPI (YoY) (Jun)
+selling,XAU,2014-08-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Selling Price Expectations (Jul)
+ea,XAU,2015-02-24 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+ec,XAU,2015-02-24 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ea,XAU,2016-02-25 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+ec,XAU,2016-02-25 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+frm,XAU,2017-02-28 07:45:00+00:00,period conflicts with release date,01 vs 2017-02 French CPI (MoM) (Jan)
+it,XAU,2019-08-09 09:00:00+00:00,not the dated FF flash,Italian CPI (YoY) (Jul)
+ec,XAU,2021-10-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Core CPI (YoY)
+es,XAU,2021-11-29 08:00:00+00:00,period conflicts with release date,10 vs 2021-11 Spanish CPI (YoY) (Oct)
+ec,XAU,2022-01-07 10:00:00+00:00,period conflicts with release date,11 vs 2021-12 Core CPI (YoY) (Nov)
+ec,XAU,2022-07-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Core CPI (YoY)
+th,XAU,2022-11-07 03:00:00+00:00,period conflicts with release date,09 vs 2022-10 CPI (YoY) (Sep)
+state_Brandenburg,XAU,2023-02-22 07:00:00+00:00,period conflicts with release date,01 vs 2023-02 Brandenburg CPI (YoY) (Jan)
+state_North Rhine Westphalia,XAU,2023-02-22 07:00:00+00:00,period conflicts with release date,01 vs 2023-02 North Rhine Westphalia CPI (YoY) (Jan)
+state_Baden Wuerttemberg,XAU,2023-02-22 09:00:00+00:00,period conflicts with release date,01 vs 2023-02 Baden Wuerttemberg CPI (YoY) (Jan)
+state_Bavaria,XAU,2023-02-22 09:00:00+00:00,period conflicts with release date,01 vs 2023-02 Bavaria CPI (YoY) (Jan)
+state_Hesse,XAU,2023-02-22 09:00:00+00:00,period conflicts with release date,01 vs 2023-02 Hesse CPI (YoY) (Jan)
+state_Saxony,XAU,2023-02-22 10:00:00+00:00,period conflicts with release date,01 vs 2023-02 Saxony CPI (YoY) (Jan)
+state_Baden Wuerttemberg,XAU,2023-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Baden Wuerttemberg CPI (YoY) (Feb)
+state_Bavaria,XAU,2023-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Bavaria CPI (YoY) (Feb)
+state_Brandenburg,XAU,2023-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Brandenburg CPI (YoY) (Feb)
+state_Hesse,XAU,2023-03-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Hesse CPI (YoY) (Feb)
+be,XAU,2023-10-30 10:30:00+00:00,period conflicts with release date,09 vs 2023-10 Belgium CPI (YoY) (Sep)
+ec,XAU,2024-04-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Apr)
+ec,XAU,2024-05-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+ec,XAU,2024-06-28 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jun)
+ec,XAU,2024-07-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jul)
+it,XAU,2024-08-09 08:00:00+00:00,not the dated FF flash,Italian CPI (YoY) (Jul)
+ec,XAU,2024-08-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Aug)
+ec,XAU,2024-09-27 07:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+ec,XAU,2024-10-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Oct)
+state_Brandenburg,XAU,2024-11-01 09:00:00+00:00,ambiguous 17:00 month-start placeholder,Brandenburg CPI (YoY) (Oct)
+ec,XAU,2024-11-28 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Nov)
+ec,XAU,2024-12-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Dec)
+state_Bavaria,XAU,2025-01-09 09:00:00+00:00,period conflicts with release date,01 vs 2024-12 Bavaria CPI (YoY) (Jan)
+ec,XAU,2025-01-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ea,XAU,2025-02-24 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+ec,XAU,2025-02-24 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ec,XAU,2025-02-27 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Feb)
+ec,XAU,2025-03-28 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Mar)
+ec,XAU,2025-04-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Apr)
+ec,XAU,2025-05-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (May)
+ec,XAU,2025-06-27 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jun)
+ec,XAU,2025-07-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jul)
+ec,XAU,2025-08-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Aug)
+ec,XAU,2025-09-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Sep)
+ec,XAU,2025-10-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Oct)
+ec,XAU,2025-11-28 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Nov)
+ec,XAU,2025-12-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Dec)
+ec,XAU,2026-01-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ea,XAU,2026-02-25 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+ec,XAU,2026-02-25 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ec,XAU,2026-02-27 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Feb)
+ec,XAU,2026-03-27 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Mar)
+ec,XAU,2026-04-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Apr)
+be,XAU,2026-04-30 09:30:00+00:00,period conflicts with release date,05 vs 2026-04 Belgium CPI (YoY) (May)
+ec,XAU,2026-05-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (May)
+ec,XAU,2026-06-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jun)
+ec,INV,2015-02-24 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ea,INV,2015-02-24 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+ec,INV,2016-02-25 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ea,INV,2016-02-25 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+frm,INV,2017-02-28 07:45:00+00:00,period conflicts with release date,01 vs 2017-02 French CPI (MoM) (Jan)
+it,INV,2019-08-09 09:00:00+00:00,not the dated FF flash,Italian CPI (YoY) (Jul)
+es,INV,2021-11-29 08:00:00+00:00,period conflicts with release date,10 vs 2021-11 Spanish CPI (YoY) (Oct)
+ec,INV,2022-01-07 10:00:00+00:00,period conflicts with release date,11 vs 2021-12 Core CPI (YoY) (Nov)
+state_Brandenburg,INV,2023-02-22 07:00:00+00:00,period conflicts with release date,01 vs 2023-02 Brandenburg CPI (YoY) (Jan)
+state_North Rhine Westphalia,INV,2023-02-22 07:00:00+00:00,period conflicts with release date,01 vs 2023-02 North Rhine Westphalia CPI (YoY) (Jan)
+state_Baden Wuerttemberg,INV,2023-02-22 09:00:00+00:00,period conflicts with release date,01 vs 2023-02 Baden Wuerttemberg CPI (YoY) (Jan)
+state_Bavaria,INV,2023-02-22 09:00:00+00:00,period conflicts with release date,01 vs 2023-02 Bavaria CPI (YoY) (Jan)
+state_Hesse,INV,2023-02-22 09:00:00+00:00,period conflicts with release date,01 vs 2023-02 Hesse CPI (YoY) (Jan)
+state_Saxony,INV,2023-02-22 10:00:00+00:00,period conflicts with release date,01 vs 2023-02 Saxony CPI (YoY) (Jan)
+ec,INV,2024-04-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Apr)
+ec,INV,2024-05-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+ec,INV,2024-06-28 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jun)
+ec,INV,2024-07-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jul)
+it,INV,2024-08-09 08:00:00+00:00,not the dated FF flash,Italian CPI (YoY) (Jul)
+ec,INV,2024-08-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Aug)
+ec,INV,2024-09-27 07:00:00+00:00,not the dated FF flash,Core CPI (YoY)
+ec,INV,2024-10-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Oct)
+ec,INV,2024-11-28 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Nov)
+ec,INV,2024-12-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Dec)
+state_Bavaria,INV,2025-01-09 09:00:00+00:00,period conflicts with release date,01 vs 2024-12 Bavaria CPI (YoY) (Jan)
+ec,INV,2025-01-30 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ec,INV,2025-02-24 10:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jan)
+ea,INV,2025-02-24 10:00:00+00:00,not the dated FF flash,CPI (YoY) (Jan)
+ec,INV,2025-02-27 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Feb)
+ec,INV,2025-06-27 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jun)
+ec,INV,2025-07-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Jul)
+ec,INV,2025-03-28 08:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Mar)
+ec,INV,2025-04-29 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (Apr)
+ec,INV,2025-05-30 07:00:00+00:00,not the dated FF flash,Core CPI (YoY) (May)
+state_Saxony,TV,2026-09-30 08:00:00+00:00,period conflicts with release date,2026-10 vs 2026-09 Saxony CPI YoY
+be,XAU,2021-04-30 09:30:00+00:00,"duplicate, retained earliest",Belgium CPI (YoY) (Apr)
+be,XAU,2021-04-30 09:30:00+00:00,different clock or print,1.23 vs 1.23 XAU at 2021-04-29 09:30:00+00:00
+ca,FF,2014-08-08 12:30:00+00:00,FF backfills 15 August correction,"use 8 August first +0.2k, keep original FF poll"
+ca,XAU,2014-08-15 12:30:00+00:00,different clock or print,41.7 vs 0.2 XAU+FF poll at 2014-08-08 12:30:00+00:00
+frm,XAU,2019-11-29 07:45:00+00:00,different clock or print,-0.1 vs 0.1 FF at 2019-11-29 07:45:00+00:00
+frm,INV,2019-11-29 07:45:00+00:00,different clock or print,-0.1 vs 0.1 FF at 2019-11-29 07:45:00+00:00
+frm,XAU,2020-01-03 07:45:00+00:00,different clock or print,1.0 vs 0.4 FF at 2020-01-03 07:45:00+00:00
+frm,INV,2020-01-03 07:45:00+00:00,different clock or print,1.0 vs 0.4 FF at 2020-01-03 07:45:00+00:00
+frm,XAU,2024-11-29 07:45:00+00:00,different clock or print,0.1 vs -0.1 FF at 2024-11-29 07:45:00+00:00
+frm,INV,2024-11-29 07:45:00+00:00,different clock or print,0.1 vs -0.1 FF at 2024-11-29 07:45:00+00:00
+frm,XAU,2025-02-28 07:45:00+00:00,different clock or print,0.2 vs 0.0 FF at 2025-02-28 07:45:00+00:00
+frm,INV,2025-02-28 07:45:00+00:00,different clock or print,0.2 vs 0.0 FF at 2025-02-28 07:45:00+00:00
+frm,TV,2026-06-30 06:45:00+00:00,different clock or print,-0.3 vs -0.2 FF at 2026-06-30 06:45:00+00:00
+itm,XAU,2024-07-31 09:00:00+00:00,different clock or print,0.5 vs 0.5 FF at 2024-07-31 08:41:00+00:00
+itm,INV,2024-07-31 09:00:00+00:00,different clock or print,0.5 vs 0.5 FF at 2024-07-31 08:41:00+00:00
+jp,XAU,2015-04-03 01:30:00+00:00,different clock or print,0.5 vs 0.5 FF at 2015-04-03 05:44:00+00:00
+jp,INV,2015-04-03 01:30:00+00:00,different clock or print,0.5 vs 0.5 FF at 2015-04-03 05:44:00+00:00
+jp,XAU,2016-03-04 01:30:00+00:00,different clock or print,0.4 vs 0.4 FF at 2016-03-04 00:00:00+00:00
+jp,INV,2016-03-04 01:30:00+00:00,different clock or print,0.4 vs 0.4 FF at 2016-03-04 00:00:00+00:00
+jp,XAU,2019-02-08 00:00:00+00:00,different clock or print,1.8 vs 1.8 FF at 2019-02-07 23:30:00+00:00
+jp,INV,2019-02-08 00:00:00+00:00,different clock or print,1.8 vs 1.8 FF at 2019-02-07 23:30:00+00:00
+jp,XAU,2019-03-08 00:00:00+00:00,different clock or print,1.2 vs 1.2 FF at 2019-03-07 23:30:00+00:00
+jp,INV,2019-03-08 00:00:00+00:00,different clock or print,1.2 vs 1.2 FF at 2019-03-07 23:30:00+00:00
+jp,XAU,2021-05-06 23:50:00+00:00,different clock or print,0.2 vs 0.2 FF at 2021-05-06 23:30:00+00:00
+jp,INV,2021-05-06 23:50:00+00:00,different clock or print,0.2 vs 0.2 FF at 2021-05-06 23:30:00+00:00
+jp,XAU,2022-10-06 23:50:00+00:00,different clock or print,1.7 vs 1.7 FF at 2022-10-06 23:30:00+00:00
+jp,INV,2022-10-06 23:50:00+00:00,different clock or print,1.7 vs 1.7 FF at 2022-10-06 23:30:00+00:00
+jp,TV,2026-06-04 23:30:00+00:00,different clock or print,3.6 vs 3.5 FXS at 2026-06-04 23:30:00+00:00
+jp,TV,2026-07-06 23:30:00+00:00,different clock or print,3.3 vs 3.2 FF at 2026-07-06 23:30:00+00:00
+jp,TV,2026-08-04 23:30:00+00:00,different clock or print,4.0 vs 3.4 FF at 2026-08-04 23:30:00+00:00
+jp,TV,2026-09-07 23:30:00+00:00,different clock or print,4.3 vs 4.7 FF at 2026-09-07 23:30:00+00:00
+jp,TV,2026-10-06 23:30:00+00:00,different clock or print,3.9 vs 3.8 FF at 2026-10-06 23:30:00+00:00
+jp,TV,2026-11-05 23:30:00+00:00,different clock or print,4.4 vs 4.6 FXS at 2026-11-05 23:30:00+00:00
+jp,TV,2026-12-07 23:30:00+00:00,different clock or print,3.5 vs 3.6 FXS at 2026-12-07 23:30:00+00:00
+kr,TV,2026-06-01 23:00:00+00:00,different clock or print,3.3 vs 3.1 FXS+TV poll at 2026-06-01 23:00:00+00:00
+kr,TV,2026-07-01 23:00:00+00:00,different clock or print,3.3 vs 3.2 FXS+TV poll at 2026-07-01 23:00:00+00:00
+kr,TV,2026-08-03 23:00:00+00:00,different clock or print,2.9 vs 2.8 FXS+TV poll at 2026-08-03 23:00:00+00:00
+kr,TV,2026-09-01 23:00:00+00:00,different clock or print,3.2 vs 3.1 FXS+TV poll at 2026-09-01 23:00:00+00:00
+kr,TV,2026-10-01 23:00:00+00:00,different clock or print,3.0 vs 2.9 FXS+TV poll at 2026-10-01 23:00:00+00:00
+nbs,XAU,2017-12-31 01:00:00+00:00,different clock or print,51.6 vs 51.6 FF at 2017-12-31 00:42:00+00:00
+nbs,INV,2017-12-31 01:00:00+00:00,different clock or print,51.6 vs 51.6 FF at 2017-12-31 00:42:00+00:00
+nbs,XAU,2021-10-31 01:00:00+00:00,different clock or print,49.2 vs 49.2 FF at 2021-10-31 00:00:00+00:00
+nbs,INV,2021-10-31 01:00:00+00:00,different clock or print,49.2 vs 49.2 FF at 2021-10-31 00:00:00+00:00
+selling,XAU,2026-06-29 09:00:00+00:00,different clock or print,22.3 vs 22.6 TV at 2026-06-29 09:00:00+00:00
+th,TV,2026-06-05 03:00:00+00:00,different clock or print,2.79 vs 2.79 FXS+TV poll at 2026-06-05 03:30:00+00:00
+th,XAU,2026-06-05 03:00:00+00:00,different clock or print,2.79 vs 2.79 FXS+TV poll at 2026-06-05 03:30:00+00:00
+th,TV,2026-08-05 03:00:00+00:00,different clock or print,1.95 vs 1.95 FXS+TV poll at 2026-08-05 03:30:00+00:00
+th,TV,2026-11-06 02:30:00+00:00,different clock or print,3.9 vs 3.9 FXS+TV poll at 2026-11-06 03:30:00+00:00

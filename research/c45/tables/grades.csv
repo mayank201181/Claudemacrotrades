@@ -1,0 +1,82 @@
+release,benchmark,model,grade,why,q,p_shuffle,both,n,hits,wrong,ties,big_right,big_wrong,early_n,early_hits,early_gain,late_n,late_hits,late_gain,mae_base,mae_adjusted
+au,consensus,energy,C,"thin or one era, no early MAE saving, no late MAE saving, pooled q",0.7147423188716,0.2512748725127,False,23,12,10,1,1,1,0,0,,23,12,-0.001364288754998,0.171875,0.173239288755
+au,consensus,gauge,C,"thin or one era, no early MAE saving, pooled q",0.3466488794159,0.08349165083492,False,18,12,5,1,2,0,0,0,,18,12,0.01381322436592,0.171875,0.1580617756341
+au,consensus,prior_two,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.958904109589,False,18,5,11,2,0,1,0,0,,18,5,-0.03092105263158,0.1789473684211,0.2098684210526
+au,consensus,repeat,C,"thin or one era, no early MAE saving, no late MAE saving, pooled q",0.6595450546688,0.2181781821818,False,19,11,7,1,2,1,0,0,,19,11,-0.03157894736842,0.1789473684211,0.2105263157895
+au,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,,0,0,0,0.1789473684211,0.1789473684211
+ca,consensus,earlier_us,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+ca,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.9447055294471,False,92,44,48,0,14,16,61,27,-12.76111111111,31,17,-27.80104166667,53.49754901961,73.3362745098
+ca,consensus,season,C,"no early MAE saving, no late MAE saving, pooled q",0.7602641310672,0.2933706629337,False,120,69,51,0,22,11,61,33,-1.982722710296,59,36,-7.497240656947,54.33939393939,58.99582232079
+ca,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,53.49754901961,53.49754901961
+ch,consensus,franc,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.976102389761,False,98,29,36,33,15,9,44,16,-0.004485865209303,54,13,-0.009948503552354,0.1205882352941,0.1276447538413
+ch,consensus,power,C,"no early MAE saving, pooled q",0.8444062260441,0.3837616238376,False,39,21,7,11,7,3,33,18,-0.005162011576737,6,3,0.0007823713527728,0.117277486911,0.1194517458111
+ch,consensus,rents,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+ch,consensus,rents_revised,C,"no early MAE saving, no late MAE saving, pooled q, vintage audit only",0.8533663189972,0.3928607139286,False,103,44,35,24,18,12,52,23,-0.004778558519994,51,21,-0.005115454042281,0.1205882352941,0.1255253328834
+ch,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.996200379962,False,129,41,52,36,15,18,61,17,-0.06666666666667,68,24,-0.05208333333333,0.1205882352941,0.1803921568627
+ch,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.1205882352941,0.1205882352941
+cn,consensus,epmi,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+cn,consensus,official,C,"no early MAE saving, pooled q",1,0.5476452354765,False,83,38,38,7,16,11,40,14,-0.02001299962492,43,24,0.019615427638,0.7027027027027,0.6970107765355
+cn,consensus,orders,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.9259074092591,False,6,2,4,0,0,2,0,0,,6,2,-0.07680770336715,0.6653846153846,0.7421923187518
+cn,consensus,orders_revised,D,"wrong more often than right, no early MAE saving, pooled q, vintage audit only",1,0.7804219578042,False,90,41,42,7,15,15,43,17,-0.0230025417611,47,24,0.0005044680500316,0.6362903225806,0.6446957695397
+cn,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.98900109989,False,92,36,50,6,10,22,37,12,-0.2338709677419,55,24,-0.4239583333333,0.6696202531646,1.018987341772
+cn,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.6696202531646,0.6696202531646
+de,consensus,base,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.995900409959,False,85,18,44,23,6,20,30,6,-0.02739984545517,55,12,-0.05959801371464,0.1419871794872,0.1889948838183
+de,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.977602239776,False,98,36,39,23,17,15,46,16,-0.05147058823529,52,20,-0.07578947368421,0.1426380368098,0.208282208589
+de,consensus,spain,C,"no early MAE saving, no late MAE saving, pooled q",0.4740616847406,0.1271872812719,False,76,36,22,18,17,8,26,11,-0.003563072138212,50,25,-0.002667465851878,0.1445652173913,0.1475506883738
+de,consensus,states,C,"thin or one era, no early MAE saving",0.02004244020042,0.001099890010999,False,14,13,0,1,1,0,0,0,,14,13,0.02139639639662,0.1121621621622,0.09076576576554
+de,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.1426380368098,0.1426380368098
+ea,consensus,available,A,,0.007288160072882,9.99900009999e-05,True,114,72,9,33,41,1,61,37,0.006565431312167,53,35,0.01299582962197,0.1176470588235,0.1080555577185
+ea,consensus,prices,B,no early MAE saving,0.02243986127703,0.001299870012999,False,118,57,24,37,26,9,56,27,-0.001249870033049,62,30,0.001114087504351,0.1192513368984,0.1192876244524
+ea,consensus,prices_revised,B,"no late MAE saving, vintage audit only",0.02004244020042,0.000999900009999,False,123,57,28,38,27,7,57,29,0.001065048779366,66,28,-0.001164710307574,0.1176470588235,0.117631308438
+ea,consensus,repeat,C,"no early MAE saving, no late MAE saving, pooled q",0.949042202698,0.4600539946005,False,113,48,30,35,24,11,68,26,-0.04259259259259,45,22,-0.03541666666667,0.1176470588235,0.156862745098
+ea,consensus,three,A,,0.007288160072882,9.99900009999e-05,True,70,43,8,19,22,2,13,6,0.001548954109581,57,37,0.01223433534586,0.1279661016949,0.1178145101493
+ea,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.1176470588235,0.1176470588235
+ec,consensus,available,A,,0.09204240866236,0.008699130086991,True,71,35,12,24,16,5,23,12,0.0004103370223389,48,23,0.00187739207188,0.1014084507042,0.1000063018174
+ec,consensus,prices,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.8384161583842,False,73,21,25,27,7,12,18,5,-0.006584357747196,55,16,-0.009978380922601,0.1014084507042,0.1102873593306
+ec,consensus,prices_revised,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q, vintage audit only",1,0.8047195280472,False,87,25,29,33,10,11,25,7,-0.006284050829056,62,18,-0.008632854139131,0.1014084507042,0.1092804248978
+ec,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.990300969903,False,98,31,34,33,12,12,32,9,-0.04615384615385,66,22,-0.05625,0.1013513513514,0.1540540540541
+ec,consensus,three,A,,0.03962937039629,0.002799720027997,True,63,33,14,16,15,5,13,7,0.001427489262875,50,26,0.002245815371166,0.1067796610169,0.1046933498872
+ec,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.1013513513514,0.1013513513514
+es,consensus,base,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.8787121287871,False,104,39,50,15,14,22,52,19,-0.01327606897643,52,20,-0.03652619597274,0.2623529411765,0.2886217281803
+es,consensus,electricity,C,"thin or one era, no early MAE saving, pooled q",0.1878357618784,0.03149685031497,False,54,33,15,6,14,3,0,0,,54,33,0.0219977977357,0.3193181818182,0.2973203840825
+es,consensus,electricity_revised,A,vintage audit only,0.02004244020042,0.001099890010999,True,89,54,22,13,26,5,31,18,0.002340788719021,58,36,0.02202220887775,0.2639053254438,0.2505010165172
+es,consensus,pump,B,pooled q,0.1836616338366,0.02789721027897,True,69,40,19,10,17,9,22,11,0.004917468307377,47,29,0.02649744930636,0.3058252427184,0.2864512822855
+es,consensus,pump_revised,A,vintage audit only,0.01490760014908,0.0004999500049995,True,100,59,26,15,27,12,40,23,0.01108656789474,60,36,0.01658929680126,0.2610778443114,0.2468609815297
+es,consensus,repeat,C,"no early MAE saving, no late MAE saving, pooled q",0.1479852014799,0.01849815018498,False,91,54,27,10,25,8,45,25,-0.0325,46,29,-0.08421052631579,0.2634285714286,0.324
+es,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.2634285714286,0.2634285714286
+fr,consensus,base,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.953504649535,False,32,8,20,4,4,6,0,0,,32,8,-0.04031882900722,0.1909090909091,0.2312279199163
+fr,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.8948105189481,False,25,10,11,4,2,5,0,0,,25,10,-0.07916666666667,0.1875,0.2666666666667
+fr,consensus,spain,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.9294070592941,False,7,1,4,2,1,0,0,0,,7,1,-0.0079293700729,0.175,0.1829293700729
+fr,consensus,tariff,C,"thin or one era, no early MAE saving, pooled q",0.693799710938,0.2326767323268,False,5,4,0,1,0,0,0,0,,5,4,0.01251867552499,0.1829787234043,0.1704600478793
+fr,consensus,tariff_revised,C,"thin or one era, no early MAE saving, pooled q, vintage audit only",0.1218163897896,0.01269873012699,False,6,6,0,0,0,0,0,0,,6,6,0.01211128337006,0.1795918367347,0.1674805533646
+fr,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,,0,0,0,0.1909090909091,0.1909090909091
+id,consensus,base,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.7674232576742,False,61,28,31,2,6,12,21,10,-0.04254207239885,40,18,-0.01743750561464,0.1188590604027,0.1465742745666
+id,consensus,fuel,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.8068193180682,False,79,35,40,4,8,9,35,15,-0.01368924741092,44,20,-0.002568523885562,0.1196,0.1267650896094
+id,consensus,local,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+id,consensus,local_revised,C,"thin or one era, no early MAE saving, pooled q, vintage audit only",0.1295470452955,0.01569843015698,False,41,26,13,2,10,4,0,0,,41,26,0.007128020512706,0.1159302325581,0.1088022120454
+id,consensus,repeat,C,"no early MAE saving, no late MAE saving, pooled q",1,0.5463453654635,False,82,41,36,5,11,9,30,15,-0.05147058823529,52,26,-0.03802469135802,0.1256375838926,0.1697986577181
+id,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.1270512820513,0.1270512820513
+jp,consensus,bonuses,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+jp,consensus,days,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.6788321167883,False,128,56,60,12,16,15,66,25,-0.05660439119482,62,31,-0.007362576900502,0.6098522167488,0.6431698386221
+jp,consensus,repeat,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.9401059894011,False,106,45,53,8,12,17,51,21,-0.2635514018692,55,24,-0.2854166666667,0.6098522167488,0.8837438423645
+jp,consensus,scheduled,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+jp,consensus,scheduled_revised,C,"no early MAE saving, pooled q, vintage audit only",0.5903409659034,0.1799820017998,False,106,57,38,11,17,14,64,31,-0.007150781800886,42,26,0.04524509803922,0.6125,0.5964546891633
+jp,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.6098522167488,0.6098522167488
+kr,consensus,base,C,"no late MAE saving, pooled q",1,0.6211378862114,False,94,40,35,19,21,15,34,16,0.005414323345505,60,24,-0.01991904796953,0.1753164556962,0.1848135471121
+kr,consensus,fuel,C,"no early MAE saving, no late MAE saving, pooled q",0.6595450546688,0.2188781121888,False,102,46,36,20,23,11,45,19,-0.007920830389567,57,27,-0.004486868479862,0.1748427672956,0.1807550539267
+kr,consensus,local,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+kr,consensus,local_revised,A,vintage audit only,0.00983901609839,0.0002999700029997,True,98,57,25,16,31,7,42,23,0.007724446858247,56,34,0.01006584336618,0.1748427672956,0.1657488243667
+kr,consensus,repeat,C,"no early MAE saving, no late MAE saving, pooled q",0.7147423188716,0.2511748825117,False,91,52,24,15,26,11,49,26,-0.0375,42,26,-0.03736263736264,0.179754601227,0.2171779141104
+kr,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.1781818181818,0.1781818181818
+ph,consensus,bsp,A,,0.03962937039629,0.002899710028997,True,31,19,5,7,8,1,18,11,0.005,13,8,0.01333333333333,0.2,0.191875
+ph,consensus,fuel,C,"no early MAE saving, pooled q",0.2149356492922,0.03669633036696,False,82,42,27,13,17,10,22,8,-0.01054333173069,60,34,0.0117078191568,0.2434108527132,0.2384301256852
+ph,consensus,local,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+ph,consensus,local_revised,C,"thin or one era, no early MAE saving, no late MAE saving, pooled q, vintage audit only",1,0.5242475752425,False,2,1,0,1,1,0,0,0,,2,1,-0.0007134032616899,0.4333333333333,0.434046736595
+ph,consensus,repeat,C,"no early MAE saving, no late MAE saving, pooled q",0.8111414210692,0.3500649935006,False,82,43,25,14,16,11,22,11,-0.04444444444444,60,32,-0.1,0.2425373134328,0.3238805970149
+ph,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.2407407407407,0.2407407407407
+th,consensus,base,D,"wrong more often than right, no early MAE saving, no late MAE saving, pooled q",1,0.8740125987401,False,86,38,45,3,9,16,35,19,-0.008493999405539,51,19,-0.02641688230373,0.2632214765101,0.282300802728
+th,consensus,fuel,A,,0.007288160072882,0.0001999800019998,True,100,69,30,1,25,5,34,22,0.003415585978838,66,47,0.02229537871768,0.2616339869281,0.2469892431765
+th,consensus,local,C,no eligible calls,,,False,0,0,0,0,0,0,0,0,,0,0,,,
+th,consensus,local_revised,C,"thin or one era, vintage audit only",0.04722727727227,0.003599640035996,True,54,38,16,0,10,4,3,3,0.02305572449983,51,35,0.02014707330842,0.3042168674699,0.2838945742102
+th,consensus,repeat,C,"no early MAE saving, no late MAE saving, pooled q",0.1836616338366,0.02749725027497,False,82,56,24,2,16,9,39,31,-0.01720588235294,43,25,-0.1420689655172,0.258064516129,0.3453548387097
+th,consensus,unbiased,C,zero correction,,,False,0,0,0,0,0,0,0,0,0,0,0,0,0.2569811320755,0.2569811320755

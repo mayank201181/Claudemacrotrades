@@ -1,0 +1,10 @@
+code,component,weight_per_1000_2022,old_nov25,old_dec25,old_nov26,old_dec25_mom_pct,old_nov26_yoy_pct,old_flat_dec26_yoy_pct,asof_20261225_ecos_nov26_pct,asof_20261225_kosis_nov26_pct,levels_file,comparison_file
+0,All items,1000,117.2,117.57,120.4,0.3156996587031,2.730375426621,2.407076635196,2.73,2.83,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+QB,Ex agriculture and petroleum,909.8,115.82,116.02,119.12,0.1726817475393,2.849248834398,2.671953111532,2.85,2.94,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+A01101,Rice,4.2,118.42,117.5,117.8,-0.7768957946293,-0.5235602094241,0.2553191489362,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+A01203,Pork,9.8,129.94,129.12,131.14,-0.6310604894567,0.9235031553024,1.564436183395,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+A017,Vegetables and seaweed,15.7,123.34,119.59,108.96,-3.040376195881,-11.65882925247,-8.888703068818,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+G02101,Gasoline,24.1,123.39,125.41,133.1,1.637085663344,7.869357322311,6.131887409298,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+G02102,Diesel,16.3,134.64,138.09,153.09,2.5623885918,13.70320855615,10.86248099066,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+D01101,Jeonse,54.2,105.32,105.4,106.87,0.07595898214965,1.471705279149,1.394686907021,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv
+D01102,Monthly rent,44.9,104.89,105,106.5,0.1048717704262,1.534941367147,1.428571428571,,,old_kr_cpi_vintage.json,vintage_macro_latest.csv

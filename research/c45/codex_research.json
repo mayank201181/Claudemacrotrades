@@ -1,0 +1,264 @@
+[
+  {
+    "topic": "Spain flash CPI · Annual roll",
+    "headline": "Spanish pump prices fell 9.16% in the dated window. The annual roll points the other way and has more errors than hits.",
+    "n": 104,
+    "base_rate": "On the same 104 calls, 39 above, 50 below and 15 exact.",
+    "caveat": "The sole current national forecast comes from an inferred Myfxbook currency row. November’s final differs from its flash.",
+    "assets": [
+      "Bund CFD",
+      "DE10Y",
+      "DE2Y",
+      "ES10Y",
+      "ES2Y",
+      "ES3Y",
+      "EUR",
+      "EUR peers",
+      "FBON",
+      "FBON implied",
+      "FGBL",
+      "FGBL implied",
+      "FGBS",
+      "FGBS implied"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "D",
+    "why_rejected": "Reference failed eligibility for a live call. Wrong more often than right, no early mae saving, no late mae saving, pooled q. The signal is diagnostic only."
+  },
+  {
+    "topic": "Korea CPI · Local Brent",
+    "headline": "The retail fuel and food backfill looks much better than the real-time record can support. The won crude proxy does not improve MAE in either era.",
+    "n": 102,
+    "base_rate": "On the same 102 calls, 34 above, 48 below and 20 exact.",
+    "caveat": "The historical food and pump panel uses reconstructed observations. November’s first print predates a basket update.",
+    "assets": [
+      "KR10Y",
+      "KR2Y",
+      "KRW",
+      "KRW peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "C",
+    "why_rejected": "Reference failed eligibility for a live call. No early mae saving, no late mae saving, pooled q. No current consensus."
+  },
+  {
+    "topic": "RatingDog manufacturing · NBS surprise",
+    "headline": "When the official PMI missed first, the private print beat 37 times and missed 36 times. Eight matched. New orders add too few verified calls.",
+    "n": 83,
+    "base_rate": "On the same 83 calls, 37 above, 39 below and 7 exact.",
+    "caveat": "The discontinued flash preceded many old monthly releases. The current NBS survey also differs by provider.",
+    "assets": [
+      "CN10Y",
+      "CN2Y",
+      "CNH",
+      "CNH peers",
+      "CNY",
+      "CNY peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "C",
+    "why_rejected": "Reference failed eligibility for a live call. No early mae saving, pooled q. The signal is diagnostic only."
+  },
+  {
+    "topic": "Indonesia CPI · Local Brent",
+    "headline": "The first and later December food baskets have opposite signs. The long crude proxy misses more often than it hits.",
+    "n": 79,
+    "base_rate": "On the same 79 calls, 33 above, 42 below and 4 exact.",
+    "caveat": "The Jan 4 project date conflicts with a Jan 1 FXStreet listing. The local fuel programme does not cover every commercial fuel.",
+    "assets": [
+      "ID10Y",
+      "ID2Y",
+      "ID5Y",
+      "IDR",
+      "IDR peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "D",
+    "why_rejected": "Reference failed eligibility for a live call. Wrong more often than right, no early mae saving, no late mae saving, pooled q. No current consensus."
+  },
+  {
+    "topic": "Philippines CPI · BSP centre",
+    "headline": "BSP’s midpoint has information beyond the displayed survey in the recovered sample. The latest band belongs to November.",
+    "n": 31,
+    "base_rate": "On the same 31 calls, 11 above, 13 below and 7 exact.",
+    "caveat": "Only one BSP archive commit also predates CPI. The others rely on dated reports. No matched PHP first-hour response.",
+    "assets": [
+      "PH10Y",
+      "PH2Y",
+      "PHP",
+      "PHP peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "A",
+    "why_rejected": "The reference passes both eras and the pooled test at q 0.0396. No current consensus."
+  },
+  {
+    "topic": "Thailand CPI · Local Brent",
+    "headline": "The crude signal is asymmetric. CPI missed on 42 of 49 downside calls. The 27 of 51 upside calls did not save absolute error.",
+    "n": 100,
+    "base_rate": "On the same 100 calls, 34 above, 65 below and 1 exact.",
+    "caveat": "Calendar conflict between Jan 5 and Jan 7. Most historical polls use one archive. The December diesel cut is separate from Brent.",
+    "assets": [
+      "TH10Y",
+      "TH1Y",
+      "THB",
+      "THB peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "A",
+    "why_rejected": "The reference passes both eras and the pooled test at q 0.0073. Current input is inside the gate."
+  },
+  {
+    "topic": "Switzerland CPI m/m · EUR/CHF",
+    "headline": "A weaker franc signals higher import costs, but the monthly surprise rule has more wrong signs than hits. The next annual tariff reset comes after December.",
+    "n": 98,
+    "base_rate": "On the same 98 calls, 28 above, 37 below and 33 exact.",
+    "caveat": "National electricity and a city tariff differ. The dated first rent series is short.",
+    "assets": [
+      "CH10Y",
+      "CH2Y",
+      "CHF",
+      "CHF peers",
+      "CONF"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "D",
+    "why_rejected": "Reference failed eligibility for a live call. Wrong more often than right, no early mae saving, no late mae saving, pooled q. No current consensus."
+  },
+  {
+    "topic": "France flash CPI · Spain",
+    "headline": "Spain rarely leads a French annual survey with enough history. Regulated power produced only a handful of dated first calls.",
+    "n": 7,
+    "base_rate": "On the same 7 calls, 3 above, 2 below and 2 exact.",
+    "caveat": "The annual survey archive is discontinuous. Monthly proxies in the euro rules never replace the French target.",
+    "assets": [
+      "Bund CFD",
+      "DE10Y",
+      "DE2Y",
+      "EUR",
+      "EUR peers",
+      "FGBL",
+      "FGBL implied",
+      "FGBS",
+      "FGBS implied",
+      "FOAT",
+      "FOAT implied",
+      "FR10Y",
+      "FR2Y"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "D",
+    "why_rejected": "Reference failed eligibility for a live call. Wrong more often than right, no early mae saving, no late mae saving, pooled q. The signal is diagnostic only."
+  },
+  {
+    "topic": "Germany flash CPI · First three states",
+    "headline": "The first state packet got 13 of 14 calls right with one exact print. All 43 paired third-state clocks were tied. Only six of the 14 survive every eligible tied set.",
+    "n": 14,
+    "base_rate": "On the same 14 calls, 3 above, 10 below and 1 exact.",
+    "caveat": "No pre-2019 state sample. Cash and futures coverage differ across regimes.",
+    "assets": [
+      "Bund CFD",
+      "DE10Y",
+      "DE2Y",
+      "EUR",
+      "EUR peers",
+      "FGBL",
+      "FGBL implied",
+      "FGBS",
+      "FGBS implied"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "C",
+    "why_rejected": "Reference failed eligibility for a live call. Thin or one era, no early mae saving. The signal is diagnostic only."
+  },
+  {
+    "topic": "Australia monthly CPI · Prior two",
+    "headline": "The previous two prints gave only 5 hits in 18 calls. The MI and NZ gauge gave 12 in 18, confined to one era.",
+    "n": 18,
+    "base_rate": "On the same 18 calls, 9 above, 7 below and 2 exact.",
+    "caveat": "The monthly indicator and complete index differ. The support proxy tracks direction, not individual bills.",
+    "assets": [
+      "AU10Y",
+      "AU2Y",
+      "AUD",
+      "AUD peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "D",
+    "why_rejected": "Reference failed eligibility for a live call. Wrong more often than right, no early mae saving, no late mae saving, pooled q. No current consensus."
+  },
+  {
+    "topic": "Euro flash HICP · Three countries",
+    "headline": "After Spain, France and Germany beat, euro headline beat 13 times and matched twice. Recent forecasts left less. On all 24 dates in 2025–26 with a later poll, the frozen headline adjustment slightly increased absolute error.",
+    "n": 70,
+    "base_rate": "On the same 70 calls, 30 above, 21 below and 19 exact.",
+    "caveat": "Some country inputs are monthly. The annual-only result is 10 of 11. Only two upside calls appear in the last 24 observations.",
+    "assets": [
+      "Bund CFD",
+      "DE10Y",
+      "DE2Y",
+      "EUR",
+      "EUR peers",
+      "FGBL",
+      "FGBL implied",
+      "FGBS",
+      "FGBS implied"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "A",
+    "why_rejected": "The reference passes both eras and the pooled test at q 0.0073. Wait for all three national releases."
+  },
+  {
+    "topic": "Euro flash core · Three countries",
+    "headline": "Headline and core were both right on just 14 of 32 joint upside calls. Core gained only about 0.002 pp in mean absolute error.",
+    "n": 63,
+    "base_rate": "On the same 63 calls, 24 above, 23 below and 16 exact.",
+    "caveat": "Core and headline share one market event. The annual-only unanimity sample is small.",
+    "assets": [
+      "Bund CFD",
+      "DE10Y",
+      "DE2Y",
+      "EUR",
+      "EUR peers",
+      "FGBL",
+      "FGBL implied",
+      "FGBS",
+      "FGBS implied"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "A",
+    "why_rejected": "The reference passes both eras and the pooled test at q 0.0396. Wait for all three national releases."
+  },
+  {
+    "topic": "Japan cash earnings · Workdays",
+    "headline": "Scheduled pay is not an adequate substitute for a verified prior total-pay surprise. One extra working day did not make the calendar rule dependable.",
+    "n": 128,
+    "base_rate": "On the same 128 calls, 60 above, 56 below and 12 exact.",
+    "caveat": "Settlement growth does not identify November payroll payments. The older scheduled-pay panel differs in scope.",
+    "assets": [
+      "JP10Y",
+      "JP2Y",
+      "JPY",
+      "JPY peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "D",
+    "why_rejected": "Reference failed eligibility for a live call. Wrong more often than right, no early mae saving, no late mae saving, pooled q. No current consensus."
+  },
+  {
+    "topic": "Canada employment · Season",
+    "headline": "Eleven of 17 December payroll releases beat. The December rule cleared its own threshold only twice, one right and one wrong.",
+    "n": 120,
+    "base_rate": "On the same 120 calls, 62 above, 58 below and 0 exact.",
+    "caveat": "US payrolls at the same minute can cancel a Canadian move in USD/CAD. Use peers for attribution.",
+    "assets": [
+      "CA10Y",
+      "CA2Y",
+      "CAD",
+      "CAD peers"
+    ],
+    "as_of": "2026-12-27T00:17:00Z",
+    "grade": "C",
+    "why_rejected": "Reference failed eligibility for a live call. No early mae saving, no late mae saving, pooled q. No current consensus."
+  }
+]

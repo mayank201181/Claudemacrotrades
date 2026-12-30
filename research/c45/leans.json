@@ -1,0 +1,2347 @@
+[
+  {
+    "release": "es",
+    "name": "Spain flash CPI",
+    "period": "2026-12",
+    "time_utc": "2026-12-30T08:00:00Z",
+    "time_sgt": "2026-12-30T16:00:00+08:00",
+    "last_first": 4.1,
+    "last_calendar": null,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "fflive.json",
+        "source": "ForexFactory",
+        "time_utc": "2026-12-30T08:00:00Z",
+        "value": null,
+        "previous": null,
+        "snapshot_utc": "2026-12-21T04:39:03Z"
+      },
+      {
+        "file": "mfb.json",
+        "source": "Myfxbook",
+        "time_utc": "2026-12-30T08:00:00Z",
+        "value": 3.7,
+        "previous": 4.0,
+        "snapshot_utc": "2026-12-26T02:01:26Z"
+      },
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2026-12-30T08:00:00Z",
+        "value": null,
+        "previous": 4.0,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2026-12-30T08:00:00Z",
+        "value": null,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "% y/y",
+    "consensus": 3.7,
+    "poll_source": "mfb.json",
+    "source": "Myfxbook",
+    "snapshot_utc": "2026-12-26T02:01:26Z",
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": "2026-12-26T02:01:26Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 104,
+    "hits": 39,
+    "wrong": 50,
+    "ties": 15,
+    "history_side": "both",
+    "grade": "D",
+    "reference": "base",
+    "reason": "reference below A",
+    "correction": null,
+    "market": {
+      "asset": "EUR",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 39.0,
+      "right_med": -1.170989571,
+      "wrong_n": 50.0,
+      "wrong_med": 1.547184828,
+      "tie_n": 15.0,
+      "tie_med": 5.97757321,
+      "ordinary_n": 187.0,
+      "ordinary_abs": 7.094425466,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 104.0,
+      "prior_hour_aligned": 0.528846154,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "es_roll",
+        "time_utc": "2026-11-27T08:00:00Z",
+        "value": 4.201166181,
+        "actual": 4.201166181,
+        "consensus": null,
+        "component": 4.201166181,
+        "source": "es first annual t-1, t-12, t-13",
+        "vintage": "first"
+      }
+    ],
+    "rules": [
+      {
+        "model": "base",
+        "grade": "D",
+        "ready": true,
+        "raw": 0.125291545,
+        "gate": 0.08561458,
+        "mechanical": "above",
+        "inputs": [
+          {
+            "series": "es_roll",
+            "time_utc": "2026-11-27T08:00:00Z",
+            "value": 4.201166181,
+            "actual": 4.201166181,
+            "consensus": null,
+            "component": 4.201166181,
+            "source": "es first annual t-1, t-12, t-13",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "pump",
+        "grade": "B",
+        "ready": true,
+        "raw": -0.351332879,
+        "gate": 0.056076001,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "es_pump_first",
+            "time_utc": "2026-12-24T00:00:00Z",
+            "value": -9.158157345,
+            "actual": -9.158157345,
+            "consensus": null,
+            "component": -2.922147331,
+            "source": "WOBD",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "electricity",
+        "grade": "C",
+        "ready": true,
+        "raw": 0.059929569,
+        "gate": 0.066539714,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "es_spot_first",
+            "time_utc": "2026-12-25T00:00:00Z",
+            "value": 17.02978559,
+            "actual": 17.02978559,
+            "consensus": null,
+            "component": 0.498453288,
+            "source": "OM",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": true,
+        "raw": -0.6,
+        "gate": 0.236910136,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-11-27T08:00:00Z",
+            "value": -0.6,
+            "actual": -0.6,
+            "consensus": null,
+            "component": -0.6,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "kr",
+    "name": "Korea CPI",
+    "period": "2026-12",
+    "time_utc": "2026-12-30T23:00:00Z",
+    "time_sgt": "2026-12-31T07:00:00+08:00",
+    "last_first": 2.7,
+    "last_calendar": 2.7,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2026-12-30T23:00:00Z",
+        "value": null,
+        "previous": 2.7,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2026-12-30T23:00:00Z",
+        "value": null,
+        "previous": 2.7,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2026-12-30T23:00:00Z",
+        "value": null,
+        "previous": 2.7,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2026-12-30T23:00:00Z",
+        "value": null,
+        "previous": 2.7,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "unavailable",
+    "unit": "% y/y",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 102,
+    "hits": 46,
+    "wrong": 36,
+    "ties": 20,
+    "history_side": "both",
+    "grade": "C",
+    "reference": "fuel",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "KRW",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 2.0,
+      "right_med": -2.952485391,
+      "wrong_n": 2.0,
+      "wrong_med": 2.862351909,
+      "tie_n": 1.0,
+      "tie_med": -5.88042038,
+      "ordinary_n": 5.0,
+      "ordinary_abs": 5.88042038,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 5.0,
+      "prior_hour_aligned": 0.8,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "kr_oil",
+        "time_utc": "2026-12-25T23:59:59Z",
+        "value": -4.093550534,
+        "actual": -4.093550534,
+        "consensus": null,
+        "component": -0.452837856,
+        "source": "EIA RBRTED × ECB KRW/USD",
+        "vintage": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "model": "fuel",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.029399531,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "kr_oil",
+            "time_utc": "2026-12-25T23:59:59Z",
+            "value": -4.093550534,
+            "actual": -4.093550534,
+            "consensus": null,
+            "component": -0.452837856,
+            "source": "EIA RBRTED × ECB KRW/USD",
+            "vintage": "proxy"
+          }
+        ]
+      },
+      {
+        "model": "base",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.044943026,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "kr_roll",
+            "time_utc": "2026-12-01T23:00:00Z",
+            "value": 2.800391007,
+            "actual": 2.800391007,
+            "consensus": null,
+            "component": 2.800391007,
+            "source": "kr first annual t-1, t-12, t-13",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "local",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "kr_food_first",
+            "time_utc": "2026-12-24T16:17:08Z",
+            "value": 7.654817623,
+            "actual": 7.654817623,
+            "consensus": null,
+            "component": null,
+            "source": "v_kr_2026-12.csv; days 1-21; mean of matched category medians",
+            "vintage": "bound"
+          },
+          {
+            "series": "kr_policy",
+            "time_utc": "2026-12-26T00:40:00Z",
+            "value": -1.0,
+            "actual": -1.0,
+            "consensus": null,
+            "component": -2.474873734,
+            "source": "Supply cap cut KRW60/l 12 Dec, held 24 Dec at 1724 gasoline and 1713 diesel KRW/l",
+            "vintage": "bound"
+          },
+          {
+            "series": "kr_pump_first",
+            "time_utc": "2026-12-26T15:45:54Z",
+            "value": -2.039802471,
+            "actual": -2.039802471,
+            "consensus": null,
+            "component": null,
+            "source": "Opinet national gasoline and diesel, 17-24",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.107798823,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "cn",
+    "name": "RatingDog manufacturing",
+    "period": "2026-12",
+    "time_utc": "2027-01-04T01:45:00Z",
+    "time_sgt": "2027-01-04T09:45:00+08:00",
+    "last_first": 51.6,
+    "last_calendar": null,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-04T01:45:00Z",
+        "value": 51.3,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2027-01-04T01:45:00Z",
+        "value": null,
+        "previous": 51.6,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-04T01:45:00Z",
+        "value": 51.3,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-04T01:45:00Z",
+        "value": 51.3,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "index",
+    "consensus": 51.3,
+    "poll_source": "tv.csv",
+    "source": "TradingView",
+    "snapshot_utc": "2026-12-26T04:38:40Z",
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": "2026-12-26T04:38:40Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 83,
+    "hits": 38,
+    "wrong": 38,
+    "ties": 7,
+    "history_side": "both",
+    "grade": "C",
+    "reference": "official",
+    "reason": "reference below A",
+    "correction": null,
+    "market": {
+      "asset": "CNH",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 37.0,
+      "right_med": 1.043497447,
+      "wrong_n": 34.0,
+      "wrong_med": -0.899167131,
+      "tie_n": 7.0,
+      "tie_med": -0.811652932,
+      "ordinary_n": 147.0,
+      "ordinary_abs": 3.809749275,
+      "pre_n": 44.0,
+      "pre_aligned": 0.545454545,
+      "hour_n": 78.0,
+      "prior_hour_aligned": 0.423076923,
+      "priced_med": -0.731776806,
+      "unpriced_med": -0.101815556,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "official",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.068184288,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "orders",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.164364044,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "epmi",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": true,
+        "raw": 0.2,
+        "gate": 0.487478089,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-12-01T01:45:00Z",
+            "value": 0.2,
+            "actual": 0.2,
+            "consensus": null,
+            "component": 0.2,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "id",
+    "name": "Indonesia CPI",
+    "period": "2026-12",
+    "time_utc": "2027-01-04T04:00:00Z",
+    "time_sgt": "2027-01-04T12:00:00+08:00",
+    "last_first": 3.01,
+    "last_calendar": null,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2027-01-01T04:00:00Z",
+        "value": null,
+        "previous": 3.01,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-04T04:00:00Z",
+        "value": null,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": true,
+    "consensus_type": "unavailable",
+    "unit": "% y/y",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 79,
+    "hits": 35,
+    "wrong": 40,
+    "ties": 4,
+    "history_side": "both",
+    "grade": "D",
+    "reference": "fuel",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "IDR",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 5.0,
+      "right_med": -3.951119065,
+      "wrong_n": 2.0,
+      "wrong_med": 3.807334623,
+      "tie_n": 0.0,
+      "tie_med": null,
+      "ordinary_n": 8.0,
+      "ordinary_abs": 4.406431656,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 3.0,
+      "prior_hour_aligned": 0.0,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "id_oil",
+        "time_utc": "2026-12-25T23:59:59Z",
+        "value": -1.781870627,
+        "actual": -1.781870627,
+        "consensus": null,
+        "component": -0.269178409,
+        "source": "EIA RBRTED × ECB IDR/USD",
+        "vintage": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "model": "fuel",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.019906125,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "id_oil",
+            "time_utc": "2026-12-25T23:59:59Z",
+            "value": -1.781870627,
+            "actual": -1.781870627,
+            "consensus": null,
+            "component": -0.269178409,
+            "source": "EIA RBRTED × ECB IDR/USD",
+            "vintage": "proxy"
+          }
+        ]
+      },
+      {
+        "model": "base",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.047855554,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "id_roll",
+            "time_utc": "2026-12-01T04:00:00Z",
+            "value": 2.809825107,
+            "actual": 2.809825107,
+            "consensus": null,
+            "component": 2.809825107,
+            "source": "id first annual t-1, t-12, t-13",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "local",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "id_food_first",
+            "time_utc": "2026-12-25T17:11:41Z",
+            "value": -0.048299816,
+            "actual": -0.048299816,
+            "consensus": null,
+            "component": null,
+            "source": "price.parquet; days 1-21; mean of matched category medians",
+            "vintage": "bound"
+          },
+          {
+            "series": "id_policy",
+            "time_utc": "2026-12-10T22:50:00Z",
+            "value": 0.0,
+            "actual": 0.0,
+            "consensus": null,
+            "component": null,
+            "source": "subsidised fuel price frozen through 31 Dec",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.098515643,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "ph",
+    "name": "Philippines CPI",
+    "period": "2026-12",
+    "time_utc": "2027-01-05T01:00:00Z",
+    "time_sgt": "2027-01-05T09:00:00+08:00",
+    "last_first": 7.4,
+    "last_calendar": null,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-05T01:00:00Z",
+        "value": null,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "unavailable",
+    "unit": "% y/y",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 31,
+    "hits": 19,
+    "wrong": 5,
+    "ties": 7,
+    "history_side": "both",
+    "grade": "A",
+    "reference": "bsp",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "PHP",
+      "unit": "FX bp",
+      "horizon": "ECB fix",
+      "right_n": 19.0,
+      "right_med": 8.247722795,
+      "wrong_n": 5.0,
+      "wrong_med": -7.816517615,
+      "tie_n": 7.0,
+      "tie_med": -4.703565069,
+      "ordinary_n": 144.0,
+      "ordinary_abs": 20.755160051,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 0.0,
+      "prior_hour_aligned": null,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "bsp",
+        "grade": "A",
+        "ready": false,
+        "raw": null,
+        "gate": 0.014507437,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "fuel",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.036769418,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "ph_oil",
+            "time_utc": "2026-12-25T23:59:59Z",
+            "value": -2.076668253,
+            "actual": -2.076668253,
+            "consensus": null,
+            "component": -0.264583217,
+            "source": "EIA RBRTED × ECB PHP/USD",
+            "vintage": "proxy"
+          }
+        ]
+      },
+      {
+        "model": "local",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "ph_food_first",
+            "time_utc": "2026-12-25T12:54:49Z",
+            "value": -5.331867344,
+            "actual": -5.331867344,
+            "consensus": null,
+            "component": null,
+            "source": "v_ph_2026-12.csv; days 1-21; mean of matched category medians",
+            "vintage": "bound"
+          },
+          {
+            "series": "ph_policy",
+            "time_utc": "2026-12-24T15:40:00Z",
+            "value": 0.0,
+            "actual": 0.0,
+            "consensus": null,
+            "component": null,
+            "source": "LPG and kerosene excise suspension renewed, no new cut",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.209046801,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": {
+      "gap": 0.058029748,
+      "text": "Require a dated BSP midpoint and survey more than 0.05803 pp apart."
+    },
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "th",
+    "name": "Thailand CPI",
+    "period": "2026-12",
+    "time_utc": "2027-01-05T03:30:00Z",
+    "time_sgt": "2027-01-05T11:30:00+08:00",
+    "last_first": 3.13,
+    "last_calendar": 3.13,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-05T03:30:00Z",
+        "value": 3.08,
+        "previous": 3.13,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2027-01-05T03:30:00Z",
+        "value": null,
+        "previous": 3.13,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-05T03:30:00Z",
+        "value": 3.08,
+        "previous": 3.13,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-05T03:30:00Z",
+        "value": 3.08,
+        "previous": 3.13,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-07T03:30:00Z",
+        "value": null,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": true,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "% y/y",
+    "consensus": 3.08,
+    "poll_source": "tv.csv",
+    "source": "TradingView",
+    "snapshot_utc": "2026-12-26T04:38:40Z",
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": "2026-12-26T04:38:40Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 100,
+    "hits": 69,
+    "wrong": 30,
+    "ties": 1,
+    "history_side": "both",
+    "grade": "A",
+    "reference": "fuel",
+    "reason": "below gate",
+    "correction": null,
+    "market": {
+      "asset": "THB",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 44.0,
+      "right_med": -0.635111013,
+      "wrong_n": 20.0,
+      "wrong_med": -2.865490983,
+      "tie_n": 1.0,
+      "tie_med": 4.457569584,
+      "ordinary_n": 94.0,
+      "ordinary_abs": 5.151544657,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 57.0,
+      "prior_hour_aligned": 0.526315789,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "th_oil",
+        "time_utc": "2026-12-25T23:59:59Z",
+        "value": -2.344687044,
+        "actual": -2.344687044,
+        "consensus": null,
+        "component": -0.268588395,
+        "source": "EIA RBRTED × ECB THB/USD",
+        "vintage": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "model": "fuel",
+        "grade": "A",
+        "ready": true,
+        "raw": -0.034284227,
+        "gate": 0.065400922,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "th_oil",
+            "time_utc": "2026-12-25T23:59:59Z",
+            "value": -2.344687044,
+            "actual": -2.344687044,
+            "consensus": null,
+            "component": -0.268588395,
+            "source": "EIA RBRTED × ECB THB/USD",
+            "vintage": "proxy"
+          }
+        ]
+      },
+      {
+        "model": "base",
+        "grade": "D",
+        "ready": true,
+        "raw": -0.041795277,
+        "gate": 0.087090383,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "th_roll",
+            "time_utc": "2026-12-04T03:30:00Z",
+            "value": 2.912818893,
+            "actual": 2.912818893,
+            "consensus": null,
+            "component": 2.912818893,
+            "source": "th first annual t-1, t-12, t-13",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "local",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "th_policy",
+            "time_utc": "2026-12-13T10:00:00Z",
+            "value": -1.0,
+            "actual": -1.0,
+            "consensus": null,
+            "component": null,
+            "source": "B7 and B20 cut by 0.70 baht/l on 12 Dec",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": true,
+        "raw": -0.42,
+        "gate": 0.263652782,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-12-04T03:30:00Z",
+            "value": -0.42,
+            "actual": -0.42,
+            "consensus": null,
+            "component": -0.42,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": {
+      "low": -5.185797897,
+      "high": 6.757068669,
+      "text": "Closed oil window -2.345%, gate <-5.186% or >+6.757%."
+    },
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "ch",
+    "name": "Switzerland CPI m/m",
+    "period": "2026-12",
+    "time_utc": "2027-01-05T07:30:00Z",
+    "time_sgt": "2027-01-05T15:30:00+08:00",
+    "last_first": -0.3,
+    "last_calendar": null,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2027-01-05T07:30:00Z",
+        "value": null,
+        "previous": -0.3,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-05T07:30:00Z",
+        "value": null,
+        "previous": null,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "unavailable",
+    "unit": "% m/m",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 98,
+    "hits": 29,
+    "wrong": 36,
+    "ties": 33,
+    "history_side": "both",
+    "grade": "D",
+    "reference": "franc",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "CHF",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 29.0,
+      "right_med": 10.573334606,
+      "wrong_n": 36.0,
+      "wrong_med": -1.962832916,
+      "tie_n": 33.0,
+      "tie_med": -0.477931513,
+      "ordinary_n": 204.0,
+      "ordinary_abs": 9.727363413,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 97.0,
+      "prior_hour_aligned": 0.597938144,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "ch_fx",
+        "time_utc": "2026-12-25T00:00:00Z",
+        "value": 0.815936527,
+        "actual": 0.815936527,
+        "consensus": null,
+        "component": 0.973284097,
+        "source": "FX",
+        "vintage": "bound"
+      }
+    ],
+    "rules": [
+      {
+        "model": "franc",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.019409559,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "ch_fx",
+            "time_utc": "2026-12-25T00:00:00Z",
+            "value": 0.815936527,
+            "actual": 0.815936527,
+            "consensus": null,
+            "component": 0.973284097,
+            "source": "FX",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "rents",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "ch_rent_first",
+            "time_utc": "2026-12-02T08:38:07Z",
+            "value": 0.0,
+            "actual": 0.0,
+            "consensus": null,
+            "component": -0.645198864,
+            "source": "FSO11",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "power",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.012141474,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "ch_tariff",
+            "time_utc": "2026-01-02T00:00:00Z",
+            "value": 0.0,
+            "actual": 0.0,
+            "consensus": null,
+            "component": -0.17935987,
+            "source": "CH2",
+            "vintage": "proxy"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.083068789,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "fr",
+    "name": "France flash CPI",
+    "period": "2026-12",
+    "time_utc": "2027-01-05T07:45:00Z",
+    "time_sgt": "2027-01-05T15:45:00+08:00",
+    "last_first": 2.9,
+    "last_calendar": 2.9,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-05T07:45:00Z",
+        "value": 2.9,
+        "previous": 2.9,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-05T07:45:00Z",
+        "value": 2.9,
+        "previous": 2.9,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-05T07:45:00Z",
+        "value": 2.9,
+        "previous": 2.9,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "% y/y",
+    "consensus": 2.9,
+    "poll_source": "tv.csv",
+    "source": "TradingView",
+    "snapshot_utc": "2026-12-26T04:38:40Z",
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": "2026-12-26T04:38:40Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 7,
+    "hits": 1,
+    "wrong": 4,
+    "ties": 2,
+    "history_side": "both",
+    "grade": "D",
+    "reference": "spain",
+    "reason": "reference below A",
+    "correction": null,
+    "market": {
+      "asset": "EUR",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 1.0,
+      "right_med": -20.801051631,
+      "wrong_n": 4.0,
+      "wrong_med": -5.626396036,
+      "tie_n": 2.0,
+      "tie_med": -8.526516566,
+      "ordinary_n": 67.0,
+      "ordinary_abs": 7.94925766,
+      "pre_n": 6.0,
+      "pre_aligned": 0.333333333,
+      "hour_n": 7.0,
+      "prior_hour_aligned": 0.428571429,
+      "priced_med": -6.203484975,
+      "unpriced_med": -17.477977018,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "spain",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.032338656,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "tariff",
+        "grade": "C",
+        "ready": true,
+        "raw": -0.003208175,
+        "gate": 0.028929844,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "fr_tariff_first",
+            "time_utc": "2026-12-02T00:00:00Z",
+            "value": 0.0,
+            "actual": 0.0,
+            "consensus": null,
+            "component": -0.055828047,
+            "source": "FR",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "base",
+        "grade": "D",
+        "ready": true,
+        "raw": 0.025520833,
+        "gate": 0.049672895,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "fr_roll",
+            "time_utc": "2026-11-27T07:45:00Z",
+            "value": 3.002083333,
+            "actual": 3.002083333,
+            "consensus": null,
+            "component": 3.002083333,
+            "source": "fr first annual t-1, t-12, t-13",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": true,
+        "raw": -0.3,
+        "gate": 0.117156057,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-11-27T07:45:00Z",
+            "value": -0.3,
+            "actual": -0.3,
+            "consensus": null,
+            "component": -0.3,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "de",
+    "name": "Germany flash CPI",
+    "period": "2026-12",
+    "time_utc": "2027-01-05T13:00:00Z",
+    "time_sgt": "2027-01-05T21:00:00+08:00",
+    "last_first": 2.6,
+    "last_calendar": 2.6,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-05T13:00:00Z",
+        "value": 2.9,
+        "previous": 2.6,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "fxs.json",
+        "source": "FXStreet",
+        "time_utc": "2027-01-05T13:00:00Z",
+        "value": null,
+        "previous": 2.6,
+        "snapshot_utc": "2026-12-26T17:05:55Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-05T13:00:00Z",
+        "value": 2.9,
+        "previous": 2.6,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-05T13:00:00Z",
+        "value": 2.9,
+        "previous": 2.6,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "% y/y",
+    "consensus": 2.9,
+    "poll_source": "tv.csv",
+    "source": "TradingView",
+    "snapshot_utc": "2026-12-26T04:38:40Z",
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": "2026-12-26T04:38:40Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 14,
+    "hits": 13,
+    "wrong": 0,
+    "ties": 1,
+    "history_side": "both",
+    "grade": "C",
+    "reference": "states",
+    "reason": "reference below A",
+    "correction": null,
+    "market": {
+      "asset": "EUR",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 12.0,
+      "right_med": 9.537475605,
+      "wrong_n": 0.0,
+      "wrong_med": null,
+      "tie_n": 1.0,
+      "tie_med": 3.134189423,
+      "ordinary_n": 174.0,
+      "ordinary_abs": 7.581283469,
+      "pre_n": 13.0,
+      "pre_aligned": 0.615384615,
+      "hour_n": 13.0,
+      "prior_hour_aligned": 0.461538462,
+      "priced_med": 8.377603057,
+      "unpriced_med": 10.626590244,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "states",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.028482406,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "spain",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.030380959,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "base",
+        "grade": "D",
+        "ready": true,
+        "raw": 0.050982318,
+        "gate": 0.077548669,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "de_roll",
+            "time_utc": "2026-11-30T13:00:00Z",
+            "value": 3.103929273,
+            "actual": 3.103929273,
+            "consensus": null,
+            "component": 3.103929273,
+            "source": "de first annual t-1, t-12, t-13",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": true,
+        "raw": -0.1,
+        "gate": 0.145251462,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-11-30T13:00:00Z",
+            "value": -0.1,
+            "actual": -0.1,
+            "consensus": null,
+            "component": -0.1,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": {
+      "change_low": 0.186070378,
+      "change_high": 0.413929622,
+      "received_states": 0,
+      "text": "Diagnostic only. State mean change <+0.1861 or >+0.4139 pp. Received 0."
+    },
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "au",
+    "name": "Australia monthly CPI",
+    "period": "2026-11",
+    "time_utc": "2027-01-06T00:30:00Z",
+    "time_sgt": "2027-01-06T08:30:00+08:00",
+    "last_first": 4.9,
+    "last_calendar": 4.9,
+    "last_period": "2026-10",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T00:30:00Z",
+        "value": null,
+        "previous": 4.9,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T00:30:00Z",
+        "value": null,
+        "previous": 4.9,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-06T00:30:00Z",
+        "value": null,
+        "previous": 4.9,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "unavailable",
+    "unit": "% y/y",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 18,
+    "hits": 5,
+    "wrong": 11,
+    "ties": 2,
+    "history_side": "both",
+    "grade": "D",
+    "reference": "prior_two",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "AUD",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 5.0,
+      "right_med": 26.650124955,
+      "wrong_n": 11.0,
+      "wrong_med": -14.198628823,
+      "tie_n": 2.0,
+      "tie_med": 18.609987935,
+      "ordinary_n": 50.0,
+      "ordinary_abs": 15.950092273,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 18.0,
+      "prior_hour_aligned": 0.388888889,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "au_prior",
+        "time_utc": "2026-11-25T00:30:00Z",
+        "value": 4.6,
+        "actual": 4.6,
+        "consensus": null,
+        "component": 4.6,
+        "source": "last two monthly annual firsts",
+        "vintage": "first"
+      }
+    ],
+    "rules": [
+      {
+        "model": "prior_two",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.053500446,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "au_prior",
+            "time_utc": "2026-11-25T00:30:00Z",
+            "value": 4.6,
+            "actual": 4.6,
+            "consensus": null,
+            "component": 4.6,
+            "source": "last two monthly annual firsts",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "gauge",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.035587378,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "mi",
+            "time_utc": "2026-11-30T00:00:00Z",
+            "value": -0.3,
+            "actual": -0.3,
+            "consensus": null,
+            "component": -1.560664398,
+            "source": "FXS",
+            "vintage": "first"
+          },
+          {
+            "series": "nz",
+            "time_utc": "2026-12-17T21:45:00Z",
+            "value": 0.5,
+            "actual": 0.5,
+            "consensus": null,
+            "component": 0.245118781,
+            "source": "FXS",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "energy",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.03960582,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "au_oil",
+            "time_utc": "2026-11-25T23:59:59Z",
+            "value": -23.17778655,
+            "actual": -23.17778655,
+            "consensus": null,
+            "component": -2.260188336,
+            "source": "EIA RBRTED × ECB AUD/USD",
+            "vintage": "proxy"
+          },
+          {
+            "series": "au_rebate",
+            "time_utc": "2026-05-05T14:00:00Z",
+            "value": 1.0,
+            "actual": 1.0,
+            "consensus": null,
+            "component": 0.850420064,
+            "source": "RBA, net withdrawal y/y rba_2026_may_economic-conditions.html",
+            "vintage": "proxy"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 0.143451146,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "ea",
+    "name": "Euro flash HICP",
+    "period": "2026-12",
+    "time_utc": "2027-01-06T10:00:00Z",
+    "time_sgt": "2027-01-06T18:00:00+08:00",
+    "last_first": 3.7,
+    "last_calendar": 3.7,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T10:00:00Z",
+        "value": 3.7,
+        "previous": 3.7,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T10:00:00Z",
+        "value": 3.7,
+        "previous": 3.7,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-06T10:00:00Z",
+        "value": 3.7,
+        "previous": 3.7,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "% y/y",
+    "consensus": 3.7,
+    "poll_source": "tv.csv",
+    "source": "TradingView",
+    "snapshot_utc": "2026-12-26T04:38:40Z",
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": "2026-12-26T04:38:40Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 70,
+    "hits": 43,
+    "wrong": 8,
+    "ties": 19,
+    "history_side": "both",
+    "grade": "A",
+    "reference": "three",
+    "reason": "waiting for input or history",
+    "correction": null,
+    "market": {
+      "asset": "EUR",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 43.0,
+      "right_med": -0.355517634,
+      "wrong_n": 8.0,
+      "wrong_med": -6.754363732,
+      "tie_n": 19.0,
+      "tie_med": -0.165356219,
+      "ordinary_n": 204.0,
+      "ordinary_abs": 6.302935096,
+      "pre_n": 60.0,
+      "pre_aligned": 0.55,
+      "hour_n": 70.0,
+      "prior_hour_aligned": 0.542857143,
+      "priced_med": -0.801603207,
+      "unpriced_med": -0.165356219,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "three",
+        "grade": "A",
+        "ready": false,
+        "raw": null,
+        "gate": 0.020862846,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "available",
+        "grade": "A",
+        "ready": true,
+        "raw": 0.00196451,
+        "gate": 0.020075605,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "be_change",
+            "time_utc": "2026-12-23T10:30:00Z",
+            "value": 0.06,
+            "actual": 0.06,
+            "consensus": null,
+            "component": 0.033958033,
+            "source": "FXS vs FXS",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "prices",
+        "grade": "B",
+        "ready": true,
+        "raw": -0.060490049,
+        "gate": 0.01821992,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "ea_gas",
+            "time_utc": "2026-12-25T00:00:00Z",
+            "value": -15.21268589,
+            "actual": -15.21268589,
+            "consensus": null,
+            "component": -0.843008535,
+            "source": "TTF",
+            "vintage": "proxy"
+          },
+          {
+            "series": "ea_pump_first",
+            "time_utc": "2026-12-24T00:00:00Z",
+            "value": -5.647683241,
+            "actual": -5.647683241,
+            "consensus": null,
+            "component": -1.810632911,
+            "source": "WOBD",
+            "vintage": "proxy"
+          },
+          {
+            "series": "ea_unrounded_first",
+            "time_utc": "2026-12-26T18:35:16Z",
+            "value": -0.046441015,
+            "actual": -0.046441015,
+            "consensus": null,
+            "component": -1.689124524,
+            "source": "EST11+TV",
+            "vintage": "bound"
+          },
+          {
+            "series": "sell_change",
+            "time_utc": "2026-11-27T10:00:00Z",
+            "value": 0.4,
+            "actual": 0.4,
+            "consensus": null,
+            "component": 0.160302081,
+            "source": "TV prior month change",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "C",
+        "ready": true,
+        "raw": -0.1,
+        "gate": 0.117684223,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-12-01T10:00:00Z",
+            "value": -0.1,
+            "actual": -0.1,
+            "consensus": null,
+            "component": -0.1,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": {
+      "pending": [
+        "es",
+        "fr",
+        "de"
+      ],
+      "gate_sum_z": 1.081889911,
+      "assumed_on_poll": [
+        "es",
+        "fr"
+      ],
+      "de_poll": 2.9,
+      "de_for_below_max": 2.5,
+      "de_for_above_min": 3.2,
+      "text": "Assume es, fr on poll. German print for downside ≤2.5, upside ≥3.2. Thresholds only."
+    },
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "ec",
+    "name": "Euro flash core",
+    "period": "2026-12",
+    "time_utc": "2027-01-06T10:00:00Z",
+    "time_sgt": "2027-01-06T18:00:00+08:00",
+    "last_first": 2.4,
+    "last_calendar": 2.4,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T10:00:00Z",
+        "value": 2.4,
+        "previous": 2.4,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T10:00:00Z",
+        "value": 2.4,
+        "previous": 2.4,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "calendar forecast proxy or subsequent CSV update",
+    "unit": "% y/y",
+    "consensus": 2.4,
+    "poll_source": "tv.csv",
+    "source": "TradingView",
+    "snapshot_utc": "2026-12-26T04:38:40Z",
+    "checked_through_at_cutoff": "2026-12-26T20:53:46Z",
+    "poll_utc": "2026-12-26T04:38:40Z",
+    "actual": null,
+    "status": "pending",
+    "lean": "none",
+    "p": null,
+    "n": 63,
+    "hits": 33,
+    "wrong": 14,
+    "ties": 16,
+    "history_side": "both",
+    "grade": "A",
+    "reference": "three",
+    "reason": "waiting for input or history",
+    "correction": null,
+    "market": {
+      "asset": "EUR",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 33.0,
+      "right_med": -1.330893364,
+      "wrong_n": 14.0,
+      "wrong_med": -0.662424187,
+      "tie_n": 16.0,
+      "tie_med": -0.315452449,
+      "ordinary_n": 160.0,
+      "ordinary_abs": 5.56742055,
+      "pre_n": 54.0,
+      "pre_aligned": 0.537037037,
+      "hour_n": 63.0,
+      "prior_hour_aligned": 0.53968254,
+      "priced_med": -0.968049952,
+      "unpriced_med": 0.440977382,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "three",
+        "grade": "A",
+        "ready": false,
+        "raw": null,
+        "gate": 0.015889102,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "available",
+        "grade": "A",
+        "ready": true,
+        "raw": 0.001185152,
+        "gate": 0.015151796,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "be_change",
+            "time_utc": "2026-12-23T10:30:00Z",
+            "value": 0.06,
+            "actual": 0.06,
+            "consensus": null,
+            "component": 0.033958033,
+            "source": "FXS vs FXS",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "prices",
+        "grade": "D",
+        "ready": true,
+        "raw": -0.02900625,
+        "gate": 0.014995066,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "core_unrounded_first",
+            "time_utc": "2026-12-26T18:35:16Z",
+            "value": -0.01241544,
+            "actual": -0.01241544,
+            "consensus": null,
+            "component": null,
+            "source": "EST11+TV",
+            "vintage": "bound"
+          },
+          {
+            "series": "ea_gas",
+            "time_utc": "2026-12-25T00:00:00Z",
+            "value": -15.21268589,
+            "actual": -15.21268589,
+            "consensus": null,
+            "component": -0.843008535,
+            "source": "TTF",
+            "vintage": "proxy"
+          },
+          {
+            "series": "ea_pump_first",
+            "time_utc": "2026-12-24T00:00:00Z",
+            "value": -5.647683241,
+            "actual": -5.647683241,
+            "consensus": null,
+            "component": -1.810632911,
+            "source": "WOBD",
+            "vintage": "proxy"
+          },
+          {
+            "series": "sell_change",
+            "time_utc": "2026-11-27T10:00:00Z",
+            "value": 0.4,
+            "actual": 0.4,
+            "consensus": null,
+            "component": 0.160302081,
+            "source": "TV prior month change",
+            "vintage": "first"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": true,
+        "raw": -0.2,
+        "gate": 0.070229648,
+        "mechanical": "below",
+        "inputs": [
+          {
+            "series": "prior_error",
+            "time_utc": "2026-12-01T10:00:00Z",
+            "value": -0.2,
+            "actual": -0.2,
+            "consensus": null,
+            "component": -0.2,
+            "source": "prior first minus survey",
+            "vintage": "first"
+          }
+        ]
+      }
+    ],
+    "update_detail": {
+      "pending": [
+        "es",
+        "fr",
+        "de"
+      ],
+      "gate_sum_z": 1.365806475,
+      "assumed_on_poll": [
+        "es",
+        "fr"
+      ],
+      "de_poll": 2.9,
+      "de_for_below_max": 2.4,
+      "de_for_above_min": 3.3,
+      "text": "Assume es, fr on poll. German print for downside ≤2.4, upside ≥3.3. Thresholds only."
+    },
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "jp",
+    "name": "Japan cash earnings",
+    "period": "2026-11",
+    "time_utc": "2027-01-06T23:30:00Z",
+    "time_sgt": "2027-01-07T07:30:00+08:00",
+    "last_first": 3.6,
+    "last_calendar": 3.5,
+    "last_period": "2026-10",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T23:30:00Z",
+        "value": null,
+        "previous": 3.5,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-06T23:30:00Z",
+        "value": null,
+        "previous": 3.5,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      },
+      {
+        "file": "next.json",
+        "source": "Project calendar",
+        "time_utc": "2027-01-06T23:30:00Z",
+        "value": null,
+        "previous": 3.5,
+        "snapshot_utc": "2026-12-26T22:23:11Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "unavailable",
+    "unit": "% y/y",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T22:23:11Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 128,
+    "hits": 56,
+    "wrong": 60,
+    "ties": 12,
+    "history_side": "both",
+    "grade": "D",
+    "reference": "days",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "JPY",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 54.0,
+      "right_med": -1.343314151,
+      "wrong_n": 58.0,
+      "wrong_med": -1.198086145,
+      "tie_n": 12.0,
+      "tie_med": 6.273485766,
+      "ordinary_n": 196.0,
+      "ordinary_abs": 6.590932278,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 116.0,
+      "prior_hour_aligned": 0.448275862,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [
+      {
+        "series": "jp_days",
+        "time_utc": "2026-11-30T15:00:00Z",
+        "value": 1.0,
+        "actual": 1.0,
+        "consensus": null,
+        "component": 1.123236391,
+        "source": "JP national holiday calendar 0.110",
+        "vintage": "bound"
+      }
+    ],
+    "rules": [
+      {
+        "model": "days",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.093007919,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "jp_days",
+            "time_utc": "2026-11-30T15:00:00Z",
+            "value": 1.0,
+            "actual": 1.0,
+            "consensus": null,
+            "component": 1.123236391,
+            "source": "JP national holiday calendar 0.110",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "scheduled",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "jp_sched_first",
+            "time_utc": "2026-12-09T15:00:00Z",
+            "value": 3.7,
+            "actual": 3.7,
+            "consensus": null,
+            "component": 3.7,
+            "source": "MHLW preliminary 5+, prior month jp1_2.txt",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "bonuses",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": [
+          {
+            "series": "jp_keidanren",
+            "time_utc": "2026-12-26T15:00:00Z",
+            "value": 4.49,
+            "actual": 4.49,
+            "consensus": null,
+            "component": null,
+            "source": "Keidanren winter settlements, 170 firms, no payroll timing",
+            "vintage": "bound"
+          }
+        ]
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 0.389925207,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  },
+  {
+    "release": "ca",
+    "name": "Canada employment",
+    "period": "2026-12",
+    "time_utc": "2027-01-08T13:30:00Z",
+    "time_sgt": "2027-01-08T21:30:00+08:00",
+    "last_first": 23.9,
+    "last_calendar": 23.9,
+    "last_period": "2026-11",
+    "checks": [
+      {
+        "file": "tv.csv",
+        "source": "TradingView",
+        "time_utc": "2027-01-08T13:30:00Z",
+        "value": null,
+        "previous": 23.9,
+        "snapshot_utc": "2026-12-26T04:38:40Z"
+      },
+      {
+        "file": "tvall.json",
+        "source": "TradingView",
+        "time_utc": "2027-01-08T13:30:00Z",
+        "value": null,
+        "previous": 23.9,
+        "snapshot_utc": "2026-12-26T20:53:46Z"
+      }
+    ],
+    "clock_conflict_at_cutoff": false,
+    "consensus_type": "unavailable",
+    "unit": "k",
+    "consensus": null,
+    "poll_source": null,
+    "source": null,
+    "snapshot_utc": null,
+    "checked_through_at_cutoff": "2026-12-26T20:53:46Z",
+    "poll_utc": null,
+    "actual": null,
+    "status": "pending",
+    "lean": "not tested",
+    "p": null,
+    "n": 120,
+    "hits": 69,
+    "wrong": 51,
+    "ties": 0,
+    "history_side": "both",
+    "grade": "C",
+    "reference": "season",
+    "reason": "no survey",
+    "correction": null,
+    "market": {
+      "asset": "CAD",
+      "unit": "FX bp",
+      "horizon": "60m",
+      "right_n": 69.0,
+      "right_med": 17.859539506,
+      "wrong_n": 51.0,
+      "wrong_med": -10.592040237,
+      "tie_n": 0.0,
+      "tie_med": null,
+      "ordinary_n": 204.0,
+      "ordinary_abs": 24.918703649,
+      "pre_n": 0.0,
+      "pre_aligned": null,
+      "hour_n": 120.0,
+      "prior_hour_aligned": 0.466666667,
+      "priced_med": null,
+      "unpriced_med": null,
+      "polarity": 1,
+      "basis": "Oriented FX log bp, positive in call direction. Ordinary figure is absolute.",
+      "sample": "both directions, fixed historical mechanical calls"
+    },
+    "inputs": [],
+    "rules": [
+      {
+        "model": "season",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": 19.804728003,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "earlier_us",
+        "grade": "C",
+        "ready": false,
+        "raw": null,
+        "gate": null,
+        "mechanical": "none",
+        "inputs": []
+      },
+      {
+        "model": "repeat",
+        "grade": "D",
+        "ready": false,
+        "raw": null,
+        "gate": 28.033467325,
+        "mechanical": "none",
+        "inputs": []
+      }
+    ],
+    "update_detail": null,
+    "as_of": "2026-12-27T00:17:00Z",
+    "scenario": false
+  }
+]

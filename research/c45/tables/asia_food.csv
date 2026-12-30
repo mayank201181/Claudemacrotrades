@@ -1,0 +1,865 @@
+country,period,time_utc,file,vintage,group,matched_lines,mom_pct
+id,2018-02,2018-02-26 17:00:00+00:00,price.parquet,revised,rice,6,2.452001625662
+id,2018-02,2018-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,0.5155523617589
+id,2018-03,2018-03-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.459205609191
+id,2018-03,2018-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,7.421789051941
+id,2018-04,2018-04-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.032478301135
+id,2018-04,2018-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,1.777817029831
+id,2018-05,2018-05-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.916114600137
+id,2018-05,2018-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-10.91766700955
+id,2018-06,2018-06-26 17:00:00+00:00,price.parquet,revised,rice,6,0.9531670770504
+id,2018-06,2018-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,1.761359008816
+id,2018-07,2018-07-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1171736314898
+id,2018-07,2018-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-1.888971156349
+id,2018-08,2018-08-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.5440650024576
+id,2018-08,2018-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-7.751959627902
+id,2018-09,2018-09-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1725053078556
+id,2018-09,2018-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-11.75494345025
+id,2018-10,2018-10-26 17:00:00+00:00,price.parquet,revised,rice,6,0.7724027207401
+id,2018-10,2018-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,2.524902953356
+id,2018-11,2018-11-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.2595133059482
+id,2018-11,2018-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,6.872502093919
+id,2018-12,2018-12-26 17:00:00+00:00,price.parquet,revised,rice,6,1.011037204491
+id,2018-12,2018-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,0.1394051573072
+id,2019-01,2019-01-26 17:00:00+00:00,price.parquet,revised,rice,6,1.360699372143
+id,2019-01,2019-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-1.456874476555
+id,2019-02,2019-02-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.6118597918246
+id,2019-02,2019-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-14.93187769711
+id,2019-03,2019-03-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.9145649444962
+id,2019-03,2019-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,8.404642885783
+id,2019-04,2019-04-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.317561403768
+id,2019-04,2019-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,11.14919440965
+id,2019-05,2019-05-26 17:00:00+00:00,price.parquet,revised,rice,6,0.4702992171199
+id,2019-05,2019-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,19.53570674623
+id,2019-06,2019-06-26 17:00:00+00:00,price.parquet,revised,rice,6,0.7515807255575
+id,2019-06,2019-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,7.429741954931
+id,2019-07,2019-07-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.3989642741841
+id,2019-07,2019-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,13.33905051803
+id,2019-08,2019-08-26 17:00:00+00:00,price.parquet,revised,rice,6,0.003780060581782
+id,2019-08,2019-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,12.88671082149
+id,2019-09,2019-09-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.135497915318
+id,2019-09,2019-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-18.57487506005
+id,2019-10,2019-10-26 17:00:00+00:00,price.parquet,revised,rice,6,0.2234157852135
+id,2019-10,2019-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-3.143934241759
+id,2019-11,2019-11-26 17:00:00+00:00,price.parquet,revised,rice,6,0
+id,2019-11,2019-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.930056924933
+id,2019-12,2019-12-26 17:00:00+00:00,price.parquet,revised,rice,6,0.0008962901876908
+id,2019-12,2019-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-20.91528696145
+id,2020-01,2020-01-26 17:00:00+00:00,price.parquet,revised,rice,6,0.6193857235376
+id,2020-01,2020-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,26.35552793445
+id,2020-02,2020-02-26 17:00:00+00:00,price.parquet,revised,rice,6,0.01691465376422
+id,2020-02,2020-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,9.767577018983
+id,2020-03,2020-03-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1218853346944
+id,2020-03,2020-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-16.85354387373
+id,2020-04,2020-04-26 17:00:00+00:00,price.parquet,revised,rice,6,0.3330699066749
+id,2020-04,2020-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-1.567480873294
+id,2020-05,2020-05-26 17:00:00+00:00,price.parquet,revised,rice,6,0.6421779906872
+id,2020-05,2020-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-7.818811830783
+id,2020-06,2020-06-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.248046051064
+id,2020-06,2020-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.077774715132
+id,2020-07,2020-07-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1198987453225
+id,2020-07,2020-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,2.30777609941
+id,2020-08,2020-08-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.5321081339912
+id,2020-08,2020-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-0.5240341616949
+id,2020-09,2020-09-26 17:00:00+00:00,price.parquet,revised,rice,6,0.2884193363791
+id,2020-09,2020-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.110271751461
+id,2020-10,2020-10-26 17:00:00+00:00,price.parquet,revised,rice,6,0
+id,2020-10,2020-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,6.476846729649
+id,2020-11,2020-11-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.03033588716188
+id,2020-11,2020-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.758334547726
+id,2020-12,2020-12-26 17:00:00+00:00,price.parquet,revised,rice,6,0.3879398979575
+id,2020-12,2020-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,18.40682562109
+id,2021-01,2021-01-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1839970041947
+id,2021-01,2021-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,6.513100438092
+id,2021-02,2021-02-26 17:00:00+00:00,price.parquet,revised,rice,6,0.05981584748513
+id,2021-02,2021-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-3.356191943742
+id,2021-03,2021-03-26 17:00:00+00:00,price.parquet,revised,rice,6,0.4408357046971
+id,2021-03,2021-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.516142538164
+id,2021-04,2021-04-26 17:00:00+00:00,price.parquet,revised,rice,6,0.2186431940335
+id,2021-04,2021-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-1.785449731979
+id,2021-05,2021-05-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.188391895849
+id,2021-05,2021-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-15.95065229569
+id,2021-06,2021-06-26 17:00:00+00:00,price.parquet,revised,rice,6,0.4903269855656
+id,2021-06,2021-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-14.97979254549
+id,2021-07,2021-07-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1189964919427
+id,2021-07,2021-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,10.26613939362
+id,2021-08,2021-08-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.5663522888587
+id,2021-08,2021-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-18.37641766949
+id,2021-09,2021-09-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.4879042701182
+id,2021-09,2021-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-10.6030363353
+id,2021-10,2021-10-26 17:00:00+00:00,price.parquet,revised,rice,6,1.452005490361
+id,2021-10,2021-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,10.81040434269
+id,2021-11,2021-11-26 17:00:00+00:00,price.parquet,revised,rice,6,-1.316573975216
+id,2021-11,2021-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.897489491845
+id,2021-12,2021-12-26 17:00:00+00:00,price.parquet,revised,rice,6,0.01564945226917
+id,2021-12,2021-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,25.82427024212
+id,2022-01,2022-01-26 17:00:00+00:00,price.parquet,revised,rice,6,0.7127607241441
+id,2022-01,2022-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.72264775066
+id,2022-02,2022-02-26 17:00:00+00:00,price.parquet,revised,rice,6,0.04438584352685
+id,2022-02,2022-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.312224979434
+id,2022-03,2022-03-26 17:00:00+00:00,price.parquet,revised,rice,6,0.2182507711431
+id,2022-03,2022-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,20.41778675366
+id,2022-04,2022-04-26 17:00:00+00:00,price.parquet,revised,rice,6,0.4994514686501
+id,2022-04,2022-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-4.394555586449
+id,2022-05,2022-05-26 17:00:00+00:00,price.parquet,revised,rice,6,2.379186810843
+id,2022-05,2022-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.470282247499
+id,2022-06,2022-06-26 17:00:00+00:00,price.parquet,revised,rice,6,-3.194977272637
+id,2022-06,2022-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,24.38344655988
+id,2022-07,2022-07-26 17:00:00+00:00,price.parquet,revised,rice,6,0.01557632398754
+id,2022-07,2022-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,22.67557560074
+id,2022-08,2022-08-26 17:00:00+00:00,price.parquet,revised,rice,6,0.5444917401439
+id,2022-08,2022-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-22.16491469369
+id,2022-09,2022-09-26 17:00:00+00:00,price.parquet,revised,rice,6,1.667479832376
+id,2022-09,2022-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.198505855341
+id,2022-10,2022-10-26 17:00:00+00:00,price.parquet,revised,rice,6,1.326985248596
+id,2022-10,2022-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-11.97620710712
+id,2022-11,2022-11-26 17:00:00+00:00,price.parquet,revised,rice,6,0.5534814755247
+id,2022-11,2022-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-16.49651704186
+id,2022-12,2022-12-26 17:00:00+00:00,price.parquet,revised,rice,6,1.941744347293
+id,2022-12,2022-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.566061406867
+id,2023-01,2023-01-26 17:00:00+00:00,price.parquet,revised,rice,6,2.059074912016
+id,2023-01,2023-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,7.814284579757
+id,2023-02,2023-02-26 17:00:00+00:00,price.parquet,revised,rice,6,2.548569945048
+id,2023-02,2023-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,2.555578858083
+id,2023-03,2023-03-26 17:00:00+00:00,price.parquet,revised,rice,6,1.321160042965
+id,2023-03,2023-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,9.454163474121
+id,2023-04,2023-04-26 17:00:00+00:00,price.parquet,revised,rice,6,1.039629611058
+id,2023-04,2023-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-9.483325998725
+id,2023-05,2023-05-26 17:00:00+00:00,price.parquet,revised,rice,6,0.02547806742454
+id,2023-05,2023-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-3.515529059317
+id,2023-06,2023-06-26 17:00:00+00:00,price.parquet,revised,rice,6,1.047947378079
+id,2023-06,2023-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,5.991057014021
+id,2023-07,2023-07-26 17:00:00+00:00,price.parquet,revised,rice,6,0.01118818527635
+id,2023-07,2023-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,5.623703693819
+id,2023-08,2023-08-26 17:00:00+00:00,price.parquet,revised,rice,6,0.2884185085158
+id,2023-08,2023-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-4.720386657831
+id,2023-09,2023-09-26 17:00:00+00:00,price.parquet,revised,rice,6,3.67053434604
+id,2023-09,2023-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.52512309848
+id,2023-10,2023-10-26 17:00:00+00:00,price.parquet,revised,rice,6,3.195447137362
+id,2023-10,2023-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.681941706319
+id,2023-11,2023-11-26 17:00:00+00:00,price.parquet,revised,rice,6,0.8288739864097
+id,2023-11,2023-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,32.96027250001
+id,2023-12,2023-12-26 17:00:00+00:00,price.parquet,revised,rice,6,0.295853307501
+id,2023-12,2023-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,15.47962667971
+id,2024-01,2024-01-26 17:00:00+00:00,price.parquet,revised,rice,6,0.4065306486148
+id,2024-01,2024-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-19.57050022726
+id,2024-02,2024-02-26 17:00:00+00:00,price.parquet,revised,rice,6,3.562441448204
+id,2024-02,2024-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.330546348393
+id,2024-03,2024-03-26 17:00:00+00:00,price.parquet,revised,rice,6,4.207066867121
+id,2024-03,2024-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,7.052157574138
+id,2024-04,2024-04-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.9640902458425
+id,2024-04,2024-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-13.90105042
+id,2024-05,2024-05-26 17:00:00+00:00,price.parquet,revised,rice,6,-2.086303786745
+id,2024-05,2024-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.040410177538
+id,2024-06,2024-06-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.6282809187374
+id,2024-06,2024-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,5.671117560758
+id,2024-07,2024-07-26 17:00:00+00:00,price.parquet,revised,rice,6,0.08412291492553
+id,2024-07,2024-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-9.115153755839
+id,2024-08,2024-08-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.06000322039529
+id,2024-08,2024-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.110413092292
+id,2024-09,2024-09-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.09974885815039
+id,2024-09,2024-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-14.10057020217
+id,2024-10,2024-10-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1347871402095
+id,2024-10,2024-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-5.827528906084
+id,2024-11,2024-11-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.4365868067175
+id,2024-11,2024-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-4.43609660927
+id,2024-12,2024-12-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1586198067782
+id,2024-12,2024-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,8.368616459988
+id,2025-01,2025-01-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.0110825614864
+id,2025-01,2025-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,47.3762884328
+id,2025-02,2025-02-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1446892784288
+id,2025-02,2025-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.442746053891
+id,2025-03,2025-03-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1951622709241
+id,2025-03,2025-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,4.956406174538
+id,2025-04,2025-04-26 17:00:00+00:00,price.parquet,revised,rice,6,0.3490467839953
+id,2025-04,2025-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,2.953090348572
+id,2025-05,2025-05-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1308153273219
+id,2025-05,2025-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-12.48178809045
+id,2025-06,2025-06-26 17:00:00+00:00,price.parquet,revised,rice,6,0.9768474917252
+id,2025-06,2025-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-3.895138685357
+id,2025-07,2025-07-26 17:00:00+00:00,price.parquet,revised,rice,6,1.735495971109
+id,2025-07,2025-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.730679870114
+id,2025-08,2025-08-26 17:00:00+00:00,price.parquet,revised,rice,6,1.157515642813
+id,2025-08,2025-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-3.161669079106
+id,2025-09,2025-09-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.1577671655934
+id,2025-09,2025-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.903355524972
+id,2025-10,2025-10-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.4696120985971
+id,2025-10,2025-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.752501874615
+id,2025-11,2025-11-26 17:00:00+00:00,price.parquet,revised,rice,6,-0.5344174472285
+id,2025-11,2025-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-2.87309025446
+id,2025-12,2025-12-26 17:00:00+00:00,price.parquet,revised,rice,6,0.01061209332061
+id,2025-12,2025-12-26 17:00:00+00:00,price.parquet,revised,vegetables,6,19.43728354963
+id,2026-01,2026-01-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1843152916714
+id,2026-01,2026-01-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-14.59460695832
+id,2026-02,2026-02-26 17:00:00+00:00,price.parquet,revised,rice,6,0.1510885885886
+id,2026-02,2026-02-26 17:00:00+00:00,price.parquet,revised,vegetables,6,1.607332198984
+id,2026-03,2026-03-26 17:00:00+00:00,price.parquet,revised,rice,6,0.3698474313978
+id,2026-03,2026-03-26 17:00:00+00:00,price.parquet,revised,vegetables,6,3.945901859761
+id,2026-04,2026-04-26 17:00:00+00:00,price.parquet,revised,rice,6,0.5452559203417
+id,2026-04,2026-04-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-4.543446090237
+id,2026-05,2026-05-26 17:00:00+00:00,price.parquet,revised,rice,6,0.469250396576
+id,2026-05,2026-05-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-1.211708429625
+id,2026-06,2026-06-26 17:00:00+00:00,price.parquet,revised,rice,6,0.5491823804395
+id,2026-06,2026-06-26 17:00:00+00:00,price.parquet,revised,vegetables,6,13.90611355155
+id,2026-07,2026-07-26 17:00:00+00:00,price.parquet,revised,rice,6,0.6643940490307
+id,2026-07,2026-07-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-16.59094367474
+id,2026-08,2026-08-26 17:00:00+00:00,price.parquet,revised,rice,6,0.5239967720987
+id,2026-08,2026-08-26 17:00:00+00:00,price.parquet,revised,vegetables,6,2.326706540401
+id,2026-09,2026-09-26 17:00:00+00:00,price.parquet,revised,rice,6,0.6840160186476
+id,2026-09,2026-09-26 17:00:00+00:00,price.parquet,revised,vegetables,6,15.35619722288
+id,2026-10,2026-10-26 17:00:00+00:00,price.parquet,revised,rice,6,0.2833453969401
+id,2026-10,2026-10-26 17:00:00+00:00,price.parquet,revised,vegetables,6,16.60305566636
+id,2026-11,2026-11-26 17:00:00+00:00,price.parquet,revised,rice,6,0.5173141330816
+id,2026-11,2026-11-26 17:00:00+00:00,price.parquet,revised,vegetables,6,-1.434792310357
+id,2026-12,2026-12-25 17:11:40+00:00,price.parquet,revised,rice,6,0.4248767614579
+id,2026-12,2026-12-25 17:11:40+00:00,price.parquet,revised,vegetables,6,-0.01328668003536
+id,2026-12,2026-12-25 17:11:41+00:00,price.parquet,bound,rice,6,0.1446008025172
+id,2026-12,2026-12-25 17:11:41+00:00,price.parquet,bound,vegetables,6,-0.2412004340311
+ph,2024-02,2024-02-26 16:00:00+00:00,ph_week.csv,revised,rice,3,0.1873111782478
+ph,2024-02,2024-02-26 16:00:00+00:00,ph_week.csv,revised,vegetables,14,-5.081091094265
+ph,2024-03,2024-03-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.03837543971859
+ph,2024-03,2024-03-26 16:00:00+00:00,ph_week.csv,revised,vegetables,14,5.045657641266
+ph,2024-04,2024-04-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.2431377567343
+ph,2024-04,2024-04-26 16:00:00+00:00,ph_week.csv,revised,vegetables,16,-0.8014964513707
+ph,2024-05,2024-05-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.602954476937
+ph,2024-05,2024-05-26 16:00:00+00:00,ph_week.csv,revised,vegetables,16,6.785558905499
+ph,2024-08,2024-08-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.8512310110005
+ph,2024-08,2024-08-26 16:00:00+00:00,ph_week.csv,revised,vegetables,17,-3.032013133593
+ph,2024-09,2024-09-26 16:00:00+00:00,ph_week.csv,revised,rice,3,0.14089683901
+ph,2024-09,2024-09-26 16:00:00+00:00,ph_week.csv,revised,vegetables,17,-7.174317758707
+ph,2024-10,2024-10-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.6348541928282
+ph,2024-10,2024-10-26 16:00:00+00:00,ph_week.csv,revised,vegetables,17,9.766990291262
+ph,2025-04,2025-04-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-1.521464646465
+ph,2025-04,2025-04-26 16:00:00+00:00,ph_week.csv,revised,vegetables,22,-1.119768276933
+ph,2025-05,2025-05-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.7192660550459
+ph,2025-05,2025-05-26 16:00:00+00:00,ph_week.csv,revised,vegetables,22,5.533941358105
+ph,2025-06,2025-06-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-1.071930213647
+ph,2025-06,2025-06-26 16:00:00+00:00,ph_week.csv,revised,vegetables,22,0.3505862664751
+ph,2025-07,2025-07-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-1.03459424507
+ph,2025-07,2025-07-26 16:00:00+00:00,ph_week.csv,revised,vegetables,22,-1.932387424851
+ph,2025-08,2025-08-26 16:00:00+00:00,ph_week.csv,revised,rice,3,-0.3462920614179
+ph,2025-08,2025-08-26 16:00:00+00:00,ph_week.csv,revised,vegetables,22,62.96413479946
+ph,2025-09,2025-09-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-2.565033733151
+ph,2025-09,2025-09-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,-0.9122475140322
+ph,2025-09,2025-09-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-14.86568799986
+ph,2025-10,2025-10-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.4420184679426
+ph,2025-10,2025-10-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,-1.099523177078
+ph,2025-10,2025-10-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,3.447305065468
+ph,2025-11,2025-11-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-2.60099039212
+ph,2025-11,2025-11-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,-1.609985180053
+ph,2025-11,2025-11-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-6.857779866311
+ph,2025-12,2025-12-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.8891901369893
+ph,2025-12,2025-12-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,2.806114963664
+ph,2025-12,2025-12-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-2.884381952816
+ph,2026-01,2026-01-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.133647875515
+ph,2026-01,2026-01-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,1.667776614975
+ph,2026-01,2026-01-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,7.569935998995
+ph,2026-02,2026-02-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-2.215265467255
+ph,2026-02,2026-02-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,3.024178375996
+ph,2026-02,2026-02-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-14.64482212517
+ph,2026-03,2026-03-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-1.097337414759
+ph,2026-03,2026-03-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,2.705833246374
+ph,2026-03,2026-03-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-10.3216212505
+ph,2026-04,2026-04-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,5.833488484842
+ph,2026-04,2026-04-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,6.465789262315
+ph,2026-04,2026-04-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,0.04792709424379
+ph,2026-05,2026-05-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.5717366225564
+ph,2026-05,2026-05-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,0.5104223103026
+ph,2026-05,2026-05-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-10.1497808894
+ph,2026-06,2026-06-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-2.31263400968
+ph,2026-06,2026-06-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,-1.809086094719
+ph,2026-06,2026-06-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,10.65379036425
+ph,2026-07,2026-07-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-2.959404627484
+ph,2026-07,2026-07-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,-1.144166963624
+ph,2026-07,2026-07-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,6.240569892726
+ph,2026-08,2026-08-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.3934342019239
+ph,2026-08,2026-08-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,0.1287659634516
+ph,2026-08,2026-08-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,1.015868781095
+ph,2026-09,2026-09-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.8768562688264
+ph,2026-09,2026-09-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,0.3287682930734
+ph,2026-09,2026-09-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,16.91426786395
+ph,2026-10,2026-10-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-3.25156266859
+ph,2026-10,2026-10-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,0.1216223362064
+ph,2026-10,2026-10-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-6.355666595223
+ph,2026-11,2026-11-26 16:00:00+00:00,ph_daily.csv,revised,pork,3,-0.8989890193167
+ph,2026-11,2026-11-26 16:00:00+00:00,ph_daily.csv,revised,rice,3,0.659586125511
+ph,2026-11,2026-11-26 16:00:00+00:00,ph_daily.csv,revised,vegetables,12,-3.762488125913
+ph,2026-12,2026-12-25 12:54:49+00:00,ph_daily.csv,revised,pork,3,1.63005749961
+ph,2026-12,2026-12-25 12:54:49+00:00,ph_daily.csv,revised,rice,3,0.2533293457418
+ph,2026-12,2026-12-25 12:54:49+00:00,ph_daily.csv,revised,vegetables,12,-17.87898887752
+th,2018-02,2018-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,7.299270072993
+th,2018-03,2018-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-1.282051282051
+th,2018-06,2018-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-3.076923076923
+th,2018-07,2018-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,1.626016260163
+th,2018-08,2018-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,3.733333333333
+th,2018-09,2018-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,1.492537313433
+th,2018-10,2018-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-3.911980440098
+th,2018-11,2018-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,4.27807486631
+th,2018-12,2018-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2019-01,2019-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,12.12121212121
+th,2019-02,2019-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,1.801801801802
+th,2019-03,2019-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2019-04,2019-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2019-05,2019-05-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2019-06,2019-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2019-07,2019-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-4.444444444444
+th,2019-08,2019-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-4.545454545455
+th,2019-09,2019-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-8.695652173913
+th,2019-10,2019-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-4.761904761905
+th,2019-11,2019-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,4.67032967033
+th,2019-12,2019-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,9.043927648579
+th,2020-01,2020-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,14.69879518072
+th,2020-02,2020-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-3.37552742616
+th,2020-03,2020-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,4,-3.267514714259
+th,2020-04,2020-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,4,-6.740597099341
+th,2020-05,2020-05-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,5.339805825243
+th,2020-06,2020-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,4.128440366972
+th,2020-07,2020-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,4.424778761062
+th,2020-08,2020-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0.6329113924051
+th,2020-09,2020-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2020-10,2020-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,4,0
+th,2020-11,2020-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,4,-4.30209819777
+th,2020-12,2020-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-3.267973856209
+th,2021-01,2021-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,8.108108108108
+th,2021-02,2021-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-0.8333333333333
+th,2021-03,2021-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2021-04,2021-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2021-05,2021-05-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-0.8333333333333
+th,2021-06,2021-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-3.389830508475
+th,2021-07,2021-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-1.716738197425
+th,2021-08,2021-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-3.153153153153
+th,2021-09,2021-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-6.578947368421
+th,2021-10,2021-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,12.07729468599
+th,2021-11,2021-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,9.375
+th,2021-12,2021-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,3.238866396761
+th,2022-01,2022-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,27.34375
+th,2022-02,2022-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-11.96319018405
+th,2022-03,2022-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-6.620209059233
+th,2022-04,2022-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,6.870229007634
+th,2023-01,2023-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-1.360544217687
+th,2023-02,2023-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-8.910891089109
+th,2023-03,2023-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-4.347826086957
+th,2023-04,2023-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,1.149425287356
+th,2023-05,2023-05-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-15.15151515152
+th,2023-06,2023-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,7.042253521127
+th,2023-07,2023-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-11.97478991597
+th,2023-08,2023-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2023-09,2023-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-2.763819095477
+th,2023-10,2023-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-8.270676691729
+th,2023-11,2023-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,14.75409836066
+th,2023-12,2023-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,2.857142857143
+th,2024-01,2024-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-0.4716981132076
+th,2024-02,2024-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0.2369668246446
+th,2024-03,2024-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-10.79812206573
+th,2024-04,2024-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,8.80829015544
+th,2024-05,2024-05-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,8.095238095238
+th,2024-06,2024-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-4.845814977974
+th,2024-07,2024-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,2.314814814815
+th,2024-08,2024-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,3.485838779956
+th,2024-09,2024-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2024-10,2024-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-1.315789473684
+th,2024-11,2024-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,1.333333333333
+th,2024-12,2024-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-0.4385964912281
+th,2025-01,2025-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,1.762114537445
+th,2025-02,2025-02-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,3.463203463203
+th,2025-03,2025-03-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,4.18410041841
+th,2025-04,2025-04-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,6.024096385542
+th,2025-05,2025-05-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,0
+th,2025-06,2025-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-1.136363636364
+th,2025-07,2025-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,-7.421875
+th,2025-10,2025-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,4,-6.874671801155
+th,2025-11,2025-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,4,16.45908445318
+th,2025-12,2025-12-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,5,5.641025641026
+th,2026-01,2026-01-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,1,1.941747572816
+th,2026-06,2026-06-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,3,7.8125
+th,2026-07,2026-07-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,3,1.449275362319
+th,2026-08,2026-08-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,3,8.095238095238
+th,2026-09,2026-09-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,3,-3.193832599119
+th,2026-10,2026-10-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,2,-9.643641141502
+th,2026-11,2026-11-26 17:00:00+00:00,th_pig_long.csv,revised,live pig,2,10.7204539847
+kr,2007-01,2007-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.3913623104236
+kr,2007-01,2007-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,1.664077660974
+kr,2007-02,2007-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2833382638136
+kr,2007-02,2007-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,2.845421263543
+kr,2007-03,2007-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4258853933177
+kr,2007-03,2007-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-6.987864397837
+kr,2007-04,2007-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3259371102212
+kr,2007-04,2007-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-3.597098134977
+kr,2007-05,2007-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.2486276085317
+kr,2007-05,2007-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,-8.908253566913
+kr,2007-06,2007-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.3619974903259
+kr,2007-06,2007-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-9.907063197026
+kr,2007-07,2007-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.2683913538707
+kr,2007-07,2007-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-0.774758667526
+kr,2007-08,2007-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.205651163398
+kr,2007-08,2007-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-0.6027345503998
+kr,2007-09,2007-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.079158952485
+kr,2007-09,2007-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,32.52288344698
+kr,2007-10,2007-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.157519381872
+kr,2007-10,2007-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,4.017857142857
+kr,2007-11,2007-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2362651261762
+kr,2007-11,2007-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,-2.373362165431
+kr,2007-12,2007-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.294332117998
+kr,2007-12,2007-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,2.178709321566
+kr,2008-01,2008-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.3674963977421
+kr,2008-01,2008-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,1.785714285714
+kr,2008-02,2008-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4562616617276
+kr,2008-02,2008-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,2.04851740364
+kr,2008-03,2008-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.963816720331
+kr,2008-03,2008-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-8.688736822637
+kr,2008-04,2008-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.436283328341
+kr,2008-04,2008-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-8.229611740665
+kr,2008-05,2008-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.8295352921529
+kr,2008-05,2008-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,-8.687611087092
+kr,2008-06,2008-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.256399543069
+kr,2008-06,2008-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-4.761904761905
+kr,2008-07,2008-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.6249376692823
+kr,2008-07,2008-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-2.495332941485
+kr,2008-08,2008-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.1174844114484
+kr,2008-08,2008-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,14.28543056075
+kr,2008-09,2008-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.9122524066327
+kr,2008-09,2008-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,1.574077178395
+kr,2008-10,2008-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6197869843172
+kr,2008-10,2008-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-3.429713934174
+kr,2008-11,2008-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.023129527342
+kr,2008-11,2008-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,-2.46400934443
+kr,2008-12,2008-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.01153503860338
+kr,2008-12,2008-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,8.695075355551
+kr,2009-01,2009-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8413646580657
+kr,2009-01,2009-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,12.40014338386
+kr,2009-02,2009-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.183798470675
+kr,2009-02,2009-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,4.866562804778
+kr,2009-03,2009-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.3745579345308
+kr,2009-03,2009-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,2.509384828706
+kr,2009-04,2009-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.7584698694807
+kr,2009-04,2009-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-9.247054124226
+kr,2009-05,2009-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.1845755636483
+kr,2009-05,2009-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-8.09819682931
+kr,2009-06,2009-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6455917137832
+kr,2009-06,2009-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-4.212167551198
+kr,2009-07,2009-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.61714134556
+kr,2009-07,2009-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-3.529071449233
+kr,2009-08,2009-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.138835113884
+kr,2009-08,2009-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,6.853450558763
+kr,2009-09,2009-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.02296655344558
+kr,2009-09,2009-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-0.5212858384014
+kr,2009-10,2009-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4652119280792
+kr,2009-10,2009-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,0
+kr,2009-11,2009-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.258995653671
+kr,2009-11,2009-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,0
+kr,2009-12,2009-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.501486440063
+kr,2009-12,2009-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,13.7174817362
+kr,2010-01,2010-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6286034863836
+kr,2010-01,2010-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,8.792411528639
+kr,2010-02,2010-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3557411727895
+kr,2010-02,2010-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,6.815184953848
+kr,2010-03,2010-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.5672587273199
+kr,2010-03,2010-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,5.255023183926
+kr,2010-04,2010-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.045060630817
+kr,2010-04,2010-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,0
+kr,2010-05,2010-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.5486004086181
+kr,2010-05,2010-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-3.924464463318
+kr,2010-06,2010-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.791465341399
+kr,2010-06,2010-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-14.59801918817
+kr,2010-07,2010-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2447674465789
+kr,2010-07,2010-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,1.044217201558
+kr,2010-08,2010-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.5354815510253
+kr,2010-08,2010-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,5.320766396094
+kr,2010-09,2010-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.515232086963
+kr,2010-09,2010-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,32.79173569651
+kr,2010-10,2010-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.816295388545
+kr,2010-10,2010-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,1.407418300928
+kr,2010-11,2010-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.378685309943
+kr,2010-11,2010-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-17.80604848225
+kr,2010-12,2010-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.03619685136977
+kr,2010-12,2010-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-2.79259491685
+kr,2011-01,2011-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.046943051067
+kr,2011-01,2011-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,4.531904004989
+kr,2011-02,2011-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.38180764305
+kr,2011-02,2011-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,4.961479155431
+kr,2011-03,2011-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.406857704094
+kr,2011-03,2011-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-1.62116449455
+kr,2011-04,2011-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,4.540357212159
+kr,2011-04,2011-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-14.26680434883
+kr,2011-05,2011-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.6510696864972
+kr,2011-05,2011-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-13.3544262079
+kr,2011-06,2011-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.109400577059
+kr,2011-06,2011-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-4.871507960818
+kr,2011-07,2011-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3962855171648
+kr,2011-07,2011-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,13.00580715243
+kr,2011-08,2011-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.785236583576
+kr,2011-08,2011-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,8.173062050286
+kr,2011-09,2011-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.01288297383433
+kr,2011-09,2011-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,1.490586197207
+kr,2011-10,2011-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.9012306206674
+kr,2011-10,2011-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-13.13564607985
+kr,2011-11,2011-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.794503106691
+kr,2011-11,2011-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-8.35447297642
+kr,2011-12,2011-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.602813115875
+kr,2011-12,2011-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,2.192343158885
+kr,2012-01,2012-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.2639290600147
+kr,2012-01,2012-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,56,17.67119225494
+kr,2012-02,2012-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.3557425822351
+kr,2012-02,2012-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,6.485829441076
+kr,2012-03,2012-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.2267340109456
+kr,2012-03,2012-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,0.4388740781859
+kr,2012-04,2012-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.1342492728839
+kr,2012-04,2012-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-11.35100743803
+kr,2012-05,2012-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.01443214378956
+kr,2012-05,2012-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-7.070422529314
+kr,2012-06,2012-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6931293452319
+kr,2012-06,2012-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-12.00900451857
+kr,2012-07,2012-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8095330613302
+kr,2012-07,2012-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-8.410457918444
+kr,2012-08,2012-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.008284849588835
+kr,2012-08,2012-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,4.458463718827
+kr,2012-09,2012-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4563970473267
+kr,2012-09,2012-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,37.75092896671
+kr,2012-10,2012-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.02452532901875
+kr,2012-10,2012-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-1.087004015432
+kr,2012-11,2012-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,6.272059091717
+kr,2012-11,2012-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-7.4852938477
+kr,2012-12,2012-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2642997265198
+kr,2012-12,2012-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,7.084981309579
+kr,2013-01,2013-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.1167344654257
+kr,2013-01,2013-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,17.97902865697
+kr,2013-02,2013-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4098702437909
+kr,2013-02,2013-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,3.469322624398
+kr,2013-03,2013-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4101966236834
+kr,2013-03,2013-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-14.78273317066
+kr,2013-04,2013-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.3119994649045
+kr,2013-04,2013-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-6.892604629596
+kr,2013-05,2013-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.495431638141
+kr,2013-05,2013-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-12.15864322207
+kr,2013-06,2013-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.5856979953395
+kr,2013-06,2013-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-9.291794964901
+kr,2013-07,2013-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.5018013014937
+kr,2013-07,2013-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-0.5086659225505
+kr,2013-08,2013-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.5270257616604
+kr,2013-08,2013-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,10.74623771514
+kr,2013-09,2013-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.02417632702867
+kr,2013-09,2013-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,2.003080253683
+kr,2013-10,2013-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4497438279858
+kr,2013-10,2013-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-10.17672658
+kr,2013-11,2013-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.8398815840798
+kr,2013-11,2013-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-3.703742009468
+kr,2013-12,2013-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4778913205063
+kr,2013-12,2013-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,3.676039344768
+kr,2014-01,2014-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8160088906608
+kr,2014-01,2014-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,3.007270878233
+kr,2014-02,2014-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.05635225393619
+kr,2014-02,2014-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,2.626923704327
+kr,2014-03,2014-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2753242276703
+kr,2014-03,2014-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-5.071673633192
+kr,2014-04,2014-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.011733225031
+kr,2014-04,2014-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-6.85253720597
+kr,2014-05,2014-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.07412763629593
+kr,2014-05,2014-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-3.63489054805
+kr,2014-06,2014-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.035827167363
+kr,2014-06,2014-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,-5.752131667418
+kr,2014-07,2014-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.314606354313
+kr,2014-07,2014-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-2.446155444459
+kr,2014-08,2014-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.09935952781952
+kr,2014-08,2014-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,6.458467421525
+kr,2014-09,2014-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.8258949539895
+kr,2014-09,2014-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,12.7798385737
+kr,2014-10,2014-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.9935624852534
+kr,2014-10,2014-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-14.2844975714
+kr,2014-11,2014-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.148304676934
+kr,2014-11,2014-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,0.1030549524138
+kr,2014-12,2014-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8225339327799
+kr,2014-12,2014-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,6.522136655454
+kr,2015-01,2015-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3211830790439
+kr,2015-01,2015-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,10.13144923382
+kr,2015-02,2015-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6802118433012
+kr,2015-02,2015-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,6.07487293203
+kr,2015-03,2015-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2539880170701
+kr,2015-03,2015-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-14.71206356674
+kr,2015-04,2015-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.946081689933
+kr,2015-04,2015-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-4.120265870519
+kr,2015-05,2015-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.30085589578
+kr,2015-05,2015-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-0.1971651239989
+kr,2015-06,2015-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.1063681312018
+kr,2015-06,2015-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-11.67196292049
+kr,2015-07,2015-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.220128178083
+kr,2015-07,2015-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-4.064670008629
+kr,2015-08,2015-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.342816063369
+kr,2015-08,2015-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,1.800363830288
+kr,2015-09,2015-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.40808268306
+kr,2015-09,2015-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,0.4328244721296
+kr,2015-10,2015-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.042530339636
+kr,2015-10,2015-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-6.146046479727
+kr,2015-11,2015-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.348590997076
+kr,2015-11,2015-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-2.841816367265
+kr,2015-12,2015-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2224986971729
+kr,2015-12,2015-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,22.54684666532
+kr,2016-01,2016-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.220999973809
+kr,2016-01,2016-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,2.178191251454
+kr,2016-02,2016-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.307907883106
+kr,2016-02,2016-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,15.7721796276
+kr,2016-03,2016-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.443303865632
+kr,2016-03,2016-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-12.14386365161
+kr,2016-04,2016-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.271573320115
+kr,2016-04,2016-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,71,-7.823038482769
+kr,2016-05,2016-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.498946625741
+kr,2016-05,2016-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-9.180163677337
+kr,2016-06,2016-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3656095169878
+kr,2016-06,2016-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-8.526017901018
+kr,2016-07,2016-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.09449926693978
+kr,2016-07,2016-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,1.101967309302
+kr,2016-08,2016-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4459826067501
+kr,2016-08,2016-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,0.09637937077076
+kr,2016-09,2016-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.1343737469055
+kr,2016-09,2016-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,30.72845458252
+kr,2016-10,2016-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-5.385277742297
+kr,2016-10,2016-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-1.932077283091
+kr,2016-11,2016-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.7498383147634
+kr,2016-11,2016-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,-0.4361782434017
+kr,2016-12,2016-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.757329972696
+kr,2016-12,2016-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-0.3476977370019
+kr,2017-01,2017-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2465430067925
+kr,2017-01,2017-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,2.595394821575
+kr,2017-02,2017-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.1459659806881
+kr,2017-02,2017-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-1.445723069253
+kr,2017-03,2017-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.201998690593
+kr,2017-03,2017-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-4.847254328485
+kr,2017-04,2017-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.08575382551328
+kr,2017-04,2017-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,71,-11.26812307289
+kr,2017-05,2017-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8414675532657
+kr,2017-05,2017-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-7.376881783172
+kr,2017-06,2017-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.887828300863
+kr,2017-06,2017-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-1.774611357125
+kr,2017-07,2017-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.01345478261345
+kr,2017-07,2017-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,1.227301658617
+kr,2017-08,2017-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.190725065902
+kr,2017-08,2017-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,27.95119456948
+kr,2017-09,2017-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,11.40704754259
+kr,2017-09,2017-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,5.013654572617
+kr,2017-10,2017-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.169984017247
+kr,2017-10,2017-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-18.45419447151
+kr,2017-11,2017-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,8.466365775742
+kr,2017-11,2017-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-4.910921399378
+kr,2017-12,2017-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4946682424538
+kr,2017-12,2017-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,0.9319828374481
+kr,2018-01,2018-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.329898237809
+kr,2018-01,2018-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,65,8.136229787296
+kr,2018-02,2018-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.268687491037
+kr,2018-02,2018-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,16.73782015491
+kr,2018-03,2018-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.366299434719
+kr,2018-03,2018-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-16.42659616495
+kr,2018-04,2018-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,4.702814449632
+kr,2018-04,2018-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,71,-5.038894405826
+kr,2018-05,2018-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.09685296660019
+kr,2018-05,2018-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,71,-4.589042196058
+kr,2018-06,2018-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.5381478149539
+kr,2018-06,2018-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-4.980649503618
+kr,2018-07,2018-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.7039379685409
+kr,2018-07,2018-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,69,-0.4422670200519
+kr,2018-08,2018-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.781141250538
+kr,2018-08,2018-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,14.4062515362
+kr,2018-09,2018-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.19106988326
+kr,2018-09,2018-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,17.65740157738
+kr,2018-10,2018-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,4.573045892916
+kr,2018-10,2018-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,-15.37968287563
+kr,2018-11,2018-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,3.799411807414
+kr,2018-11,2018-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,-6.213456669037
+kr,2018-12,2018-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.02265254746849
+kr,2018-12,2018-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,66,-5.498193724357
+kr,2019-01,2019-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4058922424145
+kr,2019-01,2019-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,6.240784484336
+kr,2019-02,2019-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.1373671767472
+kr,2019-02,2019-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,0.7707453019801
+kr,2019-03,2019-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.07615672813166
+kr,2019-03,2019-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-7.31040334228
+kr,2019-04,2019-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2638740643775
+kr,2019-04,2019-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,68,-2.837235248105
+kr,2019-05,2019-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2953327509408
+kr,2019-05,2019-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,70,-2.979602409247
+kr,2019-06,2019-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3361425179469
+kr,2019-06,2019-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,63,-3.223097257407
+kr,2019-07,2019-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.295969163632
+kr,2019-07,2019-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,67,-0.3373382624769
+kr,2019-08,2019-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.02847433037287
+kr,2019-08,2019-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,4.16787250576
+kr,2019-09,2019-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8519386906596
+kr,2019-09,2019-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,64,1.22044087847
+kr,2019-10,2019-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.778841981417
+kr,2019-10,2019-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,5.351449662993
+kr,2019-11,2019-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.5282431704008
+kr,2019-11,2019-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,-7.284400666974
+kr,2019-12,2019-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.926554187859
+kr,2019-12,2019-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,0.6930961251958
+kr,2020-01,2020-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.332679591684
+kr,2020-01,2020-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,58,13.45814428856
+kr,2020-02,2020-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.03432489014655
+kr,2020-02,2020-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,-0.6291306773043
+kr,2020-03,2020-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2858505277538
+kr,2020-03,2020-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,61,-3.024587211617
+kr,2020-04,2020-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2152240479292
+kr,2020-04,2020-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,-7.539826070146
+kr,2020-05,2020-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.2999199039317
+kr,2020-05,2020-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,-7.853742272448
+kr,2020-06,2020-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.1172180384654
+kr,2020-06,2020-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,62,-0.1964339395716
+kr,2020-07,2020-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.03624543707355
+kr,2020-07,2020-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,4.447022420836
+kr,2020-08,2020-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.1992027051
+kr,2020-08,2020-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,56,19.40206967129
+kr,2020-09,2020-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.6198079345317
+kr,2020-09,2020-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,59,20.25362693408
+kr,2020-10,2020-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,4.507823065507
+kr,2020-10,2020-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,58,-7.189385696782
+kr,2020-11,2020-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,6.169523151766
+kr,2020-11,2020-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,-18.63412100753
+kr,2020-12,2020-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,3.457560456441
+kr,2020-12,2020-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,59,-4.309783573697
+kr,2021-01,2021-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.003552796734
+kr,2021-01,2021-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,53,10.06167265461
+kr,2021-02,2021-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.9724911902913
+kr,2021-02,2021-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,57,5.959093651817
+kr,2021-03,2021-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8625039700831
+kr,2021-03,2021-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,57,-9.783913565426
+kr,2021-04,2021-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4641240505343
+kr,2021-04,2021-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,-9.444225722762
+kr,2021-05,2021-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.190530475206
+kr,2021-05,2021-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,60,-6.856364630035
+kr,2021-06,2021-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.4524799218352
+kr,2021-06,2021-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,58,-0.4773669967181
+kr,2021-07,2021-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.9063756962687
+kr,2021-07,2021-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,58,-0.2375949374176
+kr,2021-08,2021-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6419431676398
+kr,2021-08,2021-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,54,4.96554090439
+kr,2021-09,2021-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-4.800925824288
+kr,2021-09,2021-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,56,11.34844565599
+kr,2021-10,2021-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-7.023448392189
+kr,2021-10,2021-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,-8.894994419164
+kr,2021-11,2021-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.156754918079
+kr,2021-11,2021-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,7.133861055613
+kr,2021-12,2021-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4858921730599
+kr,2021-12,2021-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,-3.71973873442
+kr,2022-01,2022-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.643226098777
+kr,2022-01,2022-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,2.464951998631
+kr,2022-02,2022-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.051621916617
+kr,2022-02,2022-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,57,0.5486308817985
+kr,2022-03,2022-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2201789794865
+kr,2022-03,2022-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,57,-6.258322237017
+kr,2022-04,2022-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.6645733300316
+kr,2022-04,2022-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,56,-2.597180679243
+kr,2022-05,2022-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.664874211269
+kr,2022-05,2022-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,58,-5.261571385986
+kr,2022-06,2022-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4653686402351
+kr,2022-06,2022-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,54,-0.2164980505845
+kr,2022-07,2022-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.7328271731082
+kr,2022-07,2022-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,56,13.3011626895
+kr,2022-08,2022-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.718600188601
+kr,2022-08,2022-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,51,-0.3361548826333
+kr,2022-09,2022-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.740441093475
+kr,2022-09,2022-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,15.48036173286
+kr,2022-10,2022-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.972415720879
+kr,2022-10,2022-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,49,-15.75675079096
+kr,2022-11,2022-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,11.87198410062
+kr,2022-11,2022-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,47,-8.876266806715
+kr,2022-12,2022-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.425128742128
+kr,2022-12,2022-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,53,-2.56783546029
+kr,2023-01,2023-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-3.833591629741
+kr,2023-01,2023-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,46,22.18472497383
+kr,2023-02,2023-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.207799189151
+kr,2023-02,2023-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,51,4.335434838933
+kr,2023-03,2023-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.500609270632
+kr,2023-03,2023-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,50,0.1379666532391
+kr,2023-04,2023-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.7610175194867
+kr,2023-04,2023-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,51,-12.89979395661
+kr,2023-05,2023-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.162089489193
+kr,2023-05,2023-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,53,-5.56008366955
+kr,2023-06,2023-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.549802795047
+kr,2023-06,2023-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,54,-4.215891689608
+kr,2023-07,2023-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.3437549551991
+kr,2023-07,2023-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,2.075327843855
+kr,2023-08,2023-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,5.591856268064
+kr,2023-08,2023-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,13.70958218771
+kr,2023-09,2023-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,3.116960931345
+kr,2023-09,2023-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,8.006482982172
+kr,2023-10,2023-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,5.082089026709
+kr,2023-10,2023-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,53,0.2946587992067
+kr,2023-11,2023-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.147231289176
+kr,2023-11,2023-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,51,-12.91189427313
+kr,2023-12,2023-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.392143563459
+kr,2023-12,2023-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,0.8998041180758
+kr,2024-01,2024-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.508103741728
+kr,2024-01,2024-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,8.778723918229
+kr,2024-02,2024-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.633815686205
+kr,2024-02,2024-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,10.25794974017
+kr,2024-03,2024-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-3.386423903407
+kr,2024-03,2024-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,56,-1.11497383102
+kr,2024-04,2024-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-7.708243987728
+kr,2024-04,2024-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,-11.94219347802
+kr,2024-05,2024-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,7.686931365961
+kr,2024-05,2024-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,55,-14.69315349207
+kr,2024-06,2024-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.0321085965401
+kr,2024-06,2024-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,53,-12.94800309026
+kr,2024-07,2024-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8984247282927
+kr,2024-07,2024-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,57,4.537162533426
+kr,2024-08,2024-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.979206928191
+kr,2024-08,2024-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,50,15.63233130047
+kr,2024-09,2024-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8658175985157
+kr,2024-09,2024-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,13.62981282304
+kr,2024-10,2024-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.1346784936803
+kr,2024-10,2024-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,50,2.1099131808
+kr,2024-11,2024-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,6.073731806759
+kr,2024-11,2024-11-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,48,-6.873238783217
+kr,2024-12,2024-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.284068711381
+kr,2024-12,2024-12-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,-3.68324729487
+kr,2025-01,2025-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.488299735927
+kr,2025-01,2025-01-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,7.045745331132
+kr,2025-02,2025-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.992404762352
+kr,2025-02,2025-02-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,53,5.475668436773
+kr,2025-03,2025-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,1.635786738865
+kr,2025-03,2025-03-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,-0.2487100451224
+kr,2025-04,2025-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.8147140327189
+kr,2025-04,2025-04-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,54,-9.653895233861
+kr,2025-05,2025-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.19355305881
+kr,2025-05,2025-05-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,52,-12.74447963643
+kr,2025-06,2025-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,3.228139450494
+kr,2025-06,2025-06-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,51,-4.223571095302
+kr,2025-07,2025-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,2.712263742817
+kr,2025-07,2025-07-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,51,2.085333921656
+kr,2025-08,2025-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.9625280272026
+kr,2025-08,2025-08-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,49,15.52036342006
+kr,2025-09,2025-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,3.745186193265
+kr,2025-09,2025-09-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,54,1.453355828714
+kr,2025-10,2025-10-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,6.977973767328
+kr,2025-10,2025-10-26 15:00:00+00:00,kr_kamis20.csv,revised,vegetables,50,-0.730155409164
+kr,2025-11,2025-11-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.525070124137
+kr,2025-11,2025-11-26 15:00:00+00:00,fruit.csv,revised,vegetables,48,-4.575259552127
+kr,2025-12,2025-12-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-2.953862647106
+kr,2025-12,2025-12-26 15:00:00+00:00,fruit.csv,revised,vegetables,50,-2.6214123432
+kr,2026-01,2026-01-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.7533664344092
+kr,2026-01,2026-01-26 15:00:00+00:00,fruit.csv,revised,vegetables,48,4.901962468533
+kr,2026-02,2026-02-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.09098406821777
+kr,2026-02,2026-02-26 15:00:00+00:00,fruit.csv,revised,vegetables,51,2.471023427867
+kr,2026-03,2026-03-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.0384167599316
+kr,2026-03,2026-03-26 15:00:00+00:00,fruit.csv,revised,vegetables,51,-8.752083659833
+kr,2026-04,2026-04-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.4595417765251
+kr,2026-04,2026-04-26 15:00:00+00:00,fruit.csv,revised,vegetables,53,-8.358719072739
+kr,2026-05,2026-05-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2342023460072
+kr,2026-05,2026-05-26 15:00:00+00:00,fruit.csv,revised,vegetables,50,-6.362823695694
+kr,2026-06,2026-06-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,0.006743120388641
+kr,2026-06,2026-06-26 15:00:00+00:00,fruit.csv,revised,vegetables,48,-2.843894473445
+kr,2026-07,2026-07-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-1.49974138444
+kr,2026-07,2026-07-26 15:00:00+00:00,fruit.csv,revised,vegetables,47,-2.668606578511
+kr,2026-08,2026-08-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.09026717690276
+kr,2026-08,2026-08-26 15:00:00+00:00,fruit.csv,revised,vegetables,44,8.119979728742
+kr,2026-09,2026-09-26 15:00:00+00:00,kr_kamis20.csv,revised,rice,1,-0.2379609636113
+kr,2026-09,2026-09-26 15:00:00+00:00,fruit.csv,revised,vegetables,47,6.407299637174
+kr,2026-10,2026-10-26 15:00:00+00:00,fruit.csv,revised,vegetables,47,-2.569849362895
+kr,2026-11,2026-11-26 15:00:00+00:00,fruit.csv,revised,vegetables,45,-4.62987012987
+kr,2026-12,2026-12-26 15:37:28+00:00,fruit.csv,revised,vegetables,47,7.654817622713
+kr,2026-10,2026-10-23 14:10:05+00:00,v_kr_2026-10.csv,bound,vegetables,47,-2.569849362895
+kr,2026-11,2026-11-25 19:05:27+00:00,v_kr_2026-11.csv,bound,vegetables,45,-4.62987012987
+kr,2026-12,2026-12-24 16:17:08+00:00,v_kr_2026-12.csv,bound,vegetables,47,7.654817622713
+ph,2026-11,2026-11-25 19:39:25+00:00,v_ph_2026-11.csv,bound,pork,3,-0.8989890193167
+ph,2026-11,2026-11-25 19:39:25+00:00,v_ph_2026-11.csv,bound,rice,3,0.659586125511
+ph,2026-11,2026-11-25 19:39:25+00:00,v_ph_2026-11.csv,bound,vegetables,12,-3.762488125913
+ph,2026-12,2026-12-25 12:54:49+00:00,v_ph_2026-12.csv,bound,pork,3,1.63005749961
+ph,2026-12,2026-12-25 12:54:49+00:00,v_ph_2026-12.csv,bound,rice,3,0.2533293457418
+ph,2026-12,2026-12-25 12:54:49+00:00,v_ph_2026-12.csv,bound,vegetables,12,-17.87898887752

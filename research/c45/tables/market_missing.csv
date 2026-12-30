@@ -1,0 +1,236 @@
+release,asset,horizon,polled,missing_clock,missing_price,kept,matched
+au,AU10Y,daily,50,0,1,49,49
+au,AU2Y,daily,50,0,1,49,49
+au,AUD,30m,50,0,0,50,50
+au,AUD,60m,50,0,0,50,50
+au,AUD,close,50,0,0,50,50
+au,AUD peers,30m,50,0,0,50,50
+au,AUD peers,60m,50,0,0,50,50
+au,AUD peers,close,50,0,0,50,50
+ca,CA10Y,daily,204,0,0,204,204
+ca,CA2Y,daily,204,0,0,204,204
+ca,CAD,30m,204,0,0,204,204
+ca,CAD,60m,204,0,0,204,204
+ca,CAD,close,204,0,0,204,204
+ca,CAD peers,30m,204,0,0,204,204
+ca,CAD peers,60m,204,0,0,204,204
+ca,CAD peers,close,204,0,0,204,204
+ch,CH10Y,daily,204,0,6,198,198
+ch,CH2Y,daily,204,0,6,198,198
+ch,CHF,30m,204,0,0,204,204
+ch,CHF,60m,204,0,0,204,204
+ch,CHF,close,204,0,1,203,203
+ch,CHF peers,30m,204,0,0,204,204
+ch,CHF peers,60m,204,0,0,204,204
+ch,CHF peers,close,204,0,3,201,201
+ch,CONF,daily,204,0,117,87,85
+cn,CN10Y,CN curve,170,0,21,149,149
+cn,CN10Y,daily,170,0,21,149,149
+cn,CN2Y,CN curve,170,0,21,149,149
+cn,CN2Y,daily,170,0,58,112,112
+cn,CNH,30m,170,0,21,149,148
+cn,CNH,60m,170,0,23,147,146
+cn,CNH,close,170,0,18,152,151
+cn,CNH peers,30m,170,0,21,149,148
+cn,CNH peers,60m,170,0,24,146,145
+cn,CNH peers,close,170,0,21,149,148
+cn,CNY,30m,170,0,168,2,1
+cn,CNY,60m,170,0,168,2,1
+cn,CNY,ECB fix,170,0,15,155,155
+cn,CNY,close,170,0,170,0,0
+cn,CNY peers,30m,170,0,170,0,0
+cn,CNY peers,60m,170,0,170,0,0
+cn,CNY peers,ECB fix,170,0,15,155,155
+cn,CNY peers,close,170,0,170,0,0
+de,Bund CFD,30m,175,0,2,173,173
+de,Bund CFD,60m,175,0,2,173,173
+de,Bund CFD,close,175,0,2,173,173
+de,DE10Y,DE curve,175,0,9,166,162
+de,DE10Y,DE midday,175,0,11,164,160
+de,DE10Y,daily,175,0,26,149,149
+de,DE2Y,DE curve,175,0,9,166,162
+de,DE2Y,DE midday,175,0,30,145,142
+de,DE2Y,daily,175,0,27,148,148
+de,EUR,30m,175,0,1,174,174
+de,EUR,60m,175,0,1,174,174
+de,EUR,close,175,0,1,174,174
+de,EUR peers,30m,175,0,1,174,174
+de,EUR peers,60m,175,0,1,174,174
+de,EUR peers,close,175,0,1,174,174
+de,FGBL,30m,175,0,126,49,49
+de,FGBL,60m,175,0,99,76,76
+de,FGBL,close,175,0,108,67,66
+de,FGBL,daily,175,0,83,92,91
+de,FGBL implied,daily,175,0,169,6,6
+de,FGBS,30m,175,0,149,26,25
+de,FGBS,60m,175,0,122,53,52
+de,FGBS,close,175,0,124,51,50
+de,FGBS,daily,175,0,67,108,106
+de,FGBS implied,daily,175,0,169,6,6
+ea,Bund CFD,30m,204,0,0,204,204
+ea,Bund CFD,60m,204,0,0,204,204
+ea,Bund CFD,close,204,0,0,204,204
+ea,DE10Y,DE curve,204,0,3,201,198
+ea,DE10Y,DE midday,204,0,5,199,196
+ea,DE10Y,daily,204,0,27,177,177
+ea,DE2Y,DE curve,204,0,3,201,198
+ea,DE2Y,DE midday,204,0,53,151,148
+ea,DE2Y,daily,204,0,27,177,177
+ea,EUR,30m,204,0,0,204,204
+ea,EUR,60m,204,0,0,204,204
+ea,EUR,close,204,0,0,204,204
+ea,EUR peers,30m,204,0,0,204,204
+ea,EUR peers,60m,204,0,0,204,204
+ea,EUR peers,close,204,0,0,204,204
+ea,FGBL,30m,204,0,128,76,76
+ea,FGBL,60m,204,0,101,103,103
+ea,FGBL,close,204,0,106,98,95
+ea,FGBL,daily,204,0,112,92,90
+ea,FGBL implied,daily,204,0,198,6,6
+ea,FGBS,30m,204,0,178,26,25
+ea,FGBS,60m,204,0,151,53,52
+ea,FGBS,close,204,0,151,53,51
+ea,FGBS,daily,204,0,67,137,135
+ea,FGBS implied,daily,204,0,198,6,6
+ec,Bund CFD,30m,160,0,0,160,160
+ec,Bund CFD,60m,160,0,0,160,160
+ec,Bund CFD,close,160,0,0,160,160
+ec,DE10Y,DE curve,160,0,3,157,154
+ec,DE10Y,DE midday,160,0,5,155,152
+ec,DE10Y,daily,160,0,26,134,134
+ec,DE2Y,DE curve,160,0,3,157,154
+ec,DE2Y,DE midday,160,0,9,151,148
+ec,DE2Y,daily,160,0,26,134,134
+ec,EUR,30m,160,0,0,160,160
+ec,EUR,60m,160,0,0,160,160
+ec,EUR,close,160,0,0,160,160
+ec,EUR peers,30m,160,0,0,160,160
+ec,EUR peers,60m,160,0,0,160,160
+ec,EUR peers,close,160,0,0,160,160
+ec,FGBL,30m,160,0,127,33,33
+ec,FGBL,60m,160,0,100,60,60
+ec,FGBL,close,160,0,103,57,55
+ec,FGBL,daily,160,0,68,92,90
+ec,FGBL implied,daily,160,0,154,6,6
+ec,FGBS,30m,160,0,134,26,25
+ec,FGBS,60m,160,0,107,53,52
+ec,FGBS,close,160,0,107,53,51
+ec,FGBS,daily,160,0,67,93,91
+ec,FGBS implied,daily,160,0,154,6,6
+es,Bund CFD,30m,187,0,0,187,187
+es,Bund CFD,60m,187,0,1,186,186
+es,Bund CFD,close,187,0,0,187,187
+es,DE10Y,DE curve,187,0,1,186,186
+es,DE10Y,DE midday,187,0,3,184,184
+es,DE10Y,daily,187,0,26,161,161
+es,DE2Y,DE curve,187,0,1,186,186
+es,DE2Y,DE midday,187,0,33,154,153
+es,DE2Y,daily,187,0,26,161,161
+es,ES10Y,Spain reference,187,0,2,185,184
+es,ES2Y,daily,187,0,149,38,38
+es,ES3Y,Spain reference,187,0,4,183,183
+es,EUR,30m,187,0,0,187,187
+es,EUR,60m,187,0,0,187,187
+es,EUR,close,187,0,0,187,187
+es,EUR peers,30m,187,0,0,187,187
+es,EUR peers,60m,187,0,0,187,187
+es,EUR peers,close,187,0,0,187,187
+es,FBON,60m,187,0,169,18,18
+es,FBON,close,187,0,176,11,11
+es,FBON,daily,187,0,134,53,52
+es,FBON implied,daily,187,0,181,6,6
+es,FGBL,30m,187,0,125,62,62
+es,FGBL,60m,187,0,98,89,89
+es,FGBL,close,187,0,108,79,79
+es,FGBL,daily,187,0,93,94,94
+es,FGBL implied,daily,187,0,181,6,6
+es,FGBS,30m,187,0,161,26,25
+es,FGBS,60m,187,0,134,53,52
+es,FGBS,close,187,0,136,51,50
+es,FGBS,daily,187,0,63,124,123
+es,FGBS implied,daily,187,0,181,6,6
+fr,Bund CFD,30m,67,0,2,65,65
+fr,Bund CFD,60m,67,0,2,65,65
+fr,Bund CFD,close,67,0,2,65,65
+fr,DE10Y,DE curve,67,0,2,65,65
+fr,DE10Y,DE midday,67,0,4,63,63
+fr,DE10Y,daily,67,0,24,43,42
+fr,DE2Y,DE curve,67,0,2,65,65
+fr,DE2Y,DE midday,67,0,4,63,63
+fr,DE2Y,daily,67,0,24,43,42
+fr,EUR,30m,67,0,0,67,67
+fr,EUR,60m,67,0,0,67,67
+fr,EUR,close,67,0,0,67,67
+fr,EUR peers,30m,67,0,0,67,67
+fr,EUR peers,60m,67,0,0,67,67
+fr,EUR peers,close,67,0,0,67,67
+fr,FGBL,30m,67,0,66,1,1
+fr,FGBL,60m,67,0,66,1,1
+fr,FGBL,close,67,0,66,1,1
+fr,FGBL,daily,67,0,47,20,19
+fr,FGBL implied,daily,67,0,61,6,6
+fr,FGBS,30m,67,0,54,13,12
+fr,FGBS,60m,67,0,54,13,12
+fr,FGBS,close,67,0,54,13,12
+fr,FGBS,daily,67,0,47,20,19
+fr,FGBS implied,daily,67,0,61,6,6
+fr,FOAT,30m,67,0,67,0,0
+fr,FOAT,60m,67,0,67,0,0
+fr,FOAT,close,67,0,67,0,0
+fr,FOAT,daily,67,0,45,22,22
+fr,FOAT implied,daily,67,0,61,6,6
+fr,FR10Y,FR TEC,67,0,2,65,65
+fr,FR10Y,daily,67,0,24,43,42
+fr,FR2Y,FR TEC,67,0,2,65,65
+fr,FR2Y,daily,67,0,24,43,42
+id,ID10Y,ID curve,168,0,166,2,2
+id,ID10Y,daily,168,0,45,123,123
+id,ID2Y,daily,168,0,166,2,2
+id,ID5Y,daily,168,0,45,123,123
+id,IDR,30m,168,0,166,2,1
+id,IDR,60m,168,0,160,8,5
+id,IDR,ECB fix,168,0,22,146,146
+id,IDR,close,168,0,168,0,0
+id,IDR peers,30m,168,0,166,2,1
+id,IDR peers,60m,168,0,160,8,5
+id,IDR peers,ECB fix,168,0,22,146,146
+id,IDR peers,close,168,0,168,0,0
+jp,JP10Y,daily,203,0,4,199,196
+jp,JP2Y,daily,203,0,4,199,196
+jp,JPY,30m,203,6,1,196,196
+jp,JPY,60m,203,6,1,196,196
+jp,JPY,close,203,6,0,197,197
+jp,JPY peers,30m,203,6,19,178,178
+jp,JPY peers,60m,203,6,23,174,174
+jp,JPY peers,close,203,6,7,190,190
+kr,KR10Y,daily,177,0,17,160,159
+kr,KR2Y,daily,177,0,115,62,61
+kr,KRW,30m,177,0,175,2,1
+kr,KRW,60m,177,0,172,5,4
+kr,KRW,ECB fix,177,0,15,162,162
+kr,KRW,close,177,0,158,19,18
+kr,KRW peers,30m,177,0,175,2,1
+kr,KRW peers,60m,177,0,172,5,4
+kr,KRW peers,ECB fix,177,0,15,162,162
+kr,KRW peers,close,177,0,158,19,18
+ph,PH10Y,daily,147,0,102,45,45
+ph,PH2Y,daily,147,0,102,45,45
+ph,PHP,30m,147,0,147,0,0
+ph,PHP,60m,147,0,133,14,13
+ph,PHP,ECB fix,147,0,3,144,144
+ph,PHP,close,147,0,140,7,7
+ph,PHP peers,30m,147,0,147,0,0
+ph,PHP peers,60m,147,0,133,14,13
+ph,PHP peers,ECB fix,147,0,3,144,144
+ph,PHP peers,close,147,0,140,7,7
+th,TH10Y,daily,171,0,83,88,86
+th,TH1Y,daily,171,0,92,79,77
+th,TH2Y,daily,171,0,171,0,0
+th,THB,30m,171,3,52,116,114
+th,THB,60m,171,3,74,94,91
+th,THB,ECB fix,171,0,16,155,155
+th,THB,close,171,3,37,131,131
+th,THB peers,30m,171,3,53,115,113
+th,THB peers,60m,171,3,74,94,91
+th,THB peers,ECB fix,171,0,16,155,155
+th,THB peers,close,171,3,41,127,127
