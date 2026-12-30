@@ -409,11 +409,31 @@ def listed(root, today, count=6):
     return out
 
 
+def without_dividends(res):
+    """Yahoo's adjusted closes, with a dividend it has listed but not yet taken out of the closes before the ex-date.
+
+    On the evening of an ex-date the adjusted closes can still be the plain ones: BIZD's 0.377 dollars of 29 December
+    2026 stood in Movers as a fall of 3.5%, 3.2 usual days, instead of 0.45%.
+    """
+    stamps, plain = res.get("timestamp", []), res["indicators"]["quote"][0]["close"]
+    closes = list(res["indicators"]["adjclose"][0]["adjclose"])
+    for event in ((res.get("events") or {}).get("dividends") or {}).values():
+        on = next((i for i, t in enumerate(stamps) if t >= event["date"] and closes[i] and plain[i]), None)
+        before = on and next((i for i in range(on - 1, -1, -1) if closes[i] and plain[i]), None)
+        if before is None or not 0 < event["amount"] < plain[before]:
+            continue
+        due = 1 - event["amount"] / plain[before]
+        done = closes[before] / plain[before] / (closes[on] / plain[on])
+        if done > (1 + due) / 2:
+            closes[:on] = [c and c * due for c in closes[:on]]
+    return closes
+
+
 def chart(mp, symbol, adjusted=False, span="1y"):
     path = f"/v8/finance/chart/{quote(symbol)}?range={span}&interval=1d&includePrePost=false&events=div"
     res = json.loads(mp.get("https://query1.finance.yahoo.com" + path, timeout=20, tries=1))["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
-    closes = res["indicators"]["adjclose"][0]["adjclose"] if adjusted else q["close"]
+    closes = without_dividends(res) if adjusted else q["close"]
     raw = [(t, None, None, None, c, v or 0) for t, c, v in zip(res.get("timestamp", []), closes, q["volume"])]
     return res["meta"], raw
 

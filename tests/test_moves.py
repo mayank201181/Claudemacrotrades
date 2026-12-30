@@ -247,6 +247,20 @@ def test_forming_session_is_dropped_and_dividends_are_not_moves():
     assert dates[-1] == date(2026, 12, 21) and closes == [99, 99, 99]
 
 
+def test_a_dividend_yahoo_lists_but_has_not_taken_out_is_no_fall():
+    day, plain = 86400, [12.24, None, 12.27, 11.84]
+    def res(adjusted, events=True, last=3):
+        return dict(timestamp=[i * day for i in range(4)], indicators=dict(quote=[dict(close=plain)], adjclose=[dict(adjclose=adjusted)]),
+                    **(dict(events=dict(dividends={"x": dict(amount=.377, date=last * day)})) if events else {}))
+    due = 1 - .377 / 12.27
+    got = moves.without_dividends(res(plain))                       # not taken out yet: BIZD, 29 December 2026
+    assert got == pytest.approx([12.24 * due, None, 12.27 * due, 11.84]) and 100 * (got[3] / got[2] - 1) == pytest.approx(-.445, abs=.01)
+    kept = [12.24 * due, None, 12.27 * due, 11.84]
+    assert moves.without_dividends(res(kept)) == pytest.approx(kept)  # already taken out: left alone
+    assert moves.without_dividends(res(plain, events=False)) == plain
+    assert moves.without_dividends(res(plain, last=9)) == plain       # an ex-date to come
+
+
 def test_a_close_yahoo_left_blank_is_filled_and_never_stretches_a_window(monkeypatch):
     days = [d.astype(object) for d in series([1.0] * 41, "2026-12-23").d]
     days.remove(date(2026, 11, 26))         # Thanksgiving
