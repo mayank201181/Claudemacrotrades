@@ -6,7 +6,7 @@
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, type Prices, reviewDue, sessions, spreadBars, type Row, sizeBad } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, type Prices, reviewDue, spreadBars, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -88,11 +88,11 @@ async function post(b: any) {
     if (JSON.stringify(i).length > 40000) { said.push(`REFUSED ${i.id}: too long`); continue; }
     if ((await sql`select 1 from dash.trade_ideas where model = ${model} and uid = ${i.id}`).length) { said.push(`already there: ${i.id}`); continue; }
     if (big) { said.push(`REFUSED ${i.id}: ${big}`); continue; }
-    if (m.legs) { // two markets whose hourly bars never start at the same minute can never be priced
-      const [x, y] = await Promise.all(m.legs.map((l) => fetchYahooChart(l.sym, '60m', '3mo').then((r) => bars(r.json, l.sym, false)).catch(() => [])));
-      const days = sessions(spreadBars(m, x, y), [], m.sym, now).length;
-      if (days < 21) { said.push(`REFUSED ${i.id}: ${m.code} has only ${days} days with an hour in which both legs have a price (their hours differ, or the feed is down)`); continue; }
-    }
+    // What can never be priced is refused here, not stored to wait for ever.
+    const get = (s: string, iv: string, range: string) => fetchYahooChart(s, iv, range).then((r) => bars(r.json, s, iv === '1d')).catch(() => []);
+    const [x, y] = await Promise.all(m.legs ? m.legs.map((l) => get(l.sym, '60m', '3mo')) : [get(m.sym, '60m', '3mo'), /=X$/.test(m.sym) ? [] : get(m.sym, '1d', '6mo')]);
+    const no = m.legs ? unpriceable(m, spreadBars(m, x, y), [], now) : unpriceable(m, x, y, now);
+    if (no) { said.push(`REFUSED ${i.id}: ${no}`); continue; }
     rows.push({ status: 'waiting', body: i, posted: now, s: {} });
     if (b.dry) { fresh++; said.push(`ok ${i.id}`); continue; }
     const [r] = await sql`insert into dash.trade_ideas (model, n, uid, d, round, body)

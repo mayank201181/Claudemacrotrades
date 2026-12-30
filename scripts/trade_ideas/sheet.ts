@@ -14,6 +14,7 @@ const sheet = ['code\tname\tclass\tlast\ttime_utc\tatr20\tatr_%\tlast_full_sessi
 const odds = [`side\tcode\tsessions\t${COMBOS.map(([s, t]) => `s${s}_t${t}`).join('\t')}\tcases_apart\tALIKE:\t${COMBOS.map(([s, t]) => `s${s}_t${t}`).join('\t')}\tcases_apart`], gaps: string[] = [];
 for (const x of all) {
   const { m, last, atr } = x;
+  if (x.no) { gaps.push(x.no); continue; }
   if (!last || !atr) { gaps.push(`${m.code}: no price`); continue; }
   sheet.push([m.code, m.name, m.cls, last.c.toFixed(m.dp), new Date(Math.min(last.ts + 3600000, Date.now())).toISOString().slice(5, 16), atr.toPrecision(4), m.curve ? '' : ((100 * atr) / last.c).toFixed(2), x.session, m.last ?? '', m.vol ? 'yes' : '', x.vol?.toFixed(1) ?? '', states(x.hist).at(-1) ?? ''].join('\t'));
   if (x.hist.length < 600) { gaps.push(`${m.code}: too little history to count past cases`); continue; }
