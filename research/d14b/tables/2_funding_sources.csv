@@ -1,0 +1,7 @@
+file,url,sha256,accessed_utc
+imf_fimm.csv,https://raw.githubusercontent.com/Batul2005/Global-Money-Market-Interest-Rate-Analytics/54b4446f15c5965981b5e793243b388f5958624d/IMF_IFS_FIMM.csv,b10129cc4d18fa6075414b8b51e9ea50ea4cd561e07f5c459b5833456ea0d396,2026-12-28T01:43:04.166989+00:00
+sg_sora.csv,https://raw.githubusercontent.com/baobao20040405/MFE5209/4c87edb5de398de780c169bfbf3dbdda5f66e2a3/data/raw/raw%20sora.csv,94f68415d3efa01cbfe9b7745b9e0cd55a1141e3492fa14b9e5ac52cc4f19ef6,2026-12-28T01:44:44.067807+00:00
+tw_rba.pdf,https://www.rba.gov.au/publications/bulletin/1998/feb/pdf/bu-0298-1.pdf,dabb1cf3d6b39585b1e4fcf52901f308e9453c399c87c971e89484d17655a074,2026-12-28T01:48:09.168261+00:00
+tw_month_85.pdf,https://www.twse.com.tw/rwd/staticFiles/product/publication/0005000085.pdf,89614d66ba2e326f17d3ef5d80faaa305fff38094ab748f3d58dd0144e4e906e,2026-12-28T01:47:12.904552+00:00
+tw_month_91.pdf,https://www.twse.com.tw/rwd/staticFiles/product/publication/0005000091.pdf,439bdde3523a2638164f908080792aa7ca003442832ab0c945c310f2558f3014,2026-12-28T01:47:13.754430+00:00
+tw_month_97.pdf,https://www.twse.com.tw/rwd/staticFiles/product/publication/0005000097.pdf,84d1e1e33d9fcb49399ed30c87debc842af6be7e6a88012f1707352203d32ff7,2026-12-28T01:47:14.018546+00:00

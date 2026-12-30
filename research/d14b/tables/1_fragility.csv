@@ -1,0 +1,29 @@
+test,metric,unit,up,n,flat,hit,mean,median
+from_dec_24,d0,bp,11,14,1,0.785714286,2.35714286,3
+from_dec_25,d0,bp,11,13,1,0.846153846,3.15384615,4
+from_dec_26,d0,bp,11,13,1,0.846153846,3.15384615,4
+from_dec_27,d0,bp,9,10,1,0.9,3.8,4
+from_dec_28,d0,bp,4,5,1,0.8,3.2,2
+from_dec_29,d0,bp,2,2,0,1,2.5,2.5
+from_dec_30,d0,bp,0,0,0,,,
+since_2009,d0,bp,7,9,1,0.777777778,2.55555556,2
+since_2015,d0,bp,5,7,1,0.714285714,1.42857143,1
+rising,d0,bp,9,9,0,1,4.33333333,4
+falling,d0,bp,2,4,1,0.5,0.5,0.5
+flat,d0,bp,0,0,0,,,
+hiking_year,d0,bp,7,8,0,0.875,2,1.5
+last_decision_hike,d0,bp,6,6,0,1,2.5,1.5
+original_2y,d0,bp,11,13,1,0.846153846,3.15384615,4
+pre_2015,d0,bp,6,6,0,1,5.16666667,5
+cash_d0,d0,bp,11,13,1,0.846153846,3.15384615,4
+cash_d1,d1,bp,8,13,2,0.615384615,2.53846154,3
+cash_next_leg_bp,next_leg_bp,bp,4,13,1,0.307692308,-0.615384615,-1
+TU_prior_bid,prior_bid,TU ticks,13,13,0,1,17.1538462,14
+TU_prior_close,prior_close,TU ticks,11,13,1,0.846153846,14.7692308,9
+TU_prior_next,prior_next,TU ticks,7,12,1,0.583333333,9.8333325,4.5
+TU_bid_next,bid_next,TU ticks,3,12,0,0.25,-7.25000083,-9
+TU_asia_close,asia_close,TU ticks,0,0,0,,,
+TU_verified_bid,prior_bid,TU ticks,9,9,0,1,17,11
+TU_inferred_bid,prior_bid,TU ticks,4,4,0,1,17.5,16
+TU_deadline_close,bid_close,TU ticks,4,13,0,0.307692308,-2.38461538,-3
+TU_verified_deadline_close,bid_close,TU ticks,1,9,0,0.111111111,-5.44444444,-4

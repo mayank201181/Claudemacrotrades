@@ -1,0 +1,15 @@
+file,url,sha256,bytes
+TU-5minHLV.csv,https://raw.githubusercontent.com/nl2992/MATH5360_Final_Project/51afcb113e2139577df1b1408463231b2e1e0eaf/data/TU-5minHLV.csv,78c7ac1eafe94de6d14993a412488e2803f8a7e7289ffff22f80441da6076a7c,52288307
+TY-5minHLV.csv,https://raw.githubusercontent.com/nl2992/MATH5360_Final_Project/51afcb113e2139577df1b1408463231b2e1e0eaf/data/TY-5minHLV.csv,f27735447d748b6602fcd478d486ec6a3d81a1bd9cba9adadb9acfe825096a79,56184644
+08_ff.csv,https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv,bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5,7860717
+y_ZT=F_5m,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=1793491200&period2=1798243200&interval=5m,ba7dd1ae3bf5c4201c0121bfb6429bf77fdaabf26ea7eb02c0759968c8d46879,735844
+y_ZN=F_5m,https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?period1=1793491200&period2=1798243200&interval=5m,57bf676a3633aa3d699b7d6706f6761a5e92a0e4b2dd3bd115b30e3830325ef6,660859
+y_ZT=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=473385600&period2=1798243200&interval=1d,9cc2f02f7cc6daa3b21e723f5ada1c78dc0b84e759b24de7e40144942a45341c,528268
+y_ZN=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?period1=473385600&period2=1798243200&interval=1d,6f8809c40f7991cd22eb1cb3b2fe31ef0e61a6e612aecafc0a20976c55f67902,489712
+US2.csv,https://raw.githubusercontent.com/robcarver17/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/multiple_prices_csv/US2.csv,a0ad3b69e0afe568236f553f700b8474b364ec537a087b45244e3f6d87f1c303,2298938
+US10.csv,https://raw.githubusercontent.com/robcarver17/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/multiple_prices_csv/US10.csv,bfe2cb8e457709261d5e4dc2578d73a8c36f814e4d109db15787a676125391b8,3317999
+DE.zip,https://codeload.github.com/bunqii/OANDA_DE10YBEUR_Bund/zip/b53de9f6e1e2a4b57d0c673515095598b3ef9836,d0b108137c832f39a990a89b7e59db8b501c39d013c27a09a9e5c6541c9537b9,47727187
+UK.zip,https://codeload.github.com/bunqii/OANDA_UK10YBGBP_UK-10Y-Gilt/zip/b764cd208bb9a8780f4ed259c2654ef05540ac49,914d40acad91c76ac0c2342e219b39e537b4e65d174c3050d02cb7de58e4a5f2,34095030
+US2.zip,https://codeload.github.com/bunqii/OANDA_USB02YUSD_US-2Y-T-Note/zip/ec0678041a952c52624679fa6fd6e38e85d91954,8f7a08ab0f276ac81ebb08149463aed6d0529212562d1237ce4879026ccdfddc,20618352
+US10.zip,https://codeload.github.com/bunqii/OANDA_USB10YUSD_US-10Y-T-Note/zip/72e3e13d3b9a2ae042a70bd18437c66733b9e0e2,30bc3286d58bc9c369ec987ca110f4a1fd4ea1ba378b44d7ba0ee2c902cc069e,43053758
+refunding.csv,https://raw.githubusercontent.com/ReinCheng/ust-alpha/cf22e493ded51c9f315c4082270bfbe776bbbcfb/configs/calendars/treasury_refunding.csv,8b1d1484a5d2e5d7ffbbac0becba5d0cfa988a23417bfce442f4f7bbfc137cb6,14734

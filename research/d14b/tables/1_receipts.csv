@@ -1,0 +1,20 @@
+key,url,download_utc,sha256,status
+TU-5minHLV.csv,https://raw.githubusercontent.com/nl2992/MATH5360_Final_Project/51afcb113e2139577df1b1408463231b2e1e0eaf/data/TU-5minHLV.csv,2026-12-28T01:26:46.132973+00:00,78c7ac1eafe94de6d14993a412488e2803f8a7e7289ffff22f80441da6076a7c,ok
+par-yield-curve-rates-1990-2023.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-1990-2023.csv,2026-12-28T01:26:46.970328+00:00,004461bcf87ec7b34daf035f05fc191d7cf2cd84986533df3e39d5dcdb0d62a4,ok
+par-yield-curve-rates-2024.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2024.csv,2026-12-28T01:26:46.972342+00:00,6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d,ok
+par-yield-curve-rates-2025.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2025.csv,2026-12-28T01:26:46.853328+00:00,cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5,ok
+par-yield-curve-rates-2026.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv,2026-12-28T01:26:46.973629+00:00,55fe5052bd6851db2d4591cb35d3ee2fc1b374d04e2d6a08ad8d5aa86a6c2bc7,ok
+y_ZT=F_1d,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=473385600&period2=1798243200&interval=1d,2026-12-28T01:26:47.038529+00:00,fb07878ca4c06ee17ead65f736c431808c162ab3253d118af7279a3c18276059,ok
+US2.zip,https://codeload.github.com/bunqii/OANDA_USB02YUSD_US-2Y-T-Note/zip/ec0678041a952c52624679fa6fd6e38e85d91954,2026-12-28T01:31:01.189456+00:00,8f7a08ab0f276ac81ebb08149463aed6d0529212562d1237ce4879026ccdfddc,ok
+roll.csv,https://raw.githubusercontent.com/robcarver17/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/multiple_prices_csv/US2.csv,2026-12-28T01:28:45.581635+00:00,a0ad3b69e0afe568236f553f700b8474b364ec537a087b45244e3f6d87f1c303,ok
+h15.zip,https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip,2026-12-28T01:27:16.872683+00:00,bf36784842d2273dc181726a4c51d7d55ca21dd4ffbc8f3e374e90a8c994faf2,ok
+zth27_1h,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=1735430400&period2=1798243200&interval=1h,2026-12-28T01:27:16.702786+00:00,8ac4789ec32eb3cd9aa5689181e35d455458ad60ace418339cf5d6c9f7270ad7,ok
+zt_1h,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?range=730d&interval=1h,2026-12-28T01:28:45.808081+00:00,78a79193b40566cc5bab32be039a8cb8968a66c9d5b2a70d8556cde7ff19534f,ok
+DGS2,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2,,,HTTP Error 503: Service Unavailable
+DGS3,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3,,,HTTP Error 503: Service Unavailable
+DGS5,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS5,,,HTTP Error 503: Service Unavailable
+DGS10,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10,,,HTTP Error 503: Service Unavailable
+DFEDTAR,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTAR,,,HTTP Error 503: Service Unavailable
+DFEDTARU,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU,,,HTTP Error 503: Service Unavailable
+ZT=F,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?range=5d&interval=5m,2026-12-28T02:03:38.282649+00:00,b2f3faf73414cfa3059d5869d1c61d06fca29ff81c31586e17bcf6391dc4e334,ok
+ZTH27.CBT,https://query1.finance.yahoo.com/v8/finance/chart/ZTH27.CBT?range=5d&interval=5m,2026-12-28T02:03:38.418078+00:00,41f97538a6feda2b17a62fe5cdca7c790bb67bc7223652b9a85818358220d6d3,ok

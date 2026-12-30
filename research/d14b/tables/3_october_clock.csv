@@ -1,0 +1,17 @@
+source,interval,url,availability
+TU,5m,https://raw.githubusercontent.com/nl2992/MATH5360_Final_Project/51afcb113e2139577df1b1408463231b2e1e0eaf/data/TU-5minHLV.csv,Archive ends 2026-04-10 15:00 NY
+TY,5m,https://raw.githubusercontent.com/nl2992/MATH5360_Final_Project/51afcb113e2139577df1b1408463231b2e1e0eaf/data/TY-5minHLV.csv,Archive ends 2026-04-10 15:00 NY
+ZT=F,5m,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=1791388800&period2=1791403200&interval=5m,5m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZT=F,15m,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=1791388800&period2=1791403200&interval=15m,15m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZT=F,30m,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=1791388800&period2=1791403200&interval=30m,30m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZT=F,1h,https://query1.finance.yahoo.com/v8/finance/chart/ZT=F?period1=1791388800&period2=1791403200&interval=1h,"NY stamps on date: 12:00, 13:00, 14:00, 15:00, 16:00"
+ZTZ26.CBT,5m,https://query1.finance.yahoo.com/v8/finance/chart/ZTZ26.CBT?period1=1791388800&period2=1791403200&interval=5m,5m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZTZ26.CBT,15m,https://query1.finance.yahoo.com/v8/finance/chart/ZTZ26.CBT?period1=1791388800&period2=1791403200&interval=15m,15m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZTZ26.CBT,30m,https://query1.finance.yahoo.com/v8/finance/chart/ZTZ26.CBT?period1=1791388800&period2=1791403200&interval=30m,30m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZTZ26.CBT,1h,https://query1.finance.yahoo.com/v8/finance/chart/ZTZ26.CBT?period1=1791388800&period2=1791403200&interval=1h,"NY stamps on date: 12:00, 13:00, 14:00, 15:00, 16:00"
+ZN=F,5m,https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?period1=1791388800&period2=1791403200&interval=5m,5m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZN=F,15m,https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?period1=1791388800&period2=1791403200&interval=15m,15m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZN=F,30m,https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?period1=1791388800&period2=1791403200&interval=30m,30m data not available for startTime=1791388800 and endTime=1791403200. The requested range must be within the last 60 days.
+ZN=F,1h,https://query1.finance.yahoo.com/v8/finance/chart/ZN=F?period1=1791388800&period2=1791403200&interval=1h,"NY stamps on date: 12:00, 13:00, 14:00, 15:00, 16:00"
+US2 CFD,1m,https://codeload.github.com/bunqii/OANDA_USB02YUSD_US-2Y-T-Note/zip/ec0678041a952c52624679fa6fd6e38e85d91954,Adjacent NY minute starts 14:24 and 14:30
+US10 CFD,1m,https://codeload.github.com/bunqii/OANDA_USB10YUSD_US-10Y-T-Note/zip/72e3e13d3b9a2ae042a70bd18437c66733b9e0e2,Adjacent NY minute starts 14:29 and 14:31
