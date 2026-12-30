@@ -1,0 +1,11 @@
+{
+  "topic": "C29 | Known payment dates and market prices",
+  "headline": "No FX flow type held up against both the dollar and peers. At quarter-end the G10 basket moved in the direction implied by US equity hedging on 58% of dates, but the average signed move fell from +16.8 bp through 2018 to −1.8 bp since 2019.",
+  "n": 107,
+  "base_rate": 0.49973893,
+  "caveat": "The count and base rate refer to the quarter-end New York day and its calendar-shifted positive share. The calendar through 27 February 2027 is based on information available by 26 December 2026 at 16:04 UTC. A payment, programme limit or settlement is distinct from an observed order. NY closing histories are particularly sparse in emerging Asia. A single selected bond result passed, with a ten-session real yield rise after US 30-year TIPS settlement. Three later dates contributed more than the entire later net gain.",
+  "assets": ["FX", "Rates", "Equity", "Commodity"],
+  "as_of": "2026-12-24",
+  "grade": "C",
+  "why_rejected": "For the quarter-end hypothesis the adjusted mean probability was 0.348. Against peers the signed mean was −2.83 bp, with an adverse adjusted probability of 0.059. No primary flow type or prespecified size restriction met the full standard."
+}

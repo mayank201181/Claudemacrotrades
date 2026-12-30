@@ -1,0 +1,260 @@
+{
+  "events_sha256": {
+    "bonds.csv": "0a0f6e9e9a2b0482be8b33c3e29d46c2a82b7a3693a0a844043559bbadfe3526",
+    "calendar.csv": "2228e49037d11463a0a2a5d08b65ff491a01067516be4ffb4aee98ceb0ea1e1e",
+    "commodities.csv": "63b11d7d083983b14e3f6ac61179b6c473bc6e8191bfdb6c5d6b32b7dcec1549",
+    "dividends.csv": "22358d347b862a1b1a95977d9ba6a0d4a33dd8fdd5be693b811ddda0e30b3599"
+  },
+  "hedge": {
+    "all_dates": {
+      "dates": 186,
+      "hit": 0.6236559139784946,
+      "mean_bp": 3.29534674747706,
+      "ties": 0,
+      "wins": 116
+    },
+    "currencies_per_day": {
+      "4": 1,
+      "7": 4,
+      "8": 47,
+      "9": 134
+    },
+    "dukascopy": {
+      "pages": 62,
+      "url_hash_pairs_sha256": "c2db2f4f16cc64eccaed58d065748fcc3614a13e6840389c2b9d5c7051954de8",
+      "valid_bars": {
+        "AUD": 6066,
+        "CAD": 6067,
+        "CHF": 6131,
+        "EUR": 6132,
+        "GBP": 6131,
+        "JPY": 5934,
+        "NOK": 6062,
+        "NZD": 4772,
+        "SEK": 6062
+      }
+    },
+    "first": "2003-08-29",
+    "grid_dates": 6998,
+    "inputs": {
+      "eligible_rows": 1614,
+      "insufficient_bars": 330,
+      "rows": 1944
+    },
+    "last": "2026-11-30",
+    "pre_2019": {
+      "dates": 122,
+      "hit": 0.6639344262295082,
+      "mean_bp": 5.3904197258483375,
+      "ties": 0,
+      "wins": 81
+    },
+    "since_2019": {
+      "dates": 64,
+      "hit": 0.546875,
+      "mean_bp": -0.6983861175431872,
+      "ties": 0,
+      "wins": 35
+    },
+    "spx_observations": 6786,
+    "straddles": 0
+  },
+  "hedge_positive_volume": {
+    "all_dates": {
+      "dates": 186,
+      "hit": 0.6236559139784946,
+      "mean_bp": 3.289218334309827,
+      "ties": 0,
+      "wins": 116
+    },
+    "currencies_per_day": {
+      "4": 1,
+      "6": 1,
+      "7": 3,
+      "8": 47,
+      "9": 134
+    },
+    "dukascopy": {
+      "pages": 62,
+      "url_hash_pairs_sha256": "c2db2f4f16cc64eccaed58d065748fcc3614a13e6840389c2b9d5c7051954de8",
+      "valid_bars": {
+        "AUD": 6065,
+        "CAD": 6067,
+        "CHF": 6131,
+        "EUR": 6132,
+        "GBP": 6131,
+        "JPY": 5934,
+        "NOK": 6062,
+        "NZD": 4772,
+        "SEK": 6062
+      }
+    },
+    "first": "2003-08-29",
+    "grid_dates": 6998,
+    "inputs": {
+      "eligible_rows": 1613,
+      "insufficient_bars": 331,
+      "rows": 1944
+    },
+    "last": "2026-11-30",
+    "pre_2019": {
+      "dates": 122,
+      "hit": 0.6639344262295082,
+      "mean_bp": 5.3810764074130475,
+      "ties": 0,
+      "wins": 81
+    },
+    "since_2019": {
+      "dates": 64,
+      "hit": 0.546875,
+      "mean_bp": -0.6983861175431872,
+      "ties": 0,
+      "wins": 35
+    },
+    "spx_observations": 6786,
+    "straddles": 0
+  },
+  "raw_sha256": {
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-1990-2023.csv": "004461bcf87ec7b34daf035f05fc191d7cf2cd84986533df3e39d5dcdb0d62a4",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2024.csv": "6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2025.csv": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv": "55fe5052bd6851db2d4591cb35d3ee2fc1b374d04e2d6a08ad8d5aa86a6c2bc7",
+    "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=946684800&period2=1798156800": "ec755d8b415434806e918a1f3a4ff7273227e863cac2cbb9f72b23e3ecaa95a9",
+    "https://www.eia.gov/dnav/pet/xls/PET_PRI_FUT_S1_D.xls": "3bdde367b6b70a992b4bc781a39745e846c95199c1f171c9b2d8a9158c5392fc",
+    "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip": "e7a5608c4c897921dad9f97d1cc4449d180f6853c986ee92ceb3a399696690de"
+  },
+  "tsmc": {
+    "board": "2026-08-11",
+    "csv_precision_TWD": "122297832769.4312237020",
+    "dps_check_TWD": "122297832659.42827884",
+    "evidence": {
+      "https://raw.githubusercontent.com/ShuChun2024/tw-stock-tracker/541feb46e7dac6cbe0d2170ee97e14171013ecd7/events.json": "45ff6353e1d52e63b861e1ed4b0c31aa517058dadc05cd232385d7679afc5976",
+      "https://raw.githubusercontent.com/mohammedelmejrab/omnistream/f5f5959bf0db5020c6fca04eafd16cd20f79fdf1/data/real/real-v2/raw/edgar-tsmc/6aa56fbfb6a569b65ccdb4dd6c852027a0c8e787350141d7a6b176019c433d0e.html": "6aa56fbfb6a569b65ccdb4dd6c852027a0c8e787350141d7a6b176019c433d0e",
+      "https://raw.githubusercontent.com/wenchiehlee/Python-Actions.FinMind/da3f777581e414b295486fb552c71c87ac47f3db/data/stage1_raw/raw_dividend_schedule.csv": "8799ff44b92df4c2dc331440a17a724ed28f57e64dce94dc6e1d48f5d7567dcd",
+      "https://www.twse.com.tw/rwd/zh/fund/MI_QFIIS?date=20261216&selectType=ALLBUT0999&response=json": "793f38bdd47d89b88040ed7c672d8c0596ce0397b5738b83462f8f1d9c946810"
+    },
+    "ex": "2026-12-10",
+    "foreign_TWD": "122297832761.6044293436457832",
+    "foreign_shares": 17471115532,
+    "fraction": "0.6737185579568834828102452084",
+    "gross_TWD": 181526590469,
+    "issued_shares": 25932364970,
+    "pay": "2027-01-07",
+    "published_roc": "1151126",
+    "record": "2026-12-16",
+    "revised": "2026-11-25",
+    "revised_dps_TWD": "7.00000137"
+  },
+  "twd": {
+    "all_dates": {
+      "dates": 1069,
+      "hit": 0.49111318989710007,
+      "mean_bp": 1.312756972983291,
+      "ties": 76,
+      "wins": 525
+    },
+    "first": "2012-08-06",
+    "grid_dates": 6761,
+    "grid_last": "2026-12-18",
+    "inputs": {
+      "eligible_rows": 4067,
+      "knowledge_excluded": 1530,
+      "late_or_missing": 34,
+      "mapped_forward_rows": 44,
+      "rows": 5631
+    },
+    "last": "2026-12-17",
+    "pre_2019": {
+      "dates": 315,
+      "hit": 0.4793650793650794,
+      "mean_bp": 0.9630982956817914,
+      "ties": 21,
+      "wins": 151
+    },
+    "since_2019": {
+      "dates": 754,
+      "hit": 0.4960212201591512,
+      "mean_bp": 1.4588345371079228,
+      "ties": 55,
+      "wins": 374
+    },
+    "straddles": 0,
+    "twd_observations": 6757
+  },
+  "us10y": {
+    "all_dates": {
+      "dates": 322,
+      "hit": 0.5496894409937888,
+      "mean_bp": 1.3633540372670807,
+      "ties": 33,
+      "wins": 177
+    },
+    "first": "2000-02-29",
+    "grid_dates": 6748,
+    "grid_last": "2026-12-24",
+    "inputs": {
+      "eligible_rows": 322,
+      "insufficient_moves": 1,
+      "mapped_forward_rows": 0,
+      "rows": 323
+    },
+    "last": "2026-11-30",
+    "pre_2019": {
+      "dates": 227,
+      "hit": 0.5770925110132159,
+      "mean_bp": 1.5374449339207048,
+      "ties": 20,
+      "wins": 131
+    },
+    "since_2019": {
+      "dates": 95,
+      "hit": 0.4842105263157895,
+      "mean_bp": 0.9473684210526315,
+      "ties": 13,
+      "wins": 46
+    },
+    "straddles": 0
+  },
+  "wti": {
+    "all_dates": {
+      "dates": 239,
+      "hit": 0.6317991631799164,
+      "mean_bp": 9.583156146965402,
+      "ties": 16,
+      "wins": 151
+    },
+    "expiry_rows": 324,
+    "first": "2000-05-05",
+    "grid_dates": 6050,
+    "grid_last": "2024-04-05",
+    "inputs": {
+      "eligible_rows": 239,
+      "insufficient_moves": 53,
+      "mapped_forward_rows": 1,
+      "outside_grid": 32,
+      "rows": 324
+    },
+    "last": "2024-04-05",
+    "pre_2019": {
+      "dates": 175,
+      "hit": 0.64,
+      "mean_bp": 10.119320695725701,
+      "ties": 15,
+      "wins": 112
+    },
+    "raw_double_wins": {
+      "all_dates": 156,
+      "pre_2019": 117,
+      "since_2019": 39
+    },
+    "scheduled_through_last_grid_day": 292,
+    "since_2019": {
+      "dates": 64,
+      "hit": 0.609375,
+      "mean_bp": 8.117081208948965,
+      "ties": 1,
+      "wins": 39
+    },
+    "straddles": 0
+  }
+}

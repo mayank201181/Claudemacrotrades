@@ -1,0 +1,33 @@
+evidence,horizon,lens,period,deals,n,hit,gross_bp,median_bp,cost_bp,net_bp,median_sessions,worst_net
+completion,ann_to_end,usd,all,15,15,0.5333333,142.1627,13.51283,10.22089,131.9418,148,-519.7681
+completion,ann_to_end,usd,through 2018,6,6,0.6666667,321.9345,187.2485,3.333333,318.6012,135,-519.7681
+completion,ann_to_end,usd,since 2019,9,9,0.4444444,22.31474,-36.07978,14.81259,7.502151,148,-239.9177
+completion,ann_to_end,usd,straddle,0,0,,,,,,,
+completion,ann_to_end,peer,all,15,15,0.6,171.027,120.8261,13.23173,157.7953,148,-409.0595
+completion,ann_to_end,peer,through 2018,6,6,0.6666667,207.638,111.3498,3.833333,203.8046,135,-409.0595
+completion,ann_to_end,peer,since 2019,9,9,0.5555556,146.6197,120.8261,19.49733,127.1224,148,-385.2491
+completion,ann_to_end,peer,straddle,0,0,,,,,,,
+completion,public_to_end,usd,all,14,14,0.5714286,166.2818,34.40631,10.0806,156.2012,153,-531.2955
+completion,public_to_end,usd,through 2018,6,6,0.6666667,315.7254,220.7439,3.333333,312.392,134,-531.2955
+completion,public_to_end,usd,since 2019,8,8,0.5,54.19909,-7.006723,15.14104,39.05805,153,-272.1089
+completion,public_to_end,usd,straddle,0,0,,,,,,,
+completion,public_to_end,peer,all,14,14,0.6428571,187.1066,159.5904,12.63221,174.4744,153,-419.1148
+completion,public_to_end,peer,through 2018,6,6,0.6666667,198.2983,104.7119,3.833333,194.465,134,-419.1148
+completion,public_to_end,peer,since 2019,8,8,0.625,178.7128,199.5912,19.23137,159.4815,153,-356.0248
+completion,public_to_end,peer,straddle,0,0,,,,,,,
+proxy,ann_to_end,usd,all,37,36,0.6111111,91.23505,52.02096,5.820481,85.41457,113,-1142.941
+proxy,ann_to_end,usd,through 2018,29,29,0.5862069,109.2459,41.41167,3,106.2459,107,-1142.941
+proxy,ann_to_end,usd,since 2019,8,7,0.7142857,16.61873,161.2637,17.50533,-0.8866045,156,-980.9637
+proxy,ann_to_end,usd,straddle,0,0,,,,,,,
+proxy,ann_to_end,peer,all,37,36,0.5277778,66.56999,43.65994,4.520014,62.04998,113,-954.5243
+proxy,ann_to_end,peer,through 2018,29,29,0.5172414,100.4172,47.45166,3.310345,97.10689,107,-954.5243
+proxy,ann_to_end,peer,since 2019,8,7,0.5714286,-73.65431,39.86822,9.5315,-83.18581,156,-805.5765
+proxy,ann_to_end,peer,straddle,0,0,,,,,,,
+proxy,public_to_end,usd,all,27,27,0.6296296,136.015,87.58418,5.148938,130.8661,98,-579.8395
+proxy,public_to_end,usd,through 2018,23,23,0.6086957,156.6891,87.58418,3,153.6891,98,-579.8395
+proxy,public_to_end,usd,since 2019,4,4,0.75,17.13901,74.33963,17.50533,-0.3663201,101,-271.1282
+proxy,public_to_end,usd,straddle,0,0,,,,,,,
+proxy,public_to_end,peer,all,27,27,0.6296296,122.1777,47.3168,4.300963,117.8767,98,-390.3531
+proxy,public_to_end,peer,through 2018,23,23,0.6086957,139.8556,61.19544,3.391304,136.4643,98,-390.3531
+proxy,public_to_end,peer,since 2019,4,4,0.75,20.52984,17.05604,9.5315,10.99834,101,-188.7933
+proxy,public_to_end,peer,straddle,0,0,,,,,,,

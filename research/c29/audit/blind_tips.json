@@ -1,0 +1,165 @@
+{
+  "all_dates": {
+    "first": "2010-08-31",
+    "gross": {
+      "best_bp": 25,
+      "excluding_largest_mean_bp": 3.925,
+      "excluding_top_three_mean_bp": 2.8947368421052633,
+      "hit": 0.5853658536585366,
+      "mean_bp": 4.439024390243903,
+      "median_bp": 3,
+      "sum_bp": 182,
+      "ties": 0,
+      "top_three_sum_bp": 72,
+      "wins": 24,
+      "worst_bp": -20
+    },
+    "last": "2026-08-31",
+    "n": 41,
+    "net": {
+      "best_bp": 23,
+      "excluding_largest_mean_bp": 1.925,
+      "excluding_top_three_mean_bp": 0.8947368421052632,
+      "hit": 0.5121951219512195,
+      "mean_bp": 2.4390243902439024,
+      "median_bp": 1,
+      "sum_bp": 100,
+      "ties": 1,
+      "top_three_sum_bp": 66,
+      "wins": 21,
+      "worst_bp": -22
+    },
+    "three_largest_settlement_dates": [
+      "2016-10-31",
+      "2019-08-30",
+      "2026-02-27"
+    ],
+    "worst_settlement_dates": [
+      "2024-08-30",
+      "2025-08-29"
+    ]
+  },
+  "auctions_csv_sha256": "92f17490e9a69325348fb0b1e3347e0676252fc3be7680966e6016bae284a62c",
+  "boundary_crossings": 0,
+  "cost_bp": 2,
+  "counts": {
+    "eligible_rows": 41,
+    "moved_forward": 0
+  },
+  "curve_dates": 4214,
+  "cutoff": "2026-12-24",
+  "excluded": {
+    "2000-10-16": "no anchor within seven days",
+    "2001-10-15": "no anchor within seven days",
+    "2010-02-26": "insufficient prior changes",
+    "2027-02-26": "future"
+  },
+  "first_curve_date": "2010-02-22",
+  "last_curve_date": "2026-12-24",
+  "max_calendar_gap": 4,
+  "pre_2019": {
+    "first": "2010-08-31",
+    "gross": {
+      "best_bp": 25,
+      "excluding_largest_mean_bp": 3.1666666666666665,
+      "excluding_top_three_mean_bp": 1.5,
+      "hit": 0.56,
+      "mean_bp": 4.04,
+      "median_bp": 2,
+      "sum_bp": 101,
+      "ties": 0,
+      "top_three_sum_bp": 68,
+      "wins": 14,
+      "worst_bp": -19
+    },
+    "last": "2018-10-31",
+    "n": 25,
+    "net": {
+      "best_bp": 23,
+      "excluding_largest_mean_bp": 1.1666666666666667,
+      "excluding_top_three_mean_bp": -0.5,
+      "hit": 0.48,
+      "mean_bp": 2.04,
+      "median_bp": 0,
+      "sum_bp": 51,
+      "ties": 1,
+      "top_three_sum_bp": 62,
+      "wins": 12,
+      "worst_bp": -21
+    },
+    "three_largest_settlement_dates": [
+      "2016-10-31",
+      "2012-02-29",
+      "2017-02-28"
+    ],
+    "worst_settlement_dates": [
+      "2012-06-29"
+    ]
+  },
+  "raw_sha256": {
+    "https://home.treasury.gov/news/press-releases/sb0678": "9ab132c9b101978f3985095531970c7d60cfe3815a8b93bf6242ff53f1b81118",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-real-yield-curve-rates-2003-2023.csv": "68def62bf3c32a32e874ca33d6ffa60bc29c6a5a52c7cf8595e102f0d2cd6e0e",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-real-yield-curve-rates-2024.csv": "d3ff00a9287ebf68fdc80e72fb2d1895a73c84b3ff2a6ca8c6d64648cb470f16",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-real-yield-curve-rates-2025.csv": "d3d3131c41e1f93f4661d227ce7079049d51888b395aaff863b6ad8e08838b64",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-real-yield-curve-rates-2026.csv": "df6c7b226bf0c892fba1c72839372be2d765cf270aeadb7189c4d89621760f44",
+    "https://home.treasury.gov/system/files/221/TentativeAuctionScheduleQ42026.xml": "056d08ca45db1e1cbe6e333ce7df73395734f5caa163f5e48852f6dc1302b7e5"
+  },
+  "since_2019": {
+    "first": "2019-02-28",
+    "gross": {
+      "best_bp": 24,
+      "excluding_largest_mean_bp": 3.8,
+      "excluding_top_three_mean_bp": 0.9230769230769231,
+      "hit": 0.625,
+      "mean_bp": 5.0625,
+      "median_bp": 8.0,
+      "sum_bp": 81,
+      "ties": 0,
+      "top_three_sum_bp": 69,
+      "wins": 10,
+      "worst_bp": -20
+    },
+    "last": "2026-08-31",
+    "n": 16,
+    "net": {
+      "best_bp": 22,
+      "excluding_largest_mean_bp": 1.8,
+      "excluding_top_three_mean_bp": -1.0769230769230769,
+      "hit": 0.5625,
+      "mean_bp": 3.0625,
+      "median_bp": 6.0,
+      "sum_bp": 49,
+      "ties": 0,
+      "top_three_sum_bp": 63,
+      "wins": 9,
+      "worst_bp": -22
+    },
+    "three_largest_settlement_dates": [
+      "2019-08-30",
+      "2026-02-27",
+      "2022-08-31"
+    ],
+    "worst_settlement_dates": [
+      "2024-08-30",
+      "2025-08-29"
+    ]
+  },
+  "source_rows": 45,
+  "upcoming": {
+    "calendar_start": "2026-11-04",
+    "tentative_terms": {
+      "AnnouncementDate": "2027-02-11",
+      "AuctionDate": "2027-02-18",
+      "DatedDate": "2027-02-15",
+      "FloatingRate": "N",
+      "MaturityDate": "2057-02-15",
+      "OriginalDatedDate": "2027-02-15",
+      "OriginalSettlementDate": "2027-02-26",
+      "ReOpeningIndicator": "N",
+      "SecurityTermWeekYear": "30-Year",
+      "SecurityType": "BOND",
+      "SettlementDate": "2027-02-26",
+      "TIPS": "Y"
+    }
+  }
+}
