@@ -55,3 +55,37 @@ def test_secex_history_joins_only_when_it_agrees(monkeypatch):
     row["params"]["flow"] = "imports"
     with pytest.raises(ValueError):
         br.parse(PAGE, row)
+
+
+def test_india_gateway_refusal_is_asked_again(monkeypatch):
+    import fetch_all
+    calls = []
+
+    def reply(key, raw=None):
+        calls.append(key)
+        ok = len(calls) > 1
+        return (b"{}", {"http": 200}) if ok else (b"", {"http": 400, "error": "HTTP 400", "retryable": True})
+
+    monkeypatch.setattr(fetch_all, "request_body", reply)
+    monkeypatch.setattr(fetch_all, "sleep", lambda s: None)
+    key = ("GET", "https://api.mospi.gov.in/api/nas/getNASData?x=1", "{}", "null")
+    out = fetch_all.get_batches([key], 1, None)
+    assert out[key][1]["http"] == 200 and len(calls) == 2
+
+
+def test_only_the_india_gateway_400_is_marked_for_another_try(monkeypatch):
+    import fetch_all
+
+    class Reply:
+        status_code, headers, content = 400, {}, b"<html>400 Bad Request</html>"
+
+    def refuse(self, method, url, **kw):
+        reply = Reply()
+        reply.url = url
+        return reply
+
+    monkeypatch.setattr(fetch_all.requests.Session, "request", refuse)
+    monkeypatch.setattr(fetch_all, "_space", lambda host: None)
+    for url, want in (("https://api.mospi.gov.in/x", True), ("https://example.org/x", None)):
+        _, meta = fetch_all.request_body(("GET", url, "{}", "null"))
+        assert meta["http"] == 400 and meta.get("retryable") is want
