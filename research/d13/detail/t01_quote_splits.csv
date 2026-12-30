@@ -1,0 +1,514 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+Brent quotes,all,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,45,23,0.0011675696,949,460,-0.024795218,,,
+Brent quotes,all,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,18,8,-0.068388067,540,260,-0.031890483,,,
+Brent quotes,all,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,17,4,-0.68914977,509,248,-0.04847914,,,
+Brent quotes,all,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,17,7,-0.25206754,506,258,0.087412284,,,
+Brent quotes,all,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,18,15,97.920943,540,454,99.118189,,,
+Brent quotes,all,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,17,11,187.35632,509,302,73.728814,,,
+Brent quotes,all,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,17,12,252.43446,506,308,93.222876,,,
+Brent quotes,all,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,17,5,0,509,135,0,,,
+Brent quotes,all,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,17,10,1,506,282,1,,,
+Brent quotes,week > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,24,13,0.0075994209,949,460,-0.024795218,,,
+Brent quotes,week > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,11,5,-0.10260368,540,260,-0.031890483,,,
+Brent quotes,week > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,10,3,-0.71540608,509,248,-0.04847914,THIN,2012-06-11 2012-07-23 2013-01-28 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10 2023-08-07 2024-03-25,0.19362794
+Brent quotes,week > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,10,4,-0.74262111,506,258,0.087412284,THIN,2012-06-11 2012-07-23 2013-01-28 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10 2023-08-07 2024-03-25,0.35288832
+Brent quotes,week > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,11,9,102.4948,540,454,99.118189,,,
+Brent quotes,week > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,10,7,412.74724,509,302,73.728814,THIN,2012-06-11 2012-07-23 2013-01-28 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10 2023-08-07 2024-03-25,0.36566971
+Brent quotes,week > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,10,8,493.56767,506,308,93.222876,THIN,2012-06-11 2012-07-23 2013-01-28 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10 2023-08-07 2024-03-25,0.18171938
+Brent quotes,week > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,10,4,0,509,135,0,THIN,2012-06-11 2012-07-23 2013-01-28 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10 2023-08-07 2024-03-25,0.26071526
+Brent quotes,week > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,10,7,1,506,282,1,THIN,2012-06-11 2012-07-23 2013-01-28 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10 2023-08-07 2024-03-25,0.28176918
+Brent quotes,week <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,21,10,-0.099793386,949,460,-0.024795218,,,
+Brent quotes,week <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,7,3,-0.034172457,540,260,-0.031890483,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.54045374
+Brent quotes,week <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,7,1,-0.68914977,509,248,-0.04847914,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.071317586
+Brent quotes,week <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,7,3,-0.045563276,506,258,0.087412284,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.47839283
+Brent quotes,week <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,7,6,75.095785,540,454,99.118189,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.69062567
+Brent quotes,week <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,7,4,106.49964,509,302,73.728814,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.59455653
+Brent quotes,week <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,7,4,42.567568,506,308,93.222876,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.56103098
+Brent quotes,week <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,7,1,0,509,135,0,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.40780255
+Brent quotes,week <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,7,3,0,506,282,1,THIN,2013-02-18 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2019-09-16 2025-10-20,0.37626372
+Brent quotes,month > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,23,14,0.021013219,949,460,-0.024795218,,,
+Brent quotes,month > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,11,6,0.012645529,540,260,-0.031890483,,,
+Brent quotes,month > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,10,4,-0.12491289,509,248,-0.04847914,THIN,2012-07-23 2013-01-28 2013-02-18 2016-04-04 2016-05-02 2018-04-23 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.40875312
+Brent quotes,month > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,10,5,-0.11908184,506,258,0.087412284,THIN,2012-07-23 2013-01-28 2013-02-18 2016-04-04 2016-05-02 2018-04-23 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.59850187
+Brent quotes,month > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,11,9,96.566524,540,454,99.118189,,,
+Brent quotes,month > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,10,7,406.19021,509,302,73.728814,THIN,2012-07-23 2013-01-28 2013-02-18 2016-04-04 2016-05-02 2018-04-23 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.36566971
+Brent quotes,month > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,10,8,337.48483,506,308,93.222876,THIN,2012-07-23 2013-01-28 2013-02-18 2016-04-04 2016-05-02 2018-04-23 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.18171938
+Brent quotes,month > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,10,3,0,509,135,0,THIN,2012-07-23 2013-01-28 2013-02-18 2016-04-04 2016-05-02 2018-04-23 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.5195997
+Brent quotes,month > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,10,7,1,506,282,1,THIN,2012-07-23 2013-01-28 2013-02-18 2016-04-04 2016-05-02 2018-04-23 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.28176918
+Brent quotes,month <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,17,8,-0.047966795,949,460,-0.024795218,,,
+Brent quotes,month <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,5,2,-0.034172457,540,260,-0.031890483,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.53469048
+Brent quotes,month <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,5,0,-0.85119762,509,248,-0.04847914,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.035449787
+Brent quotes,month <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,5,2,-0.045563276,506,258,0.087412284,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.48147716
+Brent quotes,month <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,5,4,75.095785,540,454,99.118189,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.57994083
+Brent quotes,month <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,5,2,-51.050725,509,302,73.728814,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.32904557
+Brent quotes,month <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,5,2,-29.473684,506,308,93.222876,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.30252567
+Brent quotes,month <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,5,0,0,509,135,0,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.21417516
+Brent quotes,month <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,5,1,0,506,282,1,THIN,2012-06-11 2014-10-20 2015-12-07 2019-05-13 2025-10-20,0.12401995
+Brent quotes,ma50 > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,18,10,0.011090394,949,460,-0.024795218,,,
+Brent quotes,ma50 > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,8,4,-0.044635187,540,260,-0.031890483,THIN,2012-07-23 2016-05-02 2016-05-30 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.59551638
+Brent quotes,ma50 > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,7,2,-0.68914977,509,248,-0.04847914,THIN,2012-07-23 2016-05-02 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.2480437
+Brent quotes,ma50 > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,7,4,0.013903855,506,258,0.087412284,THIN,2012-07-23 2016-05-02 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.52160717
+Brent quotes,ma50 > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,8,7,102.92722,540,454,99.118189,THIN,2012-07-23 2016-05-02 2016-05-30 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.62792387
+Brent quotes,ma50 > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,7,5,482.04334,509,302,73.728814,THIN,2012-07-23 2016-05-02 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.40544347
+Brent quotes,ma50 > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,7,5,422.53521,506,308,93.222876,THIN,2012-07-23 2016-05-02 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.43896902
+Brent quotes,ma50 > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,7,2,0,509,135,0,THIN,2012-07-23 2016-05-02 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.59219745
+Brent quotes,ma50 > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,7,4,1,506,282,1,THIN,2012-07-23 2016-05-02 2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.62373628
+Brent quotes,ma50 <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,17,10,0.032632511,949,460,-0.024795218,,,
+Brent quotes,ma50 <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,5,3,0.34816428,540,260,-0.031890483,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.46530952
+Brent quotes,ma50 <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,5,1,-0.85119762,509,248,-0.04847914,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.20387023
+Brent quotes,ma50 <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,5,2,-0.045563276,506,258,0.087412284,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.48147716
+Brent quotes,ma50 <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,5,4,87.654321,540,454,99.118189,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.57994083
+Brent quotes,ma50 <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,5,2,-51.050725,509,302,73.728814,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.32904557
+Brent quotes,ma50 <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,5,3,42.567568,506,308,93.222876,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.6478522
+Brent quotes,ma50 <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,5,0,0,509,135,0,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.21417516
+Brent quotes,ma50 <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,5,2,0,506,282,1,THIN,2012-06-11 2014-10-20 2015-12-07 2019-09-16 2025-10-20,0.39347708
+Brent quotes,ma200 > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,16,8,-0.0052094881,949,460,-0.024795218,,,
+Brent quotes,ma200 > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,5,3,0.12376238,540,260,-0.031890483,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.46530952
+Brent quotes,ma200 > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,5,2,-0.077003545,509,248,-0.04847914,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.5239336
+Brent quotes,ma200 > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,5,4,0.27169175,506,258,0.087412284,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.20009584
+Brent quotes,ma200 > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,5,4,118.90459,540,454,99.118189,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.57994083
+Brent quotes,ma200 > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,5,3,187.35632,509,302,73.728814,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.67095443
+Brent quotes,ma200 > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,5,3,33.038869,506,308,93.222876,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.6478522
+Brent quotes,ma200 > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,5,1,0,509,135,0,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.60072124
+Brent quotes,ma200 > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,5,2,0,506,282,1,THIN,2018-04-23 2019-05-13 2021-05-10 2023-08-07 2024-03-25,0.39347708
+Brent quotes,ma200 <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,14,8,0.029463822,949,460,-0.024795218,,,
+Brent quotes,ma200 <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,4,2,1.2851855,540,260,-0.031890483,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.65922087
+Brent quotes,ma200 <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,4,1,-2.5076377,509,248,-0.04847914,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.33189558
+Brent quotes,ma200 <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,4,1,-2.7308877,506,258,0.087412284,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.29782623
+Brent quotes,ma200 <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,4,4,92.110422,540,454,99.118189,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.49962984
+Brent quotes,ma200 <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,4,3,330.86069,509,302,73.728814,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.46369044
+Brent quotes,ma200 <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,4,3,282.53107,506,308,93.222876,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.49027841
+Brent quotes,ma200 <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,4,0,0,509,135,0,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.29148438
+Brent quotes,ma200 <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,4,3,1,506,282,1,THIN,2012-06-11 2012-07-23 2015-12-07 2019-09-16,0.40298655
+Brent quotes,y2w > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,12,5,-0.071848351,949,460,-0.024795218,,,
+Brent quotes,y2w > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,5,2,-0.18478235,540,260,-0.031890483,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.53469048
+Brent quotes,y2w > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,5,2,-0.17282223,509,248,-0.04847914,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.5239336
+Brent quotes,y2w > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,5,1,-0.40449256,506,258,0.087412284,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.17539228
+Brent quotes,y2w > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,5,5,87.654321,540,454,99.118189,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.42005917
+Brent quotes,y2w > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,5,3,106.49964,509,302,73.728814,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.67095443
+Brent quotes,y2w > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,5,4,422.53521,506,308,93.222876,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.3521478
+Brent quotes,y2w > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,5,1,0,509,135,0,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.60072124
+Brent quotes,y2w > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,5,4,1,506,282,1,THIN,2013-02-18 2013-08-05 2015-12-07 2018-04-23 2019-09-16,0.26729563
+Brent quotes,y2w <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,33,18,0.012078417,949,460,-0.024795218,,,
+Brent quotes,y2w <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,13,6,-0.034172457,540,260,-0.031890483,,,
+Brent quotes,y2w <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,12,2,-0.92961355,509,248,-0.04847914,,,
+Brent quotes,y2w <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,12,6,-0.015829711,506,258,0.087412284,,,
+Brent quotes,y2w <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,13,10,99.275362,540,454,99.118189,,,
+Brent quotes,y2w <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,12,8,336.89411,509,302,73.728814,,,
+Brent quotes,y2w <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,12,8,147.50101,506,308,93.222876,,,
+Brent quotes,y2w <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,12,4,0,509,135,0,,,
+Brent quotes,y2w <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,12,6,0.5,506,282,1,,,
+Brent quotes,y2m > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,19,9,-0.095729907,949,460,-0.024795218,,,
+Brent quotes,y2m > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,7,3,-0.18478235,540,260,-0.031890483,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2016-05-30 2018-04-23 2019-09-16,0.54045374
+Brent quotes,y2m > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,6,2,-0.29780245,509,248,-0.04847914,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2018-04-23 2019-09-16,0.36798917
+Brent quotes,y2m > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,6,1,-0.74262111,506,258,0.087412284,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2018-04-23 2019-09-16,0.10038334
+Brent quotes,y2m > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,7,7,87.654321,540,454,99.118189,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2016-05-30 2018-04-23 2019-09-16,0.29691672
+Brent quotes,y2m > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,6,4,145.64982,509,302,73.728814,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2018-04-23 2019-09-16,0.53047098
+Brent quotes,y2m > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,6,5,447.46761,506,308,93.222876,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2018-04-23 2019-09-16,0.24704842
+Brent quotes,y2m > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,6,2,0,509,135,0,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2018-04-23 2019-09-16,0.50180081
+Brent quotes,y2m > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,6,5,1,506,282,1,THIN,2013-02-18 2013-08-05 2015-12-07 2016-05-02 2018-04-23 2019-09-16,0.17276787
+Brent quotes,y2m <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,25,13,0.0011675696,949,460,-0.024795218,,,
+Brent quotes,y2m <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,11,5,-0.034172457,540,260,-0.031890483,,,
+Brent quotes,y2m <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,11,2,-0.85119762,509,248,-0.04847914,,,
+Brent quotes,y2m <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,11,6,0.013903855,506,258,0.087412284,,,
+Brent quotes,y2m <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,11,8,99.275362,540,454,99.118189,,,
+Brent quotes,y2m <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,11,7,330.33708,509,302,73.728814,,,
+Brent quotes,y2m <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,11,7,42.567568,506,308,93.222876,,,
+Brent quotes,y2m <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,11,3,0,509,135,0,,,
+Brent quotes,y2m <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,11,5,0,506,282,1,,,
+Brent quotes,rv > 1,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,12,4,-0.12918873,949,460,-0.024795218,,,
+Brent quotes,rv > 1,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,3,1,-0.21303275,540,260,-0.031890483,THIN,2012-06-11 2012-07-23 2018-04-23,0.52776508
+Brent quotes,rv > 1,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,3,1,-1.4167924,509,248,-0.04847914,THIN,2012-06-11 2012-07-23 2018-04-23,0.51915104
+Brent quotes,rv > 1,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,3,0,-2.1256913,506,258,0.087412284,THIN,2012-06-11 2012-07-23 2018-04-23,0.11773443
+Brent quotes,rv > 1,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,3,3,99.275362,540,454,99.118189,THIN,2012-06-11 2012-07-23 2018-04-23,0.59427338
+Brent quotes,rv > 1,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,3,1,-51.050725,509,302,73.728814,THIN,2012-06-11 2012-07-23 2018-04-23,0.36164504
+Brent quotes,rv > 1,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,3,2,422.53521,506,308,93.222876,THIN,2012-06-11 2012-07-23 2018-04-23,0.66047506
+Brent quotes,rv > 1,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,3,0,0,509,135,0,THIN,2012-06-11 2012-07-23 2018-04-23,0.39669932
+Brent quotes,rv > 1,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,3,2,1,506,282,1,THIN,2012-06-11 2012-07-23 2018-04-23,0.58559187
+Brent quotes,rv <= 1,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,17,11,0.021013219,949,460,-0.024795218,,,
+Brent quotes,rv <= 1,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,6,4,0.20671301,540,260,-0.031890483,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.30970164
+Brent quotes,rv <= 1,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,6,2,-0.38307666,509,248,-0.04847914,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.36798917
+Brent quotes,rv <= 1,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,6,5,0.54624659,506,258,0.087412284,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.11891583
+Brent quotes,rv <= 1,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,6,5,81.375053,540,454,99.118189,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.64683915
+Brent quotes,rv <= 1,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,6,5,711.5353,509,302,73.728814,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.22303618
+Brent quotes,rv <= 1,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,6,4,41.682833,506,308,93.222876,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.56234655
+Brent quotes,rv <= 1,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,6,1,0,509,135,0,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.49819919
+Brent quotes,rv <= 1,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,6,3,0.5,506,282,1,THIN,2015-12-07 2019-05-13 2019-09-16 2021-05-10 2023-08-07 2024-03-25,0.54364884
+Brent quotes,within 5 min of Sun 18 NY,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,14,9,0.02923865,949,460,-0.024795218,,,
+Brent quotes,within 5 min of Sun 18 NY,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,3,2,0.12376238,540,260,-0.031890483,THIN,2023-08-07 2024-03-25 2025-10-20,0.47223492
+Brent quotes,within 5 min of Sun 18 NY,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,3,1,-0.44424194,509,248,-0.04847914,THIN,2023-08-07 2024-03-25 2025-10-20,0.51915104
+Brent quotes,within 5 min of Sun 18 NY,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,3,2,0.013903855,506,258,0.087412284,THIN,2023-08-07 2024-03-25 2025-10-20,0.5148202
+Brent quotes,within 5 min of Sun 18 NY,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,3,1,-22.105263,540,454,99.118189,THIN,2023-08-07 2024-03-25 2025-10-20,0.068011787
+Brent quotes,within 5 min of Sun 18 NY,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,3,2,8700,509,302,73.728814,THIN,2023-08-07 2024-03-25 2025-10-20,0.63835496
+Brent quotes,within 5 min of Sun 18 NY,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,3,1,-29.473684,506,308,93.222876,THIN,2023-08-07 2024-03-25 2025-10-20,0.33952494
+Brent quotes,within 5 min of Sun 18 NY,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,3,1,0,509,135,0,THIN,2023-08-07 2024-03-25 2025-10-20,0.60330068
+Brent quotes,within 5 min of Sun 18 NY,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,3,1,0,506,282,1,THIN,2023-08-07 2024-03-25 2025-10-20,0.41440813
+Brent quotes,later start,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,31,14,-0.095729907,949,460,-0.024795218,,,
+Brent quotes,later start,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,15,6,-0.18478235,540,260,-0.031890483,,,
+Brent quotes,later start,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,14,3,-0.77017369,509,248,-0.04847914,,,
+Brent quotes,later start,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,14,5,-0.74262111,506,258,0.087412284,,,
+Brent quotes,later start,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,15,14,99.275362,540,454,99.118189,,,
+Brent quotes,later start,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,14,9,186.07816,509,302,73.728814,,,
+Brent quotes,later start,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,14,11,337.48483,506,308,93.222876,,,
+Brent quotes,later start,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,14,4,0,509,135,0,,,
+Brent quotes,later start,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,14,9,1,506,282,1,,,
+Brent quotes,OVX high,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,15,7,-0.047966795,949,460,-0.024795218,,,
+Brent quotes,OVX high,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,9,3,-0.18478235,540,260,-0.031890483,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.29167878
+Brent quotes,OVX high,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,9,2,-0.85119762,509,248,-0.04847914,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.10306718
+Brent quotes,OVX high,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,9,3,-0.40449256,506,258,0.087412284,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.23484151
+Brent quotes,OVX high,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,9,8,99.275362,540,454,99.118189,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.56767707
+Brent quotes,OVX high,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,9,5,106.49964,509,302,73.728814,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.53409411
+Brent quotes,OVX high,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,9,6,50.326797,506,308,93.222876,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.5044905
+Brent quotes,OVX high,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,9,2,0,509,135,0,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.55806563
+Brent quotes,OVX high,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,9,5,1,506,282,1,THIN,2012-06-11 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2019-09-16 2025-10-20,0.62156769
+Brent quotes,OVX low,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,29,16,0.012078417,949,460,-0.024795218,,,
+Brent quotes,OVX low,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,9,5,0.012645529,540,260,-0.031890483,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2016-05-30 2021-05-10 2023-08-07 2024-03-25,0.45451033
+Brent quotes,OVX low,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,8,2,-0.29780245,509,248,-0.04847914,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2021-05-10 2023-08-07 2024-03-25,0.16193746
+Brent quotes,OVX low,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,8,4,-0.11908184,506,258,0.087412284,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2021-05-10 2023-08-07 2024-03-25,0.61489811
+Brent quotes,OVX low,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,9,7,96.566524,540,454,99.118189,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2016-05-30 2021-05-10 2023-08-07 2024-03-25,0.43232293
+Brent quotes,OVX low,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,8,6,484.77167,509,302,73.728814,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2021-05-10 2023-08-07 2024-03-25,0.30158957
+Brent quotes,OVX low,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,8,6,493.56767,506,308,93.222876,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2021-05-10 2023-08-07 2024-03-25,0.33382991
+Brent quotes,OVX low,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,8,3,0,509,135,0,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2021-05-10 2023-08-07 2024-03-25,0.35972356
+Brent quotes,OVX low,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,8,5,1,506,282,1,THIN,2012-07-23 2013-01-28 2013-02-18 2013-08-05 2016-05-02 2021-05-10 2023-08-07 2024-03-25,0.49406243
+Brent quotes,Dec 18–31,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,1,1,0.020562874,949,460,-0.024795218,THIN,2009-12-21,0.48472076
+Brent quotes,Dec 18–31,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,0,0,,540,260,-0.031890483,,,
+Brent quotes,Dec 18–31,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,0,0,,509,248,-0.04847914,,,
+Brent quotes,Dec 18–31,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,0,0,,506,258,0.087412284,,,
+Brent quotes,Dec 18–31,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,0,0,,540,454,99.118189,,,
+Brent quotes,Dec 18–31,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,0,0,,509,302,73.728814,,,
+Brent quotes,Dec 18–31,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,0,0,,506,308,93.222876,,,
+Brent quotes,Dec 18–31,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,0,0,,509,135,0,,,
+Brent quotes,Dec 18–31,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,0,0,,506,282,1,,,
+Brent quotes,confirmed yes,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,4,3,0.12548111,949,460,-0.024795218,THIN,2009-06-15 2011-06-06 2012-02-06 2019-09-16,0.28993829
+Brent quotes,confirmed yes,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,1,1,11.967479,540,260,-0.031890483,THIN,2019-09-16,0.48148148
+Brent quotes,confirmed yes,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,1,1,14.540437,509,248,-0.04847914,THIN,2019-09-16,0.48722986
+Brent quotes,confirmed yes,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,1,1,6.8711373,506,258,0.087412284,THIN,2019-09-16,0.50988142
+Brent quotes,confirmed yes,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,1,1,87.654321,540,454,99.118189,THIN,2019-09-16,0.84074074
+Brent quotes,confirmed yes,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,1,1,106.49964,509,302,73.728814,THIN,2019-09-16,0.59332024
+Brent quotes,confirmed yes,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,1,1,50.326797,506,308,93.222876,THIN,2019-09-16,0.60869565
+Brent quotes,confirmed yes,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,1,0,0,509,135,0,THIN,2019-09-16,0.73477407
+Brent quotes,confirmed yes,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,1,1,1,506,282,1,THIN,2019-09-16,0.55731225
+Brent quotes,confirmed no,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,26,15,0.013054844,949,460,-0.024795218,,,
+Brent quotes,confirmed no,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,9,4,-0.034172457,540,260,-0.031890483,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2016-05-30 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.54548967
+Brent quotes,confirmed no,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,8,2,-0.77017369,509,248,-0.04847914,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.16193746
+Brent quotes,confirmed no,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,8,5,0.080310956,506,258,0.087412284,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.38510189
+Brent quotes,confirmed no,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,9,6,43.406593,540,454,99.118189,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2016-05-30 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.16121231
+Brent quotes,confirmed no,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,8,6,408.91854,509,302,73.728814,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.30158957
+Brent quotes,confirmed no,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,8,5,147.50101,506,308,93.222876,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.61420088
+Brent quotes,confirmed no,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,8,2,0,509,135,0,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.64027644
+Brent quotes,confirmed no,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,8,4,0.5,506,282,1,THIN,2013-01-28 2014-10-20 2015-12-07 2016-04-04 2019-05-13 2023-08-07 2024-03-25 2025-10-20,0.50593757
+Brent quotes,confirmed unknown,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,15,5,-0.099793386,949,460,-0.024795218,,,
+Brent quotes,confirmed unknown,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,8,3,-0.32431351,540,260,-0.031890483,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.40448362
+Brent quotes,confirmed unknown,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,8,1,-0.91978752,509,248,-0.04847914,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.041110962
+Brent quotes,confirmed unknown,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,8,1,-1.6032205,506,258,0.087412284,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.031041697
+Brent quotes,confirmed unknown,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,8,8,105.89136,540,454,99.118189,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.24962998
+Brent quotes,confirmed unknown,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,8,4,87.718021,509,302,73.728814,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.42146671
+Brent quotes,confirmed unknown,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,8,6,447.46761,506,308,93.222876,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.33382991
+Brent quotes,confirmed unknown,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,8,3,0,509,135,0,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.35972356
+Brent quotes,confirmed unknown,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,8,5,1,506,282,1,THIN,2012-06-11 2012-07-23 2013-02-18 2013-08-05 2016-02-01 2016-05-02 2018-04-23 2021-05-10,0.49406243
+Brent quotes,cut yes,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,12,6,-0.043857484,949,460,-0.024795218,,,
+Brent quotes,cut yes,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,5,2,-0.43559428,540,260,-0.031890483,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.53469048
+Brent quotes,cut yes,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,5,1,-0.42278268,509,248,-0.04847914,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.20387023
+Brent quotes,cut yes,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,5,2,-1.0807497,506,258,0.087412284,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.48147716
+Brent quotes,cut yes,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,5,5,109.28793,540,454,99.118189,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.42005917
+Brent quotes,cut yes,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,5,4,184.8,509,302,73.728814,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.32551445
+Brent quotes,cut yes,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,5,5,472.4,506,308,93.222876,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.083560494
+Brent quotes,cut yes,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,5,2,0,509,135,0,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.39927876
+Brent quotes,cut yes,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,5,4,1,506,282,1,THIN,2012-07-23 2013-08-05 2016-05-02 2019-09-16 2021-05-10,0.26729563
+Brent quotes,cut no,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,8,4,-0.023399613,949,460,-0.024795218,THIN,2008-09-29 2009-04-20 2009-05-04 2011-02-28 2011-06-06 2011-07-04 2012-06-11 2024-03-25,0.60281664
+Brent quotes,cut no,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,2,2,1.4394579,540,260,-0.031890483,THIN,2012-06-11 2024-03-25,0.23182442
+Brent quotes,cut no,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,2,1,-0.0084382115,509,248,-0.04847914,THIN,2012-06-11 2024-03-25,0.73706679
+Brent quotes,cut no,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,2,1,-0.65244494,506,258,0.087412284,THIN,2012-06-11 2024-03-25,0.74002093
+Brent quotes,cut no,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,2,2,5349.6377,540,454,99.118189,THIN,2012-06-11 2024-03-25,0.70684499
+Brent quotes,cut no,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,2,1,59924.475,509,302,73.728814,THIN,2012-06-11 2024-03-25,0.6479711
+Brent quotes,cut no,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,2,1,35111.703,506,308,93.222876,THIN,2012-06-11 2024-03-25,0.6294896
+Brent quotes,cut no,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,2,1,0.5,509,135,0,THIN,2012-06-11 2024-03-25,0.46010707
+Brent quotes,cut no,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,2,1,0.5,506,282,1,THIN,2012-06-11 2024-03-25,0.68940305
+Brent quotes,cut unknown,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,25,13,0.014031272,949,460,-0.024795218,,,
+Brent quotes,cut unknown,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,11,4,-0.10260368,540,260,-0.031890483,,,
+Brent quotes,cut unknown,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,10,2,-0.77017369,509,248,-0.04847914,THIN,2013-01-28 2013-02-18 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2023-08-07 2025-10-20,0.064255426
+Brent quotes,cut unknown,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,10,4,-0.14881541,506,258,0.087412284,THIN,2013-01-28 2013-02-18 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2023-08-07 2025-10-20,0.35288832
+Brent quotes,cut unknown,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,11,8,43.406593,540,454,99.118189,,,
+Brent quotes,cut unknown,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,10,6,258.8467,509,302,73.728814,THIN,2013-01-28 2013-02-18 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2023-08-07 2025-10-20,0.61626015
+Brent quotes,cut unknown,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,10,6,147.50101,506,308,93.222876,THIN,2013-01-28 2013-02-18 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2023-08-07 2025-10-20,0.59567985
+Brent quotes,cut unknown,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,10,2,0,509,135,0,THIN,2013-01-28 2013-02-18 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2023-08-07 2025-10-20,0.4804003
+Brent quotes,cut unknown,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,10,5,0.5,506,282,1,THIN,2013-01-28 2013-02-18 2014-10-20 2015-12-07 2016-02-01 2016-04-04 2018-04-23 2019-05-13 2023-08-07 2025-10-20,0.476573
+WTI quotes,all,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,45,25,0.036385009,996,550,0.048669957,,,
+WTI quotes,all,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,34,17,0.013607505,737,398,0.05940402,,,
+WTI quotes,all,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,32,11,-0.28978374,697,339,-0.062109229,,,
+WTI quotes,all,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,32,16,-0.13709351,696,357,0.046020588,,,
+WTI quotes,all,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,34,28,163.51237,735,589,112.0791,,,
+WTI quotes,all,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,32,17,40.306303,695,404,81.857451,,,
+WTI quotes,all,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,32,20,170.64916,694,392,115.61355,,,
+WTI quotes,all,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,32,13,0,695,238,0,,,
+WTI quotes,all,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,32,20,1,694,377,1,,,
+WTI quotes,week > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,24,15,0.176754,996,550,0.048669957,,,
+WTI quotes,week > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,15,9,0.22943812,737,398,0.05940402,,,
+WTI quotes,week > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,13,4,-0.59229803,697,339,-0.062109229,,,
+WTI quotes,week > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,13,6,-0.3818091,696,357,0.046020588,,,
+WTI quotes,week > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,15,12,151.16279,735,589,112.0791,,,
+WTI quotes,week > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,13,6,-16.27907,695,404,81.857451,,,
+WTI quotes,week > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,13,8,119.2053,694,392,115.61355,,,
+WTI quotes,week > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,13,3,0,695,238,0,,,
+WTI quotes,week > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,13,8,1,694,377,1,,,
+WTI quotes,week <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,21,10,-0.025965174,996,550,0.048669957,,,
+WTI quotes,week <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,19,8,-0.089059957,737,398,0.05940402,,,
+WTI quotes,week <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,19,7,-0.21697999,697,339,-0.062109229,,,
+WTI quotes,week <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,19,10,0.10762207,696,357,0.046020588,,,
+WTI quotes,week <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,19,16,174.05063,735,589,112.0791,,,
+WTI quotes,week <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,19,11,241.78848,695,404,81.857451,,,
+WTI quotes,week <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,19,12,268.71508,694,392,115.61355,,,
+WTI quotes,week <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,19,10,1,695,238,0,,,
+WTI quotes,week <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,19,12,1,694,377,1,,,
+WTI quotes,month > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,22,11,0.014877009,996,550,0.048669957,,,
+WTI quotes,month > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,16,8,0.026552248,737,398,0.05940402,,,
+WTI quotes,month > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,14,6,-0.2337091,697,339,-0.062109229,,,
+WTI quotes,month > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,14,8,0.40213633,696,357,0.046020588,,,
+WTI quotes,month > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,16,13,180.16495,735,589,112.0791,,,
+WTI quotes,month > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,14,10,246.42857,695,404,81.857451,,,
+WTI quotes,month > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,14,10,580.88188,694,392,115.61355,,,
+WTI quotes,month > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,14,7,0.5,695,238,0,,,
+WTI quotes,month > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,14,10,1,694,377,1,,,
+WTI quotes,month <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,22,13,0.044085824,996,550,0.048669957,,,
+WTI quotes,month <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,17,8,-0.0034716798,737,398,0.05940402,,,
+WTI quotes,month <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,17,5,-0.23150381,697,339,-0.062109229,,,
+WTI quotes,month <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,17,8,-0.3818091,696,357,0.046020588,,,
+WTI quotes,month <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,17,14,159.60265,735,589,112.0791,,,
+WTI quotes,month <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,17,7,-60.759494,695,404,81.857451,,,
+WTI quotes,month <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,17,10,94.303797,694,392,115.61355,,,
+WTI quotes,month <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,17,6,0,695,238,0,,,
+WTI quotes,month <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,17,10,1,694,377,1,,,
+WTI quotes,ma50 > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,25,11,-0.025965174,996,550,0.048669957,,,
+WTI quotes,ma50 > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,18,8,-0.1325262,737,398,0.05940402,,,
+WTI quotes,ma50 > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,16,7,-0.13508318,697,339,-0.062109229,,,
+WTI quotes,ma50 > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,16,9,0.24443279,696,357,0.046020588,,,
+WTI quotes,ma50 > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,18,15,180.16495,735,589,112.0791,,,
+WTI quotes,ma50 > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,16,11,204.09524,695,404,81.857451,,,
+WTI quotes,ma50 > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,16,11,382.06716,694,392,115.61355,,,
+WTI quotes,ma50 > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,16,8,0.5,695,238,0,,,
+WTI quotes,ma50 > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,16,11,1,694,377,1,,,
+WTI quotes,ma50 <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,18,13,0.18096978,996,550,0.048669957,,,
+WTI quotes,ma50 <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,14,8,0.12777364,737,398,0.05940402,,,
+WTI quotes,ma50 <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,14,4,-0.42914535,697,339,-0.062109229,,,
+WTI quotes,ma50 <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,14,7,-0.27525201,696,357,0.046020588,,,
+WTI quotes,ma50 <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,14,11,144.4565,735,589,112.0791,,,
+WTI quotes,ma50 <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,14,5,-74.787121,695,404,81.857451,,,
+WTI quotes,ma50 <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,14,8,74.10842,694,392,115.61355,,,
+WTI quotes,ma50 <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,14,4,0,695,238,0,,,
+WTI quotes,ma50 <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,14,8,1,694,377,1,,,
+WTI quotes,ma200 > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,19,10,0.033492422,996,550,0.048669957,,,
+WTI quotes,ma200 > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,15,9,0.22486059,737,398,0.05940402,,,
+WTI quotes,ma200 > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,14,6,-0.18258167,697,339,-0.062109229,,,
+WTI quotes,ma200 > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,14,10,0.44007481,696,357,0.046020588,,,
+WTI quotes,ma200 > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,15,13,200,735,589,112.0791,,,
+WTI quotes,ma200 > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,14,7,-29.548724,695,404,81.857451,,,
+WTI quotes,ma200 > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,14,7,-119.83955,694,392,115.61355,,,
+WTI quotes,ma200 > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,14,5,0,695,238,0,,,
+WTI quotes,ma200 > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,14,7,0.5,694,377,1,,,
+WTI quotes,ma200 <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,16,9,0.044085824,996,550,0.048669957,,,
+WTI quotes,ma200 <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,11,6,0.53259234,737,398,0.05940402,,,
+WTI quotes,ma200 <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,10,4,-0.98825351,697,339,-0.062109229,THIN,2008-09-15 2008-11-17 2009-01-05 2009-05-04 2009-05-18 2012-06-11 2012-07-23 2014-03-24 2014-10-20 2015-12-07,0.4109186
+WTI quotes,ma200 <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,10,4,-0.60482169,696,357,0.046020588,THIN,2008-09-15 2008-11-17 2009-01-05 2009-05-04 2009-05-18 2012-06-11 2012-07-23 2014-03-24 2014-10-20 2015-12-07,0.34556997
+WTI quotes,ma200 <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,11,9,167.4221,735,589,112.0791,,,
+WTI quotes,ma200 <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,10,5,112.7547,695,404,81.857451,THIN,2008-09-15 2008-11-17 2009-01-05 2009-05-04 2009-05-18 2012-06-11 2012-07-23 2014-03-24 2014-10-20 2015-12-07,0.41444446
+WTI quotes,ma200 <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,10,7,247.61444,694,392,115.61355,THIN,2008-09-15 2008-11-17 2009-01-05 2009-05-04 2009-05-18 2012-06-11 2012-07-23 2014-03-24 2014-10-20 2015-12-07,0.29845356
+WTI quotes,ma200 <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,10,4,0,695,238,0,THIN,2008-09-15 2008-11-17 2009-01-05 2009-05-04 2009-05-18 2012-06-11 2012-07-23 2014-03-24 2014-10-20 2015-12-07,0.46561127
+WTI quotes,ma200 <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,10,7,1,694,377,1,THIN,2008-09-15 2008-11-17 2009-01-05 2009-05-04 2009-05-18 2012-06-11 2012-07-23 2014-03-24 2014-10-20 2015-12-07,0.25189652
+WTI quotes,y2w > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,11,6,0.036385009,996,550,0.048669957,,,
+WTI quotes,y2w > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,6,1,-0.18607433,737,398,0.05940402,THIN,2012-02-06 2013-02-18 2013-08-05 2014-03-24 2015-02-16 2015-12-07,0.076186619
+WTI quotes,y2w > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,4,1,-0.62547368,697,339,-0.062109229,THIN,2012-02-06 2013-08-05 2014-03-24 2015-12-07,0.33321825
+WTI quotes,y2w > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,4,1,-0.90059887,696,357,0.046020588,THIN,2012-02-06 2013-08-05 2014-03-24 2015-12-07,0.29335851
+WTI quotes,y2w > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,6,5,172.0353,735,589,112.0791,THIN,2012-02-06 2013-02-18 2013-08-05 2014-03-24 2015-02-16 2015-12-07,0.65870364
+WTI quotes,y2w > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,4,2,74.527132,695,404,81.857451,THIN,2012-02-06 2013-08-05 2014-03-24 2015-12-07,0.55684981
+WTI quotes,y2w > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,4,2,-668.95349,694,392,115.61355,THIN,2012-02-06 2013-08-05 2014-03-24 2015-12-07,0.5845294
+WTI quotes,y2w > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,4,1,0,695,238,0,THIN,2012-02-06 2013-08-05 2014-03-24 2015-12-07,0.57639523
+WTI quotes,y2w > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,4,2,0.5,694,377,1,THIN,2012-02-06 2013-08-05 2014-03-24 2015-12-07,0.62002758
+WTI quotes,y2w <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,34,19,0.043789252,996,550,0.048669957,,,
+WTI quotes,y2w <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,28,16,0.15275796,737,398,0.05940402,,,
+WTI quotes,y2w <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,28,10,-0.2242419,697,339,-0.062109229,,,
+WTI quotes,y2w <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,28,15,0.15705819,696,357,0.046020588,,,
+WTI quotes,y2w <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,28,23,163.51237,735,589,112.0791,,,
+WTI quotes,y2w <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,28,15,40.306303,695,404,81.857451,,,
+WTI quotes,y2w <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,28,18,193.96019,694,392,115.61355,,,
+WTI quotes,y2w <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,28,12,0,695,238,0,,,
+WTI quotes,y2w <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,28,18,1,694,377,1,,,
+WTI quotes,y2m > 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,18,9,0.048665887,996,550,0.048669957,,,
+WTI quotes,y2m > 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,13,5,-0.22719705,737,398,0.05940402,,,
+WTI quotes,y2m > 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,11,5,-0.15081184,697,339,-0.062109229,,,
+WTI quotes,y2m > 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,11,4,-0.95227725,696,357,0.046020588,,,
+WTI quotes,y2m > 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,13,9,151.16279,735,589,112.0791,,,
+WTI quotes,y2m > 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,11,4,-60.893855,695,404,81.857451,,,
+WTI quotes,y2m > 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,11,7,268.71508,694,392,115.61355,,,
+WTI quotes,y2m > 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,11,3,0,695,238,0,,,
+WTI quotes,y2m > 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,11,7,1,694,377,1,,,
+WTI quotes,y2m <= 0,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,26,15,0.036088437,996,550,0.048669957,,,
+WTI quotes,y2m <= 0,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,20,11,0.15275796,737,398,0.05940402,,,
+WTI quotes,y2m <= 0,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,20,5,-0.7648353,697,339,-0.062109229,,,
+WTI quotes,y2m <= 0,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,20,11,0.15705819,696,357,0.046020588,,,
+WTI quotes,y2m <= 0,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,20,18,201.499,735,589,112.0791,,,
+WTI quotes,y2m <= 0,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,20,12,160.30234,695,404,81.857451,,,
+WTI quotes,y2m <= 0,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,20,12,105.23573,694,392,115.61355,,,
+WTI quotes,y2m <= 0,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,20,9,0,695,238,0,,,
+WTI quotes,y2m <= 0,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,20,12,1,694,377,1,,,
+WTI quotes,rv > 1,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,13,8,0.17389219,996,550,0.048669957,,,
+WTI quotes,rv > 1,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,9,5,0.22486059,737,398,0.05940402,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20 2015-02-16,0.59766741
+WTI quotes,rv > 1,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,8,2,-0.90277291,697,339,-0.062109229,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20,0.16315587
+WTI quotes,rv > 1,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,8,4,-0.34152027,696,357,0.046020588,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20,0.60808562
+WTI quotes,rv > 1,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,9,9,192.9078,735,589,112.0791,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20 2015-02-16,0.13628611
+WTI quotes,rv > 1,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,8,4,90.514492,695,404,81.857451,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20,0.44961934
+WTI quotes,rv > 1,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,8,6,274.86433,694,392,115.61355,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20,0.24641232
+WTI quotes,rv > 1,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,8,3,0,695,238,0,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20,0.55401788
+WTI quotes,rv > 1,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,8,6,1,694,377,1,THIN,2008-06-23 2008-09-15 2008-11-17 2009-01-05 2011-02-28 2011-06-06 2012-07-23 2014-10-20,0.20871771
+WTI quotes,rv <= 1,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,18,10,0.042639531,996,550,0.048669957,,,
+WTI quotes,rv <= 1,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,14,9,0.28035024,737,398,0.05940402,,,
+WTI quotes,rv <= 1,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,13,6,-0.2143515,697,339,-0.062109229,,,
+WTI quotes,rv <= 1,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,13,9,0.28237127,696,357,0.046020588,,,
+WTI quotes,rv <= 1,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,14,10,163.51237,735,589,112.0791,,,
+WTI quotes,rv <= 1,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,13,6,-60.893855,695,404,81.857451,,,
+WTI quotes,rv <= 1,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,13,5,-333.68421,694,392,115.61355,,,
+WTI quotes,rv <= 1,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,13,5,0,695,238,0,,,
+WTI quotes,rv <= 1,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,13,5,0,694,377,1,,,
+WTI quotes,within 5 min of Sun 18 NY,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,45,25,0.036385009,996,550,0.048669957,,,
+WTI quotes,within 5 min of Sun 18 NY,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,34,17,0.013607505,737,398,0.05940402,,,
+WTI quotes,within 5 min of Sun 18 NY,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,32,11,-0.28978374,697,339,-0.062109229,,,
+WTI quotes,within 5 min of Sun 18 NY,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,32,16,-0.13709351,696,357,0.046020588,,,
+WTI quotes,within 5 min of Sun 18 NY,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,34,28,163.51237,735,589,112.0791,,,
+WTI quotes,within 5 min of Sun 18 NY,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,32,17,40.306303,695,404,81.857451,,,
+WTI quotes,within 5 min of Sun 18 NY,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,32,20,170.64916,694,392,115.61355,,,
+WTI quotes,within 5 min of Sun 18 NY,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,32,13,0,695,238,0,,,
+WTI quotes,within 5 min of Sun 18 NY,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,32,20,1,694,377,1,,,
+WTI quotes,later start,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,0,0,,996,550,0.048669957,,,
+WTI quotes,later start,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,0,0,,737,398,0.05940402,,,
+WTI quotes,later start,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,0,0,,697,339,-0.062109229,,,
+WTI quotes,later start,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,0,0,,696,357,0.046020588,,,
+WTI quotes,later start,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,0,0,,735,589,112.0791,,,
+WTI quotes,later start,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,0,0,,695,404,81.857451,,,
+WTI quotes,later start,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,0,0,,694,392,115.61355,,,
+WTI quotes,later start,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,0,0,,695,238,0,,,
+WTI quotes,later start,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,0,0,,694,377,1,,,
+WTI quotes,OVX high,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,15,9,0.19962159,996,550,0.048669957,,,
+WTI quotes,OVX high,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,13,6,-0.0034716798,737,398,0.05940402,,,
+WTI quotes,OVX high,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,12,2,-1.4161474,697,339,-0.062109229,,,
+WTI quotes,OVX high,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,12,6,-0.36010611,696,357,0.046020588,,,
+WTI quotes,OVX high,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,13,11,174.05063,735,589,112.0791,,,
+WTI quotes,OVX high,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,12,5,-69.576423,695,404,81.857451,,,
+WTI quotes,OVX high,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,12,7,74.10842,694,392,115.61355,,,
+WTI quotes,OVX high,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,12,4,0,695,238,0,,,
+WTI quotes,OVX high,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,12,7,1,694,377,1,,,
+WTI quotes,OVX low,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,29,15,0.033492422,996,550,0.048669957,,,
+WTI quotes,OVX low,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,21,11,0.030686689,737,398,0.05940402,,,
+WTI quotes,OVX low,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,20,9,-0.13508318,697,339,-0.062109229,,,
+WTI quotes,OVX low,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,20,10,-0.087657395,696,357,0.046020588,,,
+WTI quotes,OVX low,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,21,17,159.60265,735,589,112.0791,,,
+WTI quotes,OVX low,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,20,12,105.78741,695,404,81.857451,,,
+WTI quotes,OVX low,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,20,13,245.40405,694,392,115.61355,,,
+WTI quotes,OVX low,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,20,9,0,695,238,0,,,
+WTI quotes,OVX low,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,20,13,1,694,377,1,,,
+WTI quotes,Dec 18–31,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,1,1,0.20755443,996,550,0.048669957,THIN,2009-12-21,0.55220884
+WTI quotes,Dec 18–31,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,1,1,0.33126237,737,398,0.05940402,THIN,2009-12-21,0.54002714
+WTI quotes,Dec 18–31,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,1,0,-0.62678689,697,339,-0.062109229,THIN,2009-12-21,0.51362984
+WTI quotes,Dec 18–31,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,1,1,0.24741588,696,357,0.046020588,THIN,2009-12-21,0.51293103
+WTI quotes,Dec 18–31,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,1,1,159.60265,735,589,112.0791,THIN,2009-12-21,0.80136054
+WTI quotes,Dec 18–31,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,1,0,-301.98675,695,404,81.857451,THIN,2009-12-21,0.41870504
+WTI quotes,Dec 18–31,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,1,1,119.2053,694,392,115.61355,THIN,2009-12-21,0.5648415
+WTI quotes,Dec 18–31,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,1,0,0,695,238,0,THIN,2009-12-21,0.65755396
+WTI quotes,Dec 18–31,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,1,1,1,694,377,1,THIN,2009-12-21,0.54322767
+WTI quotes,confirmed yes,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,3,2,0.17389219,996,550,0.048669957,THIN,2009-06-15 2011-06-06 2012-02-06,0.57802864
+WTI quotes,confirmed yes,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,2,1,0.067900315,737,398,0.05940402,THIN,2011-06-06 2012-02-06,0.70837069
+WTI quotes,confirmed yes,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,2,0,-1.0580657,697,339,-0.062109229,THIN,2011-06-06 2012-02-06,0.26381561
+WTI quotes,confirmed yes,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,2,1,-0.12603729,696,357,0.046020588,THIN,2011-06-06 2012-02-06,0.73690175
+WTI quotes,confirmed yes,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,2,2,179.12886,735,589,112.0791,THIN,2011-06-06 2012-02-06,0.64217872
+WTI quotes,confirmed yes,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,2,1,811.67574,695,404,81.857451,THIN,2011-06-06 2012-02-06,0.66209616
+WTI quotes,confirmed yes,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,2,0,-1315.5021,694,392,115.61355,THIN,2011-06-06 2012-02-06,0.18936292
+WTI quotes,confirmed yes,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,2,1,0.5,695,238,0,THIN,2011-06-06 2012-02-06,0.56762279
+WTI quotes,confirmed yes,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,2,0,0,694,377,1,THIN,2011-06-06 2012-02-06,0.20864097
+WTI quotes,confirmed no,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,25,15,0.11369113,996,550,0.048669957,,,
+WTI quotes,confirmed no,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,20,12,0.19741061,737,398,0.05940402,,,
+WTI quotes,confirmed no,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,19,6,-0.21697999,697,339,-0.062109229,,,
+WTI quotes,confirmed no,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,19,11,0.20649431,696,357,0.046020588,,,
+WTI quotes,confirmed no,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,20,15,183.47922,735,589,112.0791,,,
+WTI quotes,confirmed no,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,19,11,132.75862,695,404,81.857451,,,
+WTI quotes,confirmed no,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,19,14,273.41641,694,392,115.61355,,,
+WTI quotes,confirmed no,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,19,10,1,695,238,0,,,
+WTI quotes,confirmed no,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,19,14,1,694,377,1,,,
+WTI quotes,confirmed unknown,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,17,8,-0.04812518,996,550,0.048669957,,,
+WTI quotes,confirmed unknown,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,12,4,-0.19524778,737,398,0.05940402,,,
+WTI quotes,confirmed unknown,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,11,5,-0.34806366,697,339,-0.062109229,,,
+WTI quotes,confirmed unknown,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,11,4,-0.82783429,696,357,0.046020588,,,
+WTI quotes,confirmed unknown,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,12,11,120.45715,735,589,112.0791,,,
+WTI quotes,confirmed unknown,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,11,5,-16.27907,695,404,81.857451,,,
+WTI quotes,confirmed unknown,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,11,6,116.16766,694,392,115.61355,,,
+WTI quotes,confirmed unknown,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,11,2,0,695,238,0,,,
+WTI quotes,confirmed unknown,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,11,6,1,694,377,1,,,
+WTI quotes,cut yes,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,12,4,-0.057941407,996,550,0.048669957,,,
+WTI quotes,cut yes,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,10,3,-0.14169964,737,398,0.05940402,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2015-02-16 2016-05-02 2021-05-10,0.11402722
+WTI quotes,cut yes,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,9,5,0.0092439953,697,339,-0.062109229,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2016-05-02 2021-05-10,0.46649102
+WTI quotes,cut yes,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,9,3,-0.95227725,696,357,0.046020588,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2016-05-02 2021-05-10,0.22911736
+WTI quotes,cut yes,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,10,8,136.95864,735,589,112.0791,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2015-02-16 2016-05-02 2021-05-10,0.6200677
+WTI quotes,cut yes,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,9,4,-16.27907,695,404,81.857451,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2016-05-02 2021-05-10,0.30682415
+WTI quotes,cut yes,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,9,6,222.09302,694,392,115.61355,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2016-05-02 2021-05-10,0.39627381
+WTI quotes,cut yes,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,9,2,0,695,238,0,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2016-05-02 2021-05-10,0.3550907
+WTI quotes,cut yes,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,9,6,1,694,377,1,THIN,2008-06-23 2010-02-01 2012-07-23 2013-07-29 2013-08-05 2014-03-24 2014-07-14 2016-05-02 2021-05-10,0.3458623
+WTI quotes,cut no,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,8,6,0.1051386,996,550,0.048669957,THIN,2008-09-29 2009-04-20 2009-05-04 2011-02-28 2011-06-06 2011-07-04 2012-06-11 2024-03-25,0.2239316
+WTI quotes,cut no,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,5,5,0.53259234,737,398,0.05940402,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.045928041
+WTI quotes,cut no,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,5,2,-0.59229803,697,339,-0.062109229,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.5255433
+WTI quotes,cut no,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,5,3,1.141637,696,357,0.046020588,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.52423488
+WTI quotes,cut no,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,5,4,129.31034,735,589,112.0791,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.66952411
+WTI quotes,cut no,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,5,1,-88.680387,695,404,81.857451,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.10219929
+WTI quotes,cut no,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,5,2,-42.070218,694,392,115.61355,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.37977842
+WTI quotes,cut no,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,5,1,0,695,238,0,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.44303127
+WTI quotes,cut no,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,5,2,0,694,377,1,THIN,2009-05-04 2011-02-28 2011-06-06 2012-06-11 2024-03-25,0.4193511
+WTI quotes,cut unknown,open_pct,Fri 14:30 NY to first available Sun 18:00–22:00 NY quote (%),0,25,15,0.16546062,996,550,0.048669957,,,
+WTI quotes,cut unknown,h1_pct,Fri 14:30 NY to opening time +60 minutes (%),0,19,9,-0.0034716798,737,398,0.05940402,,,
+WTI quotes,cut unknown,mon_pct,"Fri 14:30 NY to Mon 14:30 NY, with opening and H1 (%)",0,18,4,-0.7648353,697,339,-0.062109229,,,
+WTI quotes,cut unknown,tue_pct,"Fri 14:30 NY to Tue 14:30 NY, with opening, H1 and Monday (%)",0,18,10,0.15705819,696,357,0.046020588,,,
+WTI quotes,cut unknown,kept_h1,100 × movement to opening +60 min / opening gap from Fri 14:30 NY,0,19,16,174.05063,735,589,112.0791,,,
+WTI quotes,cut unknown,kept_mon,100 × movement to Mon 14:30 / opening gap from Fri 14:30 NY,0,18,12,242.32281,695,404,81.857451,,,
+WTI quotes,cut unknown,kept_tue,100 × movement to Tue 14:30 / opening gap from Fri 14:30 NY,0,18,12,196.17058,694,392,115.61355,,,
+WTI quotes,cut unknown,wait,signed extension to opening +60 minutes exceeds positive reversal by Mon 14:30 NY,0,18,10,1,695,238,0,,,
+WTI quotes,cut unknown,half_tue_quote,at least half the signed opening gap left by Tue 14:30 NY,0,18,12,1,694,377,1,,,
+Gold quotes,all,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,45,24,0.17005488,939,524,0.12441595,,,
+Gold quotes,all,first_hour,Mon 08:00 to 09:00 SG (%),0,2,2,0.1452645,40,18,-0.011977034,THIN,2024-03-25 2025-10-20,0.2025
+Gold quotes,all,later_hour,Mon 09:05 to 10:05 SG (%),0,45,28,0.040156094,892,460,0.0047708021,,,
+Gold quotes,week > 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,20,12,0.52406583,939,524,0.12441595,,,
+Gold quotes,week > 0,first_hour,Mon 08:00 to 09:00 SG (%),0,1,1,0.26698222,40,18,-0.011977034,THIN,2025-10-20,0.45
+Gold quotes,week > 0,later_hour,Mon 09:05 to 10:05 SG (%),0,20,11,0.015285048,892,460,0.0047708021,,,
+Gold quotes,week <= 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,24,12,0.01394896,939,524,0.12441595,,,
+Gold quotes,week <= 0,first_hour,Mon 08:00 to 09:00 SG (%),0,1,1,0.023546793,40,18,-0.011977034,THIN,2024-03-25,0.45
+Gold quotes,week <= 0,later_hour,Mon 09:05 to 10:05 SG (%),0,23,17,0.07660571,892,460,0.0047708021,,,
+Gold quotes,month > 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,18,8,-0.21409333,939,524,0.12441595,,,
+Gold quotes,month > 0,first_hour,Mon 08:00 to 09:00 SG (%),0,2,2,0.1452645,40,18,-0.011977034,THIN,2024-03-25 2025-10-20,0.2025
+Gold quotes,month > 0,later_hour,Mon 09:05 to 10:05 SG (%),0,20,11,0.023046834,892,460,0.0047708021,,,
+Gold quotes,month <= 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,25,15,0.36526326,939,524,0.12441595,,,
+Gold quotes,month <= 0,first_hour,Mon 08:00 to 09:00 SG (%),0,0,0,,40,18,-0.011977034,,,
+Gold quotes,month <= 0,later_hour,Mon 09:05 to 10:05 SG (%),0,22,16,0.05929288,892,460,0.0047708021,,,
+Gold quotes,ma50 > 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,20,11,0.13944077,939,524,0.12441595,,,
+Gold quotes,ma50 > 0,first_hour,Mon 08:00 to 09:00 SG (%),0,2,2,0.1452645,40,18,-0.011977034,THIN,2024-03-25 2025-10-20,0.2025
+Gold quotes,ma50 > 0,later_hour,Mon 09:05 to 10:05 SG (%),0,21,14,0.040156094,892,460,0.0047708021,,,
+Gold quotes,ma50 <= 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,22,12,0.22412519,939,524,0.12441595,,,
+Gold quotes,ma50 <= 0,first_hour,Mon 08:00 to 09:00 SG (%),0,0,0,,40,18,-0.011977034,,,
+Gold quotes,ma50 <= 0,later_hour,Mon 09:05 to 10:05 SG (%),0,20,13,0.06101561,892,460,0.0047708021,,,
+Gold quotes,ma200 > 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,21,11,0.21134657,939,524,0.12441595,,,
+Gold quotes,ma200 > 0,first_hour,Mon 08:00 to 09:00 SG (%),0,1,1,0.023546793,40,18,-0.011977034,THIN,2024-03-25,0.45
+Gold quotes,ma200 > 0,later_hour,Mon 09:05 to 10:05 SG (%),0,21,17,0.048197933,892,460,0.0047708021,,,
+Gold quotes,ma200 <= 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,13,8,0.17005488,939,524,0.12441595,,,
+Gold quotes,ma200 <= 0,first_hour,Mon 08:00 to 09:00 SG (%),0,0,0,,40,18,-0.011977034,,,
+Gold quotes,ma200 <= 0,later_hour,Mon 09:05 to 10:05 SG (%),0,13,7,0.087923539,892,460,0.0047708021,,,
+Gold quotes,y2w > 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,11,5,-0.23825092,939,524,0.12441595,,,
+Gold quotes,y2w > 0,first_hour,Mon 08:00 to 09:00 SG (%),0,0,0,,40,18,-0.011977034,,,
+Gold quotes,y2w > 0,later_hour,Mon 09:05 to 10:05 SG (%),0,10,8,0.14804721,892,460,0.0047708021,THIN,2008-09-29 2009-06-15 2012-02-06 2013-02-18 2013-08-05 2014-03-24 2015-02-16 2015-12-07 2018-04-23 2019-09-16,0.066618082
+Gold quotes,y2w <= 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,33,19,0.21134657,939,524,0.12441595,,,
+Gold quotes,y2w <= 0,first_hour,Mon 08:00 to 09:00 SG (%),0,2,2,0.1452645,40,18,-0.011977034,THIN,2024-03-25 2025-10-20,0.2025
+Gold quotes,y2w <= 0,later_hour,Mon 09:05 to 10:05 SG (%),0,34,20,0.030736619,892,460,0.0047708021,,,
+Gold quotes,y2m > 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,19,12,0.37043184,939,524,0.12441595,,,
+Gold quotes,y2m > 0,first_hour,Mon 08:00 to 09:00 SG (%),0,0,0,,40,18,-0.011977034,,,
+Gold quotes,y2m > 0,later_hour,Mon 09:05 to 10:05 SG (%),0,16,11,0.053980353,892,460,0.0047708021,,,
+Gold quotes,y2m <= 0,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,25,12,-0.10661562,939,524,0.12441595,,,
+Gold quotes,y2m <= 0,first_hour,Mon 08:00 to 09:00 SG (%),0,2,2,0.1452645,40,18,-0.011977034,THIN,2024-03-25 2025-10-20,0.2025
+Gold quotes,y2m <= 0,later_hour,Mon 09:05 to 10:05 SG (%),0,27,17,0.037388647,892,460,0.0047708021,,,
+Gold quotes,rv > 1,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,12,9,0.38980462,939,524,0.12441595,,,
+Gold quotes,rv > 1,first_hour,Mon 08:00 to 09:00 SG (%),0,1,1,0.023546793,40,18,-0.011977034,THIN,2024-03-25,0.45
+Gold quotes,rv > 1,later_hour,Mon 09:05 to 10:05 SG (%),0,13,9,0.087923539,892,460,0.0047708021,,,
+Gold quotes,rv <= 1,asia,Fri 15:00 SG to Mon 15:00 SG (%),0,19,8,-0.10661562,939,524,0.12441595,,,
+Gold quotes,rv <= 1,first_hour,Mon 08:00 to 09:00 SG (%),0,0,0,,40,18,-0.011977034,,,
+Gold quotes,rv <= 1,later_hour,Mon 09:05 to 10:05 SG (%),0,18,13,0.039882128,892,460,0.0047708021,,,

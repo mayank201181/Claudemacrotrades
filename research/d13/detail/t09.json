@@ -1,0 +1,10 @@
+{
+  "topic": 9,
+  "headline": "India VIX rose on just 1 of 22 observed Union Budget days, from the eve to the first NSE close. Median −8.99%. The sole rise on Sunday 1 Feb 2026 reversed by Tuesday.",
+  "n": 22,
+  "base_rate": "Up 2,181/4,646 complete one-session changes, median −0.26%, from March 2008 to 24 Dec 2026.",
+  "caveat": "Includes interim and July budgets in four election years. The 2027 date lacks official verification. Only one like-for-like published gross borrowing forecast.",
+  "assets": ["India VIX", "Nifty 50", "USDINR", "India 10y government yield"],
+  "as_of": "2026-12-24",
+  "why_rejected": "India VIX rose from the first to last January close into 10/10 February 1 budgets since 2017. It also rose in 16/17 complete Januarys. A perfect ten happens 55% of the time at that base under independent draws."
+}

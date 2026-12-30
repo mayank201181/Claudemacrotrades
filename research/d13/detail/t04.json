@@ -1,0 +1,10 @@
+{
+  "topic": 4,
+  "headline": "8–24 Dec 2026, 12 joint closes. The rolling WTI–US 10y gap shrank from −1.53 to −0.20 while the fixed-start gap widened to −1.71. This was the sole such halving with actual widening in 59 same-year episodes.",
+  "n": 59,
+  "base_rate": "29/1,276 wide dates and 287/6,473 all eligible dates over 12 same-year sessions, 1990–24 Dec 2026.",
+  "caveat": "The elapsed 12 sessions were chosen to match today. Base dates overlap, early oil gaps censor paths and front contracts roll.",
+  "assets": ["WTI", "US 10y", "US 10y breakeven", "US 2y", "CAD", "NOK", "XLE"],
+  "as_of": "2026-12-24",
+  "why_rejected": "The rolling gap looked almost closed. Moving the start date from 10 to 28 Sep added 1.49 units. The subsequent $1.36 fall in WTI and 3 bp rise in yields widened the gap by 0.18 units."
+}

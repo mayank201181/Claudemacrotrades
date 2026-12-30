@@ -1,0 +1,4 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+IndiaVIX,alternate VIX source,d0,"Eve close to D0 close, 1 session",0,22,1,-8.9918015,4646,2173,-0.28394535,,,
+IndiaVIX,alternate VIX source,d1,"Eve close to D+1 close, 2 sessions",0,22,3,-10.665193,4606,2188,-0.29057968,,,
+IndiaVIX,alternate VIX source,d2,"Eve close to D+2 close, 3 sessions",0,22,2,-13.706541,4583,2238,-0.2541942,,,

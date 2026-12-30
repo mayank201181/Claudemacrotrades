@@ -1,0 +1,10 @@
+{
+  "topic": 6,
+  "headline": "THIN. Five terminal FX calls missed 3/5 Januaries, 4/5 first quarters and 3/5 full years. Separately, all 29 November RBA responses for Q4 2027 AUDUSD exceeded the 24 Dec ECB fix of 0.65166.",
+  "n": 5,
+  "base_rate": "Same sign and pair across 20 full years per call. January 48/100, Q1 51/100 and full year 34/100. Only 1/20 earlier RBA ranges stood entirely above the 24 Dec mark.",
+  "caveat": "Three of five complete numeric cases are USDINR house calls. BoE GBPUSD switched from a December endpoint to one year ahead. The RBA survey is a separate November comparator with a target quarter.",
+  "assets": ["EURUSD", "USDJPY", "GBPUSD", "AUDUSD", "USDCNY", "USDKRW", "USDINR"],
+  "as_of": "2026-12-24",
+  "why_rejected": "Including directional poll language suggests 5/6 January misses. Actual numeric year-end calls missed 4/8 in January versus 5/8 at Q1. The samples differ and neither establishes a general consensus pattern."
+}

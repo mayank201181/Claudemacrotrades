@@ -1,0 +1,257 @@
+asset,split,metric,window,threshold,n,above,median,base_n,base_above,base_median,thin,dates,iid_chance_same_or_more_extreme
+CSI 300,all,d0,last pre close to D0 close (%),0,98,58,0.11617907,2912,1492,0.020982038,,,
+CSI 300,all,d1,last pre close to D0 +1 sessions close (%),0,98,55,0.14865869,2911,1492,0.036676919,,,
+CSI 300,all,d2,last pre close to D0 +2 sessions close (%),0,98,51,0.1381592,2910,1504,0.054150987,,,
+CSI 300,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,98,43,0,2910,1159,0,,,
+CSI 300,group power,d0,last pre close to D0 close (%),0,4,2,-0.063980414,2912,1492,0.020982038,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.66873064
+CSI 300,group power,d1,last pre close to D0 +1 sessions close (%),0,4,2,-0.12481874,2911,1492,0.036676919,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.66846022
+CSI 300,group power,d2,last pre close to D0 +2 sessions close (%),0,4,4,0.55530419,2910,1504,0.054150987,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.071354175
+CSI 300,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,3,1,2910,1159,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.17722629
+CSI 300,group quota,d0,last pre close to D0 close (%),0,22,13,0.38135181,2912,1492,0.020982038,,,
+CSI 300,group quota,d1,last pre close to D0 +1 sessions close (%),0,22,14,0.24655376,2911,1492,0.036676919,,,
+CSI 300,group quota,d2,last pre close to D0 +2 sessions close (%),0,22,13,0.59749757,2910,1504,0.054150987,,,
+CSI 300,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,22,8,0,2910,1159,0,,,
+CSI 300,group rule,d0,last pre close to D0 close (%),0,22,16,0.28321905,2912,1492,0.020982038,,,
+CSI 300,group rule,d1,last pre close to D0 +1 sessions close (%),0,22,13,0.17045192,2911,1492,0.036676919,,,
+CSI 300,group rule,d2,last pre close to D0 +2 sessions close (%),0,22,11,0.0085651378,2910,1504,0.054150987,,,
+CSI 300,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,22,8,0,2910,1159,0,,,
+CSI 300,group shutdown,d0,last pre close to D0 close (%),0,1,1,0.34614758,2912,1492,0.020982038,THIN,2016-07-11,0.51236264
+CSI 300,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,2.5342389,2911,1492,0.036676919,THIN,2016-07-11,0.51253865
+CSI 300,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.8377837,2910,1504,0.054150987,THIN,2016-07-11,0.51683849
+CSI 300,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2910,1159,0,THIN,2016-07-11,0.60171821
+CSI 300,group words,d0,last pre close to D0 close (%),0,49,26,0.010998549,2912,1492,0.020982038,,,
+CSI 300,group words,d1,last pre close to D0 +1 sessions close (%),0,49,25,0.046063893,2911,1492,0.036676919,,,
+CSI 300,group words,d2,last pre close to D0 +2 sessions close (%),0,49,22,-0.22705863,2910,1504,0.054150987,,,
+CSI 300,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,49,24,0,2910,1159,0,,,
+Rebar,all,d0,last pre close to D0 close (%),0,88,47,0.14025522,2912,1461,0.024007151,,,
+Rebar,all,d1,last pre close to D0 +1 sessions close (%),0,88,42,-0.064444649,2911,1480,0.063051702,,,
+Rebar,all,d2,last pre close to D0 +2 sessions close (%),0,88,39,-0.30375198,2910,1490,0.096262548,,,
+Rebar,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,87,37,0,2871,1134,0,,,
+Rebar,group power,d0,last pre close to D0 close (%),0,4,3,0.58967692,2912,1461,0.024007151,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.31507996
+Rebar,group power,d1,last pre close to D0 +1 sessions close (%),0,4,2,-0.99580497,2911,1480,0.063051702,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.67477043
+Rebar,group power,d2,last pre close to D0 +2 sessions close (%),0,4,1,-4.1226992,2910,1490,0.096262548,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.29467917
+Rebar,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,2,0.5,2871,1134,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.51611521
+Rebar,group quota,d0,last pre close to D0 close (%),0,15,9,0.40983607,2912,1461,0.024007151,,,
+Rebar,group quota,d1,last pre close to D0 +1 sessions close (%),0,15,8,0.25464731,2911,1480,0.063051702,,,
+Rebar,group quota,d2,last pre close to D0 +2 sessions close (%),0,15,8,0.99312452,2910,1490,0.096262548,,,
+Rebar,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,5,0,2871,1134,0,,,
+Rebar,group rule,d0,last pre close to D0 close (%),0,20,11,0.073555354,2912,1461,0.024007151,,,
+Rebar,group rule,d1,last pre close to D0 +1 sessions close (%),0,20,10,-0.056845577,2911,1480,0.063051702,,,
+Rebar,group rule,d2,last pre close to D0 +2 sessions close (%),0,20,9,-0.3624573,2910,1490,0.096262548,,,
+Rebar,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,11,1,2871,1134,0,,,
+Rebar,group shutdown,d0,last pre close to D0 close (%),0,1,0,-0.61349693,2912,1461,0.024007151,THIN,2016-07-11,0.49828297
+Rebar,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,4.6216769,2911,1480,0.063051702,THIN,2016-07-11,0.50841635
+Rebar,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.9038855,2910,1490,0.096262548,THIN,2016-07-11,0.51202749
+Rebar,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,1,1,2871,1134,0,THIN,2016-07-11,0.39498433
+Rebar,group words,d0,last pre close to D0 close (%),0,48,24,0.048844025,2912,1461,0.024007151,,,
+Rebar,group words,d1,last pre close to D0 +1 sessions close (%),0,48,21,-0.10511864,2911,1480,0.063051702,,,
+Rebar,group words,d2,last pre close to D0 +2 sessions close (%),0,48,20,-0.37371849,2910,1490,0.096262548,,,
+Rebar,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,47,18,0,2871,1134,0,,,
+Aluminium,all,d0,last pre close to D0 close (%),0,54,26,0,2912,1490,0.03681935,,,
+Aluminium,all,d1,last pre close to D0 +1 sessions close (%),0,54,30,0.22686497,2911,1505,0.063492063,,,
+Aluminium,all,d2,last pre close to D0 +2 sessions close (%),0,54,27,0.035727045,2910,1514,0.078110605,,,
+Aluminium,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,52,20,0,2854,1112,0,,,
+Aluminium,group power,d0,last pre close to D0 close (%),0,4,3,0.72964796,2912,1490,0.03681935,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.33021498
+Aluminium,group power,d1,last pre close to D0 +1 sessions close (%),0,4,2,0.94301598,2911,1505,0.063492063,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.66156966
+Aluminium,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,2.0220787,2910,1514,0.078110605,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.3435118
+Aluminium,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2854,1112,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.13879593
+Aluminium,group quota,d0,last pre close to D0 close (%),0,1,0,0,2912,1490,0.03681935,THIN,2015-01-21,0.48832418
+Aluminium,group quota,d1,last pre close to D0 +1 sessions close (%),0,1,1,0.39138943,2911,1505,0.063492063,THIN,2015-01-21,0.51700447
+Aluminium,group quota,d2,last pre close to D0 +2 sessions close (%),0,1,1,0.31311155,2910,1514,0.078110605,THIN,2015-01-21,0.52027491
+Aluminium,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2854,1112,0,,,
+Aluminium,group rule,d0,last pre close to D0 close (%),0,10,4,-0.41862744,2912,1490,0.03681935,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.34857565
+Aluminium,group rule,d1,last pre close to D0 +1 sessions close (%),0,10,5,-0.074968485,2911,1505,0.063492063,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.58055447
+Aluminium,group rule,d2,last pre close to D0 +2 sessions close (%),0,10,4,-0.021026072,2910,1514,0.078110605,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.32817536
+Aluminium,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,10,3,0,2854,1112,0,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.40861775
+Aluminium,group words,d0,last pre close to D0 close (%),0,39,19,0,2912,1490,0.03681935,,,
+Aluminium,group words,d1,last pre close to D0 +1 sessions close (%),0,39,22,0.26724976,2911,1505,0.063492063,,,
+Aluminium,group words,d2,last pre close to D0 +2 sessions close (%),0,39,19,-0.068383861,2910,1514,0.078110605,,,
+Aluminium,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,38,17,0,2854,1112,0,,,
+Thermal coal,all,d0,last pre close to D0 close (%),0,57,37,0.4704876,1855,943,0.042808219,,,
+Thermal coal,all,d1,last pre close to D0 +1 sessions close (%),0,57,32,0.31384857,1844,940,0.06542576,,,
+Thermal coal,all,d2,last pre close to D0 +2 sessions close (%),0,57,27,0,1837,928,0.062833805,,,
+Thermal coal,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,57,25,0,1808,702,0,,,
+Thermal coal,group power,d0,last pre close to D0 close (%),0,4,1,-2.9371305,1855,943,0.042808219,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.30007219
+Thermal coal,group power,d1,last pre close to D0 +1 sessions close (%),0,4,3,2.9621134,1844,940,0.06542576,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.32728312
+Thermal coal,group power,d2,last pre close to D0 +2 sessions close (%),0,4,2,1.5837559,1837,928,0.062833805,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.67970295
+Thermal coal,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,1808,702,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.49555572
+Thermal coal,group quota,d0,last pre close to D0 close (%),0,16,11,0.47477754,1855,943,0.042808219,,,
+Thermal coal,group quota,d1,last pre close to D0 +1 sessions close (%),0,16,10,0.35821867,1844,940,0.06542576,,,
+Thermal coal,group quota,d2,last pre close to D0 +2 sessions close (%),0,16,6,-0.26387337,1837,928,0.062833805,,,
+Thermal coal,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,7,0,1808,702,0,,,
+Thermal coal,group rule,d0,last pre close to D0 close (%),0,9,4,-0.12180268,1855,943,0.042808219,THIN,2015-01-21 2015-09-01 2015-09-14 2015-12-09 2016-01-27 2016-04-13 2016-08-16 2016-08-19 2021-08-26,0.47944457
+Thermal coal,group rule,d1,last pre close to D0 +1 sessions close (%),0,9,4,-0.040600893,1844,940,0.06542576,THIN,2015-01-21 2015-09-01 2015-09-14 2015-12-09 2016-01-27 2016-04-13 2016-08-16 2016-08-19 2021-08-26,0.47599004
+Thermal coal,group rule,d2,last pre close to D0 +2 sessions close (%),0,9,4,0,1837,928,0.062833805,THIN,2015-01-21 2015-09-01 2015-09-14 2015-12-09 2016-01-27 2016-04-13 2016-08-16 2016-08-19 2021-08-26,0.48727514
+Thermal coal,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,4,0,1808,702,0,THIN,2015-01-21 2015-09-01 2015-09-14 2015-12-09 2016-01-27 2016-04-13 2016-08-16 2016-08-19 2021-08-26,0.4878578
+Thermal coal,group shutdown,d0,last pre close to D0 close (%),0,1,1,0.19569472,1855,943,0.042808219,THIN,2016-07-11,0.5083558
+Thermal coal,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,4.3542074,1844,940,0.06542576,THIN,2016-07-11,0.50976139
+Thermal coal,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,4.9412916,1837,928,0.062833805,THIN,2016-07-11,0.50517148
+Thermal coal,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,1808,702,0,THIN,2016-07-11,0.61172566
+Thermal coal,group words,d0,last pre close to D0 close (%),0,27,20,0.71450761,1855,943,0.042808219,,,
+Thermal coal,group words,d1,last pre close to D0 +1 sessions close (%),0,27,14,0.061690315,1844,940,0.06542576,,,
+Thermal coal,group words,d2,last pre close to D0 +2 sessions close (%),0,27,14,0.11448197,1837,928,0.062833805,,,
+Thermal coal,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,27,13,0,1808,702,0,,,
+Coking coal,all,d0,last pre close to D0 close (%),0,82,46,0.41371216,2912,1462,0.035146475,,,
+Coking coal,all,d1,last pre close to D0 +1 sessions close (%),0,82,44,0.25710657,2911,1502,0.11139993,,,
+Coking coal,all,d2,last pre close to D0 +2 sessions close (%),0,82,43,0.16307684,2910,1479,0.073300548,,,
+Coking coal,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,81,37,0,2870,1139,0,,,
+Coking coal,group power,d0,last pre close to D0 close (%),0,4,2,-1.6943425,2912,1462,0.035146475,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.68440299
+Coking coal,group power,d1,last pre close to D0 +1 sessions close (%),0,4,3,6.6866059,2911,1502,0.11139993,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.33683524
+Coking coal,group power,d2,last pre close to D0 +2 sessions close (%),0,4,3,5.4165233,2910,1479,0.073300548,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.32497203
+Coking coal,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,1,0,2870,1139,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.4806258
+Coking coal,group quota,d0,last pre close to D0 close (%),0,16,10,0.3339306,2912,1462,0.035146475,,,
+Coking coal,group quota,d1,last pre close to D0 +1 sessions close (%),0,16,7,-0.23059185,2911,1502,0.11139993,,,
+Coking coal,group quota,d2,last pre close to D0 +2 sessions close (%),0,16,6,-0.91777053,2910,1479,0.073300548,,,
+Coking coal,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,16,9,1,2870,1139,0,,,
+Coking coal,group rule,d0,last pre close to D0 close (%),0,14,8,0.32502512,2912,1462,0.035146475,,,
+Coking coal,group rule,d1,last pre close to D0 +1 sessions close (%),0,14,7,-0.024343301,2911,1502,0.11139993,,,
+Coking coal,group rule,d2,last pre close to D0 +2 sessions close (%),0,14,6,-0.4678731,2910,1479,0.073300548,,,
+Coking coal,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,14,7,0.5,2870,1139,0,,,
+Coking coal,group shutdown,d0,last pre close to D0 close (%),0,1,1,0.74982958,2912,1462,0.035146475,THIN,2016-07-11,0.50206044
+Coking coal,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,5.1806408,2911,1502,0.11139993,THIN,2016-07-11,0.51597389
+Coking coal,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,2.931152,2910,1479,0.073300548,THIN,2016-07-11,0.50824742
+Coking coal,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2870,1139,0,THIN,2016-07-11,0.60313589
+Coking coal,group words,d0,last pre close to D0 close (%),0,47,25,0.422215,2912,1462,0.035146475,,,
+Coking coal,group words,d1,last pre close to D0 +1 sessions close (%),0,47,26,0.42701863,2911,1502,0.11139993,,,
+Coking coal,group words,d2,last pre close to D0 +2 sessions close (%),0,47,27,0.53715309,2910,1479,0.073300548,,,
+Coking coal,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,46,20,0,2870,1139,0,,,
+Polysilicon,all,d0,last pre close to D0 close (%),0,24,11,-0.26715969,484,223,-0.17075666,,,
+Polysilicon,all,d1,last pre close to D0 +1 sessions close (%),0,24,16,0.90072129,483,224,-0.16750419,,,
+Polysilicon,all,d2,last pre close to D0 +2 sessions close (%),0,24,15,0.94491838,482,226,-0.20844854,,,
+Polysilicon,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,24,16,1,480,191,0,,,
+Polysilicon,group rule,d0,last pre close to D0 close (%),0,7,4,0.84954782,484,223,-0.17075666,THIN,2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.41465445
+Polysilicon,group rule,d1,last pre close to D0 +1 sessions close (%),0,7,5,1.3854455,483,224,-0.16750419,THIN,2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.17150882
+Polysilicon,group rule,d2,last pre close to D0 +2 sessions close (%),0,7,4,1.0641487,482,226,-0.20844854,THIN,2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.43218738
+Polysilicon,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,7,4,1,480,191,0,THIN,2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.28577056
+Polysilicon,group words,d0,last pre close to D0 close (%),0,17,7,-0.26826433,484,223,-0.17075666,,,
+Polysilicon,group words,d1,last pre close to D0 +1 sessions close (%),0,17,11,0.89908257,483,224,-0.16750419,,,
+Polysilicon,group words,d2,last pre close to D0 +2 sessions close (%),0,17,11,0.82568807,482,226,-0.20844854,,,
+Polysilicon,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,17,12,1,480,191,0,,,
+Lithium carbonate,all,d0,last pre close to D0 close (%),0,24,13,0.14473708,832,410,-0.010926573,,,
+Lithium carbonate,all,d1,last pre close to D0 +1 sessions close (%),0,24,15,1.0990147,831,400,-0.090252708,,,
+Lithium carbonate,all,d2,last pre close to D0 +2 sessions close (%),0,24,14,0.66094626,830,369,-0.50159986,,,
+Lithium carbonate,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,24,10,0,824,310,0,,,
+Lithium carbonate,group rule,d0,last pre close to D0 close (%),0,5,3,0.18317599,832,410,-0.010926573,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.48648024
+Lithium carbonate,group rule,d1,last pre close to D0 +1 sessions close (%),0,5,3,1.0849655,831,400,-0.090252708,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.46505951
+Lithium carbonate,group rule,d2,last pre close to D0 +2 sessions close (%),0,5,4,0.76441974,830,369,-0.50159986,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.12585672
+Lithium carbonate,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,3,1,824,310,0,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.27721004
+Lithium carbonate,group words,d0,last pre close to D0 close (%),0,19,10,0.10629817,832,410,-0.010926573,,,
+Lithium carbonate,group words,d1,last pre close to D0 +1 sessions close (%),0,19,12,1.1130639,831,400,-0.090252708,,,
+Lithium carbonate,group words,d2,last pre close to D0 +2 sessions close (%),0,19,10,0.55747279,830,369,-0.50159986,,,
+Lithium carbonate,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,19,7,0,824,310,0,,,
+Baoshan,all,d0,last pre close to D0 close (%),0,80,40,0.062190478,2812,1339,0,,,
+Baoshan,all,d1,last pre close to D0 +1 sessions close (%),0,80,39,-0.18939716,2806,1331,-0.10662758,,,
+Baoshan,all,d2,last pre close to D0 +2 sessions close (%),0,79,36,-0.2724793,2800,1325,0,,,
+Baoshan,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,78,29,0,2687,1046,0,,,
+Baoshan,group power,d0,last pre close to D0 close (%),0,4,0,-1.8417178,2812,1339,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.075292154
+Baoshan,group power,d1,last pre close to D0 +1 sessions close (%),0,4,0,-4.6526775,2806,1331,-0.10662758,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.076351472
+Baoshan,group power,d2,last pre close to D0 +2 sessions close (%),0,4,0,-6.4946967,2800,1325,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.07700802
+Baoshan,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2687,1046,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.1391117
+Baoshan,group quota,d0,last pre close to D0 close (%),0,13,8,0.45385374,2812,1339,0,,,
+Baoshan,group quota,d1,last pre close to D0 +1 sessions close (%),0,13,6,-0.21458696,2806,1331,-0.10662758,,,
+Baoshan,group quota,d2,last pre close to D0 +2 sessions close (%),0,12,5,-0.46510058,2800,1325,0,,,
+Baoshan,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,12,8,1,2687,1046,0,,,
+Baoshan,group rule,d0,last pre close to D0 close (%),0,18,12,0.60157057,2812,1339,0,,,
+Baoshan,group rule,d1,last pre close to D0 +1 sessions close (%),0,18,9,0.10012142,2806,1331,-0.10662758,,,
+Baoshan,group rule,d2,last pre close to D0 +2 sessions close (%),0,18,11,0.59213447,2800,1325,0,,,
+Baoshan,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,17,8,0,2687,1046,0,,,
+Baoshan,group shutdown,d0,last pre close to D0 close (%),0,0,0,,2812,1339,0,,,
+Baoshan,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,0,0,,2806,1331,-0.10662758,,,
+Baoshan,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,0,0,,2800,1325,0,,,
+Baoshan,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,0,0,,2687,1046,0,,,
+Baoshan,group words,d0,last pre close to D0 close (%),0,45,20,-0.28089861,2812,1339,0,,,
+Baoshan,group words,d1,last pre close to D0 +1 sessions close (%),0,45,24,0.32733192,2806,1331,-0.10662758,,,
+Baoshan,group words,d2,last pre close to D0 +2 sessions close (%),0,45,20,-0.41265763,2800,1325,0,,,
+Baoshan,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,45,13,0,2687,1046,0,,,
+Chalco,all,d0,last pre close to D0 close (%),0,53,20,-0.30007473,2792,1329,0,,,
+Chalco,all,d1,last pre close to D0 +1 sessions close (%),0,53,26,0,2785,1319,0,,,
+Chalco,all,d2,last pre close to D0 +2 sessions close (%),0,53,20,-0.42017766,2778,1314,-0.12602428,,,
+Chalco,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,49,17,0,2637,990,0,,,
+Chalco,group power,d0,last pre close to D0 close (%),0,4,0,-2.6601863,2792,1329,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.075390331
+Chalco,group power,d1,last pre close to D0 +1 sessions close (%),0,4,0,-5.0446515,2785,1319,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.076777697
+Chalco,group power,d2,last pre close to D0 +2 sessions close (%),0,4,0,-8.0291682,2778,1314,-0.12602428,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.077132133
+Chalco,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,0,0,2637,990,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.15217169
+Chalco,group quota,d0,last pre close to D0 close (%),0,1,1,4.8598174,2792,1329,0,THIN,2015-01-21,0.47600287
+Chalco,group quota,d1,last pre close to D0 +1 sessions close (%),0,1,1,9.9065462,2785,1319,0,THIN,2015-01-21,0.47360862
+Chalco,group quota,d2,last pre close to D0 +2 sessions close (%),0,1,1,8.2243003,2778,1314,-0.12602428,THIN,2015-01-21,0.47300216
+Chalco,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2637,990,0,THIN,2015-01-21,0.62457338
+Chalco,group rule,d0,last pre close to D0 close (%),0,10,2,-1.2911658,2792,1329,0,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.073688384
+Chalco,group rule,d1,last pre close to D0 +1 sessions close (%),0,10,3,-1.2531158,2785,1319,0,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.21858835
+Chalco,group rule,d2,last pre close to D0 +2 sessions close (%),0,10,4,-2.3303607,2778,1314,-0.12602428,THIN,2015-09-01 2015-09-14 2015-12-09 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.44491883
+Chalco,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,9,3,0,2637,990,0,THIN,2015-09-01 2015-09-14 2016-01-27 2021-08-26 2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.54467368
+Chalco,group words,d0,last pre close to D0 close (%),0,38,17,0,2792,1329,0,,,
+Chalco,group words,d1,last pre close to D0 +1 sessions close (%),0,38,22,0.26715046,2785,1319,0,,,
+Chalco,group words,d2,last pre close to D0 +2 sessions close (%),0,38,15,-0.22374905,2778,1314,-0.12602428,,,
+Chalco,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,35,14,0,2637,990,0,,,
+Shenhua,all,d0,last pre close to D0 close (%),0,82,46,0.31714699,2829,1438,0.050522087,,,
+Shenhua,all,d1,last pre close to D0 +1 sessions close (%),0,81,45,0.20263889,2823,1459,0.10648855,,,
+Shenhua,all,d2,last pre close to D0 +2 sessions close (%),0,81,39,0,2817,1466,0.14724263,,,
+Shenhua,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,80,32,0,2781,1087,0,,,
+Shenhua,group power,d0,last pre close to D0 close (%),0,4,1,-4.1831222,2829,1438,0.050522087,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.3001444
+Shenhua,group power,d1,last pre close to D0 +1 sessions close (%),0,4,1,-0.85836935,2823,1459,0.10648855,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.28769485
+Shenhua,group power,d2,last pre close to D0 +2 sessions close (%),0,4,1,-4.0174927,2817,1466,0.14724263,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.28252377
+Shenhua,group power,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,4,2,0.5,2781,1087,0,THIN,2021-09-29 2021-10-08 2021-10-11 2021-10-20,0.50895987
+Shenhua,group quota,d0,last pre close to D0 close (%),0,16,10,0.89903207,2829,1438,0.050522087,,,
+Shenhua,group quota,d1,last pre close to D0 +1 sessions close (%),0,16,12,0.86241181,2823,1459,0.10648855,,,
+Shenhua,group quota,d2,last pre close to D0 +2 sessions close (%),0,16,11,0.93546712,2817,1466,0.14724263,,,
+Shenhua,group quota,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,15,4,0,2781,1087,0,,,
+Shenhua,group rule,d0,last pre close to D0 close (%),0,14,10,1.2269134,2829,1438,0.050522087,,,
+Shenhua,group rule,d1,last pre close to D0 +1 sessions close (%),0,14,8,0.4226061,2823,1459,0.10648855,,,
+Shenhua,group rule,d2,last pre close to D0 +2 sessions close (%),0,14,7,0.6521733,2817,1466,0.14724263,,,
+Shenhua,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,14,4,0,2781,1087,0,,,
+Shenhua,group shutdown,d0,last pre close to D0 close (%),0,1,1,1.3380319,2829,1438,0.050522087,THIN,2016-07-11,0.50830682
+Shenhua,group shutdown,d1,last pre close to D0 +1 sessions close (%),0,1,1,6.2676081,2823,1459,0.10648855,THIN,2016-07-11,0.51682607
+Shenhua,group shutdown,d2,last pre close to D0 +2 sessions close (%),0,1,1,5.2816902,2817,1466,0.14724263,THIN,2016-07-11,0.52041179
+Shenhua,group shutdown,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,1,0,0,2781,1087,0,THIN,2016-07-11,0.60913341
+Shenhua,group words,d0,last pre close to D0 close (%),0,47,24,0.044763782,2829,1438,0.050522087,,,
+Shenhua,group words,d1,last pre close to D0 +1 sessions close (%),0,46,23,0.023552118,2823,1459,0.10648855,,,
+Shenhua,group words,d2,last pre close to D0 +2 sessions close (%),0,46,19,-0.35345254,2817,1466,0.14724263,,,
+Shenhua,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,46,22,0,2781,1087,0,,,
+Tongwei,all,d0,last pre close to D0 close (%),0,27,12,0,2743,1302,-0.057571839,,,
+Tongwei,all,d1,last pre close to D0 +1 sessions close (%),0,27,12,-0.70608936,2731,1281,-0.26288719,,,
+Tongwei,all,d2,last pre close to D0 +2 sessions close (%),0,27,16,0.65789185,2719,1285,-0.30120454,,,
+Tongwei,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,25,8,0,2657,1021,0,,,
+Tongwei,group rule,d0,last pre close to D0 close (%),0,8,5,1.1545604,2743,1302,-0.057571839,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.3093971
+Tongwei,group rule,d1,last pre close to D0 +1 sessions close (%),0,8,4,0.07289075,2731,1281,-0.26288719,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.5672116
+Tongwei,group rule,d2,last pre close to D0 +2 sessions close (%),0,8,5,1.6017371,2719,1285,-0.30120454,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.30515878
+Tongwei,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,2,0,2657,1021,0,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.34911763
+Tongwei,group words,d0,last pre close to D0 close (%),0,19,7,-0.039589188,2743,1302,-0.057571839,,,
+Tongwei,group words,d1,last pre close to D0 +1 sessions close (%),0,19,8,-0.88889228,2731,1281,-0.26288719,,,
+Tongwei,group words,d2,last pre close to D0 +2 sessions close (%),0,19,11,0.58736628,2719,1285,-0.30120454,,,
+Tongwei,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,17,6,0,2657,1021,0,,,
+LONGi,all,d0,last pre close to D0 close (%),0,28,14,-0.18346346,2885,1417,0,,,
+LONGi,all,d1,last pre close to D0 +1 sessions close (%),0,28,14,0.035977047,2876,1436,0,,,
+LONGi,all,d2,last pre close to D0 +2 sessions close (%),0,28,15,0.7140172,2867,1440,0.045103841,,,
+LONGi,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,28,8,0,2838,1115,0,,,
+LONGi,group rule,d0,last pre close to D0 close (%),0,8,3,-0.56858894,2885,1417,0,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.38278095
+LONGi,group rule,d1,last pre close to D0 +1 sessions close (%),0,8,5,0.396542,2876,1436,0,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.3617611
+LONGi,group rule,d2,last pre close to D0 +2 sessions close (%),0,8,4,-0.1688497,2867,1440,0.045103841,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.63174816
+LONGi,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,8,3,0,2838,1115,0,THIN,2015-09-01 2025-07-14 2025-07-28 2026-07-21 2026-09-07 2026-09-11 2026-09-21 2026-10-19,0.61056366
+LONGi,group words,d0,last pre close to D0 close (%),0,20,11,0.27422722,2885,1417,0,,,
+LONGi,group words,d1,last pre close to D0 +1 sessions close (%),0,20,9,-0.05577035,2876,1436,0,,,
+LONGi,group words,d2,last pre close to D0 +2 sessions close (%),0,20,11,0.97654647,2867,1440,0.045103841,,,
+LONGi,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,5,0,2838,1115,0,,,
+Ganfeng,all,d0,last pre close to D0 close (%),0,24,10,-0.52689608,2885,1421,-0.036298471,,,
+Ganfeng,all,d1,last pre close to D0 +1 sessions close (%),0,24,10,-0.16560495,2877,1376,-0.1794864,,,
+Ganfeng,all,d2,last pre close to D0 +2 sessions close (%),0,24,11,-0.58555438,2869,1414,-0.068447833,,,
+Ganfeng,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,24,11,0,2854,1129,0,,,
+Ganfeng,group rule,d0,last pre close to D0 close (%),0,5,3,0.77922209,2885,1421,-0.036298471,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.48602893
+Ganfeng,group rule,d1,last pre close to D0 +1 sessions close (%),0,5,3,0.029005864,2877,1376,-0.1794864,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.4593187
+Ganfeng,group rule,d2,last pre close to D0 +2 sessions close (%),0,5,2,-1.4502207,2869,1414,-0.068447833,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.5133957
+Ganfeng,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,3,1,2854,1129,0,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.30983957
+Ganfeng,group words,d0,last pre close to D0 close (%),0,19,7,-0.61912072,2885,1421,-0.036298471,,,
+Ganfeng,group words,d1,last pre close to D0 +1 sessions close (%),0,19,7,-0.29247702,2877,1376,-0.1794864,,,
+Ganfeng,group words,d2,last pre close to D0 +2 sessions close (%),0,19,9,-0.27777354,2869,1414,-0.068447833,,,
+Ganfeng,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,19,8,0,2854,1129,0,,,
+CATL,all,d0,last pre close to D0 close (%),0,25,12,-0.28546555,2071,992,-0.079585803,,,
+CATL,all,d1,last pre close to D0 +1 sessions close (%),0,25,11,-0.088118502,2069,1009,-0.092267456,,,
+CATL,all,d2,last pre close to D0 +2 sessions close (%),0,25,10,-0.85170731,2067,1028,-0.017999539,,,
+CATL,all,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,25,11,0,2061,830,0,,,
+CATL,group rule,d0,last pre close to D0 close (%),0,5,1,-1.1049724,2071,992,-0.079585803,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.2148574
+CATL,group rule,d1,last pre close to D0 +1 sessions close (%),0,5,1,-1.1077712,2069,1009,-0.092267456,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.20328563
+CATL,group rule,d2,last pre close to D0 +2 sessions close (%),0,5,1,-2.6151035,2067,1028,-0.017999539,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.19084378
+CATL,group rule,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,5,1,0,2061,830,0,THIN,2025-07-14 2026-07-21 2026-09-07 2026-09-11 2026-09-21,0.3322808
+CATL,group words,d0,last pre close to D0 close (%),0,20,11,0.13638964,2071,992,-0.079585803,,,
+CATL,group words,d1,last pre close to D0 +1 sessions close (%),0,20,10,0.11730531,2069,1009,-0.092267456,,,
+CATL,group words,d2,last pre close to D0 +2 sessions close (%),0,20,9,-0.73328265,2067,1028,-0.017999539,,,
+CATL,group words,fade,D0 nonzero initial move at least half reversed by D0 +2 close (1=yes),0,20,10,0.5,2061,830,0,,,

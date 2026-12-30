@@ -1,0 +1,10 @@
+{
+  "topic": 3,
+  "headline": "When officials endorsed an equity stabilisation mechanism without new funding, the CSI 300 rose from its pre-report close to D0 plus two sessions on 6/18 dates.",
+  "n": 18,
+  "base_rate": "1,504/2,910 positive CSI 300 paths from the prior close through two sessions after D0, 2015 to 25 Dec 2026.",
+  "caveat": "Thirteen of 18 completed cases are in 2026. Reports can overlap, and the first public time is often unknown. Explicit Huijin endorsements alone produced a THIN 3/5 against the same base.",
+  "assets": ["CSI 300", "HSCEI", "USDCNH"],
+  "as_of": "2026-12-25",
+  "why_rejected": "A positive initial Hong Kong response often faded. HSCEI was higher in 11/18 cases at D0 versus 1,461/2,946 ordinary days and 7/18 by +2 versus 1,451/2,938 through 24 Dec."
+}

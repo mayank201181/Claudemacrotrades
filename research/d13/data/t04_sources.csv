@@ -1,0 +1,30 @@
+series,source,start,end,observed,blanks,2026-12-22,2026-12-23,2026-12-24,2026-12-25
+spx,^GSPC,1985-01-02,2026-12-24,10577,0,7318.07,7378.44,7430.93,absent
+dxy,DX-Y.NYB,1985-01-02,2026-12-24,10718,2246,106.11,106.37,106.06,absent
+move,^MOVE,2002-11-12,2026-12-24,5964,104,86.89,85.05,82.73,absent
+vix,^VIX,1990-01-02,2026-12-24,9317,332,17.35,15.68,14.82,blank
+XLE,XLE,1998-12-22,2026-12-24,7045,0,61.45,61.54,62.08,absent
+cl,CL=F,2000-08-23,2026-12-24,6614,80,84.34,81.29,80.93,absent
+wti_history,EIA RCLC1,1983-04-04,2024-04-05,10183,0,absent,absent,absent,absent
+warmup_2y,Fed H.15 RIFLGFCY02_N.B,1976-06-01,2026-12-22,12636,555,4.85,absent,absent,absent
+warmup_10y,Fed H.15 RIFLGFCY10_N.B,1962-01-02,2026-12-22,16228,723,5.02,absent,absent,absent
+2y,"US Treasury par, 10y BE = nominal less TIPS",1990-01-02,2026-12-24,9251,1,4.85,4.86,4.85,absent
+10y,"US Treasury par, 10y BE = nominal less TIPS",1990-01-02,2026-12-24,9251,1,5.02,5.03,5.04,absent
+be,"US Treasury par, 10y BE = nominal less TIPS",2003-01-02,2026-12-24,5999,3253,2.16,2.17,2.17,absent
+ECB_CAD,ECB EXR daily 14:15 Frankfurt reference,1999-01-04,2026-12-24,7165,62,1.5345,1.5356,1.5362,absent
+ECB_NOK,ECB EXR daily 14:15 Frankfurt reference,1999-01-04,2026-12-24,7165,62,10.609,10.625,10.664,absent
+ECB_USD,ECB EXR daily 14:15 Frankfurt reference,1999-01-04,2026-12-24,7165,62,1.069,1.0678,1.0695,absent
+Fed_CAD,Fed H.10 noon NY reciprocal RXI_N.B.CA,1971-01-04,2026-12-18,14039,561,absent,absent,absent,absent
+Fed_NOK,Fed H.10 noon NY reciprocal RXI_N.B.NO,1971-01-04,2026-12-18,14032,568,absent,absent,absent,absent
+joint_spx,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10485,0,7318.07,7378.44,7430.93,absent
+joint_dxy,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10485,0,106.11,106.37,106.06,absent
+joint_move,joint S&P 500 and US Treasury dates,2002-11-12,2026-12-24,5961,4524,86.89,85.05,82.73,absent
+joint_vix,joint S&P 500 and US Treasury dates,1990-01-02,2026-12-24,9237,1248,17.35,15.68,14.82,absent
+joint_XLE,joint S&P 500 and US Treasury dates,1998-12-22,2026-12-24,6993,3492,61.45,61.54,62.08,absent
+joint_wti,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10383,102,84.34,81.29,80.93,absent
+joint_2y,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10485,0,485,486,485,absent
+joint_10y,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10485,0,502,503,504,absent
+joint_be,joint S&P 500 and US Treasury dates,2003-01-02,2026-12-24,5989,4496,216,217,217,absent
+joint_CAD,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10484,1,0.6966439,0.6953634,0.6961984,absent
+joint_NOK,joint S&P 500 and US Treasury dates,1985-01-02,2026-12-24,10484,1,0.1007635,0.1004988,0.1002907,absent
+CFTC_TY,"CFTC TFF 043602 public by NY date, not daily",2010-07-23,2026-12-23,858,0,absent,-2607232,absent,absent

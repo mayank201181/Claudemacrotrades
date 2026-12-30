@@ -1,0 +1,37 @@
+leg,since,group,h,part,optical_n,optical_count,optical,base_optical,wide_optical
+10y,1990,all dates,12,from_turn,228,1,0.00438596,0.00438596,0
+10y,1990,all wide dates,12,from_turn,47,0,0,0.00438596,0
+10y,1990,episodes,12,from_turn,1,0,0,0.00438596,0
+10y,1990,all dates,12,same,6473,287,0.044338,0.044338,0.0227273
+10y,1990,all wide dates,12,same,1276,29,0.0227273,0.044338,0.0227273
+10y,1990,episodes,12,same,59,1,0.0169492,0.044338,0.0227273
+10y,1990,all dates,12,to_turn,220,3,0.0136364,0.0136364,0
+10y,1990,all wide dates,12,to_turn,43,0,0,0.0136364,0
+10y,1990,episodes,12,to_turn,1,0,0,0.0136364,0
+10y,2016,all dates,12,from_turn,120,1,0.00833333,0.00833333,0
+10y,2016,all wide dates,12,from_turn,24,0,0,0.00833333,0
+10y,2016,episodes,12,from_turn,0,0,,0.00833333,0
+10y,2016,all dates,12,same,2609,130,0.0498275,0.0498275,0.0175824
+10y,2016,all wide dates,12,same,455,8,0.0175824,0.0498275,0.0175824
+10y,2016,episodes,12,same,22,1,0.0454545,0.0498275,0.0175824
+10y,2016,all dates,12,to_turn,110,3,0.0272727,0.0272727,0
+10y,2016,all wide dates,12,to_turn,22,0,0,0.0272727,0
+10y,2016,episodes,12,to_turn,0,0,,0.0272727,0
+be,1990,all dates,12,from_turn,228,6,0.0263158,0.0263158,0
+be,1990,all wide dates,12,from_turn,10,0,0,0.0263158,0
+be,1990,episodes,12,from_turn,1,0,0,0.0263158,0
+be,1990,all dates,12,same,5214,270,0.0517837,0.0517837,0.0212418
+be,1990,all wide dates,12,same,612,13,0.0212418,0.0517837,0.0212418
+be,1990,episodes,12,same,33,1,0.030303,0.0517837,0.0212418
+be,1990,all dates,12,to_turn,209,2,0.00956938,0.00956938,0
+be,1990,all wide dates,12,to_turn,9,0,0,0.00956938,0
+be,1990,episodes,12,to_turn,1,0,0,0.00956938,0
+be,2016,all dates,12,from_turn,120,0,0,0,0
+be,2016,all wide dates,12,from_turn,1,0,0,0,0
+be,2016,episodes,12,from_turn,0,0,,0,0
+be,2016,all dates,12,same,2609,158,0.0605596,0.0605596,0.0223464
+be,2016,all wide dates,12,same,179,4,0.0223464,0.0605596,0.0223464
+be,2016,episodes,12,same,15,1,0.0666667,0.0605596,0.0223464
+be,2016,all dates,12,to_turn,110,2,0.0181818,0.0181818,0
+be,2016,all wide dates,12,to_turn,1,0,0,0.0181818,0
+be,2016,episodes,12,to_turn,0,0,,0.0181818,0
