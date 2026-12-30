@@ -1,0 +1,137 @@
+[
+  {
+    "topic": "China’s response to US technology restrictions",
+    "headline": "USDCNH rose only 4/17 times from the last 17:00 New York close before a Chinese measure to two closes after D0, the first affected close.",
+    "n": 17,
+    "base_rate": "1,132/2,303 positive across all comparable three-close windows within each calendar year from 1 Jan 2018 through 24 Dec 2026.",
+    "caveat": "53/110 completed US windows matched within 90 days, with 17 distinct Chinese dates. Tariff actions overlap. Archive times can lag publication. The chip bill signature remains unverified.",
+    "assets": [
+      "SOX",
+      "TAIEX",
+      "KOSPI",
+      "HSCEI",
+      "USDCNH"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A weaker yuan looks plausible on retaliation, but USDCNH rose in 4/17 cases through +2 against 1,132/2,303 all dates."
+  },
+  {
+    "topic": "Ten-year Treasury futures · leveraged-fund shorts",
+    "headline": "The December record in contracts did not survive scaling. ZN fell from the publication-day mark to +10 settlements in 7/8 episodes that set a three-year short record as a share of open interest.",
+    "n": 8,
+    "base_rate": "From each CFTC publication-day mark to +10 settlements, ZN fell on 416/817 eligible dates from 3 Dec 2010 through 24 Dec 2026. Median −0.73% (n=8) vs −0.02% (n=817).",
+    "caveat": "When ZN had fallen over the preceding five settlements, it fell again in 1/2 vs 215/409 at +10. The 23 Dec release set neither record. Nearby ZN includes rolls and matching AM longs cannot identify a basis position.",
+    "assets": [
+      "ZN",
+      "US10Y"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The 11 Dec 2026 contract record was 41.45% of OI, below the three-year short peak of 48.53%."
+  },
+  {
+    "topic": "Six consecutive SPX gains with VIX below 15",
+    "headline": "SPX rose from the sixth consecutive up close to +10 in 19/21 low-VIX runs with net-short E-minis, median +0.80%.",
+    "n": 21,
+    "base_rate": "2 Jan 1990–24 Dec 2026, same +10 window. Among all VIX <15 closes with a public short, 905/1,448 rose, median +0.47%. Across all runs, 29/42 rose vs 1,831/2,962 low-VIX starts.",
+    "caveat": "All 21 runs with public TFF data and 1,449/1,454 covered low-VIX starts had shorts. No 20–31 Dec match in 105 low-VIX starts. On 24 Dec SPX was up only two days in a row.",
+    "assets": [
+      "SPX",
+      "VIX",
+      "E-mini S&P 500"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The 19/21 rise count looks specific to shorts, but no covered run had a nonnegative E-mini net. There is no contrasting group."
+  },
+  {
+    "topic": "Big offshore yuan gains and the PBoC fixing",
+    "headline": "With USD/CNH down ≥0.35% and a stronger fixing, SGD gained net of DXY on 83/103 dates from the prior mark through +2 CNH sessions. It was already up on D0 in 65/83 of those gains.",
+    "n": 103,
+    "base_rate": "1 Jan 2015–24 Dec 2026, prior mark → second CNH session after D0. SGD gained net of DXY on 68/92 weaker-fix dates vs 1,348/2,672 all dates. Of the latter gains, 904/1,348 had begun on D0.",
+    "caveat": "The SGD mark precedes the 17:00 New York signal. Windows overlap. The +2 beta to D0 CNH after removing DXY was −0.18 vs +0.33 across all comparable dates.",
+    "assets": [
+      "USDCNH",
+      "USDKRW",
+      "USDTWD",
+      "USDMYR",
+      "USDTHB",
+      "USDSGD",
+      "USDINR",
+      "USDIDR",
+      "AUDUSD"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "A stronger fixing did little for CNH persistence. At +2, the median remaining share of the USD/CNH fall was 82.2% (n=122) with a stronger fix vs 83.4% (n=105) with a weaker one and 86.6% (n=1,533) on all USD/CNH declines."
+  },
+  {
+    "topic": "Weekly US jobless claims below consensus",
+    "headline": "On 26–31 December releases in 2007–25, 10y yields rose from the prior close to release close on 4/5 strong claims prints, median +4 bp. Only 1/5 next-week prints exceeded consensus.",
+    "n": 5,
+    "base_rate": "Same dates and window, 3/14 rises on ordinary prints (−2.5 bp) and 7/19 overall (−1 bp). Next-week overshoots were 7/14 and 8/19.",
+    "caveat": "Five strong observations between holidays. The 23 Dec 2026 release was ordinary at −0.92 SD. Concurrent announcements complicate attribution.",
+    "assets": [
+      "US2Y",
+      "US10Y",
+      "DXY",
+      "SPX"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The next print might reverse a seasonal undershoot. Only 1/5 did so between holidays vs 8/19 overall. Across all weeks, 44/104 were above survey 6–8 days later vs 354/823 ordinary and 449/1,022 overall."
+  },
+  {
+    "topic": "France · January supply and the 10y OAT−Bund spread",
+    "headline": "With a larger annual plan and a wider Q4 spread, the 10y OAT−Bund proxy widened in 1/5 Januaries from the last December close to the last mark by 15 January (median −1.8 bp).",
+    "n": 5,
+    "base_rate": "10/22 wider, median 0.0 bp across all Januaries 2005–26 on the same dates. All complete months from January 2005 to November 2026, prior month-end to the last mark by the 15th, showed 115/263 wider and a 0.0 bp median.",
+    "caveat": "Five joint cases. Annual plans can change, 2005–06 lack a year-on-year comparison and the spread uses constant-maturity proxies. December 2026 is incomplete.",
+    "assets": [
+      "OAT−Bund 10y",
+      "EURUSD",
+      "EURCHF"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "More issuance might imply widening, but larger plans alone saw 6/14 widenings by 15 January versus 10/22 in all Januaries from the final December close."
+  },
+  {
+    "topic": "Diesel leading crude down",
+    "headline": "Brent fell in 15/49 by the first NYMEX close after a diesel-led decline and 16/49 by the second, measured from the signal close. 24 Dec qualified.",
+    "n": 49,
+    "base_rate": "4 Jan 2000–24 Dec 2026. Brent lower from D0 close to +1 in 2,700/5,720 and to +2 in 2,644/5,700 comparable dates.",
+    "caveat": "In D0 backwardation as on 24 Dec, median Brent to +2 was +0.39% (39) vs +0.29% (3,348). Dates overlap and older expiry dates are proxies.",
+    "assets": [
+      "HO",
+      "Brent",
+      "WTI",
+      "HO crack"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Heating oil fell 3.85% while Brent rose 0.17% on 24 Dec. Brent fell by the second close in 14/39 backwardated cases vs 1,482/3,348 overall in backwardation."
+  },
+  {
+    "topic": "Thin-market yen jumps",
+    "headline": "Only 2/15 USDJPY jumps of at least 1.5% fully retraced by +2 in 31 complete 24 Dec–5 Jan windows (1995–2025 starts).",
+    "n": 15,
+    "base_rate": "164/569 unique jumps in 7,819 other rolling eight-session windows, 1995–2026. A retrace requires a return to the prior close after the extreme by the end of the second subsequent session.",
+    "caveat": "Jumps cluster and rolling windows overlap. Daily bars can miss a D0 reversal before the close. The early daily bars are proxies and December 2026 is still open.",
+    "assets": [
+      "USDJPY"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Despite the 3 Jan 2019 flash move, the median largest daily range in 24 Dec–5 Jan was 1.46% across 31 turns vs 1.42% in 7,819 ordinary eight-session windows."
+  },
+  {
+    "topic": "China official manufacturing PMI versus consensus",
+    "headline": "AUD/USD rose in the first 30–60 trading minutes on 14/18 large official PMI beats and 4/18 misses, including reopening gaps. With FX already open it rose on 7/11 beats.",
+    "n": 18,
+    "base_rate": "1 Jan 2012–30 Nov 2026, pre-release or prior close → first 30–60 trading minutes. AUD/USD rose on 97/179 measured prints, 79/143 ordinary and 67/122 when already trading.",
+    "caveat": "AUD rose on all seven reopening beats vs 30/57 across all reopenings. December 2012–25 had one ≥1 SD beat and one ≥1 SD miss. For 30 Apr 2021 the contemporaneous ForexLive expectation replaces a likely survey transposition.",
+    "assets": [
+      "HSCEI",
+      "CSI300",
+      "USDCNH",
+      "AUDUSD",
+      "HG"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "AUD/USD rose in the first hour on 14/18 beats vs 97/179 overall, but only 4/8 vs 47/83 when AUD/USD had already risen over five sessions."
+  }
+]
