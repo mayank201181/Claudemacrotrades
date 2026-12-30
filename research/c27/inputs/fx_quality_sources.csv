@@ -1,0 +1,4 @@
+file,url,sha256,bytes,fetched_utc
+bis_usd2,https://data.bis.org/static/bulk/WS_XRU_csv_col.zip,7237be933cc31e6375ee7bf4aa61007da0ddbfae90314ebd2aba0650ca9cc235,4889833,2026-12-26T16:10:36+00:00
+doc.pdf,https://www.bis.org/statistics/xrusd/xrusd_doc.pdf,0cdbc7ceb74f66bb97dfe6c7a5d76e6884c7d2b0520925fe018534d83beb04e5,169762,2026-12-26T16:11:14+00:00
+"boe_DMS,ADS,ERS,USS","https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1984&Dateto=31/Dec/2026&SeriesCodes=XUDLDMS,XUDLADS,XUDLERS,XUDLUSS&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",d78b2ae8a315ad24f5ebad3c1ad970f42bee41dcc8a5a858bda390e460355c7b,381097,2026-12-26T16:12:06+00:00

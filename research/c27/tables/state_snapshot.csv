@@ -1,0 +1,9 @@
+series,clock,date,days_before_cut,status,level,reference,reference_value,reference_date,gap,unit
+SPX,Yahoo ^GSPC daily,2026-12-24,0,24 Dec close,7430.930176,spx_ma50,7405.691182,,0.3408053823,%
+DXY,Yahoo DX-Y.NYB NY bar 2026-12-24 13:00:00,2026-12-24,0,24 Dec close,106.0530014,dxy_ma50,103.6860606,,2.282795538,%
+UST 10y,Treasury par yield in %,2026-12-24,0,24 Dec close,5.04,us10_ma50,4.9944,,4.56,bp
+VIX,Yahoo ^VIX daily,2026-12-24,0,24 Dec close,14.81999969,vix_median252,17.50500011,,-15.33847702,%
+UST 2y,Treasury par yield in %,2026-12-24,0,24 Dec close,4.85,,,,,
+UST 2s10s,10y less 2y in bp,2026-12-24,0,24 Dec close,19,curve_63_bp,26,2026-09-23,-7,bp
+EURAUD,17:00 NY,2026-12-24,0,24 Dec close,1.642329681,euraud_5_prior,1.663126302,2026-12-17,-1.250453517,%
+EURAUD,17:00 NY,2026-12-24,0,24 Dec close,1.642329681,euraud_21_prior,1.655974653,2026-11-25,-0.823984369,%

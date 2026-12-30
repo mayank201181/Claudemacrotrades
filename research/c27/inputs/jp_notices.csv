@@ -1,0 +1,104 @@
+date,period,kind,change,before_tn,after_tn,timing,mpm,guidance,expected,prior_id,source_id,maturity,notes
+2016-01-29,2016-02,schedule,unknown,,,after_close,yes,unknown,unknown,,BOJ16,unknown,BoJ English account release at 17:00. Next-month indexing is conventional. Outline title gives no size.
+2016-02-29,2016-03,schedule,unknown,,,after_close,no,unknown,unknown,,BOJ16,unknown,BoJ English account release at 17:00. Next-month indexing is conventional. Outline title gives no size.
+2016-03-31,2016-04,schedule,unknown,,,after_close,no,unknown,unknown,,BOJ16,unknown,BoJ English account release at 17:00. Next-month indexing is conventional. Outline title gives no size.
+2016-04-28,2016-05,schedule,unknown,,,after_close,yes,unknown,unknown,,BOJ16,unknown,BoJ English account release at 17:00. Next-month indexing is conventional. Outline title gives no size.
+2016-07-29,2016-08,schedule,unknown,,,unknown,yes,unknown,unknown,,FL160729,all regular,Monthly ¥8–12tn effective 1 August. No prior range assumed.
+2016-09-30,2016-10,schedule,flat,,,unknown,no,unknown,unknown,,FL160930,all regular,October monthly range retained at ¥8–12tn.
+2016-12-30,2017-01,schedule,unknown,,,unknown,no,unknown,unknown,,FL161230,all regular,January initial operation outlined.
+2017-02-28,2017-03,schedule,unknown,,,unknown,no,unknown,unknown,,FL170228,all regular,March operations announced.
+2017-04-05,2017-04,operation,cut,,,pre_close,no,unknown,unknown,,FL170405,1–3y,¥300bn to ¥280bn.
+2017-04-12,2017-04,operation,cut,,,pre_close,no,unknown,unknown,,FL170412,3–5y,Offer smaller than prior.
+2017-04-24,2017-04,operation,cut,,,pre_close,no,unknown,unknown,,FL170424,3–5y,Offer smaller than prior.
+2017-04-28,2017-05,schedule,cut,,,unknown,no,unknown,yes,FL170428P,FL170428,3–5y,"Range lowered to ¥250–350bn. Nomura forecast at 12:54 JST, result reported at 17:58 JST."
+2017-05-01,2017-05,operation,cut,,,pre_close,no,unknown,unknown,,FL170501,3–5y,Smaller operation after May range cut.
+2017-05-31,2017-06,schedule,flat,,,unknown,no,unknown,unknown,,FL170531,all regular,June pace held.
+2017-06-30,2017-07,schedule,flat,,,unknown,no,unknown,unknown,,FL170630,all regular,July pace held.
+2017-07-24,2017-07,operation,cut,,,pre_close,no,unknown,unknown,,FL170724|JP170724,5–10y,First cut in 5–10y that year per Bloomberg headline.
+2017-08-16,2017-08,operation,cut,,,pre_close,no,unknown,unknown,,FL170816,5–10y,¥470bn to ¥440bn.
+2017-08-25,2017-08,operation,cut,,,pre_close,no,unknown,unknown,,FL170825,5–10y,¥440bn to ¥410bn.
+2017-08-31,2017-09,schedule,cut,,,unknown,no,unknown,unknown,,FL170831,5–10y,September buying lowered.
+2017-09-29,2017-10,schedule,flat,,,unknown,no,unknown,unknown,,SN170930|FL170929T,all regular,"October pace maintained. Report ~17:01 JST, day calibrated from same-file US Aug spending."
+2017-10-31,2017-11,schedule,flat,,,unknown,yes,unknown,unknown,,FL171031,all regular,November pace held.
+2017-11-17,2017-11,operation,cut,,,pre_close,no,unknown,unknown,,FL171117,1–3y,Offer reduction.
+2017-11-24,2017-11,operation,cut,,,pre_close,no,unknown,unknown,,FL171124,unknown,¥10bn smaller offer.
+2018-01-09,2018-01,operation,cut,,,pre_close,no,unknown,unknown,,FL180109|LONG18|SN180109,long-dated,"10:12 JST report. ¥10bn reduction in >10y reported, unclear per bucket vs total."
+2018-01-31,2018-02,schedule,flat,,,unknown,no,unknown,unknown,,FL180131|FX180131,all regular,February pace held. A larger offer earlier that day is separate.
+2018-02-28,2018-03,schedule,flat,,,unknown,no,unknown,unknown,,FL180228|FL180228O|FX180228,all regular,"March plan held, reported 17:04 JST. Earlier >25y offer cut at 10:13 JST, so same day is contaminated."
+2018-05-31,2018-06,schedule,flat,,,unknown,no,unknown,unknown,,FL180531|FX180531,all regular,Plan to maintain June pace.
+2018-06-01,2018-06,operation,cut,,,pre_close,no,unknown,unknown,,FL180601,unknown,Smaller offer despite unchanged broad June pace.
+2018-06-14,2018-06,operation,cut,,,pre_close,no,unknown,unknown,,FL180614,3–5y,Offer cut.
+2018-06-29,2018-06,operation,cut,,,pre_close,no,unknown,unknown,,FL180629|FX180629,5–10y,"Reduction in offer size, no confirmed monthly equivalent."
+2018-07-19,2018-07,operation,cut,,,pre_close,no,unknown,unknown,,FL180719,unknown,"10:10 JST report of taper at the auction, amount unconfirmed."
+2018-08-31,2018-09,schedule,unknown,,,unknown,no,unknown,unknown,,FL180831,unknown,September sizes and frequencies adjusted. No sign inferred.
+2018-09-21,2018-09,operation,cut,,,pre_close,no,unknown,unknown,,FL180921|SN180921,>25y,¥60bn to ¥50bn.
+2018-10-31,2018-11,schedule,unknown,,,unknown,yes,unknown,unknown,SN181028,FL181031,unknown,Third successive plan adjustment reported. Next-month index inferred.
+2018-12-14,2018-12,operation,cut,,,pre_close,no,unknown,unknown,,FL181214,5–10y,Offer cut.
+2018-12-27,2019-01,schedule,flat,,,unknown,no,unknown,unknown,,FL181227,all regular,January pace held.
+2019-01-31,2019-02,schedule,flat,,,unknown,no,unknown,unknown,,FL190131,all regular,February pace held.
+2019-02-12,2019-02,operation,cut,,,pre_close,no,unknown,unknown,,DL190212,10–25y,¥200bn to ¥180bn.
+2019-02-28,2019-03,schedule,unknown,,,unknown,no,unknown,unknown,,FL190228,unknown,March operation change. No amount established.
+2019-03-29,2019-04,schedule,flat,,,unknown,no,unknown,unknown,,FL190329,all regular,April buying unchanged.
+2019-04-19,2019-04,operation,cut,,,pre_close,no,unknown,unknown,,DL190419,10–25y,¥180bn to ¥160bn.
+2019-04-26,2019-05,schedule,unknown,,,unknown,no,unknown,unknown,,FL190426,10–25y,Wider range. Net sign unknown.
+2019-05-31,2019-06,schedule,unknown,,,unknown,no,unknown,unknown,,FL190531,10–25y,Lower frequency with wider range. No aggregate direction assigned.
+2019-07-03,2019-07,operation,cut,,,pre_close,no,unknown,unknown,,FL190703|SN190703|DL190809,3–5y / 10–25y,3–5y down ¥20bn to ¥380bn. 10–25y also cut.
+2019-07-31,2019-08,schedule,flat,,,unknown,no,unknown,unknown,,SN190801|FL190731T,all regular,"August pace maintained. Report ~17:02 JST, day calibrated from same-file Fed rate cut."
+2019-08-09,2019-08,operation,mixed,,,pre_close,no,unknown,unknown,,DL190809|FL190809,3–5y,"3–5y cut reported, broader increase on ForexLive. Excluded from directional cuts."
+2019-08-16,2019-08,operation,cut,,,pre_close,no,unknown,unknown,,DL190816,5–10y,First since preceding December per contemporary wire.
+2019-08-30,2019-09,schedule,cut,,,unknown,no,unknown,unknown,,FL190830|FL190830O,5–10y,Lower September range reported 17:11 JST after a 10:11 JST offer cut in same bucket.
+2019-09-02,2019-09,operation,cut,,,pre_close,no,unknown,unknown,,DL190902,10–25y,¥160bn to ¥140bn.
+2019-09-20,2019-09,operation,cut,,,pre_close,no,unknown,unknown,,FL190920|SN190920,5–10y / 10–25y / ultra-long,"Offer changes of −¥20bn, −¥20bn and −¥10bn respectively."
+2019-09-26,2019-09,operation,cut,,,pre_close,no,unknown,unknown,,DL190926,5–10y,Reduced to ¥350bn.
+2019-09-30,2019-10,schedule,mixed,,,unknown,no,unknown,unknown,,DL190930|SN190930,1–3y higher / four longer lower,"October purchase ranges. Earlier offer also mixed, +¥20bn 1–3y and −¥20bn 3–5y. One date."
+2019-11-05,2019-11,operation,cut,,,unknown,no,unknown,unknown,,DL191105,10–25y,"Reported reduction, prior and current amount unconfirmed."
+2020-03-31,2020-04,schedule,unknown,,,unknown,no,unknown,unknown,,FL200331,unknown,April frequency raised. No aggregate direction assigned.
+2020-06-30,2020-07,schedule,unknown,,,unknown,no,unknown,unknown,,FL200630,≤10y,Wider ranges through 10y. No confirmed aggregate change.
+2020-07-31,2020-08,schedule,flat,,,unknown,no,unknown,unknown,,FL200731,all regular,August operations unchanged.
+2021-01-29,2021-Q1,schedule,unknown,,,unknown,no,unknown,unknown,,SN210130|FL210129T,3–5y,"February plan specified five 3–5y operations at ¥200–550bn each. Report ~17:09 JST, day calibrated from same-file US Dec income and spending release."
+2021-02-03,2021-Q1,operation,cut,,,pre_close,no,unknown,unknown,,FL210203,1–5y,One-year to five-year offers reduced.
+2021-02-26,2021-Q1,schedule,flat,,,unknown,no,unknown,unknown,,SN210227|FL210226T,all regular,"March pace maintained. Report ~17:01 JST, day calibrated from same-file US Jan core PCE."
+2021-03-19,2021-Q2,policy,unknown,,,unknown,yes,unknown,unknown,,PWEB|FL210319,all regular,Near-term operations framework announced. Amounts released subsequently.
+2021-03-31,2021-Q2,schedule,unknown,,,unknown,no,unknown,unknown,,FL210331,unknown,April frequency lower. Quarter transition still pending.
+2021-06-29,2021-Q3,schedule,cut,,,unknown,no,unknown,unknown,,DL210629|DL220331,July frequencies,"Lower July purchase frequency. 31 March 2022 retrospective confirms smaller buys in some sectors in first quarterly plan, no aggregate estimate."
+2022-03-31,2022-Q2,schedule,hike,,,unknown,no,unknown,unknown,,DL220331,1–10y / over 10y,"Larger 1–10y amounts, more frequent long and ultra-long buying. Retrospective confirms July–Sep 2021 shift to quarterly schedules."
+2022-09-30,2022-Q4,schedule,unknown,,,unknown,no,unknown,unknown,,DL220930,10–25y,October–December plan reported after larger same-day operations. No inferred aggregate.
+2022-10-28,2022-Q4,midquarter,hike,,,unknown,yes,unknown,unknown,,DL221028,10–25y / >25y,November frequencies two to three per month at ¥250bn and ¥100bn respectively.
+2022-12-20,2023-Q1,schedule,hike,7.3,9.0,pre_close,yes,new,unknown,,MP22|DL221220,all regular,YCC band decision and schedule release. Excludes fixed-rate purchases.
+2023-03-31,2023-Q2,schedule,unknown,,,unknown,no,unknown,unknown,,SN230401|DL230331T,10–25y,"10–25y range ¥200–400bn to ¥100–500bn x4, net direction unresolved. Report ~17:03 JST, day calibrated from same-file US Feb core PCE."
+2023-04-28,2023-Q2,midquarter,flat,,,unknown,yes,unknown,unknown,,DL230428,all regular,Monthly amount and frequency held for May.
+2023-05-30,2023-Q2,midquarter,flat,,,unknown,no,unknown,unknown,,DL230530,all regular,June amount held.
+2023-06-30,2023-Q3,schedule,unknown,,,unknown,no,unknown,unknown,,INDEX23,unknown,Initial schedule mpr230630c. Title only.
+2023-07-28,2023-Q3,midquarter,unknown,,,pre_close,yes,unknown,unknown,,DL230728,3–5y / 5–10y,"August ranges widened. Four purchases per bucket, no net amount inferred."
+2023-09-29,2023-Q4,schedule,unknown,,,unknown,no,unknown,unknown,,SN230930|DL230929T,unknown,"Q4 schedule announced, amounts absent. Report ~17:04 JST, day calibrated from same-file Euro area Sep CPI."
+2023-10-31,2023-Q4,midquarter,flat,,,pre_close,yes,unknown,unknown,,DL231031,all regular,November amount and frequency held. Separate YCC decision.
+2023-12-27,2024-Q1,schedule,cut,,,unknown,no,unknown,unknown,,DL231227|SN231228,over 10y / some limits,Lower ceilings on some purchases and fewer super-long offers. Monthly aggregate undetermined. Later surprise reports do not establish a prior.
+2024-01-30,2024-Q1,midquarter,unknown,,,unknown,no,unknown,unknown,,INDEX24,unknown,Revised schedule title. No proof of a size change.
+2024-02-29,2024-Q1,midquarter,unknown,,,unknown,no,unknown,unknown,,INDEX24,unknown,Revised schedule title. No proof of a size change.
+2024-03-19,2024-Q2,schedule,flat,,,pre_close,yes,new,unknown,SN240317,INDEX24|MARCH24|DL240319,all regular,"Policy maintained broad purchase amount on exit from YCC and NIRP. Pre-close policy clock, schedule PDF timestamp unknown."
+2024-04-30,2024-Q2,midquarter,flat,,,unknown,no,unknown,unknown,,INDEX24|DL240430,all regular,Q2 revision retained size and frequency.
+2024-05-13,2024-Q2,operation,cut,,,pre_close,no,unknown,unknown,SN240511,DL240513|MAY24|SN240513,5–10y,"5–10y offer to ¥425bn. Contemporaneous wire gives ¥475bn prior. Other archives give ¥475.5–476bn, so count only direction."
+2024-05-31,2024-Q2,midquarter,flat,,,unknown,no,unknown,unknown,,INDEX24|DL240531,all regular,June amount maintained.
+2024-06-14,2024-Q3,policy,unknown,,,pre_close,yes,new,unknown,SN240611,JUNE24|DL240614,all regular,"63% in Reuters poll anticipated a June taper decision. Policy intent now, timing and amount deferred to July."
+2024-06-28,2024-Q3,schedule,flat,,,unknown,no,unknown,unknown,,INDEX24|DL240628,all regular,July only mpr240628c. Size and frequency maintained.
+2024-07-31,2024-Q3,policy,cut,,5.3,pre_close,yes,preannounced,yes,JULPRE,MP24|JUNE24|DL240731|SN240730,all regular,Aug–Sep target vs July actual 5.7. Reuters expected taper. Oxford Economics expected ¥0.5tn quarterly steps vs ¥0.4tn. Concurrent rate rise.
+2024-09-30,2024-Q4,schedule,cut,5.3,4.9,unknown,no,preannounced,unknown,,SN241001|MP24,1–3y / 3–5y / 5–10y,Dated Monday in next-day dispatch. Other buckets unchanged.
+2024-12-27,2025-Q1,schedule,cut,4.9,4.5,unknown,no,preannounced,unknown,,DL241227|MP24,all regular,"Press reports ¥4.91tn to ¥4.50tn, rounded path used."
+2025-02-28,2025-Q1,midquarter,flat,,,unknown,no,unknown,unknown,,DL250228,all regular,March pace held.
+2025-03-31,2025-Q2,schedule,cut,4.5,4.1,unknown,no,preannounced,yes,CA250328,DL250331|CA250331|MP24,super-long included,Detailed amount ¥4.105tn. Press previewed super-long cut on 28 March. Direction only.
+2025-06-17,2025-Q3,schedule,cut,4.1,3.7,unknown,yes,preannounced,unknown,SN250615,BUCKET|MP24|MOF25|PLAN25|CA250617,all regular,"Q3 schedule mpr250617a. Pre-close meeting included April 2026 reset previewed by Nikkei, distinct from Q3 schedule publication."
+2025-09-30,2025-Q4,schedule,cut,3.7,3.3,unknown,no,preannounced,unknown,SN250909,BUCKET|MP24|SN251001,all regular,"mpr250930a. Conditional press mention of possible 10–25y cut, no firm prior."
+2025-10-31,2025-Q4,midquarter,unknown,,,unknown,no,unknown,unknown,,OCT25,date update only,"mpr251031b calendar update, change in size unverified."
+2025-12-26,2026-Q1,schedule,cut,3.3,2.9,unknown,no,preannounced,unknown,,BUCKET|MP24|DL251226,all regular,"mpr251226a. Wire at 16:08 China, exact release clock unverified."
+2026-01-30,2026-Q1,midquarter,unknown,,,unknown,no,unknown,unknown,,INDEX26,date update only,Schedule update only. No inference of a cut.
+2026-02-27,2026-Q1,midquarter,unknown,,,unknown,no,unknown,unknown,,INDEX26,date update only,Schedule update only. No inference of a cut.
+2026-03-31,2026-Q2,schedule,cut,2.9,2.7,unknown,no,preannounced,unknown,,INDEX26|BUCKET|PLAN25|DL260331|SN260401,all regular,"mpr260331a. ¥195bn nominal reduction, headline approximate. First located update at 16:05 China."
+2026-04-30,2026-Q2,midquarter,unknown,,,unknown,no,unknown,unknown,,INDEX26,date update only,Schedule update only. No inference of a cut.
+2026-05-29,2026-Q2,midquarter,unknown,,,unknown,no,unknown,unknown,,INDEX26,date update only,Schedule update only. No inference of a cut.
+2026-06-16,2026-Q3,schedule,cut,2.7,2.5,at_close,yes,preannounced,unknown,NIK26,CLOCK26|INDEX26|BUCKET|PLAN25|PLAN26|CNP26|GEO26,all regular,"Schedule mpr260616a at 15:00 JST. MPM earlier. June press previews cover April 2027, no Q3 size. D+1 first unambiguous post-schedule session."
+2026-07-31,2026-Q3,midquarter,unknown,,,after_close,yes,unknown,unknown,,RSS0731,date update only,Schedule update only. No inference of a cut.
+2026-08-31,2026-Q3,midquarter,unknown,,,after_close,no,unknown,unknown,,RSS0831,date update only,Schedule update only. No inference of a cut.
+2026-09-30,2026-Q4,schedule,cut,2.5,2.3,after_close,no,preannounced,unknown,SEPPRE,RSS0930|INDEX26|BUCKET|PLAN26,all regular,17:00 JST. Public research expected 2.3 but is not a press survey.
+2026-10-30,2026-Q4,midquarter,unknown,,,after_close,yes,unknown,unknown,,RSS1030,date update only,Schedule update only. No inference of a cut.
+2026-11-30,2026-Q4,midquarter,unknown,,,after_close,no,unknown,unknown,,RSS1130,date update only,Schedule update only. No inference of a cut.
+2026-12-25,2027-Q1,schedule,cut,2.3,2.1,after_close,no,preannounced,unknown,,RSS1225|JAN27|PLAN26,all regular,17:00 JST. Next Japan close beyond 26 Dec cutoff.
