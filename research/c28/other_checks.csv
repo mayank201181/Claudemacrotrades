@@ -1,0 +1,17 @@
+market,comparison,first,last,n,n_deltas,ref_next,same_day,ref_prior,median_abs_gap_bp,max_abs_gap_bp,units,use
+US2Y,Cash benchmark vs Treasury,2012-10-26,2024-05-30,2898,2897,0.018725907,0.93180216,-0.034607163,0.9,11.5,yield bp,date check
+US5Y,^FVX vs Treasury par,2000-01-03,2026-12-24,6736,6735,-0.014257245,0.97194135,0.018640116,0.8,18,yield bp,date check
+US10Y,^TNX vs Treasury par,2000-01-03,2026-12-24,6736,6735,-0.0055558821,0.97439948,0.024235906,0.9,10.9,yield bp,date check
+US30Y,^TYX vs Treasury par,2000-01-03,2026-12-24,5742,5740,-0.0047684015,0.97023995,0.021748417,0.5,13.3,yield bp,date check
+DE2Y,BBSIS archive overlap,2024-01-02,2026-04-07,573,572,-0.095026347,1,-0.095026347,0,0,yield bp,date check
+DE10Y,BBSIS archive overlap,2024-01-02,2026-04-07,573,572,-0.046619355,1,-0.046619355,0,0,yield bp,date check
+DE10Y,Cash benchmark vs BundBid,2013-06-03,2014-01-31,170,169,0.008146458,0.94692849,0.044529429,0.1,9.3,yield bp,date check
+DE10Y,Cash benchmark vs BundBid,2023-11-01,2025-07-14,430,429,0.013878677,0.99748543,0.019439726,0.1,4.5,yield bp,date check
+DE10Y,WT1010 vs BBSIS 10Y fixed-time reference,2016-01-04,2026-11-25,2767,2766,-0.0031178625,0.97764457,-0.008982523,2,10,yield bp,date check
+DE10Y,WT1010 vs later benchmark bid,2016-01-04,2026-03-10,2584,2583,-0.019949253,0.48791791,0.49169622,1.7,22.6,yield bp,"different clocks, no splice"
+JP10Y,Cash benchmark vs MoF,2023-11-01,2025-03-28,342,341,-0.0035088122,0.9864431,-0.010695295,1.3,4.6,yield bp,date check
+AU10Y,Cash benchmark vs RBA,2023-11-01,2025-03-28,355,354,-0.032081565,0.91117492,0.10207129,1,9.4,yield bp,date check
+UK10Y,Cash benchmark vs BoE,2023-11-01,2025-03-28,357,356,0.096420996,0.95523634,0.01876647,1.3332394,8.5362299,yield bp,date check
+TOPIX,JPX archive vs second TOPIX close archive,2013-07-22,2023-07-20,2444,2442,0.020282089,1,0.020282089,0,0,relative bp,date check
+CSI300,BaoStock vs Tencent daily,2010-01-04,2026-07-10,4010,4005,0.019179654,0.99989102,0.019188529,0.0065902567,81.585683,relative bp,date check
+CSI300,Yahoo six slots vs BaoStock daily,2025-05-06,2026-09-11,330,328,-0.15120444,0.99808466,-0.15798064,2.2344279,25.866851,relative bp,date check

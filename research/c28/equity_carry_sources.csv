@@ -1,0 +1,9 @@
+market,ticker,url,fetched,sha256,distributions
+SPX,SPY,https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:31.370747+00:00,3a62ef983a32a62768c19d0c062b85e328ac33a765f242a19052f4176227b779,113
+NDX,QQQ,https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:33.129679+00:00,80f8d24a8601cd4e798943082d8e2b2ad7e7131be4e5321d646c337f7a68aba3,91
+SOX,SOXX,https://query1.finance.yahoo.com/v8/finance/chart/SOXX?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:34.720669+00:00,711edad71af720bec20ba6a6c533a8b5cd8d2ef233837af956b5e6ce0f9abe5e,79
+N225,EWJ,https://query1.finance.yahoo.com/v8/finance/chart/EWJ?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:36.455591+00:00,1566e1cd8c8e11dc3172c320642f31f092b88591da574ac9535044b5e2639964,47
+KOSPI,EWY,https://query1.finance.yahoo.com/v8/finance/chart/EWY?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:38.085044+00:00,d34fd9af4b3f83058d115990bce0ca890947fbf6d18947aa57790ee3c8a9ec36,30
+TAIEX,EWT,https://query1.finance.yahoo.com/v8/finance/chart/EWT?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:39.611475+00:00,3ab11db257ee06565f3d7533df03295d3cf5693c2afd28b09cba0d29346b9b4f,25
+HSI,EWH,https://query1.finance.yahoo.com/v8/finance/chart/EWH?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:41.285786+00:00,38dedc29068dd197caac6f02fa05c0cd4309543e2462ca73d91b2ae3ad340d8a,53
+HSCEI,FXI,https://query1.finance.yahoo.com/v8/finance/chart/FXI?period1=915148800&period2=1798156800&interval=1d&events=div%2Csplits,2026-12-26T16:27:42.957256+00:00,4ce122cc47a2172970c49b33f9932e1e7d066cca8ac8adedc451b3b104977992,41
