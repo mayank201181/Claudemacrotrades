@@ -1,0 +1,9 @@
+test,quantity,dates,maximum_absolute_error,donor_sets_differ
+close,first_z,628,4.995464042e-10,0
+close,after_z,628,4.747658267e-09,0
+close,outcome,628,0,0
+close,matched,628,3.333333609e-11,0
+touch,first_z,604,4.974978207e-10,0
+touch,after_z,604,4.747658267e-09,0
+touch,outcome,604,0,0
+touch,matched,604,3.333333609e-11,0

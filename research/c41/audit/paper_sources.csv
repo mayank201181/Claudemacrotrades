@@ -1,0 +1,15 @@
+id,url,retrieved_utc,sha256
+yields,https://www.bis.org/publications/working-paper-527-expectations-and-risk-premia-8-30am-macroeconomic-announcements-and-yield-curve,2026-12-26T23:06:50.871078+00:00,346a956bb0f5244fdd5b835abe88caeb40bbbafa236fac0748d64dce3d0d3914
+cpi,https://www.federalreserve.gov/econres/feds/how-markets-process-macro-news-the-importance-of-investor-attention.htm,2026-12-26T23:06:49.942837+00:00,fbc25897b8e01f28a90e19d613f6ec286b84b72134b0addf1d09f7048a1a0382
+cost,https://www.bis.org/publications/working-paper-1094-foreign-exchange-market,2026-12-26T23:06:50.728750+00:00,ea31d2f7c214b54c1d501bd2724f8c1feed30887dd97a9e38fd70236eed2b5fd
+treasury,https://www.federalreserve.gov/econres/notes/feds-notes/what-do-quoted-spreads-tell-us-about-machine-trading-market-stress-march-2020-20200925.html,2026-12-26T23:06:49.927810+00:00,b531ee06c6ad1f6f265cf198902e24e99787b3e6351ce5b3c3a282ee996a7b35
+bis93,https://www.bis.org/publications/working-paper-93-trading-volumes-volatility-and-spreads-foreign-exchange-markets-evidence-emerging-market-countries,2026-12-26T23:06:50.822767+00:00,5c0f0765f336866e4a1139b6490d625eeca9db69063ff4ce96efc703967f83cd
+pst,https://raw.githubusercontent.com/pst-group/pysystemtrade/bbf5cf823e16be1cca27493a94099eb8cf33f6e7/data/futures/csvconfig/spreadcosts.csv,2026-12-26T23:06:50.018333+00:00,a3458c27842b0ff1057c565e7d067f1db7ced9ee9084643185abadd383d87175
+fxfed,https://www.federalreserve.gov/pubs/ifdp/2007/903/ifdp903.htm,2026-12-26T23:06:50.292513+00:00,ae0fe120def576c933042384c30d2504522c5f330957b828f36c3ed7f39467a8
+w8959,https://www.nber.org/papers/w8959,2026-12-26T23:06:50.319484+00:00,f52d12395b155ef1b710acf87a090f3ac12a8076a91bd29cc04706f3d0779acd
+w11312,https://www.nber.org/papers/w11312,2026-12-26T23:06:50.359466+00:00,c812010bbd1374807d192d32b7df403c4068657e7a13024166253891317c0ea0
+w18725,https://www.nber.org/papers/w18725,2026-12-26T23:06:51.027179+00:00,c69cb12e764ee94661bf55a8640dd149d036af1a2ef482b38266d69ae21fd504
+touch,https://arxiv.org/abs/0904.1157,2026-12-26T23:06:50.671548+00:00,db71801c71ff9c218d86a2ee23931f85f2b183de5d201bebc92c8a585e296872
+time,https://arxiv.org/abs/2501.16772,2026-12-26T23:06:50.680978+00:00,cb7884f4c711094a319c4040b7197edfd2b1e2112c242b4ad9ea09cd976ddcb0
+lean,https://raw.githubusercontent.com/bashtage/arch/v7.2.0/arch/bootstrap/multiple_comparison.py,2026-12-26T23:06:51.025688+00:00,e1b60ebbe677841b444565f355d6811597fafa576164a310f9086fce107016a1
+fxstudy,https://raw.githubusercontent.com/rellis3/MacroFXModel/f8e52b0cdd8dbc1ed0575231540cf1a4f266f1c1/analysis/output/intraday_extreme_paths/STAGE3.md,2026-12-26T23:06:51.096024+00:00,fe2f5a26a04a0ba833d740329931fbb516a5baea2ba5faeed5a4babb324b25c4
