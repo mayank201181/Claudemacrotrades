@@ -171,7 +171,7 @@
 | [158](158.md) | Search coverage | open | Comparison closed 30 Dec, digests run on. Watch the credits. |
 | [159](159.md) | Vol percentile maps (C60) | live | Gamma 1M on Analytics > Maps since 30 Dec. 5-day median vols first, latest day one tap away. Other maps off, reasons inside. |
 | [160](160.md) | Trade ideas tab | live | Fable 5.2 max and Neon, two rounds a day from 31 Dec. |
-| [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube show Opus 5.6, Codex, Grok, Gemini and open on Opus. |
+| [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube show Opus 5.6, Codex, Grok, Neon and open on Opus. |
 
 ## Sections
 
