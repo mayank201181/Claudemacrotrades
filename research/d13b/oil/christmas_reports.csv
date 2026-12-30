@@ -1,0 +1,19 @@
+time_utc,time_kind,incident,attribution,source_id,description,verification,receipt
+2026-12-24T09:56:38Z,record created,Shinas,UKMTO,267-26 update 001,Initial tanker account corrected to adjacent tug,Pre-close context,alerts.json
+2026-12-24T17:37:29Z,record created,Khasab,UKMTO,269-26,Master reports outbound security incident 19NM northeast of Khasab,Pre-close location consistent with FEI JING listing but identity not supplied,alerts.json
+2026-12-24T18:33:18Z,headline publication,Hormuz,Anadolu via feed,20261224-183318,Iran reports tanker fire after mine strike,Near holiday close and no independent identification,xmas_md
+2026-12-24T19:12:28Z,archive first seen,Gulf of Oman,IMO mirror,INC-20261224-001,AL TARF damage on 24 Dec,Listed confirmed with unknown incident hour,maritime
+2026-12-24T21:58:02Z,headline publication,Hormuz,Anadolu via feed,20261224-215802,Iran reports two more tanker fires,No independent identification,xmas_md
+2026-12-25,date only,Ras Isa,AFP via The New Arab and Al Jazeera,12-25,Vessel unloading fuel hit by air strike,Tanker classification and independent confirmation unavailable,xmas_aj
+2026-12-25T09:25:04Z,headline publication,Hormuz,Tasnim via feed,20261225-092504,Two tankers reportedly hit mines,May overlap with other Iranian statements,xmas_md
+2026-12-25T12:32:31Z,headline publication,Hormuz,Republic World via feed,20261225-123231,IRGC reports tanker fires following mine strikes,No independent identification,xmas_md
+2026-12-25T15:02:24Z,record created,Al Jubail,UKMTO,270-26,14:58 entry for third-party report of tanker projectile strike and fire 66NM northeast,Fire out and crew safe per report but no independent corroboration,alerts.json
+2026-12-26T03:10Z,indexed,Ras Isa,Al Jazeera live blog,iran news al jazeera,Air strike on fuel vessel,Follow-up indexed time only,aj_12-26.jsonl.gz
+2026-12-26T04:56:32Z,headline publication,Hormuz,Mehr,250295,Reports two western Hormuz tanker explosions,No independent identification,xmas_md
+2026-12-26T05:52:13Z,headline publication,Hormuz,Mehr,250352,Reports four tanker explosions,No independent identification,xmas_md
+2026-12-26T10:19:54Z,headline publication,Hormuz,IRNA,86359430,Iranian navy reports third tanker fire,No independent identification,xmas_md
+2026-12-26T10:23:47Z,headline publication,Hormuz,Mehr,250361,Reports third tanker fire following mine impact,Related reports not additive,xmas_md
+2026-12-26T11:58:42Z,headline publication,Hormuz,IRNA,86359588,IRGC reports two more tanker fires,No independent identification,xmas_md
+2026-12-26T16:54:59Z,video publication,Hormuz,Al Jazeera English,WRW_0XgNiVk,Reports Iranian navy claim of tanker mine strike and mentions five fires in two days,Same underlying Iranian claim not independent corroboration,aj_12.jsonl.gz
+2026-12-26T18:28:31Z,headline publication,Hormuz,Tehran Times via feed,20261226-182831,Reports further Iranian accounts of tanker fires,No independent identification,xmas_sh
+2026-12-26T19:41:16Z,archive first seen,Khasab,IMO mirror,INC-20261224-002,FEI JING damage on 24 Dec at 19NM northeast of Khasab,Listed confirmed for earlier date only,maritime

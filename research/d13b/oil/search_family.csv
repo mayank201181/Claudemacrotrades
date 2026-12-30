@@ -1,0 +1,428 @@
+asset,label,era,horizon,split,metric,n,base_n
+Brent,nonzero,all,mon,all,rise,53,904
+Brent,nonzero,all,mon,all,half,53,904
+Brent,nonzero,all,mon,week high,rise,28,904
+Brent,nonzero,all,mon,week high,half,28,904
+Brent,nonzero,all,mon,week low,rise,25,904
+Brent,nonzero,all,mon,week low,half,25,904
+Brent,nonzero,all,mon,month high,rise,25,904
+Brent,nonzero,all,mon,month high,half,25,904
+Brent,nonzero,all,mon,month low,rise,25,904
+Brent,nonzero,all,mon,month low,half,25,904
+Brent,nonzero,all,mon,ma50 high,rise,22,904
+Brent,nonzero,all,mon,ma50 high,half,22,904
+Brent,nonzero,all,mon,ma50 low,rise,24,904
+Brent,nonzero,all,mon,ma50 low,half,24,904
+Brent,nonzero,all,mon,ma200 high,rise,27,904
+Brent,nonzero,all,mon,ma200 high,half,27,904
+Brent,nonzero,all,mon,ma200 low,rise,16,904
+Brent,nonzero,all,mon,ma200 low,half,16,904
+Brent,nonzero,all,mon,y2w high,rise,15,904
+Brent,nonzero,all,mon,y2w high,half,15,904
+Brent,nonzero,all,mon,y2w low,rise,38,904
+Brent,nonzero,all,mon,y2w low,half,38,904
+Brent,nonzero,all,mon,y2m high,rise,25,904
+Brent,nonzero,all,mon,y2m high,half,25,904
+Brent,nonzero,all,mon,y2m low,rise,27,904
+Brent,nonzero,all,mon,y2m low,half,27,904
+Brent,nonzero,all,mon,rv high,rise,17,904
+Brent,nonzero,all,mon,rv high,half,17,904
+Brent,nonzero,all,mon,rv low,rise,21,904
+Brent,nonzero,all,mon,rv low,half,21,904
+Brent,nonzero,all,mon,ovx high,rise,22,904
+Brent,nonzero,all,mon,ovx high,half,22,904
+Brent,nonzero,all,mon,ovx low,rise,28,904
+Brent,nonzero,all,mon,ovx low,half,28,904
+Brent,nonzero,all,mon,ovx_prior high,rise,27,904
+Brent,nonzero,all,mon,ovx_prior high,half,27,904
+Brent,nonzero,all,mon,ovx_prior low,rise,23,904
+Brent,nonzero,all,mon,ovx_prior low,half,23,904
+Brent,nonzero,all,mon,confirmed yes,rise,6,904
+Brent,nonzero,all,mon,confirmed yes,half,6,904
+Brent,nonzero,all,mon,confirmed no,rise,30,904
+Brent,nonzero,all,mon,confirmed no,half,30,904
+Brent,nonzero,all,mon,confirmed unknown,rise,17,904
+Brent,nonzero,all,mon,confirmed unknown,half,17,904
+Brent,nonzero,all,mon,cut yes,rise,11,904
+Brent,nonzero,all,mon,cut yes,half,11,904
+Brent,nonzero,all,mon,cut no,rise,8,904
+Brent,nonzero,all,mon,cut no,half,8,904
+Brent,nonzero,all,mon,cut unknown,rise,34,904
+Brent,nonzero,all,mon,cut unknown,half,34,904
+Brent,nonzero,all,mon,late Dec,rise,1,904
+Brent,nonzero,all,mon,late Dec,half,1,904
+Brent,nonzero,all,mon,other,rise,52,904
+Brent,nonzero,all,mon,other,half,52,904
+Brent,nonzero,all,mon,positive hour,rise,6,904
+Brent,nonzero,all,mon,positive hour,half,6,904
+Brent,nonzero,all,mon,negative hour,rise,3,904
+Brent,nonzero,all,mon,negative hour,half,3,904
+Brent,nonzero,all,tue,all,rise,51,866
+Brent,nonzero,all,tue,all,half,51,866
+Brent,nonzero,all,tue,week high,rise,26,866
+Brent,nonzero,all,tue,week high,half,26,866
+Brent,nonzero,all,tue,week low,rise,25,866
+Brent,nonzero,all,tue,week low,half,25,866
+Brent,nonzero,all,tue,month high,rise,24,866
+Brent,nonzero,all,tue,month high,half,24,866
+Brent,nonzero,all,tue,month low,rise,24,866
+Brent,nonzero,all,tue,month low,half,24,866
+Brent,nonzero,all,tue,ma50 high,rise,21,866
+Brent,nonzero,all,tue,ma50 high,half,21,866
+Brent,nonzero,all,tue,ma50 low,rise,23,866
+Brent,nonzero,all,tue,ma50 low,half,23,866
+Brent,nonzero,all,tue,ma200 high,rise,25,866
+Brent,nonzero,all,tue,ma200 high,half,25,866
+Brent,nonzero,all,tue,ma200 low,rise,16,866
+Brent,nonzero,all,tue,ma200 low,half,16,866
+Brent,nonzero,all,tue,y2w high,rise,15,866
+Brent,nonzero,all,tue,y2w high,half,15,866
+Brent,nonzero,all,tue,y2w low,rise,36,866
+Brent,nonzero,all,tue,y2w low,half,36,866
+Brent,nonzero,all,tue,y2m high,rise,25,866
+Brent,nonzero,all,tue,y2m high,half,25,866
+Brent,nonzero,all,tue,y2m low,rise,25,866
+Brent,nonzero,all,tue,y2m low,half,25,866
+Brent,nonzero,all,tue,rv high,rise,15,866
+Brent,nonzero,all,tue,rv high,half,15,866
+Brent,nonzero,all,tue,rv low,rise,21,866
+Brent,nonzero,all,tue,rv low,half,21,866
+Brent,nonzero,all,tue,ovx high,rise,21,866
+Brent,nonzero,all,tue,ovx high,half,21,866
+Brent,nonzero,all,tue,ovx low,rise,27,866
+Brent,nonzero,all,tue,ovx low,half,27,866
+Brent,nonzero,all,tue,ovx_prior high,rise,26,866
+Brent,nonzero,all,tue,ovx_prior high,half,26,866
+Brent,nonzero,all,tue,ovx_prior low,rise,22,866
+Brent,nonzero,all,tue,ovx_prior low,half,22,866
+Brent,nonzero,all,tue,confirmed yes,rise,5,866
+Brent,nonzero,all,tue,confirmed yes,half,5,866
+Brent,nonzero,all,tue,confirmed no,rise,29,866
+Brent,nonzero,all,tue,confirmed no,half,29,866
+Brent,nonzero,all,tue,confirmed unknown,rise,17,866
+Brent,nonzero,all,tue,confirmed unknown,half,17,866
+Brent,nonzero,all,tue,cut yes,rise,11,866
+Brent,nonzero,all,tue,cut yes,half,11,866
+Brent,nonzero,all,tue,cut no,rise,8,866
+Brent,nonzero,all,tue,cut no,half,8,866
+Brent,nonzero,all,tue,cut unknown,rise,32,866
+Brent,nonzero,all,tue,cut unknown,half,32,866
+Brent,nonzero,all,tue,late Dec,rise,1,866
+Brent,nonzero,all,tue,late Dec,half,1,866
+Brent,nonzero,all,tue,other,rise,50,866
+Brent,nonzero,all,tue,other,half,50,866
+Brent,nonzero,all,tue,positive hour,rise,6,866
+Brent,nonzero,all,tue,positive hour,half,6,866
+Brent,nonzero,all,tue,negative hour,rise,4,866
+Brent,nonzero,all,tue,negative hour,half,4,866
+Brent,nonzero,all,wed,all,rise,49,825
+Brent,nonzero,all,wed,week high,rise,25,825
+Brent,nonzero,all,wed,week low,rise,24,825
+Brent,nonzero,all,wed,month high,rise,24,825
+Brent,nonzero,all,wed,month low,rise,22,825
+Brent,nonzero,all,wed,ma50 high,rise,21,825
+Brent,nonzero,all,wed,ma50 low,rise,21,825
+Brent,nonzero,all,wed,ma200 high,rise,25,825
+Brent,nonzero,all,wed,ma200 low,rise,14,825
+Brent,nonzero,all,wed,y2w high,rise,15,825
+Brent,nonzero,all,wed,y2w low,rise,34,825
+Brent,nonzero,all,wed,y2m high,rise,24,825
+Brent,nonzero,all,wed,y2m low,rise,24,825
+Brent,nonzero,all,wed,rv high,rise,14,825
+Brent,nonzero,all,wed,rv low,rise,21,825
+Brent,nonzero,all,wed,ovx high,rise,20,825
+Brent,nonzero,all,wed,ovx low,rise,26,825
+Brent,nonzero,all,wed,ovx_prior high,rise,25,825
+Brent,nonzero,all,wed,ovx_prior low,rise,21,825
+Brent,nonzero,all,wed,confirmed yes,rise,4,825
+Brent,nonzero,all,wed,confirmed no,rise,28,825
+Brent,nonzero,all,wed,confirmed unknown,rise,17,825
+Brent,nonzero,all,wed,cut yes,rise,11,825
+Brent,nonzero,all,wed,cut no,rise,8,825
+Brent,nonzero,all,wed,cut unknown,rise,30,825
+Brent,nonzero,all,wed,late Dec,rise,1,825
+Brent,nonzero,all,wed,other,rise,48,825
+Brent,nonzero,all,wed,positive hour,rise,6,825
+Brent,nonzero,all,wed,negative hour,rise,3,825
+Brent,nonzero,pre,mon,all,rise,43,877
+Brent,nonzero,pre,mon,all,half,43,877
+Brent,nonzero,pre,tue,all,rise,41,839
+Brent,nonzero,pre,tue,all,half,41,839
+Brent,nonzero,pre,wed,all,rise,40,800
+Brent,nonzero,2026,mon,all,rise,10,27
+Brent,nonzero,2026,mon,all,half,10,27
+Brent,nonzero,2026,tue,all,rise,10,27
+Brent,nonzero,2026,tue,all,half,10,27
+Brent,nonzero,2026,wed,all,rise,9,25
+Brent,up,all,mon,all,rise,29,457
+Brent,up,all,mon,all,half,29,457
+Brent,up,all,tue,all,rise,28,442
+Brent,up,all,tue,all,half,28,442
+Brent,up,all,wed,all,rise,26,421
+Brent,up,pre,mon,all,rise,20,435
+Brent,up,pre,mon,all,half,20,435
+Brent,up,pre,tue,all,rise,19,420
+Brent,up,pre,tue,all,half,19,420
+Brent,up,pre,wed,all,rise,18,401
+Brent,up,2026,mon,all,rise,9,22
+Brent,up,2026,mon,all,half,9,22
+Brent,up,2026,tue,all,rise,9,22
+Brent,up,2026,tue,all,half,9,22
+Brent,up,2026,wed,all,rise,8,20
+Brent,down,all,mon,all,rise,29,452
+Brent,down,all,mon,all,half,29,452
+Brent,down,all,tue,all,rise,28,429
+Brent,down,all,tue,all,half,28,429
+Brent,down,all,wed,all,rise,28,409
+Brent,down,pre,mon,all,rise,23,442
+Brent,down,pre,mon,all,half,23,442
+Brent,down,pre,tue,all,rise,22,419
+Brent,down,pre,tue,all,half,22,419
+Brent,down,pre,wed,all,rise,22,399
+Brent,down,2026,mon,all,rise,6,10
+Brent,down,2026,mon,all,half,6,10
+Brent,down,2026,tue,all,rise,6,10
+Brent,down,2026,tue,all,half,6,10
+Brent,down,2026,wed,all,rise,6,10
+Brent,abs05,all,mon,all,rise,24,300
+Brent,abs05,all,mon,all,half,24,300
+Brent,abs05,all,tue,all,rise,22,284
+Brent,abs05,all,tue,all,half,22,284
+Brent,abs05,all,wed,all,rise,21,267
+Brent,abs05,pre,mon,all,rise,14,277
+Brent,abs05,pre,mon,all,half,14,277
+Brent,abs05,pre,tue,all,rise,13,262
+Brent,abs05,pre,tue,all,half,13,262
+Brent,abs05,pre,wed,all,rise,13,247
+Brent,abs05,2026,mon,all,rise,10,23
+Brent,abs05,2026,mon,all,half,10,23
+Brent,abs05,2026,tue,all,rise,9,22
+Brent,abs05,2026,tue,all,half,9,22
+Brent,abs05,2026,wed,all,rise,8,20
+Brent,up1,all,mon,all,rise,9,57
+Brent,up1,all,mon,all,half,9,57
+Brent,up1,all,tue,all,rise,9,54
+Brent,up1,all,tue,all,half,9,54
+Brent,up1,all,wed,all,rise,8,50
+Brent,up1,pre,mon,all,rise,4,44
+Brent,up1,pre,mon,all,half,4,44
+Brent,up1,pre,tue,all,rise,4,41
+Brent,up1,pre,tue,all,half,4,41
+Brent,up1,pre,wed,all,rise,4,39
+Brent,up1,2026,mon,all,rise,5,13
+Brent,up1,2026,mon,all,half,5,13
+Brent,up1,2026,tue,all,rise,5,13
+Brent,up1,2026,tue,all,half,5,13
+Brent,up1,2026,wed,all,rise,4,11
+WTI,nonzero,all,mon,all,rise,50,907
+WTI,nonzero,all,mon,all,half,50,907
+WTI,nonzero,all,mon,week high,rise,22,907
+WTI,nonzero,all,mon,week high,half,22,907
+WTI,nonzero,all,mon,week low,rise,28,907
+WTI,nonzero,all,mon,week low,half,28,907
+WTI,nonzero,all,mon,month high,rise,22,907
+WTI,nonzero,all,mon,month high,half,22,907
+WTI,nonzero,all,mon,month low,rise,27,907
+WTI,nonzero,all,mon,month low,half,27,907
+WTI,nonzero,all,mon,ma50 high,rise,26,907
+WTI,nonzero,all,mon,ma50 high,half,26,907
+WTI,nonzero,all,mon,ma50 low,rise,22,907
+WTI,nonzero,all,mon,ma50 low,half,22,907
+WTI,nonzero,all,mon,ma200 high,rise,23,907
+WTI,nonzero,all,mon,ma200 high,half,23,907
+WTI,nonzero,all,mon,ma200 low,rise,16,907
+WTI,nonzero,all,mon,ma200 low,half,16,907
+WTI,nonzero,all,mon,y2w high,rise,13,907
+WTI,nonzero,all,mon,y2w high,half,13,907
+WTI,nonzero,all,mon,y2w low,rise,37,907
+WTI,nonzero,all,mon,y2w low,half,37,907
+WTI,nonzero,all,mon,y2m high,rise,24,907
+WTI,nonzero,all,mon,y2m high,half,24,907
+WTI,nonzero,all,mon,y2m low,rise,25,907
+WTI,nonzero,all,mon,y2m low,half,25,907
+WTI,nonzero,all,mon,rv high,rise,12,907
+WTI,nonzero,all,mon,rv high,half,12,907
+WTI,nonzero,all,mon,rv low,rise,18,907
+WTI,nonzero,all,mon,rv low,half,18,907
+WTI,nonzero,all,mon,ovx high,rise,20,907
+WTI,nonzero,all,mon,ovx high,half,20,907
+WTI,nonzero,all,mon,ovx low,rise,28,907
+WTI,nonzero,all,mon,ovx low,half,28,907
+WTI,nonzero,all,mon,ovx_prior high,rise,23,907
+WTI,nonzero,all,mon,ovx_prior high,half,23,907
+WTI,nonzero,all,mon,ovx_prior low,rise,25,907
+WTI,nonzero,all,mon,ovx_prior low,half,25,907
+WTI,nonzero,all,mon,confirmed yes,rise,6,907
+WTI,nonzero,all,mon,confirmed yes,half,6,907
+WTI,nonzero,all,mon,confirmed no,rise,31,907
+WTI,nonzero,all,mon,confirmed no,half,31,907
+WTI,nonzero,all,mon,confirmed unknown,rise,13,907
+WTI,nonzero,all,mon,confirmed unknown,half,13,907
+WTI,nonzero,all,mon,cut yes,rise,10,907
+WTI,nonzero,all,mon,cut yes,half,10,907
+WTI,nonzero,all,mon,cut no,rise,6,907
+WTI,nonzero,all,mon,cut no,half,6,907
+WTI,nonzero,all,mon,cut unknown,rise,34,907
+WTI,nonzero,all,mon,cut unknown,half,34,907
+WTI,nonzero,all,mon,late Dec,rise,1,907
+WTI,nonzero,all,mon,late Dec,half,1,907
+WTI,nonzero,all,mon,other,rise,49,907
+WTI,nonzero,all,mon,other,half,49,907
+WTI,nonzero,all,mon,positive hour,rise,8,907
+WTI,nonzero,all,mon,positive hour,half,8,907
+WTI,nonzero,all,mon,negative hour,rise,3,907
+WTI,nonzero,all,mon,negative hour,half,3,907
+WTI,nonzero,all,tue,all,rise,48,854
+WTI,nonzero,all,tue,all,half,48,854
+WTI,nonzero,all,tue,week high,rise,21,854
+WTI,nonzero,all,tue,week high,half,21,854
+WTI,nonzero,all,tue,week low,rise,27,854
+WTI,nonzero,all,tue,week low,half,27,854
+WTI,nonzero,all,tue,month high,rise,21,854
+WTI,nonzero,all,tue,month high,half,21,854
+WTI,nonzero,all,tue,month low,rise,26,854
+WTI,nonzero,all,tue,month low,half,26,854
+WTI,nonzero,all,tue,ma50 high,rise,25,854
+WTI,nonzero,all,tue,ma50 high,half,25,854
+WTI,nonzero,all,tue,ma50 low,rise,21,854
+WTI,nonzero,all,tue,ma50 low,half,21,854
+WTI,nonzero,all,tue,ma200 high,rise,21,854
+WTI,nonzero,all,tue,ma200 high,half,21,854
+WTI,nonzero,all,tue,ma200 low,rise,16,854
+WTI,nonzero,all,tue,ma200 low,half,16,854
+WTI,nonzero,all,tue,y2w high,rise,13,854
+WTI,nonzero,all,tue,y2w high,half,13,854
+WTI,nonzero,all,tue,y2w low,rise,35,854
+WTI,nonzero,all,tue,y2w low,half,35,854
+WTI,nonzero,all,tue,y2m high,rise,23,854
+WTI,nonzero,all,tue,y2m high,half,23,854
+WTI,nonzero,all,tue,y2m low,rise,24,854
+WTI,nonzero,all,tue,y2m low,half,24,854
+WTI,nonzero,all,tue,rv high,rise,12,854
+WTI,nonzero,all,tue,rv high,half,12,854
+WTI,nonzero,all,tue,rv low,rise,16,854
+WTI,nonzero,all,tue,rv low,half,16,854
+WTI,nonzero,all,tue,ovx high,rise,20,854
+WTI,nonzero,all,tue,ovx high,half,20,854
+WTI,nonzero,all,tue,ovx low,rise,26,854
+WTI,nonzero,all,tue,ovx low,half,26,854
+WTI,nonzero,all,tue,ovx_prior high,rise,23,854
+WTI,nonzero,all,tue,ovx_prior high,half,23,854
+WTI,nonzero,all,tue,ovx_prior low,rise,23,854
+WTI,nonzero,all,tue,ovx_prior low,half,23,854
+WTI,nonzero,all,tue,confirmed yes,rise,6,854
+WTI,nonzero,all,tue,confirmed yes,half,6,854
+WTI,nonzero,all,tue,confirmed no,rise,29,854
+WTI,nonzero,all,tue,confirmed no,half,29,854
+WTI,nonzero,all,tue,confirmed unknown,rise,13,854
+WTI,nonzero,all,tue,confirmed unknown,half,13,854
+WTI,nonzero,all,tue,cut yes,rise,10,854
+WTI,nonzero,all,tue,cut yes,half,10,854
+WTI,nonzero,all,tue,cut no,rise,6,854
+WTI,nonzero,all,tue,cut no,half,6,854
+WTI,nonzero,all,tue,cut unknown,rise,32,854
+WTI,nonzero,all,tue,cut unknown,half,32,854
+WTI,nonzero,all,tue,other,rise,48,854
+WTI,nonzero,all,tue,other,half,48,854
+WTI,nonzero,all,tue,positive hour,rise,8,854
+WTI,nonzero,all,tue,positive hour,half,8,854
+WTI,nonzero,all,tue,negative hour,rise,3,854
+WTI,nonzero,all,tue,negative hour,half,3,854
+WTI,nonzero,all,wed,all,rise,44,770
+WTI,nonzero,all,wed,week high,rise,22,770
+WTI,nonzero,all,wed,week low,rise,22,770
+WTI,nonzero,all,wed,month high,rise,20,770
+WTI,nonzero,all,wed,month low,rise,23,770
+WTI,nonzero,all,wed,ma50 high,rise,24,770
+WTI,nonzero,all,wed,ma50 low,rise,18,770
+WTI,nonzero,all,wed,ma200 high,rise,21,770
+WTI,nonzero,all,wed,ma200 low,rise,13,770
+WTI,nonzero,all,wed,y2w high,rise,13,770
+WTI,nonzero,all,wed,y2w low,rise,31,770
+WTI,nonzero,all,wed,y2m high,rise,21,770
+WTI,nonzero,all,wed,y2m low,rise,22,770
+WTI,nonzero,all,wed,rv high,rise,11,770
+WTI,nonzero,all,wed,rv low,rise,15,770
+WTI,nonzero,all,wed,ovx high,rise,18,770
+WTI,nonzero,all,wed,ovx low,rise,24,770
+WTI,nonzero,all,wed,ovx_prior high,rise,20,770
+WTI,nonzero,all,wed,ovx_prior low,rise,22,770
+WTI,nonzero,all,wed,confirmed yes,rise,5,770
+WTI,nonzero,all,wed,confirmed no,rise,26,770
+WTI,nonzero,all,wed,confirmed unknown,rise,13,770
+WTI,nonzero,all,wed,cut yes,rise,10,770
+WTI,nonzero,all,wed,cut no,rise,5,770
+WTI,nonzero,all,wed,cut unknown,rise,29,770
+WTI,nonzero,all,wed,other,rise,44,770
+WTI,nonzero,all,wed,positive hour,rise,7,770
+WTI,nonzero,all,wed,negative hour,rise,4,770
+WTI,nonzero,pre,mon,all,rise,38,878
+WTI,nonzero,pre,mon,all,half,38,878
+WTI,nonzero,pre,tue,all,rise,36,825
+WTI,nonzero,pre,tue,all,half,36,825
+WTI,nonzero,pre,wed,all,rise,32,743
+WTI,nonzero,2026,mon,all,rise,12,29
+WTI,nonzero,2026,mon,all,half,12,29
+WTI,nonzero,2026,tue,all,rise,12,29
+WTI,nonzero,2026,tue,all,half,12,29
+WTI,nonzero,2026,wed,all,rise,12,27
+WTI,up,all,mon,all,rise,34,471
+WTI,up,all,mon,all,half,34,471
+WTI,up,all,tue,all,rise,32,440
+WTI,up,all,tue,all,half,32,440
+WTI,up,all,wed,all,rise,27,394
+WTI,up,pre,mon,all,rise,21,446
+WTI,up,pre,mon,all,half,21,446
+WTI,up,pre,tue,all,rise,20,416
+WTI,up,pre,tue,all,half,20,416
+WTI,up,pre,wed,all,rise,17,374
+WTI,up,2026,mon,all,rise,13,25
+WTI,up,2026,mon,all,half,13,25
+WTI,up,2026,tue,all,rise,12,24
+WTI,up,2026,tue,all,half,12,24
+WTI,up,2026,wed,all,rise,10,20
+WTI,down,all,mon,all,rise,23,443
+WTI,down,all,mon,all,half,23,443
+WTI,down,all,tue,all,rise,22,420
+WTI,down,all,tue,all,half,22,420
+WTI,down,all,wed,all,rise,21,380
+WTI,down,pre,mon,all,rise,17,432
+WTI,down,pre,mon,all,half,17,432
+WTI,down,pre,tue,all,rise,16,409
+WTI,down,pre,tue,all,half,16,409
+WTI,down,pre,wed,all,rise,15,369
+WTI,down,2026,mon,all,rise,6,11
+WTI,down,2026,mon,all,half,6,11
+WTI,down,2026,tue,all,rise,6,11
+WTI,down,2026,tue,all,half,6,11
+WTI,down,2026,wed,all,rise,6,11
+WTI,abs05,all,mon,all,rise,22,248
+WTI,abs05,all,mon,all,half,22,248
+WTI,abs05,all,tue,all,rise,22,234
+WTI,abs05,all,tue,all,half,22,234
+WTI,abs05,all,wed,all,rise,21,223
+WTI,abs05,pre,mon,all,rise,10,222
+WTI,abs05,pre,mon,all,half,10,222
+WTI,abs05,pre,tue,all,rise,10,208
+WTI,abs05,pre,tue,all,half,10,208
+WTI,abs05,pre,wed,all,rise,10,200
+WTI,abs05,2026,mon,all,rise,12,26
+WTI,abs05,2026,mon,all,half,12,26
+WTI,abs05,2026,tue,all,rise,12,26
+WTI,abs05,2026,tue,all,half,12,26
+WTI,abs05,2026,wed,all,rise,11,23
+WTI,up1,all,mon,all,rise,12,57
+WTI,up1,all,mon,all,half,12,57
+WTI,up1,all,tue,all,rise,12,54
+WTI,up1,all,tue,all,half,12,54
+WTI,up1,all,wed,all,rise,11,50
+WTI,up1,pre,mon,all,rise,5,42
+WTI,up1,pre,mon,all,half,5,42
+WTI,up1,pre,tue,all,rise,5,39
+WTI,up1,pre,tue,all,half,5,39
+WTI,up1,pre,wed,all,rise,5,36
+WTI,up1,2026,mon,all,rise,7,15
+WTI,up1,2026,mon,all,half,7,15
+WTI,up1,2026,tue,all,rise,7,15
+WTI,up1,2026,tue,all,half,7,15
+WTI,up1,2026,wed,all,rise,6,14

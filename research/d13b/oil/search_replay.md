@@ -1,0 +1,8 @@
+# All-asset check of the original oil search
+
+This is a supplementary replay of the scan that selected the Brent finding. The grading calculation in [the frozen design](design.md) remains fixed.
+
+- Reconstruct 1,912 daily and hourly split rows plus 513 screen-quote rows from the D13 code at 5205a4d. Check the number of observations and positives in the report and reference samples for **every** row. Stop on disagreement. This uses the pre-existing event states and rebuilds outcome histories with the same clocks.
+- For each recorded combination, keep the D13 denominator, including explicit gap-conditioned and period-specific universes. Group consecutive qualifying 2026 weekends, retaining the earliest in a run. Drop later reports from the reference population too. Skip constant outcomes and empty or census splits in the maximum.
+- Use 20,000 permutations with seed 20261227017. In each draw order all Mondays by a common set of random keys. Within each date universe permute the original selection labels onto eligible weekends in the induced order. The selected sample size and overlap of masks in a common universe stay fixed. Different universes share keys, which need not reproduce every dependence in the original event process.
+- Use both directional hypergeometric tails for each cell. Count how often the minimum tail anywhere is at or below the grouped Brent rule’s exact one-sided tail, including the observed sample once in the numerator and denominator. The full-topic bound and joint FDR in the main decision remain the precommitted ones. The adjustment does not cover discretionary selection from the ten original topics.

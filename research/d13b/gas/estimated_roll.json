@@ -1,0 +1,22 @@
+{
+  "assumptions": "https://raw.githubusercontent.com/olivercdavies-su/energy-tail-risk/80ac13f771e4d8c8fdcbb1e4d7cb85454d9ade7d/etr/expiry.py",
+  "supplementary_only": true,
+  "grouped_D1": {
+    "NGLNMc1": {
+      "n": 9,
+      "complete": 9,
+      "falls": 6,
+      "fixed_falls": 7,
+      "positive_roll": 1,
+      "negative_roll": 0
+    },
+    "TFMBMc1": {
+      "n": 6,
+      "complete": 6,
+      "falls": 4,
+      "fixed_falls": 4,
+      "positive_roll": 1,
+      "negative_roll": 0
+    }
+  }
+}

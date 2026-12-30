@@ -1,0 +1,74 @@
+{
+  "annual": {
+    "exact_raw_p": 0.10225478136103071,
+    "mc_standard_error": 0.0021424138378221716,
+    "by_year": [
+      {
+        "year": 2009,
+        "observations": 1,
+        "eligible": 247,
+        "lower": 137
+      },
+      {
+        "year": 2010,
+        "observations": 1,
+        "eligible": 245,
+        "lower": 112
+      },
+      {
+        "year": 2014,
+        "observations": 1,
+        "eligible": 257,
+        "lower": 150
+      },
+      {
+        "year": 2016,
+        "observations": 1,
+        "eligible": 257,
+        "lower": 115
+      },
+      {
+        "year": 2022,
+        "observations": 3,
+        "eligible": 257,
+        "lower": 133
+      },
+      {
+        "year": 2024,
+        "observations": 1,
+        "eligible": 257,
+        "lower": 123
+      },
+      {
+        "year": 2025,
+        "observations": 1,
+        "eligible": 257,
+        "lower": 140
+      }
+    ]
+  },
+  "substitute_ICE_NBP": {
+    "n": 24,
+    "hits": 11,
+    "base": 0.48899209805555394,
+    "excess": -0.03065876472222062
+  },
+  "holiday": {
+    "blank_holidays": [
+      "2009-08-31",
+      "2010-05-31",
+      "2010-08-30"
+    ],
+    "matched_cases": {
+      "match_n": 9,
+      "event_hits": 7,
+      "controls": 45,
+      "control_hits": 23,
+      "control_unique": 41,
+      "matched": true,
+      "event_median": -1.89684432,
+      "control_median": -0.21578727551161414,
+      "max_distance": 0.573900183512886
+    }
+  }
+}

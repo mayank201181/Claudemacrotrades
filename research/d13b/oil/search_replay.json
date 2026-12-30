@@ -1,0 +1,12 @@
+{
+  "draws": 20000,
+  "seed": 20261227017,
+  "raw_reference": 0.006282258448881821,
+  "extreme": 19954,
+  "search_p": 0.9977001149942503,
+  "rows": 2425,
+  "testable": 2245,
+  "variable": 2213,
+  "unique_vectors": 2084,
+  "pools": 849
+}

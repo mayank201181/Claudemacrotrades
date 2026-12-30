@@ -1,0 +1,57 @@
+[
+  {
+    "topic": 1,
+    "headline": "Brent retained half the gap by Tuesday in 8/9 grouped attack weekends on the scan clock and 8/10 with better opening marks.",
+    "n": 9,
+    "base_rate": "25/54 grouped up gaps of 1% or more, including reports. Other weekends 17/45 on daily opens and 15/40 on revised opens.",
+    "caveat": "Only one EIA-reported ICE opening price, without tick-level verification. Christmas has no Friday settlement. Several exposures share the same war.",
+    "assets": [
+      "Brent",
+      "WTI",
+      "Heating oil",
+      "OVX"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "The grouped fixed rule gave p=0.63%, but the two-oil search gave 80.22%, the full replay 99.77% and the grading bound 100%. Earlier marks left 2026 reports and their matches tied at 5/6. WTI still held in 6/9, but a holder could give back more than half the reopening gain.",
+    "grade": "C"
+  },
+  {
+    "topic": 2,
+    "headline": "TTF fell by D+1 after 7 of 9 grouped cutoffs. Only 7 of 20 fresh UK gas and commodity cases fell against 48.1% normally.",
+    "n": 9,
+    "base_rate": "Strictly lower on 2,741/5,361 comparable TTF dates. D13 included 14 flats in 2,755 non-rises. Matched cases fell 6/8 against 22/40 comparable dates.",
+    "caveat": "ICE NBP fell 6/9, including four declines before UKG history began. Substituting it narrows the fresh reversal to 11/24 versus 48.9%. Fixing NBP delivery flips the sign to 12/24 versus 49.4%, driven by August 2022. Ten observations are OPEC+ cuts. The 1 January 2027 change ends the legacy Russian LNG import exemption. Pipeline deadlines come later.",
+    "assets": [
+      "TTF",
+      "UK NBP",
+      "Henry Hub",
+      "Brent",
+      "ULSD",
+      "API2 coal",
+      "Nickel",
+      "Palm oil"
+    ],
+    "as_of": "2026-12-24",
+    "why_rejected": "Four of the scan's 11/13 hits came from repeats of one May–June 2022 episode. The grouped annual shuffle gave 10.24% and the gas search 100%. The matched advantage survived, yet the precommitted UKG front fell only 2/5. Both 2026 EU-stage declines reversed by D+2. A holder cannot rely on a persistent fall after a known cutoff.",
+    "grade": "D"
+  },
+  {
+    "topic": 3,
+    "headline": "Prior-year equity winners lagged losers over the next 20 local closes in 9/10 strong-dollar Januaries, against 2/10 matched years. The search-adjusted chance figure was 96.225%.",
+    "n": 10,
+    "base_rate": "13/25 complete Januaries in 1995–2026, including 4/15 when December DXY was at or below its 50-close mean. Median winners less losers −1.30 pp after a strong dollar and −0.44 pp overall.",
+    "caveat": "Six high-dollar years lacked complete baskets in D13. Secondary calendars give 14/16 vs 19/32, with some sessions inferred from archives. Strict pre-1995 coverage triggered the country ETF fallback. Year-end 2026 remains open.",
+    "assets": [
+      "20 equity indices",
+      "DXY",
+      "36 country ETFs",
+      "Fed broad dollar",
+      "MSCI World",
+      "VIX",
+      "AQR equity-index momentum"
+    ],
+    "as_of": "2026-12-25",
+    "why_rejected": "The 9/10 count survived matching. Country ETFs showed 6/13 against 13/29 overall, with a median 1.02-point lead for winners. The 0.295% fixed result rose to 96.225% across the search and failed the 10% false-discovery test. A holder of laggards could see prior leaders pull further ahead.",
+    "grade": "C"
+  }
+]

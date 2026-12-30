@@ -1,0 +1,32 @@
+{
+  "raw_p": 0.0029498525073746312,
+  "exact_p": 0.002712343518643155,
+  "search_p": 0.9622518874056297,
+  "draws": 20000,
+  "seed": 2026122703,
+  "cells": 1424,
+  "d13_rows": {
+    "layers": 750,
+    "pre": 800,
+    "legs": 330
+  },
+  "raw_exceedances": 58,
+  "adjusted_exceedances": 19245,
+  "bonferroni": 1.0,
+  "matched": true,
+  "high_hits": 9,
+  "control_hits": 2,
+  "pairs": 10,
+  "discordant": 9,
+  "matched_p": 0.01953125,
+  "fresh": "agree",
+  "primary": "ETFs",
+  "today": {
+    "last": 106.05999755859375,
+    "mean50": 103.68620056152344,
+    "above": 2.3737969970703148,
+    "pct_above": 2.2894049393408,
+    "known46": 4776.760025024414,
+    "cutoff_flat": 103.97836770816726
+  }
+}

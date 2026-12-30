@@ -1,0 +1,203 @@
+{
+  "raw_p": 0.006309936900630994,
+  "exact_p": 0.006282258448881821,
+  "repeat_p": 0.006399936000639993,
+  "conditional_search_p": 0.8022098895055247,
+  "conditional_cells": 427,
+  "all_tests": 4490,
+  "search_p": 1.0,
+  "by_era_p": 0.008039919600803991,
+  "alternative_clock_p": 0.018889811101888983,
+  "ungrouped_p": 0.0031899681003189967,
+  "fresh": "agree",
+  "matched": true,
+  "tests": {
+    "D13 Brent": {
+      "hits": 8,
+      "n": 9,
+      "controls_hit": 17,
+      "controls_n": 45,
+      "all_hit": 25,
+      "all_n": 54,
+      "linked": 1
+    },
+    "Dated Brent": {
+      "hits": 8,
+      "n": 10,
+      "controls_hit": 15,
+      "controls_n": 40,
+      "all_hit": 23,
+      "all_n": 50,
+      "linked": 1
+    },
+    "Brent hourly only": {
+      "hits": 4,
+      "n": 5,
+      "controls_hit": 2,
+      "controls_n": 5,
+      "all_hit": 6,
+      "all_n": 10,
+      "linked": 1
+    },
+    "Brent compatible hours": {
+      "hits": 3,
+      "n": 4,
+      "controls_hit": 2,
+      "controls_n": 4,
+      "all_hit": 5,
+      "all_n": 8,
+      "linked": 1
+    },
+    "D13 WTI": {
+      "hits": 9,
+      "n": 12,
+      "controls_hit": 22,
+      "controls_n": 42,
+      "all_hit": 31,
+      "all_n": 54,
+      "linked": 1
+    },
+    "Dated WTI": {
+      "hits": 10,
+      "n": 13,
+      "controls_hit": 22,
+      "controls_n": 42,
+      "all_hit": 32,
+      "all_n": 55,
+      "linked": 1
+    },
+    "CLG27 fixed": {
+      "hits": 2,
+      "n": 4,
+      "controls_hit": 1,
+      "controls_n": 3,
+      "all_hit": 3,
+      "all_n": 7,
+      "linked": 0
+    },
+    "CLH27 fixed": {
+      "hits": 4,
+      "n": 5,
+      "controls_hit": 0,
+      "controls_n": 3,
+      "all_hit": 4,
+      "all_n": 8,
+      "linked": 0
+    },
+    "CLQ26.NYM front": {
+      "hits": 1,
+      "n": 2,
+      "controls_hit": 0,
+      "controls_n": 0,
+      "all_hit": 1,
+      "all_n": 2,
+      "linked": 1
+    },
+    "CLZ26.NYM front": {
+      "hits": 0,
+      "n": 0,
+      "controls_hit": 0,
+      "controls_n": 0,
+      "all_hit": 0,
+      "all_n": 0,
+      "linked": 0
+    },
+    "Heating oil": {
+      "hits": 6,
+      "n": 8,
+      "controls_hit": 7,
+      "controls_n": 17,
+      "all_hit": 13,
+      "all_n": 25,
+      "linked": 0
+    },
+    "Heating oil compatible hours": {
+      "hits": 2,
+      "n": 3,
+      "controls_hit": 2,
+      "controls_n": 2,
+      "all_hit": 4,
+      "all_n": 5,
+      "linked": 0
+    },
+    "HOF27 fixed": {
+      "hits": 3,
+      "n": 3,
+      "controls_hit": 0,
+      "controls_n": 1,
+      "all_hit": 3,
+      "all_n": 4,
+      "linked": 1
+    },
+    "Ceasefire": {
+      "hits": 1,
+      "n": 2,
+      "controls_hit": 28,
+      "controls_n": 55,
+      "all_hit": 29,
+      "all_n": 57,
+      "linked": 0
+    },
+    "Ceasefire incl progress": {
+      "hits": 1,
+      "n": 2,
+      "controls_hit": 28,
+      "controls_n": 55,
+      "all_hit": 29,
+      "all_n": 57,
+      "linked": 0
+    },
+    "Weekday": {
+      "hits": 5,
+      "n": 6,
+      "controls_hit": 225,
+      "controls_n": 303,
+      "all_hit": 230,
+      "all_n": 309,
+      "linked": 0,
+      "second_settlement_hits": 6,
+      "second_controls_hit": 213,
+      "same_hour_control_rate": 0.7237110112110113
+    },
+    "Named WTI": {
+      "hits": 6,
+      "n": 9,
+      "controls_hit": 15,
+      "controls_n": 29
+    }
+  },
+  "votes": {
+    "Heating oil": 1,
+    "Ceasefire": -1,
+    "Named WTI": 1,
+    "Weekday": 1
+  },
+  "matching": {
+    "pre-2026": {
+      "n": 3,
+      "hits": 3,
+      "controls_hit": 1,
+      "controls_unique": 3
+    },
+    "2026": {
+      "n": 5,
+      "hits": 4,
+      "controls_hit": 1,
+      "controls_unique": 4
+    }
+  },
+  "matching_dated": {
+    "pre-2026": {
+      "n": 3,
+      "hits": 3,
+      "controls_hit": 1,
+      "controls_unique": 3
+    },
+    "2026": {
+      "n": 6,
+      "hits": 5,
+      "controls_hit": 5,
+      "controls_unique": 2
+    }
+  }
+}

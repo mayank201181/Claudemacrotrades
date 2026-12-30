@@ -1,0 +1,5 @@
+key,source,fetched_utc,sha256
+sh_c.csv,https://raw.githubusercontent.com/hlzuo/DRL-for-QT/e11aae18f0a39d380e3637568a45e5b1e69ed080/data/train/SSE.csv,2026-12-27T01:42:23+00:00,e3dbf7ca7a360c1a811f3ee88292c85ae209674509329b71c05e44878814b5c3
+sh_d.csv,https://raw.githubusercontent.com/stevenchen521/quant_ml/f7d5efc49c934724f97fcafacc560f4a35b24551/data/SH_index.csv,2026-12-27T01:42:53+00:00,73fdc8bcbab2942b54de2178f24c9409c0d1d5a5141fd542c648d48aba6d1498
+stoxx_b.csv,https://raw.githubusercontent.com/NExTplusplus/4EBaseMetal/c7a5d74dd1ab954043595c3f9bce99b5ac163779/data/Financial%20Data/Indices/SX5E%20Index.csv,2026-12-27T01:42:54+00:00,cad809d7122b35db81733160fde864cb491f40e63b023e849828761dfe973338
+stoxx_e.csv,https://raw.githubusercontent.com/GrayMan124/Nauczanie_maszynowe/645ae9ca8d4cd34f362947051fcf740d8662fbe0/Projekt/data/SX5E.csv,2026-12-27T01:43:37+00:00,92e54e0cd9cb8fc02b10712757f927ba583f3d4f14535384b10eb1cc7fbc4d78

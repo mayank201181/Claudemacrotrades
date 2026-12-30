@@ -1,0 +1,11 @@
+{
+  "topic": 1,
+  "headline": "Brent retained half the gap by Tuesday in 8/9 grouped attack weekends on the scan clock and 8/10 with better opening marks.",
+  "n": 9,
+  "base_rate": "25/54 grouped up gaps of 1% or more, including reports. Other weekends 17/45 on daily opens and 15/40 on revised opens.",
+  "caveat": "Only one EIA-reported ICE opening price, without tick-level verification. Christmas has no Friday settlement. Several exposures share the same war.",
+  "assets": ["Brent", "WTI", "Heating oil", "OVX"],
+  "as_of": "2026-12-24",
+  "why_rejected": "The grouped fixed rule gave p=0.63%, but the two-oil search gave 80.22%, the full replay 99.77% and the grading bound 100%. Earlier marks left 2026 reports and their matches tied at 5/6. WTI still held in 6/9, but a holder could give back more than half the reopening gain.",
+  "grade": "C"
+}

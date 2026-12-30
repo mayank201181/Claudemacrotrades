@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780">
+<title>TTF at each dated supply cutoff. Rolling and same-contract comparisons.</title>
+<rect width="1120" height="780" fill="#fcfcfa"/>
+<text x="40" y="44" fill="#122735" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="start">Dutch gas around announced supply cuts</text>
+<text x="40" y="76" fill="#59717c" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">D−1 close to D+1 close, %  •  D0 is the first session on or after implementation.</text>
+<text x="40" y="112" fill="#59717c" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Effective date</text>
+<text x="184" y="112" fill="#59717c" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">Supply event</text>
+<text x="416" y="112" fill="#59717c" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">Front</text>
+<text x="510" y="112" fill="#59717c" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">Fixed</text>
+<text x="1070" y="112" fill="#59717c" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">Rolling and fixed returns (%)</text>
+<line x1="553.00" y1="126" x2="553.00" y2="654" stroke="#cad6d5" stroke-width="1"/>
+<text x="553.0" y="674" fill="#59717c" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">-15</text>
+<line x1="680.50" y1="126" x2="680.50" y2="654" stroke="#cad6d5" stroke-width="1"/>
+<text x="680.5" y="674" fill="#59717c" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">-7.5</text>
+<line x1="808.00" y1="126" x2="808.00" y2="654" stroke="#5d7278" stroke-width="1.5"/>
+<text x="808.0" y="674" fill="#59717c" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<line x1="935.50" y1="126" x2="935.50" y2="654" stroke="#cad6d5" stroke-width="1"/>
+<text x="935.5" y="674" fill="#59717c" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">7.5</text>
+<line x1="1063.00" y1="126" x2="1063.00" y2="654" stroke="#cad6d5" stroke-width="1"/>
+<text x="1063.0" y="674" fill="#59717c" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">15</text>
+<text x="40" y="154" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">01 Jan 2009</text>
+<text x="184" y="154" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Ukraine supply</text>
+<text x="416" y="154" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-9.19</text>
+<text x="510" y="154" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-10.37</text>
+<line x1="808.00" y1="149" x2="651.69" y2="149" stroke="#007764" stroke-width="3"/>
+<circle cx="651.69" cy="149" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="631.68" cy="149" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="168" x2="1086.00" y2="168" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="194" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">21 Jun 2010</text>
+<text x="184" y="194" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Belarus reduction</text>
+<text x="416" y="194" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-1.88</text>
+<text x="510" y="194" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-1.88</text>
+<line x1="808.00" y1="189" x2="775.98" y2="189" stroke="#007764" stroke-width="3"/>
+<circle cx="775.98" cy="189" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="775.98" cy="189" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="208" x2="1086.00" y2="208" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="234" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">16 Jun 2014</text>
+<text x="184" y="234" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Ukraine prepayment</text>
+<text x="416" y="234" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-2.33</text>
+<text x="510" y="234" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-2.33</text>
+<line x1="808.00" y1="229" x2="768.44" y2="229" stroke="#007764" stroke-width="3"/>
+<circle cx="768.44" cy="229" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="768.44" cy="229" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="248" x2="1086.00" y2="248" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="274" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">09 Aug 2016</text>
+<text x="184" y="274" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Nord Stream work</text>
+<text x="416" y="274" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-1.37</text>
+<text x="510" y="274" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-1.37</text>
+<line x1="808.00" y1="269" x2="784.72" y2="269" stroke="#007764" stroke-width="3"/>
+<circle cx="784.72" cy="269" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="784.72" cy="269" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="288" x2="1086.00" y2="288" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="314" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">27 Apr 2022</text>
+<text x="184" y="314" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Poland + Bulgaria</text>
+<text x="416" y="314" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-2.97</text>
+<text x="510" y="314" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-2.97</text>
+<line x1="808.00" y1="309" x2="757.50" y2="309" stroke="#007764" stroke-width="3"/>
+<circle cx="757.50" cy="309" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="757.50" cy="309" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="328" x2="1086.00" y2="328" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="354" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">11 May 2022</text>
+<text x="184" y="354" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Sokhranivka</text>
+<text x="416" y="354" fill="#b64628" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">+8.00</text>
+<text x="510" y="354" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">+8.00</text>
+<line x1="808.00" y1="349" x2="943.93" y2="349" stroke="#b64628" stroke-width="3"/>
+<circle cx="943.93" cy="349" r="5" stroke="#b64628" stroke-width="2" fill="#b64628"/>
+<circle cx="943.93" cy="349" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="368" x2="1086.00" y2="368" stroke="#e4ecea" stroke-width="1"/>
+<rect x="28" y="367" width="1058" height="39" fill="#dfe9eb" opacity="0.58"/>
+<text x="40" y="394" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">21 May 2022</text>
+<text x="184" y="394" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Finland</text>
+<text x="416" y="394" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-3.86</text>
+<text x="510" y="394" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-3.86</text>
+<line x1="808.00" y1="389" x2="742.34" y2="389" stroke="#007764" stroke-width="3"/>
+<circle cx="742.34" cy="389" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="742.34" cy="389" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="408" x2="1086.00" y2="408" stroke="#e4ecea" stroke-width="1"/>
+<rect x="28" y="407" width="1058" height="39" fill="#dfe9eb" opacity="0.58"/>
+<text x="40" y="434" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">31 May 2022</text>
+<text x="184" y="434" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">GasTerra</text>
+<text x="416" y="434" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-2.77</text>
+<text x="510" y="434" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-6.29</text>
+<line x1="808.00" y1="429" x2="760.93" y2="429" stroke="#007764" stroke-width="3"/>
+<circle cx="760.93" cy="429" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="701.06" cy="429" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="448" x2="1086.00" y2="448" stroke="#e4ecea" stroke-width="1"/>
+<rect x="28" y="447" width="1058" height="39" fill="#dfe9eb" opacity="0.58"/>
+<text x="40" y="474" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">01 Jun 2022</text>
+<text x="184" y="474" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Ørsted + Shell</text>
+<text x="416" y="474" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-3.31</text>
+<text x="510" y="474" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-10.70</text>
+<line x1="808.00" y1="469" x2="751.72" y2="469" stroke="#007764" stroke-width="3"/>
+<circle cx="751.72" cy="469" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="626.09" cy="469" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="488" x2="1086.00" y2="488" stroke="#e4ecea" stroke-width="1"/>
+<rect x="28" y="487" width="1058" height="39" fill="#dfe9eb" opacity="0.58"/>
+<text x="40" y="514" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">16 Jun 2022</text>
+<text x="184" y="514" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">NS1 to 40%</text>
+<text x="416" y="514" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-2.16</text>
+<text x="510" y="514" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-2.16</text>
+<line x1="808.00" y1="509" x2="771.35" y2="509" stroke="#007764" stroke-width="3"/>
+<circle cx="771.35" cy="509" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="771.35" cy="509" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="528" x2="1086.00" y2="528" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="554" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">31 Aug 2022</text>
+<text x="184" y="554" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">NS1 three-day stop</text>
+<text x="416" y="554" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-3.93</text>
+<text x="510" y="554" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-8.41</text>
+<line x1="808.00" y1="549" x2="741.24" y2="549" stroke="#007764" stroke-width="3"/>
+<circle cx="741.24" cy="549" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="664.97" cy="549" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="568" x2="1086.00" y2="568" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="594" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">16 Nov 2024</text>
+<text x="184" y="594" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">OMV weekend</text>
+<text x="416" y="594" fill="#007764" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">-1.90</text>
+<text x="510" y="594" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">-1.90</text>
+<line x1="808.00" y1="589" x2="775.75" y2="589" stroke="#007764" stroke-width="3"/>
+<circle cx="775.75" cy="589" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<circle cx="775.75" cy="589" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="608" x2="1086.00" y2="608" stroke="#e4ecea" stroke-width="1"/>
+<text x="40" y="634" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">01 Jan 2025</text>
+<text x="184" y="634" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Ukraine + Moldova</text>
+<text x="416" y="634" fill="#b64628" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">+1.70</text>
+<text x="510" y="634" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">+1.50</text>
+<line x1="808.00" y1="629" x2="836.85" y2="629" stroke="#b64628" stroke-width="3"/>
+<circle cx="836.85" cy="629" r="5" stroke="#b64628" stroke-width="2" fill="#b64628"/>
+<circle cx="833.49" cy="629" r="8" stroke="#122735" stroke-width="2" fill="none"/>
+<line x1="28.00" y1="648" x2="1086.00" y2="648" stroke="#e4ecea" stroke-width="1"/>
+<circle cx="46.00" cy="705" r="5" stroke="#007764" stroke-width="2" fill="#007764"/>
+<text x="62" y="711" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Rolling front</text>
+<circle cx="206.00" cy="705" r="7" stroke="#122735" stroke-width="2" fill="none"/>
+<text x="222" y="711" fill="#122735" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">D+1 delivery held from D−1</text>
+<text x="508" y="711" fill="#59717c" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Shaded events share the 11 May 2022 episode.</text>
+<text x="40" y="751" fill="#59717c" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Source  •  D13 T08 event ledger and public TTF curve archive. January cases start at the last December mark.</text>
+</svg>

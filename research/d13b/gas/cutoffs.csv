@@ -1,0 +1,25 @@
+effective,report,name,market,group,source
+2017-01-01,2016-12-10,OPEC+ first joint cut,Brent,planned,Declaration of Cooperation
+2018-11-05,2018-05-08,US Iran oil sanctions,Brent,planned,D13b task and US withdrawal
+2019-01-01,2018-12-07,OPEC+ cut,Brent,planned,OPEC and non-OPEC meeting
+2019-09-14,2019-09-14,Abqaiq and Khurais attack,Brent,surprise,Saudi Aramco
+2020-01-01,2019-09-02,Indonesia nickel ore,NICK.L,proxy,D13b task
+2020-01-01,2019-12-06,OPEC+ additional cut,Brent,planned,OPEC and non-OPEC meeting
+2020-01-18,2020-01-18,Libya ports blockade,Brent,surprise,Libya NOC
+2020-05-01,2020-04-12,OPEC+ pandemic cut,Brent,planned,OPEC and non-OPEC meeting
+2021-02-01,2021-01-05,Saudi extra voluntary cut,Brent,planned,OPEC+ voluntary cut
+2022-04-28,2022-04-22,Indonesia palm oil,CPO=F,planned,D13b task
+2022-06-08,2022-06-16,Freeport explosion,NG=F,outage,https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2022/06_16/
+2022-08-10,2022-04-08,EU Russian coal,MTF=F,planned,D13b task
+2022-10-01,2022-09-05,OPEC+ restores August quotas,Brent,planned,OPEC and non-OPEC meeting
+2022-11-01,2022-10-05,OPEC+ headline cut,Brent,planned,OPEC and non-OPEC meeting
+2022-12-05,2022-06-03,EU seaborne Russian crude,Brent,planned,D13b task
+2023-02-05,2022-06-03,EU Russian products,HO=F,planned,D13b task
+2023-05-01,2023-04-02,OPEC+ voluntary cuts,Brent,planned,OPEC+ voluntary cut
+2023-07-01,2023-06-04,Saudi extra voluntary cut,Brent,planned,OPEC+ voluntary cut
+2024-01-01,2023-11-30,OPEC+ voluntary cuts,Brent,planned,OPEC+ voluntary cut
+2023-09-13,2023-09-21,Freeport nominations low,NG=F,outage proxy,https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2023/09_21/
+2024-02-01,2024-02-01,Freeport freeze train report,NG=F,outage proxy,https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2024/02_01/
+2024-04-12,2024-04-18,Freeport Stratton Ridge near zero,NG=F,outage proxy,https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2024/04_18/
+2024-07-07,2024-07-18,Freeport Beryl shutdown,NG=F,outage,https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2024/07_18/
+2025-01-23,2025-01-30,Freeport power outage report-week start,NG=F,outage proxy,https://www.eia.gov/naturalgas/weekly/archivenew_ngwu/2025/01_30/
