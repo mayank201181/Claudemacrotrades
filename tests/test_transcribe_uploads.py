@@ -569,5 +569,7 @@ def test_take_keeps_a_drive_answer_and_refuses_another_file(late, tmp_path, caps
     got.write_text(json.dumps({"content": base64.b64encode(text.encode()).decode(), "title": "x"}))
     assert late.main(["take", str(got)]) == 0 and "1 of them new" in capsys.readouterr().out
     assert late.read_listened() == {V1: "Gold at 4,300."}
+    got.write_bytes(b"\xef\xbb\xbf" + text.replace(V1, V2).replace("\n", "\r\n").encode())        # a Google Doc's export
+    assert late.main(["take", str(got)]) == 0 and set(late.read_listened()) == {V1, V2}
     got.write_text("nothing here")
-    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 1
+    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 2
