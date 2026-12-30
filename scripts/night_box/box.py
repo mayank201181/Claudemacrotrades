@@ -8,7 +8,7 @@ folder that was shared with its machine identity. A job is three files in that f
   job_<id>.json    last, because it starts the job (fields: see README.md)
 No job field is ever run as a shell command. Standard library only.
 """
-import io, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
+import html, io, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
 
 META = "http://169.254.169.254/computeMetadata/v1/instance/"
 API = "https://www.googleapis.com/drive/v3/files"
@@ -187,6 +187,25 @@ def as_runner(cmd, cwd, stdin, minutes):
     return p.returncode, p.stdout, p.stderr
 
 
+def show(jid, text):
+    """Puts the current address and code on the Google Doc page_<id>, so the owner always finds a working link."""
+    try:
+        doc = listing(folder()).get(f"page_{jid}")
+        link = re.search(r"https://\S+", text)
+        code = re.search(r"^\s*([A-Z0-9]{4}-[A-Z0-9]{4,6})\s*$", text, re.M)
+        now = time.strftime("%H:%M", time.gmtime(time.time() + 8 * 3600))
+        if text and not link:
+            return
+        body = "<p>You are signed in. Nothing more to do here.</p>" if not text else (
+            f'<p>Made at {now} SGT. If it no longer works, reload this page.</p>'
+            f'<p><a href="{html.escape(link.group(0))}">Open the sign-in</a></p>'
+            + (f"<p>Code to type there:</p><h1>{code.group(1)}</h1>" if code else ""))
+        if doc:
+            put(doc["id"], f"<html><body>{body}</body></html>".encode(), "text/html")
+    except Exception as e:
+        print("page not written", jid, repr(e)[:200], flush=True)
+
+
 def login(job, jid, tell):
     """The owner signs in from any device: the address goes into the status file, and the code that Antigravity asks
     for comes back through a Google Doc named answer_<id>, which only the owner fills in. The code is never logged.
@@ -197,6 +216,7 @@ def login(job, jid, tell):
     text = ""
     while time.time() < end:
         if as_runner(ask, "/home/runner", None, 2)[0] == 0:
+            show(jid, "")
             return tell(state="done", printed="", error="")
         p = subprocess.Popen(
             AS_RUNNER + ["timeout", "--kill-after=30", str(int(max(end - time.time(), 60)))]
@@ -211,6 +231,7 @@ def login(job, jid, tell):
                 shown = len(lines)
                 text = re.sub(r"\x1b\[[0-9;]*m", "", b"".join(lines).decode("utf-8", "replace"))[-3000:]
                 tell(state="signin", printed=text)
+                show(jid, text)
             if not codex:
                 try:
                     doc = listing(folder()).get(f"answer_{jid}")
