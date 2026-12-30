@@ -64,6 +64,9 @@ const DATA = { ideas: [
     assert.deepEqual(errors, []);
   }
   const old = await open(390, 844, { ideas: [row('neon', 1, 'open', body(), st({ last_at: ago(24 * 9) })), row('neon', 2, 'open', body(), st())], rounds: [] }); assert.equal(await old.p.locator('.ti-table em').count(), 1); assert.match(await old.p.innerText('.ti-table em'), /stale by [67] days/);
+  const two = await open(390, 844, { ideas: [row('neon', 2, 'open', body({ name: 'US 2s10s', kind: 'curve', dp: 1, cls: 'Rates', note: 'Equal DV01 zebra.' }), st({ entry: -1.5, last: 3, atr: 3, loss: 1.2, lv: [{ at: ago(30), stop: -4.5, target: 4.5 }] })), row('neon', 1, 'open', body({ name: 'Zebra against Horse', kind: 'ratio', dp: 6, side: 'short' }), st({ entry: 3.765432, last: 3.7, lv: [{ at: ago(30), stop: 3.8, target: 3.6 }] }))], rounds: [] });
+  const tw = await two.p.innerText('.ti-table'); assert.match(tw, /US 2s10s steepener/); assert.match(tw, /-1\.5 bp/); assert.match(tw, /Short Zebra against Horse/); assert.match(tw, /3\.7654/);
+  await two.p.click('[data-why="N2"]'); assert.match(await two.p.innerText('#tiSheet'), /Equal DV01 zebra[\s\S]*loses 1\.20R on average/);
   await old.p.evaluate(() => { document.querySelector('.ideas-tab').kept = 1; window.__calls.length = 0; const n = Date.now; Date.now = () => n() + 6 * 60000; window.dispatchEvent(new Event('focus')); });
   await old.p.waitForFunction(() => window.__calls.includes('dash_ideas')); await old.p.waitForTimeout(300); assert.equal(await old.p.evaluate(() => document.querySelector('.ideas-tab').kept), 1, 'read again, nothing new, page left alone');
   await old.p.evaluate(() => { const n = Date.now; Date.now = () => n() + 4 * 864e5; window.dispatchEvent(new Event('focus')); }); await old.p.waitForFunction(() => document.querySelectorAll('.ti-table em').length === 2);

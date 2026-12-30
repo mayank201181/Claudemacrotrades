@@ -1,6 +1,7 @@
 // Prices for the Trade ideas round, from the same rules as the live job. Node 22, no packages.
-import { atr20, bars, type Market, sessions } from '../../supabase/functions/_shared/ideas.ts';
-import { type Bar, completeDaily } from '../../supabase/functions/_shared/marks.ts';
+import { execFile } from 'node:child_process';
+import { atr20, bars, type Market, sessions, spreadBars } from '../../supabase/functions/_shared/ideas.ts';
+import { type Bar, barDate, completeDaily } from '../../supabase/functions/_shared/marks.ts';
 import { fetchYahooChart } from '../../supabase/functions/_shared/yahoo.ts';
 
 // Full daily history: Yahoo thins `range=max` to months, a start date gives days.
@@ -12,8 +13,21 @@ async function history(sym: string): Promise<Bar[]> {
   }
   return [];
 }
+// The cash curve since 2000 in basis points, from the daily yields of the St. Louis Fed. curl, because the site refuses Node's own client.
+const yields = new Map<string, Promise<Map<string, number>>>();
+const fred = (id: string) => yields.get(id) ?? yields.set(id, new Promise((ok) => execFile('curl', ['-s', '-m', '40', '--retry', '2', `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=2000-01-01`], { maxBuffer: 1e7 },
+  (_e, t) => ok(new Map(String(t).split('\n').slice(1).map((l) => l.split(',')).filter((l) => Number(l[1])).map((l) => [l[0], 100 * Number(l[1])])))))).get(id)!;
+async function spreadHistory(m: Market): Promise<Bar[]> {
+  const [a, b] = m.curve ? await Promise.all(m.curve.map(fred)) : (await Promise.all(m.legs!.map((l) => history(l.hist ?? l.sym)))).map((h) => new Map(completeDaily(h, Date.now()).map((x) => [barDate(x), x.c])));
+  return [...a].filter(([d]) => b.has(d)).map(([d, x]) => { const c = m.curve ? b.get(d)! - x : x / b.get(d)!; return { ts: Date.parse(d), sd: d, o: c, h: c, l: c, c }; });
+}
 export type Loaded = { m: Market; last: Bar | null; atr: number | null; session: string; hist: Bar[]; vol: number | null };
 export async function load(m: Market, past = true): Promise<Loaded> {
+  if (m.legs) {
+    const [a, b, hist] = await Promise.all([...m.legs.map((l) => fetchYahooChart(l.sym, '60m', '3mo').then((x) => bars(x.json, l.sym, false))), past ? spreadHistory(m) : []]) as [Bar[], Bar[], Bar[]];
+    const h = spreadBars(m, a, b), s = sessions(h, [], m.sym, Date.now());
+    return { m, last: h.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist, vol: null };
+  }
   const now = Date.now(), fx = /=X$/.test(m.sym);
   const [h, d, H, v] = await Promise.all([fetchYahooChart(m.sym, '60m', '3mo'), fx ? null : fetchYahooChart(m.sym, '1d', '6mo'), past ? history(m.hist ?? m.sym) : [], m.vol ? fetchYahooChart(m.vol, '60m', '5d') : null]);
   const hourly = bars(h.json, m.sym, false), s = sessions(hourly, d ? bars(d.json, m.sym, true) : [], m.sym, now);
