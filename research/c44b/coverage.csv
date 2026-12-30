@@ -1,0 +1,13 @@
+series,asset,unit,first,last,last_pair,calendar,usable_marks,usable_moves,scaled,switches,missing_roll,floor,floor_days,rt,clock,source
+NG_90_14,NG,USD/MMBtu,1990-04-05,1999-12-30,1999-12-30,2446,2441,2435,2414,116,1,0.005,0,0.036,"NYMEX close, regular settlement 14:30 New York",NG dated
+NG_14,NG,USD/MMBtu,1999-12-01,2026-12-24,2026-12-24,6798,6798,6797,6776,324,0,0.005,15,0.036,"NYMEX close, regular settlement 14:30 New York",NG dated
+NG_90_16,NG,USD/MMBtu,1990-04-05,1999-12-30,1999-12-30,2446,2440,2433,2412,116,2,0.005,0,0.036,"NYMEX close, regular settlement 14:30 New York",NG dated
+NG_16,NG,USD/MMBtu,1999-12-01,2026-12-24,2026-12-24,6777,6699,6632,6595,325,10,0.005,0,0.036,"NYMEX close, regular settlement 14:30 New York",EIA and named strip | NYMEX and named strip
+NG_Jan_Apr,NG,USD/MMBtu,1999-12-01,2026-12-24,2026-12-24,6777,3938,3910,3325,0,0,0.005,13,0.048,"NYMEX close, regular settlement 14:30 New York",NG named winter
+NG_Feb_Apr,NG,USD/MMBtu,1999-12-01,2026-12-24,2026-12-24,6777,4485,4456,3868,0,0,0.005,35,0.048,"NYMEX close, regular settlement 14:30 New York",NG named winter
+NG_Mar_Apr,NG,USD/MMBtu,1999-12-01,2026-12-24,2026-12-24,6777,5003,4974,4386,0,0,0.005,169,0.048,"NYMEX close, regular settlement 14:30 New York",NG named winter
+TTF_16,TTF,EUR/MWh,2010-01-04,2026-12-24,2026-11-27,3796,1770,1751,1639,194,107,0.05,2,0.54,Eikon Europe EOD then TG completed session. Actual minute unverified,Eikon next calendar month | NYMEX TG archive
+WTI_16,WTI,USD/bbl,1999-12-01,2026-12-24,2026-12-24,6780,6669,6640,6577,327,17,0.05,0,0.18,NYMEX 14:30 New York. GLBX midnight UTC bins delayed one further weekday,EIA and named strip | GLBX UTC | NYMEX and named strip
+BRENT_16,BRENT,USD/bbl,2003-04-11,2026-12-24,2026-12-24,6073,5963,5942,5921,286,16,0.05,0,0.18,ICE London EOD or verified BZ 14:30 New York pair. No intraday ordering assumed,ICE CO | BZ with named or verified CO strip
+RB_16,RB,USD/bbl,2005-10-03,2026-12-24,2026-12-24,5321,4333,4321,4279,255,54,0.05,0,0.504,"NYMEX close, regular settlement 14:30 New York",EIA and named strip | NYMEX and named strip
+HO_16,HO,USD/bbl,1999-12-01,2026-12-24,2026-12-24,6775,4334,4324,4282,325,124,0.05,0,0.504,"NYMEX close, regular settlement 14:30 New York",EIA and named strip | NYMEX and named strip
