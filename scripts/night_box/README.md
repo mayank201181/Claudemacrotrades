@@ -28,5 +28,5 @@ without rights and cannot reach the machine's Google identity. No job, input or 
 
 Made by hand in the Google Cloud console on 30 Dec 2026 (Cloud Shell needs a pop-up only the owner can open):
 network `night-net` with one rule (port 22 from Google's sign-in range 35.235.240.0/20), machine identity `night-box`
-whose only right is to issue tokens for itself, machine `night-box` (e2-standard-2, Debian 12, us-central1), scope
+whose only right is to issue tokens for itself, machine `night-box` (e2-standard-2, Debian 13, us-central1-c), scope
 cloud-platform, the two settings above, `setup.sh` as startup script. APIs on: Drive, IAM Credentials, IAP.

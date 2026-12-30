@@ -1,5 +1,5 @@
 #!/bin/bash
-# Startup script of the night box (Debian 12). Runs at every start; safe to repeat.
+# Startup script of the night box (Debian 13). Runs at every start; safe to repeat.
 set -uo pipefail
 REF=$(curl -fsS -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetadata/v1/instance/attributes/nightbox-ref || echo main)
 export DEBIAN_FRONTEND=noninteractive
@@ -25,7 +25,6 @@ curl -fsSL "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/\$C
   python3 -m py_compile /opt/box.py.new && ! cmp -s /opt/box.py.new /opt/box.py &&
   mv /opt/box.py.new /opt/box.py && systemctl restart nightbox
 R
-rm -f /run/nightbox-busy
 bash /opt/refresh.sh
 cat > /etc/systemd/system/nightbox.service <<'U'
 [Unit]
@@ -40,7 +39,7 @@ WantedBy=multi-user.target
 U
 systemctl daemon-reload
 systemctl enable nightbox
-systemctl restart nightbox
+systemctl start nightbox
 # Picks up a newer runner from the repo within ten minutes, only while no job runs.
 echo "*/10 * * * * root bash /opt/refresh.sh >/dev/null 2>&1" > /etc/cron.d/nightbox
 echo "night box setup finished"
