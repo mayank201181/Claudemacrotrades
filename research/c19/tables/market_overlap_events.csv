@@ -1,0 +1,544 @@
+target,month,release_utc,minutes,event,utc,impact,high_or_medium,line
+M,2009-12,2010-01-04 15:00:00+00:00,0,Construction Spending m/m,2010-01-04 15:00:00+00:00,Low Impact Expected,False,12952
+M,2010-01,2010-02-01 15:00:00+00:00,0,Treasury Sec Geithner Speaks,2010-02-01 15:00:00+00:00,Medium Impact Expected,True,13301
+M,2010-01,2010-02-01 15:00:00+00:00,0,Construction Spending m/m,2010-02-01 15:00:00+00:00,Low Impact Expected,False,13302
+M,2010-02,2010-03-01 15:00:00+00:00,0,Construction Spending m/m,2010-03-01 15:00:00+00:00,Low Impact Expected,False,13673
+M,2010-03,2010-04-01 14:00:00+00:00,0,Construction Spending m/m,2010-04-01 14:00:00+00:00,Low Impact Expected,False,14081
+M,2010-03,2010-04-01 14:00:00+00:00,30,Natural Gas Storage,2010-04-01 14:30:00+00:00,Low Impact Expected,False,14083
+M,2010-04,2010-05-03 14:00:00+00:00,0,Construction Spending m/m,2010-05-03 14:00:00+00:00,Low Impact Expected,False,14462
+M,2010-05,2010-06-01 14:00:00+00:00,0,Construction Spending m/m,2010-06-01 14:00:00+00:00,Low Impact Expected,False,14865
+M,2010-06,2010-07-01 14:00:00+00:00,0,Pending Home Sales m/m,2010-07-01 14:00:00+00:00,High Impact Expected,True,15245
+M,2010-06,2010-07-01 14:00:00+00:00,0,Construction Spending m/m,2010-07-01 14:00:00+00:00,Low Impact Expected,False,15246
+M,2010-06,2010-07-01 14:00:00+00:00,30,Natural Gas Storage,2010-07-01 14:30:00+00:00,Low Impact Expected,False,15248
+M,2010-07,2010-08-02 14:00:00+00:00,0,Construction Spending m/m,2010-08-02 14:00:00+00:00,Low Impact Expected,False,15573
+M,2010-07,2010-08-02 14:00:00+00:00,15,Fed Chairman Bernanke Speaks,2010-08-02 14:15:00+00:00,High Impact Expected,True,15575
+M,2010-08,2010-09-01 14:00:00+00:00,0,Construction Spending m/m,2010-09-01 14:00:00+00:00,Low Impact Expected,False,15929
+M,2010-08,2010-09-01 14:00:00+00:00,30,Crude Oil Inventories,2010-09-01 14:30:00+00:00,Medium Impact Expected,True,15932
+M,2010-08,2010-09-01 14:00:00+00:00,45,FOMC Member Duke Speaks,2010-09-01 14:45:00+00:00,Low Impact Expected,False,15933
+M,2010-09,2010-10-01 14:00:00+00:00,0,Construction Spending m/m,2010-10-01 14:00:00+00:00,Low Impact Expected,False,16309
+M,2010-10,2010-11-01 14:00:00+00:00,0,Construction Spending m/m,2010-11-01 14:00:00+00:00,Low Impact Expected,False,16701
+M,2010-11,2010-12-01 15:00:00+00:00,0,Construction Spending m/m,2010-12-01 15:00:00+00:00,Low Impact Expected,False,17100
+M,2010-11,2010-12-01 15:00:00+00:00,30,Crude Oil Inventories,2010-12-01 15:30:00+00:00,Medium Impact Expected,True,17102
+M,2010-12,2011-01-03 15:00:00+00:00,0,Construction Spending m/m,2011-01-03 15:00:00+00:00,Low Impact Expected,False,17452
+M,2011-01,2011-02-01 15:00:00+00:00,0,Construction Spending m/m,2011-02-01 15:00:00+00:00,Low Impact Expected,False,17814
+M,2011-02,2011-03-01 15:00:00+00:00,0,Fed Chairman Bernanke Testifies,2011-03-01 15:00:00+00:00,High Impact Expected,True,18195
+M,2011-02,2011-03-01 15:00:00+00:00,0,Construction Spending m/m,2011-03-01 15:00:00+00:00,Low Impact Expected,False,18197
+M,2011-02,2011-03-01 15:00:00+00:00,0,Fed Monetary Policy Report,2011-03-01 15:00:00+00:00,Low Impact Expected,False,18198
+M,2011-03,2011-04-01 14:00:00+00:00,0,Construction Spending m/m,2011-04-01 14:00:00+00:00,Low Impact Expected,False,18600
+M,2011-03,2011-04-01 14:00:00+00:00,0,FOMC Member Dudley Speaks,2011-04-01 14:00:00+00:00,Low Impact Expected,False,18601
+M,2011-04,2011-05-02 14:00:00+00:00,0,Construction Spending m/m,2011-05-02 14:00:00+00:00,Low Impact Expected,False,18973
+M,2011-05,2011-06-01 14:00:00+00:00,0,Treasury Sec Geithner Speaks,2011-06-01 14:00:00+00:00,Medium Impact Expected,True,19370
+M,2011-05,2011-06-01 14:00:00+00:00,0,Construction Spending m/m,2011-06-01 14:00:00+00:00,Low Impact Expected,False,19371
+M,2011-06,2011-07-01 14:00:00+00:00,0,Construction Spending m/m,2011-07-01 14:00:00+00:00,Low Impact Expected,False,19764
+M,2011-07,2011-08-01 14:00:00+00:00,0,Construction Spending m/m,2011-08-01 14:00:00+00:00,Low Impact Expected,False,20102
+M,2011-08,2011-09-01 14:00:00+00:00,0,Construction Spending m/m,2011-09-01 14:00:00+00:00,Low Impact Expected,False,20471
+M,2011-08,2011-09-01 14:00:00+00:00,30,Natural Gas Storage,2011-09-01 14:30:00+00:00,Low Impact Expected,False,20473
+M,2011-09,2011-10-03 14:00:00+00:00,0,Construction Spending m/m,2011-10-03 14:00:00+00:00,Low Impact Expected,False,20846
+M,2011-10,2011-11-01 14:00:00+00:00,0,Construction Spending m/m,2011-11-01 14:00:00+00:00,Low Impact Expected,False,21221
+M,2011-11,2011-12-01 15:00:00+00:00,0,Construction Spending m/m,2011-12-01 15:00:00+00:00,Low Impact Expected,False,21625
+M,2011-11,2011-12-01 15:00:00+00:00,30,Natural Gas Storage,2011-12-01 15:30:00+00:00,Low Impact Expected,False,21627
+M,2011-12,2012-01-03 15:00:00+00:00,0,Construction Spending m/m,2012-01-03 15:00:00+00:00,Low Impact Expected,False,21986
+M,2012-01,2012-02-01 15:00:00+00:00,0,Construction Spending m/m,2012-02-01 15:00:00+00:00,Low Impact Expected,False,22353
+M,2012-01,2012-02-01 15:00:00+00:00,30,Crude Oil Inventories,2012-02-01 15:30:00+00:00,Medium Impact Expected,True,22355
+M,2012-02,2012-03-01 15:00:00+00:00,0,Fed Chairman Bernanke Testifies,2012-03-01 15:00:00+00:00,High Impact Expected,True,22714
+M,2012-02,2012-03-01 15:00:00+00:00,0,Construction Spending m/m,2012-03-01 15:00:00+00:00,Low Impact Expected,False,22716
+M,2012-02,2012-03-01 15:00:00+00:00,30,FOMC Member Raskin Speaks,2012-03-01 15:30:00+00:00,Medium Impact Expected,True,22718
+M,2012-02,2012-03-01 15:00:00+00:00,30,Natural Gas Storage,2012-03-01 15:30:00+00:00,Low Impact Expected,False,22719
+M,2012-03,2012-04-02 14:00:00+00:00,0,Construction Spending m/m,2012-04-02 14:00:00+00:00,Low Impact Expected,False,23111
+M,2012-04,2012-05-01 14:00:00+00:00,0,Construction Spending m/m,2012-05-01 14:00:00+00:00,Low Impact Expected,False,23486
+M,2012-05,2012-06-01 14:00:00+00:00,0,Construction Spending m/m,2012-06-01 14:00:00+00:00,Low Impact Expected,False,23897
+M,2012-06,2012-07-02 14:00:00+00:00,0,Construction Spending m/m,2012-07-02 14:00:00+00:00,Low Impact Expected,False,24269
+M,2012-07,2012-08-01 14:00:00+00:00,0,Construction Spending m/m,2012-08-01 14:00:00+00:00,Low Impact Expected,False,24615
+M,2012-07,2012-08-01 14:00:00+00:00,30,Crude Oil Inventories,2012-08-01 14:30:00+00:00,Medium Impact Expected,True,24618
+M,2012-08,2012-09-04 14:00:00+00:00,0,Construction Spending m/m,2012-09-04 14:00:00+00:00,Low Impact Expected,False,24978
+M,2012-09,2012-10-01 14:00:00+00:00,0,Construction Spending m/m,2012-10-01 14:00:00+00:00,Low Impact Expected,False,25325
+M,2012-10,2012-11-01 14:00:00+00:00,0,CB Consumer Confidence,2012-11-01 14:00:00+00:00,High Impact Expected,True,25705
+M,2012-10,2012-11-01 14:00:00+00:00,0,Construction Spending m/m,2012-11-01 14:00:00+00:00,Low Impact Expected,False,25707
+M,2012-10,2012-11-01 14:00:00+00:00,30,Natural Gas Storage,2012-11-01 14:30:00+00:00,Low Impact Expected,False,25709
+M,2012-11,2012-12-03 15:00:00+00:00,0,Construction Spending m/m,2012-12-03 15:00:00+00:00,Low Impact Expected,False,26095
+M,2012-12,2013-01-02 15:00:00+00:00,0,Construction Spending m/m,2013-01-02 15:00:00+00:00,Low Impact Expected,False,26456
+M,2013-01,2013-02-01 15:00:00+00:00,0,Construction Spending m/m,2013-02-01 15:00:00+00:00,Low Impact Expected,False,26813
+M,2013-02,2013-03-01 15:00:00+00:00,0,Construction Spending m/m,2013-03-01 15:00:00+00:00,Low Impact Expected,False,27188
+M,2013-03,2013-04-01 14:00:00+00:00,0,Construction Spending m/m,2013-04-01 14:00:00+00:00,Low Impact Expected,False,27557
+M,2013-04,2013-05-01 14:00:00+00:00,0,Construction Spending m/m,2013-05-01 14:00:00+00:00,Low Impact Expected,False,27958
+M,2013-04,2013-05-01 14:00:00+00:00,30,Crude Oil Inventories,2013-05-01 14:30:00+00:00,Medium Impact Expected,True,27961
+M,2013-05,2013-06-03 14:00:00+00:00,0,Construction Spending m/m,2013-06-03 14:00:00+00:00,Low Impact Expected,False,28360
+M,2013-06,2013-07-01 14:00:00+00:00,0,Construction Spending m/m,2013-07-01 14:00:00+00:00,Low Impact Expected,False,28726
+M,2013-07,2013-08-01 14:00:00+00:00,0,Construction Spending m/m,2013-08-01 14:00:00+00:00,Low Impact Expected,False,29082
+M,2013-07,2013-08-01 14:00:00+00:00,30,Natural Gas Storage,2013-08-01 14:30:00+00:00,Low Impact Expected,False,29084
+M,2013-08,2013-09-03 14:00:00+00:00,0,Construction Spending m/m,2013-09-03 14:00:00+00:00,Low Impact Expected,False,29439
+M,2013-11,2013-12-02 15:00:00+00:00,0,Construction Spending m/m,2013-12-02 15:00:00+00:00,Low Impact Expected,False,30573
+M,2013-12,2014-01-02 15:00:00+00:00,0,Construction Spending m/m,2014-01-02 15:00:00+00:00,Low Impact Expected,False,30947
+M,2014-01,2014-02-03 15:00:00+00:00,0,Construction Spending m/m,2014-02-03 15:00:00+00:00,Low Impact Expected,False,31314
+M,2014-02,2014-03-03 15:00:00+00:00,0,Construction Spending m/m,2014-03-03 15:00:00+00:00,Low Impact Expected,False,31676
+M,2014-03,2014-04-01 14:00:00+00:00,0,Construction Spending m/m,2014-04-01 14:00:00+00:00,Low Impact Expected,False,32064
+M,2014-03,2014-04-01 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2014-04-01 14:00:00+00:00,Low Impact Expected,False,32066
+M,2014-04,2014-05-01 14:00:00+00:00,0,Construction Spending m/m,2014-05-01 14:00:00+00:00,Low Impact Expected,False,32427
+M,2014-04,2014-05-01 14:00:00+00:00,30,Natural Gas Storage,2014-05-01 14:30:00+00:00,Low Impact Expected,False,32429
+M,2014-05,2014-06-02 14:00:00+00:00,0,Construction Spending m/m,2014-06-02 14:00:00+00:00,Low Impact Expected,False,32816
+M,2014-06,2014-07-01 14:00:00+00:00,0,Construction Spending m/m,2014-07-01 14:00:00+00:00,Low Impact Expected,False,33190
+M,2014-06,2014-07-01 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2014-07-01 14:00:00+00:00,Low Impact Expected,False,33192
+M,2014-07,2014-08-01 14:00:00+00:00,0,Construction Spending m/m,2014-08-01 14:00:00+00:00,Low Impact Expected,False,33541
+M,2014-08,2014-09-02 14:00:00+00:00,0,Construction Spending m/m,2014-09-02 14:00:00+00:00,Low Impact Expected,False,33885
+M,2014-08,2014-09-02 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2014-09-02 14:00:00+00:00,Low Impact Expected,False,33887
+M,2014-09,2014-10-01 14:00:00+00:00,0,Construction Spending m/m,2014-10-01 14:00:00+00:00,Low Impact Expected,False,34244
+M,2014-09,2014-10-01 14:00:00+00:00,30,Crude Oil Inventories,2014-10-01 14:30:00+00:00,Medium Impact Expected,True,34246
+M,2014-10,2014-11-03 15:00:00+00:00,0,Construction Spending m/m,2014-11-03 15:00:00+00:00,Low Impact Expected,False,34633
+M,2014-12,2015-01-02 15:00:00+00:00,0,Construction Spending m/m,2015-01-02 15:00:00+00:00,Low Impact Expected,False,35402
+M,2015-01,2015-02-02 15:00:00+00:00,0,Construction Spending m/m,2015-02-02 15:00:00+00:00,Low Impact Expected,False,35745
+M,2015-02,2015-03-02 15:00:00+00:00,0,Construction Spending m/m,2015-03-02 15:00:00+00:00,Low Impact Expected,False,36116
+M,2015-03,2015-04-01 14:00:00+00:00,0,Construction Spending m/m,2015-04-01 14:00:00+00:00,Low Impact Expected,False,36509
+M,2015-03,2015-04-01 14:00:00+00:00,30,Crude Oil Inventories,2015-04-01 14:30:00+00:00,Medium Impact Expected,True,36511
+M,2015-03,2015-04-01 14:00:00+00:00,30,FOMC Member Lockhart Speaks,2015-04-01 14:30:00+00:00,Medium Impact Expected,True,36512
+M,2015-04,2015-05-01 14:00:00+00:00,0,Revised UoM Consumer Sentiment,2015-05-01 14:00:00+00:00,Medium Impact Expected,True,36874
+M,2015-04,2015-05-01 14:00:00+00:00,0,Construction Spending m/m,2015-05-01 14:00:00+00:00,Low Impact Expected,False,36875
+M,2015-04,2015-05-01 14:00:00+00:00,0,Revised UoM Inflation Expectations,2015-05-01 14:00:00+00:00,Low Impact Expected,False,36877
+M,2015-05,2015-06-01 14:00:00+00:00,0,Construction Spending m/m,2015-06-01 14:00:00+00:00,Low Impact Expected,False,37264
+M,2015-06,2015-07-01 14:00:00+00:00,0,Construction Spending m/m,2015-07-01 14:00:00+00:00,Low Impact Expected,False,37656
+M,2015-06,2015-07-01 14:00:00+00:00,30,Crude Oil Inventories,2015-07-01 14:30:00+00:00,Medium Impact Expected,True,37659
+M,2015-07,2015-08-03 13:25:00+00:00,20,Final Manufacturing PMI,2015-08-03 13:45:00+00:00,Low Impact Expected,False,38013
+M,2015-07,2015-08-03 13:25:00+00:00,35,Construction Spending m/m,2015-08-03 14:00:00+00:00,Low Impact Expected,False,38015
+M,2015-08,2015-09-01 14:00:00+00:00,0,Construction Spending m/m,2015-09-01 14:00:00+00:00,Low Impact Expected,False,38370
+M,2015-08,2015-09-01 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2015-09-01 14:00:00+00:00,Low Impact Expected,False,38372
+M,2015-09,2015-10-01 14:00:00+00:00,0,Construction Spending m/m,2015-10-01 14:00:00+00:00,Low Impact Expected,False,38752
+M,2015-09,2015-10-01 14:00:00+00:00,30,Natural Gas Storage,2015-10-01 14:30:00+00:00,Low Impact Expected,False,38754
+M,2015-10,2015-11-02 15:00:00+00:00,0,Construction Spending m/m,2015-11-02 15:00:00+00:00,Low Impact Expected,False,39137
+M,2015-11,2015-12-01 15:00:00+00:00,0,Construction Spending m/m,2015-12-01 15:00:00+00:00,Low Impact Expected,False,39540
+M,2015-12,2016-01-04 15:00:00+00:00,0,Construction Spending m/m,2016-01-04 15:00:00+00:00,Low Impact Expected,False,39923
+M,2016-01,2016-02-01 15:00:00+00:00,0,Construction Spending m/m,2016-02-01 15:00:00+00:00,Low Impact Expected,False,40271
+M,2016-02,2016-03-01 15:00:00+00:00,0,Construction Spending m/m,2016-03-01 15:00:00+00:00,Low Impact Expected,False,40658
+M,2016-02,2016-03-01 15:00:00+00:00,0,RCM/TIPP Economic Optimism,2016-03-01 15:00:00+00:00,Low Impact Expected,False,40660
+M,2016-03,2016-04-01 14:00:00+00:00,0,Revised UoM Consumer Sentiment,2016-04-01 14:00:00+00:00,Medium Impact Expected,True,41052
+M,2016-03,2016-04-01 14:00:00+00:00,0,Construction Spending m/m,2016-04-01 14:00:00+00:00,Low Impact Expected,False,41053
+M,2016-03,2016-04-01 14:00:00+00:00,0,Revised UoM Inflation Expectations,2016-04-01 14:00:00+00:00,Low Impact Expected,False,41055
+M,2016-04,2016-05-02 14:00:00+00:00,0,Construction Spending m/m,2016-05-02 14:00:00+00:00,Low Impact Expected,False,41429
+M,2016-05,2016-06-01 14:00:00+00:00,0,Construction Spending m/m,2016-06-01 14:00:00+00:00,Low Impact Expected,False,41823
+M,2016-06,2016-07-01 14:00:00+00:00,0,Construction Spending m/m,2016-07-01 14:00:00+00:00,Low Impact Expected,False,42214
+M,2016-07,2016-08-01 14:00:00+00:00,0,Construction Spending m/m,2016-08-01 14:00:00+00:00,Low Impact Expected,False,42565
+M,2016-08,2016-09-01 14:00:00+00:00,0,Construction Spending m/m,2016-09-01 14:00:00+00:00,Low Impact Expected,False,42931
+M,2016-08,2016-09-01 14:00:00+00:00,30,Natural Gas Storage,2016-09-01 14:30:00+00:00,Low Impact Expected,False,42934
+M,2016-09,2016-10-03 14:00:00+00:00,0,Construction Spending m/m,2016-10-03 14:00:00+00:00,Low Impact Expected,False,43322
+M,2016-10,2016-11-01 14:00:00+00:00,0,Construction Spending m/m,2016-11-01 14:00:00+00:00,Low Impact Expected,False,43699
+M,2016-10,2016-11-01 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2016-11-01 14:00:00+00:00,Low Impact Expected,False,43701
+M,2016-11,2016-12-01 15:00:00+00:00,0,Construction Spending m/m,2016-12-01 15:00:00+00:00,Low Impact Expected,False,44119
+M,2016-11,2016-12-01 15:00:00+00:00,30,Natural Gas Storage,2016-12-01 15:30:00+00:00,Low Impact Expected,False,44122
+M,2016-12,2017-01-03 15:00:00+00:00,0,Construction Spending m/m,2017-01-03 15:00:00+00:00,Low Impact Expected,False,44487
+M,2017-01,2017-02-01 15:00:00+00:00,0,Construction Spending m/m,2017-02-01 15:00:00+00:00,Low Impact Expected,False,44861
+M,2017-01,2017-02-01 15:00:00+00:00,30,Crude Oil Inventories,2017-02-01 15:30:00+00:00,High Impact Expected,True,44864
+M,2017-02,2017-03-01 15:00:00+00:00,0,Construction Spending m/m,2017-03-01 15:00:00+00:00,Low Impact Expected,False,45234
+M,2017-02,2017-03-01 15:00:00+00:00,30,Crude Oil Inventories,2017-03-01 15:30:00+00:00,High Impact Expected,True,45237
+M,2017-03,2017-04-03 14:00:00+00:00,0,Construction Spending m/m,2017-04-03 14:00:00+00:00,Low Impact Expected,False,45654
+M,2017-03,2017-04-03 14:00:00+00:00,30,FOMC Member Dudley Speaks,2017-04-03 14:30:00+00:00,Medium Impact Expected,True,45657
+M,2017-04,2017-05-01 14:00:00+00:00,0,Construction Spending m/m,2017-05-01 14:00:00+00:00,Low Impact Expected,False,46022
+M,2017-04,2017-05-01 14:00:00+00:00,45,Treasury Sec Mnuchin Speaks,2017-05-01 14:45:00+00:00,High Impact Expected,True,46024
+M,2017-05,2017-06-01 14:00:00+00:00,0,Construction Spending m/m,2017-06-01 14:00:00+00:00,Low Impact Expected,False,46449
+M,2017-05,2017-06-01 14:00:00+00:00,30,Natural Gas Storage,2017-06-01 14:30:00+00:00,Low Impact Expected,False,46452
+M,2017-06,2017-07-03 14:00:00+00:00,0,Construction Spending m/m,2017-07-03 14:00:00+00:00,Low Impact Expected,False,46844
+M,2017-07,2017-08-01 14:00:00+00:00,0,Construction Spending m/m,2017-08-01 14:00:00+00:00,Low Impact Expected,False,47202
+M,2017-08,2017-09-01 14:00:00+00:00,0,Revised UoM Consumer Sentiment,2017-09-01 14:00:00+00:00,Medium Impact Expected,True,47569
+M,2017-08,2017-09-01 14:00:00+00:00,0,Construction Spending m/m,2017-09-01 14:00:00+00:00,Low Impact Expected,False,47570
+M,2017-08,2017-09-01 14:00:00+00:00,0,Revised UoM Inflation Expectations,2017-09-01 14:00:00+00:00,Low Impact Expected,False,47572
+M,2017-09,2017-10-02 14:00:00+00:00,0,Construction Spending m/m,2017-10-02 14:00:00+00:00,Low Impact Expected,False,47962
+M,2017-10,2017-11-01 14:00:00+00:00,0,Construction Spending m/m,2017-11-01 14:00:00+00:00,Low Impact Expected,False,48351
+M,2017-10,2017-11-01 14:00:00+00:00,30,Crude Oil Inventories,2017-11-01 14:30:00+00:00,High Impact Expected,True,48354
+M,2017-11,2017-12-01 15:00:00+00:00,0,Construction Spending m/m,2017-12-01 15:00:00+00:00,Low Impact Expected,False,48773
+M,2017-11,2017-12-01 15:00:00+00:00,15,FOMC Member Harker Speaks,2017-12-01 15:15:00+00:00,Medium Impact Expected,True,48775
+M,2017-12,2018-01-03 15:00:00+00:00,0,Construction Spending m/m,2018-01-03 15:00:00+00:00,Low Impact Expected,False,49151
+M,2018-01,2018-02-01 15:00:00+00:00,0,Construction Spending m/m,2018-02-01 15:00:00+00:00,Low Impact Expected,False,49520
+M,2018-01,2018-02-01 15:00:00+00:00,30,Natural Gas Storage,2018-02-01 15:30:00+00:00,Low Impact Expected,False,49523
+M,2018-02,2018-03-01 15:00:00+00:00,0,Fed Chair Powell Testifies,2018-03-01 15:00:00+00:00,High Impact Expected,True,49890
+M,2018-02,2018-03-01 15:00:00+00:00,0,Construction Spending m/m,2018-03-01 15:00:00+00:00,Low Impact Expected,False,49892
+M,2018-02,2018-03-01 15:00:00+00:00,34,Natural Gas Storage,2018-03-01 15:34:00+00:00,Low Impact Expected,False,49895
+M,2018-03,2018-04-02 14:00:00+00:00,0,Construction Spending m/m,2018-04-02 14:00:00+00:00,Low Impact Expected,False,50287
+M,2018-04,2018-05-01 14:00:00+00:00,0,Construction Spending m/m,2018-05-01 14:00:00+00:00,Low Impact Expected,False,50667
+M,2018-05,2018-06-01 14:00:00+00:00,0,Construction Spending m/m,2018-06-01 14:00:00+00:00,Low Impact Expected,False,51103
+M,2018-06,2018-07-02 14:00:00+00:00,0,Construction Spending m/m,2018-07-02 14:00:00+00:00,Low Impact Expected,False,51489
+M,2018-07,2018-08-01 14:00:00+00:00,0,Construction Spending m/m,2018-08-01 14:00:00+00:00,Low Impact Expected,False,51848
+M,2018-07,2018-08-01 14:00:00+00:00,30,Crude Oil Inventories,2018-08-01 14:30:00+00:00,High Impact Expected,True,51851
+M,2018-08,2018-09-04 14:00:00+00:00,0,Construction Spending m/m,2018-09-04 14:00:00+00:00,Low Impact Expected,False,52230
+M,2018-08,2018-09-04 14:00:00+00:00,2,RCM/TIPP Economic Optimism,2018-09-04 14:02:00+00:00,Low Impact Expected,False,52232
+M,2018-09,2018-10-01 14:00:00+00:00,0,Construction Spending m/m,2018-10-01 14:00:00+00:00,Low Impact Expected,False,52589
+M,2018-10,2018-11-01 14:00:00+00:00,0,Construction Spending m/m,2018-11-01 14:00:00+00:00,Low Impact Expected,False,53010
+M,2018-10,2018-11-01 14:00:00+00:00,30,Natural Gas Storage,2018-11-01 14:30:00+00:00,Low Impact Expected,False,53013
+M,2018-11,2018-12-03 15:00:00+00:00,0,Construction Spending m/m,2018-12-03 15:00:00+00:00,Low Impact Expected,False,53410
+M,2018-11,2018-12-03 15:00:00+00:00,30,FOMC Member Brainard Speaks,2018-12-03 15:30:00+00:00,Medium Impact Expected,True,53414
+M,2019-01,2019-02-01 15:00:00+00:00,0,Revised UoM Consumer Sentiment,2019-02-01 15:00:00+00:00,Medium Impact Expected,True,54155
+M,2019-01,2019-02-01 15:00:00+00:00,0,Construction Spending m/m,2019-02-01 15:00:00+00:00,Low Impact Expected,False,54156
+M,2019-01,2019-02-01 15:00:00+00:00,0,Final Wholesale Inventories m/m,2019-02-01 15:00:00+00:00,Low Impact Expected,False,54157
+M,2019-01,2019-02-01 15:00:00+00:00,0,Revised UoM Inflation Expectations,2019-02-01 15:00:00+00:00,Low Impact Expected,False,54159
+M,2019-02,2019-03-01 15:00:00+00:00,0,Revised UoM Consumer Sentiment,2019-03-01 15:00:00+00:00,Medium Impact Expected,True,54526
+M,2019-02,2019-03-01 15:00:00+00:00,0,Revised UoM Inflation Expectations,2019-03-01 15:00:00+00:00,Low Impact Expected,False,54528
+M,2019-03,2019-04-01 14:00:00+00:00,0,Business Inventories m/m,2019-04-01 14:00:00+00:00,Low Impact Expected,False,54933
+M,2019-03,2019-04-01 14:00:00+00:00,0,Construction Spending m/m,2019-04-01 14:00:00+00:00,Low Impact Expected,False,54934
+M,2019-04,2019-05-01 14:00:00+00:00,0,Construction Spending m/m,2019-05-01 14:00:00+00:00,Low Impact Expected,False,55301
+M,2019-04,2019-05-01 14:00:00+00:00,30,Crude Oil Inventories,2019-05-01 14:30:00+00:00,Low Impact Expected,False,55304
+M,2019-05,2019-06-03 14:00:00+00:00,0,Construction Spending m/m,2019-06-03 14:00:00+00:00,Low Impact Expected,False,55729
+M,2019-06,2019-07-01 14:00:00+00:00,0,Construction Spending m/m,2019-07-01 14:00:00+00:00,Low Impact Expected,False,56112
+M,2019-07,2019-08-01 14:00:00+00:00,0,Construction Spending m/m,2019-08-01 14:00:00+00:00,Low Impact Expected,False,56496
+M,2019-07,2019-08-01 14:00:00+00:00,30,Natural Gas Storage,2019-08-01 14:30:00+00:00,Low Impact Expected,False,56499
+M,2019-08,2019-09-03 14:00:00+00:00,0,Construction Spending m/m,2019-09-03 14:00:00+00:00,Low Impact Expected,False,56875
+M,2019-09,2019-10-01 14:00:00+00:00,0,Construction Spending m/m,2019-10-01 14:00:00+00:00,Low Impact Expected,False,57248
+M,2019-10,2019-11-01 14:00:00+00:00,0,Construction Spending m/m,2019-11-01 14:00:00+00:00,Low Impact Expected,False,57663
+M,2019-11,2019-12-02 15:00:00+00:00,0,Construction Spending m/m,2019-12-02 15:00:00+00:00,Low Impact Expected,False,58068
+M,2019-12,2020-01-03 15:00:00+00:00,0,Construction Spending m/m,2020-01-03 15:00:00+00:00,Low Impact Expected,False,58458
+M,2019-12,2020-01-03 15:00:00+00:00,30,Natural Gas Storage,2020-01-03 15:30:00+00:00,Low Impact Expected,False,58461
+M,2020-01,2020-02-03 15:00:00+00:00,0,Construction Spending m/m,2020-02-03 15:00:00+00:00,Low Impact Expected,False,58851
+M,2020-02,2020-03-02 15:00:00+00:00,0,Construction Spending m/m,2020-03-02 15:00:00+00:00,Low Impact Expected,False,59231
+M,2020-03,2020-04-01 14:00:00+00:00,0,Construction Spending m/m,2020-04-01 14:00:00+00:00,Low Impact Expected,False,59673
+M,2020-03,2020-04-01 14:00:00+00:00,30,Crude Oil Inventories,2020-04-01 14:30:00+00:00,Low Impact Expected,False,59676
+M,2020-04,2020-05-01 14:00:00+00:00,0,Construction Spending m/m,2020-05-01 14:00:00+00:00,Low Impact Expected,False,60073
+M,2020-05,2020-06-01 14:00:00+00:00,0,Construction Spending m/m,2020-06-01 14:00:00+00:00,Low Impact Expected,False,60475
+M,2020-06,2020-07-01 14:00:00+00:00,0,Construction Spending m/m,2020-07-01 14:00:00+00:00,Low Impact Expected,False,60882
+M,2020-06,2020-07-01 14:00:00+00:00,30,Crude Oil Inventories,2020-07-01 14:30:00+00:00,Low Impact Expected,False,60885
+M,2020-07,2020-08-03 14:00:00+00:00,0,Construction Spending m/m,2020-08-03 14:00:00+00:00,Low Impact Expected,False,61255
+M,2020-08,2020-09-01 14:00:00+00:00,0,Construction Spending m/m,2020-09-01 14:00:00+00:00,Low Impact Expected,False,61615
+M,2020-09,2020-10-01 14:00:00+00:00,0,Construction Spending m/m,2020-10-01 14:00:00+00:00,Low Impact Expected,False,62014
+M,2020-09,2020-10-01 14:00:00+00:00,30,Natural Gas Storage,2020-10-01 14:30:00+00:00,Low Impact Expected,False,62017
+M,2020-10,2020-11-02 15:00:00+00:00,0,Construction Spending m/m,2020-11-02 15:00:00+00:00,Low Impact Expected,False,62427
+M,2020-11,2020-12-01 15:00:00+00:00,0,Fed Chair Powell Testifies,2020-12-01 15:00:00+00:00,High Impact Expected,True,62833
+M,2020-11,2020-12-01 15:00:00+00:00,0,Construction Spending m/m,2020-12-01 15:00:00+00:00,Low Impact Expected,False,62835
+M,2021-01,2021-02-01 15:00:00+00:00,0,Construction Spending m/m,2021-02-01 15:00:00+00:00,Low Impact Expected,False,63580
+M,2021-02,2021-03-01 15:00:00+00:00,0,Construction Spending m/m,2021-03-01 15:00:00+00:00,Low Impact Expected,False,63960
+M,2021-03,2021-04-01 14:00:00+00:00,0,Construction Spending m/m,2021-04-01 14:00:00+00:00,Low Impact Expected,False,64399
+M,2021-03,2021-04-01 14:00:00+00:00,30,Natural Gas Storage,2021-04-01 14:30:00+00:00,Low Impact Expected,False,64402
+M,2021-04,2021-05-03 14:00:00+00:00,0,Construction Spending m/m,2021-05-03 14:00:00+00:00,Low Impact Expected,False,64787
+M,2021-05,2021-06-01 14:00:00+00:00,0,Construction Spending m/m,2021-06-01 14:00:00+00:00,Low Impact Expected,False,65208
+M,2021-05,2021-06-01 14:00:00+00:00,0,FOMC Member Quarles Speaks,2021-06-01 14:00:00+00:00,Low Impact Expected,False,65209
+M,2021-06,2021-07-01 14:00:00+00:00,0,Construction Spending m/m,2021-07-01 14:00:00+00:00,Low Impact Expected,False,65626
+M,2021-06,2021-07-01 14:00:00+00:00,30,Natural Gas Storage,2021-07-01 14:30:00+00:00,Low Impact Expected,False,65629
+M,2021-07,2021-08-02 14:00:00+00:00,0,Construction Spending m/m,2021-08-02 14:00:00+00:00,Low Impact Expected,False,65996
+M,2021-08,2021-09-01 14:00:00+00:00,0,Construction Spending m/m,2021-09-01 14:00:00+00:00,Low Impact Expected,False,66356
+M,2021-08,2021-09-01 14:00:00+00:00,30,Crude Oil Inventories,2021-09-01 14:30:00+00:00,Medium Impact Expected,True,66359
+M,2021-09,2021-10-01 14:00:00+00:00,0,Revised UoM Consumer Sentiment,2021-10-01 14:00:00+00:00,Medium Impact Expected,True,66759
+M,2021-09,2021-10-01 14:00:00+00:00,0,Construction Spending m/m,2021-10-01 14:00:00+00:00,Low Impact Expected,False,66760
+M,2021-09,2021-10-01 14:00:00+00:00,0,Revised UoM Inflation Expectations,2021-10-01 14:00:00+00:00,Low Impact Expected,False,66762
+M,2021-10,2021-11-01 14:00:00+00:00,0,Construction Spending m/m,2021-11-01 14:00:00+00:00,Low Impact Expected,False,67153
+M,2021-11,2021-12-01 15:00:00+00:00,0,Fed Chair Powell Testifies,2021-12-01 15:00:00+00:00,High Impact Expected,True,67601
+M,2021-11,2021-12-01 15:00:00+00:00,0,Treasury Sec Yellen Speaks,2021-12-01 15:00:00+00:00,Medium Impact Expected,True,67603
+M,2021-11,2021-12-01 15:00:00+00:00,0,Construction Spending m/m,2021-12-01 15:00:00+00:00,Low Impact Expected,False,67604
+M,2021-11,2021-12-01 15:00:00+00:00,30,Crude Oil Inventories,2021-12-01 15:30:00+00:00,Medium Impact Expected,True,67607
+M,2021-12,2022-01-04 15:00:00+00:00,0,JOLTS Job Openings,2022-01-04 15:00:00+00:00,High Impact Expected,True,67990
+M,2022-01,2022-02-01 15:00:00+00:00,0,JOLTS Job Openings,2022-02-01 15:00:00+00:00,High Impact Expected,True,68349
+M,2022-01,2022-02-01 15:00:00+00:00,0,Construction Spending m/m,2022-02-01 15:00:00+00:00,Low Impact Expected,False,68350
+M,2022-02,2022-03-01 15:00:00+00:00,0,Construction Spending m/m,2022-03-01 15:00:00+00:00,Low Impact Expected,False,68726
+M,2022-03,2022-04-01 14:00:00+00:00,0,Construction Spending m/m,2022-04-01 14:00:00+00:00,Low Impact Expected,False,69146
+M,2022-03,2022-04-01 14:00:00+00:00,45,President Biden Speaks,2022-04-01 14:45:00+00:00,Low Impact Expected,False,69149
+M,2022-04,2022-05-02 14:00:00+00:00,0,Construction Spending m/m,2022-05-02 14:00:00+00:00,Low Impact Expected,False,69526
+M,2022-05,2022-06-01 14:00:00+00:00,0,JOLTS Job Openings,2022-06-01 14:00:00+00:00,High Impact Expected,True,69957
+M,2022-05,2022-06-01 14:00:00+00:00,0,Construction Spending m/m,2022-06-01 14:00:00+00:00,Low Impact Expected,False,69958
+M,2022-06,2022-07-01 14:00:00+00:00,0,Construction Spending m/m,2022-07-01 14:00:00+00:00,Low Impact Expected,False,70366
+M,2022-07,2022-08-01 14:00:00+00:00,0,Construction Spending m/m,2022-08-01 14:00:00+00:00,Low Impact Expected,False,70738
+M,2022-08,2022-09-01 14:00:00+00:00,0,Construction Spending m/m,2022-09-01 14:00:00+00:00,Low Impact Expected,False,71107
+M,2022-08,2022-09-01 14:00:00+00:00,30,Natural Gas Storage,2022-09-01 14:30:00+00:00,Low Impact Expected,False,71110
+M,2022-09,2022-10-03 14:00:00+00:00,0,Construction Spending m/m,2022-10-03 14:00:00+00:00,Low Impact Expected,False,71500
+M,2022-10,2022-11-01 14:00:00+00:00,0,JOLTS Job Openings,2022-11-01 14:00:00+00:00,High Impact Expected,True,71911
+M,2022-10,2022-11-01 14:00:00+00:00,0,Construction Spending m/m,2022-11-01 14:00:00+00:00,Low Impact Expected,False,71912
+M,2022-11,2022-12-01 15:00:00+00:00,0,Construction Spending m/m,2022-12-01 15:00:00+00:00,Low Impact Expected,False,72370
+M,2022-11,2022-12-01 15:00:00+00:00,30,Natural Gas Storage,2022-12-01 15:30:00+00:00,Low Impact Expected,False,72373
+M,2022-12,2023-01-04 15:00:00+00:00,0,JOLTS Job Openings,2023-01-04 15:00:00+00:00,High Impact Expected,True,72738
+M,2023-01,2023-02-01 15:00:00+00:00,0,JOLTS Job Openings,2023-02-01 15:00:00+00:00,High Impact Expected,True,73101
+M,2023-01,2023-02-01 15:00:00+00:00,0,Construction Spending m/m,2023-02-01 15:00:00+00:00,Low Impact Expected,False,73102
+M,2023-01,2023-02-01 15:00:00+00:00,30,Crude Oil Inventories,2023-02-01 15:30:00+00:00,Low Impact Expected,False,73105
+M,2023-02,2023-03-01 15:00:00+00:00,0,Construction Spending m/m,2023-03-01 15:00:00+00:00,Low Impact Expected,False,73486
+M,2023-02,2023-03-01 15:00:00+00:00,30,Crude Oil Inventories,2023-03-01 15:30:00+00:00,Low Impact Expected,False,73489
+M,2023-03,2023-04-03 14:00:00+00:00,0,Construction Spending m/m,2023-04-03 14:00:00+00:00,Low Impact Expected,False,73911
+M,2023-04,2023-05-01 14:00:00+00:00,0,Construction Spending m/m,2023-05-01 14:00:00+00:00,Low Impact Expected,False,74286
+M,2023-05,2023-06-01 14:00:00+00:00,0,Construction Spending m/m,2023-06-01 14:00:00+00:00,Low Impact Expected,False,74740
+M,2023-05,2023-06-01 14:00:00+00:00,30,Natural Gas Storage,2023-06-01 14:30:00+00:00,Low Impact Expected,False,74742
+M,2023-06,2023-07-03 14:00:00+00:00,0,Construction Spending m/m,2023-07-03 14:00:00+00:00,Low Impact Expected,False,75138
+M,2023-07,2023-08-01 14:00:00+00:00,0,JOLTS Job Openings,2023-08-01 14:00:00+00:00,High Impact Expected,True,75500
+M,2023-07,2023-08-01 14:00:00+00:00,0,Construction Spending m/m,2023-08-01 14:00:00+00:00,Low Impact Expected,False,75502
+M,2023-07,2023-08-01 14:00:00+00:00,0,FOMC Member Goolsbee Speaks,2023-08-01 14:00:00+00:00,Low Impact Expected,False,75503
+M,2023-08,2023-09-01 14:00:00+00:00,0,Construction Spending m/m,2023-09-01 14:00:00+00:00,Low Impact Expected,False,75880
+M,2023-09,2023-10-02 14:00:00+00:00,0,Construction Spending m/m,2023-10-02 14:00:00+00:00,Low Impact Expected,False,76264
+M,2023-10,2023-11-01 14:00:00+00:00,0,JOLTS Job Openings,2023-11-01 14:00:00+00:00,High Impact Expected,True,76687
+M,2023-10,2023-11-01 14:00:00+00:00,0,Construction Spending m/m,2023-11-01 14:00:00+00:00,Low Impact Expected,False,76689
+M,2023-10,2023-11-01 14:00:00+00:00,30,Crude Oil Inventories,2023-11-01 14:30:00+00:00,Low Impact Expected,False,76691
+M,2023-11,2023-12-01 15:00:00+00:00,0,Construction Spending m/m,2023-12-01 15:00:00+00:00,Low Impact Expected,False,77139
+M,2023-11,2023-12-01 15:00:00+00:00,0,FOMC Member Goolsbee Speaks,2023-12-01 15:00:00+00:00,Low Impact Expected,False,77140
+M,2023-12,2024-01-03 15:00:00+00:00,0,JOLTS Job Openings,2024-01-03 15:00:00+00:00,High Impact Expected,True,77516
+M,2024-01,2024-02-01 15:00:00+00:00,0,Construction Spending m/m,2024-02-01 15:00:00+00:00,Low Impact Expected,False,77902
+M,2024-01,2024-02-01 15:00:00+00:00,30,Natural Gas Storage,2024-02-01 15:30:00+00:00,Low Impact Expected,False,77904
+M,2024-02,2024-03-01 15:00:00+00:00,0,Revised UoM Consumer Sentiment,2024-03-01 15:00:00+00:00,High Impact Expected,True,78292
+M,2024-02,2024-03-01 15:00:00+00:00,0,Construction Spending m/m,2024-03-01 15:00:00+00:00,Low Impact Expected,False,78294
+M,2024-02,2024-03-01 15:00:00+00:00,0,Revised UoM Inflation Expectations,2024-03-01 15:00:00+00:00,Low Impact Expected,False,78295
+M,2024-02,2024-03-01 15:00:00+00:00,15,FOMC Member Waller Speaks,2024-03-01 15:15:00+00:00,Medium Impact Expected,True,78296
+M,2024-03,2024-04-01 14:00:00+00:00,0,Construction Spending m/m,2024-04-01 14:00:00+00:00,Low Impact Expected,False,78679
+M,2024-04,2024-05-01 14:00:00+00:00,0,JOLTS Job Openings,2024-05-01 14:00:00+00:00,High Impact Expected,True,79110
+M,2024-04,2024-05-01 14:00:00+00:00,0,Construction Spending m/m,2024-05-01 14:00:00+00:00,Low Impact Expected,False,79112
+M,2024-04,2024-05-01 14:00:00+00:00,30,Crude Oil Inventories,2024-05-01 14:30:00+00:00,Low Impact Expected,False,79114
+M,2024-05,2024-06-03 14:00:00+00:00,0,Construction Spending m/m,2024-06-03 14:00:00+00:00,Low Impact Expected,False,79563
+M,2024-06,2024-07-01 14:00:00+00:00,0,Construction Spending m/m,2024-07-01 14:00:00+00:00,Low Impact Expected,False,79946
+M,2024-07,2024-08-01 14:00:00+00:00,0,Construction Spending m/m,2024-08-01 14:00:00+00:00,Low Impact Expected,False,80345
+M,2024-07,2024-08-01 14:00:00+00:00,30,Natural Gas Storage,2024-08-01 14:30:00+00:00,Low Impact Expected,False,80347
+M,2024-08,2024-09-03 14:00:00+00:00,0,Construction Spending m/m,2024-09-03 14:00:00+00:00,Low Impact Expected,False,80733
+M,2024-08,2024-09-03 14:00:00+00:00,7,RCM/TIPP Economic Optimism,2024-09-03 14:07:00+00:00,Low Impact Expected,False,80734
+M,2024-09,2024-10-01 14:00:00+00:00,0,JOLTS Job Openings,2024-10-01 14:00:00+00:00,High Impact Expected,True,81118
+M,2024-09,2024-10-01 14:00:00+00:00,0,Construction Spending m/m,2024-10-01 14:00:00+00:00,Low Impact Expected,False,81120
+M,2024-10,2024-11-01 14:00:00+00:00,0,Construction Spending m/m,2024-11-01 14:00:00+00:00,Low Impact Expected,False,81573
+M,2024-11,2024-12-02 15:00:00+00:00,0,Construction Spending m/m,2024-12-02 15:00:00+00:00,Low Impact Expected,False,82006
+M,2024-12,2025-01-03 15:00:00+00:00,30,Natural Gas Storage,2025-01-03 15:30:00+00:00,Low Impact Expected,False,82397
+M,2025-01,2025-02-03 15:00:00+00:00,0,Construction Spending m/m,2025-02-03 15:00:00+00:00,Low Impact Expected,False,82788
+M,2025-02,2025-03-03 15:00:00+00:00,0,Construction Spending m/m,2025-03-03 15:00:00+00:00,Low Impact Expected,False,83208
+M,2025-03,2025-04-01 14:00:00+00:00,0,JOLTS Job Openings,2025-04-01 14:00:00+00:00,High Impact Expected,True,83611
+M,2025-03,2025-04-01 14:00:00+00:00,0,Construction Spending m/m,2025-04-01 14:00:00+00:00,Low Impact Expected,False,83613
+M,2025-03,2025-04-01 14:00:00+00:00,34,RCM/TIPP Economic Optimism,2025-04-01 14:34:00+00:00,Low Impact Expected,False,83615
+M,2025-04,2025-05-01 14:00:00+00:00,0,Construction Spending m/m,2025-05-01 14:00:00+00:00,Low Impact Expected,False,84027
+M,2025-05,2025-06-02 14:00:00+00:00,0,Construction Spending m/m,2025-06-02 14:00:00+00:00,Low Impact Expected,False,84489
+M,2025-05,2025-06-02 14:00:00+00:00,15,FOMC Member Logan Speaks,2025-06-02 14:15:00+00:00,Low Impact Expected,False,84490
+M,2025-06,2025-07-01 14:00:00+00:00,0,JOLTS Job Openings,2025-07-01 14:00:00+00:00,High Impact Expected,True,84906
+M,2025-06,2025-07-01 14:00:00+00:00,0,Construction Spending m/m,2025-07-01 14:00:00+00:00,Low Impact Expected,False,84908
+M,2025-06,2025-07-01 14:00:00+00:00,3,RCM/TIPP Economic Optimism,2025-07-01 14:03:00+00:00,Low Impact Expected,False,84909
+M,2025-07,2025-08-01 14:00:00+00:00,0,Revised UoM Consumer Sentiment,2025-08-01 14:00:00+00:00,Medium Impact Expected,True,85298
+M,2025-07,2025-08-01 14:00:00+00:00,0,Construction Spending m/m,2025-08-01 14:00:00+00:00,Low Impact Expected,False,85299
+M,2025-07,2025-08-01 14:00:00+00:00,0,Revised UoM Inflation Expectations,2025-08-01 14:00:00+00:00,Low Impact Expected,False,85300
+M,2025-08,2025-09-02 14:00:00+00:00,0,Construction Spending m/m,2025-09-02 14:00:00+00:00,Low Impact Expected,False,85691
+M,2025-08,2025-09-02 14:00:00+00:00,5,RCM/TIPP Economic Optimism,2025-09-02 14:05:00+00:00,Low Impact Expected,False,85692
+M,2025-09,2025-10-01 14:00:00+00:00,30,Crude Oil Inventories,2025-10-01 14:30:00+00:00,Low Impact Expected,False,86107
+M,2025-10,2025-11-03 15:00:00+00:00,0,FOMC Member Goolsbee Speaks,2025-11-03 15:00:00+00:00,Low Impact Expected,False,86541
+M,2026-03,2026-04-01 14:00:00+00:00,0,Business Inventories m/m,2026-04-01 14:00:00+00:00,Low Impact Expected,False,88612
+M,2026-03,2026-04-01 14:00:00+00:00,30,Crude Oil Inventories,2026-04-01 14:30:00+00:00,Low Impact Expected,False,88614
+M,2026-05,2026-06-01 14:00:00+00:00,0,Construction Spending m/m,2026-06-01 14:00:00+00:00,Low Impact Expected,False,89489
+M,2026-06,2026-07-01 14:00:00+00:00,0,Construction Spending m/m,2026-07-01 14:00:00+00:00,Low Impact Expected,False,89899
+M,2026-06,2026-07-01 14:00:00+00:00,30,Crude Oil Inventories,2026-07-01 14:30:00+00:00,Low Impact Expected,False,89901
+M,2026-07,2026-08-03 14:00:00+00:00,0,Construction Spending m/m,2026-08-03 14:00:00+00:00,Low Impact Expected,False,90286
+M,2026-08,2026-09-01 14:00:00+00:00,0,JOLTS Job Openings,2026-09-01 14:00:00+00:00,Medium Impact Expected,True,90643
+M,2026-08,2026-09-01 14:00:00+00:00,0,Construction Spending m/m,2026-09-01 14:00:00+00:00,Low Impact Expected,False,90644
+M,2026-08,2026-09-01 14:00:00+00:00,4,RCM/TIPP Economic Optimism,2026-09-01 14:04:00+00:00,Low Impact Expected,False,90645
+M,2026-09,2026-10-01 14:00:00+00:00,0,FOMC Member Waller Speaks,2026-10-01 14:00:00+00:00,Medium Impact Expected,True,91081
+M,2026-09,2026-10-01 14:00:00+00:00,0,Construction Spending m/m,2026-10-01 14:00:00+00:00,Low Impact Expected,False,91083
+M,2026-09,2026-10-01 14:00:00+00:00,30,Natural Gas Storage,2026-10-01 14:30:00+00:00,Low Impact Expected,False,91086
+M,2026-10,2026-11-02 15:00:00+00:00,0,Construction Spending m/m,2026-11-02 15:00:00+00:00,Low Impact Expected,False,91500
+M,2026-11,2026-12-01 15:00:00+00:00,0,JOLTS Job Openings,2026-12-01 15:00:00+00:00,Medium Impact Expected,True,91923
+M,2026-11,2026-12-01 15:00:00+00:00,0,Construction Spending m/m,2026-12-01 15:00:00+00:00,Low Impact Expected,False,91924
+M,2026-11,2026-12-01 15:00:00+00:00,0,FOMC Member Bowman Speaks,2026-12-01 15:00:00+00:00,Low Impact Expected,False,91925
+M,2026-11,2026-12-01 15:00:00+00:00,2,RCM/TIPP Economic Optimism,2026-12-01 15:02:00+00:00,Low Impact Expected,False,91927
+S,2009-12,2010-01-06 15:00:00+00:00,30,Crude Oil Inventories,2010-01-06 15:30:00+00:00,Medium Impact Expected,True,12987
+S,2010-01,2010-02-03 15:00:00+00:00,0,Treasury Sec Geithner Speaks,2010-02-03 15:00:00+00:00,Low Impact Expected,False,13336
+S,2010-01,2010-02-03 15:00:00+00:00,30,Crude Oil Inventories,2010-02-03 15:30:00+00:00,Medium Impact Expected,True,13337
+S,2010-02,2010-03-03 15:00:00+00:00,30,Crude Oil Inventories,2010-03-03 15:30:00+00:00,Medium Impact Expected,True,13712
+S,2010-03,2010-04-05 14:00:00+00:00,0,Pending Home Sales m/m,2010-04-05 14:00:00+00:00,High Impact Expected,True,14109
+S,2010-04,2010-05-05 14:00:00+00:00,30,Crude Oil Inventories,2010-05-05 14:30:00+00:00,Medium Impact Expected,True,14499
+S,2010-05,2010-06-03 14:00:00+00:00,0,Factory Orders m/m,2010-06-03 14:00:00+00:00,Medium Impact Expected,True,14900
+S,2010-05,2010-06-03 14:00:00+00:00,30,Natural Gas Storage,2010-06-03 14:30:00+00:00,Low Impact Expected,False,14901
+S,2010-07,2010-08-04 14:00:00+00:00,30,Crude Oil Inventories,2010-08-04 14:30:00+00:00,Medium Impact Expected,True,15612
+S,2010-10,2010-11-03 14:00:00+00:00,0,Factory Orders m/m,2010-11-03 14:00:00+00:00,Medium Impact Expected,True,16728
+S,2010-10,2010-11-03 14:00:00+00:00,30,Crude Oil Inventories,2010-11-03 14:30:00+00:00,Medium Impact Expected,True,16729
+S,2010-11,2010-12-03 15:00:00+00:00,0,Factory Orders m/m,2010-12-03 15:00:00+00:00,Medium Impact Expected,True,17141
+S,2010-12,2011-01-05 15:00:00+00:00,30,Crude Oil Inventories,2011-01-05 15:30:00+00:00,Medium Impact Expected,True,17485
+S,2011-01,2011-02-03 15:00:00+00:00,0,Factory Orders m/m,2011-02-03 15:00:00+00:00,Medium Impact Expected,True,17854
+S,2011-01,2011-02-03 15:00:00+00:00,30,Natural Gas Storage,2011-02-03 15:30:00+00:00,Low Impact Expected,False,17855
+S,2011-02,2011-03-03 15:00:00+00:00,30,Natural Gas Storage,2011-03-03 15:30:00+00:00,Low Impact Expected,False,18239
+S,2011-04,2011-05-04 14:00:00+00:00,30,Crude Oil Inventories,2011-05-04 14:30:00+00:00,Medium Impact Expected,True,19009
+S,2011-07,2011-08-03 14:00:00+00:00,0,Factory Orders m/m,2011-08-03 14:00:00+00:00,Medium Impact Expected,True,20142
+S,2011-07,2011-08-03 14:00:00+00:00,30,Crude Oil Inventories,2011-08-03 14:30:00+00:00,Medium Impact Expected,True,20143
+S,2011-09,2011-10-05 14:00:00+00:00,30,Crude Oil Inventories,2011-10-05 14:30:00+00:00,Medium Impact Expected,True,20887
+S,2011-10,2011-11-03 14:00:00+00:00,0,Factory Orders m/m,2011-11-03 14:00:00+00:00,Medium Impact Expected,True,21262
+S,2011-10,2011-11-03 14:00:00+00:00,30,Natural Gas Storage,2011-11-03 14:30:00+00:00,Low Impact Expected,False,21263
+S,2011-11,2011-12-05 15:00:00+00:00,0,Factory Orders m/m,2011-12-05 15:00:00+00:00,Medium Impact Expected,True,21657
+S,2011-12,2012-01-05 15:00:00+00:00,30,Natural Gas Storage,2012-01-05 15:30:00+00:00,Low Impact Expected,False,22025
+S,2012-01,2012-02-03 15:00:00+00:00,0,Factory Orders m/m,2012-02-03 15:00:00+00:00,Medium Impact Expected,True,22393
+S,2012-02,2012-03-05 15:00:00+00:00,0,Factory Orders m/m,2012-03-05 15:00:00+00:00,Medium Impact Expected,True,22751
+S,2012-03,2012-04-04 14:00:00+00:00,30,Crude Oil Inventories,2012-04-04 14:30:00+00:00,Medium Impact Expected,True,23153
+S,2012-04,2012-05-03 14:00:00+00:00,30,Natural Gas Storage,2012-05-03 14:30:00+00:00,Low Impact Expected,False,23533
+S,2012-08,2012-09-06 14:00:00+00:00,30,Natural Gas Storage,2012-09-06 14:30:00+00:00,Low Impact Expected,False,25017
+S,2012-09,2012-10-03 14:00:00+00:00,30,Crude Oil Inventories,2012-10-03 14:30:00+00:00,Medium Impact Expected,True,25360
+S,2012-11,2012-12-05 15:00:00+00:00,0,Factory Orders m/m,2012-12-05 15:00:00+00:00,Medium Impact Expected,True,26134
+S,2012-11,2012-12-05 15:00:00+00:00,30,Crude Oil Inventories,2012-12-05 15:30:00+00:00,Medium Impact Expected,True,26135
+S,2012-12,2013-01-04 15:00:00+00:00,0,Factory Orders m/m,2013-01-04 15:00:00+00:00,Medium Impact Expected,True,26498
+S,2012-12,2013-01-04 15:00:00+00:00,30,Natural Gas Storage,2013-01-04 15:30:00+00:00,Low Impact Expected,False,26499
+S,2013-01,2013-02-05 15:00:00+00:00,0,RCM/TIPP Economic Optimism,2013-02-05 15:00:00+00:00,Low Impact Expected,False,26851
+S,2013-02,2013-03-05 15:00:00+00:00,0,RCM/TIPP Economic Optimism,2013-03-05 15:00:00+00:00,Low Impact Expected,False,27226
+S,2013-03,2013-04-03 14:00:00+00:00,30,Crude Oil Inventories,2013-04-03 14:30:00+00:00,Medium Impact Expected,True,27599
+S,2013-04,2013-05-03 14:00:00+00:00,0,Factory Orders m/m,2013-05-03 14:00:00+00:00,Medium Impact Expected,True,28001
+S,2013-05,2013-06-05 14:00:00+00:00,0,Factory Orders m/m,2013-06-05 14:00:00+00:00,Medium Impact Expected,True,28399
+S,2013-05,2013-06-05 14:00:00+00:00,30,Crude Oil Inventories,2013-06-05 14:30:00+00:00,Medium Impact Expected,True,28400
+S,2013-06,2013-07-03 14:00:00+00:00,0,Treasury Sec Lew Speaks,2013-07-03 14:00:00+00:00,Medium Impact Expected,True,28769
+S,2013-06,2013-07-03 14:00:00+00:00,30,Crude Oil Inventories,2013-07-03 14:30:00+00:00,Medium Impact Expected,True,28770
+S,2013-08,2013-09-05 14:00:00+00:00,0,Factory Orders m/m,2013-09-05 14:00:00+00:00,Medium Impact Expected,True,29477
+S,2013-08,2013-09-05 14:00:00+00:00,30,Natural Gas Storage,2013-09-05 14:30:00+00:00,Low Impact Expected,False,29478
+S,2013-09,2013-10-03 14:00:00+00:00,30,Natural Gas Storage,2013-10-03 14:30:00+00:00,Low Impact Expected,False,29844
+S,2013-10,2013-11-05 15:00:00+00:00,0,RCM/TIPP Economic Optimism,2013-11-05 15:00:00+00:00,Low Impact Expected,False,30219
+S,2013-11,2013-12-04 15:00:00+00:00,0,New Home Sales,2013-12-04 15:00:00+00:00,High Impact Expected,True,30611
+S,2013-11,2013-12-04 15:00:00+00:00,30,Crude Oil Inventories,2013-12-04 15:30:00+00:00,Medium Impact Expected,True,30612
+S,2013-12,2014-01-06 15:00:00+00:00,0,Factory Orders m/m,2014-01-06 15:00:00+00:00,Medium Impact Expected,True,30986
+S,2014-01,2014-02-05 15:00:00+00:00,0,FOMC Member Tarullo Speaks,2014-02-05 15:00:00+00:00,Low Impact Expected,False,31349
+S,2014-01,2014-02-05 15:00:00+00:00,30,Crude Oil Inventories,2014-02-05 15:30:00+00:00,Medium Impact Expected,True,31350
+S,2014-02,2014-03-05 14:57:00+00:00,33,Crude Oil Inventories,2014-03-05 15:30:00+00:00,Medium Impact Expected,True,31710
+S,2014-03,2014-04-03 14:00:00+00:00,30,Natural Gas Storage,2014-04-03 14:30:00+00:00,Low Impact Expected,False,32108
+S,2014-05,2014-06-04 14:00:00+00:00,30,Crude Oil Inventories,2014-06-04 14:30:00+00:00,Medium Impact Expected,True,32862
+S,2014-06,2014-07-03 14:00:00+00:00,30,Natural Gas Storage,2014-07-03 14:30:00+00:00,Low Impact Expected,False,33236
+S,2014-07,2014-08-05 14:00:00+00:00,0,Factory Orders m/m,2014-08-05 14:00:00+00:00,Medium Impact Expected,True,33573
+S,2014-07,2014-08-05 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2014-08-05 14:00:00+00:00,Low Impact Expected,False,33574
+S,2014-08,2014-09-04 14:00:00+00:00,30,Natural Gas Storage,2014-09-04 14:30:00+00:00,Low Impact Expected,False,33928
+S,2014-10,2014-11-05 15:00:00+00:00,30,Crude Oil Inventories,2014-11-05 15:30:00+00:00,Medium Impact Expected,True,34677
+S,2014-11,2014-12-03 15:00:00+00:00,30,Crude Oil Inventories,2014-12-03 15:30:00+00:00,Medium Impact Expected,True,35052
+S,2014-12,2015-01-06 15:00:00+00:00,0,Factory Orders m/m,2015-01-06 15:00:00+00:00,Medium Impact Expected,True,35431
+S,2015-01,2015-02-04 15:00:00+00:00,30,Crude Oil Inventories,2015-02-04 15:30:00+00:00,Medium Impact Expected,True,35785
+S,2015-02,2015-03-04 15:00:00+00:00,30,Crude Oil Inventories,2015-03-04 15:30:00+00:00,Medium Impact Expected,True,36156
+S,2015-03,2015-04-06 14:00:00+00:00,0,Labor Market Conditions Index m/m,2015-04-06 14:00:00+00:00,Low Impact Expected,False,36558
+S,2015-04,2015-05-05 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2015-05-05 14:00:00+00:00,Low Impact Expected,False,36910
+S,2015-05,2015-06-03 14:00:00+00:00,30,Crude Oil Inventories,2015-06-03 14:30:00+00:00,Medium Impact Expected,True,37312
+S,2015-06,2015-07-06 14:00:00+00:00,29,Labor Market Conditions Index m/m,2015-07-06 14:29:00+00:00,Low Impact Expected,False,37703
+S,2015-07,2015-08-05 14:00:00+00:00,30,Crude Oil Inventories,2015-08-05 14:30:00+00:00,Medium Impact Expected,True,38057
+S,2015-08,2015-09-03 14:00:00+00:00,30,Natural Gas Storage,2015-09-03 14:30:00+00:00,Low Impact Expected,False,38408
+S,2015-09,2015-10-05 14:00:00+00:00,0,Labor Market Conditions Index m/m,2015-10-05 14:00:00+00:00,Low Impact Expected,False,38793
+S,2015-10,2015-11-04 15:00:00+00:00,0,Fed Chair Yellen Testifies,2015-11-04 15:00:00+00:00,High Impact Expected,True,39175
+S,2015-10,2015-11-04 15:00:00+00:00,30,Crude Oil Inventories,2015-11-04 15:30:00+00:00,Medium Impact Expected,True,39177
+S,2015-11,2015-12-03 15:00:00+00:00,0,Fed Chair Yellen Testifies,2015-12-03 15:00:00+00:00,High Impact Expected,True,39584
+S,2015-11,2015-12-03 15:00:00+00:00,0,Factory Orders m/m,2015-12-03 15:00:00+00:00,Medium Impact Expected,True,39586
+S,2015-11,2015-12-03 15:00:00+00:00,30,Natural Gas Storage,2015-12-03 15:30:00+00:00,Low Impact Expected,False,39587
+S,2015-12,2016-01-06 15:00:00+00:00,0,Factory Orders m/m,2016-01-06 15:00:00+00:00,Medium Impact Expected,True,39956
+S,2015-12,2016-01-06 15:00:00+00:00,30,Crude Oil Inventories,2016-01-06 15:30:00+00:00,Medium Impact Expected,True,39957
+S,2016-01,2016-02-03 15:00:00+00:00,30,Crude Oil Inventories,2016-02-03 15:30:00+00:00,High Impact Expected,True,40318
+S,2016-02,2016-03-03 15:00:00+00:00,0,Factory Orders m/m,2016-03-03 15:00:00+00:00,Medium Impact Expected,True,40697
+S,2016-02,2016-03-03 15:00:00+00:00,30,Natural Gas Storage,2016-03-03 15:30:00+00:00,Low Impact Expected,False,40698
+S,2016-03,2016-04-05 14:00:00+00:00,0,JOLTS Job Openings,2016-04-05 14:00:00+00:00,Medium Impact Expected,True,41097
+S,2016-03,2016-04-05 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2016-04-05 14:00:00+00:00,Low Impact Expected,False,41098
+S,2016-04,2016-05-04 14:00:00+00:00,0,Factory Orders m/m,2016-05-04 14:00:00+00:00,Medium Impact Expected,True,41475
+S,2016-04,2016-05-04 14:00:00+00:00,30,Crude Oil Inventories,2016-05-04 14:30:00+00:00,High Impact Expected,True,41476
+S,2016-05,2016-06-03 14:00:00+00:00,0,Factory Orders m/m,2016-06-03 14:00:00+00:00,Medium Impact Expected,True,41872
+S,2016-07,2016-08-03 14:00:00+00:00,30,Crude Oil Inventories,2016-08-03 14:30:00+00:00,High Impact Expected,True,42606
+S,2016-08,2016-09-06 14:00:00+00:00,0,Labor Market Conditions Index m/m,2016-09-06 14:00:00+00:00,Low Impact Expected,False,42983
+S,2016-09,2016-10-05 14:00:00+00:00,0,Factory Orders m/m,2016-10-05 14:00:00+00:00,Medium Impact Expected,True,43361
+S,2016-09,2016-10-05 14:00:00+00:00,30,Crude Oil Inventories,2016-10-05 14:30:00+00:00,High Impact Expected,True,43362
+S,2016-10,2016-11-03 14:00:00+00:00,0,Factory Orders m/m,2016-11-03 14:00:00+00:00,Medium Impact Expected,True,43756
+S,2016-10,2016-11-03 14:00:00+00:00,30,Natural Gas Storage,2016-11-03 14:30:00+00:00,Low Impact Expected,False,43757
+S,2016-11,2016-12-05 15:00:00+00:00,0,Labor Market Conditions Index m/m,2016-12-05 15:00:00+00:00,Low Impact Expected,False,44160
+S,2016-12,2017-01-05 15:00:00+00:00,30,Natural Gas Storage,2017-01-05 15:30:00+00:00,Low Impact Expected,False,44527
+S,2017-01,2017-02-03 15:00:00+00:00,0,Factory Orders m/m,2017-02-03 15:00:00+00:00,Medium Impact Expected,True,44911
+S,2017-02,2017-03-03 15:00:00+00:00,15,FOMC Member Evans Speaks,2017-03-03 15:15:00+00:00,Medium Impact Expected,True,45281
+S,2017-03,2017-04-05 14:00:00+00:00,30,Crude Oil Inventories,2017-04-05 14:30:00+00:00,High Impact Expected,True,45696
+S,2017-04,2017-05-03 14:00:00+00:00,30,Crude Oil Inventories,2017-05-03 14:30:00+00:00,High Impact Expected,True,46058
+S,2017-05,2017-06-05 14:00:00+00:00,0,Factory Orders m/m,2017-06-05 14:00:00+00:00,Medium Impact Expected,True,46488
+S,2017-06,2017-07-06 14:00:00+00:00,0,FOMC Member Powell Speaks,2017-07-06 14:00:00+00:00,Medium Impact Expected,True,46895
+S,2017-07,2017-08-03 14:00:00+00:00,0,Factory Orders m/m,2017-08-03 14:00:00+00:00,Medium Impact Expected,True,47249
+S,2017-07,2017-08-03 14:00:00+00:00,30,Natural Gas Storage,2017-08-03 14:30:00+00:00,Low Impact Expected,False,47250
+S,2017-08,2017-09-06 14:00:00+00:00,0,Prelim Benchmark Payrolls Revision,2017-09-06 14:00:00+00:00,Low Impact Expected,False,47623
+S,2017-09,2017-10-04 14:00:00+00:00,30,Crude Oil Inventories,2017-10-04 14:30:00+00:00,High Impact Expected,True,48003
+S,2017-10,2017-11-03 14:00:00+00:00,0,Factory Orders m/m,2017-11-03 14:00:00+00:00,Medium Impact Expected,True,48404
+S,2017-12,2018-01-05 15:00:00+00:00,0,Factory Orders m/m,2018-01-05 15:00:00+00:00,Low Impact Expected,False,49199
+S,2018-03,2018-04-04 14:00:00+00:00,0,Factory Orders m/m,2018-04-04 14:00:00+00:00,Low Impact Expected,False,50324
+S,2018-03,2018-04-04 14:00:00+00:00,30,Crude Oil Inventories,2018-04-04 14:30:00+00:00,High Impact Expected,True,50325
+S,2018-04,2018-05-03 14:00:00+00:00,0,Factory Orders m/m,2018-05-03 14:00:00+00:00,Low Impact Expected,False,50719
+S,2018-04,2018-05-03 14:00:00+00:00,30,Natural Gas Storage,2018-05-03 14:30:00+00:00,Low Impact Expected,False,50720
+S,2018-05,2018-06-05 14:00:00+00:00,0,JOLTS Job Openings,2018-06-05 14:00:00+00:00,Low Impact Expected,False,51140
+S,2018-08,2018-09-06 14:00:00+00:00,0,FOMC Member Williams Speaks,2018-09-06 14:00:00+00:00,Medium Impact Expected,True,52268
+S,2018-08,2018-09-06 14:00:00+00:00,0,Factory Orders m/m,2018-09-06 14:00:00+00:00,Low Impact Expected,False,52269
+S,2018-08,2018-09-06 14:00:00+00:00,30,Natural Gas Storage,2018-09-06 14:30:00+00:00,Low Impact Expected,False,52270
+S,2018-09,2018-10-03 14:00:00+00:00,30,Crude Oil Inventories,2018-10-03 14:30:00+00:00,Medium Impact Expected,True,52629
+S,2018-10,2018-11-05 15:00:00+00:00,0,RCM/TIPP Economic Optimism,2018-11-05 15:00:00+00:00,Low Impact Expected,False,53050
+S,2018-11,2018-12-06 15:00:00+00:00,0,Factory Orders m/m,2018-12-06 15:00:00+00:00,Low Impact Expected,False,53474
+S,2019-01,2019-02-05 15:00:00+00:00,0,RCM/TIPP Economic Optimism,2019-02-05 15:00:00+00:00,Low Impact Expected,False,54194
+S,2019-02,2019-03-05 15:00:00+00:00,0,New Home Sales,2019-03-05 15:00:00+00:00,Low Impact Expected,False,54564
+S,2019-02,2019-03-05 15:00:00+00:00,1,RCM/TIPP Economic Optimism,2019-03-05 15:01:00+00:00,Low Impact Expected,False,54565
+S,2019-03,2019-04-03 14:00:00+00:00,30,Crude Oil Inventories,2019-04-03 14:30:00+00:00,Low Impact Expected,False,54970
+S,2019-04,2019-05-03 14:00:00+00:00,15,FOMC Member Evans Speaks,2019-05-03 14:15:00+00:00,Medium Impact Expected,True,55350
+S,2019-05,2019-06-05 14:00:00+00:00,0,FOMC Member Bowman Speaks,2019-06-05 14:00:00+00:00,Medium Impact Expected,True,55771
+S,2019-05,2019-06-05 14:00:00+00:00,30,Crude Oil Inventories,2019-06-05 14:30:00+00:00,Low Impact Expected,False,55772
+S,2019-06,2019-07-03 14:00:00+00:00,0,Factory Orders m/m,2019-07-03 14:00:00+00:00,Low Impact Expected,False,56155
+S,2019-06,2019-07-03 14:00:00+00:00,30,Crude Oil Inventories,2019-07-03 14:30:00+00:00,Low Impact Expected,False,56156
+S,2019-08,2019-09-05 14:00:00+00:00,0,Factory Orders m/m,2019-09-05 14:00:00+00:00,Low Impact Expected,False,56918
+S,2019-08,2019-09-05 14:00:00+00:00,30,Natural Gas Storage,2019-09-05 14:30:00+00:00,Low Impact Expected,False,56920
+S,2019-09,2019-10-03 14:00:00+00:00,0,Factory Orders m/m,2019-10-03 14:00:00+00:00,Low Impact Expected,False,57287
+S,2019-09,2019-10-03 14:00:00+00:00,30,Natural Gas Storage,2019-10-03 14:30:00+00:00,Low Impact Expected,False,57288
+S,2019-10,2019-11-05 15:00:00+00:00,0,JOLTS Job Openings,2019-11-05 15:00:00+00:00,Low Impact Expected,False,57703
+S,2019-10,2019-11-05 15:00:00+00:00,12,RCM/TIPP Economic Optimism,2019-11-05 15:12:00+00:00,Low Impact Expected,False,57705
+S,2019-11,2019-12-04 15:00:00+00:00,0,FOMC Member Quarles Speaks,2019-12-04 15:00:00+00:00,Low Impact Expected,False,58103
+S,2019-11,2019-12-04 15:00:00+00:00,30,Crude Oil Inventories,2019-12-04 15:30:00+00:00,Medium Impact Expected,True,58104
+S,2019-12,2020-01-07 15:00:00+00:00,0,Factory Orders m/m,2020-01-07 15:00:00+00:00,Low Impact Expected,False,58501
+S,2020-01,2020-02-05 15:00:00+00:00,30,Crude Oil Inventories,2020-02-05 15:30:00+00:00,Medium Impact Expected,True,58892
+S,2020-02,2020-03-04 15:00:00+00:00,30,Crude Oil Inventories,2020-03-04 15:30:00+00:00,Medium Impact Expected,True,59281
+S,2020-04,2020-05-05 14:00:00+00:00,1,RCM/TIPP Economic Optimism,2020-05-05 14:01:00+00:00,Low Impact Expected,False,60108
+S,2020-05,2020-06-03 14:00:00+00:00,0,Factory Orders m/m,2020-06-03 14:00:00+00:00,Low Impact Expected,False,60522
+S,2020-05,2020-06-03 14:00:00+00:00,30,Crude Oil Inventories,2020-06-03 14:30:00+00:00,Low Impact Expected,False,60523
+S,2020-07,2020-08-05 14:00:00+00:00,30,Crude Oil Inventories,2020-08-05 14:30:00+00:00,Medium Impact Expected,True,61295
+S,2020-08,2020-09-03 14:00:00+00:00,30,Natural Gas Storage,2020-09-03 14:30:00+00:00,Low Impact Expected,False,61664
+S,2020-10,2020-11-04 15:00:00+00:00,30,Crude Oil Inventories,2020-11-04 15:30:00+00:00,Low Impact Expected,False,62464
+S,2020-11,2020-12-03 15:00:00+00:00,30,Natural Gas Storage,2020-12-03 15:30:00+00:00,Low Impact Expected,False,62881
+S,2020-12,2021-01-07 15:00:00+00:00,30,Natural Gas Storage,2021-01-07 15:30:00+00:00,Low Impact Expected,False,63278
+S,2021-01,2021-02-03 15:00:00+00:00,30,Crude Oil Inventories,2021-02-03 15:30:00+00:00,Medium Impact Expected,True,63621
+S,2021-02,2021-03-03 15:00:00+00:00,30,Crude Oil Inventories,2021-03-03 15:30:00+00:00,Medium Impact Expected,True,64005
+S,2021-03,2021-04-05 14:00:00+00:00,0,Factory Orders m/m,2021-04-05 14:00:00+00:00,Low Impact Expected,False,64428
+S,2021-04,2021-05-05 14:00:00+00:00,30,Crude Oil Inventories,2021-05-05 14:30:00+00:00,Medium Impact Expected,True,64834
+S,2021-05,2021-06-03 14:00:00+00:00,30,Natural Gas Storage,2021-06-03 14:30:00+00:00,Low Impact Expected,False,65255
+S,2021-07,2021-08-04 14:00:00+00:00,0,FOMC Member Clarida Speaks,2021-08-04 14:00:00+00:00,Low Impact Expected,False,66036
+S,2021-07,2021-08-04 14:00:00+00:00,30,Crude Oil Inventories,2021-08-04 14:30:00+00:00,Medium Impact Expected,True,66037
+S,2021-08,2021-09-03 14:00:00+00:00,30,President Biden Speaks,2021-09-03 14:30:00+00:00,Low Impact Expected,False,66399
+S,2021-10,2021-11-03 14:00:00+00:00,0,Factory Orders m/m,2021-11-03 14:00:00+00:00,Low Impact Expected,False,67193
+S,2021-10,2021-11-03 14:00:00+00:00,30,Crude Oil Inventories,2021-11-03 14:30:00+00:00,Medium Impact Expected,True,67194
+S,2021-11,2021-12-03 15:00:00+00:00,0,Factory Orders m/m,2021-12-03 15:00:00+00:00,Low Impact Expected,False,67653
+S,2021-12,2022-01-06 15:00:00+00:00,0,Factory Orders m/m,2022-01-06 15:00:00+00:00,Low Impact Expected,False,68023
+S,2021-12,2022-01-06 15:00:00+00:00,30,Natural Gas Storage,2022-01-06 15:30:00+00:00,Low Impact Expected,False,68024
+S,2022-01,2022-02-03 15:00:00+00:00,0,Factory Orders m/m,2022-02-03 15:00:00+00:00,Low Impact Expected,False,68404
+S,2022-01,2022-02-03 15:00:00+00:00,30,Natural Gas Storage,2022-02-03 15:30:00+00:00,Low Impact Expected,False,68405
+S,2022-02,2022-03-03 15:00:00+00:00,0,Fed Chair Powell Testifies,2022-03-03 15:00:00+00:00,High Impact Expected,True,68780
+S,2022-02,2022-03-03 15:00:00+00:00,0,Factory Orders m/m,2022-03-03 15:00:00+00:00,Low Impact Expected,False,68782
+S,2022-02,2022-03-03 15:00:00+00:00,30,Natural Gas Storage,2022-03-03 15:30:00+00:00,Low Impact Expected,False,68783
+S,2022-03,2022-04-05 14:00:00+00:00,5,FOMC Member Brainard Speaks,2022-04-05 14:05:00+00:00,Medium Impact Expected,True,69186
+S,2022-04,2022-05-04 14:00:00+00:00,30,Crude Oil Inventories,2022-05-04 14:30:00+00:00,Low Impact Expected,False,69576
+S,2022-05,2022-06-03 14:00:00+00:00,30,FOMC Member Brainard Speaks,2022-06-03 14:30:00+00:00,Medium Impact Expected,True,70005
+S,2022-05,2022-06-03 14:00:00+00:00,30,President Biden Speaks,2022-06-03 14:30:00+00:00,Low Impact Expected,False,70006
+S,2022-06,2022-07-06 14:00:00+00:00,0,JOLTS Job Openings,2022-07-06 14:00:00+00:00,High Impact Expected,True,70415
+S,2022-07,2022-08-03 14:00:00+00:00,0,Factory Orders m/m,2022-08-03 14:00:00+00:00,Low Impact Expected,False,70779
+S,2022-07,2022-08-03 14:00:00+00:00,30,Crude Oil Inventories,2022-08-03 14:30:00+00:00,Low Impact Expected,False,70780
+S,2022-09,2022-10-05 14:00:00+00:00,30,Crude Oil Inventories,2022-10-05 14:30:00+00:00,Low Impact Expected,False,71549
+S,2022-10,2022-11-03 14:00:00+00:00,0,Factory Orders m/m,2022-11-03 14:00:00+00:00,Low Impact Expected,False,71970
+S,2022-10,2022-11-03 14:00:00+00:00,30,Natural Gas Storage,2022-11-03 14:30:00+00:00,Low Impact Expected,False,71971
+S,2022-11,2022-12-05 15:00:00+00:00,0,Factory Orders m/m,2022-12-05 15:00:00+00:00,Low Impact Expected,False,72412
+S,2022-12,2023-01-06 15:00:00+00:00,0,Factory Orders m/m,2023-01-06 15:00:00+00:00,Low Impact Expected,False,72778
+S,2023-03,2023-04-05 14:00:00+00:00,30,Crude Oil Inventories,2023-04-05 14:30:00+00:00,Low Impact Expected,False,73952
+S,2023-04,2023-05-03 14:00:00+00:00,30,Crude Oil Inventories,2023-05-03 14:30:00+00:00,Low Impact Expected,False,74326
+S,2023-05,2023-06-05 14:00:00+00:00,0,Factory Orders m/m,2023-06-05 14:00:00+00:00,Low Impact Expected,False,74773
+S,2023-06,2023-07-06 14:00:00+00:00,0,JOLTS Job Openings,2023-07-06 14:00:00+00:00,High Impact Expected,True,75184
+S,2023-07,2023-08-03 14:00:00+00:00,0,Factory Orders m/m,2023-08-03 14:00:00+00:00,Low Impact Expected,False,75545
+S,2023-07,2023-08-03 14:00:00+00:00,30,Natural Gas Storage,2023-08-03 14:30:00+00:00,Low Impact Expected,False,75546
+S,2023-08,2023-09-06 14:00:00+00:00,0,RCM/TIPP Economic Optimism,2023-09-06 14:00:00+00:00,Low Impact Expected,False,75926
+S,2023-09,2023-10-04 14:00:00+00:00,0,Factory Orders m/m,2023-10-04 14:00:00+00:00,Low Impact Expected,False,76306
+S,2023-09,2023-10-04 14:00:00+00:00,25,FOMC Member Bowman Speaks,2023-10-04 14:25:00+00:00,Low Impact Expected,False,76307
+S,2023-09,2023-10-04 14:00:00+00:00,30,Crude Oil Inventories,2023-10-04 14:30:00+00:00,Low Impact Expected,False,76308
+S,2023-09,2023-10-04 14:00:00+00:00,30,FOMC Member Goolsbee Speaks,2023-10-04 14:30:00+00:00,Low Impact Expected,False,76309
+S,2023-11,2023-12-05 15:00:00+00:00,0,JOLTS Job Openings,2023-12-05 15:00:00+00:00,High Impact Expected,True,77177
+S,2023-11,2023-12-05 15:00:00+00:00,9,RCM/TIPP Economic Optimism,2023-12-05 15:09:00+00:00,Low Impact Expected,False,77178
+S,2023-12,2024-01-05 15:00:00+00:00,0,Factory Orders m/m,2024-01-05 15:00:00+00:00,Low Impact Expected,False,77557
+S,2024-02,2024-03-05 15:00:00+00:00,0,Factory Orders m/m,2024-03-05 15:00:00+00:00,Low Impact Expected,False,78331
+S,2024-02,2024-03-05 15:00:00+00:00,36,RCM/TIPP Economic Optimism,2024-03-05 15:36:00+00:00,Low Impact Expected,False,78332
+S,2024-03,2024-04-03 14:00:00+00:00,30,Crude Oil Inventories,2024-04-03 14:30:00+00:00,Low Impact Expected,False,78727
+S,2024-05,2024-06-05 14:00:00+00:00,30,Crude Oil Inventories,2024-06-05 14:30:00+00:00,Low Impact Expected,False,79598
+S,2024-06,2024-07-03 14:00:00+00:00,0,Factory Orders m/m,2024-07-03 14:00:00+00:00,Low Impact Expected,False,79989
+S,2024-06,2024-07-03 14:00:00+00:00,30,Crude Oil Inventories,2024-07-03 14:30:00+00:00,Low Impact Expected,False,79991
+S,2024-08,2024-09-05 14:00:00+00:00,30,Natural Gas Storage,2024-09-05 14:30:00+00:00,Low Impact Expected,False,80777
+S,2024-09,2024-10-03 14:00:00+00:00,0,Factory Orders m/m,2024-10-03 14:00:00+00:00,Low Impact Expected,False,81166
+S,2024-09,2024-10-03 14:00:00+00:00,0,FOMC Member Schmid Speaks,2024-10-03 14:00:00+00:00,Low Impact Expected,False,81167
+S,2024-09,2024-10-03 14:00:00+00:00,30,Natural Gas Storage,2024-10-03 14:30:00+00:00,Low Impact Expected,False,81168
+S,2024-09,2024-10-03 14:00:00+00:00,40,FOMC Member Bostic Speaks,2024-10-03 14:40:00+00:00,Low Impact Expected,False,81169
+S,2024-11,2024-12-04 15:00:00+00:00,0,Factory Orders m/m,2024-12-04 15:00:00+00:00,Low Impact Expected,False,82043
+S,2024-11,2024-12-04 15:00:00+00:00,30,Crude Oil Inventories,2024-12-04 15:30:00+00:00,Medium Impact Expected,True,82044
+S,2024-12,2025-01-07 15:00:00+00:00,0,JOLTS Job Openings,2025-01-07 15:00:00+00:00,High Impact Expected,True,82437
+S,2025-01,2025-02-05 15:00:00+00:00,30,Crude Oil Inventories,2025-02-05 15:30:00+00:00,Medium Impact Expected,True,82831
+S,2025-02,2025-03-05 15:00:00+00:00,0,Factory Orders m/m,2025-03-05 15:00:00+00:00,Low Impact Expected,False,83252
+S,2025-02,2025-03-05 15:00:00+00:00,30,Crude Oil Inventories,2025-03-05 15:30:00+00:00,Low Impact Expected,False,83253
+S,2025-03,2025-04-03 14:00:00+00:00,30,Natural Gas Storage,2025-04-03 14:30:00+00:00,Low Impact Expected,False,83653
+S,2025-05,2025-06-04 14:00:00+00:00,30,Crude Oil Inventories,2025-06-04 14:30:00+00:00,Low Impact Expected,False,84538
+S,2025-06,2025-07-03 14:00:00+00:00,0,Factory Orders m/m,2025-07-03 14:00:00+00:00,Low Impact Expected,False,84951
+S,2025-06,2025-07-03 14:00:00+00:00,30,Natural Gas Storage,2025-07-03 14:30:00+00:00,Low Impact Expected,False,84952
+S,2025-07,2025-08-05 14:00:00+00:00,1,RCM/TIPP Economic Optimism,2025-08-05 14:01:00+00:00,Low Impact Expected,False,85333
+S,2025-08,2025-09-04 14:00:00+00:00,30,Natural Gas Storage,2025-09-04 14:30:00+00:00,Low Impact Expected,False,85736
+S,2025-10,2025-11-05 15:00:00+00:00,30,Crude Oil Inventories,2025-11-05 15:30:00+00:00,Low Impact Expected,False,86587
+S,2025-12,2026-01-07 15:00:00+00:00,0,JOLTS Job Openings,2026-01-07 15:00:00+00:00,High Impact Expected,True,87413
+S,2025-12,2026-01-07 15:00:00+00:00,0,Factory Orders m/m,2026-01-07 15:00:00+00:00,Low Impact Expected,False,87414
+S,2025-12,2026-01-07 15:00:00+00:00,30,Crude Oil Inventories,2026-01-07 15:30:00+00:00,Low Impact Expected,False,87415
+S,2026-01,2026-02-04 15:00:00+00:00,30,Crude Oil Inventories,2026-02-04 15:30:00+00:00,Low Impact Expected,False,87820
+S,2026-02,2026-03-04 15:00:00+00:00,30,Crude Oil Inventories,2026-03-04 15:30:00+00:00,Low Impact Expected,False,88249
+S,2026-04,2026-05-05 14:00:00+00:00,0,JOLTS Job Openings,2026-05-05 14:00:00+00:00,High Impact Expected,True,89073
+S,2026-04,2026-05-05 14:00:00+00:00,0,New Home Sales,2026-05-05 14:00:00+00:00,Medium Impact Expected,True,89074
+S,2026-04,2026-05-05 14:00:00+00:00,0,FOMC Member Bowman Speaks,2026-05-05 14:00:00+00:00,Low Impact Expected,False,89075
+S,2026-04,2026-05-05 14:00:00+00:00,3,RCM/TIPP Economic Optimism,2026-05-05 14:03:00+00:00,Low Impact Expected,False,89076
+S,2026-05,2026-06-03 14:00:00+00:00,0,Treasury Sec Bessent Speaks,2026-06-03 14:00:00+00:00,Medium Impact Expected,True,89530
+S,2026-05,2026-06-03 14:00:00+00:00,0,Factory Orders m/m,2026-06-03 14:00:00+00:00,Low Impact Expected,False,89531
+S,2026-05,2026-06-03 14:00:00+00:00,30,Crude Oil Inventories,2026-06-03 14:30:00+00:00,Low Impact Expected,False,89532
+S,2026-07,2026-08-05 14:00:00+00:00,30,Crude Oil Inventories,2026-08-05 14:30:00+00:00,Low Impact Expected,False,90324
+S,2026-08,2026-09-03 14:00:00+00:00,30,Natural Gas Storage,2026-09-03 14:30:00+00:00,Low Impact Expected,False,90692
+S,2026-10,2026-11-04 15:00:00+00:00,30,Crude Oil Inventories,2026-11-04 15:30:00+00:00,Low Impact Expected,False,91540
+S,2026-11,2026-12-03 15:00:00+00:00,0,Factory Orders m/m,2026-12-03 15:00:00+00:00,Low Impact Expected,False,91959
+S,2026-11,2026-12-03 15:00:00+00:00,30,Natural Gas Storage,2026-12-03 15:30:00+00:00,Low Impact Expected,False,91960

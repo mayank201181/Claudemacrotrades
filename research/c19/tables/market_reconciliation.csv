@@ -1,0 +1,10 @@
+asset,reference,horizon,n,max_abs_error,tolerance
+TY,D12b ticks,ticks30,282,0,1e-05
+TY,D12b ticks,ticks60,282,0,1e-05
+US10Y,D12b yield bp,m30,4,3.108624469e-14,1e-05
+US10Y,D12b yield bp,m60,190,6.972200595e-14,1e-05
+US10Y,D12b yield bp,close,184,7.593925488e-14,1e-05
+SPX,D12 price bp,m60,80,4.9928653e-06,1e-05
+SPX,D12 price bp,close,80,4.84472791e-06,1e-05
+DXY,D12 price bp,m60,32,4.906639031e-06,1e-05
+DXY,D12 price bp,close,32,4.516182514e-06,1e-05

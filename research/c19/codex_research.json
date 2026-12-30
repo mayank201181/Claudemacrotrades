@@ -1,0 +1,188 @@
+[
+  {
+    "topic": "December 2026 manufacturing ISM",
+    "headline": "No lean at 55.0 for 5 January 2027, 23:00 Singapore. The first-print correction is −0.057 against a ±0.868 threshold.",
+    "n": 189,
+    "base_rate": "Same neutral day-26 band produced 96 above, one exact and 92 below. Shrunk P(above) 52.3%.",
+    "caveat": "Snapshot about 11:45 Singapore on 26 December. The 54 neutral dates with the same published headlines split 27/27. Historical polls are final-poll proxies.",
+    "assets": [
+      "ISM manufacturing PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Below both thresholds. Dallas and Chicago are outstanding."
+  },
+  {
+    "topic": "December 2026 services ISM",
+    "headline": "No lean at 55.3 for 7 January 2027, 23:00 Singapore. The first-print correction is −0.201 against a ±1.097 threshold.",
+    "n": 194,
+    "base_rate": "Same neutral day-26 band produced 103 above, four exact and 87 below. Shrunk P(above) 53.2%.",
+    "caveat": "Snapshot about 11:45 Singapore on 26 December. Historical polls are final-poll proxies. Dallas, Chicago and the manufacturing ISM are outstanding.",
+    "assets": [
+      "ISM services PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Neither threshold is crossed. The three-district downside pattern was correct on seven of 14 dates."
+  },
+  {
+    "topic": "Manufacturing ISM beyond consensus",
+    "headline": "The primary pooled ridge got 12 of 22 directions right and caught five large surprises on its side against one on the other. It raised MAE from 1.299 to 1.317.",
+    "n": 22,
+    "base_rate": "104/204 releases beat. On the called dates always above also got 12/22. Two calls were exact prints.",
+    "caveat": "First prints, annual walk-forward, 2010–26. Only two calls since 2019 outside 2020–21.",
+    "assets": [
+      "ISM manufacturing PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "MAE saved +0.011 early and −0.052 late. Primary pooled MAE q 93.5%."
+  },
+  {
+    "topic": "Services ISM beyond consensus",
+    "headline": "The primary ridge got 12 of 19 signs right but raised MAE from 1.630 to 1.672. The number of hits matched always above on those dates.",
+    "n": 19,
+    "base_rate": "109/204 releases beat. On called dates the poll MAE was 2.011 versus 2.452 adjusted.",
+    "caveat": "First prints, annual walk-forward, 2010–26. Four large surprises right and three wrong.",
+    "assets": [
+      "ISM services PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "MAE saved +0.008 early and −0.096 late. Primary pooled MAE q 55.2%."
+  },
+  {
+    "topic": "Services ISM at half the model forecast SD",
+    "headline": "The alternative gate got 72/120 right, including 34/51 since 2019. The comparison without district inputs got 35/53 since 2019 at slightly lower MAE.",
+    "n": 120,
+    "base_rate": "Always above got 69/120 on the same dates. The within-year null averaged 49.2% correct. The forecast averaged 52.6% on the called side.",
+    "caveat": "First prints. Broad sign q 3.36% and MAE q 0.83%. On the earlier day-26 replay the same threshold raised MAE.",
+    "assets": [
+      "ISM services PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "B",
+    "why_rejected": "The pooled gain was only 0.008 and 2019–26 lost 0.015 points per release. Removing all district terms reduced late MAE by 0.021."
+  },
+  {
+    "topic": "Incremental value of the services district terms",
+    "headline": "Since 2019 the lower threshold got 28/37 shared calls right. The 14 calls added by the districts got 6/14 right and averaged −9.57 signed TY price bp at one hour.",
+    "n": 14,
+    "base_rate": "Full fit 34/51, without districts 35/53. The 16 calls suppressed by adding districts would have got 7/16 right. The common 37 averaged +7.51 signed TY price bp.",
+    "caveat": "First prints, forecast SD, 2019–26. Only three of the 14 additional calls had positive signed TY moves. The exclusion of 2020–21 changes the sign of the incremental MAE effect.",
+    "assets": [
+      "ISM services PMI",
+      "10-year Treasury futures"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The district contribution was −0.021 ISM points saved per release with a paired 90% year-block range of −0.081 to +0.036. This split is descriptive."
+  },
+  {
+    "topic": "Manufacturing ISM at half the model forecast SD",
+    "headline": "The alternative gate got 81/135 right. The error saving of 0.073 points per release in 2010–18 became a cost of 0.043 in 2019–26.",
+    "n": 135,
+    "base_rate": "104/204 releases beat. The within-year sign null averaged 52.9% on selected dates.",
+    "caveat": "First prints. The revised-history version improves to grade B, which does not survive the first-print requirement.",
+    "assets": [
+      "ISM manufacturing PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Pooled gain 0.018, broad MAE q 16.2%, with no improvement in the late half."
+  },
+  {
+    "topic": "Manufacturing district surprises versus their own polls",
+    "headline": "Regional poll errors signed 30/44 correctly through 2018 and 14/35 thereafter. The full adjustment increased MAE to 1.489.",
+    "n": 79,
+    "base_rate": "44/79 correct against a 54.6% within-year null and 1.299 poll MAE across all releases.",
+    "caveat": "District expectations combine calendar forecasts and explicit release estimates where available. The panel of respondents is not always identified.",
+    "assets": [
+      "ISM manufacturing PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "Negative MAE gain in both halves. Primary hit q 80.0%."
+  },
+  {
+    "topic": "Services regional poll errors",
+    "headline": "New York missed by 2.7 and Philadelphia by 3.8 in December, but no district has enough prior own-poll errors for a standardised signal.",
+    "n": 0,
+    "base_rate": "No eligible primary calls in 204 releases. Including vendor estimates generated six readings and two calls with one hit.",
+    "caveat": "Myfxbook matched a provider forecast 40/40 times when the separate economist consensus field was empty.",
+    "assets": [
+      "ISM services PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Insufficient history to estimate the predeclared signal. A model expectation is not evidence of an economist poll."
+  },
+  {
+    "topic": "Manufacturing components and revision risk",
+    "headline": "First components imply 56.65 for December against the 55.0 poll. The historical rule got 47/92 right and increased MAE to 1.852.",
+    "n": 92,
+    "base_rate": "The consensus MAE was 1.299 across 204 releases. On 125 calls using revised histories, only 62 directions also occurred on first prints.",
+    "caveat": "Contemporaneous components are available for 141 test dates. Issue-day vintages can contain same-day corrections.",
+    "assets": [
+      "ISM manufacturing PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "D",
+    "why_rejected": "Only 24/59 signs were correct in 2019–26. Even the revised-history rule increased MAE to 1.955."
+  },
+  {
+    "topic": "Services regional level unanimity before Dallas",
+    "headline": "When all usable district equivalents were below the poll on day 26, services missed 30/46 times. Exactly three usable districts, as in December, gave 7/14 and a median +0.65 surprise.",
+    "n": 46,
+    "base_rate": "Within-year chance of at least 30 hits was 0.03%, exploratory q 1.26%. Exactly two usable districts contributed 23/32.",
+    "caveat": "Day-26 input replay with final historical polls. The breadth breakdown is diagnostic and the vote is not a fitted forecast.",
+    "assets": [
+      "ISM services PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The current three-district subset has p 34.2%. No threshold or live lean was selected from this pattern."
+  },
+  {
+    "topic": "Five manufacturing districts on the same side of consensus",
+    "headline": "All five districts beat together on three dates, followed by three manufacturing beats. Five misses gave four correct signs in five dates.",
+    "n": 8,
+    "base_rate": "Within-year p 19.5% for the three beats and 18.7% for the four misses. Exploratory q 67.2% for both.",
+    "caveat": "Requires nonmissing polls in all five districts and excludes ties. All eight dates are in the verdict and combination ledger.",
+    "assets": [
+      "ISM manufacturing PMI"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "Tiny counts and all three upside examples predate 2019."
+  },
+  {
+    "topic": "Manufacturing ISM and ten-year futures",
+    "headline": "Primary calls averaged −2.73 signed price bp at an hour. Correct calls earned +4.43 on average versus −8.88 on misses and −21.07 on two exact prints.",
+    "n": 22,
+    "base_rate": "Ordinary manufacturing releases moved 13.38 absolute price bp on average at an hour across 152 dates.",
+    "caveat": "Gross futures price bp, oriented to lower prices on a beat call. Seventeen two-session drifts were available, nine aligned.",
+    "assets": [
+      "ISM manufacturing PMI",
+      "10-year Treasury futures"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The unpriced group averaged −2.97 at an hour versus −2.00 after aligned drift. No catch-up advantage."
+  },
+  {
+    "topic": "Services ISM and ten-year rates",
+    "headline": "The forecast-SD calls averaged +2.37 signed 10-year futures price bp at 60 minutes. Since 2019 the cash 10-year yield move averaged +0.42 aligned yield bp on 51 dates.",
+    "n": 120,
+    "base_rate": "Ordinary services releases moved 10.96 absolute futures price bp on average at an hour. The primary service calls averaged +0.87 aligned price bp.",
+    "caveat": "First-print alternative rule. Cash yield and futures price bp have separate units. Other publications can share the event window.",
+    "assets": [
+      "ISM services PMI",
+      "10-year Treasury futures",
+      "US 10-year yield"
+    ],
+    "as_of": "2026-12-26",
+    "grade": "C",
+    "why_rejected": "The 90% year-block range is −0.06 to +4.78 price bp. Only one qualifying service drift is available under the two-session rule."
+  }
+]

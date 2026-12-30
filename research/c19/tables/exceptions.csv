@@ -1,0 +1,180 @@
+key,utc,issue,source
+S,2007-01-04 15:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-01-09 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-01-10 15:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-02-05 15:00:00+00:00,"old business activity series, exclude",FF
+jolts,2007-02-06 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2007-02-13 12:30:00+00:00,"missing actual or poll, no news",FF
+S,2007-03-05 15:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-03-13 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-03-13 15:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-04-04 14:00:00+00:00,"old business activity series, exclude",FF
+jolts,2007-04-10 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2007-04-12 11:30:00+00:00,"missing actual or poll, no news",FF
+S,2007-05-03 14:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-05-08 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-05-08 14:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-06-05 14:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-06-12 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-06-12 14:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-07-05 14:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-07-09 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-07-10 14:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-08-03 14:00:00+00:00,"old business activity series, exclude",FF
+jolts,2007-08-08 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2007-08-14 11:30:00+00:00,"missing actual or poll, no news",FF
+S,2007-09-06 14:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-09-11 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-09-11 14:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-10-03 14:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-10-09 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-10-10 14:00:00+00:00,"missing actual or poll, no news",FF
+S,2007-11-05 15:00:00+00:00,"old business activity series, exclude",FF
+jolts,2007-11-06 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2007-11-13 12:30:00+00:00,"missing actual or poll, no news",FF
+S,2007-12-05 15:00:00+00:00,"old business activity series, exclude",FF
+nfib,2007-12-11 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2007-12-11 15:00:00+00:00,"missing actual or poll, no news",FF
+S,2008-01-04 15:00:00+00:00,"old business activity series, exclude",FF
+nfib,2008-01-08 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-01-10 15:00:00+00:00,"missing actual or poll, no news",FF
+S,2008-02-05 15:00:00+00:00,"new composite released early, use 08:55 ET bound",FF
+nfib,2008-02-12 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-02-12 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-03-11 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-03-12 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-04-08 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-04-08 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-05-13 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-05-15 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-06-10 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-06-10 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-07-07 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-07-09 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-08-12 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-08-12 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-09-09 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-09-09 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-10-07 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-10-14 11:30:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-11-11 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-11-13 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2008-12-09 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2008-12-09 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-01-13 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-01-13 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-02-10 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-02-10 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-03-10 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-03-10 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-04-07 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-04-14 11:30:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-05-12 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-05-12 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-06-09 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-06-09 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-07-07 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-07-14 11:30:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-08-11 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-08-12 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-09-08 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-09-09 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-10-09 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-10-13 11:30:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-11-10 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-11-10 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2009-12-08 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2009-12-08 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2010-01-12 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-01-12 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2010-02-09 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-02-09 15:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2010-03-09 12:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-03-09 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-04-06 14:00:00+00:00,"missing actual or poll, no news",FF
+nfib,2010-04-13 11:30:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-05-11 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-06-08 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-07-13 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-08-11 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-09-08 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-10-07 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-11-09 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2010-12-07 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-01-11 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-02-08 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-03-11 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-04-13 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-05-11 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-06-07 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-07-12 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-08-10 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-09-07 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-10-12 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-11-08 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2011-12-13 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2012-01-10 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2012-02-07 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2012-03-13 15:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2012-04-10 14:00:00+00:00,"missing actual or poll, no news",FF
+jolts,2012-05-08 14:00:00+00:00,"missing actual or poll, no news",FF
+Mflash,2012-05-24 13:00:00+00:00,"missing actual or poll, no news",FF
+Sflash,2013-11-25 14:00:00+00:00,"missing actual or poll, no news",FF
+S,2014-03-05 14:57:00+00:00,"exceptional clock retained for predictor cut, exclude intraday",FF
+M,2014-06-02 14:00:00+00:00,"FF corrected, use first 53.2, exclude intraday",FF
+M,2015-08-03 13:45:00+00:00,"use earlier calendar bound 09:25 ET for predictor cut, exclude intraday",FF
+prices,2015-08-03 13:45:00+00:00,"exceptional clock retained for predictor cut, exclude intraday",FF
+NY,2019-10-14 20:00:00+00:00,"Columbus Day placeholder, use 2019-10-15 12:30 UTC per vintage and supplementary calendar",FF
+chicago,2020-09-30 12:20:00+00:00,"conflicting 08:20 vs 09:45 ET, bound at 09:45, no exact Chicago anchor",FF
+RIC,2022-06-28 13:59:00+00:00,"FF -11 is later prior, use -19 and calendar 14:00 UTC, retain FF poll",FF
+claims,2025-11-18 08:10:00+00:00,"missing actual or poll, no news",FF
+jolts,2026-06-02 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-06-11 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+retail,2026-06-17 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-06-18 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-06-25 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+confidence,2026-06-30 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+jolts,2026-06-30 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+adp,2026-07-01 12:15:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-07-02 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-07-09 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-07-16 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-07-23 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+confidence,2026-07-28 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-07-30 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+jolts,2026-08-04 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-08-06 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-08-13 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+retail,2026-08-14 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-08-20 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+confidence,2026-08-25 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-08-27 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+jolts,2026-09-01 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+adp,2026-09-02 12:15:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-09-03 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-09-10 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+retail,2026-09-16 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-09-17 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-09-24 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+jolts,2026-09-29 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+confidence,2026-09-29 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+adp,2026-09-30 12:15:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-10-01 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-10-08 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-10-15 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-10-22 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+confidence,2026-10-27 14:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-10-29 12:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+jolts,2026-11-03 15:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+adp,2026-11-04 13:15:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-11-05 13:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-11-12 13:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+retail,2026-11-17 13:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-11-19 13:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+confidence,2026-11-24 15:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+claims,2026-11-25 13:30:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+jolts,2026-12-01 15:00:00+00:00,"calendar disagreement, retain FF, see crosscheck",TV
+Sflash,2026-12-16 14:45:00+00:00,"missing flash actual, fill from dated FF",TV
+Mflash,2026-12-16 14:45:00+00:00,"missing flash actual, fill from dated FF",TV
+M,2027-01-04 15:00:00+00:00,"empty duplicate, ignore",TV
+S,2027-01-06 15:00:00+00:00,"empty duplicate, ignore",TV
