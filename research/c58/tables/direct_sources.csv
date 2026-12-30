@@ -1,0 +1,7 @@
+file,url,bytes,sha256,prior_sha256,status
+EURCHF.zip,https://codeload.github.com/bunqii/OANDA_EURCHF_EURCHF/zip/ad40faa0c60f1776950ccb3eb792908744f5397f,78777944,9e49ac3ed769678331e9353a19651f2a64049010f8fc352bca049e867d5293b0,,new
+EURGBP.zip,https://codeload.github.com/bunqii/OANDA_EURGBP_EURGBP/zip/fed8ea3f10eacd0adbbc915b616cd739206d2c7a,81777302,ffdc88a0adf2c5b42141268d358837a44db5fd37b4042a38a9da2f99fdb7afa4,,new
+EURJPY.zip,https://codeload.github.com/bunqii/OANDA_EURJPY_EURJPY/zip/bb31d487bea0e0162c1670d54eca7daadbcd5085,91058695,7b31886674b5244c25d1902aead1bfa7bbfa4d4cb01e0a1d75a38c700e775caa,,new
+SPX500USD.zip,https://codeload.github.com/bunqii/OANDA_SPX500USD_US-SPX-500/zip/83da36798026887a8d04adbbec3c162e6a54f0fa,58499029,6f5d7723e7afca39022309783054e2a095980d199efb0d7fad348f4fae237152,,new
+USB02YUSD.zip,https://codeload.github.com/bunqii/OANDA_USB02YUSD_US-2Y-T-Note/zip/ec0678041a952c52624679fa6fd6e38e85d91954,20618352,8f7a08ab0f276ac81ebb08149463aed6d0529212562d1237ce4879026ccdfddc,,new
+USB10YUSD.zip,https://codeload.github.com/bunqii/OANDA_USB10YUSD_US-10Y-T-Note/zip/72e3e13d3b9a2ae042a70bd18437c66733b9e0e2,43053758,30bc3286d58bc9c369ec987ca110f4a1fd4ea1ba378b44d7ba0ee2c902cc069e,,new

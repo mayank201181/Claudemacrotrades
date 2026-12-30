@@ -1,0 +1,7 @@
+poll,span,sample,basis,n,miss,exact,rest_n,rest_miss,rest_exact,available_cents,created,hidden,gain,mae,mae_corrected,fisher_id,sign_id,score_id
+0.3,all,all,published,30,16,8,56,16,17,30,0,2,0.0033333333333,0.11333333333,0.11,jobs63,jobs64,jobs65
+0.3,early,all,published,2,1,1,16,5,6,2,0,1,0,0.1,0.1,jobs75,jobs76,jobs77
+0.3,late,all,published,28,15,7,40,11,11,28,0,1,0.0035714285714,0.11428571429,0.11071428571,jobs81,jobs82,jobs83
+0.3,ex20,all,published,27,15,7,52,14,16,27,0,2,0.0055555555556,0.10740740741,0.10185185185,jobs93,jobs94,jobs95
+0.3,late_ex20,all,published,25,14,6,36,9,10,25,0,1,0.006,0.108,0.102,jobs105,jobs106,jobs107
+0.3,pandemic,all,published,3,1,1,4,2,1,3,0,0,-0.016666666667,0.16666666667,0.18333333333,jobs117,jobs118,jobs119

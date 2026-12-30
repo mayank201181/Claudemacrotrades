@@ -1,0 +1,5 @@
+file,url,bytes,sha256,prior_sha256,status
+proof/myfxbook_scraper.py.txt,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/scripts/myfxbook_scraper.py,16535,ffcd7fce499df25e11f5b205eefe4ad56cbb7f2c54a55c9a2e9d0406efdf30b6,,new
+proof/forex_factory_scraper.py.txt,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/scripts/forex_factory_scraper.py,23423,e65218bf75aaa8e063a1bf8b03302d2beb3e345e2fcef1f2871ae30b6eb7062a,,new
+proof/pmi_data_heatmap_summary.csv.txt,https://raw.githubusercontent.com/robertobuso/ism-report-analysis/f7b14a0d33e248204f97310d0a492024f500d49a/pmi_data_heatmap_summary.csv,7758,f6323c0a771f74c389c736cf4d0468d22fa6ff7c128786bc7c6b7a82ad42bd49,,new
+proof/calendar.py.txt,https://raw.githubusercontent.com/wwm9213/finance-calendar/6bf8a3ca152cfacc7e32a5cefa035bb3f27b263a/src/calendar.py,11831,8f9ce0d7026502a070a85f488cfa3c3235b5b41e89765596ad08d583db8a4b55,,new

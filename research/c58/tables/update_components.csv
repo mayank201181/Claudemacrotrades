@@ -1,0 +1,9 @@
+release,rule,n,score,vote,mechanical,effect,sd,estimate,legs,final
+M_prices,district,3,1,1,above,1.1683214908,4.6732859633,,"{'DAL': 4.1, 'NY': 12.1, 'PHL': -6.9}",True
+M_prices,commodities,4,-2,-1,below,-1.1683214908,4.6732859633,,"{'oil': -1.47, 'gasoline': -0.0162, 'copper': -0.007, 'steel': 18.0}",False
+M_orders,district,3,3,1,above,0.6019405515,2.407762206,,"{'DAL': 6.1, 'NY': 6.0, 'PHL': 21.9}",True
+M_employment,district,3,-1,-1,below,-0.8467947001,3.3871788004,,"{'DAL': -3.6, 'NY': 6.9, 'PHL': -6.3}",True
+S_prices,district,2,-2,-1,below,-0.76032368452,3.0412947381,,"{'NY': -0.9, 'PHL': -9.1}",True
+S_prices,commodities,4,-2,-1,below,-0.76032368452,3.0412947381,,"{'oil': -1.47, 'gasoline': -0.0162, 'copper': -0.007, 'steel': 18.0}",False
+S_orders,district,1,-1,,none,,3.7608554999,,{'PHL': -6.1},True
+S_employment,district,2,0,0,none,0,2.8950261606,,"{'NY': -4.9, 'PHL': 7.4}",True
