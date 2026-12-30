@@ -43,6 +43,15 @@ def fetch():
         requests.append((name, RAW+'ravi-kumar0025/SilverAI/8e55eeb54e501515f7341a53fd17ffee5b366610/data/raw/dukascopy/'+symbol+'.csv', pin))
     requests.append(('xag2023.csv.gz', RAW+'super3461/Trading-data/a97fb0414afadab47f4c8d82ea81e990f96aa133/m1/SILVER_XAG/SILVER_XAG_1m_2023.csv.gz',
                      '3591a550b7ea221f89fd09c71dbcdde18a250df057893b9501883c413aa66e59'))
+    # Existing UTC M1 backup, also for holes in EPSOFT's 2019–22 file set.
+    # Retain these as supplementary observations only.
+    for year, digest in [
+        (2019,'79ebc535a2a2078f6092b8849531c6e4adab602972c04382b1f71e1380be531c'),
+        (2020,'6ed20baa7b6e4a7f913d810c8af2258a1a8ecc416e1171287ab5178360f9b390'),
+        (2021,'9fa84be6fe478c2f0b3fb967d316b20b23891acc95571c72b704a59b1281e01f'),
+        (2022,'b84cc7efeead5c9cbc53c5040abf679f6a5a5d72d8134478b6041629d03b7ab3')]:
+        requests.append((f'xag{year}.csv.gz', RAW+'super3461/Trading-data/a97fb0414afadab47f4c8d82ea81e990f96aa133/'
+                         f'm1/SILVER_XAG/SILVER_XAG_1m_{year}.csv.gz', digest))
     for ticker in ['GCZ26.CMX', 'GCG27.CMX', 'SIH27.CMX']:
         requests.append((ticker+'.5m.json', f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=5m&period1=1793577600&period2=1798588800', None))
     requests.append(('GCG27.CMX.1m.json', 'https://query1.finance.yahoo.com/v8/finance/chart/GCG27.CMX?interval=1m&period1=1796083200&period2=1796169600', None))
@@ -148,8 +157,8 @@ def dukascopy(name, step):
     return x
 
 
-def silver_2023():
-    x = pd.read_csv(CACHE/'xag2023.csv.gz')
+def silver_minutes(year):
+    x = pd.read_csv(CACHE/f'xag{year}.csv.gz')
     x.index = pd.DatetimeIndex(pd.to_datetime(x.t,unit='s',utc=True)).tz_convert(NY).tz_localize(None) + pd.Timedelta('1min')
     x = x[x.c.between(x.l,x.h) & x.l.gt(0)].between_time('10:00','10:30')
     assert x.index.is_unique
