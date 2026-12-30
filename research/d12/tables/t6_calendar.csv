@@ -1,0 +1,41 @@
+index,year,rule,d0,d1,d2,d3,d4,clock,provider_notice
+BCOM,2008,Jan BD6-10,2008-01-09,2008-01-10,2008-01-11,2008-01-14,2008-01-15,10 observed index dates match XNYS,unverified
+BCOM,2009,Jan BD6-10,2009-01-09,2009-01-12,2009-01-13,2009-01-14,2009-01-15,10 observed index dates match XNYS,unverified
+BCOM,2010,Jan BD6-10,2010-01-11,2010-01-12,2010-01-13,2010-01-14,2010-01-15,10 observed index dates match XNYS,unverified
+BCOM,2011,Jan BD6-10,2011-01-10,2011-01-11,2011-01-12,2011-01-13,2011-01-14,10 observed index dates match XNYS,unverified
+BCOM,2012,Jan BD6-10,2012-01-10,2012-01-11,2012-01-12,2012-01-13,2012-01-17,10 observed index dates match XNYS,unverified
+BCOM,2013,Jan BD6-10,2013-01-09,2013-01-10,2013-01-11,2013-01-14,2013-01-15,10 observed index dates match XNYS,unverified
+BCOM,2014,Jan BD6-10,2014-01-09,2014-01-10,2014-01-13,2014-01-14,2014-01-15,10 observed index dates match XNYS,unverified
+BCOM,2015,Jan BD6-10,2015-01-09,2015-01-12,2015-01-13,2015-01-14,2015-01-15,10 observed index dates match XNYS,unverified
+BCOM,2016,Jan BD6-10,2016-01-11,2016-01-12,2016-01-13,2016-01-14,2016-01-15,10 observed index dates match XNYS,unverified
+BCOM,2017,Jan BD6-10,2017-01-10,2017-01-11,2017-01-12,2017-01-13,2017-01-17,10 observed index dates match XNYS,unverified
+BCOM,2018,Jan BD6-10,2018-01-09,2018-01-10,2018-01-11,2018-01-12,2018-01-16,10 observed index dates match XNYS,unverified
+BCOM,2019,Jan BD6-10,2019-01-09,2019-01-10,2019-01-11,2019-01-14,2019-01-15,10 observed index dates match XNYS,unverified
+BCOM,2020,Jan BD6-10,2020-01-09,2020-01-10,2020-01-13,2020-01-14,2020-01-15,10 observed index dates match XNYS,unverified
+BCOM,2021,Jan BD6-10,2021-01-11,2021-01-12,2021-01-13,2021-01-14,2021-01-15,10 observed index dates match XNYS,unverified
+BCOM,2022,Jan BD6-10,2022-01-10,2022-01-11,2022-01-12,2022-01-13,2022-01-14,10 observed index dates match XNYS,unverified
+BCOM,2023,Jan BD6-10,2023-01-10,2023-01-11,2023-01-12,2023-01-13,2023-01-17,10 observed index dates match XNYS,unverified
+BCOM,2024,Jan BD6-10,2024-01-09,2024-01-10,2024-01-11,2024-01-12,2024-01-16,10 observed index dates match XNYS,unverified
+BCOM,2025,Jan BD6-10,2025-01-10,2025-01-13,2025-01-14,2025-01-15,2025-01-16,10 observed index dates match XNYS,unverified
+BCOM,2026,Jan BD6-10,2026-01-09,2026-01-12,2026-01-13,2026-01-14,2026-01-15,10 observed index dates match XNYS,unverified
+BCOM,2027,Jan BD6-10,2027-01-11,2027-01-12,2027-01-13,2027-01-14,2027-01-15,projected XNYS,unverified
+GSCI,2008,Jan BD5-9,2008-01-08,2008-01-09,2008-01-10,2008-01-11,2008-01-14,10 observed index dates match XNYS,unverified
+GSCI,2009,Jan BD5-9,2009-01-08,2009-01-09,2009-01-12,2009-01-13,2009-01-14,10 observed index dates match XNYS,unverified
+GSCI,2010,Jan BD5-9,2010-01-08,2010-01-11,2010-01-12,2010-01-13,2010-01-14,10 observed index dates match XNYS,unverified
+GSCI,2011,Jan BD5-9,2011-01-07,2011-01-10,2011-01-11,2011-01-12,2011-01-13,10 observed index dates match XNYS,unverified
+GSCI,2012,Jan BD5-9,2012-01-09,2012-01-10,2012-01-11,2012-01-12,2012-01-13,10 observed index dates match XNYS,unverified
+GSCI,2013,Jan BD5-9,2013-01-08,2013-01-09,2013-01-10,2013-01-11,2013-01-14,10 observed index dates match XNYS,unverified
+GSCI,2014,Jan BD5-9,2014-01-08,2014-01-09,2014-01-10,2014-01-13,2014-01-14,10 observed index dates match XNYS,unverified
+GSCI,2015,Jan BD5-9,2015-01-08,2015-01-09,2015-01-12,2015-01-13,2015-01-14,10 observed index dates match XNYS,unverified
+GSCI,2016,Jan BD5-9,2016-01-08,2016-01-11,2016-01-12,2016-01-13,2016-01-14,10 observed index dates match XNYS,unverified
+GSCI,2017,Jan BD5-9,2017-01-09,2017-01-10,2017-01-11,2017-01-12,2017-01-13,10 observed index dates match XNYS,unverified
+GSCI,2018,Jan BD5-9,2018-01-08,2018-01-09,2018-01-10,2018-01-11,2018-01-12,10 observed index dates match XNYS,unverified
+GSCI,2019,Jan BD5-9,2019-01-08,2019-01-09,2019-01-10,2019-01-11,2019-01-14,10 observed index dates match XNYS,unverified
+GSCI,2020,Jan BD5-9,2020-01-08,2020-01-09,2020-01-10,2020-01-13,2020-01-14,10 observed index dates match XNYS,unverified
+GSCI,2021,Jan BD5-9,2021-01-08,2021-01-11,2021-01-12,2021-01-13,2021-01-14,10 observed index dates match XNYS,unverified
+GSCI,2022,Jan BD5-9,2022-01-07,2022-01-10,2022-01-11,2022-01-12,2022-01-13,10 observed index dates match XNYS,unverified
+GSCI,2023,Jan BD5-9,2023-01-09,2023-01-10,2023-01-11,2023-01-12,2023-01-13,10 observed index dates match XNYS,unverified
+GSCI,2024,Jan BD5-9,2024-01-08,2024-01-09,2024-01-10,2024-01-11,2024-01-12,10 observed index dates match XNYS,unverified
+GSCI,2025,Jan BD5-9,2025-01-08,2025-01-10,2025-01-13,2025-01-14,2025-01-15,10 observed index dates match XNYS,unverified
+GSCI,2026,Jan BD5-9,2026-01-08,2026-01-09,2026-01-12,2026-01-13,2026-01-14,10 observed index dates match XNYS,unverified
+GSCI,2027,Jan BD5-9,2027-01-08,2027-01-11,2027-01-12,2027-01-13,2027-01-14,projected XNYS,unverified

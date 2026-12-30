@@ -1,0 +1,8 @@
+article_id,provider,publication_day,note,source
+565b0ccb54788a3f7eb2741b827e2d0a6053cdb45bc3c912323b193021883b0d,reuters,2019-09-30,Several buckets reduced. Quarterly frequency and aggregate not established.,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip
+35387e27b1621beb5ec65d293b5aeb17432aef87c4a4a3d0ce8bb8a38f41c747,reuters,2021-06-29,Trim reported. Quarterly frequency and aggregate not established.,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip
+f61c7239b892b43af02bdbdd6598c05d7834497a0d7af5fbd3b1c35d22b84dcc,reuters,2023-03-31,Quarterly minimum cut. Larger maximum too. No aggregate conclusion.,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip
+d1c2425e2d6efffc47d89ea5a346ab540baa82db25bb45b514b9e81a50a60a09,reuters,2023-03-31,Quarterly maximum raised. See same-date minimum.,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip
+e7326f17e9188a4f94687b4f2147ca03830947af2b1f20401547ea66025d91a4,reuters,2024-07-31,BoJ reduction plan announced with a hike.,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip
+65ee70542571186690b5bfd17b13e14d7ccce19a2949c500d16abb43ddff91dd,bloomberg,2025-06-17,BoJ extends the path with slower reductions. Rate held.,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip
+15ee8a5dc3853c8d3fc4a7c41e07001a93a6a685c1746a115c60c53456456e87,reuters,2026-06-16,"BoJ reaffirms through Q1 2027, adds April step. Rate hiked.",https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip

@@ -1,0 +1,55 @@
+date,NSE_close,Yahoo,used,XBOM_session
+2007-11-09,5663.2500000,absent,NSE mirror,True
+2008-10-28,2684.6000000,absent,NSE mirror,True
+2008-11-27,,blank,no NSE session,False
+2009-01-01,3033.4500000,absent,NSE mirror,True
+2009-04-30,,blank,no NSE session,False
+2009-10-13,,blank,no NSE session,False
+2009-10-17,5141.8000000,absent,NSE mirror,False
+2010-02-06,4757.2500000,blank,NSE mirror,False
+2010-11-05,6312.4500000,absent,NSE mirror,True
+2011-05-31,5560.1500000,blank,NSE mirror,True
+2011-07-14,5599.8000000,blank,NSE mirror,True
+2011-10-26,5201.8000000,absent,NSE mirror,True
+2011-11-24,4756.4500000,blank,NSE mirror,True
+2011-12-26,4779.0000000,blank,NSE mirror,True
+2012-01-02,4636.7500000,blank,NSE mirror,True
+2012-01-07,4746.9000000,blank,NSE mirror,False
+2012-03-03,5359.4000000,blank,NSE mirror,False
+2012-04-28,5209.0000000,absent,NSE mirror,False
+2012-05-21,4906.0500000,blank,NSE mirror,True
+2012-08-28,5334.6000000,blank,NSE mirror,True
+2012-09-08,5358.7000000,blank,NSE mirror,False
+2012-10-26,5664.3000000,absent,NSE mirror,True
+2012-11-11,,blank,no NSE session,False
+2012-11-13,5666.9500000,absent,NSE mirror,True
+2013-01-01,5950.8500000,blank,NSE mirror,True
+2013-05-11,6107.2500000,absent,NSE mirror,False
+2013-11-03,6317.3500000,absent,NSE mirror,False
+2014-01-01,6301.6500000,blank,NSE mirror,True
+2014-02-17,6073.3000000,blank,NSE mirror,True
+2014-03-22,6494.9000000,blank,NSE mirror,False
+2014-04-24,,blank,no NSE session,False
+2014-10-15,,blank,no NSE session,False
+2014-10-23,8014.5500000,absent,NSE mirror,False
+2015-01-01,8284.0000000,blank,NSE mirror,True
+2015-02-28,8901.8500000,blank,NSE mirror,False
+2015-04-15,8750.2000000,blank,NSE mirror,True
+2015-11-11,7825.0000000,absent,NSE mirror,False
+2016-01-01,7963.2000000,blank,NSE mirror,True
+2016-08-12,8672.1500000,blank,NSE mirror,True
+2016-10-30,8625.7000000,absent,NSE mirror,False
+2018-01-01,10435.5500000,blank,NSE mirror,True
+2019-01-01,10910.1000000,blank,NSE mirror,True
+2019-02-13,10793.6500000,absent,NSE mirror,True
+2019-03-29,11623.9000000,absent,NSE mirror,True
+2019-10-27,11627.1500000,blank,NSE mirror,False
+2020-02-01,11661.8500000,absent,NSE mirror,False
+2020-11-14,12780.2500000,blank,NSE mirror,False
+2023-11-12,19525.5500000,absent,NSE mirror,False
+2024-01-20,21571.8000000,absent,NSE mirror,True
+2024-03-02,22378.4000000,absent,NSE mirror,False
+2024-05-18,22502.0000000,absent,NSE mirror,False
+2026-01-15,,blank,no NSE session,False
+2026-02-01,24825.4500000,absent,NSE mirror,False
+2026-11-08,24986.4000000,absent,NSE mirror,False

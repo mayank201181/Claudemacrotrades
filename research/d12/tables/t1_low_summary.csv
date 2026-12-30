@@ -1,0 +1,7 @@
+asset,group,n,crossing_n,same_year_break_n,to_dec_close_first_break_n,after_dec_close_first_break_n,within_60_n,within_60_pct,base_n,base_crossing_n,base_same_year_break_n,base_to_dec_close_first_break_n,base_after_dec_close_first_break_n,base_within_60_n,base_within_60_pct
+CGB10,Words,2,1,1,1,0,2,100,1683,361,925,243,49,1217,72.31134878
+CGB10,Actions,4,0,4,0,0,4,100,1683,361,925,243,49,1217,72.31134878
+CGB10,All,6,1,5,1,0,6,100,1683,361,925,243,49,1217,72.31134878
+CGB30,Words,2,1,1,1,0,2,100,1683,361,966,263,12,1241,73.73737374
+CGB30,Actions,4,0,4,0,0,4,100,1683,361,966,263,12,1241,73.73737374
+CGB30,All,6,1,5,1,0,6,100,1683,361,966,263,12,1241,73.73737374
