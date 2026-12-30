@@ -203,9 +203,26 @@ def futures(sym, dates):
 def rolls(dates):
     """Independent contract IDs, not assumed to be the source of the M5 history."""
     q = pd.DataFrame(index=dates)
-    for sy, a in [("US2","TU"), ("US5","FV"), ("US10","TY")]:
+    # The original archive stops in March 2024. Add only missing later
+    # dates from the identical series used in the JGB contract audit.
+    extension = ("https://raw.githubusercontent.com/BorderCollieLover/pysystemtrade/"
+                 "22342a773e310abd63d8281b1b7bee4c0de3f92e/data/futures/multiple_prices_csv_spliced/")
+    checksums = {"US2":"d33d9ec35e944f378ff41f72ef0738a26bf06c09a4bf5d87e14729bf92d4689f",
+                 "US5":"d7a4719ace51dbe4696b6fc62cb5e6fd185b031fc8ac0136b6ea2569a7fcc845",
+                 "US10":"07d4739bb4d27f5d998c4d17cb154cbcace14aec3fbaae6bd42025248ad37f5f",
+                 "DX":"a484ec8461cc11fd486557017f0b43dca0470ef76d97fb74eccefb06e10178a4"}
+    for sy, a in [("US2","TU"), ("US5","FV"), ("US10","TY"), ("DX","DX")]:
         url = f"https://raw.githubusercontent.com/robcarver17/pysystemtrade/{CARVER}/data/futures/multiple_prices_csv/{sy}.csv"
-        d = pd.read_csv(BytesIO(get(sy+".csv", url)), parse_dates=["DATETIME"], index_col="DATETIME")
+        ext = pd.read_csv(BytesIO(get(sy+"_late.csv", extension+sy+".csv", checksums[sy])),
+                          parse_dates=["DATETIME"], index_col="DATETIME")
+        if sy == "DX":
+            d = ext
+            q[a+"_ID_source"] = "extension"
+        else:
+            orig = pd.read_csv(BytesIO(get(sy+".csv", url)),parse_dates=["DATETIME"], index_col="DATETIME")
+            cutoff = orig.index.max().normalize()
+            d = pd.concat([orig, ext[ext.index.normalize()>cutoff]])
+            q[a+"_ID_source"] = np.where(dates>cutoff,"extension","original")
         d = d.dropna(subset=["PRICE", "PRICE_CONTRACT"]).sort_index()
         day = d.groupby(d.index.normalize())
         last = day.last()
@@ -261,7 +278,7 @@ def path(t, q):
     assert np.allclose(b.loc[idx, "USDJPY"], cases.loc[idx, "USDJPY_hour"], atol=1e-5)
     cases["basket_bp"] = b.basket_bp
     cases["basket_against"] = -cases.sign * cases.basket_bp
-    cases["DX_intraday_roll_assumed"] = 0.0 * cases.DX_hour
+    cases["DX_intraday_roll_assumed"] = 0.0 * cases.DX_hour.where(~cases.DX_IDs_day.gt(1))
     for g in ["full", "delay"]:
         x = cases[[g+"_low",g+"_high"]].mul(cases.sign, axis=0)
         cases[g+"_mae_net"] = x.min(axis=1) - cases.cost_128
