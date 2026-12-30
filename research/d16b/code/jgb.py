@@ -180,6 +180,10 @@ def compare_sessions(y,dates,hikes):
     a['regular']=a.date.isin(set().union(*dates.values()))
     a['ten']=a.date.isin(dates[10])
     a['leg']=np.where(a.hike.dt.year==a.date.dt.year,'same year','new year')
+    # When D-1 is the last December close, the overnight gap belongs to January.
+    turn=a.date.dt.year.ne(a.prior.dt.year)
+    a['dec_bp']=np.where(turn,0,np.nan)
+    a['jan_bp']=a.bp.where(turn)
     save(a,'sessions')
     rows=[]
     for (h,leg),g in a.groupby(['hike','leg']):
