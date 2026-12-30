@@ -606,15 +606,20 @@ class Ledger:
                                    headers={"x-api-key": api_key}))
 
     def video(self, vid, api_key):
-        """(exact time, title) of one video."""
+        """(time, title, exact) of one video. The provider often knows the day only and then says midnight: that is taken as
+        the end of the day in California, the latest it can mean, so that a new video is never called old."""
         if vid not in self.times:
             if time.time() > self.until:
                 raise Stop
             j = self.ask("video", api_key, timeout=30, id=vid)
+            if not j.get("uploadDate"):
+                raise ValueError("no date")
             self.times[vid] = [j["uploadDate"], j.get("title") or "untitled"]
         when, title = self.times[vid]
         when = dt.datetime.fromisoformat(when.replace("Z", "+00:00"))
-        return (when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)), title
+        when = when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)
+        exact = (when.hour, when.minute, when.second) != (0, 0, 0)
+        return when if exact else min(self.now, when + dt.timedelta(hours=32)), title, exact
 
 
 def fallback_lists(ch, recent, api_key, led):
@@ -657,16 +662,17 @@ def fallback_uploads(ch, since, done, api_key, led):
         bad = 0
         for vid in new:
             try:
-                when, title = led.video(vid, api_key)
+                when, title, exact = led.video(vid, api_key)
             except Exception as e:  # noqa: BLE001
-                bad += 1            # one private or coming video must not cost the channel
+                bad += 1
                 if isinstance(e, Stop) or bad > 2:
                     led.short.append(ch["name"])
                     break
+                rows[vid] = (vid, None, asked, True)    # stands above what is known to be old, so rather read it than lose it
                 continue
             if when < since:
                 break
-            rows[vid] = (vid, title, when, False)
+            rows[vid] = (vid, title, when, not exact)
     return list(rows.values())
 
 
@@ -699,8 +705,8 @@ def fallback(chans, since, state, api_key, now):
         vid, title, when, before = row
         if exact and before:
             got = _safe(led.video, vid, api_key)
-            if not isinstance(got, Exception):
-                return vid, got[1], got[0], False
+            if not isinstance(got, Exception) and got[0] >= since:
+                return vid, got[1], got[0], not got[2]
         if title is None:
             title = _safe(video_title, vid)
             title = "untitled" if isinstance(title, Exception) else title

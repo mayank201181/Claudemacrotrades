@@ -29,7 +29,8 @@ first and send only what they lack to Podwise, which stays as the backup.
 - **When YouTube's feeds fail (30 Dec 2026, live from the night to 31 Dec):** on 30 Dec every channel feed gave error 503. A channel whose feed fails
   is now read from Supadata's list (one credit; two more where Shorts or live streams are in use), everything above the
   first video an earlier day's run transcribed. No times come with it, so an item prints `before <time of asking>`; up to 200
-  new videos in a run get their exact time, one credit each and slow (2 to 60 seconds). The first 40 feeds failing stops the
+  new videos in a run get their exact time, one credit each and slow (2 to 60 seconds). The provider often knows only the day; then the item keeps `before`.
+  Against the feeds of 30 Dec it found 344 of 367 new videos. The first 40 feeds failing stops the
   asking. Ceiling 2,000 credits a day over all runs together (`FALLBACK_CREDITS`, the owner's coordinator, 30 Dec), counted in
   `work/feed_fallback_<date>.json` beside the running copy; A tier goes first, then the busiest channels, and the index
   names the channels left out. With fewer than 4,000 credits left in the month there is no fallback. `topup.py` in
