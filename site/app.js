@@ -83,12 +83,12 @@
   // 28 Dec) left News on 28 Dec, 17:29 SGT; its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. A link with one tab keeps
   // its one switch.
-  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'neon_writer', 'antigravity_writer'];
+  const HYBRID = 'antigravity_opus_writer', TRIAL = ['neon_writer', 'opus_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'antigravity_writer'];
   const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer', 'grok_writer', 'codex_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
   const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
-  // A new visit opens Opus 5.6; a reload of the same visit stays on the page he was reading.
+  // A new visit opens Neon, whose page is up first (his words, 30 Dec 2026: "keep the default open as neon page, and after that the Opus 5.6 page"); a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
   if (!ONE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || state.tab === 'debates') state.tab = 'themes';
@@ -553,11 +553,11 @@
     const days = (m) => (index?.digests || []).filter((x) => x.model === m).map((x) => String(x.d).slice(0, 10)).sort();
     const mins = sgt.getUTCHours() * 60 + sgt.getUTCMinutes();
     const missing = [['fable', 'Fable', 10 * 60], ['opus', 'Opus', 10 * 60]].filter(([m, , due]) => mins >= due && !days(m).includes(today) && !notDue(m, today));
-    // The page he reads daily from 26 Dec 2026. A list that could not be read raises no alarm.
-    const main = DAILY[0], got = (index?.feeds || []).filter((x) => x?.sources?.includes(main)).map((x) => x.d).sort();
-    if (got.length && mins >= 10 * 60 + 30 && !got.includes(today)) missing.push([main, SOURCE_NAME[main]]);
+    // The two pages he reads daily. A list that could not be read raises no alarm.
+    const got = (m) => (index?.feeds || []).filter((x) => x?.sources?.includes(m)).map((x) => x.d).sort(), mains = ['neon_writer', 'opus_writer'];
+    for (const m of mains) if (got(m).length && mins >= 10 * 60 + 30 && !got(m).includes(today)) missing.push([m, SOURCE_NAME[m]]);
     if (!missing.length) return '';
-    const latest = missing.map(([m, name]) => { const ds = m === main ? got : days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
+    const latest = missing.map(([m, name]) => { const ds = mains.includes(m) ? got(m) : days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
   }
   const refreshAfter = 10 * 60000;
@@ -1188,7 +1188,10 @@
       return;
     }
     if (family === 'takeaways' && onThemes()) {
-      $('#feedBody').innerHTML = which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
+      // The day of the page in plain sight, and whether it is an earlier morning's (30 Dec 2026).
+      const past = key < sgtToday(), newest = key === fs.index[0]?.d;
+      const day = DAILY.includes(state.model) && ownThemes() && state.tab !== 'olderpages' ? `<p data-day class="page-day${past ? ' past' : ''}"><b>${esc(SOURCE_NAME[src])}, ${past ? '' : 'today, '}${esc(dayLabel(key))}</b>${past ? newest ? ` · today's page is not up yet` : ' · an earlier page' : parts[0].sent_at ? ` · up since ${esc(mailTime(parts[0]))} SGT` : ''}</p>` : '';
+      $('#feedBody').innerHTML = day + which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
       window.MacroDeskPosts?.items($('#feedBody'));
       window.MacroDeskLinks?.dress($('#feedBody'));
       const latest = $('#latestPage'); if (latest) latest.onclick = () => { dayPages.shown = ''; renderFeed(family); };
