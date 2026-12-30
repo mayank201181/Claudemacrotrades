@@ -5,7 +5,7 @@ REF=$(curl -fsS -H 'Metadata-Flavor: Google' http://169.254.169.254/computeMetad
 RAW="https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/$REF/scripts/night_box"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q ca-certificates curl git ripgrep bubblewrap python3 python3-bs4 python3-lxml unzip zip iptables unattended-upgrades nodejs npm
+apt-get install -y -q ca-certificates curl git ripgrep bubblewrap python3 python3-bs4 python3-lxml unzip zip iptables unattended-upgrades cron nodejs npm
 id runner >/dev/null 2>&1 || useradd -m -s /bin/bash runner
 chmod 700 /home/runner
 # The agents may use the internet but not this machine's Google identity (the metadata server; port 53 is name lookup).
@@ -17,7 +17,6 @@ if [ ! -x /home/runner/.local/bin/agy ]; then
 fi
 install -d -m 700 /var/lib/nightbox
 curl -fsSL "$RAW/box.py" -o /opt/box.py.new && python3 -m py_compile /opt/box.py.new && mv /opt/box.py.new /opt/box.py
-curl -fsSL "$RAW/signin.sh" -o /usr/local/bin/signin && chmod 755 /usr/local/bin/signin
 cat > /etc/systemd/system/nightbox.service <<'U'
 [Unit]
 Description=Night box
@@ -32,4 +31,9 @@ U
 systemctl daemon-reload
 systemctl enable nightbox
 systemctl restart nightbox
+# Picks up a newer runner from the repo within ten minutes, only while no job runs.
+cat > /opt/refresh.sh <<R
+curl -fsSL "$RAW/box.py" -o /opt/box.py.new && python3 -m py_compile /opt/box.py.new && ! cmp -s /opt/box.py.new /opt/box.py && [ ! -e /run/nightbox-busy ] && mv /opt/box.py.new /opt/box.py && systemctl restart nightbox
+R
+echo "*/10 * * * * root bash /opt/refresh.sh >/dev/null 2>&1" > /etc/cron.d/nightbox
 echo "night box setup finished"

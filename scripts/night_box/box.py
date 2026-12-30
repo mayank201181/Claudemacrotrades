@@ -16,6 +16,7 @@ UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
 SCOPE = "https://www.googleapis.com/auth/drive"
 STATE = "/var/lib/nightbox"
 WORK = "/home/runner/work"
+BUSY = "/run/nightbox-busy"  # keeps the ten-minute refresh away while a job runs
 ID = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
 SLUG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$")
@@ -88,8 +89,8 @@ def check(job):
     """Returns a reason to refuse the job, or None."""
     if job.get("engine") not in ("codex", "agy"):
         return "engine must be codex or agy"
-    if job.get("op", "run") not in ("run", "usage", "models"):
-        return "op must be run, usage or models"
+    if job.get("op", "run") not in ("run", "usage", "models", "login"):
+        return "op must be run, usage, models or login"
     for k in ("model", "effort"):
         if job.get(k) and not SLUG.match(str(job[k])):
             return f"bad {k}"
@@ -174,14 +175,47 @@ def pack(folder):
     return b.getvalue()
 
 
+# env -i: the helper programs see nothing of this service's own surroundings
+AS_RUNNER = ["runuser", "-u", "runner", "--", "env", "-i", "HOME=/home/runner", "USER=runner", "LANG=C.UTF-8",
+             "PATH=/home/runner/.local/bin:/usr/local/bin:/usr/bin:/bin"]
+
+
 def as_runner(cmd, cwd, stdin, minutes):
-    # env -i: the helper programs see nothing of this service's own surroundings
-    words = ["runuser", "-u", "runner", "--", "env", "-i", "HOME=/home/runner", "USER=runner", "LANG=C.UTF-8",
-             "PATH=/home/runner/.local/bin:/usr/local/bin:/usr/bin:/bin",
-             "timeout", "--kill-after=30", str(int(minutes * 60))] + cmd
+    words = AS_RUNNER + ["timeout", "--kill-after=30", str(int(minutes * 60))] + cmd
     p = subprocess.run(words, cwd=cwd, input=stdin, capture_output=True, text=True, errors="replace",
                        **({} if stdin is not None else {"stdin": subprocess.DEVNULL}))
     return p.returncode, p.stdout, p.stderr
+
+
+def login(job, jid, tell):
+    """The owner signs in from any device: the address goes into the status file, and the code that Antigravity asks
+    for comes back through a Google Doc named answer_<id>, which only the owner fills in. The code is never logged."""
+    c = ["codex", "login", "--device-auth"] if job["engine"] == "codex" else ["agy", "login", "--no-browser"]
+    words = AS_RUNNER + ["timeout", "--kill-after=30", str(int(job.get("timeout_min", 60)) * 60)] + c
+    p = subprocess.Popen(words, cwd="/home/runner", stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, errors="replace")
+    lines = []
+    threading.Thread(target=lambda: [lines.append(x) for x in p.stdout], daemon=True).start()
+    shown = sent = 0
+    while p.poll() is None:
+        time.sleep(5)
+        if len(lines) != shown:
+            shown = len(lines)
+            tell(state="signin", printed="".join(lines)[-3000:])
+        if job["engine"] == "agy" and not sent:
+            try:
+                doc = listing(folder()).get(f"answer_{jid}")
+                code = re.sub(r"\s", "", call(f"{API}/{doc['id']}/export?mimeType=text/plain").decode("utf-8-sig")) if doc else ""
+            except Exception:
+                code = ""
+            if code:
+                p.stdin.write(code + "\n")
+                p.stdin.flush()
+                sent = 1
+    check_cmd = ["codex", "login", "status"] if job["engine"] == "codex" else ["agy", "login", "--status"]
+    code, _, _ = as_runner(check_cmd, "/home/runner", None, 2)
+    tell(state="done" if code == 0 else "failed", printed="" if code == 0 else "".join(lines)[-1500:],
+         error="" if code == 0 else "not signed in")
 
 
 def run(jid, job, files):
@@ -201,6 +235,8 @@ def run(jid, job, files):
         bad = check(job)
         if bad:
             return tell(state="failed", error=bad)
+        if job.get("op") == "login":
+            return login(job, jid, tell)
         chat = job.get("chat")
         d = f"{WORK}/{'chat_' + chat if chat else jid}"
         os.makedirs(d + "/in", exist_ok=True)
@@ -269,6 +305,10 @@ def main():
         try:
             files = listing(folder())
             live = {k: t for k, t in live.items() if t.is_alive()}
+            if live:
+                open(BUSY, "w").close()
+            elif os.path.exists(BUSY):
+                os.remove(BUSY)
             for name, f in sorted(files.items(), key=lambda x: x[1]["createdTime"]):
                 m = re.match(r"^job_(.+)\.json$", name)
                 if not m or not ID.match(m.group(1)) or age(f) > OLD:
@@ -284,6 +324,7 @@ def main():
                 chat = job.get("chat")
                 if chat and busy.get(chat) in live:  # one conversation answers one job at a time
                     continue
+                open(BUSY, "w").close()
                 open(mark, "w").close()
                 t = threading.Thread(target=run, args=(jid, job, files), daemon=True)
                 live[jid] = t
