@@ -142,6 +142,10 @@ def _yahoo_total(read, symbol, due):
     final = datetime.fromtimestamp(m["regularMarketTime"], tl.NY)
     if final < _cash_close(due):
         bars = bars.loc[bars.index < pd.Timestamp(due)]
+    # Yahoo blanks the latest close for hours at a time. The row then ends a session earlier and says so. A gap
+    # anywhere else still rejects the series.
+    if len(bars) and bars[["close", "adj"]].iloc[-1].isna().any():
+        bars = bars.iloc[:-1]
     if (bars.empty or bars.index.has_duplicates or not bars.index.is_monotonic_increasing
             or not np.isfinite(bars[["close", "adj"]]).all().all()
             or not bars[["close", "adj"]].gt(0).all().all()):
@@ -154,7 +158,7 @@ def _yahoo_total(read, symbol, due):
     cash = pd.Series(0.0, index=bars.index)
     for event in (events.get("dividends") or {}).values():
         d = datetime.fromtimestamp(event["date"], tl.NY).date()
-        if d > due or d < bars.index[0].date():
+        if d > bars.index[-1].date() or d < bars.index[0].date():
             continue
         amount = float(event["amount"])
         if pd.Timestamp(d) not in cash.index or not (isfinite(amount) and amount > 0):

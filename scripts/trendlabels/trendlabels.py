@@ -832,8 +832,10 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
         for pause in (15, 45, None):
             fresh = {k for k, v in records.items() if not v["stale"]}
             missing = missing_classes(groups, fresh)
+            # A row that has not arrived at all is asked for until the last pass. On 30 Dec 2026 one retry was not
+            # enough twice in a row, for a different FX pair each time.
             pending = [a for a in ASSETS if a["id"] not in fresh and errors.get(a["id"]) != "source_blocked"
-                       and (a["id"] in missing or (pause == 15 and a["src"].startswith("yahoo")))]
+                       and (a["id"] in missing or a["id"] not in records or (pause == 15 and a["src"].startswith("yahoo")))]
             if pause is None or not pending:
                 # Publish anyway: a shortened session or a blocked source cannot be fixed by waiting,
                 # and every row already carries its own last_date and sessions_behind (stale rows are greyed).
