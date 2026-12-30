@@ -75,6 +75,7 @@
       const source = data.yieldSources?.[0]?.[1] || '';
       return (meta.source === 'US Treasury' && source.startsWith('US Treasury par curve')) ||
         (meta.source === 'Japan MoF' && source.startsWith('Japan MOF 15:00 JST')) ||
+        (meta.source === 'Bundesbank' && source.startsWith('Bundesbank current benchmark')) ||
         (meta.source === 'RBA' && source.startsWith('RBA F2 interpolated'));
     }
     if (meta.unit === '%') return meta.sub_class === 'Volatility index' && meta.source === 'Yahoo Finance';

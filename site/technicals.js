@@ -735,6 +735,7 @@
       const dataNote = printMedian
         ? 'Studies use the median of the trades from 15:00 to 17:00 local time, or of the last three before 17:00. The chart shows the first print and the 10th–90th percentile range of the whole day. A day with fewer than three trades, or without two late ones that agree, is a gap. Swaps on the same local index can settle locally or in USD, or have undisclosed settlement.'
         : US_CURVE_LEGS[asset.id] ? 'US Treasury par curve, ' + US_CURVE_LEGS[asset.id] + ' in bp. Both yields come from the same dated Treasury observation.'
+        : ['DE2Y', 'DE10Y'].includes(asset.id) && asset.barType === 'close-only' ? 'Bundesbank benchmark yield, fixed around midday in Frankfurt, so an afternoon move shows a day later. Studies that need a high or low show a dash.'
         : asset.barType === 'close-only' ? 'The latest observation is close-only. Moving averages and crossovers use observed closes. Studies that need a high or low show a dash.' : '';
       const totals = Object.keys(FRAMES).map(frame => {
         const vote = index.confluence[frame][asset.id], item = fields(asset,frame);

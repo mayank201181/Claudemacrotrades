@@ -12,15 +12,20 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from hybrid import official_yields
+from hybrid import market_sources, official_yields
 
 from . import data
 from .yield_feed import BONDS
 
 NATIVE = "Investing.com benchmark"
 # Official end-of-day curve observations qualify as source-labelled, close-only
-# substitutes. The Bundesbank noon-reference quotations remain excluded.
+# substitutes. The Bundesbank noon-reference quotations are never joined to them.
 FALLBACK = BONDS.keys() & official_yields.SUPPORTED
+# Investing.com refuses the runner since 3 Dec 2026 and Germany has no official end-of-day benchmark. The Bundesbank's
+# midday fixing is a different time of day, so it is never joined to Investing closes: while the primary is
+# unavailable the whole German panel is the Bundesbank's own series.
+MIDDAY = frozenset({"DE2Y", "DE10Y"})
+BUNDESBANK = "Bundesbank current benchmark yield, Frankfurt midday fixing"
 
 
 def _read_panel(path):
@@ -76,8 +81,66 @@ def _observed(root, symbol, start, end, now):
     return official_yields.observed(symbol, start, end)
 
 
+def _published(row, panel, target, week):
+    first, last = (stamp.date().isoformat() for stamp in (panel.index[0], panel.index[-1]))
+    row.update(
+        first=first,
+        last=last,
+        rows=len(panel),
+        state_first=first,
+        state_last=last,
+        state_rows=len(panel),
+        source=panel.iloc[-1]["source"],
+        status="fresh" if panel.index[-1] == target else "stale",
+        bar_type="ohlc"
+        if panel.iloc[-1][["open", "high", "low"]].notna().all()
+        else "close-only",
+        last_week=week.date().isoformat(),
+    )
+    return row
+
+
+def _midday(row, root, now):
+    """One source for the whole panel. The primary's own bars and audited cards stay untouched for its return."""
+    symbol = row["asset"]
+    target, week = data.clock(symbol, now)
+    path = root / "states" / f"{symbol}.csv"
+    # A fresh primary takes over whole. A lagging one does so only if it was never replaced and is days, not weeks, old.
+    native = row["last"] if row["status"] != "unavailable" else ""
+    if native and (native == target.date().isoformat()
+                   or not path.is_file() and (target - pd.Timestamp(native)).days < 7):
+        path.unlink(missing_ok=True)
+        return row
+    panel = _read_panel(path).loc[:target] if path.is_file() else pd.DataFrame(columns=[*data.OHLC, "source"])
+    if not (panel["source"] == BUNDESBANK).all():
+        panel = panel.iloc[:0]
+    end = target.date()
+    start = date(end.year - 10, 1, 1) if panel.empty else panel.index[-1].date() - timedelta(days=21)
+    try:
+        values, _ = market_sources._bund(symbol, start, end)
+        closes = pd.Series(values, dtype=float, name="close").mul(100)
+        closes.index = pd.to_datetime(closes.index)
+        closes = closes[np.isfinite(closes)].sort_index().loc[pd.Timestamp(start):target]
+        if closes.empty:
+            raise ValueError("No Bundesbank observation in the window")
+        addition = closes.to_frame().reindex(columns=data.OHLC).assign(source=BUNDESBANK)
+        # The publisher's window replaces the saved one, so a withdrawn or revised print does not survive here.
+        kept = panel if panel.empty else panel.loc[: pd.Timestamp(start) - timedelta(days=1)]
+        panel = addition if kept.empty else pd.concat([kept, addition])
+    except (OSError, RuntimeError, ValueError) as exc:
+        row["reason"] = (row.get("reason", "") + f"; Bundesbank fixing unavailable ({type(exc).__name__})").strip("; ")
+    if panel.empty or native > panel.index[-1].date().isoformat():
+        path.unlink(missing_ok=True)
+        return row
+    panel.index.name = "date"
+    data.atomic_csv(panel, path, index=True)
+    return _published(row, panel, target, week)
+
+
 def _extend(row, root, now):
     symbol = row["asset"]
+    if symbol in MIDDAY:
+        return _midday(row, root, now)
     target, week = data.clock(symbol, now)
     panel_path = root / "states" / f"{symbol}.csv"
     if symbol not in FALLBACK:
@@ -141,24 +204,7 @@ def _extend(row, root, now):
         return row
     panel.index.name = "date"
     data.atomic_csv(panel, panel_path, index=True)
-    first, last = (
-        stamp.date().isoformat() for stamp in [panel.index[0], panel.index[-1]]
-    )
-    row.update(
-        first=first,
-        last=last,
-        rows=len(panel),
-        state_first=first,
-        state_last=last,
-        state_rows=len(panel),
-        source=panel.iloc[-1]["source"],
-        status="fresh" if panel.index[-1] == target else "stale",
-        bar_type="ohlc"
-        if panel.iloc[-1][["open", "high", "low"]].notna().all()
-        else "close-only",
-        last_week=week.date().isoformat(),
-    )
-    return row
+    return _published(row, panel, target, week)
 
 
 def complete(coverage, root, now):
