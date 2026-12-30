@@ -1,0 +1,2 @@
+field_id,observation_date,value,unit,source_id,status,snapshot_utc,url,sha256
+jgb.10Y.yield,2026-12-30,2.776,%,naver:jgb,current,2026-12-30T15:26:16.689668+00:00,https://raw.githubusercontent.com/fdo2a/fdo2a.github.io/21d8870d56aaeabe61473785db4553205be96607/japan/data/daily/candidate/2026-12-30.json,43944be1acbfbc19ad067dceb388fe45c6f49b88f82be3238c46d30b4e9fbfcb

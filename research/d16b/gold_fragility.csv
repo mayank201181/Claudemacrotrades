@@ -1,0 +1,8 @@
+test,n,hits,median_bp,next_n,next_hits
+Frozen,24,20,-17.6567,24,11
+2020 onward,17,14,-18.6106,17,8
+No other 10:00 US data,2,1,-37.1536,2,1
+Both abs gaps >= 0.5,16,14,-18.7472,16,9
+Headline >= 0.5,17,15,-18.8838,17,9
+Both abs gaps >= 1.0,8,7,-17.7933,8,5
+Headline >= 1.0,10,9,-19.9447,10,6

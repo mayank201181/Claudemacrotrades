@@ -1,0 +1,60 @@
+[
+  {
+    "topic": 1,
+    "headline": "The 10y JGB yield rose at 14 of 16 sales after eight BoJ hikes. Six hikes had two rises and two had one.",
+    "n": 8,
+    "base_rate": "149/264 all 10y sales, 12/16 matched sales and 155/303 other sessions in the same windows. By the second subsequent close, 9/16 versus 137/264.",
+    "caveat": "Only one qualifying January. The MOF curve stops on 25 Dec 2026. Dated futures cover 12/16, with no verified Osaka close or exact 12:35 split.",
+    "assets": [
+      "10y JGB",
+      "10y JGB futures",
+      "5y JGB",
+      "20y JGB",
+      "30y JGB",
+      "10y US Treasury",
+      "10y gilt",
+      "10y Bund"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "A 0.840% block result became 99.995% across the recorded topic search and fails the joint 10% FDR test. Fresh domestic data and matches support same-day pressure, but only 9/16 rises remained by the second subsequent close. A holder cannot infer a sustained repricing.",
+    "grade": "C"
+  },
+  {
+    "topic": 2,
+    "headline": "Two-year Treasury futures moved against small payroll surprises on 12/13 double conflicts. Only 6/13 remained positive after 08:35 and cost.",
+    "n": 13,
+    "base_rate": "41/112 nonzero payroll gaps under 50k, 18/53 with just one opposing component and 11/12 matched cases versus 4/12 controls.",
+    "caveat": "TY and FV share the same news. Earlier hours are sparse and poll timestamps unverified. Only one cash DXY hour. TU still opposed the headline by the next close on 7/13 dates.",
+    "assets": [
+      "TU",
+      "FV",
+      "TY",
+      "DXY",
+      "DX",
+      "USDJPY"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "The 0.0050% fixed shuffle probability rose to 15.44% across the jobs search and 46.32% after joint adjustment. The first five minutes account for 58.5 of 67.5 signed 1/128 points. From 08:35 the median change after cost was −1.75 such units.",
+    "grade": "C"
+  },
+  {
+    "topic": 3,
+    "headline": "Gold fell by 10:30 on 20/24 manufacturing ISM headline beats with prices below forecast. By the next 13:30 it was lower on 11/24.",
+    "n": 24,
+    "base_rate": "Gold fell on 60/113 releases, 36/52 headline beats and 16/28 other beats. Matched declines were 20/22 vs 12/22.",
+    "caveat": "22/24 coincided with other 10:00 data. The same services split yielded just 2/7 declines. The 10:01 check covers 23 original instruments plus one separate spot proxy.",
+    "assets": [
+      "XAUUSD",
+      "GC",
+      "XAGUSD",
+      "SI",
+      "SLV",
+      "DXY",
+      "DX",
+      "US 5y TIPS"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "The 0.085% raw probability rose to 80.59% after accounting for the search and fails the joint 10% FDR test. Silver and matched controls support the initial move, but the services check fails and two dates account for about 90% of the delayed net gain. A holder cannot infer a persistent decline.",
+    "grade": "C"
+  }
+]
