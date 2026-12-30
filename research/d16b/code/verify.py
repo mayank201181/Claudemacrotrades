@@ -102,6 +102,17 @@ def check_details():
     assert (early.eligible.sum(),early.case.sum())==(30,6)
     assert (early.loc[early.case,"gross_128"].count(),early.loc[early.case,"gross_128"].gt(0).sum())==(3,3)
     jobs = read("jobs_events")
+    rolls = read("jobs_rolls")
+    assert not rolls.date.duplicated().any() and rolls.unique_ids.eq(1).all()
+    assert rolls.loc[rolls["sample"].eq("earlier"), "date"].tolist()==early.loc[early.case,"date"].tolist()
+    tu = rolls.loc[rolls["sample"].eq("primary")].reset_index(drop=True)
+    assert tu.date.equals(jobs.date) and tu.through.equals(jobs.intraday_next_date)
+    assert np.allclose(tu.first_id,jobs.TU_ID) and np.allclose(tu.strip_next_128,jobs.next)
+    assert (tu.strip_next_128*jobs.sign>0).sum()==7
+    assert tu.loc[tu.last_id.isna(),"through"].tolist()==["2017-07-10"]
+    for c in ("independent_roll_128","strip_roll_128_assumed"):
+        assert tu[c].isna().equals(tu.last_id.isna()) and tu[c].dropna().eq(0).all()
+    assert tu.first_id.eq(tu.last_id).sum()==12
     assert (jobs.first5_gross.sum(),jobs.signed.sum())==(58.5,67.5)
     assert (jobs.delay_net.gt(0).sum(),jobs.delay_net.median(),jobs.delay_net.sum())==(6,-1.75,4.25)
     assert jobs.TY_against.gt(0).sum()==9 and jobs.FV_against.count()==4

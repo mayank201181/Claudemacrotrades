@@ -57,7 +57,7 @@ These are three selections from a twelve-topic scan with many splits each. **Don
 | 2 | Since 2019 | done | 6/7, same clock and threshold. |
 | 2 | Hiking cycles | done | Four episodes including one without a case. Holds within an episode, dates outside cycles and last decision also shown. |
 | 2 | Net paths | done | Worst, best and exit after cost for all 13 primary events at both entries. Three of six earlier cases also measured, as detailed above. |
-| 2 | Contract rolls | partial | FV daily roll measured at zero for all 13. One independent ID per series on all dates. M5 strips generally lack IDs, so zero intraday roll is an assumption. |
+| 2 | Contract rolls | partial | FV daily roll measured at zero for all 13. One independent ID per series on all dates. M5 strips assume zero intraday roll. TU delivery is unchanged to the next close on 12 dates and unknown on 10 Jul 2017. |
 | 2 | Year-end | done | No primary or earlier response window crosses 31 December. Daily comparison dates also checked. |
 | 2 | 8 Jan payroll forecast | partial | TradingView +67k vs Myfxbook +25k. Two blank feeds. No contributor median verified. |
 | 2 | 8 Jan unemployment forecast | partial | Both populated calendars give 4.1%. A common poll median is unverified. |

@@ -16,7 +16,7 @@ These are three selections from the D16 scan of twelve topics, each with many sp
 | Panel | Inputs and outputs |
 | --- | --- |
 | Japan | [T11 inputs](https://github.com/mayank201181/Claudemacrotrades/blob/173b257d30600dd44e8abeda7598ecd012220f6b/research/d16/details/t11_sources.csv), [historical MOF file on codex-inputs](https://github.com/mayank201181/Claudemacrotrades/blob/7347b50e9ea982b251341c058608c93cbc1b2d0a/jp/mof_jgb_yields.csv), [public source receipts](../jgb_sources.csv), [annual legs](../jgb_lookbacks.csv), [standalone Naver observation](../jgb_market_quote.csv). |
-| Jobs | [D16 T04 code](https://github.com/mayank201181/Claudemacrotrades/blob/173b257d30600dd44e8abeda7598ecd012220f6b/research/d16/code/t04_prices.py), [source receipts](../jobs_sources.csv), [extra survey and FX receipts](../additional_sources.csv), [five-year clock validation](../jobs_clock.csv). |
+| Jobs | [D16 T04 code](https://github.com/mayank201181/Claudemacrotrades/blob/173b257d30600dd44e8abeda7598ecd012220f6b/research/d16/code/t04_prices.py), [source receipts](../jobs_sources.csv), [extra survey and FX receipts](../additional_sources.csv), [five-year clock validation](../jobs_clock.csv), [TU delivery check through the next close](../jobs_rolls.csv). |
 | Gold | [D16 T02 code](https://github.com/mayank201181/Claudemacrotrades/blob/173b257d30600dd44e8abeda7598ecd012220f6b/research/d16/code/t02_marks.py), [source receipts](../gold_sources.csv), [independent DX IDs](../gold_dx_contracts.csv) from the DX_late.csv entry in jobs_sources.csv. |
 | US release calendars | [Four feeds with URL, timestamp and SHA-256 per field](../forecasts.csv). The 30 December UTC cutoff is 15:28:19. A repository timestamp identifies a file revision when the source gives no collection time. Empty forecasts are preserved. |
 
@@ -48,6 +48,7 @@ python -B code/turns.py
 python -B code/joint.py --first
 python -B code/jobs_early.py
 python -B code/jobs.py
+python -B code/tu_rolls.py
 python -B code/forecasts.py
 python -B code/gold.py
 python -B code/silver_gaps.py
