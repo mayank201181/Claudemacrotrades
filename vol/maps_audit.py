@@ -25,7 +25,7 @@ def reading(row, stamp):
             'invalid watch or score')
 
 
-def point(row, kind, terms, index, symbols):
+def point(row, kind, terms, index, symbols, five_day):
     keys = 'pair date age watch score flags carry basis inputs x y extra'.split()
     exact_keys(row, keys + (['comparison'] if 'comparison' in row else []))
     stamp = row['date']
@@ -43,11 +43,24 @@ def point(row, kind, terms, index, symbols):
     expected = terms * 3 if kind == 'correlation' else terms
     require([v['tenor'] for v in inputs] == [maps.LABEL[t] for t in expected] and
             inputs[0]['symbol'] == row['pair'], 'wrong leg list')
+    fields = 'symbol tenor iv n forward pool'.split()
+    if five_day:
+        fields += 'days first last prints last_iv'.split()
+        window = maps.fx_window(stamp)
     for leg in inputs:
-        exact_keys(leg, 'symbol tenor iv n forward pool'.split())
+        exact_keys(leg, fields)
         require(leg['symbol'] in symbols and numeric(leg['iv']) and 0 < leg['iv'] < 2000 and
                 type(leg['n']) is int and type(leg['forward']) is int and leg['n'] >= 3 and
                 0 <= leg['forward'] <= leg['n'] and leg['pool'] in (1, 3, 5), 'invalid map input')
+        if five_day:
+            n, first, last = leg['days'], leg['first'], leg['last']
+            require(type(n) is int and 3 <= n <= 5 and first in window and last in window and
+                    window.index(last) - window.index(first) + 1 >= n and leg['pool'] == 1 and
+                    type(leg['prints']) is int and leg['prints'] >= leg['n'] + 3*(n-1) and
+                    numeric(leg['last_iv']) and 0 < leg['last_iv'] < 2000 and
+                    (row['basis'] != 'forward' or leg['n'] == leg['forward']), 'invalid map window')
+    if five_day:
+        require(any(leg['last'] == stamp for leg in inputs), 'no fresh map input')
     extra = row['extra']
     if kind == 'gamma':
         exact_keys(extra, 'premium range high_date low_date high_out low_out flat'.split())
@@ -72,7 +85,9 @@ def point(row, kind, terms, index, symbols):
 
 
 def report(path, index):
-    doc = read_json(path, INDEX_LIMIT)
+    five_day = path.name == 'maps5.json'
+    # Allow for per-leg windows and mixed comparisons across a full FX universe.
+    doc = read_json(path, 4_000_000 if five_day else INDEX_LIMIT)
     exact_keys(doc, 'v as_of build_id preview maps'.split())
     require(doc['v'] == 1 and doc['preview'] is False and doc['as_of'] == index['as_of']
             and doc['build_id'] == index['build_id'], 'wrong map generation')
@@ -93,6 +108,6 @@ def report(path, index):
                     require(isinstance(item['reason'], str) and
                             re.fullmatch(r'[A-Za-z0-9 −·-]{1,100}', item['reason']), 'invalid exclusion')
                 for row in rows:
-                    point(row, kind, specs[term], index, symbols)
+                    point(row, kind, specs[term], index, symbols, five_day)
                 require(rows == sorted(rows, key=maps.order), 'wrong map order')
     return doc
