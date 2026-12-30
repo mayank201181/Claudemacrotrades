@@ -123,7 +123,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 31 Dec · Wed done (Codex 25 points of its week, Grok 14). Codex as fact checker tried Wed: stricter and faster than Neon, 5 points. Repeat Thu with Mac awake and app open, then report both days together.
-- [156](docs/status/156.md) · 30 Dec 22:20 · Build the second caption check and Gemini listening for videos without captions (owner’s yes, 28 Dec 10:35).
+- [156](docs/status/156.md) · 30 Dec 23:30 · Live: late captions asked again, Gemini listens 17:00 and 20:00 SGT to videos without captions. Open: check the first runs, Thu 31 Dec.
 - [158](docs/status/158.md) · 30 Dec · Opus YouTube and Podcast digests run on (he likes them), comparison closed. Watch transcription credits: 17,137 of 30,000 used 30 Dec, captions paid once a night since then. Searches stop below 2,000. Backup for failed YouTube feeds, at most 2,000 credits a day.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.

@@ -166,7 +166,7 @@
 | [153](153.md) | News layout and charts | open | Inspect full Wednesday mail. |
 | [154](154.md) | X Voices | open | Check account coverage and backfill. |
 | [155](155.md) | Housekeeping | open | Four editions and three parser tests. |
-| [156](156.md) | Late captions | open | Owner said yes 28 Dec, build from 30 Dec 22:20. |
+| [156](156.md) | Late captions, Gemini listening | live | Since 30 Dec 22:31 SGT; first runs to check on 31 Dec. |
 | [157](157.md) | News writers and readers | open | Writer choice and usage checks. |
 | [158](158.md) | Search coverage | open | Comparison closed 30 Dec, digests run on. Watch the credits. |
 | [159](159.md) | Vol percentile maps (C60) | live | Gamma 1M on Analytics > Maps since 30 Dec. 5-day median vols first, latest day one tap away. Other maps off, reasons inside. |
