@@ -624,7 +624,7 @@ def fallback_lists(ch, recent, api_key, led):
     old = led.d["channels"].get(ch["playlist"])
     if old:
         hours = (led.now - dt.datetime.fromisoformat(old["at"])).total_seconds() / 3600
-        if len(recent) / 72 * hours < 0.15:
+        if len(recent) / 72 * hours < 0.1:
             return
 
     def ids(kind, field):
