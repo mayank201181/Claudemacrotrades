@@ -72,20 +72,22 @@ def optional_attention(stage, samples, previous):
 
 def optional_maps(stage, private, metadata, fx, known_on, mix):
     """Build after the core audit. A failed map never carries or blocks Vol."""
-    path = stage / 'maps.json'
-    try:
-        from .maps import build
-        from .maps_audit import report
-        index = load_json(stage / 'vol.json')
-        doc = build(private, metadata, fx, index['as_of'], known_on, index['build_id'], mix=mix)
-        # Audit outside the publication tree, then install atomically.
-        candidate = stage.parent / 'candidate-maps.json'
-        engine.dump(candidate, doc)
-        report(candidate, index)
-        candidate.replace(path)
-    except Exception as exc:
-        path.unlink(missing_ok=True)
-        print(f"::warning::Vol maps omitted ({type(exc).__name__})", flush=True)
+    for name in ('maps.json', 'maps5.json'):
+        path = stage / name
+        try:
+            from .maps import build
+            from .maps_audit import report
+            index = load_json(stage / 'vol.json')
+            doc = build(private, metadata, fx, index['as_of'], known_on, index['build_id'],
+                        mix=mix, five_day=name == 'maps5.json')
+            # Audit outside the publication tree, then install atomically.
+            candidate = stage.parent / 'candidate' / name
+            engine.dump(candidate, doc)
+            report(candidate, index)
+            candidate.replace(path)
+        except Exception as exc:
+            path.unlink(missing_ok=True)
+            print(f"::warning::Vol {name} omitted ({type(exc).__name__})", flush=True)
 
 
 def rebuild_hybrid_if_needed(directory, as_of, budget):

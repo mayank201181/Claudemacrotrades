@@ -5,11 +5,12 @@ from collections import defaultdict
 from datetime import date, timedelta
 from functools import lru_cache
 import math
+from statistics import median
 
 import numpy as np
 import pandas as pd
 
-from scripts.freshness import is_session
+from scripts.freshness import is_session, prior_close
 from . import dtcc, engine, quality
 from .publish import MATURITY
 
@@ -98,11 +99,50 @@ def books(rows, as_of, known_on):
     return out
 
 
+@lru_cache(maxsize=4096)
+def fx_window(stamp):
+    """The five FX sessions ending on stamp, oldest first."""
+    d = date.fromisoformat(stamp)
+    if not is_session('FX', d):
+        return ()
+    days = [stamp]
+    for _ in range(4):
+        d = prior_close(d, 'FX', 'daily')
+        days.append(d.isoformat())
+    return tuple(reversed(days))
+
+
+def five_session_book(book):
+    # A pooled NDO can reuse prints and reach outside the five sessions.
+    # Evaluate each leg on candidate dates across the book. Panel.series
+    # requires a fresh quote from the actual tuple on each accepted date.
+    windows = {d: fx_window(d) for d in {d for series in book.values() for d in series}}
+    out = defaultdict(dict)
+    for key, series in book.items():
+        daily = {d: r for d, r in series.items() if int(r['pool_sessions']) == 1}
+        for stamp, window in windows.items():
+            days = [d for d in window if d in daily]
+            if len(days) < 3:
+                continue
+            latest = daily[days[-1]]
+            out[key][stamp] = dict(
+                iv=median(float(daily[d]['iv']) for d in days),
+                days=len(days), first=days[0], last=days[-1], last_iv=float(latest['iv']),
+                prints=sum(int(daily[d]['n']) for d in days),
+                # Keep the original thin / forward checks on the latest daily mark.
+                n=latest['n'], n_forward=latest['n_forward'], pool_sessions=1)
+    return out
+
+
 def leg_input(s, t, r):
     def count(k):
         return int(r[k]) if r.get(k) is not None else None
-    return dict(symbol=s, tenor=LABEL[t], iv=engine.num(float(r['iv'])), n=count('n'),
-                forward=count('n_forward'), pool=count('pool_sessions'))
+    leg = dict(symbol=s, tenor=LABEL[t], iv=engine.num(float(r['iv'])), n=count('n'),
+               forward=count('n_forward'), pool=count('pool_sessions'))
+    if 'last_iv' in r:
+        leg.update(days=r['days'], first=r['first'], last=r['last'],
+                   prints=r['prints'], last_iv=engine.num(r['last_iv']))
+    return leg
 
 
 def curve_issue(book, s, t, stamp):
@@ -182,6 +222,7 @@ class Panel:
         # Per-build caches, never shared between editions.
         self.frame = lru_cache(maxsize=None)(self._frame)
         self.outcome = lru_cache(maxsize=None)(self._outcome)
+        self.common = lru_cache(maxsize=None)(self._common)
 
     def _frame(self, s):
         return engine._book(self.root, self.meta[s], engine.day(self.as_of))
@@ -201,20 +242,29 @@ class Panel:
     def usd_leg(self, currency):
         return currency+'USD' if currency+'USD' in self.meta else 'USD'+currency
 
-    def realised(self, a, b, stamp, t):
+    def _common(self, legs):
         # Intersect closes before differencing. A return spans exactly the
         # same interval on both legs, even across a local holiday.
         frames = []
-        for s in (a, b):
-            f = self.frame(s).loc[:stamp, 'close'].copy()
-            for start, end in self.meta[s].get('fx_coverage', {}).get('h10_ranges', []):
+        for s, excluded in legs:
+            f = self.frame(s)['close'].copy()
+            for start, end in excluded:
                 f.loc[start:end] = np.nan
             frames.append(f)
-        frame = pd.concat(frames, axis=1, join='inner').dropna().tail(t + 1)
-        if (len(frame) != t+1 or engine.day(frame.index[-1]) != engine.day(stamp)
-                or (frame.index.to_series().diff().dt.days > 20).any() or (frame <= 0).any().any()):
+        frame = pd.concat(frames, axis=1, join='inner').dropna()
+        dates = frame.index.to_numpy('datetime64[D]').astype(int)
+        return dates, frame.to_numpy()
+
+    def realised(self, a, b, stamp, t):
+        legs = tuple((s, tuple(map(tuple, self.meta[s].get('fx_coverage', {}).get('h10_ranges', []))))
+                     for s in (a, b))
+        dates, prices = self.common(legs)
+        end = engine.day(stamp)
+        i = dates.searchsorted(end)
+        if (i < t or i == len(dates) or dates[i] != end or
+                (np.diff(dates[i-t:i+1]) > 20).any() or (prices[i-t:i+1] <= 0).any()):
             raise MissingWindow('Missing common USD closes')
-        changes = np.diff(np.log(frame.to_numpy()), axis=0)
+        changes = np.diff(np.log(prices[i-t:i+1]), axis=0)
         # USD per foreign currency for both legs.
         changes *= [-1 if s.startswith('USD') else 1 for s in (a, b)]
         if (np.ptp(changes, axis=0) == 0).any():
@@ -259,6 +309,7 @@ class Panel:
         if not all(book.get(k) for k in keys):
             raise Unavailable('Missing IV on a required leg')
         stamps = sorted(set.intersection(*(set(book[k]) for k in keys)))
+        stamps = [d for d in stamps if any(book[k][d].get('last', d) == d for k in keys)]
         if required:
             stamps = [d for d in stamps if d <= required]
         if not stamps or required and stamps[-1] != required:
@@ -327,10 +378,13 @@ class Panel:
         return result
 
 
-def build(private, metadata, fx, as_of, known_on, build_id, *, mix=None, preview=False):
+def build(private, metadata, fx, as_of, known_on, build_id, *, mix=None, preview=False, five_day=False):
     panel = Panel(private, metadata, as_of)
     mixed = books((r for r in fx if not mix or r['date'] not in mix.partial), as_of, known_on)
     pure = books(forward_rows(mix), as_of, known_on) if mix else {}
+    if five_day:
+        mixed = five_session_book(mixed)
+        pure = five_session_book(pure)
     maps = {kind: {label: panel.view(kind, terms, mixed, pure, preview) for label, terms in specs.items()}
             for kind, specs in SPECS.items()}
     return dict(v=1, as_of=as_of, build_id=build_id, preview=preview, maps=maps)

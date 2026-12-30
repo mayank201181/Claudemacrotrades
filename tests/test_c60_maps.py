@@ -1,6 +1,7 @@
 """Small hand calculations and the optional publication boundary."""
 from copy import deepcopy
 from datetime import date, timedelta
+import hashlib
 import math
 from types import SimpleNamespace
 
@@ -209,6 +210,9 @@ def test_all_five_maps_round_trip_through_public_guard(tmp_path):
     doc = maps.build(tmp_path,index['universe'],rows,AS_OF,AS_OF,BUILD)
     path = tmp_path/'maps.json'
     engine.dump(path,doc)
+    # Exact bytes for this synthetic five-map fixture on pre-C61 main (7fb6334).
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == (
+        '29afe83f1d54cc2107fd8677366c88e2ebc9ddcff8e4addc55094585ad760c0a')
     results = maps_audit.report(path,index)
     for kind, terms in results['maps'].items():
         for term, group in terms.items():
