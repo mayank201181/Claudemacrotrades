@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 650" width="1040" height="650" role="img" aria-labelledby="title desc">
+<title id="title">The wage skew narrows at the current poll</title>
+<desc id="desc">First prints versus consensus. Each bar shows the split within the labelled historical sample.</desc>
+<rect width="1040" height="650" fill="#FCFBF7"/>
+<text x="36" y="33" fill="#096A6C" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" text-anchor="start">US LABOUR  /  C21                                      26 DEC 2026</text>
+<text x="36" y="76" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start">The wage skew narrows at the current poll</text>
+<text x="36" y="108" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">First prints versus consensus. Each bar shows the split within the labelled historical sample.</text>
+<rect x="36.00" y="130.00" height="16" width="16.00" fill="#096A6C"/>
+<text x="60" y="144" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">Below</text>
+<rect x="331.00" y="130.00" height="16" width="16.00" fill="#AB4A21"/>
+<text x="355" y="144" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">Above</text>
+<rect x="623.00" y="130.00" height="16" width="16.00" fill="#D6DEE1"/>
+<text x="647" y="144" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">On consensus</text>
+<rect x="36.00" y="169.00" height="1" width="968.00" fill="#D6DEE1"/>
+<text x="36" y="195" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start">Hourly earnings m/m</text>
+<text x="36" y="234" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">All reports</text>
+<rect x="365.00" y="213.00" height="30" width="235.82" fill="#096A6C"/>
+<text x="482.9113300492611" y="234" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">88</text>
+<rect x="600.82" y="213.00" height="30" width="166.15" fill="#AB4A21"/>
+<text x="683.8965517241379" y="234" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">62</text>
+<rect x="766.97" y="213.00" height="30" width="142.03" fill="#D6DEE1"/>
+<text x="837.9852216748769" y="234" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">53</text>
+<text x="1003" y="234" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 203</text>
+<text x="36" y="278" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">20 weekdays, 15th outside</text>
+<rect x="365.00" y="257.00" height="30" width="327.64" fill="#096A6C"/>
+<text x="528.8181818181818" y="278" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">53</text>
+<rect x="692.64" y="257.00" height="30" width="98.91" fill="#AB4A21"/>
+<text x="742.0909090909091" y="278" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">16</text>
+<rect x="791.55" y="257.00" height="30" width="117.45" fill="#D6DEE1"/>
+<text x="850.2727272727273" y="278" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">19</text>
+<text x="1003" y="278" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 88</text>
+<text x="36" y="322" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Same calendar and 0.3% poll</text>
+<rect x="365.00" y="301.00" height="30" width="290.13" fill="#096A6C"/>
+<text x="510.06666666666666" y="322" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">16</text>
+<rect x="655.13" y="301.00" height="30" width="108.80" fill="#AB4A21"/>
+<text x="709.5333333333333" y="322" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">6</text>
+<rect x="763.93" y="301.00" height="30" width="145.07" fill="#D6DEE1"/>
+<text x="836.4666666666666" y="322" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">8</text>
+<text x="1003" y="322" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 30</text>
+<text x="36" y="366" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Same calendar, December</text>
+<rect x="365.00" y="345.00" height="30" width="272.00" fill="#096A6C"/>
+<text x="501.0" y="366" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">4</text>
+<rect x="637.00" y="345.00" height="30" width="68.00" fill="#AB4A21"/>
+<text x="671.0" y="366" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<rect x="705.00" y="345.00" height="30" width="204.00" fill="#D6DEE1"/>
+<text x="807.0" y="366" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="1003" y="366" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 8</text>
+<rect x="36.00" y="391.00" height="1" width="968.00" fill="#D6DEE1"/>
+<text x="36" y="417" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="start">Unemployment when consensus was up 0.1 percentage point</text>
+<text x="36" y="458" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">All such polls</text>
+<rect x="365.00" y="437.00" height="30" width="342.52" fill="#096A6C"/>
+<text x="536.2592592592592" y="458" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">17</text>
+<rect x="707.52" y="437.00" height="30" width="60.44" fill="#AB4A21"/>
+<text x="737.7407407407406" y="458" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<rect x="767.96" y="437.00" height="30" width="141.04" fill="#D6DEE1"/>
+<text x="838.4814814814814" y="458" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">7</text>
+<text x="1003" y="458" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 27</text>
+<text x="36" y="502" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Prior exact above printed rate</text>
+<rect x="365.00" y="481.00" height="30" width="340.00" fill="#096A6C"/>
+<text x="535.0" y="502" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">10</text>
+<rect x="705.00" y="481.00" height="30" width="204.00" fill="#D6DEE1"/>
+<text x="807.0" y="502" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">6</text>
+<text x="1003" y="502" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 16</text>
+<text x="36" y="546" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="start">Prior exact at least 0.025 higher</text>
+<rect x="365.00" y="525.00" height="30" width="362.67" fill="#096A6C"/>
+<text x="546.3333333333334" y="546" fill="#FFFFFF" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">6</text>
+<rect x="727.67" y="525.00" height="30" width="181.33" fill="#D6DEE1"/>
+<text x="818.3333333333334" y="546" fill="#142F40" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="1003" y="546" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="500" text-anchor="end">n = 9</text>
+<text x="36" y="590" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">Counts inside bars. December is the reference month. A 20-weekday gap means four weeks between survey weeks.</text>
+<text x="36" y="616" fill="#445C69" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">The slices overlap. None changes the grade of the preselected rule.</text>
+</svg>
