@@ -35,6 +35,9 @@ first and send only what they lack to Podwise, which stays as the backup.
   `work/feed_fallback_<date>.json` beside the running copy; A tier goes first, then the busiest channels, and the index
   names the channels left out. With fewer than 4,000 credits left in the month there is no fallback. `topup.py` in
   project files uses the same function. The watched channels of the open search have no fallback, its searches go on.
+- **Captions are paid once a night (31 Dec 2026):** the runs of 00:20 (private copy), 04:20, 06:20 and 07:00 ask for many of the same
+  videos; on 30 Dec 621 were paid twice, with the same text. A text now stays 10 hours in `captions/` beside the running script and the next run
+  takes it from there. Files older than 20 hours are removed by the next run. The cache works only where that folder exists, so a checkout of the repo never holds transcripts.
 - **Open search (29 Dec 2026):** videos of channels nobody follows. The 49 searches of `youtube_searches.tsv` (the YouTube
   digest's own), up to 8 more that a small model writes from the day's headlines (each by views and by relevance, last 24
   hours, three credits a search), and the newest uploads of the 113 busy or mixed channels in `youtube_watch.tsv` give

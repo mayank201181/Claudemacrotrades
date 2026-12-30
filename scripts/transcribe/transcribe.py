@@ -956,14 +956,64 @@ def _safe(fn, *args):
         return e
 
 
+# The night's runs (00:20 in a private copy, 04:20, 06:20 and 07:00) ask for many of the same videos, one credit each time:
+# 621 of the 936 of 30 Dec 2026 were paid twice, with the same text both times. So a text is kept beside the running script
+# for the night. Only where the folder `captions` exists: a checkout of the repo has none and must never hold transcripts.
+CAPTIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "captions")
+CAPTIONS_HOURS = 10
+
+
+def kept_captions(video_id):
+    """(text, lang) of a video fetched in the last CAPTIONS_HOURS, or None."""
+    path = os.path.join(CAPTIONS, video_id + ".json")
+    try:
+        if not 0 <= time.time() - os.path.getmtime(path) < CAPTIONS_HOURS * 3600:
+            return None
+        with open(path, encoding="utf-8") as f:
+            j = json.load(f)
+        return (j["text"], j.get("lang")) if j["id"] == video_id and j["text"] else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def keep_captions(video_id, text, lang):
+    """Best effort: a text that cannot be kept is only paid for again."""
+    if not text or not os.path.isdir(CAPTIONS):
+        return
+    path = os.path.join(CAPTIONS, video_id + ".json")
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"id": video_id, "lang": lang, "text": text}, f, ensure_ascii=False)
+        os.replace(tmp, path)
+    except OSError as e:
+        log(f"captions of {video_id} not kept: {e}")
+
+
+def drop_old_captions():
+    """Removes this cache's own files once they are too old to be used."""
+    try:
+        for e in os.scandir(CAPTIONS):
+            if re.fullmatch(r"[\w-]{11}\.json(\.\d+\.\d+\.tmp)?", e.name) and \
+                    time.time() - e.stat().st_mtime > 2 * CAPTIONS_HOURS * 3600:
+                os.remove(e.path)
+    except OSError:
+        pass
+
+
 def supadata_transcript(video_id, api_key):
+    kept = kept_captions(video_id)
+    if kept:
+        return kept
     q = urllib.parse.urlencode({"videoId": video_id, "text": "true", "lang": "en"})
     data = http_get("https://api.supadata.ai/v1/youtube/transcript?" + q, timeout=120, headers={"x-api-key": api_key})
     j = json.loads(data)
     content = j.get("content")
     if isinstance(content, list):
         content = " ".join(c.get("text", "") for c in content)
-    return (content or "").strip(), j.get("lang")
+    text = (content or "").strip()
+    keep_captions(video_id, text, j.get("lang"))
+    return text, j.get("lang")
 
 
 def find_upload_dir():
@@ -995,6 +1045,8 @@ def cmd_run(a):
     t0 = time.time()
     items, notes = [], []
     total_min = total_usd = 0.0
+    if not a.dry:
+        drop_old_captions()
 
     eps, problems = discover_podcasts(a.hours, state, cache)
     save_json(rpath("shows_cache.json"), cache)
