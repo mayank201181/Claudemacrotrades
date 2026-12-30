@@ -65,5 +65,79 @@
     ],
     "as_of": "2026-12-29",
     "why_rejected": "A negative month looked like a warning for the next print with 21 misses in 37, but 31 cases came by end-2010. Since then just 2/6 missed versus 82/190 comparable releases."
+  },
+  {
+    "topic": 5,
+    "headline": "Russell 2000 rose on 10/12 wide-HY, low-VIX starts from the first joint close to five NYSE closes later. The latest window ended 28 Dec.",
+    "n": 12,
+    "base_rate": "Russell up 3,575/6,565 eligible dates. Median +1.00% on starts vs +0.32% on all. Wide HY alone gave 6/11 vs 3,575/6,565.",
+    "caveat": "THIN. Six starts fell in 2000–01. Only two came after 2015. Credit dates are observations available with a lag. Requiring a complete 756-close history leaves 7/9 Russell advances vs 3,009/5,538.",
+    "assets": [
+      "ICE US HY OAS",
+      "VIX",
+      "VVIX",
+      "Russell 2000",
+      "KBW Bank Index",
+      "USDJPY",
+      "AUDJPY",
+      "US 10y",
+      "S&P 500",
+      "DXY"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "A wide spread did not reliably pull VIX higher. VIX rose from the first joint close to the tenth NYSE close on 5/11 starts vs 2,981/6,430 eligible dates. Adding a VVIX low left just one completed case."
+  },
+  {
+    "topic": 6,
+    "headline": "At 29 Dec delivery marks, the January reset implies net buying of 5.93% of silver and 5.69% of lean-hog open interest. Farm proxy buyers beat sector peers in 59/96 ten-session leads but 42/97 BCOM rolls.",
+    "n": 97,
+    "base_rate": "105/196 eligible farm observations beat peers over the two lead legs, then 99/199 from January business day 5 close to day 10 close.",
+    "caveat": "17 overlapping January cross-sections. Earlier index-trader weights proxy farm drift. Silver is outside this sample. OI covers 20 of 27 markets and the top two switch at a 50% BCOM mix.",
+    "assets": [
+      "BCOM",
+      "S&P GSCI",
+      "Silver",
+      "Lean hogs",
+      "Natural gas",
+      "ULSD",
+      "Cotton",
+      "Sugar"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "Buying concentrated in the roll looked plausible from the change in index positions. Proxy buyers actually lagged peers by 0.46 percentage points at the median during the roll, versus a 0.03 point lag overall."
+  },
+  {
+    "topic": 10,
+    "headline": "After a CSI 300 drawdown of at least 10%, the index rose from the pre-report close through D0 +1 in 11/12 high-volatility cases but only 2/5 low-volatility cases. The 29 December setup falls in the latter group.",
+    "n": 17,
+    "base_rate": "Positive through +1 on 367/730 comparable high-volatility days and 417/846 low-volatility days after a drawdown of at least 10%. D0 is the first close after the report.",
+    "caveat": "THIN. Buying can precede disclosure. Multiple statements overlap and coverage before 2019 is incomplete. No historical cases within 2% of a 252-close high. CSI 300 was 22.68% off that high on 29 December.",
+    "assets": [
+      "CSI 300",
+      "SSE 50",
+      "CSI 1000",
+      "HSCEI",
+      "USDCNH",
+      "China 10y",
+      "SSE SOE 100 ETF",
+      "Central 50 ETF"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "The initial SOE 100 ETF lead over CSI 1000 showed up 15/21 times on D0 versus 1337/2807 ordinary days, but only 11/21 through +2 versus 1302/2731."
+  },
+  {
+    "topic": 11,
+    "headline": "Within two months of a BoJ hike, 10y JGB yields rose on 14 of 16 auction days, a median 1.70bp from the previous Tokyo close.",
+    "n": 16,
+    "base_rate": "149/264 higher, median +0.40bp on all 10y sale days in 2005–26. By the second subsequent close 9/16 were higher vs 137/264.",
+    "caveat": "Eight hike episodes and only one qualifying January. MOF 28–29 Dec missing. Futures history ends 1 May 2026.",
+    "assets": [
+      "10y JGB",
+      "30y JGB",
+      "10y JGB futures",
+      "USDJPY"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "January 10y yields rose 14/22 times on auction day vs 149/264 overall. By the second subsequent close it was 11/22 vs 137/264, with a zero median move vs +0.10bp."
   }
 ]

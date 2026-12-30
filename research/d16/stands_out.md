@@ -1,7 +1,11 @@
 # D16 · What stands out
 
 - **[US jobs, 8 Jan](details/t04_notes.md)** · When payrolls missed or beat by <50k and both pay and unemployment contradicted them, two-year futures followed the components in 12/13 first hours against 41/112 ordinary moves against payrolls. Just 7/13 by the next close vs 39/107. THIN.
+- **China support** · CSI 300 is 22.7% off its 252-close high. After ≥10% falls it rose through the second close in 11/12 volatile cases vs 367/730 similar days, but only 2/5 in quiet markets like today vs 417/846. [THIN, overlapping notices](details/t10.md).
+- **5 Jan JGBs** · Within two months of a BoJ hike, 10y yields rose on 14/16 sale days vs 149/264 from the prior close. By the second close after sale only 9/16 were higher vs 137/264. Eight hike episodes, one January.
 - **[ISM, 5 Jan](details/t02.md)** · On headline beats with prices below forecast, gold fell 20/24 from 10:00− to 10:30 NY vs 60/113 all and 36/52 headline beats. Only 11/24 vs 57/115 all by the next 13:30. THIN, spot then futures since May 2017.
+- **8–15 Jan commodities** · Silver and hogs each imply buying near 6% of OI. Farm proxy buyers beat peers in 59/96 ten-session leads vs 105/196, then 42/97 BCOM rolls vs 99/199. Seventeen Januaries, no equivalent silver flow history.
+- **[Wide HY, low VIX](details/t05.md)** · Russell rose 10/12 from the first joint close to five NYSE closes later vs 3,575/6,565 all dates. THIN, six starts in 2000–01 and the latest first week already ended 28 Dec.
 - **31 Dec → 4 Jan, China PMI** · The official surprise matched the same month’s private sign 69/136 times versus 70/136 for always guessing a beat. The 5/7 year-end matches tied always guessing a miss. THIN, unverified survey cutoffs.
 - **[Euro flash, 6 Jan](details/t03_notes.md)** · Headline beat, core miss. Schatz, Bund and Euribor rose as EUR/USD fell in 1/3 first hours vs 8/39 but 3/3 by local closes vs 11/38. All three had later US news. THIN.
 
@@ -93,3 +97,83 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 - [All 18 combinations by market](details/t04_matrix.md) · [Fed regimes, cases and sources](details/t04_notes.md) · [State splits](details/t04_state.csv) · [Nearest five](details/t04_nearest.csv) · [Calendar and surprises](details/t04_roster.csv). Cash two-year intraday quotes are missing. Index and equity-future minutes are short. The forecast panel cannot be certified as a survey median.
 
 ![Two-year Treasury futures by payroll surprise size and agreement with the two other releases](charts/t04_jobs.png)
+
+## 5. Wide credit, quiet VIX • small caps rose in the first week
+
+**29 Dec close.** ICE US high-yield OAS was **3.51%** at the 90.54th percentile over 756 NYSE closes. The 3.52% mark was 28 Dec. VIX was 15.55 against a 252-close median of 17.485. VVIX closed at 78.61 on 28 Dec, its lowest since 9 Jul 2024, then 81.00. [Dated observations and sources](details/t05.md)
+
+**THIN.** The first joint close after 20 clear sessions was 18 Dec. Its first five sessions ended 28 Dec with HY 13 bp tighter and Russell +0.19%. Across 12 starts, Russell rose 10 times, about a 3.9% chance of at least that many at the all-date frequency under independent draws. Six starts came in 2000–01. The only two after 2015 gained 0.11% and 0.19%, below the comparable +0.28% median over 2,679 dates.
+
+**First joint close → NYSE close shown, 1997–29 Dec 2026.** Hits/n and median vs all eligible dates. Year turns are [split at the last December close](details/t05_turn.csv). Background only, not caused by the event.
+
+| Market | +5 | +10 | +20 |
+|---|---:|---:|---:|
+| HY tighter · bp | 9/12 · −17.5 vs 3,450/6,555 · −2 | 7/11 · −10 vs 3,397/6,410 · −2 | 7/10 · −27.5 vs 3,294/6,130 · −4 |
+| VIX up · points | 5/12 · −0.39 vs 3,052/6,565 · −0.15 | 5/11 · −0.35 vs 2,981/6,430 · −0.21 | 3/10 · −1.76 vs 2,763/6,160 · −0.37 |
+| Russell up · % | 10/12 · +1.00 vs 3,575/6,565 · +0.32 | 8/11 · +2.89 vs 3,586/6,430 · +0.47 | 8/10 · +3.48 vs 3,603/6,160 · +1.09 |
+
+- **Which side adjusted?** At +10, only 1/11 spreads had left the top 15% vs 20/304 qualifying closes. VIX was back at or above its median on 5/11 vs 85/304. Adding a 252-close VVIX low leaves only 18 Apr 2008 and 23 Dec 2026. The latter reaches +5 on 31 Dec.
+- **Before the signal**, Russell rose over the next five sessions on 8/9 starts after a five-session rise in the 2y yield vs 1,633/3,095 all, and 1/2 after a fall vs 1,698/3,024. No earlier joint start matched all five 29 Dec regime signs. [Every layer, linked market, regime, state and nearest five](details/t05_tables.md)
+
+![Five-session outcomes for wide HY and low VIX, with each dated Russell move](charts/t05_credit.png)
+
+## 6. Commodity resets · Silver and hogs swap places if the index mix changes
+
+**GSCI 8, 11–14 Jan** (business days 5–9). **BCOM 11–15 Jan** (6–10). [Rules and 36 calendars](details/t06_notes.md). At 29 Dec delivery prices and 21 Dec OI, modeled net buying is **silver +5.93%, lean hogs +5.69%, gas +3.20%** of futures OI. Sales are largest in ULSD −1.63%, cotton −1.51% and sugar −1.45%. Only 20 of 27 markets have OI. At a 50% BCOM allocation instead of 68%, hogs lead at 5.60% vs silver 4.66%. [Lots, dollars, shifts and scenarios](details/t06_rank.csv).
+
+**Was it anticipated?** Prior January's farm index-trader mix repriced before the lead flags potential buyers. Their relative gains cluster before BD6. The index-trader position change agreed with the proxy's sign in 140/199 cases vs 106/199 net increases. The basket omits energy and metals. Historical issuer pairs support only a rough 2026 calculation. No inference about executed orders.
+
+| BCOM clock, 17 Januaries 2010–26 · nearby minus other sector members | Proxy buyers outperform | All eligible | Median pp vs all |
+|---|---:|---:|---:|
+| 10 sessions before BD5 close → final December close | 50/97 | 99/199 | +0.20 vs −0.01 |
+| Final December close → BD5 close | 56/96 | 101/196 | +0.31 vs +0.13 |
+| Both lead legs compounded by asset | 59/96 | 105/196 | +0.67 vs +0.16 |
+| BD5 → BD10 close | 42/97 | 99/199 | −0.46 vs −0.03 |
+| BD10 → 10 sessions later | 50/97 | 93/199 | +0.22 vs −0.40 |
+
+**Silver setup** · Below its 200-day mean, up 6/8 BCOM rolls vs 11/17 overall. The [five closest](details/t06_nearest.csv) all rose, but only 3/5 beat metals vs 8/17. THIN. Five straight gains at the unconditional frequency would occur about 11% of the time under independent draws. [State splits](details/t06_splits.csv) · [Next contract and sector](details/t06_comparisons.csv). The [annual reset](details/t06_notes.md) forces changes in tracked quantities. The timing of any price response is uncertain.
+
+![Modeled January 2027 net lots as a percentage of CFTC open interest under three activity assumptions and a second allocation](charts/t06.png)
+
+## 10. China state buying | The drawdown is deep but realised volatility is low
+
+**CSI 300 stood 22.68% below its 252-close high on 29 December.** [Two histories](details/t10_peak.csv) agree on 3,912.01 against 5,059.66 on 22 June. The [18:32 Beijing report](details/t10.md) describes purchases conditional on irrational declines. The amount and timing remain open. Mainland D0 is pending. USDCNH fell 0.16% from the 28 to 29 December New York close.
+
+**[32 national statements](details/t10_dates.csv), 21 completed Shanghai D0s since 2015.** Of 17 after a ≥10% fall, CSI 300 rose 13 times through +1 against 784/1,576 matching days. No statements within 2% of a high. Official and press archives are patchy before 2019. A report may follow the actual buying.
+
+**Last pre-report close → first close after report (D0), then +1 and +2 sessions.** Median % moves, CGB in bp. Each entry shows event / all comparable days. n is event count across the three windows. [Directions, denominators, drawdown splits and +20 background, not caused by the event](details/t10_tables.md) · [Year-end legs](details/t10_turn.csv).
+
+| Market | n | D0 | +1 | +2 |
+|---|---:|---:|---:|---:|
+| CSI 300 | 21 | +0.95 / +0.02 | +1.16 / +0.04 | +1.15 / +0.05 |
+| SSE 50 | 21 | +0.88 / +0.01 | +1.49 / 0.00 | +1.03 / +0.03 |
+| CSI 1000 | 21 | +0.65 / +0.10 | +1.03 / +0.12 | +2.08 / +0.18 |
+| HSCEI | 21 | +0.76 / −0.01 | +0.67 / −0.03 | +0.63 / −0.05 |
+| USDCNH | 20, 19, 19 | −0.07 / 0.00 | −0.08 / +0.01 | −0.05 / 0.00 |
+| China 10y | 21 | 0 / 0 | 0 / 0 | 0 / 0 |
+| SSE SOE 100 ETF / CSI 1000 | 21 | +1.01 / −0.09 | +0.14 / −0.07 | +0.14 / −0.13 |
+
+- **Pre-state** · CSI 300 volatility is 0.46× its trailing norm. After a ≥10% fall and low volatility the index rose through +1 in **2/5** against 417/846, versus **11/12** in high volatility against 367/730. **THIN** · D0s 12 and 24 Oct, 4 Dec 2023, 19 Jun and 24 Sep 2024. Chance of ≤2 gains about 51% assuming independent draws. [State splits](details/t10_stats.csv) · [Five nearest by asset](details/t10_nearest.csv).
+- **State firms led briefly.** The SOE 100 ETF beat CSI 1000 on 15/21 D0s vs 1,337/2,807, falling to 11/21 through +2 vs 1,302/2,731. Spacing announcements three sessions apart cuts the CSI 300 +2 median to +0.15% vs +0.05% on all days (9/17 positive vs 1,504/2,912). [Methods and sources wanted](details/t10.md#sources-wanted)
+
+![CSI 300 gains after buying announcements by pre-report volatility](charts/t10.png)
+
+## 11. Japan · The post-hike 10y sell-off often faded
+
+[MOF, 28 Dec](details/t11_notes.md) · **Tue 5 Jan, 10y about ¥2.6tn. Thu 7 Jan, 30y about ¥0.6tn.** The 18 Dec BoJ hike puts both inside the two-month window. Across all months after hikes, 10y yields rose on **14/16** auction days vs 149/264, but only **9/16** through the second subsequent close vs 137/264. Median tail widened to 5 sen from 3 on all 264, cover slipped to 3.14× vs 3.30×. THIN. Drawing 14 or more positives at random gives 0.74%, an optimistic comparison across just eight hikes. Only January 2026 qualifies, and its 6 Jan 10y move swung from +1.2bp to −2.8bp by the 8 Jan 30y sale.
+
+**Own-tenor yields, 2005–26** · higher / n and median bp from previous Tokyo close. Tail and cover are auction medians. Missing nine early 30y tails, including two Januaries.
+
+| Sale | D0 | Through +2 | Tail sen (n) | Cover × |
+|---|---:|---:|---:|---:|
+| 10y Jan | 14/22 · +0.65 | 11/22 · 0 | 3 (22) | 3.38 |
+| 10y Feb–Dec | 135/242 · +0.40 | 126/242 · +0.10 | 3 (242) | 3.29 |
+| 10y all | 149/264 · +0.40 | 137/264 · +0.10 | 3 (264) | 3.30 |
+| 30y Jan | 9/20 · −0.20 | 8/20 · −0.75 | 10 (18) | 3.54 |
+| 30y Feb–Dec | 83/194 · −0.40 | 84/194 · −0.15 | 12 (187) | 3.46 |
+| 30y all | 92/214 · −0.35 | 92/214 · −0.25 | 12 (205) | 3.47 |
+
+- **Prior state** · At a 756-session high on D−1, yields rose on 5/10 and 6/12 sale days respectively. After hikes, 30y rose on only 4/13. December highs through 25 Dec were 2.810% and 4.043%, below October's 3.111% and 4.168%. [28–29 Dec missing](details/t11_audit.csv). After a positive prior week in January, 10y rose on 7/12 vs 14/22 and 30y on 4/9 vs 9/20.
+- **January story unknown.** [Five-session run-up by year-end leg](details/t11_turn_comps.csv) · [Futures, USD/JPY and daily changes](details/t11_tables.md) · [State splits](details/t11_summary.csv) · [Five nearest](details/t11_nearest.csv). Futures end 1 May. Provisional cash matches use 25 Dec and FX uses 29 Dec.
+
+![Japan auction-day and cumulative second-close yield changes for every auction within two months of a BoJ hike](charts/t11.png)

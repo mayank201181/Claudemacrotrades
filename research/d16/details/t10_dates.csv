@@ -1,0 +1,52 @@
+id,reported_bj,timing,category,actor,action,source,ref,anchor,attribution,cn_prior,drawdown,segment
+E01,2015-07-04 23:59:00,date only,broad,Brokers,Industry pledge to buy shares,20150705.txt,228,pledge,L3N0ZK03C20150704,2015-07-03,-27.41693,fall
+E02,2015-07-05 23:59:00,date only,core,Huijin,ETF purchase announcement dated by later CICC research,cls20231024.csv,385,2015年7月5日,,2015-07-03,-27.41693,fall
+E03,2015-07-08 19:28:44,recap,core,MOF,Support financial SOE additions below fair value,cctv.zip,assets/2015/20150708.json #11,支持国有金融企业,https://tv.cctv.com/2015/07/08/VIDE1436355521955995.shtml,2015-07-08,-31.57997,fall
+E04,2015-07-08 19:28:44,recap,core,SASAC,Encourage additions where prices diverge from value,cctv.zip,assets/2015/20150708.json #11,支持中央企业增持,https://tv.cctv.com/2015/07/08/VIDE1436355521955995.shtml,2015-07-08,-31.57997,fall
+E05,2015-07-08 19:28:44,recap,core,Central firms,Joint undertaking to increase holdings in undervalued subsidiaries,cctv.zip,assets/2015/20150708.json #11,加大对股价严重偏离,https://tv.cctv.com/2015/07/08/VIDE1436355521955995.shtml,2015-07-08,-31.57997,fall
+E06,2015-07-08 23:59:00,date only,broad,CSRC,Executives and shareholders encouraged to buy,20150709.txt,3236,encourages,KCN0PI0D320150708,2015-07-08,-31.57997,fall
+E07,2015-07-09 23:59:00,date only,core,CSRC / CSF,"State margin lender to subscribe to funds, equity mix unknown",20150709.txt,86,subscribe,KCN0PJ04A20150709,2015-07-09,-27.19822,fall
+E08,2015-07-09 23:59:00,date only,core,Policy banks,Xinhua reports commitment to buy shares,20150710.txt,2980,vow,KCN0PJ10W20150709,2015-07-09,-27.19822,fall
+E09,2015-07-27 23:59:00,date only,core,CSRC,Continuation of state stock purchases,20150728.txt,1003,continue,L3N10757920150727,2015-07-27,-28.67186,fall
+E10,2015-09-02 23:59:00,date only,broad,Brokers,Additional industry pledge to buy stocks,20150902.txt,81,pledge,KCN0R202N20150902,2015-09-02,-37.13133,fall
+E37,2022-04-11 22:15:11,wire,broad,CSRC / SASAC,Encourage long-term investor entry,wires/20220412.csv,445,鼓励长期资金,,2022-04-11,-23.24381,fall
+E38,2022-05-18 13:09:40,wire,core,SASAC,Parent firms asked to buy undervalued listed companies,wires/20220518.csv,179,适时增持价值低估,,2022-05-17,-25.00687,fall
+E39,2023-08-22 19:07:44,wire,single issuer,China Reform,Qilianshan purchase plan,wires/20230823.csv,431,国新投资拟增持,,2023-08-22,-10.87827,fall
+E11,2023-10-11 23:59:00,after close,core,Huijin,Four state banks report additions and six-month intention,cls20231012.csv,299,昨晚中国银行,,2023-10-11,-12.70538,fall
+E40,2023-10-20 04:32:47,wire,retrospective,Central firms,"16 and 19 Oct cluster of buybacks or additions, mix unclear",wires/20231020.csv,396,10月16日,,2023-10-19,-15.89491,fall
+E12,2023-10-23 23:59:00,after close,core,Huijin,"ETFs bought, more intended",cls20231024.csv,401,10月23日盘后,,2023-10-23,-17.30639,fall
+E13,2023-12-01 16:28:46,wire,core,China Reform,Central enterprise technology funds bought,cls20231201.csv,64,国新投资,,2023-12-01,-17.10081,fall
+E14,2024-01-24 11:16:42,wire,core,SASAC,Use additions and repurchases in value management,cls20240124.csv,246,市场化的增持,,2024-01-23,-23.07385,fall
+E15,2024-02-06 09:43:13,wire,core,Huijin,"Expanded ETF buying, more intended",cls20240206.csv,286,扩大ETF,,2024-02-05,-23.72562,fall
+E17,2024-02-06 10:04:13,wire,broad,CSRC,Encourage institutional investors to enter market,cls20240206.csv,269,更大力度入市,,2024-02-05,-23.72562,fall
+E16,2024-02-06 23:59:00,date only,follow-up,CSRC,"Back further Huijin additions, same-day follow-up to E15",news.zip,data/history/2024-02-06.json #90,坚定支持中央汇金,https://www.chinanews.com.cn/cj/2024/02-06/10160132.shtml,2024-02-06,-21.07376,fall
+E18,2024-04-12 16:58:57,wire,retrospective,Huijin via BOC,Completion of earlier six-month plan,cls20240412.csv,48,截至2024年4月10日,,2024-04-12,-16.48697,fall
+E41,2024-04-12 19:39:30,wire,retrospective,Huijin,Completion filings by four banks,wires/20240413.csv,223,四大行集体公告,,2024-04-12,-16.48697,fall
+E42,2024-06-19 09:58:25,wire,core,China Reform,Subscriptions for three HK central SOE dividend ETFs,wires/20240619.csv,245,认购3只,,2024-06-18,-11.81395,fall
+E43,2024-09-24 10:34:08,wire,core,CSRC,Encourage Huijin additions and broader mandate,wires/20240924.csv,233,支持汇金公司,,2024-09-23,-14.72508,fall
+E19,2024-09-24 18:43:58,wire,core,Chengtong,Chengyang added SOE theme ETFs,cls20240925.csv,517,诚旸投资增持,,2024-09-24,-11.03182,fall
+E20,2024-12-17 15:59:41,wire,core,SASAC,Establish routine repurchase and addition mechanism,cls20241217.csv,79,常态化股票回购增持机制,,2024-12-17,-7.84905,middle
+E44,2024-12-25 00:07:55,wire,core,SASAC,Report of 24 Dec request to use additions and buybacks,wires/20241225.csv,350,股份回购增持,,2024-12-24,-6.40042,middle
+E45,2025-01-03 16:13:45,wire,single issuer,Chengtong,Tiandi Technology direct stake after 31 Dec purchase,wires/20250103.csv,73,达到5%,,2025-01-03,-11.29982,fall
+E21,2025-04-07 14:46:49,wire,core,Huijin,"ETF additions, continuation",cls20250407.csv,141,再次增持,,2025-04-03,-9.27124,middle
+E22,2025-04-07 21:40:14,wire,core,Chengtong,ETF and central enterprise stock purchases,cls20250408.csv,558,诚通金控,,2025-04-07,-15.66353,fall
+E23,2025-04-07 23:17:37,wire,core,China Reform,"Central enterprise and technology stocks, ETFs",cls20250408.csv,511,增持中央企业,,2025-04-07,-15.66353,fall
+E24,2025-04-08 00:30:47,wire,core,China Reform,RMB80bn planned first tranche,cls20250408.csv,494,800亿元,,2025-04-07,-15.66353,fall
+E25,2025-04-08 08:36:01,wire,core,Huijin,Expand ETF purchases across styles,cls20250408.csv,366,将坚定增持,,2025-04-07,-15.66353,fall
+E26,2025-04-08 08:45:59,wire,core,PBOC,Support further Huijin ETF purchases,cls20250408.csv,360,坚定支持,,2025-04-07,-15.66353,fall
+E27,2025-04-08 13:56:54,wire,core,SASAC,Support additions and repurchases,cls20250408.csv,168,加大增持回购,,2025-04-07,-15.66353,fall
+E46,2025-04-08 14:45:24,wire,broad,Sinomach,Study standing repurchase and addition mechanism,wires/20250408.csv,143,研究建立,,2025-04-07,-15.66353,fall
+E28,2025-04-08 17:05:30,wire,core,Chengtong,RMB100bn proposed loan-funded additions,cls20250408.csv,33,1000亿元,,2025-04-08,-14.22282,fall
+E29,2025-04-08 17:08:26,wire,core,Chengtong,Further additions confirmed,cls20250408.csv,30,继续大额增持,,2025-04-08,-14.22282,fall
+E47,2025-04-08 19:13:27,wire,local,Shanghai SASAC,Standing repurchases and additions,wires/20250409.csv,570,基础性制度,,2025-04-08,-14.22282,fall
+E48,2025-04-09 19:29:21,wire,local,Beijing SASAC,Request state shareholders add opportunistically,wires/20250410.csv,545,适时增持股票,,2025-04-09,-13.37616,fall
+E30,2025-04-10 23:59:00,date only,retrospective,CNS,Reports of 15 more firms announcing additions or buybacks,news.zip,data/history/2025-04-10.json #40,新增15家,https://www.chinanews.com.cn/cj/2025/04-10/10397150.shtml,2025-04-10,-12.24082,fall
+E31,2025-04-11 20:56:24,wire,retrospective,SASAC,48 firms announced additions or buybacks since 7 Apr,cls20250412.csv,221,48家中央企业,,2025-04-11,-11.87894,fall
+E49,2025-05-07 10:21:54,wire,core,PBOC,Back Huijin index purchases if necessary,wires/20250507.csv,240,在必要时实施,,2025-05-06,-10.51560,fall
+E50,2025-05-23 21:16:46,wire,core,Chengtong,SOE digital economy ETF subscriptions,wires/20250524.csv,151,认购了三家,,2025-05-23,-8.78321,middle
+E51,2025-10-29 15:56:26,wire,local,Beijing CSRC,Encourage eligible listed companies to buy back or add,wires/20251029.csv,43,回购增持,,2025-10-29,0.00000,high
+E32,2026-07-19 22:20:01,wire,core,China Reform,"Financing deployed, continuing use, additions also reported by Xinhua",news.zip,data/history/2026-07-19.json #163,中国国新,https://wallstreetcn.com/livenews/3136309,2026-07-17,-10.48614,fall
+E33,2026-07-19 22:21:10,wire,core,Chengtong,"Large stock additions, also reported by Xinhua",news.zip,data/history/2026-07-19.json #162,中国诚通,https://wallstreetcn.com/livenews/3136310,2026-07-17,-10.48614,fall
+E34,2026-09-09 16:16:47,wire,single issuer,Chengtong,Tiandi Technology single-company plan,news.zip,data/history/2026-09-09.json #559,拟自公告披露,https://wallstreetcn.com/livenews/3162453,2026-09-09,-9.62630,middle
+E35,2026-09-23 17:48:33,wire,single issuer,Chengtong,Tiandi Technology progress disclosure,news.zip,data/history/2026-09-23.json #534,累计增持,https://wallstreetcn.com/livenews/3169515,2026-09-23,-10.71968,fall
+E36,2026-12-29 18:32:22,wire,core,SASAC,"Conditional additions on irrational declines, standing mechanism",news.zip,data/archive/2026-12-29.json #704,非理性下跌,"https://finance.eastmoney.com/news/11215,202612293966923627.html",2026-12-29,-22.68238,fall

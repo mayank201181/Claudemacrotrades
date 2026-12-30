@@ -72,19 +72,20 @@ def priority():
 
 
 def files(n=12):
+    topics=list(range(1,n+1))
     assert sha256(subprocess.check_output(["git","show",BASE+":"+BRIEF],cwd=ROOT)).hexdigest()==HASH
     docs=json.loads((D/"codex_research.json").read_text())
-    assert [int(x["topic"]) for x in docs]==list(range(1,n+1))
+    assert [int(x["topic"]) for x in docs]==topics
     for x in docs:
         assert set(x)==set("topic headline n base_rate caveat assets as_of why_rejected".split()),x
         assert isinstance(x["n"],int) and x["n"]>=0 and x["as_of"]=="2026-12-29"
         assert isinstance(x["assets"],list) and isinstance(x["why_rejected"],str)
     report=(D/"stands_out.md").read_text()
-    assert [int(x) for x in re.findall(r"^## (\d+)\.",report,re.M)]==list(range(1,n+1))
+    assert [int(x) for x in re.findall(r"^## (\d+)\.",report,re.M)]==topics
     assert 0<len(re.findall(r"^- ",report.split("\n## ")[0],re.M))<=8
     assert len(re.findall(r"!\[.*?\]\(charts/.*?\)",report))==n
     checklist=(D/"completeness.md").read_text()
-    for i in range(1,n+1):
+    for i in topics:
         rows=[r for r in checklist.splitlines() if r.startswith(f"| {i} |")]
         assert len(rows)>=6,(i,len(rows))
         for row in rows:

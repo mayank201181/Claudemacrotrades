@@ -5,7 +5,7 @@ The [brief](../../../astra_tasks/D16_daily_2026-12-30.md) was verified from fetc
 Use Python 3.12 with the [dependencies](requirements.txt). From the repository root, read the pinned public prior studies and run the common inputs first. No branch switch or database access is needed. Paths below write within this study. Historical raw responses stay in the ignored cache. Dated source receipts and derived observations are in the study. Live vendor revisions, expired intraday URLs and archive removals can prevent a byte-for-byte raw refresh. Run the offline checks directly on the committed tables.
 
 ```sh
-git fetch --no-tags origin codex-inputs astra/c12-preevent astra/c21-jobs-lean-20261226 astra/c24-big-day-odds-20261226 astra/c45-europe-asia-leans-20261227 astra/c58-first-tier-20261228 astra/d15-daily-20261229
+git fetch --no-tags origin codex-inputs astra/c12-preevent astra/c21-jobs-lean-20261226 astra/c24-big-day-odds-20261226 astra/c45-europe-asia-leans-20261227 astra/c58-first-tier-20261228 astra/d15-daily-20261229 astra/d12-daily-20261226 astra/d13-daily-20261227 astra/c27-euraud-jgb-20261226
 cd research/d16
 export MPLCONFIGDIR="$PWD/.cache/mpl" OPENBLAS_NUM_THREADS=1
 python code/common.py
@@ -25,6 +25,13 @@ python code/common.py
 Run the listed scripts in order with `python code/<script>.py`. Keep the separate forecast fields and timestamps. A forecast in a free calendar is a proxy unless a survey panel is documented. A missing poll is never imputed from the last release.
 
 1. **China** • `t01_inputs`, `t01_roster`, `t01_marks`, `t01_scan`, `t01_check`, `t01_tables`, `t01_chart`. [Roster, publication order, component coverage and source clocks](../details/t01.md). C45 at `c5eb9eb991690498ea564976d4d2f9cb5cb62b54`.
-2. **ISM** • `t02_inputs`, `t02_events`, `t02_marks`, `t02_clock`, `t02_tables`, `t02_chart`, `t02_report`. [Receipts](../details/t02_sources.csv). The 2014 correction and 2015 disputed release clock remain in the calendar but are excluded from reactions. The last week of December was checked separately from the last observed release.
-3. **Euro inflation** • `t03_events`, `t03_inputs`, `t03_markets`, `t03_state`, `t03_report`, `t03_tables`, `t03_calendar`. [Country roster](../details/t03_events.csv) and [tape dates](../details/t03_endpoints.csv). C58 at `c3ae427be5ee379b78ad69f7af66540829126ee5`.
+2. **ISM** • `t02_inputs`, `t02_events`, `t02_marks`, `t02_clock`, `t02_tables`, `t02_chart`, `t02_report`, `t02_verify`. [Receipts](../details/t02_sources.csv). The 2014 correction and 2015 disputed release clock remain in the calendar but are excluded from reactions. The last week of December was checked separately from the last observed release.
+3. **Euro inflation** • `t03_events`, `t03_inputs`, `t03_markets`, `t03_state`, `t03_report`, `t03_tables`, `t03_calendar`, `t03_check`. [Country roster](../details/t03_events.csv) and [tape dates](../details/t03_endpoints.csv). C58 at `c3ae427be5ee379b78ad69f7af66540829126ee5`.
 4. **Jobs** • use the shared ISM downloads. Run `t04_roster`, `t04_prices`, `t04_tables`, `t04_matrix`. [Clock checks, cash and futures boundaries](../details/t04_notes.md). The roster is checked again before prices. C21 at `7c2d526b037382f7bd6031206dfe3449eb6b4f6c`, D15 at `6bec1974e2bba9f2a9a40d0bf46d443cf84b06ac`, codex-inputs at `7347b50e9ea982b251341c058608c93cbc1b2d0a`. Historical studies are inputs solely for public data, dated methods and checks.
+
+## Calendar and episode studies
+
+5. **Credit** • `t05_inputs`, `t05_freeze`, `t05_scan`, `t05_tables`, `t05_chart`, `t05_verify`. [Episode rules and source vintages](../details/t05.md).
+6. **Commodities** • `t06_inputs`, `t06_calendar`, `t06_weights`, `t06_farms`, `t06_windows`, `t06_chart`. [Calendars, inference limits and scenarios](../details/t06_notes.md). D12 at `4cda3f50f4bffda443337e70f429acc256d8f292`.
+10. **China buying** • `t10_inputs`, `t10_search`, `t10_wire`, `t10_roster`, `t10_scan`, `t10_report` after the PMI downloads. [Search limits](../details/t10.md). D13 at `7ca615b072d241188df8533797212739fd9c3918`.
+11. **Japanese auctions** • `t11_roster`, `t11_windows`, `t11_report`. [MOF sales and clocks](../details/t11_notes.md). C27 at `4a10de3a9f53ac256c8c67fccc5097e8358c1712`.
