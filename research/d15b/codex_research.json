@@ -1,0 +1,63 @@
+[
+  {
+    "topic": 1,
+    "headline": "VIX rose 29/36 times over the last three US sessions, median +1.13 points. January and February VX each grade D at a 0.10-point round trip, with net gains in 9/22 and 10/22.",
+    "n": 36,
+    "base_rate": "D15 counted 4,190/8,859 (47.3%) positive windows including the cases. Matched year-end VIX rose 28/35 versus 51.4% on controls.",
+    "caveat": "Selected from twelve topics with many splits. The 2026 window is open. The 28 December 16:00 New York settlements of 17.8561 and 18.8672 come from a public CFE daily file mirror. Direct per-expiry files stopped on 24 December. The assumed cost determines the net median signs.",
+    "assets": [
+      "VIX",
+      "January VX",
+      "February VX",
+      "VIXY",
+      "VXX",
+      "S&P 500",
+      "VXO",
+      "VXN",
+      "RVX",
+      "VSTOXX",
+      "VDAX",
+      "Nikkei VI",
+      "MOVE"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "All six other equity volatility medians were positive and the index beat matched windows. The search bound was 7.333%, above 5%, and BH q was 22.00%, above 10%. January and February opening premiums covered 11 and 15 of the 17 cash rises. Median net moves were −0.040 and −0.075 points.",
+    "grade": "C"
+  },
+  {
+    "topic": 2,
+    "headline": "USDJPY recovered from 09:30 to 17:00 New York on 26/43 payroll misses of at least 50k with a first-hour fall. At 09:35, 24/43 finished positive after one pip, mean +6.6 pips and median +5.3.",
+    "n": 43,
+    "base_rate": "With a first-hour fall, 17/48 ordinary and 49/107 all payrolls recovered. Matched cases rose 23/38 against 9/38 controls.",
+    "caveat": "Selected from twelve topics with many splits. The three additional yen pairs share exposure and event dates. Only 12/43 delayed paths have every minute bar. The 26 December forecast of +70k implies a +20k or lower threshold if unchanged.",
+    "assets": [
+      "USDJPY",
+      "EURJPY",
+      "AUDJPY",
+      "CHFJPY"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The three additional pairs rose 63/97 against 82/157 on ordinary dates, but the earlier USDJPY sample gave 17/31 against 13/17. The raw 0.995% probability became 100% after the payroll search, with BH q of 100%. A holder could see substantial further losses even after the first-hour fall.",
+    "grade": "C"
+  },
+  {
+    "topic": 3,
+    "headline": "Gold rose from the release close through the second following close after 37/50 payroll misses of at least 50k, median +34.9 bp. The 2000–06 survey sample gave 16/37.",
+    "n": 50,
+    "base_rate": "Ordinary 49/103, all 122/216. Matched misses 33/44 versus 20/44 matched ordinary releases. Fixed GC 29/41 versus 40/86 ordinary.",
+    "caveat": "Selected from twelve topics with many splits. Different price sources share payroll dates. Five of 50 primary paths have close-only bounds. The fixed-delivery archive ends in March 2024.",
+    "assets": [
+      "Gold",
+      "XAUUSD",
+      "GC",
+      "GLD",
+      "Silver",
+      "SI",
+      "SLV",
+      "GDX"
+    ],
+    "as_of": "2026-12-28",
+    "why_rejected": "The raw shuffle gave 0.32%, but all 20,000 repeated searches found an equally unusual or stronger cell. Search p and joint q were both 100%. Earlier dated medians showed 16/37 rises versus 12/27 ordinary. The modern matched difference survives, but a holder cannot treat 74% as a reliable probability.",
+    "grade": "C"
+  }
+]
