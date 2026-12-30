@@ -1,8 +1,9 @@
 // Dated FX option percentiles. Only the Vol job chooses marks, ranks and exclusions.
 (() => {
   'use strict';
-  const edition = '1-day'; // '5-day' reads maps5.json, '1-day' the daily maps.json with its note.
-  const fiveDay = edition==='5-day', file = fiveDay?'maps5.json':'maps.json';
+  const editions = {'5-day':'5-day median', '1-day':'Latest day'}; // maps5.json and maps.json
+  let edition = '5-day', fiveDay = true; // The map opens on this one; the Vols box switches.
+  const useEdition = k => { edition=k; fiveDay=k==='5-day'; };
   const base = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/vol-data/';
   const names = {gamma:'Gamma', vega:'Vega', fva:'FVA', correlation:'Correlation', spread:'Implied vs realised'};
   const terms = {gamma:['1W','2W','1M','2M','3M'], vega:['6M','1Y','2Y'], fva:['1M1M','2M1M','3M3M','6M6M'],
@@ -10,7 +11,7 @@
   // On the page: only what passed the check of 30 Dec 2026 (docs/status/159.md). The Vol job still builds and checks every map.
   const shown = {gamma:['1M']};
   const current = r => r.age<=7 && r.x.n>=20;
-  const notes = {
+  const notes = () => ({
     gamma:'ATM straddle premium divided by the spot range over the same number of sessions.'+
       (fiveDay?'':' IV is one day\u2019s median of public DTCC trades, '+
       'so dots jump: in the year to 29 Dec 2026 the 1M IV percentile typically moved about 9 points from one quoted day to the next '+
@@ -20,7 +21,7 @@
       (fiveDay?'All vols use the same five sessions.':'All vols on the same date.'),
     correlation:'Buy and sell refer to correlation, not the pair. Positive means both currencies rise or fall together against USD.',
     spread:'daily closes, not fixings; ATM vol, not a swap strike'
-  };
+  });
   function axes(map,t) {
     return {
       gamma:[t+' ATM IV','Straddle / range','IV','ratio'],
@@ -221,12 +222,12 @@
       [...groups].sort((a,b)=>b[1].length-a[1].length).map(([reason,list])=>
         '<div><b>'+esc(reason)+' ('+list.length+')</b><p>'+list.join(' · ')+'</p></div>').join('')+'</details>';
   }
-  function display(root,doc,esc) {
+  function display(root,doc,esc,saved,reload) {
     const live=window.MacroDeskMaps.shown, only=Object.keys(live).length===1 && Object.values(live)[0].length===1;
-    const state={map:'gamma',term:'1M',look:'1Y',show:'current',quadrant:'all'};
-    const currencies=new Set();
+    const state={map:'gamma',term:'1M',look:'1Y',show:'current',quadrant:'all',...saved?.state};
+    const currencies=new Set(saved?.currencies);
     const options=(obj,selected)=>Object.entries(obj).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+v+'</option>').join('');
-    const select=(k,label,obj)=>'<label>'+label+'<select data-key="'+k+'">'+options(obj,state[k])+'</select></label>';
+    const select=(k,label,obj)=>'<label>'+label+'<select data-key="'+k+'">'+options(obj,k==='vols'?edition:state[k])+'</select></label>';
     const slices=()=>doc.maps[state.map][state.term][state.look];
     const matches=r=>!currencies.size || currencies.has(r.pair.slice(0,3)) || currencies.has(r.pair.slice(3));
     const $=s=>root.querySelector(s);
@@ -260,8 +261,8 @@
           'Each pair needs a complete observation and earlier history.')+'</p></div>';
       $('.mp-output').innerHTML=summary+(total?'<div class="mp-body"><div class="mp-chart"></div>'+
         '<aside class="mp-panel" aria-live="polite"></aside></div>':empty)+
-        '<p class="mp-note">'+(fiveDay?'Dots use a 5-session median of daily DTCC vols and run about two days behind the market. ':'')+
-        notes[map]+'</p>'+missingList(missing,esc)+
+        '<p class="mp-note">'+(fiveDay?'Dots use a 5-session median of daily DTCC vols and run about two days behind the market. "Latest day" has more pairs, Asia included, but jumps more. ':'')+
+        notes()[map]+'</p>'+missingList(missing,esc)+
         (total?'<div class="mp-table-head"><h2>Ranking</h2><span>Score = 100 − X − Y · '+
           (fiveDay?'Window prints':'Prints')+' in brackets</span></div>'+table(rows,doc,state):'');
       if (total) {
@@ -277,6 +278,7 @@
       const all=[...new Set([...rows,...missing].flatMap(r=>[r.pair.slice(0,3),r.pair.slice(3)]).concat([...currencies]))].sort();
       $('.mp-controls').innerHTML=(only?'':select('map','Map',Object.fromEntries(Object.keys(live).map(k=>[k,names[k]])))+
         select('term',map==='fva'?'Structure':'Tenor',Object.fromEntries(list.map(t=>[t,t]))))+
+        select('vols','Vols',editions)+
         select('show','Pairs',{current:'Marked in 7 days, 20+ days of history',all:'All pairs'})+
         select('look','Lookback',{'1Y':'1Y','2Y':'2Y'})+
         select('quadrant','Quadrant',{all:'All quadrants',LL:'Low '+x+' / low '+y,HH:'High '+x+' / high '+y,
@@ -297,6 +299,11 @@
     root.onchange=e=>{
       const k=e.target.dataset.key;
       if (!k) return;
+      if (k==='vols') {
+        useEdition(e.target.value);
+        resize.disconnect();
+        return reload({state,currencies});
+      }
       state[k]=e.target.value;
       if (k==='map') {
         state.term=state.map==='gamma'?'1M':live[state.map][0];
@@ -333,12 +340,13 @@
     update();
   }
 
-  async function render(el,{esc,active}) {
+  async function render(el,{esc,active},saved) {
     const root=document.createElement('section');
     root.className='mp';
     root.setAttribute('aria-label','FX option maps');
     root.innerHTML='<p role="status">Loading maps…</p>';
     el.replaceChildren(root);
+    const again=keep=>render(el,{esc,active},keep), file=fiveDay?'maps5.json':'maps.json';
     async function read(path) {
       const response=await (window.MacroDeskRead || fetch)(base+path,{credentials:'omit',cache:'no-cache',
         referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(12000)});
@@ -349,11 +357,15 @@
       const index=await read('vol.json');
       const doc=await read(file+'?v='+encodeURIComponent(index.build_id));
       check(doc,index);
-      if (active() && root.isConnected) display(root,doc,esc);
+      if (!active() || !root.isConnected) return;
+      display(root,doc,esc,saved,again);
+      if (saved) root.querySelector('[data-key=vols]').focus({preventScroll:true});
     } catch {
-      root.innerHTML='<p role="alert">Maps unavailable. '+(fiveDay?file:'The file')+
-        ' is missing, damaged or from a different Vol edition. <button>Retry</button></p>';
-      root.querySelector('button').onclick=()=>render(el,{esc,active});
+      root.innerHTML='<p role="alert">Maps unavailable. '+file+
+        ' is missing, damaged or from a different Vol edition. <button>Retry</button> '+
+        '<button data-other>Show '+editions[fiveDay?'1-day':'5-day'].toLowerCase()+'</button></p>';
+      root.querySelector('[data-other]').onclick=()=>{ useEdition(fiveDay?'1-day':'5-day'); again(saved); };
+      root.querySelector('button').onclick=()=>again(saved);
     }
   }
   window.MacroDeskMaps={render,shown};

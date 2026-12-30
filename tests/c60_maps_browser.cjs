@@ -68,6 +68,8 @@ async function run(browser,width,dark,fiveDay,replay=false,full=true) {
   const index=replay?read('vol.json'):fixtureIndex;
   const mapFile=fiveDay?'maps5.json':'maps.json';
   const doc=replay?read(mapFile):fixture(fiveDay);
+  const otherFile=fiveDay?'maps.json':'maps5.json';
+  const other=!replay?fixture(!fiveDay):existsSync(path.join(source,otherFile))?read(otherFile):null;
   const script=readFileSync(path.join(site,'maps.js'),'utf8');
   const useTheme=dark?'dark':'light';
   await page.addInitScript(([theme,asOf])=>{
@@ -86,13 +88,14 @@ async function run(browser,width,dark,fiveDay,replay=false,full=true) {
     if (url.origin==='https://desk.invalid') {
       if (file==='/') return route.fulfill({contentType:'text/html',body:html});
       if (file==='/maps.js') return route.fulfill({contentType:'text/javascript',
-        body:script.replace(/const edition = '[15]-day'/, "const edition = '"+(fiveDay?5:1)+"-day'")});
+        body:fiveDay?script:script.replace("edition = '5-day', fiveDay = true","edition = '1-day', fiveDay = false")});
       if (['/style.css','/maps.css','/app.js','/lag.js'].includes(file)) return route.fulfill({path:path.join(site,file)});
     }
     if (url.origin==='https://raw.githubusercontent.com' && file.includes('/vol-data/')) {
       const headers=req.headers();
       if (headers.authorization || headers.cookie || headers.referer) errors.push('private request');
       if (file.endsWith('/vol.json')) return route.fulfill({json:index});
+      if (other && file.endsWith('/'+otherFile)) return route.fulfill({json:other});
       if (file.endsWith('/'+mapFile)) {
         if (url.searchParams.get('v')!==index.build_id) errors.push('wrong edition');
         if (mode==='missing') return route.fulfill({status:404});
@@ -147,6 +150,20 @@ async function run(browser,width,dark,fiveDay,replay=false,full=true) {
       await select('show','all');
       assert.equal(await page.locator('.mp-dot').count(),all.length);
       await checkLayout(page,width);
+      if (other) {
+        // The Vols box swaps the file and keeps the other choices.
+        const vols=page.locator('[data-key=vols]');
+        const count=d=>d.maps.gamma['1M']['1Y'].rows.length;
+        for (const [k,d] of [[fiveDay?'1-day':'5-day',other],[fiveDay?'5-day':'1-day',doc]]) {
+          assert.notEqual(await vols.inputValue(),k);
+          await select('vols',k);
+          await page.waitForFunction(k=>document.querySelector('.mp-note') && document.querySelector('[data-key=vols]').value===k &&
+            /5-day median vol/.test(document.querySelector('.mp-head h1').textContent)===(k==='5-day'),k);
+          assert.equal(await page.locator('[data-key=show]').inputValue(),'all');
+          assert.equal(await page.locator('.mp-dot').count(),count(d));
+          await checkLayout(page,width);
+        }
+      }
       assert.deepEqual(errors,[]);
       console.log(width,useTheme,mapFile,'Gamma 1M passed');
       return;
@@ -213,11 +230,15 @@ async function run(browser,width,dark,fiveDay,replay=false,full=true) {
       for (mode of ['missing','broken','mismatch','damaged',...(fiveDay?['badWindow']:[])]) {
         await open();
         await page.locator('.mp [role=alert]').waitFor();
-        if (fiveDay) assert.match(await page.locator('.mp [role=alert]').innerText(),/maps5\.json is missing/);
+        assert((await page.locator('.mp [role=alert]').innerText()).includes(mapFile+' is missing'));
         assert.equal(await page.locator('.mp-dot').count(),0);
       }
       mode='ok';
-      await tap(page.locator('.mp [role=alert] button'));
+      await tap(page.locator('.mp [role=alert] button').first());
+      await page.locator('.mp-output').waitFor();
+      mode='missing';
+      await open();
+      await tap(page.locator('.mp [role=alert] [data-other]'));
       await page.locator('.mp-output').waitFor();
     }
     assert.deepEqual(errors,[]);
