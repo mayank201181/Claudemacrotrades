@@ -118,6 +118,9 @@ def panel(name,dates,y,hikes):
     q=a.merge(link(dates,hikes),on='date',how='left')
     q.insert(0,'sample',name)
     q['leg']=np.where(q.hike.isna(),'outside',np.where(q.hike.dt.year==q.date.dt.year,'same year','new year'))
+    crossing=q.prior.notna()&q.prior.dt.year.ne(q.date.dt.year)
+    q['dec_bp']=np.where(crossing,0,np.nan)
+    q['jan_bp']=q.bp.where(crossing)
     b=q[q.hike.notna()].drop_duplicates('date')
     g=q.groupby('hike').hit.mean().dropna()
     stats=dict(sample=name,first=a.date.min(),last=a.date.max(),all_n=a.hit.count(),all_up=a.hit.sum(),
@@ -183,12 +186,15 @@ def futures(cases):
     f.index=f.index.normalize()
     assert f.index.is_unique
     old=scan('t11_windows',parse_dates=['date'])
+    cash=old[(old.tenor==10)&(old.market=="yield")].set_index("date")
     old=old[(old.tenor==10)&(old.market=='future')].set_index('date')
     rows=[]
     for e in cases.itertuples():
         # Net marks include an immediate close-out. Endpoints are not true extremes.
         r=dict(hike=e.hike,date=e.date,prior=e.prior,yield_bp=e.bp,cost_bp=.2,
                worst_bound_bp=min(e.bp,0)-.2,best_bound_bp=max(e.bp,0)-.2,net_bp=e.bp-.2)
+        r.update(d1=cash.at[e.date,'d1'],d2=cash.at[e.date,'d2'],
+                 through_d1_bp=cash.at[e.date,'through_D1'],through_d2_bp=cash.at[e.date,'through_D2'])
         if e.date in f.index and e.prior in f.index:
             a,b=f.loc[e.prior],f.loc[e.date]
             switch=(a.PRICE_CONTRACT!=b.PRICE_CONTRACT)
@@ -352,7 +358,7 @@ def match(y,sales):
     return table
 
 
-def fragility(y,sales,hikes):
+def fragility(y,sales,hikes,dates):
     base=sales.set_index('date')
     rows=[]
     def append(key,q):
@@ -371,7 +377,9 @@ def fragility(y,sales,hikes):
     for h in hikes:
         append('omit '+str(h.date()),main[main.hike!=h])
     append('2024–26',main[main.date.dt.year>=2024])
-    for title,dates in [('January',base.index[base.index.month==1]),
+    annual=pd.Series(sorted(set().union(*dates.values())))
+    annual=annual.groupby(annual.dt.year).min()
+    for title,dates in [('first nominal sale',annual),('January',base.index[base.index.month==1]),
                         ('first 10y',base.groupby(base.index.year).head(1).index),
                         ('first Tokyo session',y.groupby(y.index.year).head(1).index)]:
         for tag,mask in [(title,True),('except '+title,False)]:
@@ -440,7 +448,7 @@ def run():
     path=futures(cases)
     odds=chance(cases)
     pairs=match(y['10Y'],sales)
-    checks=fragility(y['10Y'],sales,h)
+    checks=fragility(y['10Y'],sales,h,dates)
     today=current(y['10Y'],hikes)
     chart(cases,sessions,pairs)
     excess=rep[rep['sample'].isin(['JP5','JP20','JP10 history'])].lift.mean()
