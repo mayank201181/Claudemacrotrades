@@ -107,6 +107,25 @@
     "why_rejected": "Buying concentrated in the roll looked plausible from the change in index positions. Proxy buyers actually lagged peers by 0.46 percentage points at the median during the roll, versus a 0.03 point lag overall."
   },
   {
+    "topic": 8,
+    "headline": "The +7bp effective SOFR premium a calendar week before 31 December has no prior December match. All four qualifying non-December turns ended above +5bp. Reserves rose after all four, while Fed credit rose once.",
+    "n": 4,
+    "base_rate": "22/104 month-ends closed above +5bp. Over the next calendar month reserves rose in 52/103 and Reserve Bank credit in 40/103. At D−3 the two December matches ended at +9bp and +22bp.",
+    "caveat": "Three matches in 2019. The +7bp 24 Dec 2026 fixing was not public until 28 Dec. Both the last rate known on the 24th and the effective D−5 reading were +4bp. SRF uses total overnight repo since launch.",
+    "assets": [
+      "SOFR",
+      "IORB",
+      "IOER",
+      "4w bills",
+      "13w bills",
+      "EURUSD",
+      "USDJPY",
+      "SRF"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "Higher reserve balances do not establish Fed easing. Treasury's account fell in all four cases, while Reserve Bank credit rose in just one."
+  },
+  {
     "topic": 10,
     "headline": "After a CSI 300 drawdown of at least 10%, the index rose from the pre-report close through D0 +1 in 11/12 high-volatility cases but only 2/5 low-volatility cases. The 29 December setup falls in the latter group.",
     "n": 17,

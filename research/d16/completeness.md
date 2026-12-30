@@ -1,6 +1,6 @@
 # D16 • coverage by request
 
-**127 checks** · 85 done · 41 partial · 1 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
+**145 checks** · 98 done · 45 partial · 2 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
 
 | Topic | Requested item | Status | Evidence or reason |
 |---:|---|---|---|
@@ -99,6 +99,24 @@
 | 6 | 22–29 Dec blanks and final dates | done | [Day-level checks](details/t06_audit.csv), weekly reports and LME closure in [notes](details/t06_notes.md). |
 | 6 | Seasonal mechanism | done | Linked schedules and change in tracked lots in notes. |
 | 6 | Chart | done | [Ten selected OI ranks and scenarios](charts/t06.png), with both clocks. |
+| 8 | Complete turn roster from April 2018 | done | [105 dates](details/t08_calendar.csv), 104 complete through November, December pending. Reconciled SOFR, Treasury bill and SIFMA clocks before matching. |
+| 8 | Verify 28 Dec SOFR less IORB | done | [4.22% vs 4.15%](details/t08_daily.csv), 28 Dec effective, published 29 Dec. 29 Dec fixing withheld. |
+| 8 | Last-day spread and peak by month, quarter, year | done | [D0 and final five](details/t08_turns.csv), separate December and quarter ex December plus pooled quarters. IOER before 29 Jul 2021. |
+| 8 | Sessions to D−10 level | done | [First at or below, first exact and within 1bp](details/t08_turns.csv), zero if attained on D0. Two unresolved at-or-below waits explicitly censored. |
+| 8 | Standing facility | partial | All 65 closing dates since launch, total overnight repo awards as proxy. Exact operational breakdown absent. |
+| 8 | Bill yields | done | Direct 4- and 13-week Treasury coupon-equivalent quotes, D−10, D−1, D0 and next two. |
+| 8 | 1m JPY and EUR basis | not done | No reliable one-month daily series on allowed hosts. |
+| 8 | 3m JPY and EUR basis | partial | [DTCC Public Price Dissemination monthly aggregates](details/t08_basis.csv), Oct 2024–Nov 2026. No daily turn comparison. |
+| 8 | EURUSD and USDJPY spot | partial | [New York D0, +1 and +2](details/t08_tables.md) for all completed turns. Missing leads and 29 Dec NY euro. ECB fixing separate. |
+| 8 | Above +5bp a week before | done | [Calendar week, five sessions, published alternatives, D−3](details/t08_compare.csv). No prior December on either week definition. |
+| 8 | Did reserves rise within a month? | done | Wednesday balances, Reserve Bank credit, TGA and securities. November 2026 endpoint not yet observed. Distinguish stock movements from policy intent. |
+| 8 | Current reserves and bill stock | done | [H.4.1](details/t08_weekly.csv) through 23 Dec and [MSPD Table 1](details/t08_outstanding.csv) through 30 Nov, independently corroborated vintage. |
+| 8 | Standard pre-event setup | done | [State and year-end legs](details/t08_state.csv). Published gap, rate and spot splits, SR1 futures as context and FX TFF by release. |
+| 8 | Five nearest | partial | [All-turn and December matches](details/t08_nearest.csv). ECB substitutes for unavailable current NY euro state in a separate comparison. |
+| 8 | Base comparisons, exact horizons and year split | done | [Each turn and each market](details/t08_tables.md). D0 and post legs meet at December close. Multi-year waits apportioned by year. |
+| 8 | 22–29 Dec audit | done | [20+ series and publication checks](details/t08_audit.csv). Unavailable marks retained. |
+| 8 | Seasonal mechanism | done | [BIS reporting-date and collateral discussion](details/t08_notes.md). |
+| 8 | Chart | done | [December vs qualifying turns](charts/t08.png), D−10 to D0, +1, +2, recovery. |
 | 10 | Every official share-buying notice and request since 2015 | partial | [51 records](details/t10_dates.csv), including 32 national statements. Issuer and local coverage incomplete, especially 2016–18. No inference from turnover or ownership changes. |
 | 10 | 2015 rescue, Huijin October 2023, February 2024, China Reform and Chengtong, April 2025 | done | [Actor, date, evidence and time quality](details/t10_dates.csv). Date-only reports use conservative anchors with separate same-day sensitivity. |
 | 10 | SASAC 29 December 2026 and timing | partial | [Two post-close reports](details/t10.md) show a conditional mechanism. No independent original full Q&A or unconditional amount. |
@@ -142,3 +160,4 @@
 - **JGBs** · MOF average prices and yields on nine early 30y sales, 28–29 Dec cash marks and continuous current OSE settlements. [Specific sources](details/t11_notes.md).
 - **Credit and volatility** · FRED and ALFRED returned 503, Cboe 403. Point-in-time HY vintages, missing spread and VVIX closes and early cross histories remain open. [Alternatives and gaps](details/t05.md#sources-wanted).
 - **China equity purchases** · Complete timestamped agency, issuer and local disclosures, particularly 2015–18. Dated mainland bond fix times and a matched SOE portfolio. [Gaps](details/t10.md#sources-wanted).
+- **Dollar funding** · Daily 1m and 3m JPY and EUR cross-currency basis, facility-specific repo totals, current 17:00 New York euro quotes. NY Fed and Fiscal Data original hosts excluded. [Evidence and publication clocks](details/t08_notes.md#sources-wanted).

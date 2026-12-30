@@ -1,13 +1,13 @@
 # D16 · What stands out
 
-- **[US jobs, 8 Jan](details/t04_notes.md)** · When payrolls missed or beat by <50k and both pay and unemployment contradicted them, two-year futures followed the components in 12/13 first hours against 41/112 ordinary moves against payrolls. Just 7/13 by the next close vs 39/107. THIN.
+- **31 Dec funding** · SOFR above the reserve rate by >5bp a calendar week out preceded 4/4 finishes above +5bp vs 22/104. None in December, three in 2019. The 24 Dec fixing was +7bp, but only +4bp was known then.
 - **China support** · CSI 300 is 22.7% off its 252-close high. After ≥10% falls it rose through the second close in 11/12 volatile cases vs 367/730 similar days, but only 2/5 in quiet markets like today vs 417/846. [THIN, overlapping notices](details/t10.md).
 - **5 Jan JGBs** · Within two months of a BoJ hike, 10y yields rose on 14/16 sale days vs 149/264 from the prior close. By the second close after sale only 9/16 were higher vs 137/264. Eight hike episodes, one January.
+- **[US jobs, 8 Jan](details/t04_notes.md)** · When payrolls missed or beat by <50k and both pay and unemployment contradicted them, two-year futures followed the components in 12/13 first hours against 41/112 ordinary moves against payrolls. Just 7/13 by the next close vs 39/107. THIN.
 - **[ISM, 5 Jan](details/t02.md)** · On headline beats with prices below forecast, gold fell 20/24 from 10:00− to 10:30 NY vs 60/113 all and 36/52 headline beats. Only 11/24 vs 57/115 all by the next 13:30. THIN, spot then futures since May 2017.
 - **8–15 Jan commodities** · Silver and hogs each imply buying near 6% of OI. Farm proxy buyers beat peers in 59/96 ten-session leads vs 105/196, then 42/97 BCOM rolls vs 99/199. Seventeen Januaries, no equivalent silver flow history.
 - **[Wide HY, low VIX](details/t05.md)** · Russell rose 10/12 from the first joint close to five NYSE closes later vs 3,575/6,565 all dates. THIN, six starts in 2000–01 and the latest first week already ended 28 Dec.
 - **31 Dec → 4 Jan, China PMI** · The official surprise matched the same month’s private sign 69/136 times versus 70/136 for always guessing a beat. The 5/7 year-end matches tied always guessing a miss. THIN, unverified survey cutoffs.
-- **[Euro flash, 6 Jan](details/t03_notes.md)** · Headline beat, core miss. Schatz, Bund and Euribor rose as EUR/USD fell in 1/3 first hours vs 8/39 but 3/3 by local closes vs 11/38. All three had later US news. THIN.
 
 **30 December 2026 – 29 January 2027 inclusive, Singapore.** Public prices through each market’s 29 December close where available. The requested Spanish release check is separate. Forecasts can differ across calendars. Each daily or intraday comparison uses its own observable dates. THIN marks small samples. Chance figures are descriptive calculations with the stated base, sensitive to selection and clustering.
 
@@ -134,6 +134,24 @@ January 2007 – December 2026. Each cell gives moves **against** the nonzero pa
 **Silver setup** · Below its 200-day mean, up 6/8 BCOM rolls vs 11/17 overall. The [five closest](details/t06_nearest.csv) all rose, but only 3/5 beat metals vs 8/17. THIN. Five straight gains at the unconditional frequency would occur about 11% of the time under independent draws. [State splits](details/t06_splits.csv) · [Next contract and sector](details/t06_comparisons.csv). The [annual reset](details/t06_notes.md) forces changes in tracked quantities. The timing of any price response is uncertain.
 
 ![Modeled January 2027 net lots as a percentage of CFTC open interest under three activity assumptions and a second allocation](charts/t06.png)
+
+## 8. Dollar funding · No previous December was above +5bp a week out
+
+**28 Dec SOFR 4.22% less IORB 4.15% = +7bp**, published 29 Dec. The 24 Dec fixing was also +7bp, published on the 28th. On the 24th, the latest available fixing was +4bp. Five funding sessions before 31 Dec also gives +4bp. No prior December exceeded +5bp on either definition. **Three sessions out** the two matches were 2024 and 2025. They ended at +9 and +22bp and regained the D−10 level in one and three sessions, respectively. THIN, 2/2 vs 3/8 December closes above +5bp. [All 104 turns](details/t08_tables.md).
+
+| Last funding day, Apr 2018–Nov 2026 | Above +5bp | Median bp | Back by +2 if above D−10 | Repo >$1bn since launch | Reserves higher one month later |
+|---|---:|---:|---:|---:|---:|
+| Ordinary month | 13/70 | −2 | 15/41 | 3/44 | 34/69 |
+| Quarter ex December | 6/26 | −1 | 6/17 | 4/16 | 14/26 |
+| December | 3/8 | −1 | 1/4 | 1/5 | 4/8 |
+| Above +5bp a calendar week before | 4/4 | +26.5 | 2/4 | 1/1 | 4/4 |
+| All | 22/104 | −2 | 22/62 | 8/65 | 52/103 |
+
+**THIN** · The four early cases were Apr, Jul and Oct 2019 and Oct 2025. Four consecutive hits at 22/104 would be about 0.2% under independence, a poor assumption given clustering. The Treasury cash balance fell in 4/4 vs 57/103. Reserve Bank credit rose in just 1/4 vs 40/103. [Stocks and flows](details/t08_notes.md) separate a reserve increase from Fed action. Reserves were $3.006tn on 23 Dec, marketable bills $7.609tn at 30 Nov, the latest confirmed month. Overnight awards were zero on 29 Dec.
+
+**Pre-state** · With a rising five-session published gap, December finished above +5bp in 2/4 vs 3/8. [State splits](details/t08_splits.csv) · [Nearest five](details/t08_nearest.csv) · [Bills, FX and limited 3m basis](details/t08_tables.md#market-comparisons). [BIS](https://www.bis.org/publications/financial-markets-remain-vulnerable-year-end-stress) links year-end pressure to tighter dealer balance sheets around reporting dates.
+
+![Effective SOFR less reserve rate over the last funding sessions and first two subsequent sessions in all December turns and the four early pressure cases](charts/t08.png)
 
 ## 10. China state buying | The drawdown is deep but realised volatility is low
 

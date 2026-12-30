@@ -5,7 +5,7 @@ The [brief](../../../astra_tasks/D16_daily_2026-12-30.md) was verified from fetc
 Use Python 3.12 with the [dependencies](requirements.txt). From the repository root, read the pinned public prior studies and run the common inputs first. No branch switch or database access is needed. Paths below write within this study. Historical raw responses stay in the ignored cache. Dated source receipts and derived observations are in the study. Live vendor revisions, expired intraday URLs and archive removals can prevent a byte-for-byte raw refresh. Run the offline checks directly on the committed tables.
 
 ```sh
-git fetch --no-tags origin codex-inputs astra/c12-preevent astra/c21-jobs-lean-20261226 astra/c24-big-day-odds-20261226 astra/c45-europe-asia-leans-20261227 astra/c58-first-tier-20261228 astra/d15-daily-20261229 astra/d12-daily-20261226 astra/d13-daily-20261227 astra/c27-euraud-jgb-20261226
+git fetch --no-tags origin codex-inputs astra/c12-preevent astra/c21-jobs-lean-20261226 astra/c24-big-day-odds-20261226 astra/c45-europe-asia-leans-20261227 astra/c58-first-tier-20261228 astra/d15-daily-20261229 astra/d12-daily-20261226 astra/d13-daily-20261227 astra/c27-euraud-jgb-20261226 astra/d05-weekahead-20261219
 cd research/d16
 export MPLCONFIGDIR="$PWD/.cache/mpl" OPENBLAS_NUM_THREADS=1
 python code/common.py
@@ -33,5 +33,6 @@ Run the listed scripts in order with `python code/<script>.py`. Keep the separat
 
 5. **Credit** • `t05_inputs`, `t05_freeze`, `t05_scan`, `t05_tables`, `t05_chart`, `t05_verify`. [Episode rules and source vintages](../details/t05.md).
 6. **Commodities** • `t06_inputs`, `t06_calendar`, `t06_weights`, `t06_farms`, `t06_windows`, `t06_chart`. [Calendars, inference limits and scenarios](../details/t06_notes.md). D12 at `4cda3f50f4bffda443337e70f429acc256d8f292`.
+8. **Dollar funding** • `t08_inputs`, `t08_calendar`, `t08_marks`, `t08_turns`, `t08_tables`, `t08_chart`, after the euro and common inputs. [Effective dates and coverage](../details/t08_notes.md). D05 at `5c360926425611cf7117ed200e3d19459bcc9025`.
 10. **China buying** • `t10_inputs`, `t10_search`, `t10_wire`, `t10_roster`, `t10_scan`, `t10_report` after the PMI downloads. [Search limits](../details/t10.md). D13 at `7ca615b072d241188df8533797212739fd9c3918`.
 11. **Japanese auctions** • `t11_roster`, `t11_windows`, `t11_report`. [MOF sales and clocks](../details/t11_notes.md). C27 at `4a10de3a9f53ac256c8c67fccc5097e8358c1712`.
