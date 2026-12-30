@@ -1,0 +1,149 @@
+date,key,scope,region,kind,place,flow,assessment,evidence
+2019-01-05,We37ee5fee914,direct,Colombia,line,Caño Limón,1,First reported bombing of year halted line,COL
+2019-01-20,Wcfa61a08f1d5,unclear,Colombia,line,Transandino,0,Bombing reported but export connection absent in reviewed country profile,COL
+2019-02-05,W7425ad74992c,unclear,Colombia,line,Transandino,0,Bomb damage on same route,COL
+2019-02-13,W8aec35c7afb2,direct,Colombia,line,Caño Limón,0,Bombs damaged two lines including this export link,COL
+2019-03-04,W077dbce95595,exclude,Africa,line,Nembe,0,Blast with no attack attribution,
+2019-03-07,Wb23042387f42,unclear,Colombia,line,Transandino,0,Bombing and fire on same route,COL
+2019-03-14,W0c5908091316,direct,Colombia,line,Caño Limón,0,Fresh pipeline bombing,COL
+2019-04-27,W54f73d793721,unclear,Colombia,line,Transandino,0,Another bombing on same route,COL
+2019-05-12,W9e65ed27421a,unclear,Gulf,anchor,Fujairah,0,Sabotage near port but no loading or anchor status in located reports,W938939ac80d5 ARE
+2019-05-14,Wa1ae66da98d9,direct,Gulf,line,Saudi pumping stations,0,Drone damage linked to export pipeline in following coverage,W4767c97890ce Wcd4b3dee37ae SAU
+2019-05-22,W4cf9b4817814,direct,Colombia,line,Caño Limón,1,Bombings stopped pumping on two lines,COL
+2019-06-08,W2a6e238c9067,direct,Colombia,line,Caño Limón,0,Spill after bombing,COL
+2019-06-13,W8e455ff7cfc3,exclude,Gulf,transit,Gulf of Oman,0,Tankers at sea without evidence of loading activity,W08c03e98573e
+2019-06-25,W2f69e87c10d3,direct,Colombia,line,Caño Limón,0,Crude pipeline damaged by bomb,COL
+2019-06-28,W81b6cb426bcf,direct,Colombia,line,Caño Limón,0,Second bombing that week,COL
+2019-07-16,W58351c8fc224,exclude,Gulf,terminal,Basra,0,Fire interrupted loading but no identified attack,IRQ
+2019-07-26,W92921fdedb71,unclear,Colombia,line,Transandino,1,Bombing interrupted pumping on same route,COL
+2019-08-10,Wfea48bd9a33c,direct,Colombia,line,Caño Limón,0,Bomb damaged crude pipeline,COL
+2019-08-17,W3f38182a6817,unclear,Colombia,line,Transandino,0,Bomb and illegal valves on same route,COL
+2019-08-17,W1cbbba325238,exclude,Gulf,field,Saudi oilfield,0,Producer reported no effect on operations and no export link specified,
+2019-09-12,W0049080d86df,direct,Colombia,line,Caño Limón,0,Two overnight bombings counted once,COL
+2019-09-14,Wc051acbb2bda,direct,Gulf,plant,Abqaiq and Khurais,1,Named processing exception with reported production cut,Wf73b9315dff5 E41413
+2019-10-05,W129e910e6384,unclear,Colombia,line,Transandino,0,Further blast damage on same route,COL
+2019-12-27,W3ffc3012a54b,exclude,Africa,terminal,Libya,0,Nearby missile without evidence of terminal impact or interruption,
+2020-02-12,Wdb50bf6c0ef8,direct,Colombia,line,Caño Limón,1,Bombing led operator to halt pipeline,COL
+2020-02-13,W4f73dd5a0e6f,unclear,Africa,line,Brass,1,Blast stopped export line but attribution unclear,
+2020-03-13,Wad97cc6425b9,unclear,Colombia,line,Transandino,0,Section destroyed by explosives,COL
+2020-11-23,Wec17da93a1ab,exclude,Gulf,depot,Jeddah,0,Storage site without export function established,W87c93503e6f3
+2020-12-14,Wa850fc793733,unclear,Gulf,anchor,Jeddah,0,Fuel ship hit in port with no evidence of export loading,W90e0bc386f05 W5a1f09305ad7
+2021-03-07,W6ad6b4678492,unclear,Gulf,terminal,Saudi oil facilities,0,No named export terminal in captured day coverage,W05100597c71f
+2021-04-27,W65fdd8624bfd,unclear,Gulf,terminal,Yanbu,0,Explosive boat destroyed off port with no specific export target,SAU
+2022-01-19,W8d02c4cf2f8c,exclude,Gulf,line,Iraq to Turkey,0,Reopening after explosion without attack evidence,
+2022-03-25,Wb09bf3750980,exclude,Gulf,depot,Jeddah,0,Depot and refinery targets with no export terminal in report,Wd36c349315a9
+2022-04-24,Wc499955fe6e2,unclear,Africa,terminal,Libya,0,Tanks damaged in armed clash at unnamed oil port,
+2022-04-30,W59995e339bbb,unclear,Russia,terminal,Bryansk,0,Terminal shelled but route unclear,RUS
+2022-10-21,W894ba6a8570d,unclear,Yemen,terminal,Southern Yemen,0,Drone interception at unspecified southern oil terminal,YEM
+2023-03-07,W733d146aa35b,exclude,Colombia,line,La Cira,0,Oilfield pipeline with no identified export leg,W1b7e47943a7e
+2023-03-28,W6509a8a2cb5b,direct,Colombia,line,Caño Limón,1,New attack reportedly prolonged pumping halt,COL
+2023-04-21,W167d69612b1d,direct,Colombia,line,Caño Limón,0,Reported fresh attack on line to Coveñas,COL
+2023-05-10,W0e000bb67dcf,direct,Russia,line,Druzhba,0,Operator reported attack near Ukrainian border,RUS
+2023-05-27,W11c823f1e7a0,unclear,Russia,line,Russian pipelines,0,Drone targets unspecified pipeline equipment,
+2023-05-31,Wf38ede4fdf95,exclude,Russia,refinery,Novorossiysk,0,Refineries near port without terminal hit,
+2024-01-12,W24cfa4a822f1,transit,Red Sea,transit,Russian cargo,0,Reported Houthi targeting with precise location unspecified,E63446
+2024-01-18,W2353c30e3c52,unclear,Russia,terminal,Russian oil terminal,0,Drone attack claimed on unnamed oil terminal,
+2024-01-19,Wae3478976d81,transit,Red Sea,transit,Tanker missile launch,0,US reported Houthi missiles without damage or precise location,E63446
+2024-01-21,Wdbc7d0b477fc,exclude,Russia,terminal,Ust-Luga,0,Novatek terminal fire with no crude export link established,W4628790b6c42
+2024-01-26,W567610ed2c29,transit,Red Sea,transit,Marlin Luanda,0,Gulf of Aden fuel tanker targeted,W35013508a078 Wf4d60adff6d8 E63446
+2024-02-16,Wdb5098109293,transit,Red Sea,transit,India-bound tanker,0,Red Sea missile strike,E63446
+2024-02-24,Wdecad13bcb7a,transit,Red Sea,transit,Torm Thor,0,Targeting claim with reported miss,W3e227b4b33a2 E63446
+2024-03-16,Wf0549d3713cc,transit,Red Sea,transit,Red Sea tanker,0,Security firm reported attack and blasts,E63446
+2024-03-20,W8d5432488578,transit,Red Sea,transit,Fuel tanker,0,Houthi missile claim,E63446
+2024-03-23,W4a9ed569e2a4,transit,Red Sea,transit,Off Mukha,0,Projectile and fire near Yemen with tanker follow-up,W2f784a60d315 E63446
+2024-04-27,W93c6e3d5aa77,transit,Red Sea,transit,Andromeda Star,0,Missile strike claimed in Red Sea,E63446
+2024-05-17,Wad86de7af439,direct,Russia,terminal,Novorossiysk,1,Oil infrastructure hit and partial resumption of loading,W390d013985bf RUS
+2024-05-18,W1087dc37233c,transit,Red Sea,transit,China-bound tanker,0,US reported Red Sea missile strike,E63446
+2024-05-31,Wb189363b8fdc,claim,Russia,terminal,Kavkaz,0,Ukraine reported missiles at a named port oil terminal,
+2024-06-18,W57d3d6919223,unclear,Russia,terminal,Russian oil terminal,0,Terminal fire after drone strike but no export route identified,
+2024-07-16,W989c9689e6a7,transit,Red Sea,transit,Multiple ships,0,Red Sea and Mediterranean claim with tanker spill check,Weec0131ba748 E63446
+2024-07-20,W3858dae21881,exclude,Yemen,terminal,Hodeidah,0,Port strikes without established crude export function,YEM
+2024-08-09,Wcb97945f2f85,transit,Red Sea,transit,Tanker off Yemen,0,Several attacks on tanker off Yemen with crew safe,E63446
+2024-08-21,W1be695106063,transit,Red Sea,transit,Sounion,0,Red Sea attack and subsequent crew departure,Wd53b5610415b E63446
+2024-08-26,W87f7eeef7733,unclear,Colombia,line,Two pipelines,0,Operator reported five attacks without naming both routes in headline,
+2024-09-02,W1d0be7f5d641,transit,Red Sea,transit,Two oil ships,0,US later reported attacks while one owner disputed targeting,W0cdcd802ac44 Web376e65a692 E63446
+2024-09-04,W511866ed8b56,direct,Colombia,line,Caño Limón,0,Fresh attack reported on line to Coveñas,COL
+2025-01-30,Wf8564771d450,direct,Russia,terminal,Ust-Luga,1,Reported apparent oil flow interruption after attack,RUS
+2025-02-17,W2717f3150181,direct,Russia,line,CPC pump station,1,Reported Caspian supply hit and subsequent operator warning,W1ba6ef0154d5 W1fc32eb14857 RUS
+2025-03-18,W144b1cc6afeb,unclear,Africa,line,Rivers State,0,Pipeline blasts and later sabotage reporting without named export link,Wc4cf576f071c
+2025-03-19,W51d2411d5764,unclear,Russia,depot,CPC-area depot,0,Nearby depot subsequently linked to CPC but terminal exposure unclear,W9591746ed1eb RUS
+2025-04-18,Wb22a680477d0,unclear,Yemen,terminal,Ras Isa,0,Fuel port on historical export route with current loading status uncertain,W95d4f7230366 YEM
+2025-05-03,W334a4f1fb185,unclear,Russia,terminal,Novorossiysk,0,Port emergency without identified oil facility impact,RUS
+2025-07-14,We78b1f7f43b1,direct,Colombia,line,Caño Limón,1,Pumping suspended after bombing,COL
+2025-08-13,W2ec1db822c18,unclear,Russia,line,Pipeline hub,0,Claimed attack without route name,
+2025-08-18,Wccd937266d26,unclear,Russia,line,Oil system,0,Further attack claimed without route name,
+2025-08-22,Wb3956b30d1b1,claim,Russia,line,Druzhba,0,Ukrainian claim on named facility,RUS
+2025-08-24,W2a80a1191687,exclude,Russia,terminal,Ust-Luga,0,Novatek gas facility without documented crude export exposure,W19225616da7e
+2025-09-07,We4591f6cc898,claim,Russia,line,Druzhba,0,Claimed strike on Bryansk section,RUS
+2025-09-12,W276e45b7ec6c,direct,Russia,terminal,Primorsk,0,Attack at oil loading port with later restart,W2338ec7052f2 Wdf9460ff0412 RUS
+2025-09-24,Wdf9023105d18,direct,Russia,terminal,Novorossiysk,1,Port attack coincided with pauses in Black Sea oil loading,Wcdf411dca5b3 RUS
+2025-10-06,Wceb4710c5a59,unclear,Russia,terminal,Russian oil terminal,0,Unspecified terminal in Ukrainian claim,
+2025-11-02,W9dd51127d132,direct,Russia,terminal,Tuapse,0,Port infrastructure and tanker fire with later fuel export halt reported,W7eec5abeb025
+2025-11-14,Wdeb49f2ffa32,direct,Russia,terminal,Novorossiysk,1,Oil exports halted on drone strike,W8ae4ecf2960e RUS
+2025-11-29,Wf5befcba13f5,direct,Russia,terminal,CPC Black Sea,1,Loading halt after new attack and following day confirmation,W0fb578b7f30a RUS
+2025-12-22,W85ef6acc8809,unclear,Russia,terminal,Taman,0,Piers hit but export loading role unverified,
+2026-01-13,Wbb57c87cfa32,direct,Russia,anchor,CPC roadstead,0,Multiple tankers reportedly hit at CPC anchorage,W0d420f53884b RUS
+2026-02-12,Wa4998a6991ee,exclude,Russia,line,Druzhba,0,Flow interruption from earlier damage without dated new attack,RUS
+2026-02-23,We8a1aaf5f1bf,claim,Russia,line,Druzhba,0,Kyiv reported strike on pipeline facility,RUS
+2026-02-25,W20b41f4258a4,exclude,Gulf,terminal,Juaymah,0,Terminal outage without established attack,
+2026-03-01,W9fc748b271c2,unclear,Gulf,terminal,Duqm,0,Port strike with separate tanker at sea and no oil berth specified,
+2026-03-02,We6bab00d978a,exclude,Gulf,refinery,Ras Tanura,0,Refinery strike with no specific loading link established,
+2026-03-03,W3ea1cde60528,direct,Gulf,terminal,Fujairah,0,Drone debris started fire at oil hub,ARE
+2026-03-04,W7ab647a3d421,unclear,Gulf,refinery,Ras Tanura,0,Further projectile report with unclear asset,Wfc9b6ed91fc0
+2026-03-04,U14,direct,Gulf,anchor,Iraqi waters,0,Maritime alert on blast beside anchored tanker in Iraqi waters,W43f9e977a785 IRQ
+2026-03-11,U21,direct,Gulf,anchor,Basra,0,Two tankers hit south of Basra with subsequent anchorage identification,W80963a59c8d9 IRQ
+2026-03-14,W87ad061e67a5,direct,Gulf,terminal,Fujairah,1,Some oil loading halted after drone attack,Wb1a9b3658036 ARE
+2026-03-14,W83dffb0fac94,unclear,Russia,anchor,CPC area,0,Unidentified object strike outside terminal with unclear cause,RUS
+2026-03-14,W3bd81c620d91,exclude,Gulf,terminal,Kharg,0,Military targets on oil export island with no specific oil asset struck,Wfc2ec41ad1a4
+2026-03-16,Wb5ae9fa6437f,direct,Gulf,terminal,Fujairah,1,Renewed strike and loading suspension in same session,Wfceecf99f309 ARE
+2026-03-16,U23,exclude,Gulf,anchor,Fujairah area,0,Reclassified as suspicious activity after debris finding,ARE
+2026-03-19,Webc07dfb02f2,direct,Gulf,terminal,Yanbu,1,Brief post-strike halt to crude loadings,W1aa184bb1bf7 W533e0252c56f SAU
+2026-03-23,W9fc9526bf5c0,direct,Russia,terminal,Primorsk,1,Loadings paused after drone attack,Weac4a8a16272 RUS
+2026-03-25,Wb7e76418b870,direct,Russia,terminal,Ust-Luga,1,Baltic ports halted loadings following new attack,Wb8e03bfbb8f6 W2d7e2b436eb4 RUS
+2026-03-29,Waa0de702ab00,unclear,Russia,terminal,Ust-Luga,0,Port damage with precise terminal unspecified,RUS
+2026-03-31,W901983f5f94b,direct,Russia,terminal,Ust-Luga,0,Oil terminal reportedly damaged again,W70f84ca7dc84 RUS
+2026-03-31,Wb912f72837be,unclear,Gulf,anchor,Dubai,0,Loaded tanker attacked in port with no identified loading role,
+2026-04-05,W75bc0f821bf6,direct,Russia,line,Primorsk,0,Drone damage to oil pipeline,RUS
+2026-04-06,Wa3bf6d3f9b48,direct,Russia,terminal,CPC Black Sea,0,Russian report of terminal damage with subsequent Kazakh report of stable flows,Wff29973b4500 RUS
+2026-04-06,Wa2d7928abef6,claim,Russia,terminal,Black Sea,0,Ukraine reported separate oil terminal fire with loading suspension reported next day,W143be5711d75 RUS
+2026-04-07,Wc8b036240a20,exclude,Gulf,terminal,Kharg,0,Military targets only,
+2026-04-10,W665f58c0d2fe,direct,Gulf,line,Saudi East–West,1,Disclosure of output loss and pipeline hit with attack hour unknown,W8c4638c52c05 W9d5b1d960891 SAU
+2026-04-16,W732fd578d099,direct,Russia,anchor,Tuapse,0,Port attack hit tanker and port fire followed,W6068764c4395 W7eec5abeb025
+2026-04-20,Wff046e196d38,unclear,Russia,terminal,Tuapse,0,Port attack without established oil terminal impact,
+2026-05-03,W2dc6c4fb8423,direct,Russia,terminal,Primorsk,0,Reported oil export port damage and tanker hits,W68dead2f8bdf RUS
+2026-05-04,W61c3f954ddb8,direct,Gulf,terminal,Fujairah,0,Oil terminal struck and fire reported,Wf2c64eb5a084 ARE
+2026-05-23,W420d841a1170,direct,Russia,terminal,Sheskharis,0,Drone debris and fire at Novorossiysk oil terminal,W7110f18359ff RUS
+2026-05-27,Wb74bbeef8744,unclear,Russia,terminal,Tuapse,0,Port fire following strike without precise oil target,
+2026-07-06,W094572e12a68,unclear,Russia,terminal,Ust-Luga,0,Debris damage across ports without identified oil asset,RUS
+2026-07-17,F9683229,direct,Gulf,anchor,Kharg,0,Iranian official reported missile hit on docked oil tanker,Wfc2ec41ad1a4
+2026-07-18,F9683964,exclude,Gulf,plant,Kuwait,0,Unspecified oil facility,
+2026-07-19,W644793e2f980,direct,Russia,anchor,CPC moorings,1,Operator suspended loading after tanker strikes with subsequent terminal report,W09818a1d8553 RUS
+2026-07-23,F9690788,unclear,Russia,transit,CPC approaches,0,Approaching tankers without confirmed arrival at anchorage,RUS
+2026-07-27,F9694990,unclear,Gulf,line,Saudi crude transport,0,Claim on transport infrastructure with no named route,
+2026-07-30,F9699854,direct,Russia,anchor,CPC mooring,1,Tanker strike at mooring stopped loading,RUS
+2026-08-13,F9720929,unclear,Russia,terminal,Ust-Luga,0,Port area hit but oil exports reportedly unaffected,F9721454 RUS
+2026-08-14,F9721806,direct,Russia,terminal,Novorossiysk,1,Oil terminal loading suspended after drone attacks,RUS
+2026-08-15,F9722702,exclude,Russia,terminal,Ust-Luga,0,Oil facility claim possibly referring to prior refinery strike,W9ef4407f540c
+2026-08-31,F9744012,unclear,Russia,terminal,Ust-Luga,0,Port damage with no terminal specified,RUS
+2026-09-08,F9754584,unclear,Gulf,transit,Kharg area,0,Tanker targeted offshore with no mooring confirmed,
+2026-09-09,F9755893,direct,Russia,terminal,Novorossiysk fuel oil,0,Terminal fire after overnight drone attack at fuel oil facility,RUS
+2026-09-11,F9759757,direct,Gulf,line,Saudi East–West,1,Friday report on Thursday strike with Friday public closure confirmation,F9759857 F9763940 SAU
+2026-09-19,F9770529,unclear,Gulf,terminal,Yanbu,0,Aramco site claim without specific export target,F9770574 SAU
+2026-10-11,U165,unclear,Gulf,anchor,Sohar,0,Updated attack near anchorage with loading status unclear,F9800710
+2026-10-21,F9815408,unclear,Yemen,terminal,Duba area,0,Near oil port without proof of direct target,YEM
+2026-10-25,F9820639,claim,Gulf,line,Saudi East–West,0,Claimed drone strikes on pumping stations,SAU
+2026-10-27,F9822641,exclude,Gulf,refinery,Ras Tanura,0,Fire near hub and refinery claim without established loading impact,F9822867
+2026-11-09,F9843584,direct,Gulf,line,Saudi East–West,0,Saudi state media reported pipeline targeted near Medina,SAU
+2026-11-10,F9846448,unclear,Russia,terminal,Ust-Luga,0,Port hit without oil terminal specified,RUS
+2026-11-11,F9847611,claim,Gulf,line,Yanbu pump,0,Pumping station claim near Red Sea export hub,SAU
+2026-11-12,F9849390,claim,Gulf,line,Saudi East–West,0,Claim on pipeline pump with Yanbu oil facility claim,F9849391 SAU
+2026-11-13,F9851522,claim,Gulf,line,Saudi East–West,0,Post-close Friday pump station claim,SAU
+2026-11-15,F9852838,claim,Gulf,line,Saudi East–West,0,Sunday claim near Riyadh shares the first close with Friday news,SAU
+2026-11-17,F9856217,claim,Gulf,line,Saudi East–West,0,Two sections claimed in one statement sequence,F9856218 SAU
+2026-12-03,F9878481,claim,Gulf,line,Saudi East–West,0,Repeated pump station claim,SAU
+2026-12-05,U232,unclear,Gulf,anchor,Dibba area,0,Anchored tanker reportedly struck with export facility unverified,F9881369
+2026-12-05,U233,upgrade,Gulf,anchor,Fujairah,0,Anchored tanker near export hub with attack classification updated in bulletin,ARE
+2026-12-06,U234,unclear,Gulf,anchor,Khor Fakkan,0,Anchored tanker reportedly struck but loading location unclear,
+2026-12-12,F9891785,claim,Gulf,line,Saudi East–West,0,Weekend claim targeting pump station,SAU
+2026-12-16,F9896866,unclear,Gulf,anchor,Iraq SOMO,0,Export tankers targeted but loading status and link to delayed Basra alerts uncertain,F9896867 U251 U253 IRQ
+2026-12-16,U249a,upgrade,Gulf,anchor,Fujairah,0,First debris damage alert inside anchorage upgraded to attack the next day,U249b F9899261 ARE

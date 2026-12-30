@@ -1,0 +1,198 @@
+date,bank,area,after_pct,bp,bis_step,rate_source,date_sources
+2005-07-20,BoT,TH,2.75,25,2005-07-20,asian_policy.csv,boes0-bot_meeting_dates.csv
+2005-08-09,BI,ID,8.75,25,2005-08-09,bi.csv,bi.csv
+2005-08-30,BI,ID,9.5,75,,bi.csv,bi.csv
+2005-09-06,BI,ID,10,50,2005-09-06,bi.csv,bi.csv
+2005-09-07,BoT,TH,3.25,50,2005-09-07,asian_policy.csv,boes0-bot_meeting_dates.csv
+2005-09-15,CBC,TW,2.125,12.5,,rates.html,cbc.csv
+2005-09-22,BSP,PH,7.25,25,2005-09-22,asian_policy.csv,central_bank_of_the_philippines.json
+2005-10-04,BI,ID,11,100,2005-10-04,bi.csv,bi.csv
+2005-10-11,BoK,KR,3.5,25,2005-10-11,asian_policy.csv,kr6-minutes_tones.csv
+2005-10-19,BoT,TH,3.75,50,2005-10-19,asian_policy.csv,boes0-bot_meeting_dates.csv
+2005-10-20,BSP,PH,7.5,25,2005-10-20,asian_policy.csv,central_bank_of_the_philippines.json
+2005-10-25,RBI,IN,6.25,25,2005-10-26,asian_policy.csv,rbi-2005-10-25.md
+2005-11-01,BI,ID,12.25,125,2005-11-01,bi.csv,bi.csv
+2005-11-30,BNM,MY,3,30,2005-11-30,asian_policy.csv,cbtone.parquet
+2005-12-06,BI,ID,12.75,50,2005-12-06,bi.csv,bi.csv
+2005-12-08,BoK,KR,3.75,25,2005-12-08,asian_policy.csv,kr6-minutes_tones.csv
+2005-12-14,BoT,TH,4,25,2005-12-14,asian_policy.csv,boes0-bot_meeting_dates.csv
+2005-12-22,CBC,TW,2.25,12.5,,rates.html,cbc.csv
+2006-01-18,BoT,TH,4.25,25,2006-01-18,asian_policy.csv,boes0-bot_meeting_dates.csv
+2006-01-24,RBI,IN,6.5,25,2006-01-24,asian_policy.csv,rbi-2006-01-24.md
+2006-02-09,BoK,KR,4,25,2006-02-09,asian_policy.csv,kr6-minutes_tones.csv
+2006-02-22,BNM,MY,3.25,25,2006-02-22,asian_policy.csv,cbtone.parquet
+2006-03-08,BoT,TH,4.5,25,2006-03-08,asian_policy.csv,boes0-bot_meeting_dates.csv
+2006-03-30,CBC,TW,2.375,12.5,,rates.html,cbc.csv
+2006-04-10,BoT,TH,4.75,25,2006-04-10,asian_policy.csv,boes0-bot_meeting_dates.csv
+2006-04-26,BNM,MY,3.5,25,2006-04-26,asian_policy.csv,cbtone.parquet
+2006-06-07,BoT,TH,5,25,2006-06-07,asian_policy.csv,boes0-bot_meeting_dates.csv
+2006-06-08,BoK,KR,4.25,25,2006-06-08,asian_policy.csv,kr6-minutes_tones.csv
+2006-06-08,RBI,IN,6.75,25,2006-06-08,asian_policy.csv,rbi-2006-06-08.md
+2006-06-29,CBC,TW,2.5,12.5,,rates.html,cbc.csv
+2006-07-25,RBI,IN,7,25,2006-07-25,asian_policy.csv,rbi-2006-07-25.md
+2006-08-10,BoK,KR,4.5,25,2006-08-10,asian_policy.csv,kr6-minutes_tones.csv
+2006-09-28,CBC,TW,2.625,12.5,,rates.html,cbc.csv
+2006-10-31,RBI,IN,7.25,25,2006-10-31,asian_policy.csv,rbi-2006-10-31.md
+2006-12-28,CBC,TW,2.75,12.5,,rates.html,cbc.csv
+2007-01-31,RBI,IN,7.5,25,2007-01-31,asian_policy.csv,rbi-2007-01-31.md
+2007-03-29,CBC,TW,2.875,12.5,,rates.html,cbc.csv
+2007-03-30,RBI,IN,7.75,25,2007-03-31,asian_policy.csv,rbi-2007-03-30.md
+2007-06-21,CBC,TW,3.125,25,,rates.html,cbc.csv
+2007-07-12,BoK,KR,4.75,25,2007-07-12,asian_policy.csv,kr6-minutes_tones.csv
+2007-08-09,BoK,KR,5,25,2007-08-09,asian_policy.csv,kr6-minutes_tones.csv
+2007-09-20,CBC,TW,3.25,12.5,,rates.html,cbc.csv
+2007-12-20,CBC,TW,3.375,12.5,,rates.html,cbc.csv
+2008-03-27,CBC,TW,3.5,12.5,,rates.html,cbc.csv
+2008-05-06,BI,ID,8.25,25,2008-05-06,bi.csv,bi.csv
+2008-06-05,BI,ID,8.5,25,2008-06-05,bi.csv,bi.csv
+2008-06-05,BSP,PH,5.25,25,2008-06-05,asian_policy.csv,central_bank_of_the_philippines.json
+2008-06-11,RBI,IN,8,25,2008-06-12,asian_policy.csv,rbi-2008-06-11.md
+2008-06-24,RBI,IN,8.5,50,2008-06-25,asian_policy.csv,rbi-2008-06-24.md
+2008-06-26,CBC,TW,3.625,12.5,,rates.html,cbc.csv
+2008-07-03,BI,ID,8.75,25,2008-07-03,bi.csv,bi.csv
+2008-07-16,BoT,TH,3.5,25,2008-07-16,asian_policy.csv,boes0-bot_meeting_dates.csv
+2008-07-17,BSP,PH,5.75,50,2008-07-17,asian_policy.csv,central_bank_of_the_philippines.json
+2008-07-29,RBI,IN,9,50,2008-07-30,asian_policy.csv,rbi-2008-07-29.md
+2008-08-05,BI,ID,9,25,2008-08-05,bi.csv,bi.csv
+2008-08-07,BoK,KR,5.25,25,2008-08-07,asian_policy.csv,kr6-minutes_tones.csv
+2008-08-27,BoT,TH,3.75,25,2008-08-27,asian_policy.csv,boes0-bot_meeting_dates.csv
+2008-08-28,BSP,PH,6,25,2008-08-28,asian_policy.csv,central_bank_of_the_philippines.json
+2008-09-04,BI,ID,9.25,25,2008-09-04,bi.csv,bi.csv
+2008-10-07,BI,ID,9.5,25,2008-10-07,bi.csv,bi.csv
+2010-03-04,BNM,MY,2.25,25,2010-03-04,asian_policy.csv,cbtone.parquet
+2010-03-19,RBI,IN,5,25,2010-03-19,asian_policy.csv,rbi-2010-03-19.md
+2010-04-20,RBI,IN,5.25,25,2010-04-20,asian_policy.csv,rbi-2010-04-20.md
+2010-05-13,BNM,MY,2.5,25,2010-05-13,asian_policy.csv,cbtone.parquet
+2010-06-24,CBC,TW,1.375,12.5,,rates.html,cbc.csv
+2010-07-02,RBI,IN,5.5,25,2010-07-02,asian_policy.csv,rbi-2010-07-02.md
+2010-07-08,BNM,MY,2.75,25,2010-07-08,asian_policy.csv,cbtone.parquet
+2010-07-09,BoK,KR,2.25,25,2010-07-09,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv
+2010-07-14,BoT,TH,1.5,25,2010-07-14,asian_policy.csv,boes0-bot_meeting_dates.csv
+2010-07-27,RBI,IN,5.75,25,2010-07-27,asian_policy.csv,rbi-2010-07-27.md
+2010-08-25,BoT,TH,1.75,25,2010-08-25,asian_policy.csv,boes0-bot_meeting_dates.csv
+2010-09-16,RBI,IN,6,25,2010-09-16,asian_policy.csv,rbi-2010-09-16.md
+2010-09-30,CBC,TW,1.5,12.5,,rates.html,cbc.csv
+2010-11-02,RBI,IN,6.25,25,2010-11-02,asian_policy.csv,rbi-2010-11-02.md
+2010-11-16,BoK,KR,2.5,25,2010-11-16,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv
+2010-12-01,BoT,TH,2,25,2010-12-01,asian_policy.csv,boes0-bot_meeting_dates.csv
+2010-12-30,CBC,TW,1.625,12.5,,rates.html,cbc.csv
+2011-01-12,BoT,TH,2.25,25,2011-01-12,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2011.csv
+2011-01-13,BoK,KR,2.75,25,2011-01-13,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2011.csv
+2011-01-25,RBI,IN,6.5,25,2011-01-25,asian_policy.csv,rbi-2011-01-25.md
+2011-02-04,BI,ID,6.75,25,2011-02-04,bi.csv,bi.csv
+2011-03-09,BoT,TH,2.5,25,2011-03-09,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2011.csv
+2011-03-10,BoK,KR,3,25,2011-03-10,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2011.csv
+2011-03-17,RBI,IN,6.75,25,2011-03-17,asian_policy.csv,rbi-2011-03-17.md
+2011-03-24,BSP,PH,4.25,25,2011-03-24,asian_policy.csv,central_bank_of_the_philippines.json
+2011-03-31,CBC,TW,1.75,12.5,,rates.html,cbc.csv
+2011-04-20,BoT,TH,2.75,25,2011-04-20,asian_policy.csv,calendar-2011.csv
+2011-05-03,RBI,IN,7.25,50,2011-05-03,asian_policy.csv,rbi-2011-05-03.md
+2011-05-05,BNM,MY,3,25,2011-05-05,asian_policy.csv,cbtone.parquet
+2011-05-05,BSP,PH,4.5,25,2011-05-05,asian_policy.csv,central_bank_of_the_philippines.json
+2011-06-01,BoT,TH,3,25,2011-06-01,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2011.csv
+2011-06-10,BoK,KR,3.25,25,2011-06-10,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2011.csv
+2011-06-16,RBI,IN,7.5,25,2011-06-16,asian_policy.csv,rbi-2011-06-16.md
+2011-06-30,CBC,TW,1.875,12.5,,rates.html,cbc.csv
+2011-07-13,BoT,TH,3.25,25,2011-07-13,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2011.csv
+2011-07-26,RBI,IN,8,50,2011-07-26,asian_policy.csv,rbi-2011-07-26.md
+2011-08-24,BoT,TH,3.5,25,2011-08-24,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2011.csv
+2011-09-16,RBI,IN,8.25,25,2011-09-16,asian_policy.csv,rbi-2011-09-16.md
+2011-10-25,RBI,IN,8.5,25,2011-10-25,asian_policy.csv,rbi-2011-10-25.md
+2013-06-13,BI,ID,6,25,2013-06-13,bi.csv,bi.csv
+2013-07-11,BI,ID,6.5,50,2013-07-11,bi.csv,bi.csv
+2013-08-29,BI,ID,7,50,2013-08-29,bi.csv,bi.csv
+2013-09-12,BI,ID,7.25,25,2013-09-12,bi.csv,bi.csv
+2013-09-20,RBI,IN,7.5,25,2013-09-20,asian_policy.csv,rbi-2013-09-20.md + calendar-2013.csv
+2013-10-29,RBI,IN,7.75,25,2013-10-29,asian_policy.csv,calendar-2013.csv
+2013-11-12,BI,ID,7.5,25,2013-11-12,bi.csv,bi.csv
+2014-01-28,RBI,IN,8,25,2014-01-28,asian_policy.csv,calendar-2014.csv
+2014-07-10,BNM,MY,3.25,25,2014-07-10,asian_policy.csv,cbtone.parquet + calendar-2014.csv
+2014-07-31,BSP,PH,3.75,25,2014-07-31,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2014.csv
+2014-09-11,BSP,PH,4,25,2014-09-11,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2014.csv
+2014-11-18,BI,ID,7.75,25,2014-11-18,bi.csv,calendar-2014.csv + bi.csv
+2017-11-30,BoK,KR,1.5,25,2017-11-30,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2017.csv
+2018-01-25,BNM,MY,3.25,25,2018-01-25,asian_policy.csv,cbtone.parquet + calendar-2018.csv
+2018-05-10,BSP,PH,3.25,25,2018-05-10,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2018.csv
+2018-05-17,BI,ID,4.5,25,2018-05-17,bi.csv,calendar-2018.csv + bi.csv
+2018-05-30,BI,ID,4.75,25,2018-05-30,bi.csv,calendar-2018.csv + bi.csv
+2018-06-06,RBI,IN,6.25,25,2018-06-06,asian_policy.csv,calendar-2018.csv
+2018-06-20,BSP,PH,3.5,25,2018-06-21,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2018.csv
+2018-06-29,BI,ID,5.25,50,2018-06-29,bi.csv,calendar-2018.csv + bi.csv
+2018-08-01,RBI,IN,6.5,25,2018-08-01,asian_policy.csv,calendar-2018.csv
+2018-08-09,BSP,PH,4,50,2018-08-10,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2018.csv
+2018-08-15,BI,ID,5.5,25,2018-08-15,bi.csv,calendar-2018.csv + bi.csv
+2018-09-27,BI,ID,5.75,25,2018-09-27,bi.csv,calendar-2018.csv + bi.csv
+2018-09-27,BSP,PH,4.5,50,2018-09-28,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2018.csv
+2018-11-15,BI,ID,6,25,2018-11-15,bi.csv,calendar-2018.csv + bi.csv
+2018-11-15,BSP,PH,4.75,25,2018-11-16,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2018.csv
+2018-11-30,BoK,KR,1.75,25,2018-11-30,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2018.csv
+2018-12-19,BoT,TH,1.75,25,2018-12-19,asian_policy.csv,calendar-2018.csv
+2021-08-26,BoK,KR,0.75,25,2021-08-26,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2021.csv
+2021-11-25,BoK,KR,1,25,2021-11-25,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2021.csv
+2022-01-14,BoK,KR,1.25,25,2022-01-14,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-03-17,CBC,TW,1.375,25,,rates.html,calendar-2022.csv + cbc.csv
+2022-04-14,BoK,KR,1.5,25,2022-04-14,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-05-04,RBI,IN,4.4,40,2022-05-04,asian_policy.csv,rbi-2022-05-04.md
+2022-05-11,BNM,MY,2,25,2022-05-11,asian_policy.csv,cbtone.parquet + calendar-2022.csv
+2022-05-19,BSP,PH,2.25,25,2022-05-20,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2022.csv
+2022-05-26,BoK,KR,1.75,25,2022-05-26,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-06-08,RBI,IN,4.9,50,2022-06-08,asian_policy.csv,calendar-2022.csv
+2022-06-16,CBC,TW,1.5,12.5,,rates.html,calendar-2022.csv + cbc.csv
+2022-06-23,BSP,PH,2.5,25,2022-06-24,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2022.csv
+2022-07-06,BNM,MY,2.25,25,2022-07-06,asian_policy.csv,cbtone.parquet + calendar-2022.csv
+2022-07-13,BoK,KR,2.25,50,2022-07-13,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-07-14,BSP,PH,3.25,75,2022-07-14,asian_policy.csv,calendar-2022.csv
+2022-08-05,RBI,IN,5.4,50,2022-08-05,asian_policy.csv,calendar-2022.csv
+2022-08-10,BoT,TH,0.75,25,2022-08-10,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2022.csv
+2022-08-18,BSP,PH,3.75,50,2022-08-19,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2022.csv
+2022-08-23,BI,ID,3.75,25,2022-08-23,bi.csv,calendar-2022.csv + bi.csv
+2022-08-25,BoK,KR,2.5,25,2022-08-25,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-09-08,BNM,MY,2.5,25,2022-09-08,asian_policy.csv,cbtone.parquet + calendar-2022.csv
+2022-09-22,BI,ID,4.25,50,2022-09-22,bi.csv,calendar-2022.csv + bi.csv
+2022-09-22,BSP,PH,4.25,50,2022-09-23,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2022.csv
+2022-09-22,CBC,TW,1.625,12.5,,rates.html,calendar-2022.csv + cbc.csv
+2022-09-28,BoT,TH,1,25,2022-09-28,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2022.csv
+2022-09-30,RBI,IN,5.9,50,2022-09-30,asian_policy.csv,calendar-2022.csv
+2022-10-12,BoK,KR,3,50,2022-10-12,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-10-20,BI,ID,4.75,50,2022-10-20,bi.csv,calendar-2022.csv + bi.csv
+2022-11-03,BNM,MY,2.75,25,2022-11-03,asian_policy.csv,cbtone.parquet + calendar-2022.csv
+2022-11-17,BI,ID,5.25,50,2022-11-17,bi.csv,calendar-2022.csv + bi.csv
+2022-11-17,BSP,PH,5,75,2022-11-18,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2022.csv
+2022-11-24,BoK,KR,3.25,25,2022-11-24,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2022.csv
+2022-11-30,BoT,TH,1.25,25,2022-11-30,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2022.csv
+2022-12-07,RBI,IN,6.25,35,2022-12-07,asian_policy.csv,calendar-2022.csv
+2022-12-15,BSP,PH,5.5,50,2022-12-16,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2022.csv
+2022-12-15,CBC,TW,1.75,12.5,,rates.html,calendar-2022.csv + cbc.csv
+2022-12-22,BI,ID,5.5,25,2022-12-22,bi.csv,calendar-2022.csv + bi.csv
+2023-01-13,BoK,KR,3.5,25,2023-01-13,asian_policy.csv,bank_of_korea.json + kr6-minutes_tones.csv + calendar-2023.csv
+2023-01-19,BI,ID,5.75,25,2023-01-19,bi.csv,calendar-2023.csv + bi.csv
+2023-01-25,BoT,TH,1.5,25,2023-01-25,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2023.csv
+2023-02-08,RBI,IN,6.5,25,2023-02-08,asian_policy.csv,calendar-2023.csv
+2023-02-16,BSP,PH,6,50,2023-02-17,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2023.csv
+2023-03-23,BSP,PH,6.25,25,2023-03-24,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2023.csv
+2023-03-23,CBC,TW,1.875,12.5,,rates.html,calendar-2023.csv + cbc.csv
+2023-03-29,BoT,TH,1.75,25,2023-03-29,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2023.csv
+2023-05-03,BNM,MY,3,25,2023-05-03,asian_policy.csv,cbtone.parquet + calendar-2023.csv
+2023-05-31,BoT,TH,2,25,2023-05-31,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2023.csv
+2023-08-02,BoT,TH,2.25,25,2023-08-02,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2023.csv
+2023-09-27,BoT,TH,2.5,25,2023-09-27,asian_policy.csv,boes0-bot_meeting_dates.csv + calendar-2023.csv
+2023-10-19,BI,ID,6,25,2023-10-19,bi.csv,calendar-2023.csv + bi.csv
+2023-10-26,BSP,PH,6.5,25,2023-10-27,asian_policy.csv,central_bank_of_the_philippines.json + calendar-2023.csv
+2024-03-21,CBC,TW,2,12.5,,rates.html,calendar-2024.csv + cbc.csv
+2024-04-24,BI,ID,6.25,25,2024-04-24,bi.csv,calendar-2024.csv + bi.csv
+2026-04-23,BSP,PH,4.5,25,2026-04-24,asian_policy.csv,calendar-2026.csv
+2026-05-20,BI,ID,5.25,50,2026-05-20,bi.csv,calendar-2026.csv + bi.csv
+2026-06-09,BI,ID,5.5,25,2026-06-09,bi.csv,calendar-2026.csv + bi.csv
+2026-06-18,BI,ID,5.75,25,2026-06-18,bi.csv,calendar-2026.csv + bi.csv
+2026-06-18,BSP,PH,4.75,25,2026-06-19,asian_policy.csv,calendar-2026.csv
+2026-07-16,BoK,KR,2.75,25,2026-07-16,asian_policy.csv,kr6-minutes_tones.csv + calendar-2026.csv
+2026-08-27,BSP,PH,5,25,2026-08-28,asian_policy.csv,finnews-cal.json
+2026-08-27,BoK,KR,3,25,2026-08-27,asian_policy.csv,kr6-minutes_tones.csv + fj-2026-08-27.json
+2026-10-07,RBI,IN,5.5,25,2026-10-07,asian_policy.csv,fx-Oct.json
+2026-10-22,BSP,PH,5.5,50,2026-10-23,asian_policy.csv,finnews-cal.json
+2026-11-18,BI,ID,6,25,2026-11-18,asian_policy.csv,finnews-cal.json
+2026-11-26,BoK,KR,3.25,25,2026-11-26,asian_policy.csv,kr6-minutes_tones.csv + fj-2026-11-26.json
+2026-12-04,RBI,IN,6,50,,fx-Dec18.json,fx-Dec18.json
+2026-12-16,BI,ID,6.25,25,,fx-Dec18.json,fx-Dec18.json + finnews-cal.json
+2026-12-17,BSP,PH,5.75,25,,fx-Dec18.json,fx-Dec18.json + finnews-cal.json
+2026-12-17,CBC,TW,2.125,12.5,,cna.html,cna.html

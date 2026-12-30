@@ -1,0 +1,297 @@
+release,date,operation,injection_crore,absorption_crore,swap_usd_bn,add,drain,file
+5603,2001-08-30,OMO,0,3731,0,False,True,rbi5603.md
+5604,2001-08-30,OMO,0,2000,0,False,True,rbi5604.md
+6676,2002-04-08,OMO,0,4240,0,False,True,rbi6676.md
+6687,2002-04-10,OMO,0,1040,0,False,True,rbi6687.md
+20970,2009-07-06,Special repo,600,0,0,True,False,rbi20970.md
+20991,2009-07-09,OMO,1661.42,0,0,True,False,rbi20991.md
+21166,2009-08-10,Special repo,0,0,0,False,False,rbi21166.md
+21226,2009-08-20,OMO,5410.919,0,0,True,False,rbi21226.md
+21244,2009-08-24,Special repo,0,0,0,False,False,rbi21244.md
+21268,2009-08-27,OMO,2656.805,0,0,True,False,rbi21268.md
+21291,2009-08-31,Special repo,0,0,0,False,False,rbi21291.md
+27901,2013-01-04,OMO,7845,0,0,True,False,rbi27901.md
+28156,2013-02-15,OMO,9997.504,0,0,True,False,rbi28156.md
+30423,2014-01-17,Term repo,10004,0,0,True,False,rbi30423.md
+30443,2014-01-21,Term repo,20002,0,0,True,False,rbi30443.md
+30453,2014-01-22,OMO,9477.27,0,0,True,False,rbi30453.md
+30478,2014-01-24,Term repo,39001,0,0,True,False,rbi30478.md
+31024,2014-04-17,Term repo,61005,0,0,True,False,rbi31024.md
+31401,2014-06-13,Term repo,61003,0,0,True,False,rbi31401.md
+31603,2014-07-11,Term repo,61002,0,0,True,False,rbi31603.md
+31616,2014-07-14,Term repo,5003,0,0,True,False,rbi31616.md
+31624,2014-07-15,Term repo,10003,0,0,True,False,rbi31624.md
+31687,2014-07-23,Term repo,10001,0,0,True,False,rbi31687.md
+31708,2014-07-25,Term repo,71504,0,0,True,False,rbi31708.md
+31735,2014-07-30,Term repo,20003,0,0,True,False,rbi31735.md
+32132,2014-09-23,Term repo,15503,0,0,True,False,rbi32132.md
+32136,2014-09-23,Reverse repo,0,1804,0,False,True,rbi32136.md
+32152,2014-09-24,Reverse repo,0,2620,0,False,True,rbi32152.md
+32162,2014-09-25,Reverse repo,0,1800,0,False,True,rbi32162.md
+32171,2014-09-26,Term repo,15503,0,0,True,False,rbi32171.md
+32175,2014-09-26,Reverse repo,0,9810,0,False,True,rbi32175.md
+32192,2014-09-29,Reverse repo,0,6585,0,False,True,rbi32192.md
+32481,2014-11-11,Term repo,15007,0,0,True,False,rbi32481.md
+32502,2014-11-13,Reverse repo,0,2760,0,False,True,rbi32502.md
+32508,2014-11-14,Term repo,17005,0,0,True,False,rbi32508.md
+32513,2014-11-14,Reverse repo,0,5560,0,False,True,rbi32513.md
+32531,2014-11-18,Term repo,15506,0,0,True,False,rbi32531.md
+32559,2014-11-21,Term repo,8635,0,0,True,False,rbi32559.md
+32567,2014-11-21,Reverse repo,0,4467,0,False,True,rbi32567.md
+32586,2014-11-25,Term repo,15005,0,0,True,False,rbi32586.md
+32590,2014-11-25,Reverse repo,0,4040,0,False,True,rbi32590.md
+32679,2014-12-04,Reverse repo,0,19253,0,False,True,rbi32679.md
+32685,2014-12-05,Term repo,9595,0,0,True,False,rbi32685.md
+32691,2014-12-05,Reverse repo,0,10515,0,False,True,rbi32691.md
+32701,2014-12-08,Reverse repo,0,1855,0,False,True,rbi32701.md
+32708,2014-12-09,Term repo,15007,0,0,True,False,rbi32708.md
+32715,2014-12-09,Reverse repo,0,5242,0,False,True,rbi32715.md
+32731,2014-12-10,Reverse repo,0,1002,0,False,True,rbi32731.md
+32739,2014-12-11,Reverse repo,0,10004,0,False,True,rbi32739.md
+33340,2015-02-27,Term repo,15501,0,0,True,False,rbi33340.md
+33347,2015-02-27,Reverse repo,0,11270,0,False,True,rbi33347.md
+33359,2015-03-02,Reverse repo,0,20001,0,False,True,rbi33359.md
+33367,2015-03-03,Term repo,15004,0,0,True,False,rbi33367.md
+33368,2015-03-03,Reverse repo,0,28508,0,False,True,rbi33368.md
+33371,2015-03-03,Reverse repo,0,15004,0,False,True,rbi33371.md
+33382,2015-03-04,Reverse repo,0,20108,0,False,True,rbi33382.md
+33392,2015-03-05,Term repo,20002,0,0,True,False,rbi33392.md
+33393,2015-03-05,Reverse repo,0,5800,0,False,True,rbi33393.md
+33397,2015-03-05,Reverse repo,0,27101,0,False,True,rbi33397.md
+33414,2015-03-10,Term repo,15504,0,0,True,False,rbi33414.md
+33419,2015-03-10,VRR,8250,0,0,True,False,rbi33419.md
+33719,2015-04-17,Term repo,23508,0,0,True,False,rbi33719.md
+33735,2015-04-20,Term repo,10005,0,0,True,False,rbi33735.md
+33743,2015-04-21,VRR,15504,0,0,True,False,rbi33743.md
+33745,2015-04-21,VRR,9200,0,0,True,False,rbi33745.md
+33759,2015-04-22,VRR,10004,0,0,True,False,rbi33759.md
+34124,2015-06-09,VRR,15009,0,0,True,False,rbi34124.md
+34156,2015-06-11,Reverse repo,0,10002,0,False,True,rbi34156.md
+34162,2015-06-12,VRR,22505,0,0,True,False,rbi34162.md
+34168,2015-06-12,Reverse repo,0,19525,0,False,True,rbi34168.md
+34183,2015-06-15,Reverse repo,0,30007,0,False,True,rbi34183.md
+34471,2015-07-16,Reverse repo,0,17650,0,False,True,rbi34471.md
+34476,2015-07-17,VRR,10750,0,0,True,False,rbi34476.md
+34483,2015-07-17,Reverse repo,0,12302,0,False,True,rbi34483.md
+34493,2015-07-20,Reverse repo,0,18022,0,False,True,rbi34493.md
+34499,2015-07-21,VRR,13620,0,0,True,False,rbi34499.md
+34512,2015-07-22,Reverse repo,0,9257,0,False,True,rbi34512.md
+34520,2015-07-23,Reverse repo,0,10002,0,False,True,rbi34520.md
+34526,2015-07-24,VRR,7500,0,0,True,False,rbi34526.md
+34533,2015-07-24,Reverse repo,0,31805,0,False,True,rbi34533.md
+36867,2016-05-02,VRR,3700,0,0,True,False,rbi36867.md
+36873,2016-05-03,VRR,18504,0,0,True,False,rbi36873.md
+36903,2016-05-06,VRR,12775,0,0,True,False,rbi36903.md
+36914,2016-05-06,VRR,2000,0,0,True,False,rbi36914.md
+36924,2016-05-09,VRR,20002,0,0,True,False,rbi36924.md
+36929,2016-05-09,VRR,4000,0,0,True,False,rbi36929.md
+36936,2016-05-10,VRR,17980,0,0,True,False,rbi36936.md
+36937,2016-05-10,VRR,18505,0,0,True,False,rbi36937.md
+36945,2016-05-10,OMO,10014,0,0,True,False,rbi36945.md
+36963,2016-05-12,VRR,14675,0,0,True,False,rbi36963.md
+36971,2016-05-13,VRR,19006,0,0,True,False,rbi36971.md
+36994,2016-05-17,VRR,18504,0,0,True,False,rbi36994.md
+36996,2016-05-17,VRR,20004,0,0,True,False,rbi36996.md
+37020,2016-05-20,VRR,18503,0,0,True,False,rbi37020.md
+38296,2016-10-14,VRR,13925,0,0,True,False,rbi38296.md
+38301,2016-10-14,VRR,13698,0,0,True,False,rbi38301.md
+38319,2016-10-17,Reverse repo,0,10003,0,False,True,rbi38319.md
+38325,2016-10-18,VRR,5525,0,0,True,False,rbi38325.md
+38331,2016-10-18,Reverse repo,0,5579,0,False,True,rbi38331.md
+38346,2016-10-19,Reverse repo,0,5630,0,False,True,rbi38346.md
+38358,2016-10-20,Reverse repo,0,2223,0,False,True,rbi38358.md
+40828,2017-06-22,Reverse repo,0,100,0,False,True,rbi40828.md
+40829,2017-06-22,Reverse repo,0,6975,0,False,True,rbi40829.md
+40831,2017-06-22,Reverse repo,0,13050,0,False,True,rbi40831.md
+40840,2017-06-23,Reverse repo,0,1000,0,False,True,rbi40840.md
+40841,2017-06-23,VRR,400,0,0,True,False,rbi40841.md
+40842,2017-06-23,Reverse repo,0,40006,0,False,True,rbi40842.md
+40846,2017-06-23,Reverse repo,0,32662,0,False,True,rbi40846.md
+40858,2017-06-27,Reverse repo,0,500,0,False,True,rbi40858.md
+40859,2017-06-27,VRR,150,0,0,True,False,rbi40859.md
+40860,2017-06-27,Reverse repo,0,2750,0,False,True,rbi40860.md
+40863,2017-06-27,Reverse repo,0,6695,0,False,True,rbi40863.md
+40873,2017-06-28,Reverse repo,0,0,0,False,False,rbi40873.md
+40875,2017-06-28,Reverse repo,0,8130,0,False,True,rbi40875.md
+40881,2017-06-28,Reverse repo,0,6681,0,False,True,rbi40881.md
+40888,2017-06-29,Reverse repo,0,0,0,False,False,rbi40888.md
+40889,2017-06-29,Reverse repo,0,22000,0,False,True,rbi40889.md
+40893,2017-06-29,Reverse repo,0,17772,0,False,True,rbi40893.md
+40902,2017-06-30,Reverse repo,0,1400,0,False,True,rbi40902.md
+40904,2017-06-30,VRR,475,0,0,True,False,rbi40904.md
+40906,2017-06-30,Reverse repo,0,17930,0,False,True,rbi40906.md
+40909,2017-06-30,Reverse repo,0,38285,0,False,True,rbi40909.md
+41619,2017-09-11,Reverse repo,0,500,0,False,True,rbi41619.md
+41621,2017-09-11,Reverse repo,0,4950,0,False,True,rbi41621.md
+41623,2017-09-11,Reverse repo,0,12115,0,False,True,rbi41623.md
+41631,2017-09-12,Reverse repo,0,4050,0,False,True,rbi41631.md
+41632,2017-09-12,VRR,400,0,0,True,False,rbi41632.md
+41633,2017-09-12,Reverse repo,0,11230,0,False,True,rbi41633.md
+41636,2017-09-12,Reverse repo,0,16019,0,False,True,rbi41636.md
+41646,2017-09-13,Reverse repo,0,2500,0,False,True,rbi41646.md
+41648,2017-09-13,Reverse repo,0,8770,0,False,True,rbi41648.md
+41656,2017-09-13,Reverse repo,0,15006,0,False,True,rbi41656.md
+41663,2017-09-14,Reverse repo,0,0,0,False,False,rbi41663.md
+41665,2017-09-14,Reverse repo,0,20006,0,False,True,rbi41665.md
+41668,2017-09-14,Reverse repo,0,16261,0,False,True,rbi41668.md
+41669,2017-09-14,OMO,0,10000,0,False,True,rbi41669.md
+41673,2017-09-15,Reverse repo,0,0,0,False,False,rbi41673.md
+41674,2017-09-15,VRR,3150,0,0,True,False,rbi41674.md
+41675,2017-09-15,Reverse repo,0,8625,0,False,True,rbi41675.md
+41678,2017-09-15,Reverse repo,0,50,0,False,True,rbi41678.md
+43552,2018-04-04,Reverse repo,0,22658,0,False,True,rbi43552.md
+43558,2018-04-04,Reverse repo,0,14665,0,False,True,rbi43558.md
+43568,2018-04-05,Reverse repo,0,20002,0,False,True,rbi43568.md
+43569,2018-04-05,Reverse repo,0,18315,0,False,True,rbi43569.md
+43572,2018-04-05,Reverse repo,0,1705,0,False,True,rbi43572.md
+43581,2018-04-06,VRR,4575,0,0,True,False,rbi43581.md
+43582,2018-04-06,Reverse repo,0,31240,0,False,True,rbi43582.md
+43584,2018-04-06,Reverse repo,0,4250,0,False,True,rbi43584.md
+43601,2018-04-09,Reverse repo,0,5212,0,False,True,rbi43601.md
+43613,2018-04-10,VRR,2550,0,0,True,False,rbi43613.md
+43614,2018-04-10,Reverse repo,0,2370,0,False,True,rbi43614.md
+43617,2018-04-10,Reverse repo,0,14788,0,False,True,rbi43617.md
+43626,2018-04-11,Reverse repo,0,3025,0,False,True,rbi43626.md
+43634,2018-04-11,Reverse repo,0,23593,0,False,True,rbi43634.md
+43643,2018-04-12,Reverse repo,0,2230,0,False,True,rbi43643.md
+43646,2018-04-12,Reverse repo,0,29600,0,False,True,rbi43646.md
+43654,2018-04-13,VRR,6918,0,0,True,False,rbi43654.md
+43655,2018-04-13,Reverse repo,0,2800,0,False,True,rbi43655.md
+43658,2018-04-13,Reverse repo,0,17705,0,False,True,rbi43658.md
+43676,2018-04-16,Reverse repo,0,1333,0,False,True,rbi43676.md
+43683,2018-04-17,VRR,4100,0,0,True,False,rbi43683.md
+43686,2018-04-17,Reverse repo,0,15390,0,False,True,rbi43686.md
+43703,2018-04-18,Reverse repo,0,38281,0,False,True,rbi43703.md
+46807,2019-04-15,Reverse repo,0,23834,0,False,True,rbi46807.md
+46817,2019-04-16,VRR,6495,0,0,True,False,rbi46817.md
+46821,2019-04-16,Reverse repo,0,18401,0,False,True,rbi46821.md
+46834,2019-04-18,VRR,13170,0,0,True,False,rbi46834.md
+46853,2019-04-22,VRR,13300,0,0,True,False,rbi46853.md
+46862,2019-04-23,VRR,23370,0,0,True,False,rbi46862.md
+46865,2019-04-23,VRR,25003,0,0,True,False,rbi46865.md
+46867,2019-04-23,USD buy/sell,0,0,5,True,False,rbi46867.md
+46939,2019-05-02,OMO,12500,0,0,True,False,rbi46939.md
+46947,2019-05-03,VRR,12365,0,0,True,False,rbi46947.md
+46966,2019-05-06,Reverse repo,0,11835,0,False,True,rbi46966.md
+46976,2019-05-07,VRR,10700,0,0,True,False,rbi46976.md
+46986,2019-05-08,Reverse repo,0,9589,0,False,True,rbi46986.md
+47705,2019-07-26,VRR,8695,0,0,True,False,rbi47705.md
+47706,2019-07-26,Reverse repo,0,60400,0,False,True,rbi47706.md
+47711,2019-07-26,Reverse repo,0,15004,0,False,True,rbi47711.md
+47720,2019-07-29,Reverse repo,0,20007,0,False,True,rbi47720.md
+47722,2019-07-29,Reverse repo,0,82564,0,False,True,rbi47722.md
+47728,2019-07-30,VRR,3370,0,0,True,False,rbi47728.md
+47729,2019-07-30,Reverse repo,0,25008,0,False,True,rbi47729.md
+47733,2019-07-30,Reverse repo,0,76459,0,False,True,rbi47733.md
+47740,2019-07-31,Reverse repo,0,6560,0,False,True,rbi47740.md
+47749,2019-07-31,Reverse repo,0,94533,0,False,True,rbi47749.md
+47758,2019-08-01,Reverse repo,0,68899,0,False,True,rbi47758.md
+47759,2019-08-01,Reverse repo,0,7298,0,False,True,rbi47759.md
+47762,2019-08-01,Reverse repo,0,64870,0,False,True,rbi47762.md
+48557,2019-11-05,VRR,8175,0,0,True,False,rbi48557.md
+48561,2019-11-05,Reverse repo,0,247322,0,False,True,rbi48561.md
+48573,2019-11-06,Reverse repo,0,220358,0,False,True,rbi48573.md
+48581,2019-11-07,Reverse repo,0,25004,0,False,True,rbi48581.md
+48583,2019-11-07,Reverse repo,0,200193,0,False,True,rbi48583.md
+48591,2019-11-08,VRR,8200,0,0,True,False,rbi48591.md
+48597,2019-11-08,Reverse repo,0,186171,0,False,True,rbi48597.md
+48607,2019-11-11,VRR,100,0,0,True,False,rbi48607.md
+48611,2019-11-11,Reverse repo,0,181134,0,False,True,rbi48611.md
+48975,2019-12-27,VRR,1350,0,0,True,False,rbi48975.md
+48979,2019-12-27,Reverse repo,0,239769,0,False,True,rbi48979.md
+48992,2019-12-30,Reverse repo,0,230914,0,False,True,rbi48992.md
+48996,2019-12-30,OMO,10000,8501,0,True,True,rbi48996.md
+49003,2019-12-31,VRR,80,0,0,True,False,rbi49003.md
+49009,2019-12-31,Reverse repo,0,224538,0,False,True,rbi49009.md
+49024,2020-01-01,Reverse repo,0,290674,0,False,True,rbi49024.md
+49044,2020-01-02,Reverse repo,0,414014,0,False,True,rbi49044.md
+49053,2020-01-03,VRR,0,0,0,False,False,rbi49053.md
+49054,2020-01-03,Reverse repo,0,25006,0,False,True,rbi49054.md
+49060,2020-01-03,Reverse repo,0,362996,0,False,True,rbi49060.md
+49395,2020-02-13,Reverse repo,0,140016,0,False,True,rbi49395.md
+49402,2020-02-14,Reverse repo,0,112429,0,False,True,rbi49402.md
+49413,2020-02-17,Term repo,25035,0,0,True,False,rbi49413.md
+51908,2021-07-16,Reverse repo,0,200022,0,False,True,rbi51908.md
+52327,2021-09-30,OMO,15000,15000,0,True,True,rbi52327.md
+52351,2021-10-05,Reverse repo,0,200001,0,False,True,rbi52351.md
+52370,2021-10-08,Reverse repo,0,400002,0,False,True,rbi52370.md
+52666,2021-12-03,Reverse repo,0,469737,0,False,True,rbi52666.md
+52681,2021-12-07,Reverse repo,0,200012,0,False,True,rbi52681.md
+53862,2022-06-14,Reverse repo,0,33456,0,False,True,rbi53862.md
+53880,2022-06-17,Reverse repo,0,165184,0,False,True,rbi53880.md
+53953,2022-07-01,Reverse repo,0,225495,0,False,True,rbi53953.md
+54017,2022-07-12,Reverse repo,0,30884,0,False,True,rbi54017.md
+55699,2023-05-19,VRR,46790,0,0,True,False,rbi55699.md
+55948,2023-06-30,Reverse repo,0,11789,0,False,True,rbi55948.md
+55973,2023-07-03,Reverse repo,0,63843,0,False,True,rbi55973.md
+55981,2023-07-04,Reverse repo,0,67295,0,False,True,rbi55981.md
+55988,2023-07-05,Reverse repo,0,87870,0,False,True,rbi55988.md
+56000,2023-07-06,Reverse repo,0,39000,0,False,True,rbi56000.md
+56110,2023-07-28,Reverse repo,0,93761,0,False,True,rbi56110.md
+56190,2023-08-11,Reverse repo,0,34139,0,False,True,rbi56190.md
+56511,2023-10-06,Reverse repo,0,6668,0,False,True,rbi56511.md
+56758,2023-11-17,Reverse repo,0,22442,0,False,True,rbi56758.md
+56839,2023-12-01,Reverse repo,0,22468,0,False,True,rbi56839.md
+57503,2024-03-14,Reverse repo,0,39670,0,False,True,rbi57503.md
+57508,2024-03-15,VRR,75001,0,0,True,False,rbi57508.md
+58354,2024-07-24,Reverse repo,0,3860,0,False,True,rbi58354.md
+58370,2024-07-26,Reverse repo,0,23420,0,False,True,rbi58370.md
+58388,2024-07-29,Reverse repo,0,41785,0,False,True,rbi58388.md
+58392,2024-07-30,Reverse repo,0,23855,0,False,True,rbi58392.md
+58397,2024-07-31,Reverse repo,0,7000,0,False,True,rbi58397.md
+58410,2024-08-01,Reverse repo,0,32831,0,False,True,rbi58410.md
+58420,2024-08-02,Reverse repo,0,59860,0,False,True,rbi58420.md
+58431,2024-08-05,Reverse repo,0,78955,0,False,True,rbi58431.md
+58437,2024-08-06,Reverse repo,0,23803,0,False,True,rbi58437.md
+58439,2024-08-06,Reverse repo,0,19954,0,False,True,rbi58439.md
+58459,2024-08-09,Reverse repo,0,14954,0,False,True,rbi58459.md
+58462,2024-08-09,Reverse repo,0,45236,0,False,True,rbi58462.md
+58473,2024-08-12,Reverse repo,0,42970,0,False,True,rbi58473.md
+58997,2024-10-30,Reverse repo,0,35525,0,False,True,rbi58997.md
+59004,2024-10-31,Reverse repo,0,24697,0,False,True,rbi59004.md
+59028,2024-11-05,Reverse repo,0,70825,0,False,True,rbi59028.md
+59034,2024-11-06,Reverse repo,0,28265,0,False,True,rbi59034.md
+59040,2024-11-07,Reverse repo,0,103355,0,False,True,rbi59040.md
+59043,2024-11-07,Reverse repo,0,51230,0,False,True,rbi59043.md
+59053,2024-11-08,Reverse repo,0,50013,0,False,True,rbi59053.md
+59070,2024-11-11,Reverse repo,0,61960,0,False,True,rbi59070.md
+59079,2024-11-12,Reverse repo,0,29150,0,False,True,rbi59079.md
+59090,2024-11-13,Reverse repo,0,49732,0,False,True,rbi59090.md
+59101,2024-11-14,Reverse repo,0,8405,0,False,True,rbi59101.md
+59116,2024-11-18,Reverse repo,0,28720,0,False,True,rbi59116.md
+59121,2024-11-18,Reverse repo,0,45480,0,False,True,rbi59121.md
+59134,2024-11-19,Reverse repo,0,22565,0,False,True,rbi59134.md
+62004,2026-01-09,VRR,50011,0,0,True,False,rbi62004.md
+62006,2026-01-09,VRR,77199,0,0,True,False,rbi62006.md
+62019,2026-01-12,OMO,50000,0,0,True,False,rbi62019.md
+62025,2026-01-13,USD buy/sell,0,0,10,True,False,rbi62025.md
+62032,2026-01-14,VRR,29114,0,0,True,False,rbi62032.md
+62059,2026-01-19,VRR,58740,0,0,True,False,rbi62059.md
+62073,2026-01-21,VRR,26535,0,0,True,False,rbi62073.md
+62082,2026-01-22,VRR,50010,0,0,True,False,rbi62082.md
+62090,2026-01-22,OMO,50000,0,0,True,False,rbi62090.md
+63542,2026-09-08,Reverse repo,0,417609,0,False,True,rbi63542.md
+63552,2026-09-09,Reverse repo,0,461586,0,False,True,rbi63552.md
+63563,2026-09-10,Reverse repo,0,396694,0,False,True,rbi63563.md
+63574,2026-09-11,Reverse repo,0,60449,0,False,True,rbi63574.md
+63577,2026-09-11,Reverse repo,0,344864,0,False,True,rbi63577.md
+63589,2026-09-15,Reverse repo,0,393352,0,False,True,rbi63589.md
+63630,2026-09-21,Reverse repo,0,75058,0,False,True,rbi63630.md
+63635,2026-09-21,OMO,0,25000,0,False,True,rbi63635.md
+63642,2026-09-22,Reverse repo,0,71971,0,False,True,rbi63642.md
+63648,2026-09-23,Reverse repo,0,75026,0,False,True,rbi63648.md
+63654,2026-09-24,Reverse repo,0,101399,0,False,True,rbi63654.md
+63663,2026-09-25,Reverse repo,0,90280,0,False,True,rbi63663.md
+63676,2026-09-28,Reverse repo,0,111711,0,False,True,rbi63676.md
+63680,2026-09-28,OMO,0,25000,0,False,True,rbi63680.md
+63684,2026-09-29,Reverse repo,0,119048,0,False,True,rbi63684.md
+63686,2026-09-29,Reverse repo,0,33770,0,False,True,rbi63686.md
+63692,2026-09-30,Reverse repo,0,85424,0,False,True,rbi63692.md
+63706,2026-10-01,Reverse repo,0,168055,0,False,True,rbi63706.md
+63721,2026-10-05,Reverse repo,0,200050,0,False,True,rbi63721.md
+63726,2026-10-05,Reverse repo,0,10142,0,False,True,rbi63726.md
+63736,2026-10-06,Reverse repo,0,192357,0,False,True,rbi63736.md
+63745,2026-10-07,Reverse repo,0,255827,0,False,True,rbi63745.md
+64191,2026-12-14,VRR,47797,0,0,True,False,rbi64191.md
+64203,2026-12-16,VRR,183708,0,0,True,False,rbi64203.md
+64209,2026-12-17,VRR,75004,0,0,True,False,rbi64209.md

@@ -1,0 +1,6 @@
+area,date,prior,pre_forecast,actual,id,snapshot_utc,snapshot,actual_source,bp,surprise_bp,bank
+IN,2026-12-04,5.5,5.75,6,701db485-0ef3-42e4-ac26-46bc51ee3bf0,2026-12-03T16:18:36+00:00,fx-RBI.json,fx-Dec18.json,50,25,RBI
+ID,2026-12-16,6,6,6.25,69736a30-14c5-44ea-ba51-da03883c5795,2026-12-16T01:57:06+00:00,fx-BI.json,fx-Dec18.json,25,25,BI
+PH,2026-12-17,5.5,5.75,5.75,9c05cfde-7aad-4e1a-9594-41ee4a397e54,2026-12-16T23:47:46+00:00,fx-CBC.json,fx-Dec18.json,25,0,BSP
+TW,2026-12-17,2,2.125,2.125,5b1af314-03ab-430b-ab29-846f50159a23,2026-12-16T23:47:46+00:00,fx-CBC.json,cna.html,12.5,0,CBC
+TH,2026-12-23,1,1,,76e92c79-7a11-480b-845b-32f3e2a4a391,2026-12-18T18:39:21+00:00,fx-Dec18.json,,,,BoT
