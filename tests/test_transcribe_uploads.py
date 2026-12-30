@@ -291,3 +291,143 @@ def test_a_missing_channel_name_is_looked_up_while_there_is_time(op, tmp_path, m
     shows = [v["show"] for v in json.loads((tmp_path / "state.json").read_text())["done"].values()]
     assert len(shows) == 25 and shows.count("Joint show") == 5 and shows.count(op.UNNAMED) == 20
     assert set(asked) == {10} and clock[0] <= 1000 + op.SEARCH_SECONDS + 16 * 10
+
+
+# ------------------------------------------------------------------------ feeds down, the provider's lists instead (30 Dec 2026)
+
+def outage(calls, lists, times=None, left=15000):
+    """Every feed gives error 503. lists: {(channel, kind): ids}; times: {video: hours ago}."""
+    def get(url, timeout=60, headers=None):
+        calls.append(url)
+        if "feeds/videos.xml" in url:
+            raise urllib.error.HTTPError(url, 503, "Service Unavailable", None, None)
+        if url.endswith("/v1/me"):
+            return json.dumps({"maxCredits": 30000, "usedCredits": 30000 - left}).encode()
+        if "channel/videos" in url:
+            q = dict(p.split("=") for p in url.split("?")[1].split("&"))
+            out = {"videoIds": [], "shortIds": [], "liveIds": []}
+            out[q["type"] + "Ids"] = lists.get((q["id"][2:], q["type"]), [])
+            return json.dumps(out).encode()
+        if "/v1/youtube/video?" in url:
+            vid = url.split("id=")[1]
+            when = NOW - dt.timedelta(hours=(times or {})[vid])
+            return json.dumps({"title": vid + " exact", "uploadDate": when.strftime("%Y-%m-%dT%H:%M:%SZ")}).encode()
+        return json.dumps({"title": "By name"}).encode()
+    return get
+
+
+@pytest.fixture
+def down(tr, tmp_path, monkeypatch):
+    monkeypatch.setattr(tr, "HERE", str(tmp_path / "program"))
+
+    def run(state, calls, *a, **k):
+        monkeypatch.setattr(tr, "http_get", outage(calls, *a, **k))
+        return tr.discover_youtube(26, {"done": state})
+    return run
+
+
+def yesterday(tr, vid, show):
+    e = done(tr, vid, 1)
+    e[f"yt:{vid}"]["show"] = show
+    return e
+
+
+def credits(calls):
+    return sum("/v1/youtube/" in u for u in calls)
+
+
+BASE = {("bloom", "video"): ["b0", "b1", "b2", "b3"], ("world", "video"): ["w0", "w1", "wold"], ("world", "short"): ["s0", "s1"],
+        ("world", "live"): ["l0"], ("quiet", "video"): ["q0", "q1"]}
+TIMES = {"b0": 1, "b1": 2, "q0": 3, "q1": 200, "l0": 90, "w0": 4, "s0": 5}
+
+
+def base_state(tr):
+    return {**yesterday(tr, "b2", "Bloomberg"), **yesterday(tr, "wold", "World news"), **yesterday(tr, "s1", "World news"),
+            **done(tr, "w1", 0)}
+
+
+def test_feeds_down_the_lists_give_what_is_new(tr, down):
+    calls = []
+    found, problems = down(base_state(tr), calls, BASE, TIMES)
+    # w1 was transcribed today; q1 and l0 are too old; b2, wold and s1 are yesterday's
+    assert {v["video_id"] for v in found} == {"b0", "b1", "w0", "s0", "q0"}
+    # so few that each has its exact time
+    assert all(not v["before"] and v["title"].endswith("exact") for v in found)
+    assert "3 YouTube feeds failed: 3 channels read from the provider's lists" in problems[0]
+    assert credits(calls) == 5 + 7
+
+
+def test_many_new_videos_come_without_exact_times(tr, down, monkeypatch):
+    monkeypatch.setattr(tr, "EXACT_TIMES", 2)
+    calls = []
+    found, _ = down(base_state(tr), calls, BASE, TIMES)
+    b0 = next(v for v in found if v["video_id"] == "b0")
+    assert b0["before"] and b0["title"] == "By name"
+    assert len(found) == 5
+
+
+def test_the_day_shares_one_ceiling_and_a_tier_goes_first(tr, down, monkeypatch):
+    monkeypatch.setattr(tr, "FALLBACK_CREDITS", 3)
+    calls = []
+    found, problems = down(base_state(tr), calls, BASE, TIMES)
+    assert credits(calls) == 3
+    assert any("ceiling of 3 reached" in p and "World news" in p for p in problems)
+    calls.clear()
+    down(base_state(tr), calls, BASE, TIMES)
+    assert credits(calls) == 0
+
+
+def test_a_second_run_reuses_the_lists(tr, down):
+    calls = []
+    first, _ = down(base_state(tr), calls, BASE, TIMES)
+    calls.clear()
+    second, _ = down(base_state(tr), calls, BASE, TIMES)
+    assert {v["video_id"] for v in second} == {v["video_id"] for v in first}
+    assert credits(calls) == 0
+
+
+def test_a_low_account_or_a_broken_count_stops_the_fallback(tr, down, tmp_path):
+    calls = []
+    found, problems = down(base_state(tr), calls, BASE, TIMES, left=3999)
+    assert not found and credits(calls) == 0 and "fallback skipped" in problems[0]
+    work = tmp_path / "program" / "work"
+    work.mkdir(parents=True)
+    (work / f"feed_fallback_{tr.sgt_date(dt.datetime.now(dt.timezone.utc))}.json").write_text("{broken")
+    found, problems = down(base_state(tr), calls, BASE, TIMES)
+    assert not found and credits(calls) == 0 and "the fallback too" in problems[0]
+
+
+def test_an_outage_is_noticed_early_and_one_dead_feed_is_not_one(tr):
+    gate = tr.FeedGate()
+    asked = []
+    tr.uploads = lambda n: asked.append(n) or (_ for _ in ()).throw(OSError("503"))
+    for n in range(60):
+        with pytest.raises((OSError, RuntimeError)):
+            gate.uploads(n)
+    assert len(asked) == tr.FEEDS_DOWN
+    gate, asked[:] = tr.FeedGate(), []
+    gate.answered = 1
+    for n in range(60):
+        with pytest.raises(OSError):
+            gate.uploads(n)
+    assert len(asked) == 60
+
+
+def test_no_seconds_left_costs_the_exact_times_only(tr, down, monkeypatch):
+    monkeypatch.setattr(tr, "FALLBACK_SECONDS", -1)
+    calls = []
+    found, problems = down(base_state(tr), calls, BASE, TIMES)
+    # the quiet channel has no transcribed video to stop at, so nothing of it can be called new
+    assert {v["video_id"] for v in found} == {"b0", "b1", "w0", "s0", "l0"} - {"l0"}
+    assert all(v["before"] for v in found)
+    assert any("perhaps new videos missed" in p and "Quiet" in p for p in problems)
+
+
+def test_a_known_time_is_not_paid_for_on_the_next_day(tr, down, tmp_path):
+    calls = []
+    down(base_state(tr), calls, BASE, TIMES)
+    for f in (tmp_path / "program" / "work").glob("feed_fallback_2*.json"):
+        f.unlink()
+    calls.clear()
+    found, _ = down(base_state(tr), calls, BASE, TIMES)
+    assert len(found) == 5 and credits(calls) == 5

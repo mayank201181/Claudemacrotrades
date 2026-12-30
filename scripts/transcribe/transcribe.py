@@ -54,6 +54,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -425,7 +426,7 @@ def bundle(date, items, problems, skipped_note):
              f"check that a part's first line carries this date.",
              "Podcasts: NVIDIA Nemotron on DeepInfra from the RSS audio, no speaker labels, numbers spelled out, offsets "
              "[h:mm:ss]. YouTube: the video's captions through Supadata, '>>' marks a speaker change, no offsets. "
-             "'before' in published_sgt: the channel put up more than its public feed lists, so only the order is known. "
+             "'before' in published_sgt: the exact time is not known, only that the video was up by then. "
              "Tier S: not a followed channel but found by the open search; its published time is to the nearest hour.",
              "To read one item: download the named file with Google Drive download_file_content (it lands in a local "
              "file), then cut from its '=== ITEM <id> ===' line to the next such line with a script.", ""]
@@ -540,6 +541,188 @@ def uploads(ch, since, done, api_key):
     return list(rows.values()), problems
 
 
+# When a channel's public feed does not answer (all of them gave error 503 on 30 Dec 2026), its videos come from the provider.
+FALLBACK_CREDITS = 2000     # a day, over all runs and tools together, for lists and exact times (captions not counted)
+FEEDS_DOWN = 40             # this many feeds asked and none has answered: the others are not asked
+EXACT_TIMES = 200           # up to this many new videos get their exact time, one credit each; more would cost too much
+FALLBACK_SECONDS = 150      # no exact time is asked for after this long: the provider takes 2 to 60 seconds for one
+
+
+class Stop(Exception):
+    """The day's credits or the run's seconds for the fallback are used up."""
+
+
+class FeedGate:
+    """Stops asking YouTube once the first FEEDS_DOWN feeds have all failed, so that an outage costs seconds."""
+    def __init__(self):
+        self.answered = self.failed = 0
+
+    def uploads(self, *args):
+        if not self.answered and self.failed >= FEEDS_DOWN:
+            raise RuntimeError("feeds are down")
+        try:
+            out = uploads(*args)
+        except Exception:
+            self.failed += 1
+            raise
+        self.answered += 1
+        return out
+
+
+class Ledger:
+    """What the fallback asked today and what it cost. One file a day beside this program, whatever TRANSCRIBE_ROOT says, so
+    that the night's four runs share the ceiling and reuse each other's answers. Credits are written down before they are
+    spent, BOOKED at a time, so a run that is killed leaves the count a little high, never low. A video's time never changes,
+    so the times stay in a file of their own for later days."""
+    BOOKED = 25
+
+    def __init__(self, now):
+        self.path = os.path.join(HERE, "work", f"feed_fallback_{sgt_date(now)}.json")
+        self.lock, self.now, self.until, self.short = threading.Lock(), now, time.time() + FALLBACK_SECONDS, []
+        self.times_path = os.path.join(HERE, "work", "feed_fallback_times.json")
+        self.times = load_json(self.times_path, {})
+        self.d = {"credits": 0, "channels": {}}
+        if os.path.exists(self.path):       # an unreadable file must stop the fallback, not start the count afresh
+            with open(self.path, encoding="utf-8") as f:
+                self.d = json.load(f)
+        self.booked = self.d["credits"]
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+
+    def save(self):
+        with self.lock:
+            save_json(self.path, self.d)
+            save_json(self.times_path, self.times)
+
+    def ask(self, what, api_key, timeout=60, **q):
+        with self.lock:
+            if self.d["credits"] >= FALLBACK_CREDITS:
+                raise Stop
+            if self.d["credits"] >= self.booked:
+                self.booked += self.BOOKED
+                save_json(self.path, {"credits": self.booked, "channels": self.d["channels"].copy()})
+                save_json(self.times_path, self.times.copy())
+            self.d["credits"] += 1
+        return json.loads(http_get(f"https://api.supadata.ai/v1/youtube/{what}?" + urllib.parse.urlencode(q), timeout=timeout,
+                                   headers={"x-api-key": api_key}))
+
+    def video(self, vid, api_key):
+        """(exact time, title) of one video."""
+        if vid not in self.times:
+            if time.time() > self.until:
+                raise Stop
+            j = self.ask("video", api_key, timeout=30, id=vid)
+            self.times[vid] = [j["uploadDate"], j.get("title") or "untitled"]
+        when, title = self.times[vid]
+        when = dt.datetime.fromisoformat(when.replace("Z", "+00:00"))
+        return (when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)), title
+
+
+def fallback_lists(ch, recent, api_key, led):
+    """Puts the provider's lists of a channel whose feed failed (newest first, ids only) in the ledger. `recent` holds the
+    channel's videos transcribed in the last three days: if they are not all among its regular videos, its Shorts and live
+    streams are asked for too. A later run of the day asks again only where a new video is likely by now."""
+    old = led.d["channels"].get(ch["playlist"])
+    if old:
+        hours = (led.now - dt.datetime.fromisoformat(old["at"])).total_seconds() / 3600
+        if len(recent) / 72 * hours < 0.1:
+            return
+
+    def ids(kind, field):
+        return led.ask("channel/videos", api_key, id="UC" + ch["playlist"][2:], limit=200, type=kind).get(field) or []
+    lists = {"video": ids("video", "videoIds")}
+    if not lists["video"] or not recent <= set(lists["video"]):
+        for _, kind, field, _ in KINDS[1:]:
+            lists[kind] = ids(kind, field)
+    led.d["channels"][ch["playlist"]] = {"at": led.now.isoformat(), "lists": lists}
+
+
+def fallback_uploads(ch, since, done, api_key, led):
+    """[(id, title or None, published, before)] from the ledger's lists: all above the first video that an earlier day's run
+    transcribed. If that one is much older than the window, or there is none, what stands above it may be old too: then
+    exact times are asked for, newest first, and a channel for which they were not to be had goes on led.short."""
+    c = led.d["channels"][ch["playlist"]]
+    asked, today, rows = dt.datetime.fromisoformat(c["at"]), sgt_date(led.now), {}
+    for ids in c["lists"].values():
+        new, bound = [], None
+        for vid in ids:
+            old = done.get(f"yt:{vid}")
+            if old and old["date"] < today:
+                bound = old
+                break
+            if not old:
+                new.append(vid)
+        if bound and dt.datetime.fromisoformat(bound["published"]) >= since - dt.timedelta(days=2):
+            rows.update({vid: (vid, None, asked, True) for vid in new})
+            continue
+        bad = 0
+        for vid in new:
+            try:
+                when, title = led.video(vid, api_key)
+            except Exception as e:  # noqa: BLE001
+                bad += 1            # one private or coming video must not cost the channel
+                if isinstance(e, Stop) or bad > 2:
+                    led.short.append(ch["name"])
+                    break
+                continue
+            if when < since:
+                break
+            rows[vid] = (vid, title, when, False)
+    return list(rows.values())
+
+
+def fallback(chans, since, state, api_key, now):
+    """({channel name: rows}, problems) for the channels whose feeds failed, A tier first, then the busiest."""
+    account = json.loads(http_get("https://api.supadata.ai/v1/me", timeout=30, headers={"x-api-key": api_key}))
+    left = account["maxCredits"] - account["usedCredits"]
+    if left < CREDITS_KEPT + FALLBACK_CREDITS:
+        return {}, [f"{len(chans)} YouTube feeds failed and only {left} Supadata credits are left, fallback skipped"]
+    led, recent = Ledger(now), {ch["name"]: set() for ch in chans}
+    for guid, e in state["done"].items():
+        if guid.startswith("yt:") and e.get("show") in recent and not e.get("tier") and \
+                e.get("date", "") >= sgt_date(now - dt.timedelta(days=3)):
+            recent[e["show"]].add(guid[3:])
+    chans = sorted(chans, key=lambda c: ({"A": 0, "B": 1, "F": 2}.get(c["tier"], 3), -len(recent[c["name"]])))
+    failed, left_out = [], []
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        got = list(ex.map(lambda c: _safe(fallback_lists, c, recent[c["name"]], api_key, led), chans))
+        led.save()
+        for ch, res in zip(chans, got):         # one that could not be asked again still has its earlier lists
+            if isinstance(res, Stop):
+                left_out.append(ch["name"])
+            elif res:
+                failed.append(f"{ch['name']} ({str(res)[:60]})")
+        have = [ch for ch in chans if ch["playlist"] in led.d["channels"]]
+        out = dict(zip((ch["name"] for ch in have),
+                       ex.map(lambda c: fallback_uploads(c, since, state["done"], api_key, led), have)))
+
+    def finish(row):
+        vid, title, when, before = row
+        if exact and before:
+            got = _safe(led.video, vid, api_key)
+            if not isinstance(got, Exception):
+                return vid, got[1], got[0], False
+        if title is None:
+            title = _safe(video_title, vid)
+            title = "untitled" if isinstance(title, Exception) else title
+        return vid, title, when, before
+
+    exact = sum(len(r) for r in out.values()) <= EXACT_TIMES
+    with cf.ThreadPoolExecutor(max_workers=16) as ex:
+        for name in out:
+            out[name] = ex.map(finish, out[name])
+        out = {name: list(rows) for name, rows in out.items()}
+    led.save()
+    problems = [f"{len(chans)} YouTube feeds failed: {len(out)} channels read from the provider's lists instead, "
+                f"{led.d['credits']} fallback credits used today"]
+    if led.short:
+        problems.append(f"no exact times, so perhaps new videos missed: {', '.join(sorted(set(led.short)))}")
+    if left_out:
+        problems.append(f"credit ceiling of {FALLBACK_CREDITS} reached, {len(left_out)} channels left out: " + ", ".join(left_out))
+    if failed:
+        problems.append(f"{len(failed)} channels gave neither feed nor list now: " + ", ".join(failed))
+    return out, problems
+
+
 def discover_youtube(hours, state):
     now = dt.datetime.now(dt.timezone.utc)
     since = now - dt.timedelta(hours=hours)
@@ -547,11 +730,25 @@ def discover_youtube(hours, state):
     chans = read_channels()
     sd_key = key("SUPADATA_API_KEY")
     with cf.ThreadPoolExecutor(max_workers=8) as ex:
-        results = list(ex.map(lambda ch: (ch, _safe(uploads, ch, since, state["done"], sd_key)), chans))
+        gate = FeedGate()
+        results = list(ex.map(lambda ch: (ch, _safe(gate.uploads, ch, since, state["done"], sd_key)), chans))
+    down = [ch for ch, res in results if isinstance(res, Exception)]
+    instead = {}
+    if down and sd_key:
+        res = _safe(fallback, down, since, state, sd_key, now)
+        if isinstance(res, Exception):
+            problems.append(f"{len(down)} YouTube feeds failed, and the fallback too ({str(res)[:120]})")
+        else:
+            instead, notes = res
+            problems += notes
+            log("; ".join(notes))
     for ch, res in results:
         if isinstance(res, Exception):
-            problems.append(f"{ch['name']}: {str(res)[:60]}")
-            continue
+            if ch["name"] not in instead:
+                if not sd_key:
+                    problems.append(f"{ch['name']}: {str(res)[:60]}")
+                continue
+            res = instead[ch["name"]], []
         rows, missed = res
         problems += missed
         for vid, title, when, before in rows:

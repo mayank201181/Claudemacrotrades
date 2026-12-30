@@ -26,6 +26,14 @@ first and send only what they lack to Podwise, which stays as the backup.
   on 23 and 24 Dec that lost about 70 Shorts and 40 regular videos a day (Al Jazeera, Reuters, CNA, NDTV Profit,
   Arirang and others), so expect about 110 more a day, some 16,000 credits a month in all. Until 29 Dec live streams
   came from the first feed alone.
+- **When YouTube's feeds fail (30 Dec 2026, live from the night to 31 Dec):** on 30 Dec every channel feed gave error 503. A channel whose feed fails
+  is now read from Supadata's list (one credit; two more where Shorts or live streams are in use), everything above the
+  first video an earlier day's run transcribed. No times come with it, so an item prints `before <time of asking>`; up to 200
+  new videos in a run get their exact time, one credit each and slow (2 to 60 seconds). The first 40 feeds failing stops the
+  asking. Ceiling 2,000 credits a day over all runs together (`FALLBACK_CREDITS`, the owner's coordinator, 30 Dec), counted in
+  `work/feed_fallback_<date>.json` beside the running copy; A tier goes first, then the busiest channels, and the index
+  names the channels left out. With fewer than 4,000 credits left in the month there is no fallback. `topup.py` in
+  project files uses the same function. The watched channels of the open search have no fallback, its searches go on.
 - **Open search (29 Dec 2026):** videos of channels nobody follows. The 49 searches of `youtube_searches.tsv` (the YouTube
   digest's own), up to 8 more that a small model writes from the day's headlines (each by views and by relevance, last 24
   hours, three credits a search), and the newest uploads of the 113 busy or mixed channels in `youtube_watch.tsv` give
