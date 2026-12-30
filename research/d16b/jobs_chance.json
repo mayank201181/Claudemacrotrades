@@ -1,0 +1,13 @@
+{
+  "draws": 20000,
+  "exact": 1.7024409669116198e-05,
+  "fixed": 0,
+  "extreme": 3087,
+  "p_raw": 4.999750012499375e-05,
+  "p_search": 0.1543922803859807,
+  "candidates": 71182,
+  "reachable": 26782,
+  "fresh": "agree",
+  "fresh_mean": 0.7307692307692307,
+  "matched": true
+}

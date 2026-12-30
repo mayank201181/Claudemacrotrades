@@ -1,0 +1,21 @@
+{
+  "topic": 3,
+  "headline": "Gold fell by 10:30 on 20/24 manufacturing ISM headline beats with prices below forecast. By the next 13:30 it was lower on 11/24.",
+  "n": 24,
+  "base_rate": "Gold fell on 60/113 releases, 36/52 headline beats and 16/28 other beats. Matched declines were 20/22 vs 12/22.",
+  "caveat": "22/24 coincided with other 10:00 data. The same services split yielded just 2/7 declines. The 10:01 check covers 23 original instruments plus one separate spot proxy.",
+  "assets": ["XAUUSD", "GC", "XAGUSD", "SI", "SLV", "DXY", "DX", "US 5y TIPS"],
+  "as_of": "2026-12-30",
+  "why_rejected": "The 0.085% raw probability rose to 80.59% after accounting for the search and fails the joint 10% FDR test. Silver and matched controls support the initial move, but the services check fails and two dates account for about 90% of the delayed net gain. A holder cannot infer a persistent decline.",
+  "grade": "C",
+  "lines": [
+    "Gold fell 20/24 times by 10:30 against 36/52 headline beats. Matched declines were 20/22 versus 12/22.",
+    "Silver fell 11/16 times, but gold fell on just 2/7 equivalent services prints. Search adjustment took 0.085% to 80.59%.",
+    "At 10:01, 15/23 same-instrument shorts gained after cost, median USD 0.62/oz. Gold was lower only 11/24 by the next 13:30."
+  ],
+  "p_raw": 0.0008499575021248938,
+  "p_search": 0.8059097045147743,
+  "draws": 20000,
+  "fresh": "mixed",
+  "matched": true
+}
