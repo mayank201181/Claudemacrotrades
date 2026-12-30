@@ -61,6 +61,9 @@ def priority():
     assert len(jobs)==239 and jobs.date.is_unique and jobs.jobs_actual.iloc[-1]==-6
     for k in ["jobs","jobless","pay"]:
         assert np.allclose(jobs[k],jobs[k+"_actual"]-jobs[k+"_survey"])
+    future=frame('t04_future')
+    assert len(future)==12 and pd.to_datetime(future.release_utc,format='mixed',utc=True).eq(pd.Timestamp('2027-01-08T13:30Z')).all()
+    assert sorted(future.loc[future.field=='payrolls_k','calendar_forecast'].dropna())==[25,67]
     neg=jobs[jobs.following_negative]
     assert (len(neg),neg.jobs.lt(0).sum(),neg.prior_revision_k.lt(0).sum(),neg.prior_revision_k.median())==(37,21,21,-5)
     r=frame("t04_paths")

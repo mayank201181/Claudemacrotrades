@@ -27,6 +27,17 @@ For the same first hour with no size restriction, when U3 alone opposed payrolls
 
 The prior decision is a short regime label. The cut conflicts were 5 Dec 2008, 20 Nov and 16 Dec 2025. See the thin-cell dates and one-sided frequency references in the [comparison file](t04_comparison.csv), with side selected descriptively. Flat prices receive no directional credit. For USDJPY, DXY, DX and the two-year yield, up on a payroll beat counts as following the headline. Gold and TU use down. The ES and supplementary CFD “follow” column simply records up on a beat or down on a miss. Equity growth and discount-rate effects can pull in opposite directions.
 
+## 8 January 2027 calendar check
+
+All four [pre-cutoff calendars](t04_future.csv) give 13:30 UTC. Their releases were still pending. The values are vendor forecast columns, with unknown panel composition and different capture times. The two published payroll estimates differ by 42k, which can change the sign of the surprise and membership in the small-gap group. The earnings split can also change between a tie and a directional surprise. Neither calendar is substituted into the historical ForexFactoryScraper panel. The blank January forecasts in the other two snapshots are not zeros.
+
+| Source and capture time UTC | Payrolls, thousands | Unemployment, % | Earnings m/m, % |
+|---|---:|---:|---:|
+| TradingView · 29 Dec 18:00 | +67 | 4.1 | +0.3 |
+| FXStreet · 29 Dec 14:36 | — | — | — |
+| Myfxbook · 28 Dec 01:54 | +25 | 4.1 | +0.2 |
+| Forex Factory · 28 Dec 01:53 | — | — | — |
+
 ## Negative first prints
 
 The next report is eligible only for adjacent reference months. The first month in the sample and the missing October 2025 link are excluded. The [37 dated follow-ups](t04_negative.csv) have the first revision of the negative month from the [C21 ALFRED / Philadelphia vintage ledger](https://github.com/mayank201181/Claudemacrotrades/blob/7c2d526b037382f7bd6031206dfe3449eb6b4f6c/research/c21/tables/payroll_vintages.csv). A negative first print counts even if subsequently revised positive. The revision is second vintage less first. November 2026, released 4 December at −6k, has no next observation by the cutoff.

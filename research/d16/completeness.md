@@ -1,6 +1,6 @@
 # D16 • coverage by request
 
-**202 checks** · 122 done · 75 partial · 5 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
+**203 checks** · 122 done · 76 partial · 5 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
 
 | Topic | Requested item | Status | Evidence or reason |
 |---:|---|---|---|
@@ -54,6 +54,7 @@
 | 3 | Chart and thin-case audit | done | [Seven dates](charts/t03.png), [exact random draws](details/t03_joint.csv) and later US events. |
 | 4 | Monthly release list, gaps and dates | done | [239 reports](details/t04_roster.csv) with three simultaneous fields, October 2025 absent. Both intervals above 38 days checked against C21 before joining outcomes. |
 | 4 | First-release actuals, forecasts and past standardisation | done | Three series of actual less ForexFactoryScraper forecast, expanding SD with 12 prior observations. C21 first vintage fixes 8 May 2020. Forecast panel median status unverified. |
+| 4 | 8 Jan release time and forecast check | partial | [Four dated calendars](details/t04_future.csv) agree on 13:30 UTC. Two blank, two 42k apart on payrolls. No verified median. |
 | 4 | Payrolls × unemployment × earnings table | done | [All 18 non-tie payroll cells](details/t04_matrix.md), two exact payroll ties separate in [joint counts](details/t04_joint.csv). |
 | 4 | Two-year cash yield at 30 and 60 minutes | not done | No reliable public cash intraday history. TU reported separately in price units. |
 | 4 | Two-year yield through release and next close | done | [239 dated par yield paths](details/t04_paths.csv) from prior mark, including next-day increments. |

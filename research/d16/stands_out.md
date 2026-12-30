@@ -3,7 +3,7 @@
 - **[31 Dec funding](details/t08_tables.md)** · When effective SOFR exceeded the reserve rate by over 5bp a calendar week out, 4/4 turns finished above +5bp vs 22/104. THIN, none in December. The 24 Dec fixing was +7bp, but only +4bp was known then.
 - **[China support](details/t10.md)** · CSI 300 is 22.7% off its high. After declines of at least 10%, it rose from the pre-report close through +1 in 11/12 volatile cases vs 367/730 similar dates, but just 2/5 in quiet markets like this vs 417/846. THIN, overlapping notices.
 - **[JGBs, 5 Jan](details/t11_notes.md)** · Within two months of a BoJ hike, 10y yields rose from the prior close on 14/16 sale days vs 149/264. By the second close after auction only 9/16 were higher vs 137/264. THIN, eight hikes and one January.
-- **[US jobs, 8 Jan](details/t04_notes.md)** · Two-year futures moved against payrolls in 12/13 first hours when a gap below 50k conflicted with both pay and unemployment, vs 41/112 for all gaps that small. By the next close, 7/13 vs 39/107. THIN.
+- **[US jobs, 8 Jan](details/t04_notes.md)** · Two-year futures moved against payrolls in 12/13 first hours when a gap below 50k conflicted with both pay and unemployment, vs 41/112 for all gaps that small. By next close, 7/13 vs 39/107. THIN, early calendars differ by 42k.
 - **[ISM, 5 Jan](details/t02.md)** · On headline beats with prices below forecast, gold fell 20/24 from 10:00− to 10:30 NY vs 60/113 all and 36/52 headline beats. Only 11/24 vs 57/115 all by the next 13:30. THIN, spot then futures since May 2017.
 - **[Commodity resets, 8–15 Jan](details/t06_notes.md)** · Silver and hogs each imply buying near 6% of open interest. Farm proxy buyers beat peers in 59/96 ten-session leads vs 105/196, then 42/97 BCOM rolls vs 99/199. No equivalent silver flow history.
 - **[31 Dec → 4 Jan, China PMI](details/t01_components.md)** · The official surprise matched the private sign in 69/136 pairs vs 70/136 for always guessing a beat. Even with new orders above 50, both scored 45/81. Poll cutoffs unverified.
@@ -79,7 +79,9 @@ From just before 10:00 to 15:00 New York, 10y futures followed the headline on *
 
 ## 4. Jobs • the size of the headline miss or beat matters
 
-**Fri 8 Jan, 21:30 Singapore.** When pay and unemployment both contradicted the payroll surprise, the US two-year future followed them in 25/39 first hours. It went against payrolls on 75/231 comparable releases. The split at the existing 50k threshold is stark, with 12/13 below and 13/26 at or above it. USDJPY followed payrolls in 25/39 first hours vs 171/237 overall.
+**Fri 8 Jan, 21:30 Singapore.** [TradingView on 29 Dec](details/t04_future.csv) showed +67k payrolls and +0.3% monthly pay. Myfxbook on the 28th showed +25k and +0.2%. Both had unemployment at 4.1%. The 42k difference spans most of the 50k threshold. Neither is a verified poll. A print between +25k and +67k would change sign across these snapshots.
+
+When pay and unemployment both contradicted the payroll surprise, the US two-year future followed them in 25/39 first hours. It went against payrolls on 75/231 comparable releases. The split at the existing 50k threshold is stark, with 12/13 below and 13/26 at or above it. USDJPY followed payrolls in 25/39 first hours vs 171/237 overall.
 
 January 2007 – December 2026. Each cell gives moves **against** the nonzero payroll surprise / n, then median absolute move. On a beat that means lower yields, USD or ES, or higher TU or gold. Reverse on a miss. A lower unemployment rate is a beat. The first column requires both other surprises to oppose payrolls and a payroll gap below 50k in magnitude. Ordinary includes all nonzero gaps below 50k.
 

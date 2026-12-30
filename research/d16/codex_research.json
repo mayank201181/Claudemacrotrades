@@ -53,7 +53,7 @@
     "headline": "When 0 < |payroll surprise| < 50k and unemployment and pay both contradicted payrolls, the two-year Treasury future followed the components 12/13 times from just before 08:30 to 09:30 New York.",
     "n": 13,
     "base_rate": "TU went against payrolls in 41/112 ordinary and 75/231 all nonzero-surprise first hours. With the same disagreement but gaps of at least 50k, 13/26.",
-    "caveat": "THIN. Only 7/13 by the next 15:00 close versus 39/107 ordinary. Futures prices only intraday. Poll composition unverified.",
+    "caveat": "Early 8 January calendars differ by 42k on payrolls and 0.1pp on monthly pay. No verified median. THIN. Only 7/13 by the next 15:00 close versus 39/107 ordinary. Futures prices only intraday. Poll composition unverified.",
     "assets": [
       "US two-year par yield",
       "TU",
