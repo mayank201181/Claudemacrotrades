@@ -1,0 +1,427 @@
+[
+  {
+    "topic": "Headline CPI m/m · Cleveland",
+    "headline": "Cleveland got 38/97 right, 17/43 above and 21/54 below. MAE moved from 0.0849 to 0.0886 on 152 eligible dates.",
+    "n": 97,
+    "base_rate": "On the same calls, 30 above, 33 below and 34 on the poll.",
+    "caveat": "Right counts were 18/36 through 2018 and 20/61 later. Excluding 2020–21 gives 33/78. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in 2019–26. Fails pooled placebo. Pooled q 0.3212."
+  },
+  {
+    "topic": "Headline CPI m/m · Seasonally adjusted gasoline",
+    "headline": "Seasonally adjusted gasoline got 32/84 right, 13/46 above and 19/38 below. MAE moved from 0.0842 to 0.0890 on 152 eligible dates.",
+    "n": 84,
+    "base_rate": "On the same calls, 25 above, 28 below and 31 on the poll.",
+    "caveat": "Right counts were 12/35 through 2018 and 20/49 later. Excluding 2020–21 gives 25/71. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.4975."
+  },
+  {
+    "topic": "Headline CPI m/m · Prior food",
+    "headline": "Prior food got 40/116 right, 21/53 above and 19/63 below. MAE moved from 0.0856 to 0.0913 on 201 eligible dates.",
+    "n": 116,
+    "base_rate": "On the same calls, 37 above, 35 below and 44 on the poll.",
+    "caveat": "Right counts were 14/57 through 2018 and 26/59 later. Excluding 2020–21 gives 29/92. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Core CPI m/m · Cleveland",
+    "headline": "Cleveland got 43/102 right, 15/35 above and 28/67 below. MAE moved from 0.0888 to 0.0917 on 152 eligible dates.",
+    "n": 102,
+    "base_rate": "On the same calls, 34 above, 36 below and 32 on the poll.",
+    "caveat": "Right counts were 21/45 through 2018 and 22/57 later. Excluding 2020–21 gives 42/88. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.7115."
+  },
+  {
+    "topic": "Core CPI m/m · Price pressures",
+    "headline": "Price pressures got 32/104 right, 19/61 above and 13/43 below. MAE moved from 0.0807 to 0.0838 on 202 eligible dates.",
+    "n": 104,
+    "base_rate": "On the same calls, 33 above, 32 below and 39 on the poll.",
+    "caveat": "Right counts were 14/63 through 2018 and 18/41 later. Excluding 2020–21 gives 25/97. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "D",
+    "why_rejected": "More wrong signs than hits. No MAE gain in 2010–18. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Core CPI m/m · Prior unrounded core",
+    "headline": "Prior unrounded core got 47/126 right, 21/60 above and 26/66 below. MAE moved from 0.0806 to 0.0826 on 201 eligible dates.",
+    "n": 126,
+    "base_rate": "On the same calls, 35 above, 45 below and 46 on the poll.",
+    "caveat": "Right counts were 23/69 through 2018 and 24/57 later. Excluding 2020–21 gives 42/114. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.9469."
+  },
+  {
+    "topic": "Headline CPI y/y · Cleveland",
+    "headline": "Cleveland got 38/99 right, 18/44 above and 20/55 below. MAE moved from 0.0908 to 0.0946 on 152 eligible dates.",
+    "n": 99,
+    "base_rate": "On the same calls, 33 above, 33 below and 33 on the poll.",
+    "caveat": "Right counts were 13/35 through 2018 and 25/64 later. Excluding 2020–21 gives 34/81. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.7115."
+  },
+  {
+    "topic": "Headline CPI y/y · Seasonally adjusted gasoline",
+    "headline": "Seasonally adjusted gasoline got 35/89 right, 19/49 above and 16/40 below. MAE moved from 0.0902 to 0.0944 on 153 eligible dates.",
+    "n": 89,
+    "base_rate": "On the same calls, 32 above, 26 below and 31 on the poll.",
+    "caveat": "Right counts were 10/35 through 2018 and 25/54 later. Excluding 2020–21 gives 28/76. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.7115."
+  },
+  {
+    "topic": "Headline CPI y/y · Prior food",
+    "headline": "Prior food got 42/104 right, 24/47 above and 18/57 below. MAE moved from 0.0880 to 0.0904 on 200 eligible dates.",
+    "n": 104,
+    "base_rate": "On the same calls, 42 above, 29 below and 33 on the poll.",
+    "caveat": "Right counts were 14/45 through 2018 and 28/59 later. Excluding 2020–21 gives 33/84. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in 2010–18. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Core CPI y/y · Cleveland",
+    "headline": "Cleveland got 36/92 right, 13/41 above and 23/51 below. MAE moved from 0.0961 to 0.0990 on 152 eligible dates.",
+    "n": 92,
+    "base_rate": "On the same calls, 30 above, 36 below and 26 on the poll.",
+    "caveat": "Right counts were 17/36 through 2018 and 19/56 later. Excluding 2020–21 gives 34/79. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in 2019–26. Fails pooled placebo. Pooled q 0.5191."
+  },
+  {
+    "topic": "Core CPI y/y · Price pressures",
+    "headline": "Price pressures got 33/95 right, 20/58 above and 13/37 below. MAE moved from 0.0936 to 0.0954 on 156 eligible dates.",
+    "n": 95,
+    "base_rate": "On the same calls, 29 above, 31 below and 35 on the poll.",
+    "caveat": "Right counts were 14/54 through 2018 and 19/41 later. Excluding 2020–21 gives 27/87. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in 2010–18. Fails pooled placebo. Pooled q 0.8213."
+  },
+  {
+    "topic": "Core CPI y/y · Prior unrounded core",
+    "headline": "Prior unrounded core got 44/102 right, 22/50 above and 22/52 below. MAE moved from 0.0916 to 0.0928 on 154 eligible dates.",
+    "n": 102,
+    "base_rate": "On the same calls, 35 above, 35 below and 32 on the poll.",
+    "caveat": "Right counts were 17/45 through 2018 and 27/57 later. Excluding 2020–21 gives 38/90. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.4051."
+  },
+  {
+    "topic": "Core PCE m/m · Cleveland",
+    "headline": "Cleveland got 16/97 right, 6/40 above and 10/57 below. MAE moved from 0.0431 to 0.0493 on 153 eligible dates.",
+    "n": 97,
+    "base_rate": "On the same calls, 17 above, 21 below and 59 on the poll.",
+    "caveat": "Right counts were 9/35 through 2018 and 7/62 later. Excluding 2020–21 gives 14/82. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "D",
+    "why_rejected": "More wrong signs than hits. No MAE gain in either half. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Core PCE m/m · CPI and PPI news",
+    "headline": "CPI and PPI news got 30/124 right, 11/56 above and 19/68 below. MAE moved from 0.0448 to 0.0489 on 201 eligible dates.",
+    "n": 124,
+    "base_rate": "On the same calls, 20 above, 32 below and 72 on the poll.",
+    "caveat": "Right counts were 16/64 through 2018 and 14/60 later. Excluding 2020–21 gives 26/115. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Core PCE m/m · CPI news",
+    "headline": "CPI news got 26/116 right, 7/45 above and 19/71 below. MAE moved from 0.0448 to 0.0509 on 201 eligible dates.",
+    "n": 116,
+    "base_rate": "On the same calls, 19 above, 33 below and 64 on the poll.",
+    "caveat": "Right counts were 15/62 through 2018 and 11/54 later. Excluding 2020–21 gives 24/108. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Core PCE y/y · Cleveland",
+    "headline": "Cleveland got 21/76 right, 11/33 above and 10/43 below. MAE moved from 0.0595 to 0.0647 on 126 eligible dates.",
+    "n": 76,
+    "base_rate": "On the same calls, 18 above, 17 below and 41 on the poll.",
+    "caveat": "Right counts were 7/18 through 2018 and 14/58 later. Excluding 2020–21 gives 15/62. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.8009."
+  },
+  {
+    "topic": "Core PCE y/y · CPI and PPI news",
+    "headline": "CPI and PPI news got 21/76 right, 10/37 above and 11/39 below. MAE moved from 0.0605 to 0.0665 on 119 eligible dates.",
+    "n": 76,
+    "base_rate": "On the same calls, 18 above, 20 below and 38 on the poll.",
+    "caveat": "Right counts were 1/13 through 2018 and 20/63 later. Excluding 2020–21 gives 19/67. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "C",
+    "why_rejected": "No MAE gain in either half. Fails pooled placebo. Pooled q 0.8933."
+  },
+  {
+    "topic": "Core PCE y/y · CPI news",
+    "headline": "CPI news got 18/76 right, 11/33 above and 7/43 below. MAE moved from 0.0605 to 0.0678 on 119 eligible dates.",
+    "n": 76,
+    "base_rate": "On the same calls, 21 above, 16 below and 39 on the poll.",
+    "caveat": "Right counts were 1/16 through 2018 and 17/60 later. Excluding 2020–21 gives 14/62. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "D",
+    "why_rejected": "More wrong signs than hits. No MAE gain in either half. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "Advance real GDP q/q SAAR · Atlanta GDPNow",
+    "headline": "Atlanta GDPNow got 17/26 right, 8/13 above and 9/13 below. MAE moved from 0.6591 to 0.5912 on 44 eligible dates.",
+    "n": 26,
+    "base_rate": "On the same calls, 11 above, 14 below and 1 on the poll.",
+    "caveat": "Right counts were 4/7 through 2018 and 13/19 later. Excluding 2020–21 gives 20/25. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "B",
+    "why_rejected": "Fails pooled placebo. Pooled q 0.5044."
+  },
+  {
+    "topic": "Advance real GDP q/q SAAR · NY Fed",
+    "headline": "NY Fed got 0/5 right, 0/2 above and 0/3 below. MAE moved from 0.6286 to 0.8247 on 7 eligible dates.",
+    "n": 5,
+    "base_rate": "On the same calls, 3 above, 2 below and 0 on the poll.",
+    "caveat": "Right counts were — through 2018 and 0/5 later. Excluding 2020–21 gives 0/5. No current poll in the checked feeds.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z",
+    "grade": "D",
+    "why_rejected": "More wrong signs than hits. Too few calls for promotion. No MAE gain in 2019–26. Fails pooled placebo. Pooled q 1.0000."
+  },
+  {
+    "topic": "January core CPI y/y",
+    "headline": "January beat 10 of 14 polls. December beat 3 of 14.",
+    "n": 14,
+    "base_rate": "40 beats in the 160 non-January releases with a survey.",
+    "caveat": "February publication. The January release covers December. All 14 January surveys are supplemental.",
+    "grade": "C",
+    "why_rejected": "Outside the preselected rule. The month test cleared the pooled cut but has no independent holdout.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z"
+  },
+  {
+    "topic": "Core PCE m/m disagreements",
+    "headline": "Since 2022 the poll beat Cleveland on 29 of 31 gaps of at least 0.05 pp.",
+    "n": 31,
+    "base_rate": "Through 2021 the poll won 15 of 23.",
+    "caveat": "Absolute forecast error against the first print. The poll still won 26 of 31 using unrounded outcomes.",
+    "grade": "C",
+    "why_rejected": "This favours keeping the survey. It provides no evidence for reversing Cleveland.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z"
+  },
+  {
+    "topic": "CPI to PCE handoff",
+    "headline": "After both inputs, a core CPI m/m beat was followed by eight core PCE beats and 18 misses in 55 cases.",
+    "n": 55,
+    "base_rate": "Core PCE beat 28 of 201 own polls with both CPI and PPI out.",
+    "caveat": "29 landed on the survey after a CPI beat.",
+    "grade": "C",
+    "why_rejected": "The frozen CPI and PPI combination did not lower error in either half.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z"
+  },
+  {
+    "topic": "Core CPI m/m rounding",
+    "headline": "Of 40 small boundary surprises, TY moved with the print in 20 at +30. Eight of those faded by the close.",
+    "n": 40,
+    "base_rate": "40 of 127 misses or beats fell just beyond the half-tenth boundary.",
+    "caveat": "The gap is relative to a displayed tenth. Futures measure yield direction, with other releases at the same time.",
+    "grade": "C",
+    "why_rejected": "No consistent close reversal and the category uses the realised release.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z"
+  },
+  {
+    "topic": "Atlanta GDPNow and rates",
+    "headline": "Only four of 16 correct GDP calls with TY prices saw the usual growth response at +30.",
+    "n": 16,
+    "base_rate": "Atlanta got 17 of 26 thresholded calls right including one without matched TY.",
+    "caveat": "The deflator pointed the other way on 11 of 16. This is descriptive attribution.",
+    "grade": "C",
+    "why_rejected": "The GDP news and price news were simultaneous. The growth sign alone did not identify the rates response.",
+    "assets": [
+      "US 2y",
+      "US 10y",
+      "DXY",
+      "USDJPY",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-26T15:52:51Z"
+  }
+]

@@ -1,0 +1,241 @@
+asset,reference,zone,slice,shift_min,n,metric,value
+TU,ZN,EST,control,0,12995,correlation,0.642252530121
+TU,ZN,EST,event_hour,0,3859,correlation,0.836476255827
+TU,ZN,EDT,control,0,23621,correlation,0.647673960206
+TU,ZN,EDT,event_hour,0,6895,correlation,0.85161409139
+TU,ZN,EST,control,-5,12965,correlation,0.00289460547909
+TU,ZN,EST,event_hour,-5,3865,correlation,-0.00842121237568
+TU,ZN,EDT,control,-5,23611,correlation,-0.0510690887705
+TU,ZN,EDT,event_hour,-5,6892,correlation,-0.0123425534936
+TU,ZN,EST,control,5,13009,correlation,-0.0193162085605
+TU,ZN,EST,event_hour,5,3851,correlation,-0.0126382847006
+TU,ZN,EDT,control,5,23629,correlation,-0.0364565571382
+TU,ZN,EDT,event_hour,5,6893,correlation,-0.043273682815
+TU,ZN,EST,control,-60,12612,correlation,0.00666310087326
+TU,ZN,EST,event_hour,-60,3878,correlation,0.0436675046279
+TU,ZN,EDT,control,-60,23407,correlation,-0.00421046544917
+TU,ZN,EDT,event_hour,-60,6944,correlation,-0.0156898818041
+TU,ZN,EST,control,60,13225,correlation,0.0165839274155
+TU,ZN,EST,event_hour,60,3703,correlation,0.00122816077051
+TU,ZN,EDT,control,60,23957,correlation,-0.0103265703304
+TU,ZN,EDT,event_hour,60,6673,correlation,-0.00141455768997
+TU,ZT hourly,EST,control,0,486,level match,0.991769547325
+TU,ZT hourly,EST,event_hour,0,36,level match,1
+TU,ZT hourly,EDT,control,0,575,level match,0.989565217391
+TU,ZT hourly,EDT,event_hour,0,2,level match,
+TU,ZT hourly,EST,control,-5,486,level match,0.281893004115
+TU,ZT hourly,EST,event_hour,-5,36,level match,0.138888888889
+TU,ZT hourly,EDT,control,-5,572,level match,0.244755244755
+TU,ZT hourly,EDT,event_hour,-5,2,level match,
+TU,ZT hourly,EST,control,5,486,level match,0.327160493827
+TU,ZT hourly,EST,event_hour,5,36,level match,0.194444444444
+TU,ZT hourly,EDT,control,5,575,level match,0.326956521739
+TU,ZT hourly,EDT,event_hour,5,2,level match,
+TU,ZT hourly,EST,control,-60,485,level match,0.117525773196
+TU,ZT hourly,EST,event_hour,-60,163,level match,0.079754601227
+TU,ZT hourly,EDT,control,-60,572,level match,0.11013986014
+TU,ZT hourly,EDT,event_hour,-60,191,level match,0.0523560209424
+TU,ZT hourly,EST,control,60,490,level match,0.110204081633
+TU,ZT hourly,EST,event_hour,60,36,level match,0.0555555555556
+TU,ZT hourly,EDT,control,60,575,level match,0.0852173913043
+TU,ZT hourly,EDT,event_hour,60,2,level match,
+TY,ZN,EST,control,0,12995,correlation,0.929173939834
+TY,ZN,EST,event_hour,0,3859,correlation,0.927856522255
+TY,ZN,EDT,control,0,23621,correlation,0.943864338474
+TY,ZN,EDT,event_hour,0,6895,correlation,0.957230146388
+TY,ZN,EST,control,-5,12965,correlation,-0.0093516992352
+TY,ZN,EST,event_hour,-5,3865,correlation,-0.0290737612656
+TY,ZN,EDT,control,-5,23611,correlation,-0.0566335756477
+TY,ZN,EDT,event_hour,-5,6892,correlation,-0.0324353327776
+TY,ZN,EST,control,5,13009,correlation,-0.0179059827056
+TY,ZN,EST,event_hour,5,3851,correlation,-0.0104244027213
+TY,ZN,EDT,control,5,23629,correlation,-0.0508711595243
+TY,ZN,EDT,event_hour,5,6893,correlation,-0.0410185884899
+TY,ZN,EST,control,-60,12612,correlation,0.00505787639105
+TY,ZN,EST,event_hour,-60,3878,correlation,0.0358747825642
+TY,ZN,EDT,control,-60,23407,correlation,-0.00657376964722
+TY,ZN,EDT,event_hour,-60,6944,correlation,-0.0281597477193
+TY,ZN,EST,control,60,13225,correlation,0.0242594766696
+TY,ZN,EST,event_hour,60,3703,correlation,0.0115246054106
+TY,ZN,EDT,control,60,23957,correlation,-0.00947174801951
+TY,ZN,EDT,event_hour,60,6673,correlation,-0.00152008073831
+TY,ZN hourly,EST,control,0,486,level match,0.993827160494
+TY,ZN hourly,EST,event_hour,0,36,level match,1
+TY,ZN hourly,EDT,control,0,575,level match,0.994782608696
+TY,ZN hourly,EDT,event_hour,0,2,level match,
+TY,ZN hourly,EST,control,-5,486,level match,0.259259259259
+TY,ZN hourly,EST,event_hour,-5,36,level match,0.277777777778
+TY,ZN hourly,EDT,control,-5,572,level match,0.223776223776
+TY,ZN hourly,EDT,event_hour,-5,2,level match,
+TY,ZN hourly,EST,control,5,486,level match,0.308641975309
+TY,ZN hourly,EST,event_hour,5,35,level match,0.314285714286
+TY,ZN hourly,EDT,control,5,575,level match,0.330434782609
+TY,ZN hourly,EDT,event_hour,5,2,level match,
+TY,ZN hourly,EST,control,-60,485,level match,0.107216494845
+TY,ZN hourly,EST,event_hour,-60,162,level match,0.0864197530864
+TY,ZN hourly,EDT,control,-60,572,level match,0.11013986014
+TY,ZN hourly,EDT,event_hour,-60,193,level match,0.0466321243523
+TY,ZN hourly,EST,control,60,490,level match,0.102040816327
+TY,ZN hourly,EST,event_hour,60,36,level match,0.138888888889
+TY,ZN hourly,EDT,control,60,575,level match,0.0939130434783
+TY,ZN hourly,EDT,event_hour,60,2,level match,
+DX,negative 6E,EST,control,0,2812,correlation,0.816789529814
+DX,negative 6E,EST,event_hour,0,884,correlation,0.788874049433
+DX,negative 6E,EDT,control,0,4837,correlation,0.653533909415
+DX,negative 6E,EDT,event_hour,0,1521,correlation,0.794900647827
+DX,negative 6E,EST,control,-5,2808,correlation,-0.0122124409846
+DX,negative 6E,EST,event_hour,-5,880,correlation,0.0235370488779
+DX,negative 6E,EDT,control,-5,4818,correlation,0.0461432266328
+DX,negative 6E,EDT,event_hour,-5,1559,correlation,0.0207869172195
+DX,negative 6E,EST,control,5,2834,correlation,-0.0234796658564
+DX,negative 6E,EST,event_hour,5,869,correlation,-0.122238659003
+DX,negative 6E,EDT,control,5,4867,correlation,0.00407556237312
+DX,negative 6E,EDT,event_hour,5,1493,correlation,-0.0174378860485
+DX,negative 6E,EST,control,-60,2681,correlation,0.0228610787843
+DX,negative 6E,EST,event_hour,-60,907,correlation,0.0444707148837
+DX,negative 6E,EDT,control,-60,4543,correlation,0.00596424448204
+DX,negative 6E,EDT,event_hour,-60,1622,correlation,0.0160652613835
+DX,negative 6E,EST,control,60,3101,correlation,0.0366515465078
+DX,negative 6E,EST,event_hour,60,773,correlation,0.0383813692652
+DX,negative 6E,EDT,control,60,5251,correlation,-0.0145674302127
+DX,negative 6E,EDT,event_hour,60,1274,correlation,-0.0114272974628
+DX,Dollar CFD,EST,control,0,18595,correlation,0.950985859066
+DX,Dollar CFD,EST,event_hour,0,5273,correlation,0.848766724036
+DX,Dollar CFD,EDT,control,0,34164,correlation,0.956457383075
+DX,Dollar CFD,EDT,event_hour,0,9653,correlation,0.947368025285
+DX,Dollar CFD,EST,control,-5,18569,correlation,0.0153258768751
+DX,Dollar CFD,EST,event_hour,-5,5272,correlation,-0.0254246663283
+DX,Dollar CFD,EDT,control,-5,34149,correlation,-0.0206092170882
+DX,Dollar CFD,EDT,event_hour,-5,9652,correlation,-0.0160381888489
+DX,Dollar CFD,EST,control,5,18597,correlation,0.026182795807
+DX,Dollar CFD,EST,event_hour,5,5275,correlation,-0.0448207706322
+DX,Dollar CFD,EDT,control,5,34169,correlation,-0.00641035467376
+DX,Dollar CFD,EDT,event_hour,5,9653,correlation,-0.0184582972799
+DX,Dollar CFD,EST,control,-60,18263,correlation,0.00816744588773
+DX,Dollar CFD,EST,event_hour,-60,5273,correlation,0.00329960627828
+DX,Dollar CFD,EDT,control,-60,33944,correlation,0.015633453419
+DX,Dollar CFD,EDT,event_hour,-60,9633,correlation,-0.000158780931329
+DX,Dollar CFD,EST,control,60,18658,correlation,0.00635365544065
+DX,Dollar CFD,EST,event_hour,60,5269,correlation,0.0151635914517
+DX,Dollar CFD,EDT,control,60,34220,correlation,0.0297465842744
+DX,Dollar CFD,EDT,event_hour,60,9650,correlation,-0.0196755257852
+DXY,DX,EST,control,0,2258,correlation,0.986971464828
+DXY,DX,EST,event_hour,0,354,correlation,0.994018017869
+DXY,DX,EDT,control,0,4537,correlation,0.989320413258
+DXY,DX,EDT,event_hour,0,734,correlation,0.994891564375
+DXY,DX,EST,control,-5,2259,correlation,0.651972944824
+DXY,DX,EST,event_hour,-5,439,correlation,0.696137990919
+DXY,DX,EDT,control,-5,4536,correlation,0.62789966807
+DXY,DX,EDT,event_hour,-5,916,correlation,0.697739592786
+DXY,DX,EST,control,5,2259,correlation,0.656106188662
+DXY,DX,EST,event_hour,5,269,correlation,0.588190741656
+DXY,DX,EDT,control,5,4538,correlation,0.64546550337
+DXY,DX,EDT,event_hour,5,550,correlation,0.643345283663
+DXY,DX,EST,control,-60,2246,correlation,-0.0107506122599
+DXY,DX,EST,event_hour,-60,1081,correlation,0.0366500359643
+DXY,DX,EDT,control,-60,4523,correlation,0.0123108336685
+DXY,DX,EDT,event_hour,-60,2197,correlation,0.0047695723512
+DXY,DX,EST,control,60,2263,correlation,-0.0182588352212
+DXY,DX,EST,event_hour,60,0,correlation,
+DXY,DX,EDT,control,60,4551,correlation,0.014956259344
+DXY,DX,EDT,event_hour,60,0,correlation,
+ES,independent 5min,EST,control,0,3241,correlation,0.99917658528
+ES,independent 5min,EST,event_hour,0,1622,correlation,0.997052697459
+ES,independent 5min,EDT,control,0,8182,correlation,0.999284788488
+ES,independent 5min,EDT,event_hour,0,4051,correlation,0.99835691979
+ES,independent 5min,EST,control,-5,3233,correlation,-0.0463562998485
+ES,independent 5min,EST,event_hour,-5,1622,correlation,-0.0308523036874
+ES,independent 5min,EDT,control,-5,8172,correlation,0.0477136837945
+ES,independent 5min,EDT,event_hour,-5,4051,correlation,-0.00751051344909
+ES,independent 5min,EST,control,5,3241,correlation,-0.0337526559216
+ES,independent 5min,EST,event_hour,5,1622,correlation,-0.03106976574
+ES,independent 5min,EDT,control,5,8182,correlation,0.0531842164525
+ES,independent 5min,EDT,event_hour,5,4051,correlation,-0.00294704231979
+ES,independent 5min,EST,control,-60,3145,correlation,0.011699749719
+ES,independent 5min,EST,event_hour,-60,1607,correlation,-0.00909926530629
+ES,independent 5min,EDT,control,-60,8066,correlation,0.00622224520135
+ES,independent 5min,EDT,event_hour,-60,4021,correlation,0.0477613301569
+ES,independent 5min,EST,control,60,3241,correlation,-0.00754798079653
+ES,independent 5min,EST,event_hour,60,1483,correlation,0.0202610495799
+ES,independent 5min,EDT,control,60,8182,correlation,0.00141216460301
+ES,independent 5min,EDT,event_hour,60,3714,correlation,-0.0621233403687
+SP500 early,SP500 CFD 2013,EST,control,0,1042,correlation,0.681201499515
+SP500 early,SP500 CFD 2013,EST,event_hour,0,197,correlation,0.972859575763
+SP500 early,SP500 CFD 2013,EDT,control,0,2022,correlation,0.967848501427
+SP500 early,SP500 CFD 2013,EDT,event_hour,0,742,correlation,0.983634551179
+SP500 early,SP500 CFD 2013,EST,control,-5,1041,correlation,-0.0159819169383
+SP500 early,SP500 CFD 2013,EST,event_hour,-5,197,correlation,-0.0339304877783
+SP500 early,SP500 CFD 2013,EDT,control,-5,2024,correlation,-0.0328425357908
+SP500 early,SP500 CFD 2013,EDT,event_hour,-5,743,correlation,-0.0819932667497
+SP500 early,SP500 CFD 2013,EST,control,5,1042,correlation,-0.0239988918271
+SP500 early,SP500 CFD 2013,EST,event_hour,5,197,correlation,0.0256195498514
+SP500 early,SP500 CFD 2013,EDT,control,5,2019,correlation,-0.0130477232114
+SP500 early,SP500 CFD 2013,EDT,event_hour,5,741,correlation,-0.0870095972633
+SP500 early,SP500 CFD 2013,EST,control,-60,971,correlation,-0.00113831066338
+SP500 early,SP500 CFD 2013,EST,event_hour,-60,220,correlation,-0.132537231321
+SP500 early,SP500 CFD 2013,EDT,control,-60,2007,correlation,-0.00214038282535
+SP500 early,SP500 CFD 2013,EDT,event_hour,-60,789,correlation,-0.00584783784852
+SP500 early,SP500 CFD 2013,EST,control,60,1042,correlation,0.018148753567
+SP500 early,SP500 CFD 2013,EST,event_hour,60,196,correlation,0.151225909007
+SP500 early,SP500 CFD 2013,EDT,control,60,1995,correlation,0.0173552161726
+SP500 early,SP500 CFD 2013,EDT,event_hour,60,734,correlation,0.0688556720748
+SP500,ES,EST,control,0,4366,correlation,0.996802029508
+SP500,ES,EST,event_hour,0,2177,correlation,0.995242190046
+SP500,ES,EDT,control,0,8258,correlation,0.997824375853
+SP500,ES,EDT,event_hour,0,4092,correlation,0.986483913693
+SP500,ES,EST,control,-5,4356,correlation,-0.0451215837353
+SP500,ES,EST,event_hour,-5,2177,correlation,-0.0283805062871
+SP500,ES,EDT,control,-5,8249,correlation,0.0461514603133
+SP500,ES,EDT,event_hour,-5,4092,correlation,-0.0121488826305
+SP500,ES,EST,control,5,4366,correlation,-0.0362046326629
+SP500,ES,EST,event_hour,5,2176,correlation,-0.0263325908219
+SP500,ES,EDT,control,5,8258,correlation,0.0521340077691
+SP500,ES,EDT,event_hour,5,4092,correlation,-0.00181801993754
+SP500,ES,EST,control,-60,4246,correlation,0.0259018691423
+SP500,ES,EST,event_hour,-60,2162,correlation,-0.0343571896612
+SP500,ES,EDT,control,-60,8141,correlation,0.00430137487007
+SP500,ES,EDT,event_hour,-60,4062,correlation,0.0531207664738
+SP500,ES,EST,control,60,4366,correlation,0.0112727278759
+SP500,ES,EST,event_hour,60,1991,correlation,0.0130962946344
+SP500,ES,EDT,control,60,8258,correlation,-0.000655217535498
+SP500,ES,EDT,event_hour,60,3751,correlation,-0.060655053659
+USDJPY,negative 6J,EST,control,0,2246,correlation,0.882256086413
+USDJPY,negative 6J,EST,event_hour,0,1258,correlation,0.654616691665
+USDJPY,negative 6J,EDT,control,0,3753,correlation,0.660693466069
+USDJPY,negative 6J,EDT,event_hour,0,2227,correlation,0.854421010256
+USDJPY,negative 6J,EST,control,-5,2250,correlation,-0.0342123994635
+USDJPY,negative 6J,EST,event_hour,-5,1263,correlation,0.0461853678482
+USDJPY,negative 6J,EDT,control,-5,3723,correlation,-0.0534312288738
+USDJPY,negative 6J,EDT,event_hour,-5,2257,correlation,-0.025154667148
+USDJPY,negative 6J,EST,control,5,2247,correlation,-0.0363251482589
+USDJPY,negative 6J,EST,event_hour,5,1253,correlation,0.0308770099734
+USDJPY,negative 6J,EDT,control,5,3783,correlation,-0.0451852416021
+USDJPY,negative 6J,EDT,event_hour,5,2204,correlation,-0.0408617690343
+USDJPY,negative 6J,EST,control,-60,2178,correlation,0.00321589299795
+USDJPY,negative 6J,EST,event_hour,-60,1305,correlation,-0.0354892206473
+USDJPY,negative 6J,EDT,control,-60,3551,correlation,0.0340311042538
+USDJPY,negative 6J,EDT,event_hour,-60,2418,correlation,0.0283794892894
+USDJPY,negative 6J,EST,control,60,2420,correlation,-0.0236267548842
+USDJPY,negative 6J,EST,event_hour,60,1043,correlation,0.0085097244981
+USDJPY,negative 6J,EDT,control,60,4237,correlation,0.00780983202699
+USDJPY,negative 6J,EDT,event_hour,60,1789,correlation,0.0367204335791
+USDJPY early,negative JY,EST,control,0,5346,correlation,0.973444670393
+USDJPY early,negative JY,EST,event_hour,0,1791,correlation,0.979021009347
+USDJPY early,negative JY,EDT,control,0,10295,correlation,0.97090047394
+USDJPY early,negative JY,EDT,event_hour,0,3433,correlation,0.971959285436
+USDJPY early,negative JY,EST,control,-5,5336,correlation,-0.0480290332576
+USDJPY early,negative JY,EST,event_hour,-5,2046,correlation,-0.0104962782636
+USDJPY early,negative JY,EDT,control,-5,10290,correlation,-0.0569541863772
+USDJPY early,negative JY,EDT,event_hour,-5,3926,correlation,-0.0169391571493
+USDJPY early,negative JY,EST,control,5,5358,correlation,-0.0588075837131
+USDJPY early,negative JY,EST,event_hour,5,1535,correlation,-0.00937982315342
+USDJPY early,negative JY,EDT,control,5,10301,correlation,-0.0677191906033
+USDJPY early,negative JY,EDT,event_hour,5,2945,correlation,-0.0590221420877
+USDJPY early,negative JY,EST,control,-60,5227,correlation,-0.00520510785503
+USDJPY early,negative JY,EST,event_hour,-60,3028,correlation,-0.0572676325214
+USDJPY early,negative JY,EDT,control,-60,10240,correlation,0.0197733035445
+USDJPY early,negative JY,EDT,event_hour,-60,5836,correlation,-0.0349930168257
+USDJPY early,negative JY,EST,control,60,5421,correlation,-0.0168122406271
+USDJPY early,negative JY,EST,event_hour,60,0,correlation,
+USDJPY early,negative JY,EDT,control,60,10344,correlation,0.00901758117595
+USDJPY early,negative JY,EDT,event_hour,60,0,correlation,

@@ -1,0 +1,8 @@
+release,period,time_utc,sgt,actual,consensus,source,evidence,source_url,calendar_snapshot
+headline_m,2026-12,2027-01-13 13:30:00+00:00,2027-01-13 21:30:00+08:00,,,TV blank,"Wednesday, January 13, 2027 | 08:30 AM | Consumer Price Index for December 2026",https://www.bls.gov/schedule/2027/01_sched_list.htm,2026-12-26 ~03:45 UTC
+headline_y,2026-12,2027-01-13 13:30:00+00:00,2027-01-13 21:30:00+08:00,,,TV blank,"Wednesday, January 13, 2027 | 08:30 AM | Consumer Price Index for December 2026",https://www.bls.gov/schedule/2027/01_sched_list.htm,2026-12-26 ~03:45 UTC
+core_m,2026-12,2027-01-13 13:30:00+00:00,2027-01-13 21:30:00+08:00,,,TV blank,"Wednesday, January 13, 2027 | 08:30 AM | Consumer Price Index for December 2026",https://www.bls.gov/schedule/2027/01_sched_list.htm,2026-12-26 ~03:45 UTC
+core_y,2026-12,2027-01-13 13:30:00+00:00,2027-01-13 21:30:00+08:00,,,TV blank,"Wednesday, January 13, 2027 | 08:30 AM | Consumer Price Index for December 2026",https://www.bls.gov/schedule/2027/01_sched_list.htm,2026-12-26 ~03:45 UTC
+pce_m,2026-12,2027-01-28 13:30:00+00:00,2027-01-28 21:30:00+08:00,,,no matching TV row,"January 28 8:30 AM | News | Personal Income and Outlays, December 2026 | ",https://www.bea.gov/news/schedule/next-year,2026-12-26 ~03:45 UTC
+pce_y,2026-12,2027-01-28 13:30:00+00:00,2027-01-28 21:30:00+08:00,,,no matching TV row,"January 28 8:30 AM | News | Personal Income and Outlays, December 2026 | ",https://www.bea.gov/news/schedule/next-year,2026-12-26 ~03:45 UTC
+gdp,2026-12,2027-01-28 13:30:00+00:00,2027-01-28 21:30:00+08:00,,,no matching TV row,"January 28 8:30 AM | News | GDP (Advance Estimate), 4th Quarter and Year 2026 | ",https://www.bea.gov/news/schedule/next-year,2026-12-26 ~03:45 UTC
