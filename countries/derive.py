@@ -314,7 +314,7 @@ def derive(pts, countries, adjustments, money_pts=None, money_rows=None, spread_
             out[(c, 'curve_2s10s')] = [(d.isoformat(), round(v, 2)) for d, v in slope]
             agency = (money_rows or {}).get((c, 'slope_2s10s'), {}).get('agency')
             if agency == 'Reserve Bank of Australia':
-                spread_info[(c, 'curve_2s10s')] = {'curve_basis': 'RBA daily zero-coupon'}
+                spread_info[(c, 'curve_2s10s')] = {'curve_basis': 'RBA daily interpolated bond yields'}
             if agency == 'Asian Development Bank / AsianBondsOnline' and c == 'South Korea':
                 spread_info[(c, 'curve_2s10s')] = {'curve_basis': 'ADB daily close'}
         elif y2 and y10:
