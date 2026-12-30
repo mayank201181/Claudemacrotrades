@@ -50,6 +50,15 @@ def main():
         ("GB", "GBP", "Europe/London", "10-y Bond Auction", "Official Bank Rate", gb, "XLON"),
         ("DE", "EUR", "Europe/Berlin", "German 10-y Bond Auction", "Main Refinancing Rate", de, "XETR"),
     ]
+    # The first sale may be in a window starting before the FF archive.
+    # Reconcile the complete common decision history against the source in T11.
+    history = CACHE / "c12.csv"
+    if not history.exists():
+        base = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
+        with urlopen(base+"ba4d863e9534369c48c5da76053eee7df9c95d18/research/c12/events.csv", timeout=60) as f:
+            history.write_bytes(f.read())
+    assert sha256(history.read_bytes()).hexdigest() == "e4128f284ed649645a152efec37f0ef01a1785fff3c2627828471bebca8752cb"
+    c12 = pd.read_csv(history, usecols=["kind","bank","date","action","delivered_bp"], parse_dates=["date"])
     records, audit = [], []
     for country, ccy, zone, sale, decision, rates, market in specs:
         # Align to D16 domestic-session convention. Do not bridge missing expected dates.
@@ -63,6 +72,11 @@ def main():
         policy = local[local.name.eq(decision)].set_index("date")
         change = policy.actual.str.rstrip("%").astype(float) - policy.prior.str.rstrip("%").astype(float)
         hikes = change[change > 0]
+        bank = "BoE" if country == "GB" else "ECB"
+        known = c12[c12.kind.eq("decision") & c12.bank.eq(bank)].set_index("date")
+        check = known[known.action.eq("hike")].sort_index().delivered_bp / 100
+        assert set(hikes.loc[:known.index.max()].index) == set(check.loc["2007":].index)
+        hikes = pd.concat([check.loc["2006-11":"2006-12"], hikes])
         assert sales.is_unique and hikes.index.is_unique
         records.extend((country, d, "yield", v) for d, v in rates.items())
         records.extend((country, d, "hike", v) for d, v in hikes.items())

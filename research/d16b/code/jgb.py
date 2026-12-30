@@ -91,6 +91,19 @@ def data():
     f.columns=['frequency','area','date','rate']
     b=f[(f.area=='JP: Japan')&(f.frequency=='D: Daily')].set_index('date').rate.dropna().sort_index()
     early=pd.DatetimeIndex(b[b.diff().gt(.001)].loc['1989-11':'2004-12'].index)
+    # The old BIS series alone misses the August 2000 exit from zero rates.
+    # Prefer known announcement dates in the C12 coverage, as in T11.
+    source=scan('t11_sources').set_index('name').loc['research/c12/events.csv']
+    file=C.parent/'c12.csv'
+    if not file.exists():
+        url=source.url.replace('github.com/','raw.githubusercontent.com/').replace('/blob/','/')
+        file.write_bytes(urlopen(url,timeout=45).read())
+    assert sha256(file.read_bytes()).hexdigest()==source.sha256
+    reg=pd.read_csv(file,usecols=['kind','bank','date','action'],parse_dates=['date'])
+    reg=reg[(reg.kind=='decision')&(reg.bank=='BoJ')&(reg.date<'2005-01-01')]
+    decisions=pd.DatetimeIndex(reg[reg.action=='hike'].date)
+    assert list(decisions)==[pd.Timestamp('2000-08-11')]
+    early=early[early<reg.date.min()].union(decisions)
     hikes=pd.DatetimeIndex(scan('t11_boj').decision)
     return y,dates,early,hikes
 
