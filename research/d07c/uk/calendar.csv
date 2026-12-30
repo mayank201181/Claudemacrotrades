@@ -1,0 +1,2 @@
+release_utc,q3_first_date,q3_first_qoq,q2_final_qoq,q3_consensus_qoq,current_account_gbp_bn,borrowing_ex_banks_gbp_bn,investment_qoq,te_updated_utc,mfb_updated_utc,fxstreet_commit,mfb_recheck_utc,mfb_recheck_qoq,te_recheck_utc,te_recheck_commit,last_check_utc
+2026-12-22T07:00:00Z,2026-11-12,0.7,0.5,0.7,-20.1,10.9,0.4,2026-12-21T00:13:42+0000,2026-12-18T15:32:00Z,cfc69eae5fa09bb22c467148b1c1dd5dcf6cb3af,2026-12-21T03:12:32Z,0.7,2026-12-21T06:13:49+0000,12f8e964d984d2fe16b90197b318fae8ba15435d,2026-12-21T07:00:53+00:00
