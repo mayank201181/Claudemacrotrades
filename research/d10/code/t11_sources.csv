@@ -1,0 +1,5 @@
+file,url,sha256,fetched_utc
+kr_investors_krx.csv,https://raw.githubusercontent.com/jejukairos/ai-credit-risk-dashboard/e4c7ea51e9924d82e4b6b5bc3f26b513223d96dd/data/kr_investors_krx.csv,8c4c53a1753ef4f6a947f9162f1adfe85c4b746e5664c13952d4cb0c6c28c733,2026-12-24T00:41:59+00:00
+kr_investors.csv,https://raw.githubusercontent.com/jejukairos/ai-credit-risk-dashboard/e4c7ea51e9924d82e4b6b5bc3f26b513223d96dd/data/kr_investors.csv,e255cef581954329302887041c706e36e3fe704d5a026bd4ba4de86cb157d391,2026-12-24T01:07:52+00:00
+kospi_long.csv,https://raw.githubusercontent.com/jejukairos/ai-credit-risk-dashboard/e4c7ea51e9924d82e4b6b5bc3f26b513223d96dd/data/kospi_long.csv,f30955ab56c3c26cf2d383ea4ee3a04726ce67aba0d8ba519ce834d583f570c9,2026-12-24T00:41:59+00:00
+update.py,https://raw.githubusercontent.com/jejukairos/ai-credit-risk-dashboard/e4c7ea51e9924d82e4b6b5bc3f26b513223d96dd/update.py,3e6a9fbdadbf8fd6ad54e466bd7e2ab6aec6084c584c3ab9de2dae58b92ecf0f,2026-12-24T00:41:59+00:00

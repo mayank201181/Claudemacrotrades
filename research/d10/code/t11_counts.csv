@@ -1,0 +1,34 @@
+asset,sample,prior_week,measure,start,cut,n,hits,hit_pct,median_pct,window
+KOSPI,Streak ends,all,+1,2005-01-03,2026-12-23,37,22,59.4594595,0.098773662,KOSPI higher from start close to +1 KRX closes
+KOSPI,Streak ends,all,+2,2005-01-03,2026-12-23,37,19,51.3513514,0.089870023,KOSPI higher from start close to +2 KRX closes
+KOSPI,Streak ends,all,+5,2005-01-03,2026-12-23,37,17,45.9459459,-0.168244082,"KOSPI higher from start close to +5 KRX closes. Background, not caused by the event"
+KOSPI,Streak ends,all,+20,2005-01-03,2026-12-23,37,19,51.3513514,0.206153727,"KOSPI higher from start close to +20 KRX closes. Background, not caused by the event"
+KOSPI,Streak ends,all,sold_again,2005-01-03,2026-12-23,37,37,100,,"Any KRX net sale in sessions +1 to +5 after start close. Background, not caused by the event"
+KOSPI,Streak ends,up,+5,2005-01-03,2026-12-23,18,4,22.2222222,-1.61187019,"KOSPI higher from start close to +5 KRX closes. Prior sign over five KRX sessions through D−1. Background, not caused by the event"
+KOSPI,Streak ends,down,+5,2005-01-03,2026-12-23,19,13,68.4210526,1.06553341,"KOSPI higher from start close to +5 KRX closes. Prior sign over five KRX sessions through D−1. Background, not caused by the event"
+KOSPI,All buys,all,+1,2005-01-03,2026-12-23,2618,1413,53.9724981,0.0619766175,KOSPI higher from start close to +1 KRX closes
+KOSPI,All buys,all,+2,2005-01-03,2026-12-23,2618,1451,55.4239878,0.154923125,KOSPI higher from start close to +2 KRX closes
+KOSPI,All buys,all,+5,2005-01-03,2026-12-23,2618,1484,56.684492,0.297291008,"KOSPI higher from start close to +5 KRX closes. Background, not caused by the event"
+KOSPI,All buys,all,+20,2005-01-03,2026-12-23,2613,1506,57.6349024,0.882441447,"KOSPI higher from start close to +20 KRX closes. Background, not caused by the event"
+KOSPI,All buys,all,sold_again,2005-01-03,2026-12-23,2618,2155,82.3147441,,"Any KRX net sale in sessions +1 to +5 after start close. Background, not caused by the event"
+KOSPI,All buys,up,+5,2005-01-03,2026-12-23,1740,1000,57.4712644,0.287214289,"KOSPI higher from start close to +5 KRX closes. Prior sign over five KRX sessions through D−1. Background, not caused by the event"
+KOSPI,All buys,down,+5,2005-01-03,2026-12-23,878,484,55.1252847,0.388084768,"KOSPI higher from start close to +5 KRX closes. Prior sign over five KRX sessions through D−1. Background, not caused by the event"
+KOSPI,All dates,all,+1,2005-01-03,2026-12-23,5421,2925,53.9568345,0.073249386,KOSPI higher from start close to +1 KRX closes
+KOSPI,All dates,all,+2,2005-01-03,2026-12-23,5420,2965,54.704797,0.154923125,KOSPI higher from start close to +2 KRX closes
+KOSPI,All dates,all,+5,2005-01-03,2026-12-23,5417,3066,56.5995939,0.359076543,"KOSPI higher from start close to +5 KRX closes. Background, not caused by the event"
+KOSPI,All dates,all,+20,2005-01-03,2026-12-23,5402,3091,57.2195483,0.852126107,"KOSPI higher from start close to +20 KRX closes. Background, not caused by the event"
+KOSPI,All dates,all,sold_again,2005-01-03,2026-12-23,5417,4808,88.7576149,,"Any KRX net sale in sessions +1 to +5 after start close. Background, not caused by the event"
+KOSPI,All dates,up,+5,2005-01-03,2026-12-23,3066,1744,56.8819309,0.307868215,"KOSPI higher from start close to +5 KRX closes. Prior sign over five KRX sessions through D−1. Background, not caused by the event"
+KOSPI,All dates,down,+5,2005-01-03,2026-12-23,2351,1322,56.2313909,0.445768022,"KOSPI higher from start close to +5 KRX closes. Prior sign over five KRX sessions through D−1. Background, not caused by the event"
+USDKRW,Streak ends,all,+1,2010-01-04,2026-12-23,21,12,57.1428571,0.028534741,USDKRW higher from start close to +1 KRX closes
+USDKRW,Streak ends,all,+2,2010-01-04,2026-12-23,21,9,42.8571429,-0.074484813,USDKRW higher from start close to +2 KRX closes
+USDKRW,Streak ends,all,+5,2010-01-04,2026-12-23,21,9,42.8571429,-0.510740574,"USDKRW higher from start close to +5 KRX closes. Background, not caused by the event"
+USDKRW,Streak ends,all,+20,2010-01-04,2026-12-23,21,8,38.0952381,-1.21658529,"USDKRW higher from start close to +20 KRX closes. Background, not caused by the event"
+USDKRW,All buys,all,+1,2010-01-04,2026-12-23,2086,1045,50.0958773,0.0071084575,USDKRW higher from start close to +1 KRX closes
+USDKRW,All buys,all,+2,2010-01-04,2026-12-23,2086,1046,50.1438159,0.008667332,USDKRW higher from start close to +2 KRX closes
+USDKRW,All buys,all,+5,2010-01-04,2026-12-23,2086,1039,49.8082454,0,"USDKRW higher from start close to +5 KRX closes. Background, not caused by the event"
+USDKRW,All buys,all,+20,2010-01-04,2026-12-23,2081,1050,50.4565113,0.025282319,"USDKRW higher from start close to +20 KRX closes. Background, not caused by the event"
+USDKRW,All dates,all,+1,2010-01-04,2026-12-23,4178,2083,49.8563906,0,USDKRW higher from start close to +1 KRX closes
+USDKRW,All dates,all,+2,2010-01-04,2026-12-23,4177,2092,50.0837922,0.007306737,USDKRW higher from start close to +2 KRX closes
+USDKRW,All dates,all,+5,2010-01-04,2026-12-23,4174,2084,49.9281265,0,"USDKRW higher from start close to +5 KRX closes. Background, not caused by the event"
+USDKRW,All dates,all,+20,2010-01-04,2026-12-23,4159,2121,50.997836,0.059161596,"USDKRW higher from start close to +20 KRX closes. Background, not caused by the event"

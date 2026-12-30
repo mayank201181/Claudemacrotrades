@@ -1,0 +1,16 @@
+file,url,sha256
+jgb.csv,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,85710e5037db557a8e1a81455f477c0e07738e3b041c7dda6d7c8248eda15908
+day23.csv,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv?date=20261223,064b8973c78aa572218bca04441e941455f31f21792d0eb2b96bdb3f916cce1a
+old99.pdf,https://www.mof.go.jp/pri/publication/policy_history/series/h1-12/2_3_12.pdf,cc3bf4f39f8373da1e02411a65148a1ff6ebfc48f5a47a120ff5ee3f725f2fb1
+wires.zip,https://github.com/signalharbor27/historical-bbg-data/releases/download/v7/historical-bbg-data-v7.zip,287c5d83ae6276e9d5c22305d9e577acab5c141a98597b868c8e7ebf5cc7e5fb
+i2021.pdf,https://www.mof.go.jp/english/policy/jgbs/publication/debt_management_report/2021/esaimu2021-1-2.pdf,6e4e455e3fbb1ac552ba5f7d1546fee054cc1006c0c6f20510a3b5057707f971
+i2022.pdf,https://www.mof.go.jp/english/policy/jgbs/publication/debt_management_report/2022/esaimu2022-1-2.pdf,81c87afeb77e559012348e4f4b6ae7f7247ab564ff97b79f48fa14424747a03d
+i2023.pdf,https://www.mof.go.jp/english/policy/jgbs/publication/debt_management_report/2023/esaimu2023-1-2.pdf,c5d2d46964babe7c8aaf8578f0f798432650310569a620077c9e44ac71ec14cb
+new2023b.html,https://www.mof.go.jp/public_relations/whats_new/2023budget.html,5e9bdee3220cc2d5c8e32353b8265d0ba58393799ea14a684caa18b3b9876c0b
+new2023.html,https://www.mof.go.jp/public_relations/whats_new/2023jgbs.html,eec5f35a73701af873647465f2dd766485e0c8f775714d5551a586990f348a08
+new2024b.html,https://www.mof.go.jp/public_relations/whats_new/2024budget.html,d823f0c5f414cd00f3671e876cde1c8288fd1267168d7a92ab1e80fa42ae6a23
+new2024.html,https://www.mof.go.jp/public_relations/whats_new/2024jgbs.html,c961e8ae43b484d33de0207f206b0369b5dcb68f0eec5f9f1fbe377f9c7fdeb7
+new2025b.html,https://www.mof.go.jp/public_relations/whats_new/2025budget.html,04dfb15c7a9d700ce2452f68a3c3df0bf29588d16174cde9b3d9f7a9df67f2cd
+new2025.html,https://www.mof.go.jp/public_relations/whats_new/2025jgbs.html,0d50bf25864b2f7a39fc1747035cc7a8029c44cb393ac672df1b0d1b1a6e2bc3
+plan.html,https://www.mof.go.jp/english/policy/jgbs/debt_management/plan/index.htm,b0570b08269c89658048429cf1ceccb11b012ea0e2445e750b4b84c19d9dc6f7
+1615.T.json,https://query1.finance.yahoo.com/v8/finance/chart/1615.T?period1=883612800&period2=1798070400&interval=1d,2fdda3d537d6758920987b53619e3e3d4c633ee7f0fbd72dfb0444e90f2e89ab

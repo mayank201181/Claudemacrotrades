@@ -1,0 +1,185 @@
+[
+  {
+    "topic": "Taiwan sell-offs followed by a US semiconductor rebound",
+    "headline": "After a ≥3% TAIEX fall and a SOX rise, TAIEX gained in 29/54 cases from the first Taipei close after the US close to the second subsequent Taipei close, median +0.23%.",
+    "n": 54,
+    "base_rate": "3,775/6,927 (median +0.17%) across all Taiwan dates, 64/113 (median +0.62%) after a ≥3% drop and lower SOX, 1999–23 Dec 2026.",
+    "caveat": "After an up week through the pre-drop close, gains were 4/14 (median −0.61%) vs 2,109/3,865 (median +0.15%) for all prior-up starts. Ten of 14 predate 2010. The 23 Dec setup still awaits its entry close.",
+    "assets": [
+      "TAIEX",
+      "KOSPI",
+      "Nikkei",
+      "USDTWD",
+      "USDKRW"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "The higher SOX appeared supportive, but Taiwan’s +2 median was +0.23% vs +0.62% after a lower SOX and +0.17% on all dates."
+  },
+  {
+    "topic": "US core capital-goods orders and new home sales",
+    "headline": "US 10y fell on 10/15 large home-sales misses from the prior close to D0. The cumulative median was −1bp at D0 and −3bp at the next close.",
+    "n": 15,
+    "base_rate": "104/223 declines on all comparable home-sales releases, median 0bp at both closes (28 Jan 2008–25 Nov 2026).",
+    "caveat": "Only two earlier core-orders misses of this size. No earlier date had both misses this large. Other data shared the morning.",
+    "assets": [
+      "US2Y",
+      "US10Y",
+      "DXY",
+      "SPX"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "A housing miss often coincided with a rally, but on growth-miss mornings with inflation at or above consensus, the 10y fell only 5/15 times vs 24/61 on all such co-release dates. Both D0 medians were 0bp."
+  },
+  {
+    "topic": "US 5y real yield · first 10-year highs",
+    "headline": "The US 5y real yield rose in 3/3 cases from a first 10-year high in 60 closes to +5 Treasury closes, median +14 bp. The +20 median was −9 bp.",
+    "n": 3,
+    "base_rate": "All comparable dates, 28 Mar 2013–23 Dec 2026, from the same close to +5 and +20 Treasury closes. At +5, 1,660/3,431 rose and the median was 0 bp. At +20 the median was +1 bp (n=3,416).",
+    "caveat": "All three occurred since 2022. The 23 Dec 5y real yield was 2.69%, 8 bp below the 3 Dec high. That high rules out another qualifying close through 15 Jan 2027.",
+    "assets": [
+      "USREAL5",
+      "USREAL10",
+      "USBE5",
+      "USBE10",
+      "Gold",
+      "SPX",
+      "DXY"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "The 23 Dec close looked near a new high but remained 8 bp below 3 Dec. That high was only 14 Treasury closes earlier, inside the 59-close exclusion."
+  },
+  {
+    "topic": "Brent after Middle East de-escalation reports",
+    "headline": "Brent fell 3.46% on 23 Dec, short of 3.5%. After ≥3.5% falls with a prior five-session rally and a Middle East easing report, the median move from D0 to +1 was −0.63%, and to +2 −0.11%.",
+    "n": 24,
+    "base_rate": "All 446 Brent falls ≥3.5% over 1 Jan 1990–23 Dec 2026 had median returns of +0.29% at +1 and +0.35% at +2 from D0.",
+    "caveat": "News coverage is uneven, especially before 2009. The reports overlap other market news. The 2026 cases cluster, and some contract changes use proxies.",
+    "assets": [
+      "Brent"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "In 2026, 5/13 regained the prior close by +5 vs 8/26 across all falls. That gap largely disappeared over 1990–23 Dec 2026, with 7/24 vs 128/446. Background, not caused by the event."
+  },
+  {
+    "topic": "India banking liquidity and T-bill auctions",
+    "headline": "An RBI operation or notice followed 15/19 weekly deficits above ₹2 lakh crore within two calendar days of publication vs 356/886 all weeks.",
+    "n": 19,
+    "base_rate": "356/886 weekly reports, 2010–23 Dec 2026, same two-day window",
+    "caveat": "Includes scheduled repos. Facilities changed and consecutive weeks overlap.",
+    "assets": [
+      "USDINR",
+      "India 91-day bill (FBIL 3m proxy)",
+      "India 10y"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "Rejecting more than half the competitive value looked unusual, but that included 870 of 884 auction dates."
+  },
+  {
+    "topic": "FX touch rates over the turn",
+    "headline": "USDCNH touched −0.5% in 11/15 turns and +0.5% in 2/15, measured from the 23 Dec close through the 8 Jan close, 2011–25 starts, weekends rolled to Friday, 8–11 sessions.",
+    "n": 15,
+    "base_rate": "40.5% down and 39.0% up across 3,779 other starts with the same year and session count.",
+    "caveat": "The five closest RV20 turns had 3/5 lower and 0/5 upper touches. Entry RV spanned 1.06–2.77% vs 1.51% on 23 Dec 2026. Controls overlap.",
+    "assets": [
+      "EURUSD",
+      "USDJPY",
+      "USDCHF",
+      "EURCHF",
+      "AUDUSD",
+      "USDCNH",
+      "USDKRW",
+      "USDINR",
+      "USDIDR",
+      "USDMYR",
+      "USDTHB",
+      "USDMXN"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "AUDUSD touched +1% in 17/21 turns vs 61.0% of 5,425 other starts. The five closest RV20 turns had 3/5 touches."
+  },
+  {
+    "topic": "BoJ Summary of Opinions",
+    "headline": "Following six rate hikes, the median absolute USDJPY move from just before 08:50 Tokyo to +60 minutes was 0.145%, to the same date’s 17:00 NY close 0.301% and to the next NY close 0.201%.",
+    "n": 6,
+    "base_rate": "All Tokyo starts from 4 Jan 2016 to 23 Dec 2026 at those horizons gave 0.064%, 0.290% and 0.416% (n=2,662, 2,662, 2,661).",
+    "caveat": "All six observations came in 2024–26. Three shared the release minute with other Japanese data. First-hour JGB prices unavailable.",
+    "assets": [
+      "USDJPY",
+      "JGB 2y",
+      "JGB 10y"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "The first-hour excess over all starts nearly disappeared by the NY close. At the next NY close the median absolute move was 0.201% after hikes (6) vs 0.416% across 2,661 starts."
+  },
+  {
+    "topic": "Japan · 10y JGB yield jumps and December budgets",
+    "headline": "JGB 10y rose ≥15 bp in five sessions on 21 Dec 2026, first in 20. When the prior 21-session move through the preceding close was negative, the yield fell in 7/8 cases from signal close to +5 Tokyo closes, median −4.6 bp.",
+    "n": 8,
+    "base_rate": "All prior-down starts over the same +5 window, 1999–23 Dec 2026, 1,882/3,578 fell, median −0.3 bp. All starts 3,501/6,849, −0.2 bp.",
+    "caveat": "6/8 cases predate 2005. This window is already two sessions old, +3.0 bp from 21 Dec through 23 Dec. Background, not caused by the event.",
+    "assets": [
+      "JGB 10y",
+      "JGB 20y minus 10y",
+      "USDJPY",
+      "Nikkei 225",
+      "TOPIX Banks ETF"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": ""
+  },
+  {
+    "topic": "Singapore core CPI and SGD",
+    "headline": "On 23 Dec, core CPI was 1.9% vs a 1.7% FastBull estimate. The SGD basket rose 0.9 bp in the hour from 13:00 SGT and 8.7 bp by 17:00 NY.",
+    "n": 1,
+    "base_rate": "Median −0.2 bp in the first hour and −1.6 bp by 17:00 NY over all 53 releases since August 2022.",
+    "caveat": "No named poll for 23 Dec. Six currencies cover half the BIS weight. The January slope changed once in three decisions, with no verified preceding poll beat.",
+    "assets": [
+      "USDSGD",
+      "SGD basket"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "The basket was higher at the second subsequent NY close after all three prior beats against press estimates, vs 32/52 releases. Neither named poll showed a beat. No January decision had a verified final-print beat in this sample."
+  },
+  {
+    "topic": "Mexico · first-half CPI beats after a Banxico hold",
+    "headline": "USDMXN fell in 10/22 cases from just before a first-half CPI beat on hold to +60 minutes, in 14/22 by 17:00 NY that day and 15/22 by the second subsequent NY close.",
+    "n": 22,
+    "base_rate": "59/129, 66/129 and 68/129 on all scored releases, 24 Sep 2015–24 Jun 2026. Release at 08:00 Mexico City through June 2019 and 06:00 thereafter.",
+    "caveat": "Funds were net long MXN in 19/22 cases. Historical surprises use period changes. The 23 Dec Reuters poll is YoY and lacks a comparable surprise history. Banxico hiked after CPI on 24 Jun 2021.",
+    "assets": [
+      "USDMXN",
+      "TIIE 28d"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "The stronger peso by the second subsequent NY close was absent in the first hour. USDMXN fell in 10/22 first hours vs 59/129 overall."
+  },
+  {
+    "topic": "KOSPI · first foreign net buy after ≥10 consecutive net sales",
+    "headline": "After ≥10 consecutive net sales, foreigners sold again in at least one of the five KRX sessions after the first net-buy close in all 37 prior cases.",
+    "n": 37,
+    "base_rate": "2,155/2,618 all net-buy days and 4,808/5,417 all sessions, 3 Jan 2005–23 Dec 2026.",
+    "caveat": "A single negative day counts. KRX only. 16/37 predate 2010. The 23 Dec 2026 buy has no forward outcome. Five sessions are background, not caused by the event.",
+    "assets": [
+      "KOSPI",
+      "USDKRW"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "The first purchase looked like a turn in flows. None of 37 cases stayed free of selling over the next five KRX sessions vs 463/2,618 buys and 609/5,417 dates overall."
+  },
+  {
+    "topic": "Korea December CPI nowcast",
+    "headline": "From the last common Seoul FX and Brent close by 23 Dec to reported December YoY CPI, 2015–25, mean absolute error was 0.155 pp vs 0.109 pp for consensus.",
+    "n": 11,
+    "base_rate": "Across all 141 reference months Mar 2015–Nov 2026, 0.204 pp vs 0.178 pp at the same horizon.",
+    "caveat": "All 11 December surveys are retrospective. Revised CPI inputs and fixed 2022 weights. No dated December 2026 poll verified by 23 Dec.",
+    "assets": [
+      "Korea headline CPI YoY",
+      "Petroleum",
+      "Food",
+      "Utilities",
+      "Public services"
+    ],
+    "as_of": "2026-12-23",
+    "why_rejected": "Falling pump prices and rising produce prices pointed in opposite directions. The component rule missed December by 0.155 pp on average in absolute terms, compared with 0.109 pp for consensus. Stopped without a December 2026 estimate."
+  }
+]

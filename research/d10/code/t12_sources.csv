@@ -1,0 +1,9 @@
+file,url,sha256,retrieved_utc
+kr_cpi.csv,https://raw.githubusercontent.com/AsiaDecoded/Asia-vitals/60389a4548176349e8964300da1a9eab3feba6e4/data/kr/cpi/kr_cpi.csv,b0cc7440ed414188eea1f62300192b537363a47ba62d47e6eb17a17df4520c14,2026-12-24T01:04:10+00:00
+kr_cpi_series_weights.csv,https://raw.githubusercontent.com/AsiaDecoded/Asia-vitals/60389a4548176349e8964300da1a9eab3feba6e4/data/kr/cpi/kr_cpi_series_weights.csv,7d82917d32bcbf8b63931c2d2c9521bf3619a9d10de99425f71587961107e81a,2026-12-24T01:04:10+00:00
+release.json,https://raw.githubusercontent.com/AsiaDecoded/Asia-vitals/60389a4548176349e8964300da1a9eab3feba6e4/data/kr/cpi/release.json,f9a45ae76743dfc735df6340084c8cef37123c08f8a73ce5073a43684d7c1253,2026-12-24T01:00:46+00:00
+baebong3_data_prices.csv,https://raw.githubusercontent.com/baebong3/fruitbasket/d8f55542ba6ca23936abbed3ebce729382445dab/data/prices.csv,326afa00f142492de3b91684037f8132d46e6c42deb062b42a93f8c653a77f4a,2026-12-24T01:01:15+00:00
+sean1027lee-hub_public_data_korea.json,https://raw.githubusercontent.com/sean1027lee-hub/DE_Gas_Find/5783ad304b0fd302b7c6fdba6801afb596943bde/public/data/korea.json,ad994c2c8c68f65ef80528f2177b917ce59817e72dba7fcc5499f8c3eccff541,2026-12-24T01:01:15+00:00
+te_2026-12-23.json,https://raw.githubusercontent.com/hayhahen-ui/Trade.2026/eee3c9067f29d5424b567ba5313d32f2fb4a5854/data/economic_calendar_data.json,08df06c834f32b9b363977cbfd7e73ba87f17dd4058409a86ff63027737c702f,2026-12-24T01:04:11+00:00
+tv2026-12-23-22.json,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/1bc58f70137e62a86799001ba83fb2a1632ab2f3/data.json,75c77f00e16d0ffc0c64d07128d0823354bdb865054cab694753fecd720e8129,2026-12-24T01:04:12+00:00
+research/c03/events.csv,git:9d8052a742960f610468e3fbab950ae261984177:research/c03/events.csv,ab7f365eaf3c551650914ae726ff15ad7c2db65b84331ce91845bbb19c18ee1b,2026-12-24T01:04:12+00:00
