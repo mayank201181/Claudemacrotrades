@@ -36,11 +36,15 @@ def main():
         end = primary.at[day,"intraday_next_date"] if regular else day
         period = ids.loc[day:end]
         labels = period.unique()
-        assert day in period.index and end in period.index
-        known = len(labels)==1
+        assert day in period.index
+        # Both contract archives omit 10 July 2017. Leave the delivery and
+        # contribution unknown even though the original TU price is observed.
+        observed = end in period.index
+        assert observed == (end != pd.Timestamp("2017-07-10"))
+        known = observed and len(labels)==1
         row = dict(date=day,sample="primary" if regular else "earlier",through=end,
-                   first_id=period.iat[0],last_id=period.iat[-1],unique_ids=len(labels),
-                   independent_roll_128=0 if known else None)
+                   first_id=period.iat[0],last_id=period.iat[-1] if observed else None,
+                   unique_ids=len(labels),independent_roll_128=0 if known else None)
         if regular:
             assert period.iat[0]==primary.at[day,"TU_ID"]
             entry = prices.loc[day+pd.Timedelta("8h30min")]
@@ -49,7 +53,7 @@ def main():
             assert np.isclose(move,primary.at[day,"next"],rtol=0,atol=.0005)
             row.update(strip_next_128=move,strip_roll_128_assumed=0 if known else None)
         rows.append(row)
-    pd.DataFrame(rows).to_csv(ROOT/"jobs_rolls.csv",index=False,date_format="%Y-%m-%d")
+    pd.DataFrame(rows).to_csv(ROOT/"jobs_rolls.csv",index=False,date_format="%Y-%m-%d",float_format="%.10g")
 
 
 if __name__=="__main__":
