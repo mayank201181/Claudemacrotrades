@@ -70,6 +70,24 @@ def optional_attention(stage, samples, previous):
         print(f"::warning::Vol attention omitted ({type(exc).__name__})", flush=True)
 
 
+def optional_maps(stage, private, metadata, fx, known_on, mix):
+    """Build after the core audit. A failed map never carries or blocks Vol."""
+    path = stage / 'maps.json'
+    try:
+        from .maps import build
+        from .maps_audit import report
+        index = load_json(stage / 'vol.json')
+        doc = build(private, metadata, fx, index['as_of'], known_on, index['build_id'], mix=mix)
+        # Audit outside the publication tree, then install atomically.
+        candidate = stage.parent / 'candidate-maps.json'
+        engine.dump(candidate, doc)
+        report(candidate, index)
+        candidate.replace(path)
+    except Exception as exc:
+        path.unlink(missing_ok=True)
+        print(f"::warning::Vol maps omitted ({type(exc).__name__})", flush=True)
+
+
 def rebuild_hybrid_if_needed(directory, as_of, budget):
     from hybrid.collect import collect
     from .sources import ny_generation_ready
@@ -148,6 +166,8 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         checked=audit(stage)
         if audit_path: engine.dump(audit_path,checked)
         stamp('audited_s')
+        optional_maps(stage, private, metadata, fx, known_on, mix)
+        stamp('maps_ready_s')
         # Both renames are on one filesystem. Restore the old output if install fails.
         old=Path(temp)/'old'
         if out.exists(): out.rename(old)

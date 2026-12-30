@@ -538,6 +538,10 @@ def audit(out,sample=False):
     require(public['build_id']==generation and {k:v for k,v in public.items() if k!='build_id'}==index['brief'],'inconsistent brief')
     names={p.relative_to(root).as_posix() for p in root.rglob('*.json')}
     expected=expected_paths(syms)
+    if 'maps.json' in names:
+        from .maps_audit import report as maps_report
+        maps_report(root/'maps.json', index)
+        expected.add('maps.json')
     if 'attention.json' in names:
         attention_report(root/'attention.json',index)
         expected.add('attention.json')
@@ -548,7 +552,7 @@ def audit(out,sample=False):
     require(names<=expected and (sample or names==expected),'missing or unexpected public files')
     nrows=0; month_rows=0;largest=0
     totals=Counter();audited_assets=set()
-    for rel in sorted(names-{'vol.json','brief.json','freshness.json','attention.json'}):
+    for rel in sorted(names-{'vol.json','brief.json','freshness.json','attention.json','maps.json'}):
         file=root/rel;largest=max(largest,file.stat().st_size)
         doc=read_json(file,ANCHOR_LIMIT)
         if rel=='site/vercel.json':
