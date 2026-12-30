@@ -171,7 +171,7 @@
 | [158](158.md) | Search coverage | open | Three-day comparison before any stop. |
 | [159](159.md) | Vol percentile maps (C60) | open | Codex running, check 30 Dec 22:15. |
 | [160](160.md) | Trade ideas tab | live | Fable 5.2 max and Neon, two rounds a day from 31 Dec. |
-- [161](161.md) Order of the main tabs, Sources with Analytics and Research inside, Podcast and YouTube opening on their first words
+| [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube open on their first words. |
 
 ## Sections
 
