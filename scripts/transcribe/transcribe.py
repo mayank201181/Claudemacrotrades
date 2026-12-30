@@ -1056,6 +1056,8 @@ def keep_waiting(v, why):
     path = os.path.join(WAITING, v["video_id"] + ".json")
     old = load_json(path, None) or {}
     e = {k: v[k] for k in WAIT_FIELDS if v.get(k) is not None}
+    if old.get("secs"):
+        e["secs"] = old["secs"]
     e.update(published=v["published"].isoformat(), first=old.get("first", time.time()), asked=time.time(), why=why[:120])
     tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
     try:
@@ -1083,6 +1085,18 @@ def read_listened():
     return out
 
 
+def video_seconds(video_id, api_key):
+    """Length by the provider, one credit; 0 while a stream is running or announced."""
+    data = http_get("https://api.supadata.ai/v1/youtube/video?" + urllib.parse.urlencode({"id": video_id}), timeout=20,
+                    headers={"x-api-key": api_key})
+    return int(json.loads(data).get("duration") or 0)
+
+
+def length_rank(secs):
+    """Shows and speeches first, then clips under three minutes, then what is too long for one run, then unknown lengths."""
+    return 3 if not secs else 1 if secs < 180 else 0 if secs <= 6600 else 2
+
+
 def waiting_list(state, date):
     """The Drive file the Gemini app works through: what still has no text, markets first. Returns (title, path) or None."""
     if not os.path.isdir(WAITING):
@@ -1090,7 +1104,18 @@ def waiting_list(state, date):
     heard = read_listened()
     rows = [e for vid, e in read_waiting().items() if e["guid"] not in state["done"] and vid not in heard]
     meta = {ch["name"]: ch for ch in read_channels()}
-    rows.sort(key=lambda e: (CAT_RANK.get(meta.get(e["show"], {}).get("cat"), 3),
+    sd_key = key("SUPADATA_API_KEY")
+    unknown = [e for e in rows if not e.get("secs")]
+    if sd_key and unknown:
+        with cf.ThreadPoolExecutor(max_workers=16) as ex:
+            for e, secs in zip(unknown, ex.map(lambda e: _safe(video_seconds, e["video_id"], sd_key), unknown)):
+                if isinstance(secs, int) and secs > 0:
+                    e["secs"] = secs
+                    path = os.path.join(WAITING, e["video_id"] + ".json")
+                    save_json(path, {**load_json(path, {}), "secs": secs})
+    # Gemini goes through the list from the top and takes about two hours of video a run; one of three hours broke the run
+    rows.sort(key=lambda e: (length_rank(e.get("secs")),
+                             CAT_RANK.get(meta.get(e["show"], {}).get("cat"), 3),
                              TIER_RANK.get(e.get("tier") or meta.get(e["show"], {}).get("tier"), 4),
                              -e["published"].timestamp()))
     day = rpath("transcripts")
@@ -1099,9 +1124,10 @@ def waiting_list(state, date):
     built = dt.datetime.now(SGT).strftime("%Y-%m-%d %H:%M SGT")
     with open(out, "w", encoding="utf-8") as f:
         f.write(f"# YouTube videos without captions · {date} (SGT), built {built} · {len(rows)} videos\n"
-                "# video id | link | channel | published SGT | title\n")
+                "# video id | link | length | channel | published SGT | title\n")
         for e in rows:
-            f.write(" | ".join([e["video_id"], e["link"], e["show"], e["published"].astimezone(SGT).strftime("%Y-%m-%d %H:%M"),
+            secs = e.get("secs")
+            f.write(" | ".join([e["video_id"], e["link"], f"{secs // 60}:{secs % 60:02d}" if secs else "length unknown", e["show"], e["published"].astimezone(SGT).strftime("%Y-%m-%d %H:%M"),
                                 re.sub(r"\s+", " ", e["title"])]) + "\n")
         f.write("# END OF LIST\n")
     return "youtube_waiting_latest", out
