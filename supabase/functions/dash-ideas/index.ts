@@ -1,0 +1,122 @@
+// dash-ideas: the Trade ideas tab (owner's ask, 30 Dec 2026). The rules are in _shared/ideas.ts; tables in migration 071.
+//   { token }                       hourly by pg_cron: enters waiting ideas, marks and closes open ones.
+//   { key, act: 'post', model, round, ideas, changes, note, dry }   a model's round: checks everything, stores what passes,
+//                                   and says for each line what happened. Nothing is dropped in silence.
+//   { key, act: 'book', model }     that model's own ideas, for it to look through before a round.
+//   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
+// The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
+import postgres from 'npm:postgres@3.4.4';
+import { advance, bars, type Change, change, checkIdea, type Idea, type Market, market, type Prices, type Row } from '../_shared/ideas.ts';
+import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
+
+const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
+const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json' } });
+const plain = (h: string) => h.replace(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs, (_, u, t) => (t.includes('http') ? u : `${t} ${u}`)).replace(/<(br|\/p|\/li|\/h\d|\/tr)[^>]*>/g, '\n').replace(/<[^>]+>/g, '')
+  .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
+type Rec = { model: string; n: number; uid: string; status: Row['status']; body: Idea; posted_at: Date; s: Row['s']; log: unknown[] };
+const row = (r: Rec): Row => ({ status: r.status, body: r.body, posted: r.posted_at.getTime(), s: r.s });
+
+async function price(only?: string) {
+  const all = await sql<Rec[]>`select model, n, uid, status, body, posted_at, s, log from dash.trade_ideas where status in ('waiting', 'open') and (${only ?? null}::text is null or model = ${only ?? null}) order by model, n`;
+  // The test rows are priced only when asked for by name.
+  const recs = all.filter((r) => only || r.model !== 'test'), now = Date.now(), breaker = newBreaker(), got = new Map<string, Promise<unknown>>();
+  const chart = (sym: string, iv: string, range: string) => {
+    const k = `${sym}|${iv}|${range}`;
+    if (!got.has(k)) got.set(k, fetchYahooChart(sym, iv, range, { breaker }).then((x) => x.json));
+    return got.get(k)!;
+  };
+  const load = async (r: Rec, m: Market): Promise<Prices> => {
+    const wait = r.status === 'waiting', fx = /=X$/.test(m.sym);
+    const p: Prices = { h: bars(await chart(m.sym, '60m', '3mo'), m.sym, false), d: wait && !fx ? bars(await chart(m.sym, '1d', '6mo'), m.sym, true) : [] };
+    if (r.body.option) {
+      p.vol = bars(await chart(m.vol!, '60m', '1mo'), m.vol!, false);
+      if (wait) {
+        const irx = bars(await chart('^IRX', '1d', '1mo'), '^IRX', true).at(-1);
+        if (irx) p.rate = Math.log(1 + irx.c / 100);
+        // deno-lint-ignore no-explicit-any
+        const j = m.divs ? await chart(m.divs, '1d', '1y&events=div') as any : null, res = j?.chart?.result?.[0], c = res?.meta?.regularMarketPrice;
+        if (!m.divs) p.div = 0;
+        // deno-lint-ignore no-explicit-any
+        else if (c > 0) p.div = Object.values(res.events?.dividends ?? {}).reduce((x: number, v: any) => x + (v.amount || 0), 0) / c;
+      }
+    }
+    return p;
+  };
+  const out: Record<string, string> = {};
+  for (let k = 0; k < recs.length; k += 6) await Promise.all(recs.slice(k, k + 6).map((r) => market(r.body.market)).filter(Boolean).map((m) => chart(m!.sym, '60m', '3mo')));
+  for (const r of recs) {
+    const m = market(r.body.market)!, name = `${r.model} ${r.n}`;
+    try {
+      const p = await load(r, m);
+      if (!p.h.length) { out[name] = 'no price'; continue; }
+      const a = advance(row(r), m, p, now);
+      if (typeof a === 'string') { out[name] = a; continue; }
+      // Only if nobody changed the row in between: a change of mind that arrives now is priced on the next run.
+      const w = await sql`update dash.trade_ideas set status = ${a.status}, s = ${sql.json(a.s as never)}, updated_at = now()
+        where model = ${r.model} and n = ${r.n} and status = ${r.status} and s = ${sql.json(r.s as never)}`;
+      out[name] = w.count ? a.status : 'changed meanwhile';
+    } catch (e) { out[name] = String((e as Error)?.message ?? e).slice(0, 160); }
+  }
+  return out;
+}
+
+// deno-lint-ignore no-explicit-any
+async function post(b: any) {
+  const model = b.model, now = Date.now(), today = new Date(now + 8 * 3600000).toISOString().slice(0, 10), said: string[] = [];
+  let fresh = 0, changed = 0;
+  const ideas: Idea[] = b.ideas ?? [], changes: Change[] = b.changes ?? [];
+  if (!Array.isArray(ideas) || !Array.isArray(changes)) return json({ error: 'ideas and changes are lists' }, 400);
+  if (!['morning', 'night'].includes(b.round)) return json({ error: 'round is morning or night' }, 400);
+  for (const c of changes) {
+    const [r] = await sql<Rec[]>`select * from dash.trade_ideas where model = ${model} and n = ${Number(c?.n) || 0}`;
+    if (!r) { said.push(`REFUSED change ${c?.n}: no such idea`); continue; }
+    const x = change(row(r), market(r.body.market)!, c, now);
+    if (typeof x === 'string') { said.push(`REFUSED change ${c.n} ${c.do}: ${x}`); continue; }
+    const line = { at: now, do: c.do, was: x.was, to: x.to, why: String(c.why).slice(0, 2000), ...(c.odds ? { odds: c.odds } : {}) };
+    if (!b.dry) {
+      const w = await sql`update dash.trade_ideas set s = ${sql.json(x.s as never)}, log = log || ${sql.json([line] as never)}, updated_at = now() where model = ${model} and n = ${r.n} and s = ${sql.json(r.s as never)}`;
+      if (!w.count) { said.push(`REFUSED change ${c.n}: its price was being updated, send it again`); continue; }
+    }
+    changed++; said.push(`ok change ${c.n} ${c.do}`);
+  }
+  for (const i of ideas) {
+    const bad = checkIdea(i, today), m = market(i?.market)!;
+    if (bad) { said.push(`REFUSED ${i?.id}: ${bad}`); continue; }
+    if (JSON.stringify(i).length > 40000) { said.push(`REFUSED ${i.id}: too long`); continue; }
+    if ((await sql`select 1 from dash.trade_ideas where model = ${model} and uid = ${i.id}`).length) { said.push(`already there: ${i.id}`); continue; }
+    if (b.dry) { fresh++; said.push(`ok ${i.id}`); continue; }
+    const [r] = await sql`insert into dash.trade_ideas (model, n, uid, d, round, body)
+      select ${model}, coalesce(max(n), 0) + 1, ${i.id}, ${today}, ${b.round}, ${sql.json({ ...i, market: m.code, name: m.name, cls: m.cls, dp: m.dp } as never)} from dash.trade_ideas where model = ${model} returning n`;
+    fresh++; said.push(`ok ${i.id} is number ${r.n}`);
+  }
+  if (!b.dry) await sql`insert into dash.trade_rounds (model, d, round, note, fresh, changed) values (${model}, ${today}, ${b.round}, ${String(b.note ?? '').slice(0, 1500)}, ${fresh}, ${changed})
+    on conflict (model, d, round) do update set at = now(), note = excluded.note, fresh = trade_rounds.fresh + excluded.fresh, changed = trade_rounds.changed + excluded.changed`;
+  return json({ said, dry: !!b.dry, priced: b.dry ? null : await price(model) });
+}
+
+Deno.serve(async (req) => {
+  try {
+    const b = await req.json().catch(() => ({}));
+    if (b.token) {
+      const [c] = await sql`select value #>> '{}' as t from dash.config where key = 'ingest_token'`;
+      if (!c || b.token !== c.t) return json({ error: 'not authorised' }, 401);
+      return json({ ok: true, ideas: await price() });
+    }
+    const [k] = await sql`select 1 from dash.trade_ideas_key where valid_till > now() and key_sha256 = encode(sha256(convert_to(${String(b.key ?? '')}, 'UTF8')), 'hex')`;
+    if (!k) return json({ error: 'not authorised' }, 401);
+    if (!['fable', 'neon', 'test'].includes(b.model)) return json({ error: 'model is fable or neon' }, 400);
+    if (b.act === 'post') return await post(b);
+    if (b.act === 'book') {
+      const rows = await sql`select n, uid, status, posted_at, body, s, log from dash.trade_ideas where model = ${b.model} and (status in ('waiting', 'open') or updated_at > now() - interval '7 days') order by n`;
+      return json({ model: b.model, ideas: rows });
+    }
+    if (b.act === 'news') {
+      // Grok's live mails as they reached the dashboard since a moment, as plain text: what a night round reads instead of the whole package.
+      const since = new Date(b.since);
+      if (!(Date.now() - since.getTime() < 4 * 86400000)) return json({ error: 'since is a time within the last 4 days' }, 400);
+      const rows = await sql`select subject, sent_at, sections from dash.feeds where family = 'groklive' and sent_at > ${since} order by sent_at`;
+      return json({ news: rows.map((r) => ({ at: r.sent_at, subject: r.subject, text: (r.sections ?? []).map((x: { html?: string }) => plain(x.html ?? '')).join('\n') })) });
+    }
+    return json({ error: 'act is post, book or news' }, 400);
+  } catch (e) { return json({ error: String((e as Error)?.message ?? e).slice(0, 300) }, 500); }
+});

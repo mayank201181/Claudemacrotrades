@@ -9,6 +9,7 @@ For the checks on the old instructions, see the [README map](readme_map.md).
 ## What the reader sees
 
 - **News** holds daily pages by Singapore date. **Themes** tracks ongoing debates.
+- **Trade ideas** holds the ideas of Fable and Neon, see `docs/trade_ideas.md`.
   The old daily Macro Takeaways editions (Fable 5.2 and Opus 5.6) explain the older labels in the code.
   Their tasks were switched off on 23 Dec 2026. R112 paused new trades. The original books still matter
   for existing positions, recorded decisions and scores. Check the [rule text](../supabase/rules/R112_new_trades_paused.sql)
