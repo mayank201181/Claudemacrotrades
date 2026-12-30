@@ -29,7 +29,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
       const x = { dash_index: { digests: [], book: { gemini: { updated: '2026-12-22' } } }, dash_theme_pages: [], dash_trades: { trades: [], tested: [], book: {} },
         dash_feed_index: INTRO[a?.p_family] ? DAYS.map((d) => ({ d, sources: days.includes(d) ? ['gemini', 'opus'] : ['gemini'] })) : [],
         dash_feed: INTRO[a?.p_family] ? ['gemini', ...(days.includes(a.p_d) ? ['opus'] : [])].map((s) => row(a.p_family, s, a.p_d)) : [],
-        dash_source_lists: [{ family: 'youtube_grok', d: D, built_at: `${D}T01:00:00Z` }], dash_source_list: LIST }[fn];
+        dash_source_lists: [['youtube', D], ['youtube_neon', D], ['youtube_carbon', D], ['youtube_codex', D], ['youtube_grok', DAYS[1]], ['podcast_grok', D], ['podcast_codex', D]].map(([family, d]) => ({ family, d, built_at: `${d}T01:00:00Z` })), dash_source_list: LIST }[fn];
       return x === undefined ? { error: { message: 'none' } } : { data: x };
     };
     const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, hasTouch: width < 600 });
@@ -77,14 +77,23 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     await page.click('#mainTabs [data-tab="podcast"]'); await page.click('#mainTabs [data-tab="youtube"]');
     assert.equal(await page.getAttribute(about, 'aria-expanded'), 'false');
 
-    // Gemini's summary of the day stays in sight, its flags do not; a reader's list opens as before.
-    await page.click('#sourceSeg [data-src="gemini"]');
-    await page.waitForSelector('#feedBody >> text=The made-up story of the day');
-    assert.doesNotMatch(await text(page, '#feedBody'), /ADMIN FLAGS|51 episodes/);
-    assert.equal(await page.isVisible('#feedWarn'), false, 'NOT stale is no warning');
-    await page.click('#sourceSeg [data-src="grok"]');
+    // Three buttons and no more (his words, 31 Dec 2026), each page with its day in sight. Grok's notes of today are not up: its button
+    // stays, with yesterday's notes under yesterday's date, and Opus is back on today's page after it.
+    const names = () => page.$$eval('#sourceSeg button', (b) => b.map((x) => x.textContent));
+    assert.deepEqual(await names(), ['Opus 5.6', 'Codex', 'Grok']);
+    assert.match(await text(page, '[data-day]'), /^Opus 5\.6, today, Wed,? 30 Dec · up since 08:10 SGT$/);
+    await page.click('#sourceSeg [data-src="codex"]');
     await page.waitForSelector('#feedBody >> text=A made-up takeaway.');
     assert.doesNotMatch(await text(page, '#feedBody'), /Made-up note/);
+    assert.match(await text(page, '[data-day]'), /^Codex, today, Wed,? 30 Dec · up since 09:00 SGT$/);
+    await fits(page, 'Codex'); await shot(page, `youtube-codex-${width}`);
+    await page.click('#sourceSeg [data-src="grok"]');
+    await page.waitForFunction(() => /^Grok, Tue,? 29 Dec · today's notes are not up yet$/.test(document.querySelector('[data-day]')?.innerText || ''));
+    await shot(page, `youtube-grok-${width}`);
+    await page.click('#sourceSeg [data-src="opus"]');
+    await page.waitForFunction(() => /^Opus 5\.6, today/.test(document.querySelector('[data-day]')?.innerText || ''));
+    // A day with none of the three (Gemini alone) is not offered.
+    assert.equal((await page.$$('#feedDate option')).length, DAYS.length);
 
     // Sources, with Analytics inside, at this width.
     await page.click('#mainTabs [data-group="sources"]'); await page.click('#sourceTabs [data-group="analytics"]');
@@ -92,11 +101,12 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     if (width < 600) assert(await page.evaluate(() => document.querySelector('.topbar').offsetHeight) < 300, 'the top bar leaves the page two thirds of a phone');
     assert.deepEqual(errors, []); await ctx.close();
   }
-  // No Opus digest today: Gemini's shows, and the page says that Opus is late.
+  // No Opus digest today: Codex's notes of today, never Gemini's page, and the page says that Opus is late.
   async function late() {
     const { page, ctx } = await open(390, {}, DAYS.slice(1));
     await page.click('#mainTabs [data-tab="youtube"]');
-    await page.waitForSelector('#feedBody >> text=The made-up story of the day');
+    await page.waitForFunction(() => /^Codex, today/.test(document.querySelector('[data-day]')?.innerText || ''));
+    assert.deepEqual(await page.$$eval('#sourceSeg button', (b) => b.map((x) => x.textContent)), ['Codex', 'Grok']);
     await page.waitForFunction(() => document.querySelector('#feedWarn').textContent === "⚠ Today's digest by Opus 5.6 is late.");
     await ctx.close();
   }

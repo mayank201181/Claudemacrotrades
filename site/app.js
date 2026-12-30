@@ -611,15 +611,15 @@
     const view = feedView(family), fs = feedState[view], mine = inView(family), my = seq;
     const active = () => my === seq && feedTab() === family && feedView(family) === view;
     const was = fs?.date || fs?.index?.[0]?.d;
-    if (!was || (!fs.rows[was] && !listOf(family, was))) return renderFeed(family, true);
-    const print = (rows) => JSON.stringify([...rows.map((x) => JSON.stringify([x.source, x.subject, x.intro, x.sections])), listOf(family, was)?.built_at || ''].sort());
-    const newest = (index) => [...index, ...(ONE ? [] : sourceLists || []).filter((x) => x.family === family)].map((x) => x.d).sort().pop();
+    if (!was || (!fs.rows[was] && !listsOn(family, was).length)) return renderFeed(family, true);
+    const print = (rows) => JSON.stringify([...rows.map((x) => JSON.stringify([x.source, x.subject, x.intro, x.sections])), ...listsOn(family, was).map((x) => `${x.reader} ${x.list.d} ${x.list.built_at}`)].sort());
+    const newest = (index) => [...index, ...listsFor(family).map((x) => x.list)].map((x) => x.d).sort().pop();
     const before = print(fs.rows[was] || []), first = newest(fs.index);
     try {
       const [next, got] = await Promise.all([rpc('dash_feed_index', { p_family: family }), readFeed(family, was), LISTED.includes(family) ? readLists(true) : null]);
       if (!active()) return;
       if (!Array.isArray(next) || !Array.isArray(got)) throw new Error();
-      const index = next.filter((x) => markDay(x?.d) && x.d <= sgtToday() && (view === family || (Array.isArray(x.sources) && x.sources.some(mine))));
+      const index = next.filter((x) => markDay(x?.d) && x.d <= sgtToday() && hasDay(family, x));
       const rows = got.filter((x) => x?.source && (!x.d || x.d === was) && (!x.family || x.family === family) && mine(x.source));
       if (view !== family) { feedIndex = next; syncChrome(); }
       const last = newest(index), later = was === first && last > was;
@@ -933,10 +933,12 @@
   const onButton = (m, src) => src === m || src === SAME[m];
   const feedView = (family) => family === 'takeaways' && ownThemes() ? `${family}/${state.model}` : family;
   const inView = (family) => {
+    if (DIGESTS.includes(family)) return (src) => src === 'opus';
     if (feedView(family) === family) return () => true;
     const m = state.model;
     return MAILED.includes(m) ? (src) => onButton(m, src) : (src) => !MAILED.includes(src) && src !== SAME.carbon;
   };
+  const hasDay = (family, x) => (Array.isArray(x.sources) && (DIGESTS.includes(family) || feedView(family) !== family) ? x.sources.some(inView(family)) : feedView(family) === family);
   // A button of News asks for its own pages only: the whole day of all writers was 3.5 MB on 28 Dec 2026.
   const feedOf = (m, d, text = true) => rpc('dash_feed_of', { p_family: 'takeaways', p_d: d, p_sources: [m, SAME[m]].filter(Boolean), p_text: text });
   const readFeed = (family, d, text) => feedView(family) !== family && MAILED.includes(state.model) ? feedOf(state.model, d, text) : rpc('dash_feed', { p_family: family, p_d: d });
@@ -949,8 +951,8 @@
   // and docs/history.md (Grok crowding moved to daily on 1 Nov). A start isn't a deadline.
   const editions = {
     digest: { fable: { target: '09:30', limit: '10:00' }, opus: { target: '09:30', limit: '10:00' } },
-    youtube: { opus: { start: '05:00' }, gemini: {} },
-    podcast: { opus: { start: '06:00' }, gemini: { start: '05:15' } },
+    youtube: { opus: { start: '05:00' } },
+    podcast: { opus: { start: '06:00' } },
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
@@ -1115,20 +1117,24 @@
     if (work.length) gather();
   }
 
-  // What each reader wrote about the shows: a button for Grok, Codex and Neon on YouTube, Podcast and Substack (his ask,
-  // 28 Dec 2026; Carbon hidden since 29 Dec, Antigravity since 30 Dec, its lists stand under the plain family name). Not on a link with one tab.
-  // A failed read leaves the tab as it was, with the Gemini and Opus digests.
+  // What each reader wrote about the shows (his ask, 28 Dec 2026): on Podcast and YouTube the buttons are Opus 5.6, Codex, Grok
+  // and nothing else (his words, 31 Dec 2026: "Opus 5.6, Codex, and then Grok, these three"); Substack keeps Grok, Codex and Neon.
+  // Hidden pages stay stored. Not on a link with one tab. A failed read leaves the tab as it was, with its digests.
   const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['grok', 'codex', 'neon'];
-  const listKey = (family, reader) => (reader === 'antigravity' ? family : `${family}_${reader}`);
+  const readersOf = (family) => (DIGESTS.includes(family) ? ['codex', 'grok'] : READERS);
+  const listKey = (family, reader) => `${family}_${reader}`;
   let sourceLists = null, sourceListsAt = 0;
   async function readLists(force) {
     if (ONE || (!force && sourceLists && Date.now() - sourceListsAt < refreshAfter)) return;
     try {
       const rows = await rpc('dash_source_lists');
-      if (Array.isArray(rows)) { sourceLists = rows.filter((x) => LISTED.some((f) => READERS.some((r) => listKey(f, r) === x?.family)) && markDay(x.d) && x.d <= sgtToday()); sourceListsAt = Date.now(); }
+      if (Array.isArray(rows)) { sourceLists = rows.filter((x) => LISTED.some((f) => readersOf(f).some((r) => listKey(f, r) === x?.family)) && markDay(x.d) && x.d <= sgtToday()); sourceListsAt = Date.now(); }
     } catch { /* the digests stay */ }
   }
-  const listsFor = (family) => (ONE || !LISTED.includes(family) ? [] : READERS.flatMap((r) => (sourceLists || []).filter((x) => x.family === listKey(family, r)).map((x) => ({ reader: r, list: x }))));
+  const listsFor = (family) => (ONE || !LISTED.includes(family) ? [] : readersOf(family).flatMap((r) => (sourceLists || []).filter((x) => x.family === listKey(family, r)).map((x) => ({ reader: r, list: x }))));
+  // The lists of one day. On Podcast and YouTube a reader whose notes for that day are not up keeps its button, with its newest notes before it.
+  const listsOn = (family, key) => (!DIGESTS.includes(family) ? listsFor(family).filter((x) => x.list.d === key) : readersOf(family).flatMap((r) =>
+    listsFor(family).filter((x) => x.reader === r && x.list.d <= key).sort((a, b) => (a.list.d < b.list.d ? 1 : -1)).slice(0, 1)));
 
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
@@ -1150,7 +1156,7 @@
         if (!active()) return;
         if (!Array.isArray(next)) throw new Error();
         if (fs.date === fs.index?.[0]?.d) fs.date = null;
-        fs.index = next.filter(x => markDay(x?.d) && x.d <= sgtToday() && (view === family || (Array.isArray(x.sources) && x.sources.some(mine))));
+        fs.index = next.filter(x => markDay(x?.d) && x.d <= sgtToday() && hasDay(family, x));
         if (view !== family) { feedIndex = next; syncChrome(); }
         fs.at = Date.now();
         fs.rows = {};
@@ -1187,7 +1193,7 @@
       }
       return;
     }
-    const lists = listsFor(family).filter((x) => x.list.d === key), rows = [...(fs.rows[key] || []), ...lists.map((x) => ({ source: x.reader, d: key, family }))];
+    const lists = listsOn(family, key), rows = [...(fs.rows[key] || []), ...lists.map((x) => ({ source: x.reader, d: key, family }))];
     if (!rows.length) {
       delivery(family, fs.index, key, [], active, 'Selected edition unreadable');
       $('#feedBody').innerHTML = '<div class="card empty">Nothing for this date.</div>';
@@ -1197,7 +1203,7 @@
     // Podcast and YouTube open on the Opus digest, the one he likes (30 Dec 2026), whatever book is picked elsewhere.
     const pref = [fs.source, DIGESTS.includes(family) ? 'opus' : state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     // A reader's list opens only when it is pressed; the tab itself opens on a digest.
-    const src = pref.find((s) => s && sources.includes(s) && (s === fs.source || !lists.some((x) => x.reader === s))) || sources[0];
+    const src = pref.find((s) => s && sources.includes(s) && (s === fs.source || !lists.some((x) => x.reader === s))) || sources.find((s) => !lists.some((x) => x.reader === s && x.list.d !== key)) || sources[0];
     // Only a click pins a source. An automatic choice should advance when a preferred edition arrives.
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
@@ -1214,15 +1220,19 @@
     }
     const list = lists.find((x) => x.reader === src)?.list;
     const listed = list ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
-    fs.title = `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`;
+    fs.title = `Viewing ${SOURCE_NAME[src] || src} · ${list?.d || key}${listed}`;
     const intros = DIGESTS.includes(family) && !list ? parts.map((r) => digestIntro(r.intro)) : null;
     fs.shown = src; fs.warn = [...new Set(intros?.flatMap((x) => x.warn) || [])];
     delivery(family, fs.index, key, rows, active, fs.title);
+    // Podcast and YouTube: whose words these are, of which day, and since when they stand here.
+    const on = list?.d || key, up = list ? list.built_at : parts[0]?.sent_at, past = on < sgtToday();
+    const day = DIGESTS.includes(family) ? `<p data-day class="page-day${past ? ' past' : ''}"><b>${esc(SOURCE_NAME[src] || src)}, ${past ? '' : 'today, '}${esc(dayLabel(on))}</b>${
+      past ? key === ds[0] ? " · today's notes are not up yet" : on < key ? ` · none for ${esc(dayLabel(key))}` : ' · an earlier day' : up ? ` · up since ${sgtTime(up).slice(11)}` : ''}</p>` : '';
     if (list) {
       try {
-        const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: list.family, p_d: key }));
+        const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: list.family, p_d: list.d }));
         if (!active()) return;
-        $('#feedBody').innerHTML = window.MacroDeskSourceLists.html(kept, `sl-${family}`);
+        $('#feedBody').innerHTML = day + window.MacroDeskSourceLists.html(kept, `sl-${family}`);
       } catch { if (active()) failedRead('feed', () => renderFeed(family, true)); }
       return;
     }
@@ -1244,7 +1254,7 @@
       document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
     }
-    $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r, k) => `
+    $('#feedBody').innerHTML = day + (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r, k) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${intros ? (intros[k].notes ? `<div class="card rich small" data-about>${intros[k].notes}</div>` : '') + (intros[k].lead ? `<div class="card rich small" style="margin-bottom:12px">${intros[k].lead}</div>` : '')
         : r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}

@@ -26,7 +26,7 @@ function rig(browser) {
   const answer = (fn, a) => {
     data.calls++;
     if (data.fail) return { error: { message: 'offline' } };
-    const x = { dash_index: data.index, dash_feed_index: data.feedIndex, dash_feed: data.feed[a?.p_d] || [], dash_feed_of: (data.feed[a?.p_d] || []).filter((x) => a.p_sources.includes(x.source)), dash_theme_pages: [], dash_trades: trades, dash_digest: digest(a?.p_d), dash_source_lists: [] }[fn];
+    const x = { dash_index: data.index, dash_feed_index: data.feedIndex, dash_feed: data.feed[a?.p_d] || [], dash_feed_of: (data.feed[a?.p_d] || []).filter((x) => a.p_sources?.includes(x.source)), dash_theme_pages: [], dash_trades: trades, dash_digest: digest(a?.p_d), dash_source_lists: [] }[fn];
     return x === undefined ? { error: { message: 'none' } } : { data: x };
   };
   const open = async (width, height = 800, store = {}) => {
