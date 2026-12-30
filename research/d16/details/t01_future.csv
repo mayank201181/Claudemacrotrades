@@ -1,0 +1,7 @@
+receipt,snapshot_utc,title,release_utc,calendar_forecast,prior
+tv,2026-12-29T18:00:19Z,NBS Manufacturing PMI,2026-12-31T01:30:00.000Z,49.5,49.4
+tv,2026-12-29T18:00:19Z,RatingDog Manufacturing PMI,2027-01-04T01:45:00.000Z,51.1,
+fxs,2026-12-29T14:36:23Z,NBS Manufacturing PMI,2026-12-31T01:30:00Z,49.5,49.4
+fxs,2026-12-29T14:36:23Z,RatingDog Manufacturing PMI,2027-01-04T01:45:00Z,,51.6
+fflive,2026-12-28T01:53:50Z,Manufacturing PMI,2026-12-31T01:30:00Z,49.3,49.4
+mfb,2026-12-28T01:54:18Z,NBS Manufacturing PMI (Dec),2026-12-31T01:30:00Z,49.4,49.4
