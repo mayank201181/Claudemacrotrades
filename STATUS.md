@@ -58,6 +58,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 ### Waiting for the owner
 
+- 31 Dec · Keep the Opus YouTube and Podcast digests, or make them from Codex's notes ([162](docs/status/162.md)). Recommended: keep.
 - [1](docs/status/1.md), [1a](docs/status/1a.md) · 10–13 Nov · Trim connectors on active digests and other tasks, tidy key-holder labels and decide on stray test copies.
 - [10](docs/status/10.md) · 10 Nov · Remove the temporary merge task, retired probe and four obsolete Drive copies when convenient.
 - [1b](docs/status/1b.md), [39](docs/status/39.md) · 15 Nov–9 Dec · Decide when to drop Podwise after a clean week, how to route misses and whether to clear old Drive copies.
