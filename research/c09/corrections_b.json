@@ -1,0 +1,62 @@
+{
+  "all_three": 0,
+  "better": 4667810,
+  "bh_10": 0,
+  "cells": 11350976,
+  "common_bootstrap": {
+    "bootstrap_max_p05_50_95": [
+      3.826521396534736,
+      4.618129233531171,
+      5.786500806202536
+    ],
+    "max_t": 5.127558144502583,
+    "minimum_rw_p": 0.20789605197401298,
+    "spa_p": 0.20589705147426288,
+    "t_estimable": 9491275
+  },
+  "deflated_95": 1058,
+  "deflated_score_hurdle": 63.55085946300395,
+  "deflated_scores": 9443046,
+  "kernel": {
+    "build_sweep.py": "6b1b9f6bd86fb3901ebd404e2c1eadd0fd7ddaa2e2845c62502389579edb6eff",
+    "c09_core.hpp": "5e617195f536f9c25033b90d4b8722ee36ab589dc527f6a95e7adccea5fc6c2f",
+    "panels_b.py": "19ee1faaf865fe535c6f4a36974a105782980c84dead269708e32c7c5e3100f2",
+    "run_grid.cpp": "ae3881ac302af42d8be834c6a9126cdf14632ad9b21f7c446f997e205d9f7af9"
+  },
+  "matched_05": 158638,
+  "measurable": 9678506,
+  "minimum_bh": 1.0,
+  "minimum_matched": 2.3197963159886358e-06,
+  "minimum_selection": 0.35064935064935066,
+  "nonempty": 10693082,
+  "perm_rankable_positive": 904723,
+  "rankable": 4308964,
+  "rankable_better": 2123448,
+  "rw_10": 0,
+  "selection": {
+    "joint_p": 0.3116883116883117,
+    "max_p05_50_95": [
+      0.30983303115938854,
+      0.32754244926353004,
+      0.35445086367880485
+    ],
+    "observed_cells": [
+      55894,
+      88758,
+      4532327
+    ],
+    "observed_ranks": [
+      0.33277655928031863,
+      0.33277655928031863,
+      0.31111063790011156
+    ],
+    "rank_p": [
+      0.35064935064935066,
+      0.13586413586413587,
+      0.6093906093906094
+    ]
+  },
+  "selection_05": 0,
+  "selection_and_rw": 0,
+  "stepdown_sha256": "3fa0fc83b64567a82825c2f7add69b2a72cb900725615a399ba720c088a3da7c"
+}

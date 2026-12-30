@@ -1,0 +1,22 @@
+{
+  "code": {
+    "counterparts.py": "f76b29e9b480e313c69c72e5943f6e57f25e71e66fe064ebe4a3a61a8e6e3a16",
+    "detail.py": "3a0e8d7d401cc90bfb352921f1dd99c1605ed71c5dd9382897b7e48abc08b51d",
+    "forward.py": "8e9d741bf396861561e57af894aa39d8aca47897021a21613b1c38555b9c6763",
+    "opening.py": "0617a4bd07479cebb9e222436e22219dc0e2b818ab850590aa5d9eccf7b91ce4",
+    "panels_b.py": "19ee1faaf865fe535c6f4a36974a105782980c84dead269708e32c7c5e3100f2",
+    "seal_questions.py": "653a179f2f3f4f4ad132f3931d3a0d825f07bd84f1f92136b504d0dcfc8d4cd3",
+    "transfer.py": "5515dedbfcd8c5f16d16cedd130717a42f4a914beddb4d18793d8039178abcce",
+    "validation_grid.cpp": "6ac130e7c701b1e55f0d908ad224fa7d5641b841e0cebe72f1c9b9ea856c92fe",
+    "validation_grid.py": "3e7d104e0f2fd4dda11155c210232dee92e1dc6136aef1cdd39dfb979ecee22d",
+    "validation_plan.md": "ef19d20bfcfe35c2024383081d48903fbc30c5f4d933d8bfe9a88aa1b605b3c2",
+    "validation_primary.py": "cdbf9b5e4a3258ff16dca1a5a16576b492c4926101e5117c6f9b32e8384d8bb8"
+  },
+  "commit": "bca869c295fed19aa244ab18867e3e0ffac0c371",
+  "discovery_receipt": "bad7a3656e2970c21e41bfcde29e588a73e1fd5663c1944f0e419377c8ee70a8",
+  "questions": 20,
+  "runner": "b406f572347e2e880a8031b0e10003c8c741d46c",
+  "shortlist_recorded": "2026-12-17T07:49:31Z",
+  "shortlist_sha256": "e991db29b362747cbd3fae1298ef83b306d731b238769d4775c92ac284810c2f",
+  "utc": "2026-12-17T07:54:57Z"
+}

@@ -1,0 +1,12 @@
+{
+  "code": "995b460955c2bbf7e8579bf2073155239d1a078fae8d652cc3ef7f2bd13874fa",
+  "differences": 0,
+  "end": "2026-12-17T10:55:28+00:00",
+  "ledger_rows": 621600,
+  "monthly_rows": 509856,
+  "pilot": false,
+  "releases": 21796,
+  "rows_compared": 122490720,
+  "sha256": "ca63f895dd0503ded7d07843e7963e00b34bc6dd002711ca31961f246616f62c",
+  "start": "2026-12-17T10:20:47+00:00"
+}

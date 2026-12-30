@@ -1,0 +1,33 @@
+{
+  "commit": "8a0b5f4bd4e482542ac1605c17759f73d12b8a85",
+  "committed_utc": "2026-12-17T07:08:48+00:00",
+  "sha256": {
+    "audit_cells.csv": "c6041079bc9dcd3c88b882bd939f587cf8014bc9191ec99204fc37ff136f180e",
+    "cash_sources.csv": "427a98fefe6fba3b87f37b9af46817dba7dc5d411c23e22c4e254a4d917bbbba",
+    "common_clocks.csv.gz": "d6c46f2de2449a5dc6dde46f263f8a0c75e1f701cdda238181e2c7d3612f555c",
+    "common_signals.csv": "a8b4766023d75b86149bd5b5b23bab0a4e89ab0442c30dea9faf8e5bbecb5e2c",
+    "discovery_clocks.csv.gz": "efe22159d141b2c530884fd4b777a480c2b52649ee27a5ff73a1d16eca21e650",
+    "external_sources.csv": "7868ddef6a833fa77d94e41fd37b81098809a00c18815c79b3cc77d9b2d6e846",
+    "folds.py": "7275b6d4d816551ee84dfbc16c342346537eb117bf84d3fe08250d372efed6e2",
+    "forward.py": "8e9d741bf396861561e57af894aa39d8aca47897021a21613b1c38555b9c6763",
+    "fx_sources.csv": "97bd7739510f93a8317a0a4512d07c9badad494898e2feef6b7d1e53cebca4ce",
+    "grid.csv.gz": "625f85e7c7e0742a95956a2b3efc6aa467cd260764d7715ee2ef98ce85d18df3",
+    "grid.json": "e3be049b21a2a4faf3879a670144d29ae1b57095ee13ebaaa34c4838b9eb9dc9",
+    "grid.md": "6f6ce8680c8594c3931d8a4244bcc30e9bbfe653bf0692fe1bb1ccf7e0987839",
+    "grid.py": "0ed351f5adc537a582b681b8582f5501ace1ee623864f465d0b3f459b6d4f314",
+    "joint_1976_sources.csv": "4ec4b79d1feae008b365e7cfa7c598982634ad14eaaaf2ce13b4a3d51fc477e1",
+    "joint_inputs.py": "346d14c66bfc976bb5e52ebb93ea96a2654ede75c65a11dda8fbde6e4c7500b9",
+    "joint_sources.csv": "6dc97c3989fe9a817dfd51db67114c1a923780daa5bfa30e9d014212f3addc24",
+    "manifest_b.json": "af54b352a9b3493acd6c1210373f0277d3cb1b0e280e80cfe231e57b62d2d968",
+    "menus.csv": "0db3d15f408008b157fde47f50ede0e2120f5ea56a571518e2a7cc7cfb781f29",
+    "oecd_sources.csv": "bdb9429d25ee898e84da530d77e7a105a9d1c64d72b482ccb3e748052c032825",
+    "primary_receipt.json": "c7ab3bef3393b3604e097a93ef0091cbebe95ec9f82ad27c257881e930f98ec6",
+    "realtime_sources.csv": "fa441db0295d184cbb69717b5c6e27a07f4d2657a814c5ff72748d8dea019876",
+    "signals.csv": "a3e3d460c4da8d9057de159230a75015f332f81946ac6b29789df5af4db6e842",
+    "signals.py": "4618d49a715ffaed497f06758f385d2cfb7fe119e05accf2cb751bc228e57f6b",
+    "targets.csv": "5ef5a48bf4c48ffbdb5edb444b182e4bb192942281b5bcf4ec14d45dd50fe645",
+    "transfer.py": "5515dedbfcd8c5f16d16cedd130717a42f4a914beddb4d18793d8039178abcce",
+    "yield_sources.csv": "51c11d370a0b32d42ec83eb71c9bd5a12a7a3c5d6d5fba87e9799f23efcdc3c9"
+  },
+  "utc": "2026-12-17T07:08:49Z"
+}

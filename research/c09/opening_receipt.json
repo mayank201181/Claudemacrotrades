@@ -1,0 +1,41 @@
+{
+  "closed": "2026-12-17T08:08:16Z",
+  "opened_sha256": "849f16895bfa9cbc47906cd62aa262209947da45c9fca052db63b7fe2929abcd",
+  "phases": {
+    "A3": {
+      "end": "2026-12-17T07:55:00Z",
+      "sha256": {
+        "crosscountry.csv": "01c510438466faa0d7aa92a75de440a87ced3b91da72ae7842031bd45cce333f",
+        "untouched.csv": "7796065cbda6da99697e1709cc1aacba44bc0c3c43fdf45ef688943210efbaac"
+      },
+      "start": "2026-12-17T07:54:57Z"
+    },
+    "A4": {
+      "end": "2026-12-17T07:55:02Z",
+      "sha256": {
+        "forward.csv": "f869aa5d4d409f7428b9e1322e1763fdc5dd40810acc16f69a68dfa92c0ecd9f"
+      },
+      "start": "2026-12-17T07:55:00Z"
+    },
+    "B_projections": {
+      "end": "2026-12-17T08:08:16Z",
+      "sha256": {
+        "holdout_surface.csv": "b3a413b9d8a269f799f4d44fe606661a952f63d46cb3e142339d0812c0c1ff15",
+        "projection_receipt.json": "d01a48411125d1bcb74d4b0dd8584d0fa0ac9849b53c38663884f2806ce01c9b"
+      },
+      "start": "2026-12-17T07:55:21Z"
+    },
+    "B_questions": {
+      "end": "2026-12-17T07:55:21Z",
+      "sha256": {
+        "failures.csv": "a9c707de577ee58d469b818615102372f66fb7f33207ac3bba3887bba0dc16ad",
+        "odds_comparisons.csv": "2cfa2d7bcc3c1238d04e9186098c6711e5b1e672369ef6e5b137f023b388b9b0",
+        "odds_episodes.csv": "8365a092cf80dd47e28859d9619236eba5ac6a5936c85fa9bc050afa6d290cc7",
+        "odds_moves.csv": "bd3d93e70f9e6bdf32d886229057d68bce54df63d23ad2962546904fbd36a300",
+        "odds_splits.csv": "952ee4e887a5dc785c68be9deb6c0bae6982f95df6b7e2da04dd170550389514",
+        "transfer_markets.csv": "76486cee2a60dc7850e4ae719a3b1cd7e352f4ed023ba42fec65156c880647f3"
+      },
+      "start": "2026-12-17T07:55:02Z"
+    }
+  }
+}

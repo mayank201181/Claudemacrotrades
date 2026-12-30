@@ -1,0 +1,34 @@
+{
+  "L1": {
+    "key": "PMI_USA|USA|macro|IP_USA|trough",
+    "max_p": 0.8851148851148851,
+    "rank_p": 0.8851148851148851,
+    "score": 0.1515675675675676
+  },
+  "L2": {
+    "key": "curve2|USA|equity10|SPX|stabilisation",
+    "max_p": 0.919080919080919,
+    "rank_p": 0.7132867132867133,
+    "score": 0.14813461538461542
+  },
+  "L3": {
+    "key": "IP_USA|USA|fx|DXY|peak",
+    "max_p": 0.9920079920079921,
+    "rank_p": 0.8451548451548452,
+    "score": 0.13292307692307695
+  },
+  "c08_including_joint": 1121205,
+  "c08_original_trials": 87291,
+  "candidates": 3710,
+  "joint_p": 0.8711288711288712,
+  "min_distinct_null": 17,
+  "observed_distinct": 25,
+  "observed_passing": 37,
+  "period_rows": 14840,
+  "possible_by_coverage": 697,
+  "shifted_datasets": 1000,
+  "short_eligible_for_ranking": 0,
+  "short_sources": 63,
+  "source_series": 154,
+  "sum3": 0.4326252598752599
+}

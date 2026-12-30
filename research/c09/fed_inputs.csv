@@ -1,0 +1,3 @@
+file,url,sha256
+feds200466.pdf,https://www.federalreserve.gov/pubs/feds/2004/200466/200466pap.pdf,4b643f650f39cba24957d05dba10627d3eae53024c496345789e7c3ddc14ce9a
+jk_fomc_surprises_jk.csv,https://raw.githubusercontent.com/marekjarocinski/jkshocks_update_fed/f788aef7d573f87f28b70ffc3763e73c4886a53f/source_data/fomc_surprises_jk.csv,785cb0ac6e50df1779820dffdaf399c312510e44d2b547fabb3925ed9a443300

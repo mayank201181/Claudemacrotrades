@@ -1,0 +1,3 @@
+file,first,last,days,url,sha256
+TR-a23fe4a5de0a.csv,1988-01-04,2026-12-16,9813,https://raw.githubusercontent.com/brainac-pl/brainac-pl.github.io/1ecf16731a70574230b58b4c3122c84ca06dd9c8/data/sp500tr.csv,188ca123e33bf448c9cb6a27f18b6453f7127f7217131668209b36e9c545b847
+TR-7c501f2ba4c2.csv,1988-01-04,2025-01-30,9341,https://raw.githubusercontent.com/Pableras007/Datos-TFG/5a6812e850cbaa48c6b43af32c3b21808462e2ef/max_sp500tr.csv,bdaad6819e6e0e13ce1327b37d9bf7c5ed69174830f34e72539915101eed3ec2

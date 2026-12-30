@@ -1,0 +1,8 @@
+file,date_format,close_column,url,sha256
+DXY-5431ff5702f7.csv,%d/%m/%Y,.DXY (TRDPRC_1),https://raw.githubusercontent.com/nklatsky/econometrics2024/0f61164f7a95bc71a066a871b8afb006e6863d64/data/DXY.csv,b54d3bfc9827d46aeb47ec317abc502a8059622d07d7320557cc847eda7524a9
+DXY-2b1d25d2c60d.csv,%m/%d/%Y,Price,https://raw.githubusercontent.com/dinggaoliu/AMSCANet/e5a2fef00d1a3f72a2867019c6bfcd5ea8d7cbe9/Data/US%20Dollar%20Index%20Historical%20Data.csv,d79a5fbbadabe437b6871b54706931d1efd6e058d64c1736d54aa27691f67174
+DXY-c01bf3faecff.csv,%Y-%m-%d,Close,https://raw.githubusercontent.com/kittycapital/btc-asset-correlation/cfa846e9f395c1674eed52c59e585a2e9cc86556/data/DXY.csv,62deca0ff849e1fc478b83914b30a01ba095ce9af4ed3afbbb1032dc0cd350c7
+SPX-43f2d923f8fa.csv,%Y-%m-%d,Close,https://raw.githubusercontent.com/XULetian/SP500-HMM-Predictions/b089cd75c2fe8c59828ea9a45e40556bae61e188/SP500.csv,d65f51ef920f49546400df54b60ea91983125f528534e9fb6eb81daf3e76df13
+RUT-01b9ea9616af.csv,%Y-%m-%d,^RUT,https://raw.githubusercontent.com/aremiat/Multiscale_Inefficiency_Index/40539281c677617a215452669da968ceffbec1a0/data/russell_2000.csv,b4c74a359ffda5e7632cc5c3495baa30e1eace5e24c639e91346c454b4b1997a
+RUT-7a49ac7b9ff3.csv,%Y-%m-%d,close,https://raw.githubusercontent.com/thatssoheil/crypto-macro-analysis/48cd58ecef16949f16f20b39c009c38062be2795/data/macro_dataset/russell2000.csv,3c3b0a6095bb4e854a0c8563d81a305753c237bbabf09571e8c239966df4b3d9
+NDX-740cdc9a55cf.csv,%Y-%m-%d,NDX,https://raw.githubusercontent.com/ahmedengu/trading_evolved/b6a2c8a8facaaecdc13dd64284c9e6d5c28c9f3b/Chapter%206%20Pandas/ndx.csv,9f2a374064b8ce98fe79a3bf5c434c4d3c7d0302a1e39a0aa0b3193010abc83c

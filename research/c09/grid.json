@@ -1,0 +1,235 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "cells": 138352,
+      "event": 80800,
+      "exposures": 1744,
+      "family": "US anchor families",
+      "forward": 57552
+    },
+    {
+      "batch": 2,
+      "cells": 1116272,
+      "event": 655328,
+      "exposures": 13968,
+      "family": "US surveys and substitutes",
+      "forward": 460944
+    },
+    {
+      "batch": 3,
+      "cells": 26880,
+      "event": 15792,
+      "exposures": 336,
+      "family": "US archived and alternative signals",
+      "forward": 11088
+    },
+    {
+      "batch": 4,
+      "cells": 514448,
+      "event": 327824,
+      "exposures": 22304,
+      "family": "Local monthly panels",
+      "forward": 186624
+    },
+    {
+      "batch": 5,
+      "cells": 106432,
+      "event": 63136,
+      "exposures": 1968,
+      "family": "World series",
+      "forward": 43296
+    },
+    {
+      "batch": 6,
+      "cells": 301104,
+      "event": 167280,
+      "exposures": 22304,
+      "family": "Overseas releases before US moves",
+      "forward": 133824
+    },
+    {
+      "batch": 7,
+      "cells": 430080,
+      "event": 252672,
+      "exposures": 5376,
+      "family": "Matured SPX joint histories",
+      "forward": 177408
+    },
+    {
+      "batch": 8,
+      "cells": 430080,
+      "event": 252672,
+      "exposures": 5376,
+      "family": "Matured dollar joint histories",
+      "forward": 177408
+    },
+    {
+      "batch": 9,
+      "cells": 970496,
+      "event": 106496,
+      "exposures": 36000,
+      "family": "US two-release confirmations",
+      "forward": 864000
+    },
+    {
+      "batch": 10,
+      "cells": 1264224,
+      "event": 124512,
+      "exposures": 47488,
+      "family": "Anchor filters with an independent series",
+      "forward": 1139712
+    },
+    {
+      "batch": 11,
+      "cells": 1025472,
+      "event": 0,
+      "exposures": 15696,
+      "family": "Anchor market states",
+      "forward": 1025472
+    },
+    {
+      "batch": 12,
+      "cells": 423360,
+      "event": 0,
+      "exposures": 6480,
+      "family": "US level turns by market state",
+      "forward": 423360
+    },
+    {
+      "batch": 13,
+      "cells": 1141056,
+      "event": 0,
+      "exposures": 95088,
+      "family": "Substitute filters by market state",
+      "forward": 1141056
+    },
+    {
+      "batch": 14,
+      "cells": 645120,
+      "event": 0,
+      "exposures": 53760,
+      "family": "Joint histories by market state",
+      "forward": 645120
+    },
+    {
+      "batch": 15,
+      "cells": 920640,
+      "event": 0,
+      "exposures": 39456,
+      "family": "Confirmed anchors by market state",
+      "forward": 920640
+    },
+    {
+      "batch": 16,
+      "cells": 1896960,
+      "event": 0,
+      "exposures": 158080,
+      "family": "Confirmed US level turns by market state",
+      "forward": 1896960
+    }
+  ],
+  "cells": 11350976,
+  "discovery": [
+    "USA",
+    "BRA",
+    "CHE",
+    "CHL",
+    "FRA",
+    "GBR",
+    "HKG",
+    "IND",
+    "MEX",
+    "MYS",
+    "NLD",
+    "NOR",
+    "SWE",
+    "TWN",
+    "WLD"
+  ],
+  "exposures": 525424,
+  "input_hashes": {
+    "bci.csv": "ad41064e93246743c783beb7e13f5294462d0d9e1af0beff414491f42f604ce5",
+    "broad.csv": "0e8ac73de60c728304eb63b2c215879b89b24eaea2034bd20f863e8d70bc3389",
+    "cash.csv": "63a3bb6da253230dd926d4647c76f352c2081e4bcf607731a982262568a96e39",
+    "fx.csv": "c993e463d73300f062d41ce66d41a0f0aa1677455f060f3b77a977172d4f1445",
+    "joint.csv": "0ecb1ad9d1e2f827ca63cb4c4554c4742642e14a57060cf9549a9ea71190b134",
+    "joint_1976.csv": "f20ec419c4d25f3a6ec01632db0b3b6f1b9a4626f552120169138148a6360105",
+    "neer.csv": "ba0e5be5035a326983babf82ac3bc4bda92edab09ff616366ea1332489639fd3",
+    "oecd.csv": "2a5fa3fdedabd9dc193a4881e8c586c73977b4df69c65b22818fe6f62c964e0a",
+    "usmacro.csv": "d9e30a2d6a75bcf7c0cfc920e18dd08ce6558b998605d631cda73d2a343309a5",
+    "usmacro_extra.csv": "dffea305e4dae9c1427a4eb5cd3e31898e3906c1b0b6cada25676440c31b1085",
+    "yields.csv": "f7fdf99df4edb8f27018984d24f23e127a617306140823be60d7fb4c06063f18",
+    "yields_available.csv": "4afb51660f352e4cb08d4056bfe4b09788986a7b26ccd57868f75ba354bc07fd"
+  },
+  "macro_start": "1970-01-01",
+  "menus": 70,
+  "period_end": "2026-12-16",
+  "rates_start": "1976-01-01",
+  "reserved": [
+    "AUS",
+    "CAN",
+    "CHN",
+    "DEU",
+    "EMU",
+    "ESP",
+    "IDN",
+    "IRL",
+    "ITA",
+    "JPN",
+    "KOR",
+    "NZL",
+    "PHL",
+    "SGP",
+    "THA",
+    "VNM",
+    "ZAF"
+  ],
+  "sha256": {
+    "cash_sources.csv": "427a98fefe6fba3b87f37b9af46817dba7dc5d411c23e22c4e254a4d917bbbba",
+    "common_clocks.csv.gz": "d6c46f2de2449a5dc6dde46f263f8a0c75e1f701cdda238181e2c7d3612f555c",
+    "common_signals.csv": "a8b4766023d75b86149bd5b5b23bab0a4e89ab0442c30dea9faf8e5bbecb5e2c",
+    "discovery_clocks.csv.gz": "efe22159d141b2c530884fd4b777a480c2b52649ee27a5ff73a1d16eca21e650",
+    "external_sources.csv": "7868ddef6a833fa77d94e41fd37b81098809a00c18815c79b3cc77d9b2d6e846",
+    "folds.py": "7275b6d4d816551ee84dfbc16c342346537eb117bf84d3fe08250d372efed6e2",
+    "fx_sources.csv": "97bd7739510f93a8317a0a4512d07c9badad494898e2feef6b7d1e53cebca4ce",
+    "grid.csv.gz": "625f85e7c7e0742a95956a2b3efc6aa467cd260764d7715ee2ef98ce85d18df3",
+    "grid.md": "6f6ce8680c8594c3931d8a4244bcc30e9bbfe653bf0692fe1bb1ccf7e0987839",
+    "grid.py": "0ed351f5adc537a582b681b8582f5501ace1ee623864f465d0b3f459b6d4f314",
+    "joint_1976_sources.csv": "4ec4b79d1feae008b365e7cfa7c598982634ad14eaaaf2ce13b4a3d51fc477e1",
+    "joint_inputs.py": "346d14c66bfc976bb5e52ebb93ea96a2654ede75c65a11dda8fbde6e4c7500b9",
+    "joint_sources.csv": "6dc97c3989fe9a817dfd51db67114c1a923780daa5bfa30e9d014212f3addc24",
+    "manifest_b.json": "af54b352a9b3493acd6c1210373f0277d3cb1b0e280e80cfe231e57b62d2d968",
+    "menus.csv": "0db3d15f408008b157fde47f50ede0e2120f5ea56a571518e2a7cc7cfb781f29",
+    "oecd_sources.csv": "bdb9429d25ee898e84da530d77e7a105a9d1c64d72b482ccb3e748052c032825",
+    "primary_receipt.json": "c7ab3bef3393b3604e097a93ef0091cbebe95ec9f82ad27c257881e930f98ec6",
+    "realtime_sources.csv": "fa441db0295d184cbb69717b5c6e27a07f4d2657a814c5ff72748d8dea019876",
+    "signals.csv": "a3e3d460c4da8d9057de159230a75015f332f81946ac6b29789df5af4db6e842",
+    "signals.py": "4618d49a715ffaed497f06758f385d2cfb7fe119e05accf2cb751bc228e57f6b",
+    "targets.csv": "5ef5a48bf4c48ffbdb5edb444b182e4bb192942281b5bcf4ec14d45dd50fe645",
+    "yield_sources.csv": "51c11d370a0b32d42ec83eb71c9bd5a12a7a3c5d6d5fba87e9799f23efcdc3c9"
+  },
+  "targets": 786,
+  "windows": [
+    [
+      30,
+      180,
+      5
+    ],
+    [
+      30,
+      270,
+      7
+    ],
+    [
+      60,
+      365,
+      7
+    ],
+    [
+      90,
+      450,
+      7
+    ]
+  ]
+}

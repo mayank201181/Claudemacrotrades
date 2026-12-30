@@ -1,0 +1,6 @@
+issue,source,url,sha256
+1996-12-03,GS10,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GS10&vintage_date=1996-12-03&cosd=1996-03-01&coed=1996-09-01,100f306081e80f969f4043a50641550712ff5fa957a928a3202866ea4073e07b
+1996-12-03,GS3M,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GS3M&vintage_date=1996-12-03&cosd=1996-03-01&coed=1996-09-01,8a6d22d3822476845e8033c6b93682a076f2bb38a76b73e3e73da919355a4d08
+1997-08-29,GS10,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GS10&vintage_date=1997-08-29&cosd=1996-03-01&coed=1996-09-01,51cd858928e2fb39b7aeb4d6e880c672ca2935789c05ffd020ec550c34cd2785
+1997-08-29,GS3M,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GS3M&vintage_date=1997-08-29&cosd=1996-03-01&coed=1996-09-01,220c22f1a7472bd9f4d9b4f03e187bb95a4eb4d6970ad9f1756812385b27735f
+1996-10-07,h15-19961007.html,https://www.federalreserve.gov/releases/h15/19961007/,82015c624027cd114db4f4dd603eda38348d3604c6b69fe9970840350c7e877b

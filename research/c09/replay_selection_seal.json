@@ -1,0 +1,32 @@
+{
+  "actual_shortlist_ids_in_order": 15,
+  "all_coverage": 945,
+  "code_sha256": {
+    "replay_selection.py": "839c3d1c90ded76bad6887c3a1932730e19d762e9e270ef039872aeb3a61ebcb",
+    "replay_selection_calendars.py": "1b871e0e498b53cecd74d5f3912f18a646fc4ae1741fdecf12ecde1093ef6bf5"
+  },
+  "draws": 1000,
+  "fields_checked": 25,
+  "incomplete_top_three_draws": 0,
+  "matched_events_by_period": {
+    "2000-17": 13055,
+    "2018+": 9056,
+    "all": 31886,
+    "strict": 15923
+  },
+  "period_rows": 14840,
+  "private_sha256": {
+    "probability.csv": "d162d8f4015dce90a59315cfb827dedef01cbcc81d1b55181afc79e7aad355e9",
+    "top.csv": "4079392ea4b31a34570c29ce06c1ca659a026f2fa2bed19b49d94dd942a4a731",
+    "verified.csv": "0001094c55aecd8f2e5a9ff83bbb52855042a711aef49edfc945ab028cbd768b"
+  },
+  "routes_sha256": "107e469279bdf45a3163c194c68b2f2c07504f552c5655ec058d2922bb4f1604",
+  "shifted_inputs_sha256": "dca7d42f30c1a68d4e101ca240d93e8c2a05e3cdcaedf062a2aab2368001e8cc",
+  "short_keys": 1584,
+  "short_keys_with_coverage": 0,
+  "short_sources": 63,
+  "sources": 154,
+  "split_coverage": 697,
+  "ties_before_dedup": 14,
+  "utc": "2026-12-17T08:21:03.480823+00:00"
+}

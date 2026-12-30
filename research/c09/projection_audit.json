@@ -1,0 +1,22 @@
+{
+  "against": "discovery inputs only",
+  "checked": 11350956,
+  "max_abs_expected_diff": 2.4868995751603507e-14,
+  "mismatches": {
+    "active": 0,
+    "hits": 0,
+    "multi": 0,
+    "n": 0
+  },
+  "omitted": 20,
+  "projection": [
+    {
+      "iso": "discovery",
+      "replacement_clocks": 0,
+      "role": "identity",
+      "sha256": "2efedb397461a1576b1c0af03d16d339bfb6252c064bcf3d48687610d7f0afc6",
+      "slots": 949,
+      "targets": 922
+    }
+  ]
+}

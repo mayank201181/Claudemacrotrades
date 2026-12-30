@@ -1,0 +1,13 @@
+{
+  "all_rows_with_identity": 14854840,
+  "audit_sha256": "fc373dad4b7547cf3bbca74b60d0b13d9358694d0d34eb144690053241c8a5e6",
+  "dated_assignments": 69920000,
+  "differences": 0,
+  "displacement_count": 1000,
+  "integer_ledger_sha256": "f87e726cb92148a9cbfc83f4d13bd8ea6d4e931a2412e95898257411545b9729",
+  "period_rows": 14840,
+  "pilot": false,
+  "selected_rows_sha256": "4079392ea4b31a34570c29ce06c1ca659a026f2fa2bed19b49d94dd942a4a731",
+  "shifted_inputs_sha256": "dca7d42f30c1a68d4e101ca240d93e8c2a05e3cdcaedf062a2aab2368001e8cc",
+  "shifts": 14840000
+}
