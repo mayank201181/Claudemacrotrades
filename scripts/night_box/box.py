@@ -130,6 +130,7 @@ def command(job, chat_id):
         return ["codex", "login", "status"], None
     c = ["codex", "exec"] + (["resume"] if chat_id else [])
     c += ["--json", "--skip-git-repo-check", "-o", "out/last_message.txt"]
+    c += ["-c", "features.apps=false", "-c", "features.plugins=false"]  # see lock_codex
     if job.get("model"):
         c += ["--model", job["model"]]
     if job.get("effort"):
@@ -185,6 +186,16 @@ def as_runner(cmd, cwd, stdin, minutes):
     p = subprocess.run(words, cwd=cwd, input=stdin, capture_output=True, text=True, errors="replace",
                        **({} if stdin is not None else {"stdin": subprocess.DEVNULL}))
     return p.returncode, p.stdout, p.stderr
+
+
+def lock_codex():
+    """A ChatGPT sign-in brings along the owner's connected apps (Gmail, Drive, broker). This file belongs to root and
+    Codex obeys it above any other setting, so the agents get none of them. Raises, and so stops the runner, if it
+    cannot be written."""
+    os.makedirs("/etc/codex", mode=0o755, exist_ok=True)
+    with open("/etc/codex/requirements.toml", "w") as f:
+        f.write("[features]\napps = false\nplugins = false\n\n[mcp_servers]\n")
+    os.chmod("/etc/codex/requirements.toml", 0o644)
 
 
 def written(d, since):
@@ -370,6 +381,7 @@ def main():
     os.chmod(STATE, 0o700)
     os.makedirs(WORK, exist_ok=True)
     shutil.chown(WORK, "runner", "runner")
+    lock_codex()
     live, busy = {}, {}
     print("night box up", flush=True)
     while True:

@@ -26,6 +26,10 @@ memory, and `out_ID.zip` holds what stands in `out/` so far. Tell the agents to 
 Signing in (`login`): the address appears in the status file and the owner opens it on any device. For Antigravity he
 pastes the code he gets into a Google Doc `answer_ID` in the folder. Nobody else handles a password or code.
 
+A ChatGPT sign-in brings along the owner's connected apps. `box.py` switches them off for Codex in
+`/etc/codex/requirements.toml` (root's file; Codex lets nothing override it), so mails and documents a job needs must be
+sent along as files. This binds Codex, not somebody who breaks in and takes the sign-in itself.
+
 The machine takes no connection except the owner's own sign-in window through Google. The agents run as a user
 without rights and cannot reach the machine's Google identity. No job, input or result belongs in this public repo.
 
