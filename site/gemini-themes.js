@@ -324,7 +324,8 @@
     // which stays on screen and is tall on a phone.
     const to = jump && document.getElementById(jump.dataset.gtJump);
     if (to) window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - (document.querySelector('.topbar')?.offsetHeight || 0) - 10, behavior: 'smooth' });
-    if (go) document.querySelector(`#mainTabs [data-tab="${go.dataset.gtGo}"]:not([hidden])`)?.click();
+    if (go && window.MacroDeskLinks) window.MacroDeskLinks.go(go.dataset.gtGo, go.dataset.at);
+    else if (go) document.querySelector(`#mainTabs [data-tab="${go.dataset.gtGo}"]:not([hidden])`)?.click();
   });
   window.MacroDeskGeminiThemes = { html, parse, pageOf };
 })();

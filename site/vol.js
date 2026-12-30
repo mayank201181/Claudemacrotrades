@@ -484,6 +484,9 @@
       try{const data=await read('vol.json',null);if(!alive()||ticket!==serial)return;
         if(!data.as_of||!data.build_id||!Array.isArray(data.universe))throw Error('Unsupported Vol snapshot.');idx=data;assets=new Map(data.universe.map(s=>[s.symbol,s]));if(!assets.has(state.asset))state.asset=assets.keys().next().value||'';
         const aimed=attention?.take?.('vol');
+        // A News link asks for the market's own row in the snapshot.
+        const row=aimed?.x.snapshot?.find(s=>assets.has(s));
+        if(row)Object.assign(state,{view:['fx','metals'].includes(assets.get(row).asset_class)?'snapshot':'cross',groups:[]});
         if(aimed&&assets.has(aimed.x.instrument)&&Object.hasOwn(TENORS,aimed.x.tenor)){
           Object.assign(state,{view:'outcomes',asset:aimed.x.instrument,tenor:String(aimed.x.tenor),mark:'completed'});save();
         }

@@ -68,6 +68,10 @@
   const askedTab = (ALL ? !['history', 'admin'].includes(qs.get('tab')) : !SHARE && !qs.has('view')) && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
     document.querySelector(`#mainTabs [data-tab="${qs.get('tab')}"], .subtabs [data-tab="${qs.get('tab')}"]`) ? qs.get('tab') : null;
   if (askedTab === 'research' && /^[\w .-]{1,40}$/.test(qs.get('study') || '')) window.MacroDeskStudies.aim(['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex', qs.get('study'));
+  // &at=SILVER names the market a News link speaks of; the tab opens at its row (desk-links.js, owner's ask, 30 Dec 2026).
+  let askedRow = askedTab && askedTab !== 'research' ? window.MacroDeskLinks?.open(askedTab, qs.get('at')) : null;
+  // &chart=US10Y ("Price chart" under a News entry) opens that market's chart in Analogs, not the last one looked at.
+  if (analogLink && /^[A-Z0-9_]{1,32}$/.test(qs.get('chart') || '')) window.MacroDeskAttention?.aim('analogs', { id: qs.get('chart'), x: {} });
   const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
     : (['history', 'admin', 'themestest'].includes(lastTab) ? null : lastTab === 'next48' ? 'attention' : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'open', period: store('period') === 'ytd' ? 'ytd' : 'itd', tview: ['list', 'others'].includes(store('tview')) ? store('tview') : 'stats', tsort: (() => { try { return JSON.parse(store('tsort') || 'null'); } catch { return null; } })(), tcol: (() => { try { return JSON.parse(store('tcol') || 'null') || {}; } catch { return {}; } })(), asof: null, index: null, date: null, trades: {}, open: new Set() };
@@ -297,7 +301,13 @@
     }
     status.hidden = true;
     $('#app').hidden = false;
-    syncChrome(); samePlace(); render();
+    syncChrome(); samePlace(); render(); landAsked();
+  }
+  // Once, and not after a reload of the same visit: his own place counts then (place.js).
+  function landAsked() {
+    const go = askedRow, study = askedTab === 'research' ? qs.get('study') : ''; askedRow = null;
+    if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload') return;
+    if (go) go(); else if (/^[\w .-]{1,40}$/.test(study || '')) window.MacroDeskLinks?.landOn('research', [`${['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex'}|${study}`]);
   }
   // Countries share link: a visitor types a name once per device (no password); the name shows top left
   // and each open is logged for the owner (dash_country_visit). Not security, just who is looking.
@@ -453,7 +463,7 @@
       status.hidden = true;
     }
     $('#app').hidden = false;
-    if (ALL) { opened = true; document.addEventListener('click', deskLink); syncChrome(); samePlace(); render(); return; }
+    if (ALL) { opened = true; document.addEventListener('click', deskLink); syncChrome(); samePlace(); render(); landAsked(); return; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // A link with one tab shows its name on the top row, Search after it, and no sub-tab row.
     const only = tabButton(SCAN ? 'technicals' : SHARE);
@@ -1179,6 +1189,7 @@
     if (family === 'takeaways' && onThemes()) {
       $('#feedBody').innerHTML = which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
       window.MacroDeskPosts?.items($('#feedBody'));
+      window.MacroDeskLinks?.dress($('#feedBody'));
       const latest = $('#latestPage'); if (latest) latest.onclick = () => { dayPages.shown = ''; renderFeed(family); };
       document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
@@ -1460,6 +1471,7 @@
     pageShown = key;
     stamp(); bindLayouts();
     window.MacroDeskPosts?.items(body);
+    window.MacroDeskLinks?.dress(body);
     window.MacroDeskThemePages.bind(body, (t, row) => { pageBack = window.scrollY; if (row) window.MacroDeskAttention?.aim?.(t, row); [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === t)?.click(); });
     back();
   }
@@ -3132,6 +3144,7 @@
   const tabButton = (id) => [...document.querySelectorAll(TAB_BUTTONS)].find((b) => b.dataset.tab === id);
   const goTab = (id) => tabButton(id)?.click();
   const buttonName = (b) => b.textContent.replace(/\s*⚠.*$/, '').trim();
+  window.MacroDeskLinks?.start({ goTab, tab: () => state.tab, store, redraw: () => render() });
   window.MacroDeskSearch?.start({
     share: ONE, oneTab: ONE, rpc, esc, dayLabel, sgtTime, today: sgtToday, goTab,
     tab: () => state.tab, sourceName: (s) => SOURCE_NAME[s] || s,
