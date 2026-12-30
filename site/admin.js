@@ -4,11 +4,11 @@
 (() => {
   'use strict';
   const DAY = 86400000, FRESH = 7 * DAY, MAIN = 'whole dashboard';
-  // The access functions tag the name with its link; a bare name is the Trades link. The tag "(before 28 Dec reset)" marks approvals
+  // The access functions tag the name with its link; a bare name is the Old trades link. The tag "(before 28 Dec reset)" marks approvals
   // he had replaced that day: no device can use them, so they get no button.
   const split = (name) => {
     const m = String(name ?? '').match(/^(.*) · (whole dashboard|Themes|Technicals scan)( \(before 28 Dec reset\))?$/);
-    return m ? { who: m[1], link: m[2], old: !!m[3] } : { who: String(name ?? ''), link: 'Trades', old: false };
+    return m ? { who: m[1], link: m[2], old: !!m[3] } : { who: String(name ?? ''), link: 'Old trades', old: false };
   };
   const visitOf = (name) => { const m = String(name ?? '').match(/^(.*) · (Themes|Grok|Hybrid|Vol|CFTC|Technicals scan|Technicals)$/); return m ? [m[1], m[2]] : [String(name ?? ''), 'Countries']; };
   const at = (t) => Date.parse(t) || 0;

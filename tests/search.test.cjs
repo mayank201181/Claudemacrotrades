@@ -70,7 +70,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     let g = await groups(p);
     assert.match(g[0][0], /^News this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
     const by = Object.fromEntries(g.map(([k, v]) => [k.replace(/ .*$/, ''), v]));
-    assert.deepEqual(Object.keys(by), ['News', 'Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Trades', 'Deep', 'Countries']);
+    assert.deepEqual(Object.keys(by), ['News', 'Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Old', 'Deep', 'Countries']);
     assert.match(by.Movers[0], /stale by 2 sessions.*STALE by 1d, Thu 24 Dec close is out/); assert.match(by.YouTube[0], /^Today/); assert.match(by.YouTube[1], /^Thu,? 24 Dec/); assert.match(by.Substack[0], /^Sun,? 20 Dec/);
     assert.equal(await p.locator('#searchOut img').count(), 0, 'page text is never markup');
     // A hit under another age tab of the same page.

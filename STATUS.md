@@ -26,7 +26,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | Dashboard | On demand | Vercel `site/` on main, private Supabase reads, data branches and private Blob. News warning from 10:30. Historical data requires sign-in. |
 | Apps Script | Every 1/5/10/15 min | Access codes / Grok / staged spec edits / mail and Drive. FeedCheck about 06:55. Hourly sleeve loader idle. |
 | `dash-ingest` | On post | v36 at `6e0afa3`. Full editions protected. Gemini book frozen. |
-| [Trade ideas](docs/status/160.md) | :12/:42, rounds by 11:00 SGT and 11:00 New York | `dash-ideas`. Fable 5.2 max and Neon, first round Thu 31 Dec. The old books stay frozen. |
+| [Trades tab](docs/status/160.md) | :12/:42, rounds by 11:00 SGT and 11:00 New York | `dash-ideas`. Fable 5.2 max and Neon, first round Thu 31 Dec. The old books stay frozen. |
 | `dash-mark` | Hourly :07 | v21 at `9be71c3`. Tested ideas and bars only. |
 | `dash-trend` | Tue–Sat 08:30 | TM1 v11 at `998017b` ([58](docs/status/58.md)). Separate from TL1. |
 | Relays | On call | `dash-history` v5 at `998017b`. `dash-gdelt` v4. |
@@ -149,7 +149,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - 23 Dec · Use settlements for Movers futures or label the substitute. Date delayed prints. Use the agreed late swap close in History and Technicals.
 - 27 Dec · Movers σ = move divided by (1.2533 × prior mean absolute move of the same length). Look back 1 month for 1–2 sessions, 3 for 5 or 10, 6 for 20.
 - 13 Dec · Repair silently, flag lag on the tab and spare the owner checks. Tabs other than the morning page may be up to 12 h late. No repair count cap (24 Dec).
-- 26–28 Dec · News, Grok, Themes, Trade ideas (30 Dec), Movers, Watch, Asia flows. Watch opens on Upcoming (2 or 5 business days), then Attention and Money due. No Potential trades view.
+- 26–28 Dec · News, Grok, Themes, Trades (30 Dec), Movers, Watch, Asia flows. Watch opens on Upcoming (2 or 5 business days), then Attention and Money due. No Potential trades view.
 - 26 Dec · For rare stays, three consecutive closes over half an average range outside the extreme end the case. One stay counts once. Owner judges regime and season.
 - 12 Oct · Pre-register research, never peek, log deviations and keep outcome values out of chat and the repository.
 - 17–26 Dec · Condition releases on prior moves, judge surprises against consensus and measure reactions through day two at most. Flag actionable findings until acknowledged.
