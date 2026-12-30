@@ -1073,7 +1073,7 @@ def read_listened():
     for path in sorted(glob.glob(os.path.join(LISTENED, "*.txt")), key=os.path.getmtime):
         if time.time() - os.path.getmtime(path) > 2 * WAIT_HOURS * 3600:
             continue
-        with open(path, encoding="utf-8", errors="replace") as f:
+        with open(path, encoding="utf-8-sig", errors="replace") as f:      # a Google Doc comes with a BOM
             body = f.read().replace("\r\n", "\n")
         for m in re.finditer(r"^##### VIDEO ([\w-]{11}) *\n(.*?)^##### END \1 *$", body, re.M | re.S):
             status, _, text = m[2].partition("\n")
@@ -1365,7 +1365,7 @@ def cmd_take(a):
     with open(path, "wb") as f:
         f.write(raw)
     now = read_listened()
-    if not re.search(rb"(?m)^##### VIDEO ", raw):
+    if not re.search(rb"(?m)^(\xef\xbb\xbf)?##### VIDEO ", raw):
         os.remove(path)
         print("FAILED: no line '##### VIDEO' in this file, nothing kept")
         return 1
