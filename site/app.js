@@ -757,7 +757,7 @@
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
-    if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own ? '' : bookHeading(state.index?.book?.[state.model]);
+    if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own || onDigest() ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.

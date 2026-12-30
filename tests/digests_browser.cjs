@@ -26,7 +26,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
 
   async function open(width, store = {}, days = DAYS) {
     const answer = (fn, a) => {
-      const x = { dash_index: { digests: [], book: {} }, dash_theme_pages: [], dash_trades: { trades: [], tested: [], book: {} },
+      const x = { dash_index: { digests: [], book: { gemini: { updated: '2026-12-22' } } }, dash_theme_pages: [], dash_trades: { trades: [], tested: [], book: {} },
         dash_feed_index: INTRO[a?.p_family] ? DAYS.map((d) => ({ d, sources: days.includes(d) ? ['gemini', 'opus'] : ['gemini'] })) : [],
         dash_feed: INTRO[a?.p_family] ? ['gemini', ...(days.includes(a.p_d) ? ['opus'] : [])].map((s) => row(a.p_family, s, a.p_d)) : [],
         dash_source_lists: [{ family: 'youtube_grok', d: D, built_at: `${D}T01:00:00Z` }], dash_source_list: LIST }[fn];
@@ -59,6 +59,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     assert.equal(await text(page, '#sourceSeg .active'), 'Opus 5.6');
     assert.doesNotMatch(await text(page, '#view-feed'), /Run stats|skim layer|last parse/);
     assert.equal(await page.isVisible('#feedWarn'), false, 'nothing to warn of');
+    assert.equal(await text(page, '#freshness'), '', 'the date of the frozen trade book is not about this page');
     await fits(page, 'Podcast'); await shot(page, `podcast-${width}`);
 
     await page.click('#mainTabs [data-tab="youtube"]');
