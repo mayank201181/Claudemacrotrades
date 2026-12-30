@@ -118,7 +118,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [62](docs/status/62.md) · 30 Dec · Weekly yield, gold and silver studies on Technicals skip holiday weeks and stay at 18 Dec until after 8 Jan; the fix changes the frozen bar builder. Bank Indonesia and IMF port calls still open.
 - [136](docs/status/136.md) · 30 Dec · First full check of the notes done 30 Dec 09:41 (Neon and Codex). Decide who checks from 1 Jan and how to automate overnight starts. Trial of web searches on Neon 31 Dec; move 1 Jan if it holds.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
-- [140](docs/status/140.md) · 30 Dec 09:00 · First morning run of Antigravity's 50 web searches on their own (06:40) and of its check of the four finished News pages.
+- [140](docs/status/140.md) · 31 Dec 06:40 and 09:10 · Antigravity's 50 web searches beside Neon's trial, then its check of the four finished News pages. 30 Dec run done, 33% of its week left.
 - [157](docs/status/157.md) · 30 Dec · Verify the three-reader, four-writer handoff. Antigravity page and check of 29 Dec are done.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 31 Dec · Wed done (Codex 25 points of its week, Grok 14). Codex as fact checker tried Wed: stricter and faster than Neon, 5 points. Repeat Thu with Mac awake and app open, then report both days together.
