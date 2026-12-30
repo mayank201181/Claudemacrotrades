@@ -20,6 +20,7 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 ## What the code does with them
 
 - **Entry**: the close of the first full hour of trading that starts after the idea was posted. A market that is shut enters at its next open.
+- **Feed down**: an idea past its last day stays open and stale until prices for that day are in; flat requotes of a shut market are ignored.
 - **Exit**: target when touched, stop on an hourly close (the exit rule of 23 Oct 2026), both in one hour counts as the stop; last day, 22:00 UTC;
   or the first hourly close after the model asks to close. A stop may only be tightened. New levels count from the next hour.
 - **R**: 1R = entry to the first stop, or the premium. Price only, no carry and no costs.

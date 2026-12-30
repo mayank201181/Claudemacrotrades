@@ -208,15 +208,18 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
   const end = endOf(t.until);
   let last = t.was;
   for (const b of h) {
-    if (b.ts < t.from || !over(b, sym, now)) continue;
+    if (b.ts < t.from || !isLive(b) || !over(b, sym, now)) continue; // a flat requote of a shut market is no price: no mark, no stop
     if (b.ts + HOUR > end) break;
     last = { px: b.c, at: b.ts + HOUR };
     const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
     if (L && t.dir * (b.c - L.stop) <= 0) return { exit: { ...last, why: 'stop' }, last };
-    if (L && isLive(b) && t.dir * ((t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
-    if (t.ask != null && b.ts >= t.ask && isLive(b)) return { exit: { ...last, why: 'model' }, last };
+    if (L && t.dir * ((t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
+    if (t.ask != null && b.ts >= t.ask) return { exit: { ...last, why: 'model' }, last };
   }
-  return { exit: last && now >= end + 30 * 60000 ? { ...last, why: 'time' } : null, last };
+  // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.
+  // A contract that no longer trades has no later one: five days on, a price from its last day will do. Until then it stays open and shows as stale.
+  const whole = last && (last.at >= end - 2 * HOUR || h.some((b) => b.ts + HOUR > end && isLive(b) && over(b, sym, now)) || (now >= end + 5 * DAY && last.at >= end - DAY));
+  return { exit: last && whole && now >= end + 30 * 60000 ? { ...last, why: 'time' } : null, last };
 }
 
 // ---------- one idea, one step ----------
@@ -237,7 +240,7 @@ export function advance(row: Row, m: Market, p: Prices, now: number): Row | stri
   if (status === 'waiting') {
     if (s.ask) return gone('withdrawn by the model before it was entered');
     const b = firstHour(p.h, row.posted, m.sym, now);
-    if (!b) return now > endOf(until) ? gone('the market did not trade before its last day') : 'waiting for the first full hour of trading';
+    if (!b) return 'waiting for the first full hour of trading'; // also after its last day: no price at all may be a feed that is down
     const at = b.ts + HOUR, atr = atr20(sessions(p.h, p.d, m.sym, b.ts));
     if (at > endOf(until)) return gone('the market did not trade before its last day');
     if (i.option) {

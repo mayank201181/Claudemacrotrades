@@ -173,10 +173,12 @@
     const order = (a, b) => (ui.sort === 'new' ? 0 : ((b.s.r ?? 0) - (a.s.r ?? 0)) * (ui.sort === 'best' ? 1 : -1)), open = rows.filter((x) => ['open', 'waiting'].includes(x.status)).sort(order);
     const closed = rows.filter((x) => ['closed', 'void'].includes(x.status)).sort((a, b) => (b.s.exit_at ?? +new Date(b.posted)) - (a.s.exit_at ?? +new Date(a.posted))).sort(order), again = () => draw(el, deps);
     const seen = Math.max(0, ...open.map((x) => x.s.last_at || 0)), body = { open: () => table(open, esc, all.length ? 'No open idea in this selection.' : 'No idea yet. The first round is on Thursday 31 December, by 11:00 in Singapore.'), closed: () => table(closed, esc, 'No closed idea in this selection.'), changes: () => changes(rows, esc) }[ui.view]();
-    el.innerHTML = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
+    const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
         ${picks('who', [['', 'Both'], ['fable', 'Fable'], ['neon', 'Neon']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
       <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Target counts when touched, stop on an hourly close. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
+    if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
+    el.innerHTML = html; el.dataset.ideas = html;
     el.querySelectorAll('button[data-set]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.set] = b.dataset.to; again(); }));
     el.querySelectorAll('select[data-set]').forEach((b) => b.addEventListener('change', () => { ui[b.dataset.set] = b.value; again(); }));
     const why = (k) => { const x = all.find((y) => id(y) === k); if (x) sheet(card(x, esc)); };

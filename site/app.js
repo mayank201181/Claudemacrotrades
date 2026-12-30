@@ -680,6 +680,7 @@
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
       else if (state.tab === 'cftc') await scannerBox('cftc');
       else if (state.tab === 'admin') await renderAdmin();
+      else if (state.tab === 'tradeideas' && !ONE) await window.MacroDeskIdeas.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'tradeideas' });
       else if (grokLive()) await renderGrok();
     } finally {
       refreshing = false; calm = null;

@@ -122,3 +122,11 @@ test('a hedge may cost money, says what it is for, and must be decided on after 
   assert.equal(reviewDue({ ...r, log: [] }, at - 1), false); assert.equal(reviewDue({ ...r, log: [{ at: at - 5 }] }, at), true); assert.equal(reviewDue({ ...r, log: [{ at: at + 5 }] }, at + 9), false);
   assert.equal(typeof change(r, HSI, { n: 1, do: 'keep', why: 'x' }, at), 'object'); assert.match(change(go([hour(1, 1000)]), HSI, { n: 1, do: 'keep', why: 'x' }, at) as string, /for a hedge/);
 });
+test('a feed that is down ends nothing at an old price, and a flat requote is no price', () => {
+  const end = endOf('2027-02-01'), one = go([hour(1, 1000)]), last = { ...hour(0, 1040), ts: end - 14 * HOUR }, next = { ...hour(0, 1300), ts: end + 3 * HOUR };
+  assert.equal(go([hour(1, 1000)], one, end + 9 * DAY).status, 'open'); assert.equal(go([last], one, end + HOUR).status, 'open');
+  assert.deepEqual([go([last, next], one, end + 5 * HOUR).s.exit, go([last], one, end + 6 * DAY).s.exit], [1040, 1040]);
+  assert.equal(go([hour(1, 1000), last, next], one, end + 9 * DAY).s.exit, 1040, 'recovered prices are used');
+  assert.match(go([], row(), end + DAY) as unknown as string, /waiting/); assert.equal(go([next], row(), end + DAY).status, 'void');
+  const flat = go([hour(1, 1000), { ...hour(5, 500, 500, 500), live: false }]); assert.deepEqual([flat.status, flat.s.last_at], ['open', T0 + 2 * HOUR]);
+});
