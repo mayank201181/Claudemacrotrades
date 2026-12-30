@@ -7,7 +7,7 @@ from subprocess import check_output
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
-from gold_inputs import CACHE, D16, ROOT, daily_context, fetch, reports, scan, services, silver, spot, yahoo
+from gold_inputs import dukascopy, CACHE, D16, ROOT, daily_context, fetch, reports, scan, services, silver, spot, yahoo
 from gold_chance import chance
 from jobs_fx import basket
 
@@ -74,6 +74,11 @@ def fresh(g, xau, gc):
     cross['silver_bp'] = [move(slice_bars(xag,d,5)) for d in dates]
     cross['xag_source'] = np.where(cross.silver_bp.isna(),'',
                                    np.where(dates.year==2026,'getdata 5m','EPSOFT 5m'))
+    duk = dukascopy('silverduk.csv',5)
+    alt = pd.Series([move(slice_bars(duk.close,d,5)) for d in dates],index=dates)
+    fill = cross.silver_bp.isna() & alt.notna()
+    cross.loc[fill,'silver_bp'] = alt[fill]
+    cross.loc[fill,'xag_source'] = 'Dukascopy 5m'
     cross['dx_roll_bp_assumed'] = np.where(cross.dx_bp.notna(),0.,np.nan)
     for key in ['real5','slv']:
         # For a one-session move crossing the year, the previous observation
@@ -108,6 +113,7 @@ def paths(g, xau, gc):
     nov = bars('GCZ26.CMX.5m.json',5)
     dec = bars('GCG27.CMX.5m.json',5)
     minute = bars('GCG27.CMX.1m.json',1)
+    aux = dukascopy('goldduk.csv',1)
     out = []
     for d,r in g[g.case].iterrows():
         is_spot = r.source=='Exness XAU M1'
@@ -135,6 +141,14 @@ def paths(g, xau, gc):
         p.update(excursion(v,'pre'))
         if p['bar_minutes']==1:
             p.update(excursion(v.iloc[1:],'late'))
+            p['late_source'] = r.source if is_spot else cont+' M1'
+        else:
+            # Entire 10:01–10:30 leg in spot when the dated future has no M1.
+            alt = slice_bars(aux,d,1)
+            if alt.close.notna().all():
+                p.update(excursion(alt.iloc[1:],'late'))
+                p['late_source'] = 'Dukascopy XAU M1 (supplement)'
+                p['late_spot_exit_1030'] = alt.close.iloc[-1]
         out.append(p)
     x = pd.DataFrame(out).set_index('date')
     for prefix in ['pre','late']:
@@ -222,7 +236,7 @@ def draw(x):
                Line2D([0],[0],marker='o',color=blue,ls='',label='Pre-release entry'),
                Line2D([0],[0],marker='D',color=red,ls='',label='10:01 entry')]
     fig.legend(handles=handles,loc='upper left',bbox_to_anchor=(.036,.88),ncol=3,frameon=False,labelcolor=navy)
-    fig.text(.045,.032,'$0.30 round trip. Range includes all completed bars after the anchor. Missing 10:01 marks stay blank. Sources: Exness and COMEX via Yahoo.',
+    fig.text(.045,.032,'$0.30 round trip. Range includes all completed bars after the anchor. Missing 10:01 marks stay blank. Sources: Exness, Dukascopy and COMEX via Yahoo.',
              fontsize=9,color=slate)
     fig.savefig(ROOT/'gold.png',dpi=155,facecolor='white')
     plt.close(fig)

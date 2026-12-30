@@ -37,6 +37,10 @@ def fetch():
          '7df4fa306e4f26a52fc51240ee1799e392523aa1059ba36056124dd7a5a9be7b'),
         ('SLV.json', 'https://query1.finance.yahoo.com/v8/finance/chart/SLV?interval=1d&period1=1136073600&period2=1798588800', None),
     ])
+    for name, symbol, pin in [
+        ('silverduk.csv','xagusd_5m','76fde8b1ad0c801f777189f2402577fea2a1fe776e591ac92bcab5446254650d'),
+        ('goldduk.csv','xauusd_1m','312f8f21e922a29f3df6c9d2b0d6c9b89aba58324397d85460465735d16b33b8')]:
+        requests.append((name, RAW+'ravi-kumar0025/SilverAI/8e55eeb54e501515f7341a53fd17ffee5b366610/data/raw/dukascopy/'+symbol+'.csv', pin))
     for ticker in ['GCZ26.CMX', 'GCG27.CMX']:
         requests.append((ticker+'.5m.json', f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=5m&period1=1793577600&period2=1798588800', None))
     requests.append(('GCG27.CMX.1m.json', 'https://query1.finance.yahoo.com/v8/finance/chart/GCG27.CMX?interval=1m&period1=1796083200&period2=1796169600', None))
@@ -131,3 +135,12 @@ def services():
     assert z.time_utc[z.time_utc_prices.notna()].eq(z.time_utc_prices.dropna()).all()
     z.index = pd.to_datetime(z.index)
     return z.loc['2017-04-28':END]
+
+
+def dukascopy(name, step):
+    # UTC bid candles left-labelled by the source, no volume field.
+    x = pd.read_csv(CACHE/name)
+    x.index = pd.DatetimeIndex(pd.to_datetime(x.timestamp,utc=True)).tz_convert(NY).tz_localize(None) + pd.Timedelta(minutes=step)
+    x = x[x.close.between(x.low,x.high) & x.low.gt(0)].between_time('10:00','10:30')
+    assert x.index.is_unique
+    return x
