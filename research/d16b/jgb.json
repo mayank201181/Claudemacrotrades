@@ -1,0 +1,30 @@
+{
+  "topic": 1,
+  "headline": "The 10y JGB yield rose at 14 of 16 sales after eight BoJ hikes. Six hikes had two rises and two had one.",
+  "n": 8,
+  "base_rate": "149/264 all 10y sales, 12/16 matched sales and 155/303 other sessions in the same windows. By the second subsequent close, 9/16 versus 137/264.",
+  "caveat": "Only one qualifying January. The MOF curve stops on 25 Dec 2026. Dated futures cover 12/16, with no verified Osaka close or exact 12:35 split.",
+  "assets": [
+    "10y JGB",
+    "10y JGB futures",
+    "5y JGB",
+    "20y JGB",
+    "30y JGB",
+    "10y US Treasury",
+    "10y gilt",
+    "10y Bund"
+  ],
+  "as_of": "2026-12-30",
+  "why_rejected": "A 0.840% block result became 99.995% across the recorded topic search and fails the joint 10% FDR test. Fresh domestic data and matches support same-day pressure, but only 9/16 rises remained by the second subsequent close. A holder cannot infer a sustained repricing.",
+  "grade": "C",
+  "lines": [
+    "The 10y yield rose at 14/16 sales after eight hikes, against 12/16 matched and 149/264 overall.",
+    "The 5y and earlier 10y supported the result. A 0.840% block probability rose to 99.995% after allowing for the search.",
+    "Only 9/16 were higher by the second subsequent close. One January observation cannot establish a New Year effect."
+  ],
+  "p_raw": 0.00839958002099895,
+  "p_search": 0.999950002499875,
+  "draws": 20000,
+  "fresh": "agree",
+  "matched": true
+}

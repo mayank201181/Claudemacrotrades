@@ -1,0 +1,12 @@
+file,url,sha256
+auction.xls,https://www.mof.go.jp/english/policy/jgbs/auction/past_auction_results/Auction_Results_for_JGBs.xls,e2d2767533e0e4cdfcde285e185aef6d71cde240c880bd5b4bb365cf79bdcdda
+short.csv,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv,166877f5c89305d085ebe8c013376e86904088c85938d2165d8544e84308a965
+bis.zip,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,396cb827a9e1053ff80005ce780bf27ad44d392096eda0e6c038bfe4e3b71873
+ose.csv,https://raw.githubusercontent.com/BorderCollieLover/pysystemtrade/22342a773e310abd63d8281b1b7bee4c0de3f92e/data/futures/multiple_prices_csv_spliced/JGB.csv,d5c2fb100d926fd059efb474c28113735920ae8a9c4326bf34bba1df75240181
+dec26.html,https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2612e.htm,502c43bda8ce270817d57a544e4c025393cf285d17f31394514ddf39b6791611
+jan27_10.html,https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20261228ea.htm,548fae29352fd1a38b7bb591752e9445e3075adbd430d0ab0a2e34ab62547a32
+par-yield-curve-rates-1990-2023.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-1990-2023.csv,004461bcf87ec7b34daf035f05fc191d7cf2cd84986533df3e39d5dcdb0d62a4
+par-yield-curve-rates-2024.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2024.csv,6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d
+par-yield-curve-rates-2025.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2025.csv,cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5
+par-yield-curve-rates-2026.csv,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv,36025114f4665983ecab960b5993cff296b8adef8524576639f16ffe607e474c
+ust.csv,https://raw.githubusercontent.com/datasets/us-treasury-auctions/3f4f76362b03df0c83f752bc939765be0a782120/data/ten-year-notes.csv,5d2f746f55b88a38587cbb564a30c5d35df5ff8378a7860100420f670929b5dd
