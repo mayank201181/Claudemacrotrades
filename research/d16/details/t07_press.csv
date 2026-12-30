@@ -1,0 +1,9 @@
+date,source,item,reported,excluded_because
+2009-01-06,Reuters,20090106.txt line index 18662,Strong opening for US corporate bond sales,"realised, broader universe"
+2017-01-06,reuters,e3b5b0c331eec3a078d2b8075d4f7d789dddc4d1da588d192b643d4fbebc4315,US high grade opened with third-largest week to date,weekly outcome
+2018-01-11,reuters,3071163c261f4efbe43b074da61c5a8a1d24d967e01aa5d969a14e003dd9d068,US corporate supply slowest start since 2015,outcome
+2024-01-03,reuters,4b67978cfe4158cd433ca065a05dabea64b8d2700ff65b2c1af86a54f622b64b,Over USD 45bn US corporate issuance in the new year,"realised, broader universe"
+2026-01-08,CLS,"20260108.csv entry 402, 04:10 Beijing","USD 88bn US IG in week so far, highest since 2020",realised partial week
+2026-01-29,bloomberg,00f4a2b26c0d7d54f385e4cd8b44381faaab94881146790d6408f93ed014b4f7,"US high grade cleared USD 200bn, record opening pace",realised year to date
+2026-12-21,Perps / Sina,0644f63d42a096eaad04,JPMorgan USD 450bn AI-related IG in 2027 vs near USD 300bn in 2026,"annual sector forecast, UTC date"
+2026-12-21,Perps / Jin10,ad8768187e2f7772ce1a,JPMorgan USD 450bn AI-related IG in 2027 vs near USD 300bn in 2026,"annual sector forecast, UTC date"

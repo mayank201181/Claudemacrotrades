@@ -1,0 +1,9 @@
+year,files,rows,first,last,candidates,missing,gaps_before_last,source
+2019,365,102936,2019-01-01,2019-12-31,51,0,,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2020,366,104715,2020-01-01,2020-12-31,27,0,,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2021,365,139279,2021-01-01,2021-12-31,13,0,,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2022,365,150236,2022-01-01,2022-12-31,17,0,,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2023,365,134981,2023-01-01,2023-12-31,69,0,,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2024,364,130887,2024-01-01,2024-12-31,97,2,07-27 07-28,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2025,363,133399,2025-01-01,2025-12-31,94,2,08-17 08-19,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4
+2026,163,81741,2026-01-01,2026-06-12,6,200,,https://codeload.github.com/Jessica-Zhangyj/dlquant/tar.gz/6b245fa09cb628f3bcb812f0662bfef520e65fb4

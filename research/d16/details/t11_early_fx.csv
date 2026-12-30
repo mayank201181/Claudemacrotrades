@@ -1,0 +1,8 @@
+file,fetched,sha256,url
+USDJPY_PS_M1_1999.csv.gz,2026-12-30T14:32:16+00:00,d09dec089eeb8f23c5d55fc151118eb5b351066ab0d3d7967ba971fccb684821,https://raw.githubusercontent.com/drnuruzzaman/dianur_fx/31380b2137709fdfbcd29c243e3dd562f8b471d6/data/bars/USDJPY.a/1m/1999.csv.gz
+USDJPY_PS_M1_2000.csv.gz,2026-12-30T14:32:17+00:00,094d6bc8621a200ef72e162b21d2505363f2ed0d5cc38aacbe2f67314f932c02,https://raw.githubusercontent.com/drnuruzzaman/dianur_fx/31380b2137709fdfbcd29c243e3dd562f8b471d6/data/bars/USDJPY.a/1m/2000.csv.gz
+USDJPY_PS_M1_2001.csv.gz,2026-12-30T14:32:18+00:00,bd67ee2d94556f437f903e77c7fdfc74a699e2f8e24bd03933b6b089fd8ecf09,https://raw.githubusercontent.com/drnuruzzaman/dianur_fx/31380b2137709fdfbcd29c243e3dd562f8b471d6/data/bars/USDJPY.a/1m/2001.csv.gz
+USDJPY_PS_M1_2002.csv.gz,2026-12-30T14:32:19+00:00,a6521c8856fa289cd087d1ce96dd79106a0029336d5d81312f48f112ef35aa09,https://raw.githubusercontent.com/drnuruzzaman/dianur_fx/31380b2137709fdfbcd29c243e3dd562f8b471d6/data/bars/USDJPY.a/1m/2002.csv.gz
+USDJPY_PS_M1_2003.csv.gz,2026-12-30T14:32:20+00:00,9256b8acea9cde274b66ce04492d888be2f00f52afaeb771ae2600fb0b815bf8,https://raw.githubusercontent.com/drnuruzzaman/dianur_fx/31380b2137709fdfbcd29c243e3dd562f8b471d6/data/bars/USDJPY.a/1m/2003.csv.gz
+USDJPY_PS_M1_2004.csv.gz,2026-12-30T14:32:21+00:00,e364395f95ee457f3b33d71bc2d516d81ddf54309935cb815f326a14db36d1b1,https://raw.githubusercontent.com/drnuruzzaman/dianur_fx/31380b2137709fdfbcd29c243e3dd562f8b471d6/data/bars/USDJPY.a/1m/2004.csv.gz
+h10.zip,2026-12-30T14:32:22+00:00,4aac6bb6fa327db5c142b8fec68247cdde07694809fd0691f9ba19d0f9e97844,https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip

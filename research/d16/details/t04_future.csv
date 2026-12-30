@@ -1,0 +1,13 @@
+receipt,snapshot_utc,release_utc,title,field,calendar_forecast,previous,url
+fflive,2026-12-28T01:53:50Z,2027-01-08T13:30:00Z,Average Hourly Earnings m/m,earnings_mom_pct,,,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/output/forexfactory_21days.json
+fflive,2026-12-28T01:53:50Z,2027-01-08T13:30:00Z,Non-Farm Employment Change,payrolls_k,,,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/output/forexfactory_21days.json
+fflive,2026-12-28T01:53:50Z,2027-01-08T13:30:00Z,Unemployment Rate,unemployment_pct,,,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/output/forexfactory_21days.json
+fxs,2026-12-29T14:36:23Z,2027-01-08T13:30:00Z,Average Hourly Earnings (MoM),earnings_mom_pct,,0.2,https://raw.githubusercontent.com/catchymangos/-trmnl-fxstreet-calendar/364259083a66c6eca8c13335482a56f4c0cbcbcb/docs/calendar.json
+fxs,2026-12-29T14:36:23Z,2027-01-08T13:30:00Z,Nonfarm Payrolls,payrolls_k,,-6,https://raw.githubusercontent.com/catchymangos/-trmnl-fxstreet-calendar/364259083a66c6eca8c13335482a56f4c0cbcbcb/docs/calendar.json
+fxs,2026-12-29T14:36:23Z,2027-01-08T13:30:00Z,Unemployment Rate,unemployment_pct,,4,https://raw.githubusercontent.com/catchymangos/-trmnl-fxstreet-calendar/364259083a66c6eca8c13335482a56f4c0cbcbcb/docs/calendar.json
+mfb,2026-12-28T01:54:18Z,2027-01-08T13:30:00Z,Average Hourly Earnings MoM (Dec),earnings_mom_pct,0.2,0.2,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/output/myfxbook_21days.json
+mfb,2026-12-28T01:54:18Z,2027-01-08T13:30:00Z,Non Farm Payrolls (Dec),payrolls_k,25,-6,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/output/myfxbook_21days.json
+mfb,2026-12-28T01:54:18Z,2027-01-08T13:30:00Z,Unemployment Rate (Dec),unemployment_pct,4.1,4,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/be1ec905b0a5b4fdf36adae7065e3dd8b9f0ee96/output/myfxbook_21days.json
+tv,2026-12-29T18:00:19Z,2027-01-08T13:30:00.000Z,Average Hourly Earnings MoM,earnings_mom_pct,0.3,0.2,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/cd429668ca6fa36021f17b5076fe0a4f5bdc8a1d/data.json
+tv,2026-12-29T18:00:19Z,2027-01-08T13:30:00.000Z,Non Farm Payrolls,payrolls_k,67,-6,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/cd429668ca6fa36021f17b5076fe0a4f5bdc8a1d/data.json
+tv,2026-12-29T18:00:19Z,2027-01-08T13:30:00.000Z,Unemployment Rate,unemployment_pct,4.1,4,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/cd429668ca6fa36021f17b5076fe0a4f5bdc8a1d/data.json

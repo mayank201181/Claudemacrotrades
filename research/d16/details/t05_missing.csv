@@ -1,0 +1,148 @@
+series,date,status
+VVIX,2010-11-11,unknown
+VVIX,2019-07-05,unknown
+VVIX,2020-06-11,unknown
+VVIX,2021-01-22,unknown
+VVIX,2021-02-17,unknown
+VVIX,2021-05-05,unknown
+VVIX,2021-05-11,unknown
+VVIX,2021-05-20,unknown
+VVIX,2021-05-25,unknown
+DXY,2016-10-10,unknown
+DXY,2016-11-11,unknown
+BKX,2015-11-09,unknown
+BKX,2016-05-09,unknown
+HY,2013-08-30,unknown
+HY,2015-01-16,unknown
+USDJPY,1999-03-26,unknown
+USDJPY,1999-05-28,unknown
+USDJPY,1999-09-03,unknown
+USDJPY,1999-10-01,unknown
+USDJPY,2004-08-25,unknown
+USDJPY,2004-12-31,unknown
+Y10,1997-01-20,bond market closure
+Y10,1997-10-13,bond market closure
+Y10,1997-11-11,bond market closure
+Y10,1998-10-12,bond market closure
+Y10,1998-11-11,bond market closure
+Y10,1999-10-11,bond market closure
+Y10,1999-11-11,bond market closure
+Y10,2000-10-09,bond market closure
+Y10,2001-10-08,bond market closure
+Y10,2001-11-12,bond market closure
+Y10,2002-10-14,bond market closure
+Y10,2002-11-11,bond market closure
+Y10,2003-10-13,bond market closure
+Y10,2003-11-11,bond market closure
+Y10,2004-10-11,bond market closure
+Y10,2004-11-11,bond market closure
+Y10,2005-10-10,bond market closure
+Y10,2005-11-11,bond market closure
+Y10,2006-10-09,bond market closure
+Y10,2007-10-08,bond market closure
+Y10,2007-11-12,bond market closure
+Y10,2008-10-13,bond market closure
+Y10,2008-11-11,bond market closure
+Y10,2009-10-12,bond market closure
+Y10,2009-11-11,bond market closure
+Y10,2010-10-11,bond market closure
+Y10,2010-11-11,bond market closure
+Y10,2011-10-10,bond market closure
+Y10,2011-11-11,bond market closure
+Y10,2012-10-08,bond market closure
+Y10,2012-11-12,bond market closure
+Y10,2013-10-14,bond market closure
+Y10,2013-11-11,bond market closure
+Y10,2014-10-13,bond market closure
+Y10,2014-11-11,bond market closure
+Y10,2015-10-12,bond market closure
+Y10,2015-11-11,bond market closure
+Y10,2016-10-10,bond market closure
+Y10,2016-11-11,bond market closure
+Y10,2017-10-09,bond market closure
+Y10,2018-10-08,bond market closure
+Y10,2018-11-12,bond market closure
+Y10,2019-10-14,bond market closure
+Y10,2019-11-11,bond market closure
+Y10,2020-10-12,bond market closure
+Y10,2020-11-11,bond market closure
+Y10,2021-10-11,bond market closure
+Y10,2021-11-11,bond market closure
+Y10,2022-10-10,bond market closure
+Y10,2022-11-11,bond market closure
+Y10,2023-10-09,bond market closure
+Y10,2024-10-14,bond market closure
+Y10,2024-11-11,bond market closure
+Y10,2025-10-13,bond market closure
+Y10,2025-11-11,bond market closure
+Y10,2026-10-12,bond market closure
+Y10,2026-11-11,bond market closure
+Y2,1997-01-20,bond market closure
+Y2,1997-10-13,bond market closure
+Y2,1997-11-11,bond market closure
+Y2,1998-10-12,bond market closure
+Y2,1998-11-11,bond market closure
+Y2,1999-10-11,bond market closure
+Y2,1999-11-11,bond market closure
+Y2,2000-10-09,bond market closure
+Y2,2001-10-08,bond market closure
+Y2,2001-11-12,bond market closure
+Y2,2002-10-14,bond market closure
+Y2,2002-11-11,bond market closure
+Y2,2003-10-13,bond market closure
+Y2,2003-11-11,bond market closure
+Y2,2004-10-11,bond market closure
+Y2,2004-11-11,bond market closure
+Y2,2005-10-10,bond market closure
+Y2,2005-11-11,bond market closure
+Y2,2006-10-09,bond market closure
+Y2,2007-10-08,bond market closure
+Y2,2007-11-12,bond market closure
+Y2,2008-10-13,bond market closure
+Y2,2008-11-11,bond market closure
+Y2,2009-10-12,bond market closure
+Y2,2009-11-11,bond market closure
+Y2,2010-10-11,bond market closure
+Y2,2010-11-11,bond market closure
+Y2,2011-10-10,bond market closure
+Y2,2011-11-11,bond market closure
+Y2,2012-10-08,bond market closure
+Y2,2012-11-12,bond market closure
+Y2,2013-10-14,bond market closure
+Y2,2013-11-11,bond market closure
+Y2,2014-10-13,bond market closure
+Y2,2014-11-11,bond market closure
+Y2,2015-10-12,bond market closure
+Y2,2015-11-11,bond market closure
+Y2,2016-10-10,bond market closure
+Y2,2016-11-11,bond market closure
+Y2,2017-10-09,bond market closure
+Y2,2018-10-08,bond market closure
+Y2,2018-11-12,bond market closure
+Y2,2019-10-14,bond market closure
+Y2,2019-11-11,bond market closure
+Y2,2020-10-12,bond market closure
+Y2,2020-11-11,bond market closure
+Y2,2021-10-11,bond market closure
+Y2,2021-11-11,bond market closure
+Y2,2022-10-10,bond market closure
+Y2,2022-11-11,bond market closure
+Y2,2023-10-09,bond market closure
+Y2,2024-10-14,bond market closure
+Y2,2024-11-11,bond market closure
+Y2,2025-10-13,bond market closure
+Y2,2025-11-11,bond market closure
+Y2,2026-10-12,bond market closure
+Y2,2026-11-11,bond market closure
+AUDJPY,1999-02-26,unknown
+AUDJPY,1999-03-26,unknown
+AUDJPY,1999-05-28,unknown
+AUDJPY,1999-09-03,unknown
+AUDJPY,1999-10-01,unknown
+AUDJPY,1999-12-31,unknown
+AUDJPY,2004-08-25,unknown
+AUDJPY,2004-12-31,unknown
+AUDUSD,1999-02-26,unknown
+AUDUSD,1999-09-03,unknown
+AUDUSD,1999-10-01,unknown
+AUDUSD,1999-12-31,unknown

@@ -1,0 +1,18 @@
+country,unit,fy,date,net,gross,quality,source,source2,net_basis,terms,prior_net,change_net,prior_gross,change_gross
+IN,INR tn,2010,2010-02-26,3.4501,,plan,in_bs201011.json,PDF p12,net market borrowing,net market borrowing,,,,
+IN,INR tn,2011,2011-02-28,3.43,,plan,in_bs201112.json,PDF p24,net market borrowing,excluding separate T-bill line,3.4501,-0.0201,,
+IN,INR tn,2012,2012-03-16,4.79,,plan,in_bs201213.json,PDF p23,net market borrowing,dated securities,3.43,1.36,,
+IN,INR tn,2013,2013-02-28,,,budget,in_bs201314.json,PDF p1,,speech only,4.79,,,
+IN,INR tn,2014,2014-07-10,,,budget,in_bs201415.json,PDF p1,,"full budget only, first interim absent",,,,
+IN,INR tn,2015,2015-02-28,,,budget,in_bs201516.json,PDF p1,,speech only,,,,
+IN,INR tn,2016,2016-02-29,,,budget,in_bs201617.json,PDF p1,,speech only,,,,
+IN,INR tn,2017,2017-02-01,3.48,,plan,in_bs201718.json,PDF p26,net market borrowing,after buybacks,,,,
+IN,INR tn,2018,2018-02-01,,,budget,in_bs201819.json,PDF p1,,speech only,3.48,,,
+IN,INR tn,2019,2019-02-01,,,budget,in_bs201920(I).json,PDF p1,,"interim, wire ccbf04340a is indicative only",,,,
+IN,INR tn,2020,2020-02-01,5.36,,plan,in_bs202021.json,PDF p33,net market borrowing,net against 4.99 revised for prior FY,,,,
+IN,INR tn,2021,2021-02-01,,12,plan,in_bs202122.json,PDF p29,,approx market borrowing,5.36,,,
+IN,INR tn,2022,2022-02-01,,14.5,plan,in_bs202223.json,PDF p1,,round gross from 805e24f665,,,12,2.5
+IN,INR tn,2023,2023-02-01,11.8,15.4,plan,in_bs2023_24.json,PDF p30,net market borrowing,"dated securities, rounded as in speech",,,14.5,0.9
+IN,INR tn,2024,2024-02-01,11.75,14.13,plan,in_bs2024_25(I).json,PDF p28,net market borrowing,"interim, before July revision",11.8,-0.05,15.4,-1.27
+IN,INR tn,2025,2025-02-01,11.54,14.82,plan,in_bs2025_26.json,PDF p23,net market borrowing,dated securities,11.75,-0.21,14.13,0.69
+IN,INR tn,2026,2026-02-01,11.7,17.2,plan,in_bs2026_27.json,PDF p23,net market borrowing,dated securities,11.54,0.16,14.82,2.38

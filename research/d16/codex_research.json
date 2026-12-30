@@ -1,0 +1,219 @@
+[
+  {
+    "topic": 1,
+    "headline": "The official China manufacturing PMI surprise matched the later private final in 69/136 same-month pairs. A simple beat guess got 70/136.",
+    "n": 136,
+    "base_rate": "Always guessing a private beat got 70/136. After an NBS surprise of at least one prior standard deviation, the same sign got 17/28 versus 15/28 for that guess.",
+    "caveat": "Jan 2010–Nov 2026 reference months. Private calendar forecasts begin Oct 2012. Survey medians and poll cutoffs are unverified. Private-first months and ties are excluded.",
+    "assets": [
+      "AUDUSD",
+      "USDCNH",
+      "Copper",
+      "HSCEI"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "The apparent 5/7 December-to-January match rate was also 5/7 for always guessing a private miss. Across all eligible months following NBS got one fewer right than always guessing a beat."
+  },
+  {
+    "topic": 2,
+    "headline": "On ISM manufacturing headline beats with prices below forecast, gold fell 20/24 times from just before 10:00 to 10:30 New York. From the same anchor to the next 13:30 it fell only 11/24 times.",
+    "n": 24,
+    "base_rate": "Gold fell on 60/113 first half-hours, 36/52 headline beats and 16/28 other headline beats. Next 13:30 NY was lower on 57/115 releases.",
+    "caveat": "THIN. Intraday gold starts May 2017, with spot then GC. Shared announcements and calendar forecast quality limit attribution.",
+    "assets": [
+      "TU",
+      "TY",
+      "DXY",
+      "DX",
+      "USDJPY",
+      "ES",
+      "gold"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "The idea that prices take over in tightening years failed at the 15:00 NY close. From 10:00−, 10y futures followed prices on 8/27 conflicts and the headline on 19/27. The headline won 38/59 across all nonzero headline surprises in those years."
+  },
+  {
+    "topic": 3,
+    "headline": "On seven opposing euro flash headline and core surprises, EUR/USD moved a median 2.9 pips in absolute terms from immediately before the release to 60 minutes later.",
+    "n": 7,
+    "base_rate": "8.4 pips on 24 double in-lines and 6.45 on all 160 paired flashes from 30 Aug 2013 through 1 Dec 2026. EUR/USD rose in 3/7 vs 74/160.",
+    "caveat": "THIN. All seven had subsequent US news. Country direction known on only four. Forecast medians unverified, historical futures coverage uneven.",
+    "assets": [
+      "EURUSD",
+      "Schatz futures",
+      "Bund futures",
+      "Euribor futures",
+      "BTP-Bund spread"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "On headline beats with core misses, Schatz, Bund and Euribor rose as EUR/USD fell on 3/3 by local closes vs 11/38. At 60 minutes it was only 1/3 vs 8/39. The close includes the Fed, jobs or ISM each time."
+  },
+  {
+    "topic": 4,
+    "headline": "When 0 < |payroll surprise| < 50k and unemployment and pay both contradicted payrolls, the two-year Treasury future followed the components 12/13 times from just before 08:30 to 09:30 New York.",
+    "n": 13,
+    "base_rate": "TU went against payrolls in 41/112 ordinary and 75/231 all nonzero-surprise first hours. With the same disagreement but gaps of at least 50k, 13/26.",
+    "caveat": "Early 8 January calendars differ by 42k on payrolls and 0.1pp on monthly pay. No verified median. THIN. Only 7/13 by the next 15:00 close versus 39/107 ordinary. Futures prices only intraday. Poll composition unverified.",
+    "assets": [
+      "US two-year par yield",
+      "TU",
+      "DXY",
+      "DX",
+      "USDJPY",
+      "ES",
+      "gold"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "A negative month looked like a warning for the next print with 21 misses in 37, but 31 cases came by end-2010. Since then just 2/6 missed versus 82/190 comparable releases."
+  },
+  {
+    "topic": 5,
+    "headline": "Russell 2000 rose on 10/12 wide-HY, low-VIX starts from the first joint close to five NYSE closes later. The latest window ended 28 Dec.",
+    "n": 12,
+    "base_rate": "Russell up 3,575/6,565 eligible dates. Median +1.00% on starts vs +0.32% on all. Wide HY alone gave 6/11 vs 3,575/6,565.",
+    "caveat": "THIN. Six starts fell in 2000–01. Only two came after 2015. Credit dates are observations available with a lag. Requiring a complete 756-close history leaves 7/9 Russell advances vs 3,009/5,538.",
+    "assets": [
+      "ICE US HY OAS",
+      "VIX",
+      "VVIX",
+      "Russell 2000",
+      "KBW Bank Index",
+      "USDJPY",
+      "AUDJPY",
+      "US 10y",
+      "S&P 500",
+      "DXY"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "A wide spread did not reliably pull VIX higher. VIX rose from the first joint close to the tenth NYSE close on 5/11 starts vs 2,981/6,430 eligible dates. Adding a VVIX low left just one completed case."
+  },
+  {
+    "topic": 6,
+    "headline": "At 29 Dec delivery marks, the January reset implies net buying of 5.93% of silver and 5.69% of lean-hog open interest. Farm proxy buyers beat sector peers in 59/96 ten-session leads but 42/97 BCOM rolls.",
+    "n": 97,
+    "base_rate": "105/196 eligible farm observations beat peers over the two lead legs, then 99/199 from January business day 5 close to day 10 close.",
+    "caveat": "17 overlapping January cross-sections. Earlier index-trader weights proxy farm drift. Silver is outside this sample. OI covers 20 of 27 markets and the top two switch at a 50% BCOM mix.",
+    "assets": [
+      "BCOM",
+      "S&P GSCI",
+      "Silver",
+      "Lean hogs",
+      "Natural gas",
+      "ULSD",
+      "Cotton",
+      "Sugar"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "Buying concentrated in the roll looked plausible from the change in index positions. Proxy buyers actually lagged peers by 0.46 percentage points at the median during the roll, versus a 0.03 point lag overall."
+  },
+  {
+    "topic": 7,
+    "headline": "When 10y began above its 50-session mean and payrolls came by session five, the 10y swap spread widened only once from the last December close to the fifth January close. Eight narrowed and two were flat.",
+    "n": 11,
+    "base_rate": "1/11 wider vs 56/125 comparable month openings. Median −1.85 bp vs 0 bp. SOFR alone gave 1/2 vs 16/37.",
+    "caveat": "THIN. Mixed LIBOR to 2021 and SOFR from 2022. The only rise was 0.03 bp. No verified January 2027 aggregate IG forecast. Final December state pending.",
+    "assets": [
+      "US 10y",
+      "US 30y",
+      "5s30s",
+      "10y USD swap spread",
+      "30y USD swap spread",
+      "US IG OAS",
+      "Moody’s Baa and Aaa spreads"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "A general January Treasury selloff was hard to see. From the last December close to the fifth bond session, 10y rose 16/29 vs 184/348 all months. By the tenth it rose 13/29 vs 186/348. The old swap pattern weakened under SOFR, with 10y spreads wider on 4/8 January five-session windows vs 45/93 all."
+  },
+  {
+    "topic": 8,
+    "headline": "The +7bp effective SOFR premium a calendar week before 31 December has no prior December match. All four qualifying non-December turns ended above +5bp. Reserves rose after all four, while Fed credit rose once.",
+    "n": 4,
+    "base_rate": "22/104 month-ends closed above +5bp. Over the next calendar month reserves rose in 52/103 and Reserve Bank credit in 40/103. At D−3 the two December matches ended at +9bp and +22bp.",
+    "caveat": "Three matches in 2019. The +7bp 24 Dec 2026 fixing was not public until 28 Dec. Both the last rate known on the 24th and the effective D−5 reading were +4bp. SRF uses total overnight repo since launch.",
+    "assets": [
+      "SOFR",
+      "IORB",
+      "IOER",
+      "4w bills",
+      "13w bills",
+      "EURUSD",
+      "USDJPY",
+      "SRF"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "Higher reserve balances do not establish Fed easing. Treasury's account fell in all four cases, while Reserve Bank credit rose in just one."
+  },
+  {
+    "topic": 9,
+    "headline": "Korea cut 20/30/50y guidance to 30% ±5pp after 10s30s steepened 11.7bp in ten sessions. Japan flattened before all five long-share cuts, on just one announcement day, then on all five second days.",
+    "n": 5,
+    "base_rate": "Japan 30y less 10y fell on 12/16 ten-session run-ups, 6/17 announcement days and 9/16 second days. By the second close after the plan 3/5 cuts were flatter than at D−1 vs 8/16.",
+    "caveat": "THIN. Japan alone has matched historical share cuts. One cut increased absolute long supply. Korea released at 17:00 KST on 29 Dec, after the last eligible close. Its net cut is ₩18.1tn against the first 2026 plan vs ₩17.1tn in the latest release.",
+    "assets": [
+      "KTB",
+      "JGB",
+      "Bund",
+      "gilt",
+      "BTP",
+      "India G-Sec",
+      "Indonesia SBN",
+      "10s30s"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "Four of five Japanese share cuts ended January with a flatter curve vs 8/16 overall. The only D0 flattener, 26 Dec 2025, reversed by January-end."
+  },
+  {
+    "topic": 10,
+    "headline": "After a CSI 300 drawdown of at least 10%, the index rose from the pre-report close through D0 +1 in 11/12 high-volatility cases but only 2/5 low-volatility cases. The 29 December setup falls in the latter group.",
+    "n": 17,
+    "base_rate": "Positive through +1 on 367/730 comparable high-volatility days and 417/846 low-volatility days after a drawdown of at least 10%. D0 is the first close after the report.",
+    "caveat": "THIN. Buying can precede disclosure. Multiple statements overlap and coverage before 2019 is incomplete. No historical cases within 2% of a 252-close high. CSI 300 was 22.68% off that high on 29 December.",
+    "assets": [
+      "CSI 300",
+      "SSE 50",
+      "CSI 1000",
+      "HSCEI",
+      "USDCNH",
+      "China 10y",
+      "SSE SOE 100 ETF",
+      "Central 50 ETF"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "The initial SOE 100 ETF lead over CSI 1000 showed up 15/21 times on D0 versus 1337/2807 ordinary days, but only 11/21 through +2 versus 1302/2731."
+  },
+  {
+    "topic": 11,
+    "headline": "Within two months of a BoJ hike, 10y JGB yields rose on 14 of 16 auction days, a median 1.70bp from the previous Tokyo close.",
+    "n": 16,
+    "base_rate": "149/264 higher, median +0.40bp on all 10y sale days in 2005–26. By the second subsequent close 9/16 were higher vs 137/264.",
+    "caveat": "Eight hike episodes and only one qualifying January. MOF 28–29 Dec missing. Futures history ends 1 May 2026.",
+    "assets": [
+      "10y JGB",
+      "30y JGB",
+      "10y JGB futures",
+      "USDJPY"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "January 10y yields rose 14/22 times on auction day vs 149/264 overall. By the second subsequent close it was 11/22 vs 137/264, with a zero median move vs +0.10bp."
+  },
+  {
+    "topic": 12,
+    "headline": "Both following one-month HIBOR fixings moved beyond the borrowing morning’s fixing in its initial direction in five of five completed cases above HK$5bn. The 28 December fixing fell and the 29 December fixing fell another 5.61bp.",
+    "n": 5,
+    "base_rate": "2,301/4,856 nonflat Hong Kong fixing days from 2005. Both +1 and +2 are measured from D0 in the direction of the prior fixing to D0 move. Simple chance 2.4%.",
+    "caveat": "THIN. The 11:15 fixing preceded overnight use. Both past declines fell on quarter-ends. The HKMA export stops on 26 November 2025. Later draws come from press reports. The balance round trip corroborates the reported 28 December HK$35.3bn scale.",
+    "assets": [
+      "Overnight HIBOR",
+      "1m HIBOR",
+      "3m HIBOR",
+      "HIBOR minus SOFR",
+      "USDHKD",
+      "Fed funds",
+      "SORA",
+      "USDJPY",
+      "USDSGD"
+    ],
+    "as_of": "2026-12-29",
+    "why_rejected": "The apparent run of five shrank to three when each separate daily move had to match D0, versus 1,721/4,856 ordinary nonflat dates. USDHKD extended the D0 move on both later closes only 1/5 times versus 1,994/5,621."
+  }
+]

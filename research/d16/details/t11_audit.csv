@@ -1,0 +1,9 @@
+date,2Y,10Y,30Y,JGB_future,USDJPY,JP,futures,NY,yen_asof,net_yen
+2026-12-22,1.872,2.754,3.998,,161.655,print,blank,print,,
+2026-12-23,1.883,2.774,4.014,,161.79401,print,blank,print,2026-12-21,-18220
+2026-12-24,1.892,2.774,4.023,,161.95399,print,blank,print,,
+2026-12-25,1.892,2.765,4.032,,,print,blank,closed,,
+2026-12-26,,,,,,closed,closed,closed,,
+2026-12-27,,,,,,closed,closed,closed,,
+2026-12-28,,,,,162.69,blank,blank,print,,
+2026-12-29,,,,,162.748,blank,blank,print,,

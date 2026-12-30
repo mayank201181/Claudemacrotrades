@@ -1,0 +1,15 @@
+source,snapshot_utc,release_utc,title,forecast,previous
+tv,2026-12-29T18:00:19Z,2027-01-04T15:00:00.000Z,ISM Manufacturing Employment,,54.2
+tv,2026-12-29T18:00:19Z,2027-01-04T15:00:00.000Z,ISM Manufacturing Prices,,70.2
+tv,2026-12-29T18:00:19Z,2027-01-04T15:00:00.000Z,ISM Manufacturing PMI,,55.4
+tv,2026-12-29T18:00:19Z,2027-01-05T15:00:00.000Z,ISM Manufacturing Employment,,54.2
+tv,2026-12-29T18:00:19Z,2027-01-05T15:00:00.000Z,ISM Manufacturing Prices,69.3,70.2
+tv,2026-12-29T18:00:19Z,2027-01-05T15:00:00.000Z,ISM Manufacturing PMI,55.1,55.4
+fxs,2026-12-29T14:36:23Z,2027-01-05T15:00:00Z,ISM Manufacturing Employment Index,,54.2
+fxs,2026-12-29T14:36:23Z,2027-01-05T15:00:00Z,ISM Manufacturing PMI,,55.4
+fxs,2026-12-29T14:36:23Z,2027-01-05T15:00:00Z,ISM Manufacturing Prices Paid,,70.2
+fflive,2026-12-28T01:53:50Z,2027-01-05T15:00:00Z,ISM Manufacturing PMI,,
+fflive,2026-12-28T01:53:50Z,2027-01-05T15:00:00Z,ISM Manufacturing Prices,,
+mfb,2026-12-28T01:54:18Z,2027-01-05T15:00:00Z,ISM Manufacturing Employment (Dec),54.2,54.2
+mfb,2026-12-28T01:54:18Z,2027-01-05T15:00:00Z,ISM Manufacturing PMI (Dec),55.5,55.4
+mfb,2026-12-28T01:54:18Z,2027-01-05T15:00:00Z,ISM Manufacturing Prices (Dec),68,70.2
