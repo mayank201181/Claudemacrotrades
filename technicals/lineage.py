@@ -20,14 +20,15 @@ from . import indicator_retention as retained
 from .feeds import ECB_CURVE, SLOPES
 from .indicators import CATALOG, latest
 from .publish import encoded
-from .sovereign_tail import NATIVE
+from .sovereign_tail import BUNDESBANK, NATIVE
 from .yield_feed import BONDS
 
 SOVEREIGN = set(BONDS) | set(ECB_CURVE) | SLOPES
 SOURCES = {NATIVE: "Investing benchmark", TREASURY_PROVIDER: "US Treasury par curve",
            BOE_PAR: "BoE published par", BOE_FITTED: "BoE fitted par",
            "Japan MOF 15:00 JST constant-maturity JGB curve": "Japan MOF JGB",
-           "RBA F2 interpolated Australian government closing yield": "RBA F2"}
+           "RBA F2 interpolated Australian government closing yield": "RBA F2",
+           BUNDESBANK: "Bundesbank midday fixing"}
 ECB, UNKNOWN = "ECB AAA zero coupon", "Source unverified"
 TITLES = set(SOURCES.values()) | {ECB, UNKNOWN}
 STUDIES = {s["id"] for s in CATALOG}
