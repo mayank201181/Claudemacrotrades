@@ -1,0 +1,12 @@
+# Python 3.12. Tested direct dependencies for the dated C31 replay.
+numpy==2.3.5
+pandas==2.2.3
+requests==2.32.3
+holidays==0.111
+exchange_calendars==4.13.4
+openpyxl==3.1.5
+xlrd==2.0.1
+pyarrow==27.0.0
+pytest==9.2.0
+matplotlib==3.10.8
+QuantLib==1.44

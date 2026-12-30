@@ -1,0 +1,11 @@
+{
+  "topic": "C31 | What followed large Asia flows",
+  "headline": "No Asia flow test passed the 10% false-discovery cut. After five-session foreign selling in the bottom decile, KOSPI rose 0.12% on average over the next five measured sessions versus 0.32% after comparable price moves with ordinary flows.",
+  "n": 689,
+  "base_rate": 0.570391872,
+  "caveat": "T00641 uses 689 matched release dates and 436 distinct controls. The base rate is the fraction of positive control returns, versus 56.46% after selling. Measurement starts at the first close following publication. Histories and release clocks vary. Fresh New York KRW and TWD observations begin only in March 2024.",
+  "assets": ["FX", "Rates", "Equity", "Commodity", "Volatility"],
+  "as_of": "2026-12-26",
+  "grade": "D",
+  "why_rejected": "The KOSPI gap reversed from −0.77 percentage points through 2018 to +0.22 in 2019–26. The pooled placebo p was 0.542 and q was 1. The difference fell to −0.02 points on nonoverlapping entries. No forward comparison earned A."
+}

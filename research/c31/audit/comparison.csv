@@ -1,0 +1,15 @@
+measure,exported,independent,exported_minus_independent,same_at_export_precision
+paired_dates,689,689,0,True
+kospi_after_pct,0.122217547,0.1222175466,3.839946278e-10,True
+kospi_control_pct,0.322632851,0.3226328508,2.006284028e-10,True
+h10_krw_pct_per_bn_early,0.615537499,0.6155374986,4.17332835e-10,True
+h10_krw_pct_per_bn_late,0.134744226,0.1347442258,1.553832896e-10,True
+distinct_controls,436,436,0,True
+gap_pct,-0.200415304,-0.2004153042,1.833661833e-10,True
+up_fraction,0.564586357,0.564586357,-3.918720903e-11,True
+control_up_fraction,0.570391872,0.5703918723,-2.786647579e-10,True
+placebo_probability,0.542228886,0.5422288856,4.427785916e-10,True
+pre_gap_pct,-0.7687869,-0.7687869003,2.947297961e-10,True
+pre_n,291,291,0,True
+late_gap_pct,0.215152873,0.2151528729,1.270676619e-10,True
+late_n,398,398,0,True

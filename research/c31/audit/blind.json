@@ -1,0 +1,54 @@
+{
+  "sha256": {
+    "state": "daed3524287135e4f067265618fd706122ab4bc4ba4c6c3ffa0d78731de95677",
+    "exchange": "c12c2833e911efbdd0d7472b00cfe3ee75270eb9d51967def630f4b978a3cff2",
+    "krw_daily": "147b85af5a4a066a1792230ea7b796b99da767f966252008edfe4bf96b0d2e90",
+    "krw_hourly": "451457afd20becb385a3537b8886a1da8c34d886e725f31c2946eaf1c9f82f1b",
+    "kospi": "c750dbc1540f51e29eeab8c694b88331b7da4b1f0471dcb8311c91ed6f599328",
+    "fed": "e7a5608c4c897921dad9f97d1cc4449d180f6853c986ee92ceb3a399696690de"
+  },
+  "kospi_sell_decile_5d_then_5d": {
+    "all": {
+      "n": 689,
+      "distinct_controls": 436,
+      "event_pct": 0.12221754661600537,
+      "control_pct": 0.3226328507993716,
+      "gap_pct": -0.20041530418336617,
+      "event_share_up": 0.5645863570391872,
+      "control_share_up": 0.5703918722786647
+    },
+    "placebo": {
+      "invalid": 0,
+      "exceedances": 1084,
+      "p": 0.5422288855572214
+    },
+    "through_2018": {
+      "n": 291,
+      "distinct_controls": 181,
+      "event_pct": -0.23986853733404442,
+      "control_pct": 0.5289183629606854,
+      "gap_pct": -0.7687869002947298,
+      "event_share_up": 0.5120274914089347,
+      "control_share_up": 0.6185567010309279
+    },
+    "2019_to_2026": {
+      "n": 398,
+      "distinct_controls": 255,
+      "event_pct": 0.3869588793533533,
+      "control_pct": 0.17180600648042102,
+      "gap_pct": 0.21515287287293233,
+      "event_share_up": 0.6030150753768844,
+      "control_share_up": 0.535175879396985
+    }
+  },
+  "h10_krw_on_kospi_foreign": {
+    "through_2018": {
+      "n": 3337,
+      "pct_per_usd_bn": 0.6155374985826672
+    },
+    "2019_to_2026": {
+      "n": 1885,
+      "pct_per_usd_bn": 0.1347442258446167
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seed": 20261227,
+  "draws": 2000,
+  "alpha": 0.1,
+  "hypotheses": 50186,
+  "eligible": 39558,
+  "accepted": 0,
+  "main": 34080,
+  "strict_fx": 10576,
+  "additional": [
+    2288,
+    1050,
+    1776,
+    416
+  ],
+  "as_of": "2026-12-26T16:28:00+00:00",
+  "paired": 28761
+}
