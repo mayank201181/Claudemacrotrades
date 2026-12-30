@@ -1,0 +1,15 @@
+# CPython 3.12.14. Also needs the repository's standard Python dependencies.
+pandas==2.2.3
+numpy==2.3.5
+scipy==1.17.0
+openpyxl==3.1.5
+xlrd==2.0.1
+pyarrow==22.0.0
+exchange_calendars==4.13.4
+numba==0.63.1
+matplotlib==3.10.7
+holidays==0.110
+pytest==9.2.0
+requests==2.32.3
+beautifulsoup4==4.15.0
+pytz==2026.6

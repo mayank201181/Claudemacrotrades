@@ -1,0 +1,61 @@
+# C43 · Asian equity index volatility
+
+[Five-line answer and evidence](verdict.md) · [Latest local states](vol_state.json) · [Coverage and independent check](completeness.md) · [Precommitted design](frozen.md)
+
+The panel ends on 25 December 2026 by local market date. Every forward statistic requires an observed endpoint. The last Japanese observation is 25 December, the last US one 24 December. VSTOXX uses 23 December, the last XEUR session under the scheduled-close check. A later cash mark cannot fill a missing volatility index.
+
+## Reading the files
+
+| Question | Entry point | How to read it |
+|---|---|---|
+| Are levels high or low? | [vol_state.json](vol_state.json), [today.json](today.json) | Percentiles are on 0–100. Like days have the same trailing one-year rank bucket and the same sign of IV less recent RV. The three- and ten-year ranks are context. Each normal uses all eligible days for that state definition. Empty means stale or insufficient history. |
+| Was there a premium? | [premium.csv](premium.csv), [by_year.csv](by_year.csv), [by_month.csv](by_month.csv), [shocks.csv](shocks.csv) | Group by the date of the IV mark. `own` uses each history and `joint9` intersects the nine continuing, non-China markets. The worst month is the minimum of monthly medians with ten or more complete starts. |
+| What moved together? | [spot_vol.csv](spot_vol.csv), [overnight.csv](overnight.csv), [currency.csv](currency.csv), [term.csv](term.csv) | `signals` includes observable triggers through the cutoff. `n_cash`, `n_iv`, `n_windows` and the horizon-specific counts are completed observations. KOSPI designates broad cash, VKOSPI designates KOSPI 200 in the dual Korean comparison. |
+| Did a spread converge? | [relative.csv](relative.csv), [relative_paths.csv](relative_paths.csv) | In these two files both tails are oriented towards the starting median. In the test ledger the field is a **decline** in the raw spread. Multiply the low-tail effect by −1 to read it as narrowing. `gradeable` means no missing step. Blank hit times include timeouts. |
+| What happened on a given day? | [state_dates.csv](state_dates.csv), [calendar.csv](calendar.csv), [event_outcomes.csv](event_outcomes.csv), [currency_dates.csv](currency_dates.csv) | ISO local dates, z scores, flags, returns and forward differences. Blank means unavailable. Events require the public schedule or conservative rule to have been in force before the signal. |
+| What survived the checks? | [tests.csv](tests.csv), [periods.csv](periods.csv), [thin.csv](thin.csv), [class_drops.csv](class_drops.csv) | Join on `test`, then `period`. Tests use decimal shares, volatility points or log percent as specified by `unit`. `ASIA` uses calendar dates, with broad KOSPI just once in T3. `aux.` identifies ungraded shorter horizons or sparse auxiliary breakdowns. |
+
+**An example.** In `T4.wide.NKVI`, the share of eligible upper-half dates followed by a decline in the spread is 0.59221999. That is the [research card](codex_research.json) base rate. The event share is 0.70967742. The primary test scores the **mean size** of the decline. The raw mean is 2.1562. Subtracting the era-specific upper-half average gives 1.5357, while the prior-match difference is 1.0444. Raw means across eras have different weights from the test, so subtracting the two printed pooled means will not generally reproduce `effect`.
+
+## Information dates
+
+- [markets.csv](markets.csv) lists counts before and after clock screens, first and last dates, full OHLC availability, denominator floors, z support and input hashes. [segments.csv](segments.csv) identifies the feeds. [clocks.csv](clocks.csv) gives both January and July UTC ordering. Read `accepted` before using an order. Tied clocks have equal rank. Local venue hours are reference bounds. They cannot reproduce all past early closes, auction times and historical rule changes.
+- A cash observation keeps its local date. A mark is usable only after both underlying and volatility marks are available. The primary close-to-close comparisons describe index moves. The delayed columns move both endpoints forward one session, subject to the split and availability. VX uses simultaneous US monthly settlements and the European curve uses the previous dated pair. Asian observations can see VIX only from a strictly earlier US date within five days.
+- Shared-class breadth uses the previous calendar day or the latest observed fraction carried at most four calendar days before that lag. It feeds matching only. No cash, IV or FX price is carried to create a return. Cboe yields alone enter the rate breadth, avoiding uncertain official publication lags. Early FX end times and London label proxies never enter the NY17 analysis.
+- The four Asian spreads always compare those **asynchronous** closes, including at the endpoint. A change in US volatility after the Asian mark can account for narrowing. The data cannot establish a simultaneous international price discrepancy.
+
+### FX label test
+
+The pinned C28 reader places both series on a common weekday grid **before** taking changes. At each date it correlates the Yahoo log change with the independently dated change one weekday earlier, on the same day and one weekday later. The diagnostic clips each log change to ±0.05, uses at least 30 pairs and splits the sample into 2000–09, 2010, 2011–18 and 2019–26. Separate checks use the daily open, close and high-low midpoint, the last hourly mark, Fed H.10 or ECB references and Dukascopy NY17 where available. A fixing is a date reference, never a substituted NY close.
+
+- Dollar-yen daily closes in 2019–26 line up with the **prior** Dukascopy NY17 change at 0.932 on 2,045 pairs, against 0.042 same day and 0.014 next. The high-low midpoint instead aligns on the same date at 0.970. Relabelling the entire daily bar would misplace part of it.
+- Dollar-won and dollar-Taiwan daily closes correlate 0.241 and 0.240 on the same date with Fed H.10 in that interval. Hourly-grid last marks give 0.824 and 0.740 over 664 same-day pairs each. Separate freshness and stale-price checks then screen the hourly history.
+- [Paired counts and correlations](fx_dates.csv) · [Minute archive versus hourly bars by daylight saving period](fx_clock_checks.csv) · [Rejected or repaired observations](fx_exceptions.csv). For instance, pre-August 2003 dollar-yen summer hourly changes correlate 0.930 one hour later and 0.034 at the same hour. C28 handles this archive offset before daily aggregation. The FX denominator requires adjacent fresh NY17 bars. The trigger uses the last NY date strictly before the Asian date. For subsequent FX changes, measurement starts at the first NY close on or after the Asian signal date.
+
+### Rolls and sources
+
+- [Commodity switches](rolls.csv) report the old and new trading dates, scheduled expiry, delivery month, evidence and adjustment. When both serials can be observed together the difference removes the contract jump. An opening-gap link removes any real overnight movement as well. Gold uses spot. The daily futures move is a roll-clean change relative to the prior absolute raw front, floored at one unit, allowing negative WTI prices.
+- [Volatility serials](vol_rolls.csv) record first use and changes. VX dates are expiries under CFE rule 1202(b). Pre-26 March 2007 prices are divided by ten per [CFE-IC-2007-003](https://cdn.cboe.com/resources/regulation/circulars/general/CFE-IC-2007-003.pdf). Exclude final settlements, zero prices and non-adjacent months. FVS dates are the **first of the delivery month**, a label only. C43 uses adjacent archived serials beyond the current month and the previous observation no more than five days old. Slope always uses two same-date marks. There are no returns on stitched volatility futures.
+- [indices.csv](indices.csv) distinguishes first source date, history gate, first and last clean paired marks and missing observations. [Source comparisons](index_checks.csv) include the original failed Taiwan check. [Cash checks](cash_checks.csv) cover overlaps in the shared universe. [sources.csv](sources.csv) contains URLs and SHA-256 hashes with UTC capture times or immutable Git revisions. A 403 identifies an unavailable file and a zero-byte placeholder. Prior literature has its own [dated ledger](prior_research.csv). The source archives are public, and remote histories may be revised.
+
+## Inference and costs
+
+- The [freeze](frozen.md) defines all rules, including sample gates, directional hypotheses, controls and minimum support. For each individual series calculate the signed event outcome relative to that market’s era-specific eligible mean, then average across the events on each calendar date. In `tests.csv` the actual effect is stored before orientation, with `sign` giving the predicted direction. T1.positive is the incidence of IV above future RV relative to one half. Its placebo pairs the same IV with rotated future RV. For all other tests the outcomes rotate together while the origin states and reference means remain fixed.
+- Each draw in [placebo_offsets.csv](placebo_offsets.csv) applies to all markets on the union session calendar. `p` includes one in numerator and denominator, counting rotations with less than half the dates as adverse. `p_valid_only` drops those rotations for comparison. `p_calendar_year` preserves each calendar year. Only the two-era full-sample `p` enters the single 10% Benjamini–Hochberg adjustment. Here q denotes the adjusted p-value. Date clustering preserves common shocks, but overlapping windows remain dependent.
+- Controls are the five closest earlier eligible non-events from at most 1,826 days ago, all measured before the event. The incidence test uses all prior eligible starts as candidate controls. Match and disjoint estimates have their own counts. The grade tests signed mean effects. Median, unmatched, disjoint and delayed-close results can disagree without implying an arithmetic error.
+- [Round trips](costs.csv) follow Hurst, Ooi and Pedersen, [Exhibit B1](https://www.aqr.com/-/media/AQR/Documents/Insights/Journal-Article/AQR-JPM-Fall-2017.pdf), with regional risk floors using [BIS Asia-Pacific](https://www.bis.org/publications/foreign-exchange-markets-asia-pacific.pdf) and [Galati](https://www.bis.org/publications/working-paper-93-trading-volumes-volatility-and-spreads-foreign-exchange-markets-evidence-emerging-market-countries.pdf). The ledger distinguishes assumptions and the double rate through 2002. All scored volatility-index observations start after 2002. `rt` names the applicable underlying cost. `signed_cash_less_rt` applies the prespecified direction to the cash return and deducts the round trip. The spot-up table also shows the original cash direction after costs. The one-point gap sensitivity is an assumption. A cash round trip cannot be subtracted from an IV point as though they shared units.
+
+## Reproduction
+
+Run from this branch at repository root with CPython 3.12, the repository’s standard dependencies and [requirements.txt](requirements.txt). Keep `C43_WORK` outside the checkout. The readers resolve the [pinned files](pins.csv) from Git objects or the public immutable URLs and verify each digest before import. Public archives require network access on the first build. No credentials are needed.
+
+```sh
+export C43_WORK=/workspace/scratch/c43
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python research/c43/run.py
+python research/c43/charts.py
+python research/c43/independent.py
+python -m pytest -q research/c43 -p no:cacheprovider
+```
+
+The first command after the exports builds all primary results and the scratch-only locator for the independent reader. `--reuse-markets` accepts an existing local stage only after checking the manifest and panel hashes. For an exact historical replay retain the original response cache outside Git. On a fresh capture compare receipts and source coverage before comparing outcomes. The tests run without network access against the committed summaries and synthetic inputs. They independently recompute the adjustment with SciPy, enforce event clocks and the period boundary, reconcile samples and grades, and compare the [five blinded statistics](verification.csv).

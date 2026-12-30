@@ -1,0 +1,181 @@
+{
+  "NKVI": {
+    "last_date": "2026-12-25",
+    "state": {
+      "close": 21.21,
+      "percentile_1y": 0.826446,
+      "percentile_3y": 20.656635,
+      "percentile_10y": 53.973781,
+      "implied_less_recent_rv21": -5.051447,
+      "like": "low_below",
+      "n": 63,
+      "median_iv_less_next_rv21": 3.332753,
+      "normal_median": 3.899936,
+      "normal_n": 3654,
+      "grade": "C",
+      "median_next_rv21": 13.944418,
+      "normal_next_rv21": 17.571375,
+      "sentence": "In 63 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +3.33 points versus +3.90 normally."
+    }
+  },
+  "VKOSPI": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 41.0,
+      "percentile_1y": 13.580247,
+      "percentile_3y": 70.42641,
+      "percentile_10y": 90.522876,
+      "implied_less_recent_rv21": -11.437785,
+      "like": "middle_below",
+      "n": 848,
+      "median_iv_less_next_rv21": 2.214009,
+      "normal_median": 1.674642,
+      "normal_n": 3887,
+      "grade": "D",
+      "median_next_rv21": 15.918407,
+      "normal_next_rv21": 15.16592,
+      "sentence": "In 848 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +2.21 points versus +1.67 normally."
+    }
+  },
+  "VHSI": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 18.71,
+      "percentile_1y": 17.682927,
+      "percentile_3y": 9.442935,
+      "percentile_10y": 27.420667,
+      "implied_less_recent_rv21": 4.555333,
+      "like": "middle_above",
+      "n": 2028,
+      "median_iv_less_next_rv21": 2.806795,
+      "normal_median": 2.760747,
+      "normal_n": 3616,
+      "grade": "C",
+      "median_next_rv21": 17.46063,
+      "normal_next_rv21": 17.634363,
+      "sentence": "In 2,028 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +2.81 points versus +2.76 normally."
+    }
+  },
+  "INDIAVIX": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 12.66,
+      "percentile_1y": 28.893443,
+      "percentile_3y": 30.177112,
+      "percentile_10y": 24.387255,
+      "implied_less_recent_rv21": 0.593668,
+      "like": "middle_above",
+      "n": 2542,
+      "median_iv_less_next_rv21": 3.504674,
+      "normal_median": 3.438688,
+      "normal_n": 4299,
+      "grade": "C",
+      "median_next_rv21": 13.853961,
+      "normal_next_rv21": 13.744757,
+      "sentence": "In 2,542 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +3.50 points versus +3.44 normally."
+    }
+  },
+  "AVIX": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 9.77,
+      "percentile_1y": 1.181102,
+      "percentile_3y": 1.185771,
+      "percentile_10y": 0.811239,
+      "implied_less_recent_rv21": -3.752785,
+      "like": "low_below",
+      "n": 138,
+      "median_iv_less_next_rv21": 1.141644,
+      "normal_median": 1.87441,
+      "normal_n": 3208,
+      "grade": "D",
+      "median_next_rv21": 10.06793,
+      "normal_next_rv21": 11.311566,
+      "sentence": "In 138 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +1.14 points versus +1.87 normally."
+    }
+  },
+  "VIXTWN": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 37.88,
+      "percentile_1y": 71.794872,
+      "percentile_3y": 89.707928,
+      "percentile_10y": 96.280992,
+      "implied_less_recent_rv21": -4.832124,
+      "like": "middle_below",
+      "n": 217,
+      "median_iv_less_next_rv21": 4.402935,
+      "normal_median": 3.706442,
+      "normal_n": 2161,
+      "grade": "D",
+      "median_next_rv21": 15.823983,
+      "normal_next_rv21": 15.253343,
+      "sentence": "In 217 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +4.40 points versus +3.71 normally."
+    }
+  },
+  "iVX": {
+    "last_date": "2018-02-14",
+    "state": {}
+  },
+  "QVIX50": {
+    "last_date": "2026-11-18",
+    "state": {}
+  },
+  "VIX": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 14.82,
+      "percentile_1y": 6.374502,
+      "percentile_3y": 22.207447,
+      "percentile_10y": 30.214968,
+      "implied_less_recent_rv21": -5.410978,
+      "like": "low_below",
+      "n": 58,
+      "median_iv_less_next_rv21": 3.663357,
+      "normal_median": 4.285984,
+      "normal_n": 5563,
+      "grade": "D",
+      "median_next_rv21": 8.431759,
+      "normal_next_rv21": 12.681993,
+      "sentence": "In 58 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +3.66 points versus +4.29 normally."
+    }
+  },
+  "VXN": {
+    "last_date": "2026-12-24",
+    "state": {
+      "close": 20.14,
+      "percentile_1y": 6.772908,
+      "percentile_3y": 38.962766,
+      "percentile_10y": 40.923567,
+      "implied_less_recent_rv21": -8.210762,
+      "like": "low_below",
+      "n": 119,
+      "median_iv_less_next_rv21": 4.131955,
+      "normal_median": 3.835667,
+      "normal_n": 5564,
+      "grade": "D",
+      "median_next_rv21": 12.058932,
+      "normal_next_rv21": 16.613039,
+      "sentence": "In 119 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +4.13 points versus +3.84 normally."
+    }
+  },
+  "VSTOXX": {
+    "last_date": "2026-12-23",
+    "state": {
+      "close": 15.1592,
+      "percentile_1y": 1.2,
+      "percentile_3y": 17.089453,
+      "percentile_10y": 24.771008,
+      "implied_less_recent_rv21": -1.188462,
+      "like": "low_below",
+      "n": 85,
+      "median_iv_less_next_rv21": 3.325441,
+      "normal_median": 4.547102,
+      "normal_n": 4968,
+      "grade": "D",
+      "median_next_rv21": 14.913275,
+      "normal_next_rv21": 16.273617,
+      "sentence": "In 85 comparable sessions, implied less the next 21 sessions’ realised volatility had a median of +3.33 points versus +4.55 normally."
+    }
+  }
+}

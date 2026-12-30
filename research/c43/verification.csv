@@ -1,0 +1,6 @@
+metric,value,count,local_contribution,us_contribution,numerator
+nikkei_vi_less_lag_vix_upper_21d_closure,2.1562096737,124.0000000000,2.8800000000,-0.7237903263,
+vhsi_less_lag_vix_lower_21d_closure,3.1111111015,99.0000000000,-0.9015151611,4.0126262626,
+vkospi_less_k200_forward_rv21_median_2019_on,1.2055536214,1937.0000000000,,,
+broad_kospi_up_and_vkospi_up_given_cash_up,0.2687640449,2225.0000000000,,,598.0000000000
+k200_overnight_flips_21d_variance_above_vkospi_squared,0.2464754497,4114.0000000000,,,1014.0000000000

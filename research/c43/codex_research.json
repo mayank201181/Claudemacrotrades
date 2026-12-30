@@ -1,0 +1,15 @@
+{
+  "topic": "C43 | Asian equity index volatility versus realised volatility and VIX",
+  "headline": "When Nikkei VI minus the previous US close’s VIX entered the top tenth of its prior three-year observations, the spread narrowed by 2.16 points on average over 21 Tokyo sessions. Nikkei VI fell 2.88 points while VIX fell 0.72.",
+  "n": 124,
+  "base_rate": 0.59221999,
+  "caveat": "The spread narrowed on 88 of 124 entries versus 59.2% of 1,491 eligible upper-half dates. The grade applies to mean narrowing, 1.04 points more than on matched dates. The US mark is older, windows overlap and only 18 entries precede 2019.",
+  "assets": [
+    "Equity",
+    "Volatility",
+    "FX"
+  ],
+  "as_of": "2026-12-25",
+  "grade": "A",
+  "why_rejected": "Reject an inference of full convergence or executable option returns. Only 48 of 124 entries reached the initial median within 21 sessions. All nine current states earned C or D."
+}
