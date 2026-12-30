@@ -1,0 +1,30 @@
+asset,symbol,date,mark,convention,compare,comparison
+DXY,DX-Y.NYB,2026-12-21,106.156,Prior close in new session,106.177001953,"16:00–17:00 NY bar close, active ticker"
+ES,ES=F,2026-12-21,7414.75,Prior close in new session,7416,"16:00–17:00 NY bar close, active ticker"
+Gold,GC=F,2026-12-21,3635.9,Prior close in new session,3634.60009766,"16:00–17:00 NY bar close, active ticker"
+Brent,BZ=F,2026-12-21,88.59,Prior close in new session,88.7300033569,"16:00–17:00 NY bar close, active ticker"
+USDBRL,BRL=X,2026-12-21,5.64160013199,Last minute starting 16:45 NY before 17:00,,
+USDZAR,ZAR=X,2026-12-21,17.713300705,Last minute starting 16:59 NY before 17:00,,
+NZDUSD,NZDUSD=X,2026-12-21,0.536999225616,Last minute starting 16:58 NY before 17:00,,
+USDCAD,CAD=X,2026-12-21,1.43727004528,Last minute starting 16:59 NY before 17:00,,
+USDCHF,CHF=X,2026-12-21,0.865779995918,Last minute starting 16:59 NY before 17:00,,
+USDTHB,THB=X,2026-12-21,34.1500015259,Last minute starting 16:59 NY before 17:00,,
+GBPUSD,GBPUSD=X,2026-12-21,1.27726972103,Last minute starting 16:59 NY before 17:00,,
+USDJPY,JPY=X,2026-12-21,161.645996094,Last minute starting 16:59 NY before 17:00,,
+EURUSD,EURUSD=X,2026-12-21,1.07020545006,Last minute starting 16:59 NY before 17:00,,
+AUDUSD,AUDUSD=X,2026-12-21,0.649308502674,Last minute starting 16:58 NY before 17:00,,
+USDCNH,CNH=X,2026-12-21,6.70798015594,Last minute starting 16:59 NY before 17:00,,
+USDMXN,MXN=X,2026-12-21,19.9489994049,Last minute starting 16:59 NY before 17:00,,
+USDKRW,KRW=X,2026-12-21,1332.93994141,Last minute starting 16:59 NY before 17:00,,
+USDIDR,ECB,2026-12-21,18380.2465677,ECB cross at European fixing,18426,"Yahoo 14:49 NY minute, different closing convention"
+USDTWD,TWD=X,2026-12-21,33.0130004883,Last minute starting 16:59 NY before 17:00,,
+USDINR,INR=X,2026-12-21,92.3600006104,Last minute starting 14:49 NY before 17:00,,
+KOSPI,^KS11,2026-12-21,5290.34,Local close,5290.34,Yahoo previousClose
+TAIEX,^TWII,2026-12-21,39520.69,Local close,39520.69,Yahoo regularMarketPrice
+Nikkei,^N225,2026-12-21,61438.76,Local close,61438.76,Yahoo previousClose
+Nifty,^NSEI,2026-12-21,25562.55,Local close,25562.55,Yahoo regularMarketPrice
+JCI,^JKSE,2026-12-21,5191.832,Local close,5191.832,Yahoo regularMarketPrice
+STI,^STI,2026-12-21,4774.39,Local close,4774.39,Yahoo regularMarketPrice
+HSI,^HSI,2026-12-21,22214.8,Local close,22214.8,Yahoo regularMarketPrice
+US2Y,US Treasury,2026-12-21,4.86,"CMT, %",4.81,"Previous Treasury observation, 18 Dec 2026"
+US10Y,US Treasury,2026-12-21,5.02,"CMT, %",4.98,"Previous Treasury observation, 18 Dec 2026"

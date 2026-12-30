@@ -1,0 +1,1225 @@
+outcome,feature,bucket,n,mean,median,up,down,flat,asset,source,surprise
+D0,w,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,w,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,w,<,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,w,=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,w,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,w,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,w,<,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,w,=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,m,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,m,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,m,<,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,m,=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,m,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,m,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,m,<,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,m,=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,zw,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,zw,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,zw,<-1,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,zw,-1..+1,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,zw,>+1,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,zw,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,zw,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,zw,<-1,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,zw,-1..+1,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,zw,>+1,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,zm,>,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,zm,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,zm,<-1,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,zm,-1..+1,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,zm,>+1,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,zm,>,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,zm,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,zm,<-1,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,zm,-1..+1,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,zm,>+1,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,ma50,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,ma50,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
++5,ma50,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,ma50,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
+D0,ma200,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,ma200,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
++5,ma200,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,ma200,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
+D0,y5,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,y5,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
++5,y5,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,y5,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
+D0,y21,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,y21,<=,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
++5,y21,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,y21,<=,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
+D0,net,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,net,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,net,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,net,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,pctile,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,pctile,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,pctile,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,pctile,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,change,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,change,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,change,>,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,change,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,rv,>,1,-0.090043736,-0.090043736,0,1,0,USDTHB,Reuters panel,Lower
+D0,rv,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
++5,rv,>,1,1.5307435,1.5307435,1,0,0,USDTHB,Reuters panel,Lower
++5,rv,<=,0,,,0,0,0,USDTHB,Reuters panel,Lower
+D0,w,>,3,-0.1400399,-0.23977976,1,2,0,USDTHB,Reuters panel,Inline
+D0,w,<=,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,w,<,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,w,=,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,w,>,3,-0.48098184,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
++5,w,<=,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,w,<,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,w,=,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,m,>,3,-0.1400399,-0.23977976,1,2,0,USDTHB,Reuters panel,Inline
+D0,m,<=,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,m,<,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,m,=,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,m,>,3,-0.48098184,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
++5,m,<=,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,m,<,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,m,=,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,zw,>,3,-0.1400399,-0.23977976,1,2,0,USDTHB,Reuters panel,Inline
+D0,zw,<=,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,zw,<-1,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,zw,-1..+1,1,-0.23977976,-0.23977976,0,1,0,USDTHB,Reuters panel,Inline
+D0,zw,>+1,2,-0.090169978,-0.090169978,1,1,0,USDTHB,Reuters panel,Inline
++5,zw,>,3,-0.48098184,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
++5,zw,<=,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,zw,<-1,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,zw,-1..+1,1,-0.47363903,-0.47363903,0,1,0,USDTHB,Reuters panel,Inline
++5,zw,>+1,2,-0.48465325,-0.48465325,1,1,0,USDTHB,Reuters panel,Inline
+D0,zm,>,3,-0.1400399,-0.23977976,1,2,0,USDTHB,Reuters panel,Inline
+D0,zm,<=,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,zm,<-1,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
+D0,zm,-1..+1,1,-0.23977976,-0.23977976,0,1,0,USDTHB,Reuters panel,Inline
+D0,zm,>+1,2,-0.090169978,-0.090169978,1,1,0,USDTHB,Reuters panel,Inline
++5,zm,>,3,-0.48098184,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
++5,zm,<=,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,zm,<-1,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
++5,zm,-1..+1,1,-0.47363903,-0.47363903,0,1,0,USDTHB,Reuters panel,Inline
++5,zm,>+1,2,-0.48465325,-0.48465325,1,1,0,USDTHB,Reuters panel,Inline
+D0,ma50,>,3,-0.1400399,-0.23977976,1,2,0,USDTHB,Reuters panel,Inline
+D0,ma50,<=,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
++5,ma50,>,3,-0.48098184,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
++5,ma50,<=,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
+D0,ma200,>,3,-0.1400399,-0.23977976,1,2,0,USDTHB,Reuters panel,Inline
+D0,ma200,<=,1,0.069992364,0.069992364,1,0,0,USDTHB,Reuters panel,Inline
++5,ma200,>,3,-0.48098184,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
++5,ma200,<=,1,-1.1516925,-1.1516925,0,1,0,USDTHB,Reuters panel,Inline
+D0,y5,>,2,-0.090169978,-0.090169978,1,1,0,USDTHB,Reuters panel,Inline
+D0,y5,<=,2,-0.084893697,-0.084893697,1,1,0,USDTHB,Reuters panel,Inline
++5,y5,>,2,-0.48465325,-0.48465325,1,1,0,USDTHB,Reuters panel,Inline
++5,y5,<=,2,-0.81266579,-0.81266579,0,2,0,USDTHB,Reuters panel,Inline
+D0,y21,>,2,-0.090169978,-0.090169978,1,1,0,USDTHB,Reuters panel,Inline
+D0,y21,<=,2,-0.084893697,-0.084893697,1,1,0,USDTHB,Reuters panel,Inline
++5,y21,>,2,-0.48465325,-0.48465325,1,1,0,USDTHB,Reuters panel,Inline
++5,y21,<=,2,-0.81266579,-0.81266579,0,2,0,USDTHB,Reuters panel,Inline
+D0,net,>,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,net,<=,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,net,>,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,net,<=,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,pctile,>,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,pctile,<=,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,pctile,>,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,pctile,<=,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,change,>,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,change,<=,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,change,>,0,,,0,0,0,USDTHB,Reuters panel,Inline
++5,change,<=,0,,,0,0,0,USDTHB,Reuters panel,Inline
+D0,rv,>,1,-0.69491972,-0.69491972,0,1,0,USDTHB,Reuters panel,Inline
+D0,rv,<=,3,0.11493079,0.069992364,2,1,0,USDTHB,Reuters panel,Inline
++5,rv,>,1,-1.3635167,-1.3635167,0,1,0,USDTHB,Reuters panel,Inline
++5,rv,<=,3,-0.41037378,-0.47363903,1,2,0,USDTHB,Reuters panel,Inline
+D0,w,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,w,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,w,<,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,w,=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,w,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,w,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,w,<,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,w,=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,m,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,m,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,m,<,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,m,=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,m,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,m,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,m,<,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,m,=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zw,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zw,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zw,<-1,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zw,-1..+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zw,>+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zw,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zw,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zw,<-1,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zw,-1..+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zw,>+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zm,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zm,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zm,<-1,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zm,-1..+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,zm,>+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zm,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zm,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zm,<-1,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zm,-1..+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,zm,>+1,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,ma50,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,ma50,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,ma50,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,ma50,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,ma200,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,ma200,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,ma200,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,ma200,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,y5,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,y5,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,y5,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,y5,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,y21,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,y21,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,y21,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,y21,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,net,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,net,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,net,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,net,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,pctile,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,pctile,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,pctile,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,pctile,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,change,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,change,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,change,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,change,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,rv,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,rv,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,rv,>,0,,,0,0,0,USDTHB,Reuters panel,Higher
++5,rv,<=,0,,,0,0,0,USDTHB,Reuters panel,Higher
+D0,w,>,2,0.24824762,0.24824762,2,0,0,USDTHB,Reuters hold title,Lower
+D0,w,<=,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
+D0,w,<,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
+D0,w,=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,w,>,2,0.17540019,0.17540019,1,1,0,USDTHB,Reuters hold title,Lower
++5,w,<=,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
++5,w,<,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
++5,w,=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,m,>,2,0.24824762,0.24824762,2,0,0,USDTHB,Reuters hold title,Lower
+D0,m,<=,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
+D0,m,<,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
+D0,m,=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,m,>,2,0.17540019,0.17540019,1,1,0,USDTHB,Reuters hold title,Lower
++5,m,<=,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
++5,m,<,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
++5,m,=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,zw,>,2,0.24824762,0.24824762,2,0,0,USDTHB,Reuters hold title,Lower
+D0,zw,<=,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
+D0,zw,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,zw,-1..+1,2,0.21444058,0.21444058,2,0,0,USDTHB,Reuters hold title,Lower
+D0,zw,>+1,1,0.41255386,0.41255386,1,0,0,USDTHB,Reuters hold title,Lower
++5,zw,>,2,0.17540019,0.17540019,1,1,0,USDTHB,Reuters hold title,Lower
++5,zw,<=,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
++5,zw,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,zw,-1..+1,2,0.4131352,0.4131352,2,0,0,USDTHB,Reuters hold title,Lower
++5,zw,>+1,1,-0.09473459,-0.09473459,0,1,0,USDTHB,Reuters hold title,Lower
+D0,zm,>,3,0.28047834,0.3449398,3,0,0,USDTHB,Reuters hold title,Lower
+D0,zm,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,zm,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,zm,-1..+1,2,0.37874683,0.37874683,2,0,0,USDTHB,Reuters hold title,Lower
+D0,zm,>+1,1,0.08394137,0.08394137,1,0,0,USDTHB,Reuters hold title,Lower
++5,zm,>,3,0.24384527,0.38073544,2,1,0,USDTHB,Reuters hold title,Lower
++5,zm,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,zm,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,zm,-1..+1,2,0.14300042,0.14300042,1,1,0,USDTHB,Reuters hold title,Lower
++5,zm,>+1,1,0.44553497,0.44553497,1,0,0,USDTHB,Reuters hold title,Lower
+D0,ma50,>,2,0.24824762,0.24824762,2,0,0,USDTHB,Reuters hold title,Lower
+D0,ma50,<=,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
++5,ma50,>,2,0.17540019,0.17540019,1,1,0,USDTHB,Reuters hold title,Lower
++5,ma50,<=,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
+D0,ma200,>,2,0.24824762,0.24824762,2,0,0,USDTHB,Reuters hold title,Lower
+D0,ma200,<=,1,0.3449398,0.3449398,1,0,0,USDTHB,Reuters hold title,Lower
++5,ma200,>,2,0.17540019,0.17540019,1,1,0,USDTHB,Reuters hold title,Lower
++5,ma200,<=,1,0.38073544,0.38073544,1,0,0,USDTHB,Reuters hold title,Lower
+D0,y5,>,1,0.41255386,0.41255386,1,0,0,USDTHB,Reuters hold title,Lower
+D0,y5,<=,2,0.21444058,0.21444058,2,0,0,USDTHB,Reuters hold title,Lower
++5,y5,>,1,-0.09473459,-0.09473459,0,1,0,USDTHB,Reuters hold title,Lower
++5,y5,<=,2,0.4131352,0.4131352,2,0,0,USDTHB,Reuters hold title,Lower
+D0,y21,>,1,0.41255386,0.41255386,1,0,0,USDTHB,Reuters hold title,Lower
+D0,y21,<=,2,0.21444058,0.21444058,2,0,0,USDTHB,Reuters hold title,Lower
++5,y21,>,1,-0.09473459,-0.09473459,0,1,0,USDTHB,Reuters hold title,Lower
++5,y21,<=,2,0.4131352,0.4131352,2,0,0,USDTHB,Reuters hold title,Lower
+D0,net,>,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,net,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,net,>,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,net,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,pctile,>,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,pctile,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,pctile,>,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,pctile,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,change,>,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,change,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,change,>,0,,,0,0,0,USDTHB,Reuters hold title,Lower
++5,change,<=,0,,,0,0,0,USDTHB,Reuters hold title,Lower
+D0,rv,>,1,0.08394137,0.08394137,1,0,0,USDTHB,Reuters hold title,Lower
+D0,rv,<=,2,0.37874683,0.37874683,2,0,0,USDTHB,Reuters hold title,Lower
++5,rv,>,1,0.44553497,0.44553497,1,0,0,USDTHB,Reuters hold title,Lower
++5,rv,<=,2,0.14300042,0.14300042,1,1,0,USDTHB,Reuters hold title,Lower
+D0,w,>,3,0.38721899,0.25650421,3,0,0,USDTHB,Reuters hold title,Inline
+D0,w,<=,2,-0.016406726,-0.016406726,1,1,0,USDTHB,Reuters hold title,Inline
+D0,w,<,2,-0.016406726,-0.016406726,1,1,0,USDTHB,Reuters hold title,Inline
+D0,w,=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,w,>,3,0.86273814,0.97105167,2,1,0,USDTHB,Reuters hold title,Inline
++5,w,<=,2,0.048087632,0.048087632,1,1,0,USDTHB,Reuters hold title,Inline
++5,w,<,2,0.048087632,0.048087632,1,1,0,USDTHB,Reuters hold title,Inline
++5,w,=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,m,>,2,0.55025306,0.55025306,2,0,0,USDTHB,Reuters hold title,Inline
+D0,m,<=,3,0.0094458023,0.019198771,2,1,0,USDTHB,Reuters hold title,Inline
+D0,m,<,3,0.0094458023,0.019198771,2,1,0,USDTHB,Reuters hold title,Inline
+D0,m,=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,m,>,2,1.3216251,1.3216251,2,0,0,USDTHB,Reuters hold title,Inline
++5,m,<=,3,0.013713164,-0.055035773,1,2,0,USDTHB,Reuters hold title,Inline
++5,m,<,3,0.013713164,-0.055035773,1,2,0,USDTHB,Reuters hold title,Inline
++5,m,=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,zw,>,3,0.38721899,0.25650421,3,0,0,USDTHB,Reuters hold title,Inline
+D0,zw,<=,2,-0.016406726,-0.016406726,1,1,0,USDTHB,Reuters hold title,Inline
+D0,zw,<-1,1,-0.052012223,-0.052012223,0,1,0,USDTHB,Reuters hold title,Inline
+D0,zw,-1..+1,1,0.019198771,0.019198771,1,0,0,USDTHB,Reuters hold title,Inline
+D0,zw,>+1,3,0.38721899,0.25650421,3,0,0,USDTHB,Reuters hold title,Inline
++5,zw,>,3,0.86273814,0.97105167,2,1,0,USDTHB,Reuters hold title,Inline
++5,zw,<=,2,0.048087632,0.048087632,1,1,0,USDTHB,Reuters hold title,Inline
++5,zw,<-1,1,-0.3965932,-0.3965932,0,1,0,USDTHB,Reuters hold title,Inline
++5,zw,-1..+1,1,0.49276846,0.49276846,1,0,0,USDTHB,Reuters hold title,Inline
++5,zw,>+1,3,0.86273814,0.97105167,2,1,0,USDTHB,Reuters hold title,Inline
+D0,zm,>,3,0.38721899,0.25650421,3,0,0,USDTHB,Reuters hold title,Inline
+D0,zm,<=,2,-0.016406726,-0.016406726,1,1,0,USDTHB,Reuters hold title,Inline
+D0,zm,<-1,2,-0.016406726,-0.016406726,1,1,0,USDTHB,Reuters hold title,Inline
+D0,zm,-1..+1,1,0.061150859,0.061150859,1,0,0,USDTHB,Reuters hold title,Inline
+D0,zm,>+1,2,0.55025306,0.55025306,2,0,0,USDTHB,Reuters hold title,Inline
++5,zm,>,3,0.86273814,0.97105167,2,1,0,USDTHB,Reuters hold title,Inline
++5,zm,<=,2,0.048087632,0.048087632,1,1,0,USDTHB,Reuters hold title,Inline
++5,zm,<-1,2,0.048087632,0.048087632,1,1,0,USDTHB,Reuters hold title,Inline
++5,zm,-1..+1,1,-0.055035773,-0.055035773,0,1,0,USDTHB,Reuters hold title,Inline
++5,zm,>+1,2,1.3216251,1.3216251,2,0,0,USDTHB,Reuters hold title,Inline
+D0,ma50,>,2,0.55025306,0.55025306,2,0,0,USDTHB,Reuters hold title,Inline
+D0,ma50,<=,3,0.0094458023,0.019198771,2,1,0,USDTHB,Reuters hold title,Inline
++5,ma50,>,2,1.3216251,1.3216251,2,0,0,USDTHB,Reuters hold title,Inline
++5,ma50,<=,3,0.013713164,-0.055035773,1,2,0,USDTHB,Reuters hold title,Inline
+D0,ma200,>,2,0.55025306,0.55025306,2,0,0,USDTHB,Reuters hold title,Inline
+D0,ma200,<=,3,0.0094458023,0.019198771,2,1,0,USDTHB,Reuters hold title,Inline
++5,ma200,>,2,1.3216251,1.3216251,2,0,0,USDTHB,Reuters hold title,Inline
++5,ma200,<=,3,0.013713164,-0.055035773,1,2,0,USDTHB,Reuters hold title,Inline
+D0,y5,>,2,0.45257638,0.45257638,2,0,0,USDTHB,Reuters hold title,Inline
+D0,y5,<=,3,0.074563587,0.019198771,2,1,0,USDTHB,Reuters hold title,Inline
++5,y5,>,2,0.80858137,0.80858137,1,1,0,USDTHB,Reuters hold title,Inline
++5,y5,<=,3,0.35574231,0.49276846,2,1,0,USDTHB,Reuters hold title,Inline
+D0,y21,>,3,0.30811718,0.061150859,3,0,0,USDTHB,Reuters hold title,Inline
+D0,y21,<=,2,0.102246,0.102246,1,1,0,USDTHB,Reuters hold title,Inline
++5,y21,>,3,0.7033104,0.49276846,2,1,0,USDTHB,Reuters hold title,Inline
++5,y21,<=,2,0.28722923,0.28722923,1,1,0,USDTHB,Reuters hold title,Inline
+D0,net,>,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,net,<=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,net,>,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,net,<=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,pctile,>,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,pctile,<=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,pctile,>,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,pctile,<=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,change,>,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,change,<=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,change,>,0,,,0,0,0,USDTHB,Reuters hold title,Inline
++5,change,<=,0,,,0,0,0,USDTHB,Reuters hold title,Inline
+D0,rv,>,3,0.34949796,0.25650421,2,1,0,USDTHB,Reuters hold title,Inline
+D0,rv,<=,2,0.040174815,0.040174815,2,0,0,USDTHB,Reuters hold title,Inline
++5,rv,>,3,0.74888566,0.97105167,2,1,0,USDTHB,Reuters hold title,Inline
++5,rv,<=,2,0.21886634,0.21886634,1,1,0,USDTHB,Reuters hold title,Inline
+D0,w,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,w,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,w,<,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,w,=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,w,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,w,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,w,<,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,w,=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,m,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,m,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,m,<,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,m,=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,m,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,m,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,m,<,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,m,=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zw,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zw,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zw,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zw,-1..+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zw,>+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zw,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zw,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zw,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zw,-1..+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zw,>+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zm,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zm,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zm,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zm,-1..+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,zm,>+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zm,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zm,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zm,<-1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zm,-1..+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,zm,>+1,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,ma50,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,ma50,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,ma50,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,ma50,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,ma200,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,ma200,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,ma200,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,ma200,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,y5,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,y5,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,y5,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,y5,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,y21,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,y21,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,y21,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,y21,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,net,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,net,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,net,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,net,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,pctile,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,pctile,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,pctile,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,pctile,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,change,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,change,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,change,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,change,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,rv,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,rv,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,rv,>,0,,,0,0,0,USDTHB,Reuters hold title,Higher
++5,rv,<=,0,,,0,0,0,USDTHB,Reuters hold title,Higher
+D0,w,>,6,0.20108858,0.11945551,5,1,0,USDTHB,Adjusted calendar,Lower
+D0,w,<=,4,-0.045895882,-0.12167897,1,3,0,USDTHB,Adjusted calendar,Lower
+D0,w,<,4,-0.045895882,-0.12167897,1,3,0,USDTHB,Adjusted calendar,Lower
+D0,w,=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,w,>,6,0.36501114,0.18045513,3,3,0,USDTHB,Adjusted calendar,Lower
++5,w,<=,4,0.9088017,0.93479949,4,0,0,USDTHB,Adjusted calendar,Lower
++5,w,<,4,0.9088017,0.93479949,4,0,0,USDTHB,Adjusted calendar,Lower
++5,w,=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,m,>,5,0.18538463,0.093504551,4,1,0,USDTHB,Adjusted calendar,Lower
+D0,m,<=,5,0.019204968,-0.090043736,2,3,0,USDTHB,Adjusted calendar,Lower
+D0,m,<,5,0.019204968,-0.090043736,2,3,0,USDTHB,Adjusted calendar,Lower
+D0,m,=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,m,>,5,0.84313503,0.44553497,4,1,0,USDTHB,Adjusted calendar,Lower
++5,m,<=,5,0.32191969,0.2348643,3,2,0,USDTHB,Adjusted calendar,Lower
++5,m,<,5,0.32191969,0.2348643,3,2,0,USDTHB,Adjusted calendar,Lower
++5,m,=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,zw,>,6,0.20108858,0.11945551,5,1,0,USDTHB,Adjusted calendar,Lower
+D0,zw,<=,4,-0.045895882,-0.12167897,1,3,0,USDTHB,Adjusted calendar,Lower
+D0,zw,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,zw,-1..+1,7,-0.015028455,-0.090043736,3,4,0,USDTHB,Adjusted calendar,Lower
+D0,zw,>+1,3,0.37604905,0.41255386,3,0,0,USDTHB,Adjusted calendar,Lower
++5,zw,>,6,0.36501114,0.18045513,3,3,0,USDTHB,Adjusted calendar,Lower
++5,zw,<=,4,0.9088017,0.93479949,4,0,0,USDTHB,Adjusted calendar,Lower
++5,zw,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,zw,-1..+1,7,0.50628528,0.38073544,5,2,0,USDTHB,Adjusted calendar,Lower
++5,zw,>+1,3,0.76042554,0.42700411,2,1,0,USDTHB,Adjusted calendar,Lower
+D0,zm,>,8,0.12885696,0.088722961,5,3,0,USDTHB,Adjusted calendar,Lower
+D0,zm,<=,2,-0.0039538595,-0.0039538595,1,1,0,USDTHB,Adjusted calendar,Lower
+D0,zm,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,zm,-1..+1,8,0.10568776,0.027681371,4,4,0,USDTHB,Adjusted calendar,Lower
+D0,zm,>+1,2,0.088722961,0.088722961,2,0,0,USDTHB,Adjusted calendar,Lower
++5,zm,>,8,0.7070629,0.43626954,6,2,0,USDTHB,Adjusted calendar,Lower
++5,zm,<=,2,0.084385224,0.084385224,1,1,0,USDTHB,Adjusted calendar,Lower
++5,zm,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,zm,-1..+1,8,0.61909182,0.30779987,5,3,0,USDTHB,Adjusted calendar,Lower
++5,zm,>+1,2,0.43626954,0.43626954,2,0,0,USDTHB,Adjusted calendar,Lower
+D0,ma50,>,4,0.30302213,0.25302921,4,0,0,USDTHB,Adjusted calendar,Lower
+D0,ma50,<=,6,-0.031523426,-0.12050362,2,4,0,USDTHB,Adjusted calendar,Lower
++5,ma50,>,4,0.6817029,0.43626954,3,1,0,USDTHB,Adjusted calendar,Lower
++5,ma50,<=,6,0.51641034,0.30779987,4,2,0,USDTHB,Adjusted calendar,Lower
+D0,ma200,>,4,0.30302213,0.25302921,4,0,0,USDTHB,Adjusted calendar,Lower
+D0,ma200,<=,6,-0.031523426,-0.12050362,2,4,0,USDTHB,Adjusted calendar,Lower
++5,ma200,>,4,0.6817029,0.43626954,3,1,0,USDTHB,Adjusted calendar,Lower
++5,ma200,<=,6,0.51641034,0.30779987,4,2,0,USDTHB,Adjusted calendar,Lower
+D0,y5,>,3,0.29377614,0.41255386,2,1,0,USDTHB,Adjusted calendar,Lower
+D0,y5,<=,7,0.020231366,0.08394137,4,3,0,USDTHB,Adjusted calendar,Lower
++5,y5,>,3,0.69637894,0.2348643,2,1,0,USDTHB,Adjusted calendar,Lower
++5,y5,<=,7,0.53373383,0.42700411,5,2,0,USDTHB,Adjusted calendar,Lower
+D0,y21,>,3,0.090931647,0.14540648,2,1,0,USDTHB,Adjusted calendar,Lower
+D0,y21,<=,7,0.10716472,0.08394137,4,3,0,USDTHB,Adjusted calendar,Lower
++5,y21,>,3,0.44267837,-0.066093853,1,2,0,USDTHB,Adjusted calendar,Lower
++5,y21,<=,7,0.64246264,0.42700411,6,1,0,USDTHB,Adjusted calendar,Lower
+D0,net,>,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,net,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,net,>,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,net,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,pctile,>,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,pctile,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,pctile,>,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,pctile,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,change,>,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,change,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,change,>,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
++5,change,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Lower
+D0,rv,>,4,-0.11055782,-0.12050362,1,3,0,USDTHB,Adjusted calendar,Lower
+D0,rv,<=,6,0.24419654,0.24517314,5,1,0,USDTHB,Adjusted calendar,Lower
++5,rv,>,4,0.74862277,0.96719925,3,1,0,USDTHB,Adjusted calendar,Lower
++5,rv,<=,6,0.47179709,0.30779987,4,2,0,USDTHB,Adjusted calendar,Lower
+D0,w,>,54,0.0136549,0.005881834,27,26,1,USDTHB,Adjusted calendar,Inline
+D0,w,<=,49,-0.015814701,-0.079317866,20,29,0,USDTHB,Adjusted calendar,Inline
+D0,w,<,49,-0.015814701,-0.079317866,20,29,0,USDTHB,Adjusted calendar,Inline
+D0,w,=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,w,>,54,0.013854926,-0.06487081,24,30,0,USDTHB,Adjusted calendar,Inline
++5,w,<=,49,-0.077231654,0.041870652,26,23,0,USDTHB,Adjusted calendar,Inline
++5,w,<,49,-0.077231654,0.041870652,26,23,0,USDTHB,Adjusted calendar,Inline
++5,w,=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,m,>,44,0.0018120566,-0.003225182,21,22,1,USDTHB,Adjusted calendar,Inline
+D0,m,<=,59,-0.0019879023,-0.052012223,26,33,0,USDTHB,Adjusted calendar,Inline
+D0,m,<,59,-0.0019879023,-0.052012223,26,33,0,USDTHB,Adjusted calendar,Inline
+D0,m,=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,m,>,44,0.074203751,0.0444733,23,21,0,USDTHB,Adjusted calendar,Inline
++5,m,<=,59,-0.10679915,-0.037583388,27,32,0,USDTHB,Adjusted calendar,Inline
++5,m,<,59,-0.10679915,-0.037583388,27,32,0,USDTHB,Adjusted calendar,Inline
++5,m,=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,zw,>,52,0.02567206,0.011950532,27,24,1,USDTHB,Adjusted calendar,Inline
+D0,zw,<=,51,-0.026911821,-0.079369925,20,31,0,USDTHB,Adjusted calendar,Inline
+D0,zw,<-1,14,-0.011407893,0.076363203,8,6,0,USDTHB,Adjusted calendar,Inline
+D0,zw,-1..+1,70,-0.03999721,-0.086658775,27,42,1,USDTHB,Adjusted calendar,Inline
+D0,zw,>+1,19,0.15378734,0.22504558,12,7,0,USDTHB,Adjusted calendar,Inline
++5,zw,>,52,0.010233997,-0.043533262,24,28,0,USDTHB,Adjusted calendar,Inline
++5,zw,<=,51,-0.069967704,0.011418784,26,25,0,USDTHB,Adjusted calendar,Inline
++5,zw,<-1,14,-0.21519805,-0.14144983,7,7,0,USDTHB,Adjusted calendar,Inline
++5,zw,-1..+1,70,-0.025232415,0.002535595,35,35,0,USDTHB,Adjusted calendar,Inline
++5,zw,>+1,19,0.0917293,-0.074705846,8,11,0,USDTHB,Adjusted calendar,Inline
+D0,zm,>,47,0.0069901287,0.011763668,24,22,1,USDTHB,Adjusted calendar,Inline
+D0,zm,<=,56,-0.0065373535,-0.076419541,23,33,0,USDTHB,Adjusted calendar,Inline
+D0,zm,<-1,21,-0.014650944,-0.045675136,10,11,0,USDTHB,Adjusted calendar,Inline
+D0,zm,-1..+1,67,0.0095494982,-0.040170053,30,36,1,USDTHB,Adjusted calendar,Inline
+D0,zm,>+1,15,-0.02464682,-0.006450364,7,8,0,USDTHB,Adjusted calendar,Inline
++5,zm,>,47,0.071442942,0.043472861,24,23,0,USDTHB,Adjusted calendar,Inline
++5,zm,<=,56,-0.11417863,-0.086855947,26,30,0,USDTHB,Adjusted calendar,Inline
++5,zm,<-1,21,-0.048574849,0.011418784,11,10,0,USDTHB,Adjusted calendar,Inline
++5,zm,-1..+1,67,-0.06272902,-0.03203075,31,36,0,USDTHB,Adjusted calendar,Inline
++5,zm,>+1,15,0.14578207,0.21773555,8,7,0,USDTHB,Adjusted calendar,Inline
+D0,ma50,>,47,0.031635698,0,23,23,1,USDTHB,Adjusted calendar,Inline
+D0,ma50,<=,56,-0.027222028,-0.04884368,24,32,0,USDTHB,Adjusted calendar,Inline
++5,ma50,>,47,0.1296138,0.21773555,25,22,0,USDTHB,Adjusted calendar,Inline
++5,ma50,<=,56,-0.1630006,-0.046309581,25,31,0,USDTHB,Adjusted calendar,Inline
+D0,ma200,>,49,-0.047441736,-0.041653939,22,26,1,USDTHB,Adjusted calendar,Inline
+D0,ma200,<=,54,0.042353506,-0.036623794,25,29,0,USDTHB,Adjusted calendar,Inline
++5,ma200,>,49,-0.050711515,-0.037583388,23,26,0,USDTHB,Adjusted calendar,Inline
++5,ma200,<=,54,-0.010209644,-0.008954798,27,27,0,USDTHB,Adjusted calendar,Inline
+D0,y5,>,55,0.049451285,0,27,27,1,USDTHB,Adjusted calendar,Inline
+D0,y5,<=,48,-0.057445342,-0.065665045,20,28,0,USDTHB,Adjusted calendar,Inline
++5,y5,>,55,0.061831387,-0.006347594,27,28,0,USDTHB,Adjusted calendar,Inline
++5,y5,<=,48,-0.13410232,-0.034807069,23,25,0,USDTHB,Adjusted calendar,Inline
+D0,y21,>,56,0.037587975,0.005881834,28,27,1,USDTHB,Adjusted calendar,Inline
+D0,y21,<=,47,-0.045584731,-0.063115375,19,28,0,USDTHB,Adjusted calendar,Inline
++5,y21,>,56,0.12475987,0.0444733,30,26,0,USDTHB,Adjusted calendar,Inline
++5,y21,<=,47,-0.21324974,-0.13761919,20,27,0,USDTHB,Adjusted calendar,Inline
+D0,net,>,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,net,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,net,>,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,net,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,pctile,>,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,pctile,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,pctile,>,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,pctile,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,change,>,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,change,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,change,>,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
++5,change,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Inline
+D0,rv,>,53,-0.088199251,-0.079369925,19,33,1,USDTHB,Adjusted calendar,Inline
+D0,rv,<=,50,0.092740091,0.058829728,28,22,0,USDTHB,Adjusted calendar,Inline
++5,rv,>,53,-0.058555247,-0.074705846,24,29,0,USDTHB,Adjusted calendar,Inline
++5,rv,<=,50,0.0013448606,0.027124785,26,24,0,USDTHB,Adjusted calendar,Inline
+D0,w,>,4,0.19142121,0.04618511,2,1,1,USDTHB,Adjusted calendar,Higher
+D0,w,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,w,<,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,w,=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,w,>,4,0.63184567,0.56830024,4,0,0,USDTHB,Adjusted calendar,Higher
++5,w,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,w,<,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,w,=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,m,>,4,0.19142121,0.04618511,2,1,1,USDTHB,Adjusted calendar,Higher
+D0,m,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,m,<,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,m,=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,m,>,4,0.63184567,0.56830024,4,0,0,USDTHB,Adjusted calendar,Higher
++5,m,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,m,<,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,m,=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,zw,>,4,0.19142121,0.04618511,2,1,1,USDTHB,Adjusted calendar,Higher
+D0,zw,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,zw,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,zw,-1..+1,3,0.29997647,0.09237022,2,0,1,USDTHB,Adjusted calendar,Higher
+D0,zw,>+1,1,-0.13424457,-0.13424457,0,1,0,USDTHB,Adjusted calendar,Higher
++5,zw,>,4,0.63184567,0.56830024,4,0,0,USDTHB,Adjusted calendar,Higher
++5,zw,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,zw,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,zw,-1..+1,3,0.52312154,0.17858242,3,0,0,USDTHB,Adjusted calendar,Higher
++5,zw,>+1,1,0.95801806,0.95801806,1,0,0,USDTHB,Adjusted calendar,Higher
+D0,zm,>,4,0.19142121,0.04618511,2,1,1,USDTHB,Adjusted calendar,Higher
+D0,zm,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,zm,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,zm,-1..+1,1,0,0,0,0,1,USDTHB,Adjusted calendar,Higher
+D0,zm,>+1,3,0.25522828,0.09237022,2,1,0,USDTHB,Adjusted calendar,Higher
++5,zm,>,4,0.63184567,0.56830024,4,0,0,USDTHB,Adjusted calendar,Higher
++5,zm,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,zm,<-1,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,zm,-1..+1,1,0.066824616,0.066824616,1,0,0,USDTHB,Adjusted calendar,Higher
++5,zm,>+1,3,0.82018603,0.95801806,3,0,0,USDTHB,Adjusted calendar,Higher
+D0,ma50,>,4,0.19142121,0.04618511,2,1,1,USDTHB,Adjusted calendar,Higher
+D0,ma50,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,ma50,>,4,0.63184567,0.56830024,4,0,0,USDTHB,Adjusted calendar,Higher
++5,ma50,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,ma200,>,3,0.22443821,0,1,1,1,USDTHB,Adjusted calendar,Higher
+D0,ma200,<=,1,0.09237022,0.09237022,1,0,0,USDTHB,Adjusted calendar,Higher
++5,ma200,>,3,0.78293342,0.95801806,3,0,0,USDTHB,Adjusted calendar,Higher
++5,ma200,<=,1,0.17858242,0.17858242,1,0,0,USDTHB,Adjusted calendar,Higher
+D0,y5,>,1,0,0,0,0,1,USDTHB,Adjusted calendar,Higher
+D0,y5,<=,3,0.25522828,0.09237022,2,1,0,USDTHB,Adjusted calendar,Higher
++5,y5,>,1,0.066824616,0.066824616,1,0,0,USDTHB,Adjusted calendar,Higher
++5,y5,<=,3,0.82018603,0.95801806,3,0,0,USDTHB,Adjusted calendar,Higher
+D0,y21,>,3,0.29997647,0.09237022,2,0,1,USDTHB,Adjusted calendar,Higher
+D0,y21,<=,1,-0.13424457,-0.13424457,0,1,0,USDTHB,Adjusted calendar,Higher
++5,y21,>,3,0.52312154,0.17858242,3,0,0,USDTHB,Adjusted calendar,Higher
++5,y21,<=,1,0.95801806,0.95801806,1,0,0,USDTHB,Adjusted calendar,Higher
+D0,net,>,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,net,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,net,>,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,net,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,pctile,>,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,pctile,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,pctile,>,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,pctile,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,change,>,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,change,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,change,>,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
++5,change,<=,0,,,0,0,0,USDTHB,Adjusted calendar,Higher
+D0,rv,>,1,-0.13424457,-0.13424457,0,1,0,USDTHB,Adjusted calendar,Higher
+D0,rv,<=,3,0.29997647,0.09237022,2,0,1,USDTHB,Adjusted calendar,Higher
++5,rv,>,1,0.95801806,0.95801806,1,0,0,USDTHB,Adjusted calendar,Higher
++5,rv,<=,3,0.52312154,0.17858242,3,0,0,USDTHB,Adjusted calendar,Higher
+D0,w,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,w,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,w,<,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,w,=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,w,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,w,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,w,<,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,w,=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,m,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,m,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,m,<,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,m,=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,m,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,m,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,m,<,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,m,=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zw,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zw,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zw,<-1,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zw,>+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zw,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zw,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zw,<-1,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zw,>+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zm,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zm,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zm,<-1,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,zm,>+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zm,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zm,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zm,<-1,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,zm,>+1,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,ma50,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,ma50,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,ma50,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,ma50,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,ma200,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,ma200,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,ma200,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,ma200,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,y5,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,y5,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,y5,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,y5,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,y21,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,y21,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,y21,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,y21,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,net,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,net,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,net,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,net,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,pctile,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,pctile,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,pctile,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,pctile,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,change,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,change,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,change,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,change,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,rv,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,rv,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,rv,>,0,,,0,0,0,TH2Y,Reuters panel,Lower
++5,rv,<=,0,,,0,0,0,TH2Y,Reuters panel,Lower
+D0,w,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,w,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,w,<,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,w,=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,w,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,w,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,w,<,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,w,=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,m,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,m,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,m,<,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,m,=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,m,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,m,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,m,<,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,m,=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zw,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zw,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zw,<-1,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zw,>+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zw,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zw,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zw,<-1,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zw,>+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zm,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zm,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zm,<-1,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,zm,>+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zm,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zm,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zm,<-1,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,zm,>+1,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,ma50,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,ma50,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,ma50,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,ma50,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,ma200,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,ma200,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,ma200,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,ma200,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,y5,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,y5,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,y5,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,y5,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,y21,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,y21,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,y21,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,y21,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,net,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,net,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,net,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,net,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,pctile,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,pctile,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,pctile,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,pctile,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,change,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,change,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,change,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,change,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,rv,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,rv,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,rv,>,0,,,0,0,0,TH2Y,Reuters panel,Inline
++5,rv,<=,0,,,0,0,0,TH2Y,Reuters panel,Inline
+D0,w,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,w,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,w,<,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,w,=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,w,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,w,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,w,<,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,w,=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,m,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,m,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,m,<,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,m,=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,m,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,m,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,m,<,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,m,=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zw,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zw,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zw,<-1,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zw,>+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zw,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zw,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zw,<-1,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zw,>+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zm,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zm,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zm,<-1,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,zm,>+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zm,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zm,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zm,<-1,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,zm,>+1,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,ma50,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,ma50,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,ma50,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,ma50,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,ma200,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,ma200,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,ma200,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,ma200,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,y5,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,y5,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,y5,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,y5,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,y21,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,y21,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,y21,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,y21,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,net,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,net,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,net,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,net,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,pctile,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,pctile,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,pctile,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,pctile,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,change,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,change,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,change,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,change,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,rv,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,rv,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,rv,>,0,,,0,0,0,TH2Y,Reuters panel,Higher
++5,rv,<=,0,,,0,0,0,TH2Y,Reuters panel,Higher
+D0,w,>,1,-13.5,-13.5,0,1,0,TH2Y,Reuters hold title,Lower
+D0,w,<=,2,-6.4,-6.4,0,2,0,TH2Y,Reuters hold title,Lower
+D0,w,<,2,-6.4,-6.4,0,2,0,TH2Y,Reuters hold title,Lower
+D0,w,=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,w,>,1,-15.7,-15.7,0,1,0,TH2Y,Reuters hold title,Lower
++5,w,<=,2,-17.7,-17.7,0,2,0,TH2Y,Reuters hold title,Lower
++5,w,<,2,-17.7,-17.7,0,2,0,TH2Y,Reuters hold title,Lower
++5,w,=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,m,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,m,<=,3,-8.7666667,-10.8,0,3,0,TH2Y,Reuters hold title,Lower
+D0,m,<,3,-8.7666667,-10.8,0,3,0,TH2Y,Reuters hold title,Lower
+D0,m,=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,m,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,m,<=,3,-17.033333,-15.7,0,3,0,TH2Y,Reuters hold title,Lower
++5,m,<,3,-17.033333,-15.7,0,3,0,TH2Y,Reuters hold title,Lower
++5,m,=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,zw,>,1,-13.5,-13.5,0,1,0,TH2Y,Reuters hold title,Lower
+D0,zw,<=,2,-6.4,-6.4,0,2,0,TH2Y,Reuters hold title,Lower
+D0,zw,<-1,1,-10.8,-10.8,0,1,0,TH2Y,Reuters hold title,Lower
+D0,zw,-1..+1,2,-7.75,-7.75,0,2,0,TH2Y,Reuters hold title,Lower
+D0,zw,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,zw,>,1,-15.7,-15.7,0,1,0,TH2Y,Reuters hold title,Lower
++5,zw,<=,2,-17.7,-17.7,0,2,0,TH2Y,Reuters hold title,Lower
++5,zw,<-1,1,-23.5,-23.5,0,1,0,TH2Y,Reuters hold title,Lower
++5,zw,-1..+1,2,-13.8,-13.8,0,2,0,TH2Y,Reuters hold title,Lower
++5,zw,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,zm,>,1,-2,-2,0,1,0,TH2Y,Reuters hold title,Lower
+D0,zm,<=,2,-12.15,-12.15,0,2,0,TH2Y,Reuters hold title,Lower
+D0,zm,<-1,1,-10.8,-10.8,0,1,0,TH2Y,Reuters hold title,Lower
+D0,zm,-1..+1,2,-7.75,-7.75,0,2,0,TH2Y,Reuters hold title,Lower
+D0,zm,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,zm,>,1,-11.9,-11.9,0,1,0,TH2Y,Reuters hold title,Lower
++5,zm,<=,2,-19.6,-19.6,0,2,0,TH2Y,Reuters hold title,Lower
++5,zm,<-1,1,-23.5,-23.5,0,1,0,TH2Y,Reuters hold title,Lower
++5,zm,-1..+1,2,-13.8,-13.8,0,2,0,TH2Y,Reuters hold title,Lower
++5,zm,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,ma50,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,ma50,<=,3,-8.7666667,-10.8,0,3,0,TH2Y,Reuters hold title,Lower
++5,ma50,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,ma50,<=,3,-17.033333,-15.7,0,3,0,TH2Y,Reuters hold title,Lower
+D0,ma200,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,ma200,<=,3,-8.7666667,-10.8,0,3,0,TH2Y,Reuters hold title,Lower
++5,ma200,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,ma200,<=,3,-17.033333,-15.7,0,3,0,TH2Y,Reuters hold title,Lower
+D0,y5,>,1,-13.5,-13.5,0,1,0,TH2Y,Reuters hold title,Lower
+D0,y5,<=,2,-6.4,-6.4,0,2,0,TH2Y,Reuters hold title,Lower
++5,y5,>,1,-15.7,-15.7,0,1,0,TH2Y,Reuters hold title,Lower
++5,y5,<=,2,-17.7,-17.7,0,2,0,TH2Y,Reuters hold title,Lower
+D0,y21,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,y21,<=,3,-8.7666667,-10.8,0,3,0,TH2Y,Reuters hold title,Lower
++5,y21,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,y21,<=,3,-17.033333,-15.7,0,3,0,TH2Y,Reuters hold title,Lower
+D0,net,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,net,<=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,net,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,net,<=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,pctile,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,pctile,<=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,pctile,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,pctile,<=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,change,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,change,<=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,change,>,0,,,0,0,0,TH2Y,Reuters hold title,Lower
++5,change,<=,0,,,0,0,0,TH2Y,Reuters hold title,Lower
+D0,rv,>,1,-2,-2,0,1,0,TH2Y,Reuters hold title,Lower
+D0,rv,<=,2,-12.15,-12.15,0,2,0,TH2Y,Reuters hold title,Lower
++5,rv,>,1,-11.9,-11.9,0,1,0,TH2Y,Reuters hold title,Lower
++5,rv,<=,2,-19.6,-19.6,0,2,0,TH2Y,Reuters hold title,Lower
+D0,w,>,4,-1.075,-0.7,1,3,0,TH2Y,Reuters hold title,Inline
+D0,w,<=,1,-0.2,-0.2,0,1,0,TH2Y,Reuters hold title,Inline
+D0,w,<,1,-0.2,-0.2,0,1,0,TH2Y,Reuters hold title,Inline
+D0,w,=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,w,>,4,0.675,-2.15,1,3,0,TH2Y,Reuters hold title,Inline
++5,w,<=,1,-6.9,-6.9,0,1,0,TH2Y,Reuters hold title,Inline
++5,w,<,1,-6.9,-6.9,0,1,0,TH2Y,Reuters hold title,Inline
++5,w,=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,m,>,3,-1.0666667,-0.3,1,2,0,TH2Y,Reuters hold title,Inline
+D0,m,<=,2,-0.65,-0.65,0,2,0,TH2Y,Reuters hold title,Inline
+D0,m,<,2,-0.65,-0.65,0,2,0,TH2Y,Reuters hold title,Inline
+D0,m,=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,m,>,3,-2.8666667,-3.5,0,3,0,TH2Y,Reuters hold title,Inline
++5,m,<=,2,2.2,2.2,1,1,0,TH2Y,Reuters hold title,Inline
++5,m,<,2,2.2,2.2,1,1,0,TH2Y,Reuters hold title,Inline
++5,m,=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,zw,>,3,-1.3333333,-1.1,1,2,0,TH2Y,Reuters hold title,Inline
+D0,zw,<=,2,-0.25,-0.25,0,2,0,TH2Y,Reuters hold title,Inline
+D0,zw,<-1,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,zw,-1..+1,4,-1.175,-0.7,0,4,0,TH2Y,Reuters hold title,Inline
+D0,zw,>+1,1,0.2,0.2,1,0,0,TH2Y,Reuters hold title,Inline
++5,zw,>,3,1.1666667,-3.5,1,2,0,TH2Y,Reuters hold title,Inline
++5,zw,<=,2,-3.85,-3.85,0,2,0,TH2Y,Reuters hold title,Inline
++5,zw,<-1,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,zw,-1..+1,4,0.025,-2.15,1,3,0,TH2Y,Reuters hold title,Inline
++5,zw,>+1,1,-4.3,-4.3,0,1,0,TH2Y,Reuters hold title,Inline
+D0,zm,>,3,-1.0666667,-0.3,1,2,0,TH2Y,Reuters hold title,Inline
+D0,zm,<=,2,-0.65,-0.65,0,2,0,TH2Y,Reuters hold title,Inline
+D0,zm,<-1,1,-0.2,-0.2,0,1,0,TH2Y,Reuters hold title,Inline
+D0,zm,-1..+1,3,-0.4,-0.3,1,2,0,TH2Y,Reuters hold title,Inline
+D0,zm,>+1,1,-3.1,-3.1,0,1,0,TH2Y,Reuters hold title,Inline
++5,zm,>,3,-2.8666667,-3.5,0,3,0,TH2Y,Reuters hold title,Inline
++5,zm,<=,2,2.2,2.2,1,1,0,TH2Y,Reuters hold title,Inline
++5,zm,<-1,1,-6.9,-6.9,0,1,0,TH2Y,Reuters hold title,Inline
++5,zm,-1..+1,3,2.0666667,-0.8,1,2,0,TH2Y,Reuters hold title,Inline
++5,zm,>+1,1,-3.5,-3.5,0,1,0,TH2Y,Reuters hold title,Inline
+D0,ma50,>,3,-1.0666667,-0.3,1,2,0,TH2Y,Reuters hold title,Inline
+D0,ma50,<=,2,-0.65,-0.65,0,2,0,TH2Y,Reuters hold title,Inline
++5,ma50,>,3,-2.8666667,-3.5,0,3,0,TH2Y,Reuters hold title,Inline
++5,ma50,<=,2,2.2,2.2,1,1,0,TH2Y,Reuters hold title,Inline
+D0,ma200,>,3,-1.0666667,-0.3,1,2,0,TH2Y,Reuters hold title,Inline
+D0,ma200,<=,2,-0.65,-0.65,0,2,0,TH2Y,Reuters hold title,Inline
++5,ma200,>,3,-2.8666667,-3.5,0,3,0,TH2Y,Reuters hold title,Inline
++5,ma200,<=,2,2.2,2.2,1,1,0,TH2Y,Reuters hold title,Inline
+D0,y5,>,4,-1.075,-0.7,1,3,0,TH2Y,Reuters hold title,Inline
+D0,y5,<=,1,-0.2,-0.2,0,1,0,TH2Y,Reuters hold title,Inline
++5,y5,>,4,0.675,-2.15,1,3,0,TH2Y,Reuters hold title,Inline
++5,y5,<=,1,-6.9,-6.9,0,1,0,TH2Y,Reuters hold title,Inline
+D0,y21,>,3,-1.0666667,-0.3,1,2,0,TH2Y,Reuters hold title,Inline
+D0,y21,<=,2,-0.65,-0.65,0,2,0,TH2Y,Reuters hold title,Inline
++5,y21,>,3,-2.8666667,-3.5,0,3,0,TH2Y,Reuters hold title,Inline
++5,y21,<=,2,2.2,2.2,1,1,0,TH2Y,Reuters hold title,Inline
+D0,net,>,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,net,<=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,net,>,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,net,<=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,pctile,>,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,pctile,<=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,pctile,>,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,pctile,<=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,change,>,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,change,<=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,change,>,0,,,0,0,0,TH2Y,Reuters hold title,Inline
++5,change,<=,0,,,0,0,0,TH2Y,Reuters hold title,Inline
+D0,rv,>,2,-1.45,-1.45,1,1,0,TH2Y,Reuters hold title,Inline
+D0,rv,<=,3,-0.53333333,-0.3,0,3,0,TH2Y,Reuters hold title,Inline
++5,rv,>,2,-3.9,-3.9,0,2,0,TH2Y,Reuters hold title,Inline
++5,rv,<=,3,1.2,-0.8,1,2,0,TH2Y,Reuters hold title,Inline
+D0,w,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,w,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,w,<,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,w,=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,w,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,w,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,w,<,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,w,=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,m,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,m,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,m,<,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,m,=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,m,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,m,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,m,<,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,m,=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zw,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zw,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zw,<-1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zw,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zw,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zw,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zw,<-1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zw,-1..+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zw,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zm,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zm,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zm,<-1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,zm,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zm,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zm,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zm,<-1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zm,-1..+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,zm,>+1,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,ma50,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,ma50,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,ma50,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,ma50,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,ma200,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,ma200,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,ma200,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,ma200,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,y5,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,y5,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,y5,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,y5,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,y21,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,y21,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,y21,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,y21,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,net,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,net,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,net,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,net,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,pctile,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,pctile,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,pctile,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,pctile,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,change,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,change,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,change,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,change,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,rv,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,rv,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,rv,>,0,,,0,0,0,TH2Y,Reuters hold title,Higher
++5,rv,<=,0,,,0,0,0,TH2Y,Reuters hold title,Higher
+D0,w,>,3,-13.4,-13.5,0,3,0,TH2Y,Adjusted calendar,Lower
+D0,w,<=,4,-5.575,-4.75,0,4,0,TH2Y,Adjusted calendar,Lower
+D0,w,<,4,-5.575,-4.75,0,4,0,TH2Y,Adjusted calendar,Lower
+D0,w,=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,w,>,3,-21.033333,-20.7,0,3,0,TH2Y,Adjusted calendar,Lower
++5,w,<=,4,-13.425,-12.7,0,4,0,TH2Y,Adjusted calendar,Lower
++5,w,<,4,-13.425,-12.7,0,4,0,TH2Y,Adjusted calendar,Lower
++5,w,=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,m,>,1,-16.4,-16.4,0,1,0,TH2Y,Adjusted calendar,Lower
+D0,m,<=,6,-7.6833333,-8.55,0,6,0,TH2Y,Adjusted calendar,Lower
+D0,m,<,6,-7.6833333,-8.55,0,6,0,TH2Y,Adjusted calendar,Lower
+D0,m,=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,m,>,1,-20.7,-20.7,0,1,0,TH2Y,Adjusted calendar,Lower
++5,m,<=,6,-16.016667,-14.6,0,6,0,TH2Y,Adjusted calendar,Lower
++5,m,<,6,-16.016667,-14.6,0,6,0,TH2Y,Adjusted calendar,Lower
++5,m,=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,zw,>,3,-13.4,-13.5,0,3,0,TH2Y,Adjusted calendar,Lower
+D0,zw,<=,4,-5.575,-4.75,0,4,0,TH2Y,Adjusted calendar,Lower
+D0,zw,<-1,1,-10.8,-10.8,0,1,0,TH2Y,Adjusted calendar,Lower
+D0,zw,-1..+1,6,-8.6166667,-8.55,0,6,0,TH2Y,Adjusted calendar,Lower
+D0,zw,>+1,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,zw,>,3,-21.033333,-20.7,0,3,0,TH2Y,Adjusted calendar,Lower
++5,zw,<=,4,-13.425,-12.7,0,4,0,TH2Y,Adjusted calendar,Lower
++5,zw,<-1,1,-23.5,-23.5,0,1,0,TH2Y,Adjusted calendar,Lower
++5,zw,-1..+1,6,-15.55,-14.6,0,6,0,TH2Y,Adjusted calendar,Lower
++5,zw,>+1,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,zm,>,4,-7.85,-6.5,0,4,0,TH2Y,Adjusted calendar,Lower
+D0,zm,<=,3,-10.366667,-10.8,0,3,0,TH2Y,Adjusted calendar,Lower
+D0,zm,<-1,1,-10.8,-10.8,0,1,0,TH2Y,Adjusted calendar,Lower
+D0,zm,-1..+1,5,-7.06,-6.8,0,5,0,TH2Y,Adjusted calendar,Lower
+D0,zm,>+1,1,-16.4,-16.4,0,1,0,TH2Y,Adjusted calendar,Lower
++5,zm,>,4,-16.025,-16.3,0,4,0,TH2Y,Adjusted calendar,Lower
++5,zm,<=,3,-17.566667,-15.7,0,3,0,TH2Y,Adjusted calendar,Lower
++5,zm,<-1,1,-23.5,-23.5,0,1,0,TH2Y,Adjusted calendar,Lower
++5,zm,-1..+1,5,-14.52,-13.5,0,5,0,TH2Y,Adjusted calendar,Lower
++5,zm,>+1,1,-20.7,-20.7,0,1,0,TH2Y,Adjusted calendar,Lower
+D0,ma50,>,2,-13.35,-13.35,0,2,0,TH2Y,Adjusted calendar,Lower
+D0,ma50,<=,5,-7.16,-6.8,0,5,0,TH2Y,Adjusted calendar,Lower
++5,ma50,>,2,-23.7,-23.7,0,2,0,TH2Y,Adjusted calendar,Lower
++5,ma50,<=,5,-13.88,-13.5,0,5,0,TH2Y,Adjusted calendar,Lower
+D0,ma200,>,1,-16.4,-16.4,0,1,0,TH2Y,Adjusted calendar,Lower
+D0,ma200,<=,6,-7.6833333,-8.55,0,6,0,TH2Y,Adjusted calendar,Lower
++5,ma200,>,1,-20.7,-20.7,0,1,0,TH2Y,Adjusted calendar,Lower
++5,ma200,<=,6,-16.016667,-14.6,0,6,0,TH2Y,Adjusted calendar,Lower
+D0,y5,>,3,-13.4,-13.5,0,3,0,TH2Y,Adjusted calendar,Lower
+D0,y5,<=,4,-5.575,-4.75,0,4,0,TH2Y,Adjusted calendar,Lower
++5,y5,>,3,-21.033333,-20.7,0,3,0,TH2Y,Adjusted calendar,Lower
++5,y5,<=,4,-13.425,-12.7,0,4,0,TH2Y,Adjusted calendar,Lower
+D0,y21,>,1,-16.4,-16.4,0,1,0,TH2Y,Adjusted calendar,Lower
+D0,y21,<=,6,-7.6833333,-8.55,0,6,0,TH2Y,Adjusted calendar,Lower
++5,y21,>,1,-20.7,-20.7,0,1,0,TH2Y,Adjusted calendar,Lower
++5,y21,<=,6,-16.016667,-14.6,0,6,0,TH2Y,Adjusted calendar,Lower
+D0,net,>,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,net,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,net,>,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,net,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,pctile,>,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,pctile,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,pctile,>,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,pctile,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,change,>,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,change,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,change,>,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
++5,change,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Lower
+D0,rv,>,2,-2.35,-2.35,0,2,0,TH2Y,Adjusted calendar,Lower
+D0,rv,<=,5,-11.56,-10.8,0,5,0,TH2Y,Adjusted calendar,Lower
++5,rv,>,2,-8.35,-8.35,0,2,0,TH2Y,Adjusted calendar,Lower
++5,rv,<=,5,-20.02,-20.7,0,5,0,TH2Y,Adjusted calendar,Lower
+D0,w,>,40,-0.375,-0.15,17,21,2,TH2Y,Adjusted calendar,Inline
+D0,w,<=,37,0.037837838,0,17,18,2,TH2Y,Adjusted calendar,Inline
+D0,w,<,36,0.125,0,17,17,2,TH2Y,Adjusted calendar,Inline
+D0,w,=,1,-3.1,-3.1,0,1,0,TH2Y,Adjusted calendar,Inline
++5,w,>,40,0.16,-0.8,17,23,0,TH2Y,Adjusted calendar,Inline
++5,w,<=,37,-1.1945946,-0.3,15,21,1,TH2Y,Adjusted calendar,Inline
++5,w,<,36,-1.0472222,-0.25,15,20,1,TH2Y,Adjusted calendar,Inline
++5,w,=,1,-6.5,-6.5,0,1,0,TH2Y,Adjusted calendar,Inline
+D0,m,>,33,-0.75757576,-0.2,13,18,2,TH2Y,Adjusted calendar,Inline
+D0,m,<=,43,0.046511628,0,20,21,2,TH2Y,Adjusted calendar,Inline
+D0,m,<,43,0.046511628,0,20,21,2,TH2Y,Adjusted calendar,Inline
+D0,m,=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,m,>,33,-0.52424242,-0.8,15,18,0,TH2Y,Adjusted calendar,Inline
++5,m,<=,43,-0.45813953,-0.3,17,25,1,TH2Y,Adjusted calendar,Inline
++5,m,<,43,-0.45813953,-0.3,17,25,1,TH2Y,Adjusted calendar,Inline
++5,m,=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,zw,>,43,-0.48139535,-0.3,16,24,3,TH2Y,Adjusted calendar,Inline
+D0,zw,<=,26,0.48846154,0.4,15,10,1,TH2Y,Adjusted calendar,Inline
+D0,zw,<-1,2,1.2,1.2,2,0,0,TH2Y,Adjusted calendar,Inline
+D0,zw,-1..+1,62,-0.18548387,-0.05,27,31,4,TH2Y,Adjusted calendar,Inline
+D0,zw,>+1,5,0.22,-0.3,2,3,0,TH2Y,Adjusted calendar,Inline
++5,zw,>,43,-0.29767442,-0.8,18,25,0,TH2Y,Adjusted calendar,Inline
++5,zw,<=,26,0.29230769,-0.1,12,13,1,TH2Y,Adjusted calendar,Inline
++5,zw,<-1,2,-0.75,-0.75,0,2,0,TH2Y,Adjusted calendar,Inline
++5,zw,-1..+1,62,0.0016129032,-0.15,29,32,1,TH2Y,Adjusted calendar,Inline
++5,zw,>+1,5,-0.76,-1.7,1,4,0,TH2Y,Adjusted calendar,Inline
+D0,zm,>,37,-0.34864865,-0.1,15,19,3,TH2Y,Adjusted calendar,Inline
+D0,zm,<=,31,0.22903226,0.1,16,14,1,TH2Y,Adjusted calendar,Inline
+D0,zm,<-1,7,-0.057142857,-0.2,3,4,0,TH2Y,Adjusted calendar,Inline
+D0,zm,-1..+1,49,-0.046938776,0,23,23,3,TH2Y,Adjusted calendar,Inline
+D0,zm,>+1,12,-0.25833333,-0.05,5,6,1,TH2Y,Adjusted calendar,Inline
++5,zm,>,37,0.12702703,-0.2,17,20,0,TH2Y,Adjusted calendar,Inline
++5,zm,<=,31,-0.16774194,-0.3,13,17,1,TH2Y,Adjusted calendar,Inline
++5,zm,<-1,7,-2.0285714,-4,3,4,0,TH2Y,Adjusted calendar,Inline
++5,zm,-1..+1,49,-0.43265306,-0.5,18,30,1,TH2Y,Adjusted calendar,Inline
++5,zm,>+1,12,2.9083333,2.2,9,3,0,TH2Y,Adjusted calendar,Inline
+D0,ma50,>,30,-0.58333333,0,13,14,3,TH2Y,Adjusted calendar,Inline
+D0,ma50,<=,45,-0.11777778,-0.2,20,24,1,TH2Y,Adjusted calendar,Inline
++5,ma50,>,30,0.58333333,0.3,16,14,0,TH2Y,Adjusted calendar,Inline
++5,ma50,<=,45,-1.1111111,-0.8,16,28,1,TH2Y,Adjusted calendar,Inline
+D0,ma200,>,20,-0.465,-0.35,7,13,0,TH2Y,Adjusted calendar,Inline
+D0,ma200,<=,50,0.03,0.1,25,21,4,TH2Y,Adjusted calendar,Inline
++5,ma200,>,20,-0.965,-1.05,7,12,1,TH2Y,Adjusted calendar,Inline
++5,ma200,<=,50,-0.102,-0.2,23,27,0,TH2Y,Adjusted calendar,Inline
+D0,y5,>,40,-0.375,-0.15,17,21,2,TH2Y,Adjusted calendar,Inline
+D0,y5,<=,37,0.037837838,0,17,18,2,TH2Y,Adjusted calendar,Inline
++5,y5,>,40,0.16,-0.8,17,23,0,TH2Y,Adjusted calendar,Inline
++5,y5,<=,37,-1.1945946,-0.3,15,21,1,TH2Y,Adjusted calendar,Inline
+D0,y21,>,33,-0.75757576,-0.2,13,18,2,TH2Y,Adjusted calendar,Inline
+D0,y21,<=,43,0.046511628,0,20,21,2,TH2Y,Adjusted calendar,Inline
++5,y21,>,33,-0.52424242,-0.8,15,18,0,TH2Y,Adjusted calendar,Inline
++5,y21,<=,43,-0.45813953,-0.3,17,25,1,TH2Y,Adjusted calendar,Inline
+D0,net,>,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,net,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,net,>,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,net,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,pctile,>,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,pctile,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,pctile,>,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,pctile,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,change,>,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,change,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,change,>,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
++5,change,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Inline
+D0,rv,>,28,0.35714286,0.3,17,10,1,TH2Y,Adjusted calendar,Inline
+D0,rv,<=,40,-0.395,-0.3,14,23,3,TH2Y,Adjusted calendar,Inline
++5,rv,>,28,0.68214286,0,14,14,0,TH2Y,Adjusted calendar,Inline
++5,rv,<=,40,-0.49,-0.4,16,23,1,TH2Y,Adjusted calendar,Inline
+D0,w,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,w,<=,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,w,<,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,w,=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,w,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,w,<=,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
++5,w,<,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
++5,w,=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,m,>,1,-4.4,-4.4,0,1,0,TH2Y,Adjusted calendar,Higher
+D0,m,<=,1,0.8,0.8,1,0,0,TH2Y,Adjusted calendar,Higher
+D0,m,<,1,0.8,0.8,1,0,0,TH2Y,Adjusted calendar,Higher
+D0,m,=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,m,>,1,-2.1,-2.1,0,1,0,TH2Y,Adjusted calendar,Higher
++5,m,<=,1,2.7,2.7,1,0,0,TH2Y,Adjusted calendar,Higher
++5,m,<,1,2.7,2.7,1,0,0,TH2Y,Adjusted calendar,Higher
++5,m,=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,zw,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,zw,<=,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,zw,<-1,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,zw,-1..+1,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,zw,>+1,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,zw,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,zw,<=,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
++5,zw,<-1,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,zw,-1..+1,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
++5,zw,>+1,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,zm,>,1,-4.4,-4.4,0,1,0,TH2Y,Adjusted calendar,Higher
+D0,zm,<=,1,0.8,0.8,1,0,0,TH2Y,Adjusted calendar,Higher
+D0,zm,<-1,1,0.8,0.8,1,0,0,TH2Y,Adjusted calendar,Higher
+D0,zm,-1..+1,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,zm,>+1,1,-4.4,-4.4,0,1,0,TH2Y,Adjusted calendar,Higher
++5,zm,>,1,-2.1,-2.1,0,1,0,TH2Y,Adjusted calendar,Higher
++5,zm,<=,1,2.7,2.7,1,0,0,TH2Y,Adjusted calendar,Higher
++5,zm,<-1,1,2.7,2.7,1,0,0,TH2Y,Adjusted calendar,Higher
++5,zm,-1..+1,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,zm,>+1,1,-2.1,-2.1,0,1,0,TH2Y,Adjusted calendar,Higher
+D0,ma50,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,ma50,<=,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
++5,ma50,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,ma50,<=,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,ma200,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,ma200,<=,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
++5,ma200,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,ma200,<=,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,y5,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,y5,<=,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
++5,y5,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,y5,<=,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,y21,>,1,-4.4,-4.4,0,1,0,TH2Y,Adjusted calendar,Higher
+D0,y21,<=,1,0.8,0.8,1,0,0,TH2Y,Adjusted calendar,Higher
++5,y21,>,1,-2.1,-2.1,0,1,0,TH2Y,Adjusted calendar,Higher
++5,y21,<=,1,2.7,2.7,1,0,0,TH2Y,Adjusted calendar,Higher
+D0,net,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,net,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,net,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,net,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,pctile,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,pctile,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,pctile,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,pctile,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,change,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,change,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,change,>,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,change,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
+D0,rv,>,2,-1.8,-1.8,1,1,0,TH2Y,Adjusted calendar,Higher
+D0,rv,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher
++5,rv,>,2,0.3,0.3,1,1,0,TH2Y,Adjusted calendar,Higher
++5,rv,<=,0,,,0,0,0,TH2Y,Adjusted calendar,Higher

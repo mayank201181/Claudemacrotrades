@@ -1,0 +1,7 @@
+file,url,sha256,fetched_utc
+research-pm.md,https://raw.githubusercontent.com/Romain-Alm/230gb-pm-fx/ccaa2211657fa37e917887ba79306e8b7816bbf4/README.md,f40081cdabdb75bfb4a7e7617271d1e4a8a5fba76c69ee3438aa78be001b138f,2026-12-22T00:25:32+00:00
+pub_pm_markets.parquet,https://raw.githubusercontent.com/Romain-Alm/230gb-pm-fx/ccaa2211657fa37e917887ba79306e8b7816bbf4/data/processed/pm_markets.parquet,ee1f7837c2eead1e720aacf433a2e79ec967a1bf57ea9a9b6318931665ac3ed3,2026-12-22T00:25:50+00:00
+pub_pm_daily.parquet,https://raw.githubusercontent.com/Romain-Alm/230gb-pm-fx/ccaa2211657fa37e917887ba79306e8b7816bbf4/data/processed/pm_daily.parquet,80febe422091c76031e05dd5dad127b871e1c19dee20eb1f195c202c87742a8c,2026-12-22T00:25:52+00:00
+schema.md,https://raw.githubusercontent.com/Romain-Alm/230gb-pm-fx/ccaa2211657fa37e917887ba79306e8b7816bbf4/data/SCHEMA.md,652fa237bd83a634182afcbe9324395813f1400c1ec907e6676cdf748bab741f,2026-12-22T00:51:04+00:00
+panel.txt,https://raw.githubusercontent.com/Romain-Alm/230gb-pm-fx/ccaa2211657fa37e917887ba79306e8b7816bbf4/src/data/pm_panel.py,89b827563608dedc65de65fdefd9ab1efd21191d8517d4ddf06494b03b527d8e,2026-12-22T00:51:04+00:00
+universe.txt,https://raw.githubusercontent.com/Romain-Alm/230gb-pm-fx/ccaa2211657fa37e917887ba79306e8b7816bbf4/src/data/pm_markets.py,499407ed5194595bc2246bd06d4224760db0c9ebc6305408ef3eae599e091e93,2026-12-22T00:51:04+00:00
