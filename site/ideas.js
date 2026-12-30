@@ -15,7 +15,11 @@
   const sgt = (t) => new Date(new Date(t).getTime() + 8 * 36e5).toISOString();
   const day = (t) => { const s = typeof t === 'string' && t.length === 10 ? t : sgt(t); return `${Number(s.slice(8, 10))} ${MON[s.slice(5, 7) - 1]}`; };
   const when = (t) => `${day(t)}, ${sgt(t).slice(11, 16)}`;
-  const px = (x, v) => (v == null || !Number.isFinite(v) ? '' : v.toLocaleString('en-US', { minimumFractionDigits: x.body.dp ?? 2, maximumFractionDigits: x.body.dp ?? 2 }));
+  const px = (x, v) => { // a ratio has no fixed number of decimals: five figures that count
+    if (v == null || !Number.isFinite(v)) return '';
+    const dp = x.body.kind === 'ratio' ? Math.min(6, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v) || 1)))) : x.body.dp ?? 2;
+    return `${v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}${x.body.kind === 'curve' ? ' bp' : ''}`;
+  };
   const R = (v) => (v == null || !Number.isFinite(v) ? '' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(Math.abs(v) < 9.95 ? 1 : 0)}R`);
   const pc = (v) => (v == null || !Number.isFinite(v) ? '–' : `${Math.round(100 * v)}%`);
   const tone = (v) => (v > 0.005 ? 'pos' : v < -0.005 ? 'neg' : '');
@@ -36,7 +40,7 @@
     const k = x.s.K, L = x.body.option.legs, at = (l, i) => (k ? px(x, k[i].k) : px(x, l.level));
     return L.length > 1 ? `${L[0].cp} spread ${at(L[0], 0)} / ${at(L[1], 1)}` : `${L[0].cp} ${at(L[0], 0)}`;
   }
-  const name = (x) => (option(x) ? `${x.body.name}: ${legs(x)}` : `${x.body.side === 'short' ? 'Short' : 'Long'} ${x.body.name}`);
+  const name = (x) => (option(x) ? `${x.body.name}: ${legs(x)}` : x.body.kind === 'curve' ? `${x.body.name} ${x.body.side === 'short' ? 'flattener' : 'steepener'}` : `${x.body.side === 'short' ? 'Short' : 'Long'} ${x.body.name}`);
 
   const title = (x) => `${x.body.hedge ? 'Hedge: ' : ''}${name(x)}`;
 
@@ -95,18 +99,19 @@
         ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b>, for each 1R of premium paid.</p>` : ''}
         <p class="muted small">Priced from the quoted volatility of each strike (${b.option.legs.map((l) => `${px(x, l.level)} at ${(100 * l.iv).toFixed(1)}%`).join(', ')}, Interactive Brokers, ${when(b.option.quoted_at)}), moved with the market's volatility index since. Middle price, without the dealing spread.</p>`;
     }
-    const rr = x.s.rr ?? (b.stop?.atr && b.target?.atr ? b.target.atr / b.stop.atr : null), coin = rr ? 1 / (1 + rr) : null;
+    const rr = x.s.rr ?? (b.stop?.atr && b.target?.atr ? b.target.atr / b.stop.atr : null), loss = x.s.loss ?? 1, coin = rr ? loss / (loss + rr) : null;
     const line = (n, c) => (c ? `<tr><td>${n}</td><td>${pc(c.target)}</td><td>${pc(c.stop)}</td><td>${pc(c.time)}</td><td>${c.apart ?? ''}</td></tr>` : '');
     return `<h3>Odds and expected value</h3><table class="ti-mini"><tr><th></th><th>Target first</th><th>Stop first</th><th>Time out</th><th>Cases</th></tr>
       ${line('<b>The model</b>', o)}${h ? line('Past, all days', h.all) + line('Past, trend like now', h.alike) + line('Past, time of year', h.season) : ''}</table>
-      ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b> for each 1R at risk, reward to risk ${rr.toFixed(1)} to 1.${coin ? ` With no edge the target would come first ${pc(coin)} of the time; the model says ${pc(o.target / (o.target + o.stop))}.` : ''}</p>` : ''}
+      ${x.s.ev != null ? `<p>Expected value <b>${R(x.s.ev)}</b> for each 1R at risk, reward to risk ${rr.toFixed(1)} to 1.${loss > 1 ? ` The stop needs an hourly close, so a stopped idea loses ${loss.toFixed(2)}R on average; that is counted.` : ''}${coin ? ` With no edge the target would come first ${pc(coin)} of the time; the model says ${pc(o.target / (o.target + o.stop))}.` : ''}</p>` : ''}
       ${b.steps?.length ? `<p>How the model got to its odds:</p><ul>${b.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
       ${h ? `<p class="muted small">Past = every session since ${esc(h.from.slice(0, 4))} with a stop ${h.stop_atr} and a target ${h.target_atr} ATR away, over ${h.days} sessions. Cases = those that do not overlap. Trend like now: ${esc(h.alike_is || 'not known')}.</p>` : ''}`;
   }
   function card(x, esc) {
     const s = x.s, c = cells(x), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
     return `<p class="muted small">${id(x)}, ${WHO[x.model]}, ${esc(x.body.cls)}, posted ${when(x.posted)}</p><h2>${esc(title(x))}</h2><p>${state(x)}</p>
-      <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
+      <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), x.body.kind === 'curve' ? '' : `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
+      ${x.body.note ? `<p class="small muted">${esc(x.body.note)} Stop and target both count on an hourly close.</p>` : ''}
       ${x.body.hedge ? `<h3>Why this hedge</h3><p><b>Covers:</b> ${esc(x.body.hedge.covers)}</p><p><b>Costs:</b> ${esc(x.body.hedge.cost)}</p><p><b>Saves:</b> ${esc(x.body.hedge.saves)}</p><p><b>Plan:</b> ${esc(x.body.hedge.plan)} Looked at again ${when(x.body.hedge.review)}.</p>` : ''}
       ${WHY.filter(([k]) => String(x.body.why?.[k] || '').trim()).map(([k, n]) => `<h3>${n}</h3>${paras(x.body.why[k], esc)}`).join('')}
       <h3>What would prove it wrong</h3>${paras(x.body.wrong, esc)}${odds(x, esc)}
@@ -176,7 +181,7 @@
     const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
         ${picks('who', [['', 'Both'], ['fable', 'Fable'], ['neon', 'Neon']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
-      <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Target counts when touched, stop on an hourly close. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
+      <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
     if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
     el.innerHTML = html; el.dataset.ideas = html;
     el.querySelectorAll('button[data-set]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.set] = b.dataset.to; again(); }));

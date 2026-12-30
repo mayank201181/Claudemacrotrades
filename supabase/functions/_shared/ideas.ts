@@ -3,14 +3,16 @@
 //   - a cash idea names a market of MARKETS, a side, a stop and a target (each as ATR or as a level), a last day, three odds
 //     (target first, stop first, time runs out) and its reasons; an option idea is a bought call, put or spread;
 //   - entry is the close of the first full hour of trading that starts after the idea was posted, whatever the market's hours;
-//   - target on touch, stop on an hourly close, both in one hour = the stop (his exit rule since 23 Oct 2026);
+//   - target on touch, stop on an hourly close and booked at that close, both in one hour = the stop (his decision of 23 Oct 2026);
+//   - expected value counts a stop at what it loses on average under that rule (`lossOf`), not at 1R;
 //   - the odds are the model's own judgment. The code only sets beside them what history gave for the same stop and target,
 //     and stop/(stop+target), which is what a coin without an edge gives.
 import { type Bar, barDate, completeDaily, dropBadTicks, fxNySessions, HOUR, isLive, markLive, stampDaily } from './marks.ts';
 import { normCdf } from './normal.ts';
 
 export const DAY = 24 * HOUR;
-export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string };
+export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string;
+  legs?: [Market, Market]; curve?: [string, string]; note?: string };
 // Dated futures, never the rolling front: a roll in the middle of a trade would be booked as profit or loss.
 // `last` = the day by which an idea in it must end (before notice or expiry); `hist` = the series the count of past cases uses.
 const fx = (code: string, sym: string, dp = 4): Market => ({ code, name: `${code.slice(0, 3)}/${code.slice(3)}`, sym, cls: 'FX', dp });
@@ -42,6 +44,7 @@ export const MARKETS: Market[] = [
   { code: 'ZFH27', name: 'US 5Y note future, Mar 27', sym: 'ZFH27.CBT', cls: 'Rates', dp: 4, hist: 'ZF=F', last: '2027-02-25' },
   { code: 'ZNH27', name: 'US 10Y note future, Mar 27', sym: 'ZNH27.CBT', cls: 'Bonds', dp: 4, hist: 'ZN=F', last: '2027-02-25' },
   { code: 'ZNM27', name: 'US 10Y note future, Jun 27', sym: 'ZNM27.CBT', cls: 'Bonds', dp: 4, hist: 'ZN=F', last: '2027-05-26' },
+  { code: 'TNH27', name: 'US 10Y ultra note future, Mar 27', sym: 'TNH27.CBT', cls: 'Bonds', dp: 4, hist: 'TN=F', last: '2027-02-25' },
   { code: 'ZBH27', name: 'US bond future, Mar 27', sym: 'ZBH27.CBT', cls: 'Bonds', dp: 4, hist: 'ZB=F', last: '2027-02-25' },
   { code: 'UBH27', name: 'US ultra bond future, Mar 27', sym: 'UBH27.CBT', cls: 'Bonds', dp: 4, hist: 'UB=F', last: '2027-02-25' },
   { code: 'TLT', name: 'US 20Y+ Treasury ETF (TLT)', sym: 'TLT', cls: 'Bonds', dp: 2, vol: '^VXTLT', divs: 'TLT' },
@@ -73,7 +76,42 @@ export const MARKETS: Market[] = [
   fx('EURNOK', 'EURNOK=X'), fx('AUDJPY', 'AUDJPY=X', 2), fx('GBPJPY', 'GBPJPY=X', 2), fx('AUDNZD', 'AUDNZD=X'), fx('CADJPY', 'CADJPY=X', 2), fx('CHFJPY', 'CHFJPY=X', 2),
   fx('NZDJPY', 'NZDJPY=X', 2), fx('SGDJPY', 'SGDJPY=X', 2), fx('CNHJPY', 'CNHJPY=X', 3), fx('EURAUD', 'EURAUD=X'), fx('EURCAD', 'EURCAD=X'), fx('AUDCAD', 'AUDCAD=X'), fx('GBPAUD', 'GBPAUD=X'), fx('NOKSEK', 'NOKSEK=X'),
 ];
-export const market = (code: unknown) => MARKETS.find((m) => m.code === String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+// ---------- two legs: curves and ratios (30 Dec 2026) ----------
+// A curve is two Treasury futures at equal DV01, quoted in basis points: each future's yield = its cash yield on the day of the calibration, moved by
+// the future's price since then. `dv` = price points per basis point, from 60 to 89 daily moves against the Treasury's par yields up to 29 Dec 2026.
+// It is not a constant: calibrate again with every new contract, and after a move of about 50 bp.
+export const CAL: Record<string, { p: number; y: number; dv: number; usd: number; hist: string }> = {
+  ZTH27: { p: 101.74609375, y: 485, dv: .01929, usd: 2000, hist: 'DGS2' }, ZFH27: { p: 104.15625, y: 489, dv: .04224, usd: 1000, hist: 'DGS5' },
+  TNH27: { p: 107, y: 507, dv: .08291, usd: 1000, hist: 'DGS10' }, UBH27: { p: 106.59375, y: 546, dv: .16409, usd: 1000, hist: 'DGS30' } };
+const one = (code: string) => MARKETS.find((m) => m.code === code);
+const curve = (code: string, a: string, b: string): Market => {
+  const A = one(a)!, B = one(b)!, n = (CAL[b].dv * CAL[b].usd) / (CAL[a].dv * CAL[a].usd);
+  return { code, name: `US ${code.slice(2).toLowerCase()}`, sym: `${A.sym}/${B.sym}`, cls: 'Rates', dp: 1, last: A.last! < B.last! ? A.last : B.last, legs: [A, B], curve: [CAL[a].hist, CAL[b].hist],
+    note: `Steepener = long ${a}, short ${b}; a flattener is the other way round. Equal DV01: about ${n.toFixed(1)} ${a} for each ${b}. The level is in basis points, worked out from the two futures and set equal to the cash curve of 29 Dec 2026.` };
+};
+export const CURVES: Market[] = [curve('US2S5S', 'ZTH27', 'ZFH27'), curve('US2S10S', 'ZTH27', 'TNH27'), curve('US5S10S', 'ZFH27', 'TNH27'), curve('US2S30S', 'ZTH27', 'UBH27'), curve('US5S30S', 'ZFH27', 'UBH27'), curve('US10S30S', 'TNH27', 'UBH27')];
+// A ratio is any two markets of the list, "NQH27/ESH27", equal money in each leg, quoted as price over price.
+function ratio(a: string, b: string): Market | undefined {
+  const A = one(a), B = one(b);
+  if (!A || !B || A === B || /^(Z[TFNB]|TN|UB)[HMUZ]\d\d$/.test(a) || /^(Z[TFNB]|TN|UB)[HMUZ]\d\d$/.test(b)) return;
+  const last = [A.last, B.last].filter(Boolean).sort()[0];
+  return { code: `${a}/${b}`, name: `${A.name} against ${B.name}`, sym: `${A.sym}/${B.sym}`, cls: A.cls, dp: 6, ...(last ? { last } : {}), legs: [A, B],
+    note: `Equal money in both legs. The level is the price of ${a} divided by the price of ${b}, each in its own currency.` };
+}
+export function market(code: unknown): Market | undefined {
+  const s = String(code ?? '').toUpperCase(), k = s.replace(/[^A-Z0-9]/g, ''), p = s.split('/').map((x) => x.replace(/[^A-Z0-9]/g, ''));
+  return one(k) ?? CURVES.find((m) => m.code === k) ?? (p.length === 2 ? ratio(p[0], p[1]) : undefined);
+}
+const spot = (sym: string) => sym.split('/').every((x) => /=X$/.test(x)); // currencies are quoted without delay
+// How far beyond the stop an hourly close is on average when it stops an idea, in ATR. Measured on two years of hourly bars of 22 markets and 12 pairs,
+// 30 Dec 2026: 0.11 to 0.15 where trading goes round the clock, 0.2 to 0.4 where a market shuts overnight.
+export function overrun(m: Market): number {
+  const round = (x: Market) => !!x.last || spot(x.sym);
+  if (m.legs) return m.curve ? .2 : m.legs.every(round) ? .17 : .33;
+  return /^(ZT|HG)/.test(m.code) ? .24 : round(m) ? .13 : .3;
+}
+// What a stopped idea loses on average, in R: more than 1, because the stop needs an hourly close beyond the level and is booked at that close.
+export const lossOf = (m: Market, stopAtr: number) => 1 + overrun(m) / stopAtr;
 
 // ---------- what a model hands in ----------
 export type Lvl = { atr?: number; level?: number };
@@ -84,14 +122,14 @@ export type Idea = {
   option?: { quoted_at: string; legs: Leg[]; ends: { p: number; pct: number }[] };
   why: Record<string, string>; steps?: string[]; wrong: string; links?: { t: string; u: string }[];
   hedge?: { covers: string; cost: string; saves: string; review: string; plan: string }; // his words 30 Dec 2026, 15:42 SGT
-  base?: unknown; name?: string; cls?: string; dp?: number;
+  base?: unknown; name?: string; cls?: string; dp?: number; kind?: 'curve' | 'ratio'; note?: string;
 };
 export type Change = { n: number; do: 'close' | 'stop' | 'target' | 'until' | 'keep'; level?: number; until?: string; why: string; odds?: { target: number; stop: number; time: number; time_r?: number } };
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isDay = (s: unknown) => typeof s === 'string' && /^20\d\d-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));
 export const WHY = ['fundamental', 'catalyst', 'trigger', 'technical', 'trend', 'positioning', 'priced', 'seasonality', 'options'];
-export const EVof = (rr: number, o: { target: number; stop: number; time: number; time_r?: number }) => o.target * rr - o.stop + o.time * (o.time_r ?? 0);
+export const EVof = (rr: number, o: { target: number; stop: number; time: number; time_r?: number }, loss: number) => o.target * rr - o.stop * loss + o.time * (o.time_r ?? 0);
 const oddsBad = (o: Idea['odds']) => !o || ![o.target, o.stop, o.time].every((x) => num(x) && x >= 0 && x <= 1) || Math.abs(o.target + o.stop + o.time - 1) > 0.011
   ? 'odds need target, stop and time between 0 and 1 that add up to 1' : o.time_r != null && (!num(o.time_r) || o.time_r < -1 || o.time_r > 20) ? 'time_r (result in R when time runs out) is not usable' : '';
 
@@ -132,7 +170,7 @@ export function checkIdea(i: Idea, today: string): string {
   for (const [k, v] of [['stop', i.stop], ['target', i.target]] as const) if (!v || num(v.atr) === num(v.level) || (v.atr ?? 1) <= 0) return `${k} needs either atr (above 0) or level`;
   const bad = oddsBad(i.odds);
   if (bad) return bad;
-  if (!i.hedge && num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!) > 0)) return 'EV is not positive at these odds';
+  if (!i.hedge && num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!, lossOf(m, i.stop!.atr!)) > 0)) return `EV is not positive at these odds (a stop loses ${lossOf(m, i.stop!.atr!).toFixed(2)}R on average, because it needs an hourly close)`;
   return '';
 }
 
@@ -178,8 +216,31 @@ export function bars(j: any, symbol: string, daily: boolean): Bar[] {
   out = out.filter((b) => b.ts % 60000 === 0 && minutes.get(Math.floor(b.ts / 60000) % 60)! >= 3);
   return markLive(dropBadTicks(out));
 }
+// The hourly bars of two legs as one series: only hours in which both traded. High and low inside the hour are unknown, so a spread is known by its
+// hourly closes alone, and its target needs an hourly close too.
+export function spreadBars(m: Market, a: Bar[], b: Bar[]): Bar[] {
+  const [A, B] = m.legs!, at = new Map(b.filter(isLive).map((x) => [x.ts, x.c])), y = (k: string, px: number) => CAL[k].y - (px - CAL[k].p) / CAL[k].dv, out: Bar[] = [];
+  for (const x of a) {
+    const q = at.get(x.ts);
+    if (q == null || !isLive(x)) continue;
+    const c = m.curve ? y(B.code, q) - y(A.code, x.c) : x.c / q, o = out.at(-1)?.c ?? c;
+    out.push({ ts: x.ts, o, h: Math.max(o, c), l: Math.min(o, c), c, live: true });
+  }
+  return out;
+}
+// Days that end at 22:00 UTC; what trades on a weekend belongs to Monday.
+function spreadDays(h: Bar[]): Bar[] {
+  const out: Bar[] = [];
+  for (const b of h) {
+    let d = Math.floor((b.ts + 2 * HOUR) / DAY);
+    while (new Date(d * DAY).getUTCDay() % 6 === 0) d++;
+    const l = out.at(-1);
+    if (l && l.ts === d * DAY) { l.h = Math.max(l.h, b.h); l.l = Math.min(l.l, b.l); l.c = b.c; } else out.push({ ts: d * DAY, o: b.o, h: b.h, l: b.l, c: b.c, sd: new Date(d * DAY).toISOString().slice(0, 10), ce: (d + 1) * DAY - 2 * HOUR });
+  }
+  return out;
+}
 // Daily sessions that were complete at `at`. FX from hourly bars on the 17:00 New York cut, others the venue's own.
-export const sessions = (hourly: Bar[], daily: Bar[], sym: string, at: number) => completeDaily(/=X$/.test(sym) ? fxNySessions(hourly) : daily, at);
+export const sessions = (hourly: Bar[], daily: Bar[], sym: string, at: number) => sym.includes('/') ? spreadDays(hourly).filter((b) => b.ce! <= at) : completeDaily(/=X$/.test(sym) ? fxNySessions(hourly) : daily, at);
 export function atr20(d: Bar[]): number | null {
   if (d.length < 21) return null;
   let s = 0;
@@ -187,7 +248,7 @@ export function atr20(d: Bar[]): number | null {
   return s / 20 || null;
 }
 // An hour counts once it is over; quotes outside FX come up to 20 minutes late.
-export const over = (b: Bar, sym: string, now: number) => now >= b.ts + HOUR + (/=X$/.test(sym) ? 3 : 20) * 60000;
+export const over = (b: Bar, sym: string, now: number) => now >= b.ts + HOUR + (spot(sym) ? 3 : 20) * 60000;
 export const firstHour = (h: Bar[], from: number, sym: string, now: number) => h.find((b) => b.ts >= from && isLive(b) && over(b, sym, now)) ?? null;
 // The last instant of an idea: 17:00 New York in winter on its last day (22:00 UTC).
 export const endOf = (until: string) => Date.parse(until + 'T22:00:00Z');
@@ -224,7 +285,7 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
 
 // ---------- one idea, one step ----------
 export type State = {
-  entry?: number; entry_at?: number; atr?: number; rr?: number; ev?: number; lv?: Lv[]; until?: string; ask?: number; last?: number; last_at?: number; r?: number;
+  entry?: number; entry_at?: number; atr?: number; rr?: number; loss?: number; ev?: number; lv?: Lv[]; until?: string; ask?: number; last?: number; last_at?: number; r?: number;
   exit?: number; exit_at?: number; exit_why?: string; void_why?: string; K?: Strike[]; prem?: number; val?: number; vol?: number; rate?: number; div?: number; spot_exit?: number;
 };
 export type Row = { status: 'waiting' | 'open' | 'closed' | 'void'; body: Idea; posted: number; s: State };
@@ -257,9 +318,9 @@ export function advance(row: Row, m: Market, p: Prices, now: number): Row | stri
       if (atr == null) return 'fewer than 21 daily sessions for the ATR';
       const L = levels(i, b.c, atr, m.dp);
       if (typeof L === 'string') return gone(L);
-      const ev = EVof(L.rr, i.odds!);
+      const loss = lossOf(m, Math.abs(b.c - L.stop) / atr), ev = EVof(L.rr, i.odds!, loss);
       if (!i.hedge && !(ev > 0)) return gone(`at the entry price the odds no longer pay: EV ${ev.toFixed(2)}R`);
-      Object.assign(s, { entry: b.c, entry_at: at, atr, rr: L.rr, ev, lv: [{ at, stop: L.stop, target: L.target }], r: 0, last: b.c, last_at: at });
+      Object.assign(s, { entry: b.c, entry_at: at, atr, rr: L.rr, loss, ev, lv: [{ at, stop: L.stop, target: L.target }], r: 0, last: b.c, last_at: at });
     }
     status = 'open';
   }
@@ -296,7 +357,7 @@ export function change(row: Row, m: Market, c: Change, now: number): { s: State;
   if (!['stop', 'target'].includes(c.do)) return 'do is close, stop, target, until or keep';
   if (i.option) return 'an option has no stop or target; close it instead';
   if (row.status !== 'open') return 'it is not entered yet; close it and post it again with new levels';
-  if (!num(c.level) || c.level <= 0) return 'level is a price';
+  if (!num(c.level) || (!m.curve && c.level <= 0)) return 'level is a price';
   const L = s.lv!.at(-1)!, lv = round(c.level, m.dp);
   if (c.do === 'stop' && dir * (lv - L.stop) <= 0) return 'a stop may only be tightened';
   if (c.do === 'stop' && dir * (s.last! - lv) <= 0) return 'the price is already past that stop; use close';
@@ -323,19 +384,23 @@ export function states(d: Bar[]): string[] {
 }
 const dayOf = (b: Bar) => { const [, m, d] = barDate(b).split('-').map(Number); return (m - 1) * 30.42 + d; };
 // From every past close: stop and target in that day's ATR, up to `days` sessions. A day that touched both counts as a stop.
+// The live rule is a stop on an hourly close. Daily history cannot show hourly closes, so the stop is looked for `overrun` further out, which on two years
+// of hourly bars gives the same shares (docs/trade_ideas.md). A spread has daily closes only: its ATR is a multiple of the average daily change, and both
+// levels are looked for 0.3 ATR nearer, measured the same way on 12 pairs.
 // `apart` = how many of the cases do not overlap, which is the honest size of the sample.
-export function baseRate(d: Bar[], side: 'long' | 'short', stopAtr: number, targetAtr: number, days: number): Base | null {
-  if (d.length < 300 || !(stopAtr > 0) || !(targetAtr > 0) || days < 1) return null;
+export function baseRate(d: Bar[], side: 'long' | 'short', stopAtr: number, targetAtr: number, days: number, m: Market): Base | null {
+  const near = m.legs ? .3 : 0, far = m.legs ? -near : overrun(m), wide = m.legs ? (m.curve || overrun(m) < .2 ? 1.7 : 1.35) : 1;
+  if (d.length < 300 || !(stopAtr > near) || !(targetAtr > near) || days < 1) return null;
   const dir = side === 'long' ? 1 : -1, zero = () => ({ n: 0, apart: 0, target: 0, stop: 0, time: 0 }), at = { all: -1e9, alike: -1e9, season: -1e9 };
   const all: Count = zero(), alike: Count = zero(), season: Count = zero(), st = states(d), now = st[d.length - 1], doy = dayOf(d[d.length - 1]);
-  const tr = d.map((b, i) => (i ? Math.max(b.h - b.l, Math.abs(b.h - d[i - 1].c), Math.abs(b.l - d[i - 1].c)) : 0));
+  const tr = d.map((b, i) => (i ? wide * Math.max(b.h - b.l, Math.abs(b.h - d[i - 1].c), Math.abs(b.l - d[i - 1].c)) : 0));
   let sum = 0;
   for (let i = 1; i < d.length - days; i++) {
     sum += tr[i] - (i > 20 ? tr[i - 20] : 0);
     if (i < 21) continue;
     const a = sum / 20;
     if (!(a > 0)) continue;
-    const S = d[i].c - dir * stopAtr * a, T = d[i].c + dir * targetAtr * a;
+    const S = d[i].c - dir * (stopAtr + far) * a, T = d[i].c + dir * (targetAtr - near) * a;
     let hit: 'target' | 'stop' | 'time' = 'time';
     for (let k = i + 1; k <= i + days; k++) {
       if (dir > 0 ? d[k].l <= S : d[k].h >= S) { hit = 'stop'; break; }

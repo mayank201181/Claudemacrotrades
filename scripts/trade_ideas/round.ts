@@ -6,7 +6,7 @@
 //   node scripts/trade_ideas/round.ts post  --file=ROUND.json --key=FILE               adds the count of past cases to each idea and stores the round
 // ROUND.json: docs/trade_ideas.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { baseRate, checkIdea, EVof, type Idea, market, weekdays } from '../../supabase/functions/_shared/ideas.ts';
+import { baseRate, checkIdea, EVof, type Idea, lossOf, market, weekdays } from '../../supabase/functions/_shared/ideas.ts';
 import { args, load, type Loaded } from './lib.ts';
 
 const URL_ = 'https://diiwqbxyhtgvozhncoef.supabase.co/functions/v1/dash-ideas';
@@ -18,7 +18,7 @@ async function call(body: unknown) {
   if (!r.ok) throw new Error(`refused ${r.status}: ${t.slice(0, 300)}`);
   return JSON.parse(t);
 }
-const base = (x: Loaded, side: 'long' | 'short', s: number, t: number, until: string) => baseRate(x.hist, side, s, t, weekdays(today, until));
+const base = (x: Loaded, side: 'long' | 'short', s: number, t: number, until: string) => baseRate(x.hist, side, s, t, weekdays(today, until), x.m);
 const atrs = (i: Idea, x: Loaded) => [i.stop!, i.target!].map((l) => l.atr ?? Math.abs(l.level! - x.last!.c) / x.atr!);
 
 if (act === 'book') {
@@ -41,7 +41,8 @@ if (act === 'book') {
   const line = (n: string, c: typeof b.alike) => console.log(c ? `${n}: target first ${pc(c.target)}, stop first ${pc(c.stop)}, time ran out ${pc(c.time)}; ${c.n} days, ${c.apart} cases that do not overlap` : `${n}: none`);
   console.log(`${m.name} ${side}, stop ${s} ATR, target ${t} ATR, ${weekdays(today, until)} sessions. Last ${x.last.c}, ATR ${x.atr.toPrecision(4)}. Since ${b.from}.`);
   line('All days', b.all); line(`Days like now (${b.alike_is})`, b.alike); line('Same time of year', b.season);
-  console.log(`A coin without an edge: target ${pc(Number(s) / (Number(s) + Number(t)))} of the times it ends at stop or target.`);
+  const loss = lossOf(m, Number(s)), c = Number(s) * loss;
+  console.log(`A stop needs an hourly close and loses ${loss.toFixed(2)}R on average. A coin without an edge: target ${pc(c / (c + Number(t)))} of the times it ends at stop or target.${m.note ? `\n${m.note}` : ''}`);
 } else if (act === 'check' || act === 'post') {
   const R = JSON.parse(readFileSync(o.file, 'utf8')), said: string[] = [];
   for (const i of (R.ideas ?? []) as (Idea & { base?: unknown })[]) {
@@ -52,8 +53,8 @@ if (act === 'book') {
     if (!x.last || !x.atr) { said.push(`REFUSED ${i.id}: no price now`); continue; }
     const [s, t] = atrs(i, x), b = base(x, i.side, s, t, i.until);
     if (b) i.base = { from: b.from, all: b.all, alike: b.alike, season: b.season, alike_is: b.alike_is, stop_atr: +s.toFixed(2), target_atr: +t.toFixed(2), days: weekdays(today, i.until) };
-    const ev = EVof(t / s, i.odds!), note = b ? `history: target first ${pc(b.all.target)}, stop first ${pc(b.all.stop)}${b.alike ? `; days like now ${pc(b.alike.target)}, ${pc(b.alike.stop)} (${b.alike.apart} apart)` : ''}` : 'no history to count';
-    said.push(`${ev > 0 || i.hedge ? 'ok' : 'REFUSED'} ${i.id}: ${i.market} ${i.side} at ${x.last.c}, stop ${s.toFixed(2)} ATR, target ${t.toFixed(2)} ATR, your odds ${pc(i.odds!.target)}, ${pc(i.odds!.stop)}, ${pc(i.odds!.time)}, EV ${ev.toFixed(2)}R; ${note}`);
+    const loss = lossOf(x.m, s), ev = EVof(t / s, i.odds!, loss), note = b ? `history: target first ${pc(b.all.target)}, stop first ${pc(b.all.stop)}${b.alike ? `; days like now ${pc(b.alike.target)}, ${pc(b.alike.stop)} (${b.alike.apart} apart)` : ''}` : 'no history to count';
+    said.push(`${ev > 0 || i.hedge ? 'ok' : 'REFUSED'} ${i.id}: ${i.market} ${i.side} at ${x.last.c}, stop ${s.toFixed(2)} ATR, target ${t.toFixed(2)} ATR, your odds ${pc(i.odds!.target)}, ${pc(i.odds!.stop)}, ${pc(i.odds!.time)}, a stop loses ${loss.toFixed(2)}R on average, EV ${ev.toFixed(2)}R; ${note}`);
   }
   console.log(said.join('\n') || 'no new ideas');
   if (act === 'post') console.log(JSON.stringify(await call({ ...R, act: 'post', key: key() }), null, 1));

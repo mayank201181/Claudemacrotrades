@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, atRisk, bars, baseRate, book, bs, change, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, type Row, sizeBad, weekdays } from './ideas.ts';
+import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, sessions, spreadBars, type Row, sizeBad, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -34,7 +34,7 @@ test('checks: his limits and nothing else', () => {
 test('entry is the close of the first full hour that starts after the post', () => {
   const r = go([hour(0, 990), hour(1, 1000), hour(2, 1010)]);
   assert.equal(r.status, 'open'); assert.equal(r.s.entry, 1000); assert.equal(r.s.entry_at, T0 + 2 * HOUR);
-  near(r.s.atr!, 100); assert.deepEqual([r.s.lv![0].stop, r.s.lv![0].target], [900, 1200]); near(r.s.r!, .1); near(r.s.ev!, .5);
+  near(r.s.atr!, 100); assert.deepEqual([r.s.lv![0].stop, r.s.lv![0].target], [900, 1200]); near(r.s.r!, .1); near(r.s.loss!, 1.3); near(r.s.ev!, .38);
   assert.match(advance(row(), HSI, { h: [hour(0, 990)], d: daily }, T0 + 9 * HOUR) as string, /waiting/);
   assert.match(advance(row(), HSI, { h: [hour(1, 990)], d: daily }, T0 + 2 * HOUR + 60000) as string, /waiting/, 'the hour is over but its quote may still be late');
 });
@@ -94,10 +94,10 @@ test('options: textbook price, spread, expiry, premium is the most that can be l
 test('past cases: shares add up, overlapping cases are counted once, a rising market favours the long', () => {
   let c = 1000;
   const d: Bar[] = Array.from({ length: 900 }, (_, i) => { c *= 1 + .001 + .01 * Math.sin(i * 1.7); return { ts: T0 - (900 - i) * DAY, o: c, h: c * 1.006, l: c * .994, c }; });
-  const L = baseRate(d, 'long', 2, 2, 10)!, S = baseRate(d, 'short', 2, 2, 10)!;
+  const L = baseRate(d, 'long', 1, 1, 10, market('EURUSD')!)!, S = baseRate(d, 'short', 1, 1, 10, market('EURUSD')!)!;
   near(L.all.target + L.all.stop + L.all.time, 1); assert.ok(L.all.target > L.all.stop && S.all.stop > S.all.target);
   assert.ok(L.all.apart <= Math.ceil(L.all.n / 10) && L.all.apart > L.all.n / 12); assert.ok(L.season!.n < L.all.n); assert.match(L.alike_is, /above its 50-day/);
-  assert.equal(baseRate(d.slice(0, 100), 'long', 1, 1, 5), null); assert.equal(weekdays('2027-01-01', '2027-01-08'), 5);
+  assert.equal(baseRate(d.slice(0, 100), 'long', 1, 1, 5, HSI), null); assert.equal(weekdays('2027-01-01', '2027-01-08'), 5);
 });
 test('a closing snapshot off the hour grid is not a bar', () => {
   const t = Array.from({ length: 8 }, (_, i) => T0 / 1000 + i * 3600), p = t.map((_, i) => 100 + i);
@@ -129,4 +129,26 @@ test('a feed that is down ends nothing at an old price, and a flat requote is no
   assert.equal(go([hour(1, 1000), last, next], one, end + 9 * DAY).s.exit, 1040, 'recovered prices are used');
   assert.match(go([], row(), end + DAY) as unknown as string, /waiting/); assert.equal(go([next], row(), end + DAY).status, 'void');
   const flat = go([hour(1, 1000), { ...hour(5, 500, 500, 500), live: false }]); assert.deepEqual([flat.status, flat.s.last_at], ['open', T0 + 2 * HOUR]);
+});
+test('a stop is counted at what it loses on average under the hourly-close rule, not at 1R', () => {
+  const fair = { stop: { atr: 1 }, target: { atr: 1 }, odds: { target: .52, stop: .48, time: 0 } };
+  assert.match(checkIdea(idea({ ...fair, market: 'EURUSD' }), '2027-01-04'), /a stop loses 1.13R on average/); assert.match(checkIdea(idea({ ...fair, market: 'EURUSD', odds: { target: .54, stop: .46, time: 0 } }), '2027-01-04'), /^$/);
+});
+test('two legs: a curve in basis points at equal DV01, a ratio, only common hours, closes only', () => {
+  const C = market('us2s10s')!, a = CAL.ZTH27, b = CAL.TNH27; assert.equal(CURVES.length, 6); for (const m of CURVES) assert.ok(m.legs!.every((l) => l && CAL[l.code]) && m.last, m.code);
+  const px = (i: number, c: number): Bar => ({ ...hour(i, c), h: c + 9, l: c - 9 });
+  // Both yields up 10 bp: no change. The 10-year yield alone up 5 bp: 5 bp steeper.
+  let h = spreadBars(C, [px(1, a.p), px(2, a.p - 10 * a.dv), px(3, a.p - 10 * a.dv), px(5, a.p)], [px(1, b.p), px(2, b.p - 10 * b.dv), px(3, b.p - 15 * b.dv), px(4, 1)]);
+  assert.equal(h.length, 3, 'only hours in which both traded'); near(h[0].c, 22, 1e-6); near(h[1].c, 22, 1e-6); near(h[2].c, 27, 1e-6); near(h[2].h, 27, 1e-6); near(h[2].l, 22, 1e-6);
+  const P = market('NQH27/ESH27')!; assert.deepEqual([P.code, P.last, P.cls], ['NQH27/ESH27', '2027-03-17', 'Equities']); assert.equal(market('eur/usd')!.code, 'EURUSD');
+  for (const x of ['ESH27/ESH27', 'ZTH27/TNH27', 'ESH27/XX', 'US2S10S/ESH27', 'A/B/C']) assert.equal(market(x), undefined, x);
+  assert.equal(checkIdea(idea({ market: 'US2S10S', until: '2027-02-05' }), '2027-01-04'), ''); assert.match(checkIdea(idea({ market: 'US2S10S', until: '2027-03-05' }), '2027-01-04'), /must end by/);
+  // From a level below zero: flattener, target needs an hourly close, a stop is booked at the close.
+  const flat = Array.from({ length: 40 * 24 }, (_, i): Bar => { const c = -3 + (i % 24 === 12 ? 1 : i % 24 === 18 ? -1 : 0); return { ts: T0 - (40 * 24 - i) * HOUR, o: c, h: c, l: c, c, live: true }; });
+  const bar = (i: number, c: number, o: number): Bar => ({ ts: T0 + i * HOUR, o, h: Math.max(o, c), l: Math.min(o, c), c, live: true }), run = (x: Bar[]) => advance(row(idea({ market: 'US2S10S', side: 'short', stop: { atr: 1 }, target: { level: -9 } })), C, { h: [...flat, ...x], d: [] }, T0 + 50 * HOUR) as Row;
+  let r = run([bar(1, -3, -3), bar(2, -9.5, -3)]); near(r.s.atr!, 2); assert.deepEqual([r.s.entry, r.s.exit, r.s.exit_why], [-3, -9, 'target']); near(r.s.r!, 3);
+  r = run([bar(1, -3, -3), bar(2, .2, -3)]); assert.equal(r.s.exit_why, 'stop'); near(r.s.r!, -1.6);
+  assert.equal(typeof change(run([bar(1, -3, -3)]), C, { n: 1, do: 'stop', level: -2, why: 'x' }, T0 + 60 * HOUR), 'object');
+  assert.ok(sessions(flat, [], C.sym, T0).every((x) => new Date(x.ts).getUTCDay() % 6), 'no weekend sessions');
+  const d: Bar[] = Array.from({ length: 900 }, (_, i) => { const c = 3 + Math.sin(i / 9); return { ts: T0 - (900 - i) * DAY, o: c, h: c, l: c, c }; }), n = baseRate(d, 'long', 1, 1, 20, P)!; near(n.all.target + n.all.stop + n.all.time, 1); assert.equal(baseRate(d, 'long', .3, 1, 20, P), null);
 });
