@@ -1,0 +1,25 @@
+# Night box
+
+One small Linux machine in the owner's Google Cloud that runs Codex and Antigravity jobs, so no laptop is needed.
+Built from the owner's yes of 30 Dec 2026 (17:14 and 17:17 SGT). Being tested; nothing live depends on it yet.
+
+- `setup.sh`: startup script. Installs both programs and the runner. Machine setting `nightbox-ref` picks the branch or
+  commit it loads from (`main` when unset); `nightbox-folder` is the id of the one shared Drive folder.
+- `box.py`: the runner. Looks into the folder every 20 seconds, runs what it finds, writes the result back.
+- `signin.sh`: installed as `signin`. The owner runs it once; it signs in ChatGPT and Antigravity. No key file is made.
+
+A job is three files put into the folder, the job file last: `out_ID.zip` and `status_ID.txt` (placeholders the
+machine overwrites, because it cannot own Drive files) and `job_ID.json`:
+
+| Field | Meaning |
+| --- | --- |
+| `engine` | `codex` or `agy` |
+| `op` | `run` (default), `usage`, `models` |
+| `model`, `effort` | names as the program lists them |
+| `prompt` | the order. Inputs lie in `in/`, results go to `out/` |
+| `files` | names of input files in the same folder |
+| `chat` | a name; jobs with the same name continue one conversation, one at a time |
+| `timeout_min`, `wait_min` | longest run (up to 240) and how long to wait for a late input |
+
+The machine takes no connection except the owner's own sign-in window through Google. The agents run as a user
+without rights and cannot reach the machine's Google identity. No job, input or result belongs in this public repo.

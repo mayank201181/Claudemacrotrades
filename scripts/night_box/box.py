@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""Night box: runs Codex and Antigravity jobs that are dropped into one Drive folder.
+
+The machine holds no key file. It asks Google's metadata server for its own short-lived token and sees only the
+folder that was shared with its machine identity. A job is three files in that folder, made by the sender:
+  out_<id>.zip     placeholder, any content; replaced by the result (a machine identity cannot own Drive files)
+  status_<id>.txt  placeholder; replaced by one line of JSON: waiting, running, done or failed
+  job_<id>.json    last, because it starts the job (fields: see README.md)
+No job field is ever run as a shell command. Standard library only.
+"""
+import io, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request, zipfile
+
+META = "http://169.254.169.254/computeMetadata/v1/instance/"
+API = "https://www.googleapis.com/drive/v3/files"
+UPLOAD = "https://www.googleapis.com/upload/drive/v3/files"
+SCOPE = "https://www.googleapis.com/auth/drive"
+STATE = "/var/lib/nightbox"
+WORK = "/home/runner/work"
+ID = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$")
+SLUG = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$")
+MAX_JOBS = 12
+MAX_MIN = 240
+OLD = 36 * 3600
+
+_token = {"value": "", "until": 0.0}
+_lock = threading.Lock()
+
+
+def meta(path):
+    req = urllib.request.Request(META + path, headers={"Metadata-Flavor": "Google"})
+    return urllib.request.urlopen(req, timeout=10).read().decode()
+
+
+def token():
+    with _lock:
+        if time.time() > _token["until"]:
+            t = json.loads(meta("service-accounts/default/token?scopes=" + urllib.parse.quote(SCOPE)))
+            _token.update(value=t["access_token"], until=time.time() + min(t["expires_in"] - 120, 1800))
+        return _token["value"]
+
+
+def call(url, data=None, method="GET", ctype=None, tries=5):
+    for n in range(tries):
+        try:
+            head = {"Authorization": "Bearer " + token()}
+            if ctype:
+                head["Content-Type"] = ctype
+            req = urllib.request.Request(url, data=data, method=method, headers=head)
+            return urllib.request.urlopen(req, timeout=180).read()
+        except Exception as e:
+            if n == tries - 1 or getattr(e, "code", 0) in (400, 404):
+                raise
+            time.sleep(2 ** n)
+
+
+def listing(folder):
+    out, page = {}, ""
+    while True:
+        q = urllib.parse.urlencode({
+            "q": f"'{folder}' in parents and trashed = false", "pageSize": 1000,
+            "orderBy": "createdTime desc", "fields": "nextPageToken,files(id,name,createdTime,size)",
+            **({"pageToken": page} if page else {})})
+        r = json.loads(call(API + "?" + q))
+        for f in r.get("files", []):
+            out.setdefault(f["name"], f)  # newest wins
+        page = r.get("nextPageToken", "")
+        if not page:
+            return out
+
+
+def get(fid):
+    return call(f"{API}/{fid}?alt=media")
+
+
+def put(fid, data, ctype):
+    call(f"{UPLOAD}/{fid}?uploadType=media", data=data, method="PATCH", ctype=ctype)
+
+
+def check(job):
+    """Returns a reason to refuse the job, or None."""
+    if job.get("engine") not in ("codex", "agy"):
+        return "engine must be codex or agy"
+    if job.get("op", "run") not in ("run", "usage", "models"):
+        return "op must be run, usage or models"
+    for k in ("model", "effort"):
+        if job.get(k) and not SLUG.match(str(job[k])):
+            return f"bad {k}"
+    if job.get("chat") and not ID.match(str(job["chat"])):
+        return "bad chat"
+    files = job.get("files", [])
+    if not isinstance(files, list) or not all(isinstance(f, str) and NAME.match(f) for f in files):
+        return "bad files"
+    if job.get("op", "run") == "run" and not (isinstance(job.get("prompt"), str) and job["prompt"].strip()):
+        return "no prompt"
+    try:
+        m = int(job.get("timeout_min", 60))
+    except (TypeError, ValueError):
+        return "bad timeout_min"
+    if not 1 <= m <= MAX_MIN:
+        return f"timeout_min must be 1 to {MAX_MIN}"
+    return None
+
+
+def command(job, chat_id):
+    """The program call as a list of words. The prompt is passed as data, never through a shell."""
+    op = job.get("op", "run")
+    if job["engine"] == "agy":
+        if op == "usage":
+            return ["agy", "usage", "--json"], None
+        if op == "models":
+            return ["agy", "models"], None
+        c = ["agy", "--output-format", "json", "--mode", "auto"]
+        if job.get("model"):
+            c += ["--model", job["model"]]
+        if job.get("effort"):
+            c += ["--effort", job["effort"]]
+        if chat_id:
+            c += ["--conversation", chat_id]
+        return c + ["--print=" + job["prompt"]], None
+    if op != "run":
+        return ["codex", "login", "status"], None
+    c = ["codex", "exec"] + (["resume"] if chat_id else [])
+    c += ["--json", "--skip-git-repo-check", "-o", "out/last_message.txt"]
+    if job.get("model"):
+        c += ["--model", job["model"]]
+    if job.get("effort"):
+        c += ["-c", f'model_reasoning_effort="{job["effort"]}"']
+    if not chat_id:
+        c += ["--sandbox", "workspace-write"]
+    return c + ([chat_id] if chat_id else []) + ["-"], job["prompt"]
+
+
+def read_result(engine, text):
+    """(ok, id of the conversation, usage, error) from what the program printed."""
+    ok, cid, usage, err = False, "", None, ""
+    if engine == "agy":
+        try:
+            r = json.loads(text[text.index("{"):text.rindex("}") + 1])
+            return r.get("status") == "SUCCESS", r.get("conversation_id", ""), r.get("usage"), r.get("error", "")
+        except ValueError:
+            return False, "", None, "no JSON in the answer"
+    for line in text.splitlines():
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        t = e.get("type")
+        if t == "thread.started":
+            cid = e.get("thread_id", "")
+        elif t == "turn.completed":
+            ok, usage = True, e.get("usage")
+        elif t in ("turn.failed", "error"):
+            ok, err = False, json.dumps(e)[:400]
+    return ok, cid, usage, err
+
+
+def pack(folder):
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, dirs, names in os.walk(folder):
+            dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(root, d))]
+            for n in names:
+                p = os.path.join(root, n)
+                if os.path.isfile(p) and not os.path.islink(p):  # a link could point at a sign-in file
+                    z.write(p, os.path.relpath(p, folder))
+    return b.getvalue()
+
+
+def as_runner(cmd, cwd, stdin, minutes):
+    # env -i: the helper programs see nothing of this service's own surroundings
+    words = ["runuser", "-u", "runner", "--", "env", "-i", "HOME=/home/runner", "USER=runner", "LANG=C.UTF-8",
+             "PATH=/home/runner/.local/bin:/usr/local/bin:/usr/bin:/bin",
+             "timeout", "--kill-after=30", str(int(minutes * 60))] + cmd
+    p = subprocess.run(words, cwd=cwd, input=stdin, capture_output=True, text=True, errors="replace",
+                       **({} if stdin is not None else {"stdin": subprocess.DEVNULL}))
+    return p.returncode, p.stdout, p.stderr
+
+
+def run(jid, job, files):
+    started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    status = {"id": jid, "state": "running", "engine": job.get("engine"), "model": job.get("model"),
+              "effort": job.get("effort"), "started": started}
+
+    def tell(**kw):
+        status.update(kw)
+        f = files.get(f"status_{jid}.txt")
+        if f:
+            try:
+                put(f["id"], json.dumps(status).encode(), "text/plain")
+            except Exception as e:
+                print("status not written", jid, e, flush=True)
+    try:
+        bad = check(job)
+        if bad:
+            return tell(state="failed", error=bad)
+        chat = job.get("chat")
+        d = f"{WORK}/{'chat_' + chat if chat else jid}"
+        os.makedirs(d + "/in", exist_ok=True)
+        shutil.rmtree(d + "/out", ignore_errors=True)
+        os.makedirs(d + "/out")
+        waited = time.time() + 60 * min(int(job.get("wait_min", 10)), 120)
+        for n in job.get("files", []):  # an input may land after the job
+            while n not in files and time.time() < waited:
+                tell(state="waiting", waiting_for=n)
+                time.sleep(20)
+                files = {**files, **listing(folder())}
+            if n not in files:
+                return tell(state="failed", error=f"file never came: {n}")
+            with open(f"{d}/in/{n}", "wb") as f:
+                f.write(get(files[n]["id"]))
+        subprocess.run(["chown", "-R", "-h", "runner:runner", d], check=True)
+        status.pop("waiting_for", None)
+        tell(state="running")
+        memo = f"{STATE}/chat_{job['engine']}_{chat}" if chat else ""
+        old = open(memo).read().strip() if memo and os.path.exists(memo) else ""
+        cmd, stdin = command(job, old)
+        code, out, err = as_runner(cmd, d, stdin, int(job.get("timeout_min", 60)))
+        if job.get("op", "run") == "run":
+            ok, cid, usage, why = read_result(job["engine"], out)
+            if cid and memo:
+                with open(memo, "w") as f:
+                    f.write(cid)
+        else:
+            ok, usage, why = code == 0, None, ""
+        data = pack(d + "/out")
+        b = io.BytesIO(data)
+        with zipfile.ZipFile(b, "a", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("_printed.txt", out[-3_000_000:])
+            z.writestr("_notes.txt", err[-300_000:])
+        f = files.get(f"out_{jid}.zip")
+        if f:
+            put(f["id"], b.getvalue(), "application/zip")
+        tell(state="done" if ok and code == 0 else "failed", exit=code, usage=usage, error=why, bytes=len(b.getvalue()),
+             finished=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+    except Exception as e:
+        tell(state="failed", error=repr(e)[:400])
+
+
+_folder = ""
+
+
+def folder():
+    global _folder
+    _folder = _folder or meta("attributes/nightbox-folder").strip()
+    return _folder
+
+
+def age(f):
+    import calendar
+    return time.time() - calendar.timegm(time.strptime(f["createdTime"][:19], "%Y-%m-%dT%H:%M:%S"))
+
+
+def main():
+    os.makedirs(STATE + "/seen", exist_ok=True)
+    os.chmod(STATE, 0o700)
+    os.makedirs(WORK, exist_ok=True)
+    shutil.chown(WORK, "runner", "runner")
+    live, busy = {}, {}
+    print("night box up", flush=True)
+    while True:
+        try:
+            files = listing(folder())
+            live = {k: t for k, t in live.items() if t.is_alive()}
+            for name, f in sorted(files.items(), key=lambda x: x[1]["createdTime"]):
+                m = re.match(r"^job_(.+)\.json$", name)
+                if not m or not ID.match(m.group(1)) or age(f) > OLD:
+                    continue
+                jid, mark = m.group(1), f"{STATE}/seen/{f['id']}"
+                if os.path.exists(mark) or len(live) >= MAX_JOBS:
+                    continue
+                try:
+                    job = json.loads(get(f["id"]))
+                    assert isinstance(job, dict)
+                except (ValueError, AssertionError):
+                    job = {}
+                chat = job.get("chat")
+                if chat and busy.get(chat) in live:  # one conversation answers one job at a time
+                    continue
+                open(mark, "w").close()
+                t = threading.Thread(target=run, args=(jid, job, files), daemon=True)
+                live[jid] = t
+                if chat:
+                    busy[chat] = jid
+                t.start()
+                print("started", jid, job.get("engine"), flush=True)
+        except Exception as e:
+            print("round failed", repr(e)[:300], file=sys.stderr, flush=True)
+        time.sleep(20)
+
+
+if __name__ == "__main__":
+    main()
