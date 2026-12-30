@@ -1,0 +1,367 @@
+// Trade ideas (owner's ask, 30 Dec 2026, 15:21 SGT): the rules of the Trade ideas tab, in one place. Used by the edge
+// function dash-ideas, by scripts/trade_ideas (the sheet the models read) and by the tests. No database and no network here.
+//   - a cash idea names a market of MARKETS, a side, a stop and a target (each as ATR or as a level), a last day, three odds
+//     (target first, stop first, time runs out) and its reasons; an option idea is a bought call, put or spread;
+//   - entry is the close of the first full hour of trading that starts after the idea was posted, whatever the market's hours;
+//   - target on touch, stop on an hourly close, both in one hour = the stop (his exit rule since 23 Oct 2026);
+//   - the odds are the model's own judgment. The code only sets beside them what history gave for the same stop and target,
+//     and stop/(stop+target), which is what a coin without an edge gives.
+import { type Bar, barDate, completeDaily, dropBadTicks, fxNySessions, HOUR, isLive, markLive, stampDaily } from './marks.ts';
+import { normCdf } from './normal.ts';
+
+export const DAY = 24 * HOUR;
+export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string };
+// Dated futures, never the rolling front: a roll in the middle of a trade would be booked as profit or loss.
+// `last` = the day by which an idea in it must end (before notice or expiry); `hist` = the series the count of past cases uses.
+const fx = (code: string, sym: string, dp = 4): Market => ({ code, name: `${code.slice(0, 3)}/${code.slice(3)}`, sym, cls: 'FX', dp });
+export const MARKETS: Market[] = [
+  { code: 'ESH27', name: 'S&P 500 future, Mar 27', sym: 'ESH27.CME', cls: 'Equities', dp: 2, hist: '^GSPC', last: '2027-03-17' },
+  { code: 'NQH27', name: 'Nasdaq 100 future, Mar 27', sym: 'NQH27.CME', cls: 'Equities', dp: 2, hist: '^NDX', last: '2027-03-17' },
+  { code: 'RTYH27', name: 'Russell 2000 future, Mar 27', sym: 'RTYH27.CME', cls: 'Equities', dp: 1, hist: '^RUT', last: '2027-03-17' },
+  { code: 'NIYH27', name: 'Nikkei 225 future (yen), Mar 27', sym: 'NIYH27.CME', cls: 'Equities', dp: 0, hist: '^N225', last: '2027-03-10' },
+  { code: 'N225', name: 'Nikkei 225 index', sym: '^N225', cls: 'Equities', dp: 0 },
+  { code: 'HSI', name: 'Hang Seng index', sym: '^HSI', cls: 'Equities', dp: 0 },
+  { code: 'HSCEI', name: 'Hang Seng China Enterprises index', sym: '^HSCE', cls: 'Equities', dp: 0 },
+  { code: 'CSI300', name: 'CSI 300 ETF (510300)', sym: '510300.SS', cls: 'Equities', dp: 3 },
+  { code: 'KOSPI', name: 'KOSPI index', sym: '^KS11', cls: 'Equities', dp: 0 },
+  { code: 'TAIEX', name: 'TAIEX index', sym: '^TWII', cls: 'Equities', dp: 0 },
+  { code: 'NIFTY', name: 'Nifty 50 index', sym: '^NSEI', cls: 'Equities', dp: 0 },
+  { code: 'ASX200', name: 'ASX 200 index', sym: '^AXJO', cls: 'Equities', dp: 0 },
+  { code: 'STI', name: 'Straits Times index', sym: '^STI', cls: 'Equities', dp: 0 },
+  { code: 'JCI', name: 'Jakarta Composite index', sym: '^JKSE', cls: 'Equities', dp: 0 },
+  { code: 'SX5E', name: 'Euro Stoxx 50 index', sym: '^STOXX50E', cls: 'Equities', dp: 0 },
+  { code: 'DAX', name: 'DAX index', sym: '^GDAXI', cls: 'Equities', dp: 0 },
+  { code: 'FTSE', name: 'FTSE 100 index', sym: '^FTSE', cls: 'Equities', dp: 0 },
+  { code: 'IBOV', name: 'Bovespa index', sym: '^BVSP', cls: 'Equities', dp: 0 },
+  { code: 'SPX', name: 'S&P 500 index', sym: '^GSPC', cls: 'Equities', dp: 2, vol: '^VIX', divs: 'SPY' },
+  { code: 'NDX', name: 'Nasdaq 100 index', sym: '^NDX', cls: 'Equities', dp: 2, vol: '^VXN', divs: 'QQQ' },
+  { code: 'EEM', name: 'Emerging markets ETF (EEM)', sym: 'EEM', cls: 'Equities', dp: 2, vol: '^VXEEM', divs: 'EEM' },
+  { code: 'FXI', name: 'China large caps ETF (FXI)', sym: 'FXI', cls: 'Equities', dp: 2, vol: '^VXFXI', divs: 'FXI' },
+  { code: 'EWZ', name: 'Brazil ETF (EWZ)', sym: 'EWZ', cls: 'Equities', dp: 2, vol: '^VXEWZ', divs: 'EWZ' },
+  { code: 'ZTH27', name: 'US 2Y note future, Mar 27', sym: 'ZTH27.CBT', cls: 'Rates', dp: 4, hist: 'ZT=F', last: '2027-02-25' },
+  { code: 'ZFH27', name: 'US 5Y note future, Mar 27', sym: 'ZFH27.CBT', cls: 'Rates', dp: 4, hist: 'ZF=F', last: '2027-02-25' },
+  { code: 'ZNH27', name: 'US 10Y note future, Mar 27', sym: 'ZNH27.CBT', cls: 'Bonds', dp: 4, hist: 'ZN=F', last: '2027-02-25' },
+  { code: 'ZNM27', name: 'US 10Y note future, Jun 27', sym: 'ZNM27.CBT', cls: 'Bonds', dp: 4, hist: 'ZN=F', last: '2027-05-26' },
+  { code: 'ZBH27', name: 'US bond future, Mar 27', sym: 'ZBH27.CBT', cls: 'Bonds', dp: 4, hist: 'ZB=F', last: '2027-02-25' },
+  { code: 'UBH27', name: 'US ultra bond future, Mar 27', sym: 'UBH27.CBT', cls: 'Bonds', dp: 4, hist: 'UB=F', last: '2027-02-25' },
+  { code: 'TLT', name: 'US 20Y+ Treasury ETF (TLT)', sym: 'TLT', cls: 'Bonds', dp: 2, vol: '^VXTLT', divs: 'TLT' },
+  { code: 'BUND', name: 'German 10Y+ government bond ETF (EXX6)', sym: 'EXX6.DE', cls: 'Bonds', dp: 2 },
+  { code: 'GILT', name: 'UK gilt ETF (IGLT)', sym: 'IGLT.L', cls: 'Bonds', dp: 3 },
+  { code: 'EMLC', name: 'EM local bond ETF (EMLC)', sym: 'EMLC', cls: 'Bonds', dp: 2 },
+  { code: 'HYG', name: 'US high yield ETF (HYG)', sym: 'HYG', cls: 'Bonds', dp: 2 },
+  { code: 'LQD', name: 'US investment grade ETF (LQD)', sym: 'LQD', cls: 'Bonds', dp: 2 },
+  { code: 'CLH27', name: 'WTI crude, Mar 27', sym: 'CLH27.NYM', cls: 'Commodities', dp: 2, hist: 'CL=F', last: '2027-02-17' },
+  { code: 'CLK27', name: 'WTI crude, May 27', sym: 'CLK27.NYM', cls: 'Commodities', dp: 2, hist: 'CL=F', last: '2027-04-19' },
+  { code: 'BZJ27', name: 'Brent crude, Apr 27', sym: 'BZJ27.NYM', cls: 'Commodities', dp: 2, hist: 'BZ=F', last: '2027-02-24' },
+  { code: 'NGH27', name: 'US natural gas, Mar 27', sym: 'NGH27.NYM', cls: 'Commodities', dp: 3, hist: 'NG=F', last: '2027-02-22' },
+  { code: 'NGJ27', name: 'US natural gas, Apr 27', sym: 'NGJ27.NYM', cls: 'Commodities', dp: 3, hist: 'NG=F', last: '2027-03-25' },
+  { code: 'GCJ27', name: 'Gold, Apr 27', sym: 'GCJ27.CMX', cls: 'Commodities', dp: 1, hist: 'GC=F', last: '2027-03-29' },
+  { code: 'SIH27', name: 'Silver, Mar 27', sym: 'SIH27.CMX', cls: 'Commodities', dp: 2, hist: 'SI=F', last: '2027-02-24' },
+  { code: 'SIK27', name: 'Silver, May 27', sym: 'SIK27.CMX', cls: 'Commodities', dp: 2, hist: 'SI=F', last: '2027-04-28' },
+  { code: 'HGH27', name: 'Copper, Mar 27', sym: 'HGH27.CMX', cls: 'Commodities', dp: 4, hist: 'HG=F', last: '2027-02-24' },
+  { code: 'HGK27', name: 'Copper, May 27', sym: 'HGK27.CMX', cls: 'Commodities', dp: 4, hist: 'HG=F', last: '2027-04-28' },
+  { code: 'PLJ27', name: 'Platinum, Apr 27', sym: 'PLJ27.NYM', cls: 'Commodities', dp: 1, hist: 'PL=F', last: '2027-03-29' },
+  { code: 'ZCH27', name: 'Corn, Mar 27', sym: 'ZCH27.CBT', cls: 'Commodities', dp: 2, hist: 'ZC=F', last: '2027-02-24' },
+  { code: 'ZSH27', name: 'Soybeans, Mar 27', sym: 'ZSH27.CBT', cls: 'Commodities', dp: 2, hist: 'ZS=F', last: '2027-02-24' },
+  { code: 'ZWH27', name: 'Wheat, Mar 27', sym: 'ZWH27.CBT', cls: 'Commodities', dp: 2, hist: 'ZW=F', last: '2027-02-24' },
+  { code: 'GLD', name: 'Gold ETF (GLD)', sym: 'GLD', cls: 'Commodities', dp: 2, vol: '^GVZ' },
+  { code: 'USO', name: 'Oil ETF (USO)', sym: 'USO', cls: 'Commodities', dp: 2, vol: '^OVX' },
+  fx('EURUSD', 'EURUSD=X'), fx('GBPUSD', 'GBPUSD=X'), fx('AUDUSD', 'AUDUSD=X'), fx('NZDUSD', 'NZDUSD=X'), fx('USDJPY', 'JPY=X', 2), fx('USDCHF', 'CHF=X'),
+  fx('USDCAD', 'CAD=X'), fx('USDSEK', 'SEK=X'), fx('USDNOK', 'NOK=X'), fx('USDCNH', 'CNH=X'), fx('USDINR', 'INR=X', 2), fx('USDKRW', 'KRW=X', 1), fx('USDTWD', 'TWD=X', 3),
+  fx('USDSGD', 'SGD=X'), fx('USDTHB', 'THB=X', 3), fx('USDIDR', 'IDR=X', 0), fx('USDPHP', 'PHP=X', 3), fx('USDMYR', 'MYR=X'), fx('USDMXN', 'MXN=X'), fx('USDBRL', 'BRL=X'),
+  fx('USDZAR', 'ZAR=X'), fx('USDPLN', 'PLN=X'), fx('USDHUF', 'HUF=X', 2), fx('EURJPY', 'EURJPY=X', 2), fx('EURGBP', 'EURGBP=X'), fx('EURCHF', 'EURCHF=X'), fx('EURSEK', 'EURSEK=X'),
+  fx('EURNOK', 'EURNOK=X'), fx('AUDJPY', 'AUDJPY=X', 2), fx('GBPJPY', 'GBPJPY=X', 2), fx('AUDNZD', 'AUDNZD=X'), fx('CADJPY', 'CADJPY=X', 2), fx('CHFJPY', 'CHFJPY=X', 2),
+  fx('NZDJPY', 'NZDJPY=X', 2), fx('SGDJPY', 'SGDJPY=X', 2), fx('CNHJPY', 'CNHJPY=X', 3), fx('EURAUD', 'EURAUD=X'), fx('EURCAD', 'EURCAD=X'), fx('AUDCAD', 'AUDCAD=X'), fx('GBPAUD', 'GBPAUD=X'), fx('NOKSEK', 'NOKSEK=X'),
+];
+export const market = (code: unknown) => MARKETS.find((m) => m.code === String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+
+// ---------- what a model hands in ----------
+export type Lvl = { atr?: number; level?: number };
+export type Leg = { cp: 'call' | 'put'; side: 'buy' | 'sell'; level: number; iv: number }; // a listed strike and its own quoted volatility, 0.21 = 21%
+export type Idea = {
+  id: string; size: number; bet: string; market: string; side: 'long' | 'short'; until: string; stop?: Lvl; target?: Lvl;
+  odds?: { target: number; stop: number; time: number; time_r?: number };
+  option?: { quoted_at: string; legs: Leg[]; ends: { p: number; pct: number }[] };
+  why: Record<string, string>; steps?: string[]; wrong: string; links?: { t: string; u: string }[];
+  hedge?: { covers: string; cost: string; saves: string; review: string; plan: string }; // his words 30 Dec 2026, 15:42 SGT
+  base?: unknown; name?: string; cls?: string; dp?: number;
+};
+export type Change = { n: number; do: 'close' | 'stop' | 'target' | 'until' | 'keep'; level?: number; until?: string; why: string; odds?: { target: number; stop: number; time: number; time_r?: number } };
+
+const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isDay = (s: unknown) => typeof s === 'string' && /^20\d\d-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));
+export const WHY = ['fundamental', 'catalyst', 'trigger', 'technical', 'trend', 'positioning', 'priced', 'seasonality', 'options'];
+export const EVof = (rr: number, o: { target: number; stop: number; time: number; time_r?: number }) => o.target * rr - o.stop + o.time * (o.time_r ?? 0);
+const oddsBad = (o: Idea['odds']) => !o || ![o.target, o.stop, o.time].every((x) => num(x) && x >= 0 && x <= 1) || Math.abs(o.target + o.stop + o.time - 1) > 0.011
+  ? 'odds need target, stop and time between 0 and 1 that add up to 1' : o.time_r != null && (!num(o.time_r) || o.time_r < -1 || o.time_r > 20) ? 'time_r (result in R when time runs out) is not usable' : '';
+
+// Every rule here is the owner's: 2 days to 3 months, cash or plain vanilla options, a stop and a target for cash, positive EV.
+export function checkIdea(i: Idea, today: string): string {
+  const m = market(i?.market);
+  if (!m) return `market ${i?.market} is not on the sheet`;
+  if (!/^[a-z0-9-]{3,40}$/.test(String(i.id ?? ''))) return 'id: 3 to 40 small letters, digits or dashes';
+  if (!num(i.size) || i.size <= 0 || i.size > 2) return 'size is the risk in R: 1 as a rule, 0.5 for low conviction, 2 for very high';
+  if (!String(i.bet ?? '').trim()) return 'bet is empty: name in two to four words what this is really a bet on, the same words for the same bet';
+  if (!isDay(i.until)) return 'until is YYYY-MM-DD';
+  const days = (Date.parse(i.until) - Date.parse(today)) / DAY;
+  if (days < 2 || days > 92) return `it would run ${days} days; the limits are 2 days and 3 months`;
+  if (m.last && i.until > m.last) return `${m.code} must end by ${m.last}; take a later contract or an earlier day`;
+  const odd = Object.keys(i.why ?? {}).filter((k) => !WHY.includes(k));
+  if (odd.length) return `why has ${odd.join(', ')}; the parts are ${WHY.join(', ')}`;
+  if (!i.why || typeof i.why !== 'object' || !Object.values(i.why).some((x) => String(x ?? '').trim().length > 20)) return 'why is empty';
+  if (!String(i.wrong ?? '').trim()) return 'wrong (what would prove it wrong) is empty';
+  if (i.hedge) {
+    const h = i.hedge, gap = (['covers', 'cost', 'saves', 'plan'] as const).filter((k) => !String(h[k] ?? '').trim());
+    if (gap.length) return `a hedge says what it covers, what it costs, what loss it saves and the plan; missing: ${gap.join(', ')}`;
+    if (!(Date.parse(h.review) > 0) || !/T/.test(h.review) || Date.parse(h.review) > endOf(i.until)) return 'hedge.review is the time it will be looked at again, before its last day, such as 2027-01-13T14:00:00Z';
+  }
+  if (i.option) {
+    if (!m.vol) return `options are priced only on ${MARKETS.filter((x) => x.vol).map((x) => x.code).join(', ')}`;
+    const L = i.option.legs, E = i.option.ends;
+    if (!Array.isArray(L) || !L.length || L.length > 2) return 'an option has one leg, or two for a spread';
+    for (const l of L) if (!['call', 'put'].includes(l.cp) || !['buy', 'sell'].includes(l.side) || !num(l.level) || l.level <= 0) return 'a leg needs cp, side and level (a listed strike)';
+    if (!L.every((l) => num(l.iv) && l.iv > 0.02 && l.iv < 3)) return 'each leg needs iv, the quoted volatility of that strike and expiry (0.21 = 21%); without a real one there is no option idea';
+    if (!(Math.abs(Date.now() - Date.parse(i.option.quoted_at)) < 4 * DAY)) return 'quoted_at is the time of those volatilities, at most 4 days ago';
+    if (L[0].side !== 'buy' || (L[1] && (L[1].side !== 'sell' || L[1].cp !== L[0].cp))) return 'bought options only: buy one, or buy one and sell a further one of the same type';
+    if (L[1] && (L[0].cp === 'call' ? L[1].level <= L[0].level : L[1].level >= L[0].level)) return 'the sold strike must lie further out than the bought one';
+    if (!Array.isArray(E) || E.length < 3 || !E.every((e) => num(e.p) && num(e.pct) && e.p >= 0 && e.pct > 0) || Math.abs(E.reduce((s, e) => s + e.p, 0) - 1) > 0.011) return 'ends: at least three possible prices at expiry (pct of the entry price) whose p add up to 1';
+    if (Math.abs(E.reduce((s, e) => s + e.p * e.pct, 0) - 100) > 25) return 'ends are far from the entry price; is pct written as 105 for +5%?';
+    return '';
+  }
+  if (!['long', 'short'].includes(i.side)) return 'side is long or short';
+  for (const [k, v] of [['stop', i.stop], ['target', i.target]] as const) if (!v || num(v.atr) === num(v.level) || (v.atr ?? 1) <= 0) return `${k} needs either atr (above 0) or level`;
+  const bad = oddsBad(i.odds);
+  if (bad) return bad;
+  if (!i.hedge && num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!) > 0)) return 'EV is not positive at these odds';
+  return '';
+}
+
+// A hedge whose review time has passed and about which nothing was decided since. The first round after the event must say keep, close or change.
+export const reviewDue = (r: Row & { log: { at: number }[] }, now: number) => ['waiting', 'open'].includes(r.status) && !!r.body.hedge && Date.parse(r.body.hedge.review) <= now && !r.log.some((l) => l.at >= Date.parse(r.body.hedge!.review));
+
+// ---------- risk budget ----------
+// His words, 30 Dec 2026, 15:40 SGT: 50R a year for each book; 1R a trade as a rule, 0.5R or 2R by conviction, no number of trades to reach;
+// once 25R are lost, 0.5R as a rule, 1R for high conviction. 1R of a trade = its size: the loss at the first stop, or the premium.
+export const BUDGET = 50, CUT = 25;
+// What an open or waiting idea can still lose, in R of the budget: to its present stop, or its premium.
+export function atRisk(r: Row): number {
+  if (!['waiting', 'open'].includes(r.status)) return 0;
+  const lv = r.s.lv;
+  if (!lv) return r.body.size;
+  const dir = r.body.side === 'short' ? -1 : 1;
+  return r.body.size * Math.max(0, (dir * (r.s.entry! - lv.at(-1)!.stop)) / Math.abs(r.s.entry! - lv[0].stop));
+}
+export function book(rows: Row[]): { net: number; risk: number; left: number; max: number } {
+  const net = rows.filter((r) => r.status === 'closed').reduce((x, r) => x + r.s.r! * r.body.size, 0), risk = rows.reduce((x, r) => x + atRisk(r), 0);
+  return { net, risk, left: BUDGET + Math.min(0, net) - risk, max: net <= -CUT ? 1 : 2 };
+}
+export function sizeBad(b: ReturnType<typeof book>, size: number): string {
+  if (size > b.max) return `the book has lost ${(-b.net).toFixed(1)}R, so ${b.max}R is the largest size now and ${b.max / 2}R the rule`;
+  return size > b.left + 1e-9 ? `only ${Math.max(0, b.left).toFixed(1)}R of the 50R budget is free (net loss plus open risk)` : '';
+}
+
+// ---------- prices ----------
+export const round = (v: number, dp: number) => Number(v.toFixed(dp));
+// Yahoo's answer as bars. Hourly: bad ticks cut, liveness marked, and the closing snapshot (a last row stamped off the market's own hours) left out.
+// deno-lint-ignore no-explicit-any
+export function bars(j: any, symbol: string, daily: boolean): Bar[] {
+  const res = j?.chart?.result?.[0], q = res?.indicators?.quote?.[0];
+  if (!res?.timestamp || !q) return [];
+  let out: Bar[] = [];
+  res.timestamp.forEach((t: number, i: number) => {
+    const c = q.close?.[i];
+    if (Number.isFinite(c) && c > 0) out.push({ ts: t * 1000, o: q.open?.[i] || c, h: q.high?.[i] || c, l: q.low?.[i] || c, c });
+  });
+  if (daily) return stampDaily(dropBadTicks(out), res.meta?.exchangeTimezoneName, symbol);
+  const minutes = new Map<number, number>();
+  for (const b of out) { const k = Math.floor(b.ts / 60000) % 60; minutes.set(k, (minutes.get(k) ?? 0) + 1); }
+  out = out.filter((b) => b.ts % 60000 === 0 && minutes.get(Math.floor(b.ts / 60000) % 60)! >= 3);
+  return markLive(dropBadTicks(out));
+}
+// Daily sessions that were complete at `at`. FX from hourly bars on the 17:00 New York cut, others the venue's own.
+export const sessions = (hourly: Bar[], daily: Bar[], sym: string, at: number) => completeDaily(/=X$/.test(sym) ? fxNySessions(hourly) : daily, at);
+export function atr20(d: Bar[]): number | null {
+  if (d.length < 21) return null;
+  let s = 0;
+  for (let i = d.length - 20; i < d.length; i++) s += Math.max(d[i].h - d[i].l, Math.abs(d[i].h - d[i - 1].c), Math.abs(d[i].l - d[i - 1].c));
+  return s / 20 || null;
+}
+// An hour counts once it is over; quotes outside FX come up to 20 minutes late.
+export const over = (b: Bar, sym: string, now: number) => now >= b.ts + HOUR + (/=X$/.test(sym) ? 3 : 20) * 60000;
+export const firstHour = (h: Bar[], from: number, sym: string, now: number) => h.find((b) => b.ts >= from && isLive(b) && over(b, sym, now)) ?? null;
+// The last instant of an idea: 17:00 New York in winter on its last day (22:00 UTC).
+export const endOf = (until: string) => Date.parse(until + 'T22:00:00Z');
+
+export function levels(i: Idea, entry: number, atr: number, dp: number): { stop: number; target: number; rr: number } | string {
+  const dir = i.side === 'long' ? 1 : -1;
+  const stop = round(num(i.stop!.atr) ? entry - dir * i.stop!.atr! * atr : i.stop!.level!, dp), target = round(num(i.target!.atr) ? entry + dir * i.target!.atr! * atr : i.target!.level!, dp);
+  if (!(dir * (entry - stop) > 0)) return 'the price was already past the stop at the entry hour';
+  if (!(dir * (target - entry) > 0)) return 'the price was already past the target at the entry hour';
+  return { stop, target, rr: Math.abs(target - entry) / Math.abs(entry - stop) };
+}
+
+export type Px = { px: number; at: number };
+export type Exit = Px & { why: 'target' | 'stop' | 'time' | 'model' };
+export type Lv = { at: number; stop: number; target: number }; // levels in force for hours that start at or after `at`
+// Walk the finished hours since `from`. `ask` = when the model asked to close; `was` = the last price already seen.
+export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; until: string; ask: number | null; was: Px | null }, sym: string, now: number): { exit: Exit | null; last: Px | null } {
+  const end = endOf(t.until);
+  let last = t.was;
+  for (const b of h) {
+    if (b.ts < t.from || !isLive(b) || !over(b, sym, now)) continue; // a flat requote of a shut market is no price: no mark, no stop
+    if (b.ts + HOUR > end) break;
+    last = { px: b.c, at: b.ts + HOUR };
+    const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
+    if (L && t.dir * (b.c - L.stop) <= 0) return { exit: { ...last, why: 'stop' }, last };
+    if (L && t.dir * ((t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
+    if (t.ask != null && b.ts >= t.ask) return { exit: { ...last, why: 'model' }, last };
+  }
+  // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.
+  // A contract that no longer trades has no later one: five days on, a price from its last day will do. Until then it stays open and shows as stale.
+  const whole = last && (last.at >= end - 2 * HOUR || h.some((b) => b.ts + HOUR > end && isLive(b) && over(b, sym, now)) || (now >= end + 5 * DAY && last.at >= end - DAY));
+  return { exit: last && whole && now >= end + 30 * 60000 ? { ...last, why: 'time' } : null, last };
+}
+
+// ---------- one idea, one step ----------
+export type State = {
+  entry?: number; entry_at?: number; atr?: number; rr?: number; ev?: number; lv?: Lv[]; until?: string; ask?: number; last?: number; last_at?: number; r?: number;
+  exit?: number; exit_at?: number; exit_why?: string; void_why?: string; K?: Strike[]; prem?: number; val?: number; vol?: number; rate?: number; div?: number; spot_exit?: number;
+};
+export type Row = { status: 'waiting' | 'open' | 'closed' | 'void'; body: Idea; posted: number; s: State };
+export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: number };
+// The last volatility whose hour was over at that moment, never one from an hour still to come.
+const nearest = (h: Bar[] | undefined, at: number) => { const b = h?.filter((x) => x.ts + HOUR <= at).at(-1); return b && at - b.ts < 4 * DAY ? b.c / 100 : null; };
+const YEAR = 365 * DAY;
+// Brings one idea up to `now`. Returns the new row, or a reason why nothing could be done (left as it was, never guessed).
+export function advance(row: Row, m: Market, p: Prices, now: number): Row | string {
+  const i = row.body, s: State = { ...row.s }, until = s.until ?? i.until, dir = i.side === 'short' ? -1 : 1;
+  let status = row.status;
+  const gone = (why: string): Row => ({ ...row, status: 'void', s: { ...s, void_why: why } });
+  if (status === 'waiting') {
+    if (s.ask) return gone('withdrawn by the model before it was entered');
+    const b = firstHour(p.h, row.posted, m.sym, now);
+    if (!b) return 'waiting for the first full hour of trading'; // also after its last day: no price at all may be a feed that is down
+    const at = b.ts + HOUR, atr = atr20(sessions(p.h, p.d, m.sym, b.ts));
+    if (at > endOf(until)) return gone('the market did not trade before its last day');
+    if (i.option) {
+      const vol = nearest(p.vol, at);
+      if (vol == null || p.rate == null || p.div == null) return 'no volatility, rate or dividend to price the option with';
+      const then = nearest(p.vol, Date.parse(i.option.quoted_at));
+      if (then == null) return 'no volatility index at the time of the quote';
+      const K = strikes(i.option.legs, then), prem = value(K, b.c, (endOf(until) - at) / YEAR, vol, p.rate, p.div);
+      if (!(prem > 0)) return gone('the structure has no premium at the entry price');
+      const ev = optionEV(K, b.c, i.option.ends, prem);
+      if (!i.hedge && !(ev > 0)) return gone(`at the entry price the option costs too much: EV ${ev.toFixed(2)} of the premium`);
+      Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(atr ? { atr } : {}) });
+    } else {
+      if (atr == null) return 'fewer than 21 daily sessions for the ATR';
+      const L = levels(i, b.c, atr, m.dp);
+      if (typeof L === 'string') return gone(L);
+      const ev = EVof(L.rr, i.odds!);
+      if (!i.hedge && !(ev > 0)) return gone(`at the entry price the odds no longer pay: EV ${ev.toFixed(2)}R`);
+      Object.assign(s, { entry: b.c, entry_at: at, atr, rr: L.rr, ev, lv: [{ at, stop: L.stop, target: L.target }], r: 0, last: b.c, last_at: at });
+    }
+    status = 'open';
+  }
+  if (status !== 'open') return row;
+  const w = walk(p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at! } }, m.sym, now);
+  if (w.last) { s.last = w.last.px; s.last_at = w.last.at; }
+  const px = w.exit?.px ?? s.last!, at = w.exit?.at ?? s.last_at!;
+  if (i.option) {
+    const settled = w.exit?.why === 'time', vol = settled ? 0 : nearest(p.vol, at);
+    if (vol == null) return 'no volatility to price the option with';
+    s.val = value(s.K!, px, settled ? 0 : (endOf(until) - at) / YEAR, vol, s.rate!, s.div!);
+    s.r = s.val / s.prem! - 1;
+  } else s.r = (dir * (px - s.entry!)) / Math.abs(s.entry! - s.lv![0].stop);
+  if (w.exit) { Object.assign(s, { exit: px, exit_at: at, exit_why: w.exit.why }); status = 'closed'; }
+  return { ...row, status, s };
+}
+
+// A change of mind. The model may close, move the target, bring the last day in or out (3 months from entry at most), or tighten the stop.
+export function change(row: Row, m: Market, c: Change, now: number): { s: State; was: string | number | null; to: string | number | null } | string {
+  const i = row.body, s = row.s, dir = i.side === 'short' ? -1 : 1;
+  if (!['waiting', 'open'].includes(row.status)) return `it is already ${row.status}`;
+  if (!String(c.why ?? '').trim()) return 'why is empty';
+  if (c.odds && oddsBad(c.odds)) return oddsBad(c.odds);
+  if (c.do === 'keep') return i.hedge ? { s, was: null, to: null } : 'keep is for a hedge whose review is due; an idea you do not change needs no entry';
+  if (c.do === 'close') return { s: { ...s, ask: s.ask ?? now }, was: null, to: null };
+  if (c.do === 'until') {
+    const today = new Date(now + 8 * HOUR).toISOString().slice(0, 10), from = new Date(s.entry_at ?? row.posted).toISOString().slice(0, 10);
+    if (i.option) return 'an option keeps its expiry; close it instead';
+    if (!isDay(c.until) || c.until! <= today) return 'until must be a day after today; to end it now use close';
+    if ((Date.parse(c.until!) - Date.parse(from)) / DAY > 92) return 'more than 3 months from its entry';
+    if (m.last && c.until! > m.last) return `${m.code} must end by ${m.last}`;
+    return { s: { ...s, until: c.until }, was: s.until ?? i.until, to: c.until! };
+  }
+  if (!['stop', 'target'].includes(c.do)) return 'do is close, stop, target, until or keep';
+  if (i.option) return 'an option has no stop or target; close it instead';
+  if (row.status !== 'open') return 'it is not entered yet; close it and post it again with new levels';
+  if (!num(c.level) || c.level <= 0) return 'level is a price';
+  const L = s.lv!.at(-1)!, lv = round(c.level, m.dp);
+  if (c.do === 'stop' && dir * (lv - L.stop) <= 0) return 'a stop may only be tightened';
+  if (c.do === 'stop' && dir * (s.last! - lv) <= 0) return 'the price is already past that stop; use close';
+  if (c.do === 'target' && dir * (lv - s.last!) <= 0) return 'the price is already past that target; use close';
+  if (c.do === 'target' && lv === L.target) return 'that is the present target';
+  return { s: { ...s, lv: [...s.lv!, { at: now, stop: L.stop, target: L.target, [c.do]: lv }] }, was: L[c.do as 'stop' | 'target'], to: lv };
+}
+
+// ---------- how often it happened ----------
+export type Count = { n: number; apart: number; target: number; stop: number; time: number };
+export type Base = { from: string; all: Count; alike: Count | null; season: Count | null; alike_is: string };
+const STATES = new WeakMap<Bar[], string[]>();
+// For every session: above or below its 50- and 200-day average, up or down over 20 days.
+export function states(d: Bar[]): string[] {
+  const had = STATES.get(d);
+  if (had) return had;
+  let a = 0, b = 0;
+  const out = d.map((x, i) => {
+    a += x.c - (i >= 50 ? d[i - 50].c : 0); b += x.c - (i >= 200 ? d[i - 200].c : 0);
+    return i < 199 ? '' : `${x.c > a / 50 ? 'above' : 'below'} its 50-day average, ${x.c > b / 200 ? 'above' : 'below'} its 200-day average, ${x.c > d[i - 20].c ? 'up' : 'down'} over 20 days`;
+  });
+  STATES.set(d, out);
+  return out;
+}
+const dayOf = (b: Bar) => { const [, m, d] = barDate(b).split('-').map(Number); return (m - 1) * 30.42 + d; };
+// From every past close: stop and target in that day's ATR, up to `days` sessions. A day that touched both counts as a stop.
+// `apart` = how many of the cases do not overlap, which is the honest size of the sample.
+export function baseRate(d: Bar[], side: 'long' | 'short', stopAtr: number, targetAtr: number, days: number): Base | null {
+  if (d.length < 300 || !(stopAtr > 0) || !(targetAtr > 0) || days < 1) return null;
+  const dir = side === 'long' ? 1 : -1, zero = () => ({ n: 0, apart: 0, target: 0, stop: 0, time: 0 }), at = { all: -1e9, alike: -1e9, season: -1e9 };
+  const all: Count = zero(), alike: Count = zero(), season: Count = zero(), st = states(d), now = st[d.length - 1], doy = dayOf(d[d.length - 1]);
+  const tr = d.map((b, i) => (i ? Math.max(b.h - b.l, Math.abs(b.h - d[i - 1].c), Math.abs(b.l - d[i - 1].c)) : 0));
+  let sum = 0;
+  for (let i = 1; i < d.length - days; i++) {
+    sum += tr[i] - (i > 20 ? tr[i - 20] : 0);
+    if (i < 21) continue;
+    const a = sum / 20;
+    if (!(a > 0)) continue;
+    const S = d[i].c - dir * stopAtr * a, T = d[i].c + dir * targetAtr * a;
+    let hit: 'target' | 'stop' | 'time' = 'time';
+    for (let k = i + 1; k <= i + days; k++) {
+      if (dir > 0 ? d[k].l <= S : d[k].h >= S) { hit = 'stop'; break; }
+      if (dir > 0 ? d[k].h >= T : d[k].l <= T) { hit = 'target'; break; }
+    }
+    const put = (c: Count, k: keyof typeof at) => { c.n++; c[hit]++; if (i - at[k] >= days) { c.apart++; at[k] = i; } };
+    put(all, 'all');
+    if (now && st[i] === now) put(alike, 'alike');
+    const x = Math.abs(dayOf(d[i]) - doy);
+    if (Math.min(x, 365 - x) <= 10) put(season, 'season');
+  }
+  const share = (c: Count) => (c.n ? { n: c.n, apart: c.apart, target: c.target / c.n, stop: c.stop / c.n, time: c.time / c.n } : null);
+  return all.n ? { from: barDate(d[0]), all: share(all)!, alike: share(alike), season: share(season), alike_is: now } : null;
+}
+export const weekdays = (a: string, b: string) => { let n = 0; for (let t = Date.parse(a) + DAY; t <= Date.parse(b); t += DAY) if (new Date(t).getUTCDay() % 6) n++; return n; };
+
+// ---------- options ----------
+// Black-Scholes, each strike at its own quoted volatility. After the quote a strike keeps its distance (dv) to the market's published volatility
+// index, which the live job can read every hour: the skew is the quoted one, the level moves with the index. American exercise is left out.
+export function bs(cp: 'call' | 'put', s: number, k: number, t: number, v: number, r: number, q: number): number {
+  const w = cp === 'call' ? 1 : -1;
+  if (!(t > 0) || !(v > 0)) return Math.max(0, w * (s - k));
+  const d1 = (Math.log(s / k) + (r - q + (v * v) / 2) * t) / (v * Math.sqrt(t)), d2 = d1 - v * Math.sqrt(t);
+  return w * (s * Math.exp(-q * t) * normCdf(w * d1) - k * Math.exp(-r * t) * normCdf(w * d2));
+}
+export type Strike = { cp: 'call' | 'put'; w: 1 | -1; k: number; dv: number };
+export const strikes = (legs: Leg[], index: number): Strike[] => legs.map((l) => ({ cp: l.cp, w: l.side === 'buy' ? 1 : -1, k: l.level, dv: l.iv - index }));
+export const value = (K: Strike[], s: number, t: number, v: number, r: number, q: number) => K.reduce((x, l) => x + l.w * bs(l.cp, s, l.k, t, Math.max(0.03, v + l.dv), r, q), 0);
+export const optionEV = (K: Strike[], spot: number, ends: { p: number; pct: number }[], premium: number) => ends.reduce((x, e) => x + e.p * value(K, (spot * e.pct) / 100, 0, 0, 0, 0), 0) / premium - 1;

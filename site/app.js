@@ -91,7 +91,7 @@
   // A new visit opens Neon, whose page is up first (his words, 30 Dec 2026: "keep the default open as neon page, and after that the Opus 5.6 page"); a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
   if (!ONE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
-  else if (PAGE_TABS.includes(state.tab) || state.tab === 'debates') state.tab = 'themes';
+  else if (PAGE_TABS.includes(state.tab) || ['debates', 'tradeideas'].includes(state.tab)) state.tab = 'themes';
   const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !ONE && onThemes();
   const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
@@ -680,6 +680,7 @@
       else if (SCORES[state.tab]) await renderScores(state.tab, true);
       else if (state.tab === 'cftc') await scannerBox('cftc');
       else if (state.tab === 'admin') await renderAdmin();
+      else if (state.tab === 'tradeideas' && !ONE) await window.MacroDeskIdeas.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'tradeideas' });
       else if (grokLive()) await renderGrok();
     } finally {
       refreshing = false; calm = null;
@@ -731,7 +732,7 @@
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (['history', 'admin'].includes(b.dataset.tab)) b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      if (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab)) b.hidden = ONE;
+      if (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab)) b.hidden = ONE;
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
@@ -742,12 +743,12 @@
     $('#view-themes').hidden = !onThemes() || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
     if ($('#scanBox') && state.tab !== 'cftc') { $('#scanBox').hidden = true; $('#scanBox').innerHTML = ''; }
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'grok', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#grokBar').hidden = ONE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -776,7 +777,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if ((['history', 'admin'].includes(b.dataset.tab) && SHARE) || (['olderpages', 'comparison', 'debates'].includes(b.dataset.tab) && ONE)) return;
+    if ((['history', 'admin'].includes(b.dataset.tab) && SHARE) || (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab) && ONE)) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group;
     if (g) {
@@ -871,6 +872,8 @@
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     // Asia flows live in asiaflows.js (public flows from the asiaflows-data branch, no database call).
     if (state.tab === 'asiaflows') return window.MacroDeskAsiaFlows.render($('#scoresBody'), { esc, store, active: () => state.tab === 'asiaflows' });
+    // Trade ideas (30 Dec 2026, ideas.js, rpc dash_ideas): the fresh page of Fable's and Neon's ideas. The old books stay under Analytics, Trades.
+    if (state.tab === 'tradeideas' && !ONE) return window.MacroDeskIdeas.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'tradeideas' });
     // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates). The tab id `themes` is the News page.
     if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).

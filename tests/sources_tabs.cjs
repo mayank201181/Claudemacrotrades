@@ -48,7 +48,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026;
   // the same night Asia flows then Search went after Watch, and Countries into Sources.
-  assert.deepEqual(top, ['themes', 'grok', 'debates', 'movers', 'attention', 'asiaflows', 'searchBtn', 'sources', 'analytics', 'research', 'health', 'admin']);
+  assert.deepEqual(top, ['themes', 'grok', 'debates', 'tradeideas', 'movers', 'attention', 'asiaflows', 'searchBtn', 'sources', 'analytics', 'research', 'health', 'admin']);
   // Its main button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
   // The daily page is News and the lasting debates are Themes since 27 Dec 2026 (his words); the News tab id stays `themes`.
   assert.equal(d.querySelector('#mainTabs [data-tab="themes"]').textContent, 'News');

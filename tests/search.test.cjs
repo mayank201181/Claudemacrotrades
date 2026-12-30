@@ -37,9 +37,9 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
         :fn==='dash_feed_index'||fn==='dash_share_feed_index'?[...new Set(F.filter(r=>r.family===a.p_family).map(r=>r.d))].map(d=>({d,sources:F.filter(r=>r.family===a.p_family&&r.d===d).map(r=>r.source)}))
         :fn==='dash_feed_of'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d&&a.p_sources.includes(r.source))
         :fn==='dash_feed'||fn==='dash_share_feed'?F.filter(r=>r.family===a.p_family&&r.d===a.p_d)
-        :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:fn==='dash_debates'?${JSON.stringify(DEBATES)}:/access$/.test(fn)?'approved':[];
+        :fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?(a.p_model==='opus'?T:{trades:[],book:{}}):fn==='dash_research'?{runs:[],scans:[]}:fn==='dash_ideas'?{ideas:[],rounds:[]}:fn==='dash_debates'?${JSON.stringify(DEBATES)}:/access$/.test(fn)?'approved':[];
       window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${session ? "{user:{email:'o@example.test'}}" : 'null'}}}),onAuthStateChange(){},signOut:async()=>({})},
-        rpc:async(fn,a)=>{if(fn==='dash_share_all'){fn=a.p_fn;a=a.p_args;window.__calls.push('all:'+fn);if(!/^dash_(index|digest|trades|feed_index|feed|feed_of|questions|voices?|review|drivers|debates|grok_live|source_lists?|theme_pages?|edition_compare|research)$/.test(fn))return{data:null,error:{message:'no'}};}else window.__calls.push(fn);return{data:read(fn,a||{}),error:null};}})};})();`;
+        rpc:async(fn,a)=>{if(fn==='dash_share_all'){fn=a.p_fn;a=a.p_args;window.__calls.push('all:'+fn);if(!/^dash_(index|digest|trades|feed_index|feed|feed_of|questions|voices?|review|drivers|debates|ideas|grok_live|source_lists?|theme_pages?|edition_compare|research)$/.test(fn))return{data:null,error:{message:'no'}};}else window.__calls.push(fn);return{data:read(fn,a||{}),error:null};}})};})();`;
     await p.route('**/*', (route) => {
       const u = new URL(route.request().url());
       const json = (x) => route.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(x) });
