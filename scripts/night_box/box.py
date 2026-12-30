@@ -187,6 +187,40 @@ def as_runner(cmd, cwd, stdin, minutes):
     return p.returncode, p.stdout, p.stderr
 
 
+def written(d, since):
+    """What the job has written so far: names below its folder, newest last, without its inputs."""
+    names = []
+    for root, dirs, files in os.walk(d):
+        if root == d:
+            dirs[:] = [x for x in dirs if x != "in"]
+        for n in files:
+            p = os.path.join(root, n)
+            if not os.path.islink(p) and os.path.getmtime(p) >= since:
+                names.append((os.path.getmtime(p), os.path.relpath(p, d)))
+    return [n for _, n in sorted(names)]
+
+
+def free_mb():
+    m = re.search(r"MemAvailable:\s+(\d+)", open("/proc/meminfo").read())
+    return int(m.group(1)) // 1024 if m else None
+
+
+def watch(d, tell, out_file, stop):
+    """Every two minutes: progress into the status file, and what stands in out/ into the result file, so that a late
+    job can be finished elsewhere without doing its finished parts again."""
+    began, last = time.time(), None
+    while not stop.wait(120):
+        try:
+            names = written(d, began)
+            tell(minutes=int((time.time() - began) / 60), written=len(names), newest=names[-12:], free_mb=free_mb())
+            now = [n for n in names if n.startswith("out/")]
+            if out_file and now and len(now) != last:
+                last = len(now)
+                put(out_file["id"], pack(d + "/out"), "application/zip")
+        except Exception as e:
+            print("progress not written", repr(e)[:200], flush=True)
+
+
 def show(jid, text):
     """Puts the current address and code on the Google Doc page_<id>, so the owner always finds a working link."""
     try:
@@ -288,7 +322,14 @@ def run(jid, job, files):
         memo = f"{STATE}/chat_{job['engine']}_{chat}" if chat else ""
         old = open(memo).read().strip() if memo and os.path.exists(memo) else ""
         cmd, stdin = command(job, old)
-        code, out, err = as_runner(cmd, d, stdin, int(job.get("timeout_min", 60)))
+        stop = threading.Event()
+        eye = threading.Thread(target=watch, args=(d, tell, files.get(f"out_{jid}.zip"), stop), daemon=True)
+        eye.start()
+        try:
+            code, out, err = as_runner(cmd, d, stdin, int(job.get("timeout_min", 60)))
+        finally:
+            stop.set()
+            eye.join(200)  # a half result must never land after the whole one
         if job.get("op", "run") == "run":
             ok, cid, usage, why = read_result(job["engine"], out)
             if cid and memo:

@@ -20,6 +20,9 @@ machine overwrites, because it cannot own Drive files) and `job_ID.json`:
 | `chat` | a name; jobs with the same name continue one conversation, one at a time |
 | `timeout_min`, `wait_min` | longest run (up to 240) and how long to wait for a late input |
 
+While a job runs, its status file shows every two minutes how many files it has written, the newest names and the free
+memory, and `out_ID.zip` holds what stands in `out/` so far. Tell the agents to write finished parts straight into `out/`.
+
 Signing in (`login`): the address appears in the status file and the owner opens it on any device. For Antigravity he
 pastes the code he gets into a Google Doc `answer_ID` in the folder. Nobody else handles a password or code.
 
