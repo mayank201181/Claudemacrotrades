@@ -1,0 +1,1008 @@
+{
+  "as_of": "2026-12-27",
+  "market_cut": "2026-12-24",
+  "reference": "Completed sessions only, no live marks.",
+  "energy_state": "energy_state.json",
+  "spread_count": 26,
+  "conventions": "Rank5, pre_rank and pct are fractions. Managed money percentile is out of 100. Positive inventory z means tighter. GIE reactions wait an extra weekday.",
+  "current_count": 23,
+  "markets": [
+    {
+      "market": "SPX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:00 America/New_York",
+      "z": 0.58658424
+    },
+    {
+      "market": "NDX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:00 America/New_York",
+      "z": 0.25277151
+    },
+    {
+      "market": "RTY",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:00 America/New_York",
+      "z": 0.43462541
+    },
+    {
+      "market": "SX5E",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 1,
+      "clock": "17:35 Europe/Berlin",
+      "z": 1.04106991
+    },
+    {
+      "market": "DAX",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:35 Europe/Berlin",
+      "z": 1.261621
+    },
+    {
+      "market": "FTSE",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:35 Europe/London",
+      "z": 0.32622588
+    },
+    {
+      "market": "NKY",
+      "as_of": "2026-12-25",
+      "known": "2026-12-25",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:30 Asia/Tokyo",
+      "z": -0.35572368
+    },
+    {
+      "market": "KOSPI",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:30 Asia/Seoul",
+      "z": 0.14463525
+    },
+    {
+      "market": "TAIEX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "13:30 Asia/Taipei",
+      "z": 0.69896663
+    },
+    {
+      "market": "HSI",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:10 Asia/Hong_Kong",
+      "z": 0.46296166
+    },
+    {
+      "market": "HSCEI",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:10 Asia/Hong_Kong",
+      "z": 0.56080947
+    },
+    {
+      "market": "NIFTY",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:30 Asia/Kolkata",
+      "z": -1.26828539
+    },
+    {
+      "market": "STI",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:16 Asia/Singapore",
+      "z": 0.46105608
+    },
+    {
+      "market": "ASX200",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:15 Australia/Sydney",
+      "z": 0.79796193
+    },
+    {
+      "market": "JCI",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:15 Asia/Jakarta",
+      "z": 0.04691253
+    },
+    {
+      "market": "BOVESPA",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "18:00 America/Sao_Paulo",
+      "z": 0.46295289
+    },
+    {
+      "market": "GOLD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "13:30 America/New_York",
+      "z": 0.44675284
+    },
+    {
+      "market": "SILVER",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "13:25 America/New_York",
+      "z": 0.74669673
+    },
+    {
+      "market": "COPPER",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "13:00 America/New_York",
+      "z": 0.4662487
+    },
+    {
+      "market": "VIX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "pts",
+      "stale_days": 0,
+      "clock": "16:15 America/New_York",
+      "z": -0.35527531
+    },
+    {
+      "market": "SOX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:30 America/New_York",
+      "z": -0.19908758
+    },
+    {
+      "market": "SPXEW",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:00 America/New_York",
+      "z": 0.93556974
+    },
+    {
+      "market": "CAC",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:35 Europe/Paris",
+      "z": 0.33890781
+    },
+    {
+      "market": "MIB",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:35 Europe/Rome",
+      "z": 0.82597903
+    },
+    {
+      "market": "IBEX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:35 Europe/Madrid",
+      "z": 0.32691754
+    },
+    {
+      "market": "DJI",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:00 America/New_York",
+      "z": 0.86337131
+    },
+    {
+      "market": "KOSDAQ",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:30 Asia/Seoul",
+      "z": -0.16405444
+    },
+    {
+      "market": "TSX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "16:00 America/Toronto",
+      "z": 0.66862194
+    },
+    {
+      "market": "AEX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:35 Europe/Amsterdam",
+      "z": 0.44807108
+    },
+    {
+      "market": "SHCOMP",
+      "as_of": "2026-12-25",
+      "known": "2026-12-25",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:00 Asia/Shanghai",
+      "z": -0.94626242
+    },
+    {
+      "market": "SENSEX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:30 Asia/Kolkata",
+      "z": -1.20732966
+    },
+    {
+      "market": "SMI",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:30 Europe/Zurich",
+      "z": 1.7732718
+    },
+    {
+      "market": "MXX",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:00 America/Mexico_City",
+      "z": 0.05867991
+    },
+    {
+      "market": "TOPIX",
+      "as_of": "2026-12-25",
+      "known": "2026-12-25",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:30 Asia/Tokyo",
+      "z": -0.28984284
+    },
+    {
+      "market": "CSI300",
+      "as_of": "2026-12-25",
+      "known": "2026-12-25",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "15:00 Asia/Shanghai",
+      "z": -1.04928799
+    },
+    {
+      "market": "US2",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:30 America/New_York",
+      "z": -0.2234102
+    },
+    {
+      "market": "US5",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:30 America/New_York",
+      "z": -0.19712664
+    },
+    {
+      "market": "US10",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:30 America/New_York",
+      "z": 0.21209829
+    },
+    {
+      "market": "US30",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:30 America/New_York",
+      "z": 0.24283717
+    },
+    {
+      "market": "UK10",
+      "as_of": "2026-12-17",
+      "known": "2026-12-18",
+      "unit": "bp",
+      "stale_days": 7,
+      "clock": "16:30 Europe/London",
+      "z": 1.67262312
+    },
+    {
+      "market": "AU10",
+      "as_of": "2026-12-16",
+      "known": "2026-12-18",
+      "unit": "bp",
+      "stale_days": 8,
+      "clock": "17:00 Australia/Sydney",
+      "z": 0.0
+    },
+    {
+      "market": "BE5",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:30 America/New_York",
+      "z": -0.65708881
+    },
+    {
+      "market": "BE10",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:30 America/New_York",
+      "z": 0.0
+    },
+    {
+      "market": "JP10",
+      "as_of": "2026-12-24",
+      "known": "2026-12-25",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "15:00 Asia/Tokyo",
+      "z": 0.0
+    },
+    {
+      "market": "DE2",
+      "as_of": "2026-12-23",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "12:00 Europe/Berlin",
+      "z": 0.2888925
+    },
+    {
+      "market": "DE10",
+      "as_of": "2026-12-23",
+      "known": "2026-12-24",
+      "unit": "bp",
+      "stale_days": 0,
+      "clock": "12:00 Europe/Berlin",
+      "z": 0.27926275
+    },
+    {
+      "market": "EURUSD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.55165371
+    },
+    {
+      "market": "USDJPY",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.55486703
+    },
+    {
+      "market": "GBPUSD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.89174473
+    },
+    {
+      "market": "USDCHF",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.67050536
+    },
+    {
+      "market": "AUDUSD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.32071288
+    },
+    {
+      "market": "NZDUSD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.43784277
+    },
+    {
+      "market": "USDCAD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.4350471
+    },
+    {
+      "market": "USDSEK",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.29944716
+    },
+    {
+      "market": "USDNOK",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.05554223
+    },
+    {
+      "market": "USDCNH",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -4.25473582
+    },
+    {
+      "market": "USDKRW",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.48847827
+    },
+    {
+      "market": "USDINR",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 1,
+      "clock": "17:00 America/New_York",
+      "z": 0.10557954
+    },
+    {
+      "market": "USDIDR",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 1,
+      "clock": "17:00 America/New_York",
+      "z": 0.0192609
+    },
+    {
+      "market": "USDTHB",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -1.19182234
+    },
+    {
+      "market": "USDSGD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -1.12005714
+    },
+    {
+      "market": "USDTWD",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.62683351
+    },
+    {
+      "market": "USDMYR",
+      "as_of": "2026-12-23",
+      "known": "2026-12-23",
+      "unit": "%",
+      "stale_days": 1,
+      "clock": "17:00 America/New_York",
+      "z": -0.49635661
+    },
+    {
+      "market": "USDPHP",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.11736061
+    },
+    {
+      "market": "USDBRL",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": 0.03912657
+    },
+    {
+      "market": "USDMXN",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.37480708
+    },
+    {
+      "market": "USDZAR",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "%",
+      "stale_days": 0,
+      "clock": "17:00 America/New_York",
+      "z": -0.36319587
+    },
+    {
+      "market": "WTI",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "USD/bbl",
+      "stale_days": 0,
+      "clock": "NYMEX 14:30 NY or completed daily mark",
+      "z": -0.17519853,
+      "contract": "2027-02"
+    },
+    {
+      "market": "BRENT",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "USD/bbl",
+      "stale_days": 0,
+      "clock": "Europe EOD or NYMEX completed session",
+      "z": 0.06280332,
+      "contract": "2027-02"
+    },
+    {
+      "market": "RB",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "USD/bbl",
+      "stale_days": 0,
+      "clock": "NYMEX 14:30 NY or completed daily mark",
+      "z": -1.18722516,
+      "contract": "2027-01"
+    },
+    {
+      "market": "HO",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "USD/bbl",
+      "stale_days": 0,
+      "clock": "NYMEX 14:30 NY or completed daily mark",
+      "z": -1.4851481,
+      "contract": "2027-01"
+    },
+    {
+      "market": "NG",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "USD/MMBtu",
+      "stale_days": 0,
+      "clock": "NYMEX 14:30 NY or completed daily mark",
+      "z": -0.78841276,
+      "contract": "2027-01"
+    },
+    {
+      "market": "TTF",
+      "as_of": "2026-12-24",
+      "known": "2026-12-24",
+      "unit": "EUR/MWh",
+      "stale_days": 0,
+      "clock": "Europe EOD or NYMEX completed session",
+      "z": -0.64107675,
+      "contract": "2027-01"
+    }
+  ],
+  "physical_inputs": [
+    {
+      "fact": "crude",
+      "observation": "2026-12-18",
+      "known": "2026-12-23",
+      "vintage": "first WPSR",
+      "unit": "kbbl",
+      "days_from_available": 1,
+      "z": -0.48876825,
+      "poll_z": -0.36413877,
+      "pre_rank": 0.35,
+      "rank5": 0.5,
+      "gap": 79.5,
+      "error": 2700.5,
+      "poll_error": 1827.0
+    },
+    {
+      "fact": "cushing",
+      "observation": "2026-12-18",
+      "known": "2026-12-23",
+      "vintage": "first WPSR plus calendar changes",
+      "unit": "kbbl",
+      "days_from_available": 1,
+      "z": -0.48837551,
+      "poll_z": null,
+      "pre_rank": 0.45,
+      "rank5": 0.6,
+      "gap": 328.5,
+      "error": 593.5,
+      "poll_error": null
+    },
+    {
+      "fact": "gasoline",
+      "observation": "2026-12-18",
+      "known": "2026-12-23",
+      "vintage": "first WPSR",
+      "unit": "kbbl",
+      "days_from_available": 1,
+      "z": 0.85151553,
+      "poll_z": 0.46415231,
+      "pre_rank": 0.9,
+      "rank5": 0.75,
+      "gap": 3155.5,
+      "error": -1909.0,
+      "poll_error": -1043.0
+    },
+    {
+      "fact": "distillate",
+      "observation": "2026-12-18",
+      "known": "2026-12-23",
+      "vintage": "first WPSR",
+      "unit": "kbbl",
+      "days_from_available": 1,
+      "z": -0.26225685,
+      "poll_z": -0.39354884,
+      "pre_rank": 0.05,
+      "rank5": 0.05,
+      "gap": -5049.0,
+      "error": 562.5,
+      "poll_error": 861.0
+    },
+    {
+      "fact": "gas",
+      "observation": "2026-12-18",
+      "known": "2026-12-23",
+      "vintage": "first latest issue",
+      "unit": "Bcf",
+      "days_from_available": 1,
+      "z": 0.57495271,
+      "poll_z": null,
+      "pre_rank": 0.9,
+      "rank5": 0.85,
+      "gap": 240.0,
+      "error": -10.5,
+      "poll_error": null
+    },
+    {
+      "fact": "eu",
+      "observation": "2026-12-18",
+      "known": "2026-12-21",
+      "vintage": "GIE earliest archived capture 2026-12-20T11:06:57Z",
+      "unit": "percentage points of capacity",
+      "days_from_available": 3,
+      "z": -1.13101412,
+      "poll_z": null,
+      "pre_rank": 0.05,
+      "rank5": 0.1,
+      "gap": -21.615,
+      "error": 0.675,
+      "poll_error": null
+    },
+    {
+      "fact": "singapore",
+      "observation": "2024-06-19",
+      "known": "2024-06-20",
+      "vintage": "Enterprise Singapore fuel oil news quote, kbbl",
+      "unit": "kbbl fuel oil",
+      "days_from_available": 917,
+      "z": null,
+      "poll_z": null,
+      "pre_rank": null,
+      "rank5": null,
+      "gap": null,
+      "error": null,
+      "poll_error": null
+    },
+    {
+      "fact": "forecast",
+      "observation": "2026-11-20",
+      "known": "2026-11-20",
+      "vintage": "NOAA CPC same-day issue",
+      "unit": "HDD",
+      "days_from_available": 34,
+      "z": 0.2888925,
+      "swing": 1.0
+    },
+    {
+      "fact": "eu_forecast",
+      "observation": "2026-12-24",
+      "known": "2026-12-24",
+      "vintage": "NCEP GEFS 00Z, Europe, archived",
+      "unit": "HDD",
+      "days_from_available": 0,
+      "z": -0.71025277,
+      "swing": -2.52
+    },
+    {
+      "fact": "hdd",
+      "observation": "2026-11-18",
+      "known": "2026-11-21",
+      "vintage": "NOAA CPC utility gas, latest observations",
+      "unit": "HDD",
+      "days_from_available": 33,
+      "z": 2.67045001,
+      "swing": 51.0
+    },
+    {
+      "fact": "eu_noaa",
+      "observation": "2024-12-31",
+      "known": "2025-01-03",
+      "vintage": "NOAA GHCN-D three stations, revised observation proxy",
+      "unit": "HDD",
+      "days_from_available": 720,
+      "z": 1.53550555,
+      "swing": 43.66666667
+    },
+    {
+      "fact": "eu_hdd",
+      "observation": "2026-12-14",
+      "known": "2026-12-24",
+      "vintage": "European ERA5 revised weather proxy",
+      "unit": "HDD",
+      "days_from_available": 0,
+      "z": -0.82369917,
+      "swing": -20.93
+    },
+    {
+      "fact": "freight",
+      "observation": "2026-09-10",
+      "known": "2026-09-11",
+      "vintage": "Barchart BDTI daily archive, index points",
+      "unit": "BDTI points",
+      "days_from_available": 104,
+      "pct": 0.9484127
+    },
+    {
+      "fact": "vlcc",
+      "observation": "2026-12-23",
+      "known": "2026-12-24",
+      "vintage": "Fearnleys US Gulf to Thailand VLCC, USD million",
+      "unit": "USD million per cargo",
+      "days_from_available": 0,
+      "pct": 0.71230159
+    },
+    {
+      "fact": "aframax",
+      "observation": "2026-12-23",
+      "known": "2026-12-24",
+      "vintage": "Fearnleys Aframax USG/UKCM, Worldscale",
+      "unit": "Worldscale",
+      "days_from_available": 0,
+      "pct": 0.75
+    },
+    {
+      "fact": "lng_freight",
+      "observation": "2026-12-16",
+      "known": "2026-12-20",
+      "vintage": "Fearnleys US Gulf to Europe LNG TCE, USD/day",
+      "unit": "USD/day TCE",
+      "days_from_available": 4,
+      "pct": 0.07692308
+    },
+    {
+      "fact": "crude_exports",
+      "observation": "2026-12-18",
+      "known": "2026-12-23",
+      "vintage": "first WPSR",
+      "unit": "kbbl/day",
+      "days_from_available": 1,
+      "pct": 0.26923077
+    },
+    {
+      "fact": "gas_exports",
+      "observation": "2026-09-30",
+      "known": "2026-12-01",
+      "vintage": "first NGM issue",
+      "unit": "Bcf/day",
+      "days_from_available": 23,
+      "pct": 0.75
+    },
+    {
+      "fact": "feedgas",
+      "observation": "2025-09-24",
+      "known": "2025-09-26",
+      "vintage": "first NGWU issue",
+      "unit": "Bcf/day",
+      "days_from_available": 454,
+      "pct": 0.73809524
+    },
+    {
+      "fact": "vessels",
+      "observation": "2026-12-16",
+      "known": "2026-12-18",
+      "vintage": "first WNGSR supplement",
+      "unit": "Bcf/week",
+      "days_from_available": 6,
+      "pct": null
+    }
+  ],
+  "managed_money": [
+    {
+      "market": "BRENT",
+      "observed": "2026-12-21",
+      "published_ny": "2026-12-23 15:30:00",
+      "method": "weekly archive",
+      "net_pct_of_oi": 0.12507303,
+      "percentile": 12.7388535,
+      "reports": 776,
+      "category": "Managed money",
+      "publication_age_days": 1,
+      "stale": false
+    },
+    {
+      "market": "ENDEX_TTF",
+      "observed": "2026-12-18",
+      "published_ny": "2026-12-22 09:46:41",
+      "method": "ESMA investment funds, publication timestamp, derived OI",
+      "net_pct_of_oi": 3.60384846,
+      "percentile": null,
+      "reports": 41,
+      "category": "Investment funds",
+      "publication_age_days": 2,
+      "stale": false
+    },
+    {
+      "market": "HO",
+      "observed": "2026-12-21",
+      "published_ny": "2026-12-23 15:30:00",
+      "method": "weekly archive",
+      "net_pct_of_oi": 1.38923597,
+      "percentile": 38.85350318,
+      "reports": 880,
+      "category": "Managed money",
+      "publication_age_days": 1,
+      "stale": false
+    },
+    {
+      "market": "ICE_BRENT",
+      "observed": "2026-11-03",
+      "published_ny": "2026-11-13 23:59:00",
+      "method": "ICE managed money, 10-day assumption",
+      "net_pct_of_oi": 7.05034789,
+      "percentile": 44.23076923,
+      "reports": 566,
+      "category": "Managed money",
+      "publication_age_days": 41,
+      "stale": true
+    },
+    {
+      "market": "NG",
+      "observed": "2026-12-21",
+      "published_ny": "2026-12-23 15:30:00",
+      "method": "weekly archive",
+      "net_pct_of_oi": -14.16331192,
+      "percentile": 3.18471338,
+      "reports": 880,
+      "category": "Managed money",
+      "publication_age_days": 1,
+      "stale": false
+    },
+    {
+      "market": "RB",
+      "observed": "2026-12-21",
+      "published_ny": "2026-12-23 15:30:00",
+      "method": "weekly archive",
+      "net_pct_of_oi": 23.15996187,
+      "percentile": 88.53503185,
+      "reports": 880,
+      "category": "Managed money",
+      "publication_age_days": 1,
+      "stale": false
+    },
+    {
+      "market": "TTF",
+      "observed": "2021-08-24",
+      "published_ny": "2021-08-27 15:30:00",
+      "method": "weekly archive",
+      "net_pct_of_oi": -1.57038165,
+      "percentile": null,
+      "reports": 8,
+      "category": "Managed money",
+      "publication_age_days": 1945,
+      "stale": true
+    },
+    {
+      "market": "WTI",
+      "observed": "2026-12-21",
+      "published_ny": "2026-12-23 15:30:00",
+      "method": "weekly archive",
+      "net_pct_of_oi": 0.52984917,
+      "percentile": 9.55414013,
+      "reports": 880,
+      "category": "Managed money",
+      "publication_age_days": 1,
+      "stale": false
+    }
+  ],
+  "primary_tests": 6065,
+  "grade_counts": {
+    "C": 3896,
+    "D": 2023,
+    "B": 96,
+    "A": 50
+  }
+}
