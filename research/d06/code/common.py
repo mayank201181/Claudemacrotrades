@@ -1,0 +1,354 @@
+"""D06 descriptive conditioning, adapted from D05 common.py at 5c360926.
+Run from research/d06 after sources.py and markets.py.
+
+C12 fx.state for positive prices. C12 metrics.condition and neighbours.ranked rules,
+adapted to quoted orientation, requested fields, signed changes and arbitrary outcomes.
+"""
+import json
+import sys
+from collections import defaultdict
+from textwrap import wrap
+
+import matplotlib.pyplot as plt
+
+import numpy as np
+import pandas as pd
+
+from sources import END, OUTPUT, C12 as SRC, WORK, CODE, CHARTS
+
+sys.path.insert(0, str(SRC.resolve()))
+import fx  # git-pinned C12
+
+GROUPS = (('w', 'm', 'zw', 'zm'), ('ma50', 'ma200'), ('y5', 'y21'),
+          ('net', 'pctile', 'change'), ('rv', 'dxy5'))
+FEATURES = sum(GROUPS, ())[:-1]
+LIMIT = dict(rv=1, pctile=50)
+
+
+def price(asset):
+    x = pd.read_csv(OUTPUT / f'{asset}.csv', parse_dates=['date'], index_col='date').value
+    x.name = asset
+    return x
+
+
+def _check(x):
+    assert isinstance(x.index, pd.DatetimeIndex) and x.index.tz is None
+    assert x.index.equals(x.index.normalize()) and x.index.max() <= END
+    assert x.index.is_monotonic_increasing and x.index.is_unique and np.isfinite(x).all()
+
+
+def _rates(y):
+    _check(y)
+    dates = y.index.to_series()
+    z = pd.DataFrame({'ydate': dates})
+    for n, maximum in [(5, 12), (21, 40)]:
+        gap = (dates - dates.shift(n)).dt.days
+        z[f'y{n}'] = (100 * y.diff(n)).round(9).where(gap <= maximum)
+    return z
+
+
+def _asof(x, dates, bound, maxlag=None):
+    result = x.reindex(pd.DatetimeIndex(bound), method='ffill',
+                       tolerance=None if maxlag is None else pd.Timedelta(days=maxlag))
+    result.index = dates
+    return result
+
+
+def _signed(x, scale):
+    z = pd.DataFrame({'level': x})
+    for n, label in [(5, 'w'), (21, 'm')]:
+        r = (x.diff(n) * scale).round(9)
+        past = r.shift().rolling(252)
+        z[label] = r
+        z['z' + label] = (r - past.mean()) / past.std().replace(0, np.nan)
+    for n in [50, 200]:
+        ma = x.rolling(n).mean()
+        z[f'ma{n}'] = (x > ma).astype(float).where(ma.notna())
+    vol = (scale * x.diff()).rolling(20).std() * np.sqrt(252)
+    z['rv'] = vol / vol.shift().rolling(252).median().replace(0, np.nan)
+    return z
+
+
+def states(asset, px=None, y2=None, kind='price', local=None):
+    """Each row is fully backward-looking at that observed mark, never on an event calendar.
+
+    local=True moves US control cutoffs back one calendar day. A provided domestic
+    yield series is through its own local date. A boolean vector can flag early cuts.
+    """
+    x = price(asset) if px is None else px
+    _check(x)
+    if kind == 'price':
+        assert (x > 0).all()
+        keys = {'fx_pre': 'level', 'fx_5d_pct': 'w', 'fx_21d_pct': 'm',
+                'z_5d': 'zw', 'z_21d': 'zm', 'above_50': 'ma50',
+                'above_200': 'ma200', 'rv_ratio': 'rv'}
+        z = fx.state(x)[list(keys)].rename(columns=keys)
+    elif kind in ('yield', 'spread'):
+        z = _signed(x, 100 if kind == 'yield' else 1)
+    else:
+        raise ValueError(kind)
+    dates = x.index
+    z.insert(0, 'pre', dates)
+    if local is None:
+        local = asset in {'USDINR','USDIDR','JP2Y','JP10Y','KOSPI','NIFTY','Nikkei','Brent'}
+        if asset in {'USDKRW','USDTWD','USDBRL'}:
+            local = dates < pd.Timestamp('2026-12-01')
+        elif asset == 'USDINR':
+            local = (dates <= pd.Timestamp('2026-12-11')) | dates.isin(pd.to_datetime(['2026-12-14', '2026-12-16']))
+        elif asset == 'USDSGD':
+            local = dates < pd.Timestamp('2005-01-01')
+    us_cut = dates - pd.to_timedelta(np.asarray(local, dtype=int), unit='D')
+    if y2 is None:
+        rates, bound = price('US2Y'), us_cut
+    else:
+        rates, bound = y2, dates
+    r = _asof(_rates(rates), dates, bound, maxlag=5)
+    z = z.join(r)
+    dxy = price('DXY')
+    # Do not double-weight DXY's own 5d move in the distance.
+    # The DXY bar can be incomplete at a US cash equity close or CMT mark.
+    dxy_cut = (dates - pd.Timedelta(days=1)
+               if asset in {'US2Y', 'US10Y', 'SPX', 'NDX', 'SOX', 'VIX', 'MEXBOL'} else us_cut)
+    z['dxy5'] = (np.nan if asset == 'DXY' else
+                 _asof((dxy / dxy.shift(5) - 1) * 100, dates, dxy_cut, maxlag=5))
+    pos = pd.read_csv(OUTPUT / 'positions.csv', parse_dates=['report', 'released'])
+    pos = pos.loc[pos.asset.eq(asset), ['released', 'report', 'net', 'pctile', 'change']]
+    pos = pos.set_index('released', drop=False)
+    # 15:30 ET TFF is too late for the CMT mark. CNH and BRL have missing reports.
+    pos_cut = us_cut - pd.Timedelta(days=int(asset in {'US2Y', 'US10Y'}))
+    public = _asof(pos, dates, pos_cut)
+    if asset in {'USDCNH', 'USDBRL'}:
+        public.loc[(dates - public.report).dt.days > 10, :] = np.nan
+    z = z.join(public)
+    z['w_start'] = dates.to_series(index=dates).shift(5)
+    z['m_start'] = dates.to_series(index=dates).shift(21)
+    z['mean50'] = x.rolling(50).mean()
+    z['mean200'] = x.rolling(200).mean()
+    assert (z.ydate.isna() | z.ydate.le(bound)).all()
+    assert (z.released.isna() | z.released.le(pos_cut)).all()
+    return z
+
+
+def split(df, outcomes):
+    """Retain empty buckets, flats and both sides of each C12 contrast."""
+    records = []
+    for feature in FEATURES:
+        x = pd.to_numeric(df[feature], errors='raise').astype(float)
+        t = LIMIT.get(feature, 0)
+        buckets = {'>': x > t, '<=': x <= t}
+        if feature in ('w', 'm'):
+            buckets.update({'<': x < 0, '=': x == 0})
+        if feature in ('zw', 'zm'):
+            buckets.update({'<-1': x < -1, '-1..+1': x.between(-1, 1), '>+1': x > 1})
+        for outcome in outcomes:
+            y = pd.to_numeric(df[outcome], errors='raise').astype(float)
+            for key, mask in buckets.items():
+                values = y[mask & np.isfinite(x) & np.isfinite(y)]
+                records.append(dict(outcome=outcome, feature=feature, bucket=key, n=len(values),
+                                    mean=values.mean(), median=values.median(),
+                                    up=(values > 0).sum(), down=(values < 0).sum(),
+                                    flat=(values == 0).sum()))
+    return pd.DataFrame(records)
+
+
+def nearest(df, target, outcomes, k=7, own_2y=False):
+    """C12 block RMS distance. The caller restricts to comparable past events.
+
+    Equal block weights. Omit unavailable target fields and constants. A missing
+    candidate field costs one squared standardized unit. Outcomes filter only.
+    """
+    x = df.copy()
+    fields = pd.Series(0, index=x.index)
+    blocks = pd.Series(0, index=x.index)
+    possible, losses = 0, []
+    for names in GROUPS:
+        if own_2y and names == ('y5', 'y21'):
+            # A 2y yield event already uses the same bp changes in w and m.
+            continue
+        parts = {}
+        for key in names:
+            if key not in x or pd.isna(target.get(key)):
+                continue
+            values = x[key].astype(float)
+            sd = values.std()
+            if np.isfinite(sd) and sd > 1e-10:
+                parts[key] = ((values - float(target[key])) / sd)**2
+        if parts:
+            loss = pd.DataFrame(parts)
+            blocks += loss.notna().any(axis=1).astype(int)
+            fields += loss.count(axis=1)
+            possible += len(parts)
+            losses.append(loss.fillna(1.).mean(axis=1))
+    x['blocks'], x['matched'], x['possible'] = blocks, fields, possible
+    x['distance'] = pd.DataFrame(dict(enumerate(losses)), index=x.index).mean(axis=1).pow(.5)
+    valid = np.isfinite(x[outcomes].astype(float)).all(axis=1) & blocks.ge(3)
+    valid &= pd.to_datetime(x.pre).lt(pd.Timestamp(target.pre))
+    return x.loc[valid].sort_values(['distance', 'pre'], ascending=[True, False],
+                                    kind='stable').head(k)
+
+
+def fmt(x, digits=2, signed=True):
+    if pd.isna(x) or not np.isfinite(x):
+        return '—'
+    value = 0. if round(float(x), digits) == 0 else float(x)
+    return (f"{value:+.{digits}f}" if signed and value else f"{value:.{digits}f}").replace('-', '−')
+
+
+def table(headers, rows):
+    """A small GFM table without a tabulate dependency."""
+    def row(values):
+        values = list(values)
+        assert len(values) == len(headers), (headers, values)
+        text = [str(v).replace('|', r'\|').replace('\n', '<br>') for v in values]
+        return '| ' + ' | '.join(text) + ' |'
+    return '\n'.join([row(headers), row(['---'] + ['---:'] * (len(headers)-1)),
+                      *(row(r) for r in rows)])
+
+
+NAVY, TEAL, BRICK, INK, GREY = '#18314b', '#086f6b', '#b34b32', '#243f55', '#52697b'
+plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9.5, 'text.color': NAVY,
+                     'axes.labelcolor': INK, 'axes.edgecolor': '#ccd8db',
+                     'xtick.color': INK, 'ytick.color': INK,
+                     'axes.spines.top': False, 'axes.spines.right': False,
+                     'axes.spines.left': False, 'axes.axisbelow': True, 'axes.titleweight': 'bold',
+                     'xtick.major.size': 0, 'ytick.major.size': 0, 'legend.frameon': False,
+                     'grid.color': '#dfe7ea', 'grid.linewidth': .65, 'axes.titlelocation': 'left'})
+
+
+def chart(title, subtitle, height=4.0):
+    fig, ax = plt.subplots(figsize=(9.6, height))
+    fig.subplots_adjust(left=.11, right=.973, bottom=.76 / height, top=1 - .86 / height)
+    fig.text(.037, 1 - .15 / height, title, va='top', fontsize=14, weight='bold')
+    fig.text(.037, 1 - .49 / height, subtitle, va='top', fontsize=9.5, color=GREY)
+    ax.grid(axis='y')
+    return fig, ax
+
+
+def finish(fig, topic, footer):
+    height = fig.get_figheight()
+    fig.text(.037, .12 / height, '\n'.join(wrap(footer, width=140)), va='bottom', fontsize=8, color=GREY)
+    fig.savefig(CHARTS / f't{str(topic).zfill(2)}.png', dpi=165, bbox_inches='tight',
+                pad_inches=.15, facecolor='white', metadata={'Software': 'D06'})
+    plt.close(fig)
+
+
+_RUN = defaultdict(list)
+
+
+def record(topic, asset, df, target, outcomes, window, label=None):
+    """Register only observed history. A target is a snapshot, never an extra outcome."""
+    topic = str(topic).zfill(2)
+    keys = [str(k) for k in outcomes]
+    assert len(keys) and len(set(keys)) == len(keys)
+    assert pd.Timestamp(target['pre']) <= END
+    d = df.reset_index(drop=True).copy()
+    assert set(FEATURES).union({'pre', 'dxy5'}, keys).issubset(d), d.columns
+    assert pd.to_datetime(d.pre).dropna().le(END).all()
+    name = label or asset
+    assert not any(r['label'] == name for r in _RUN[topic]), (topic, name)
+    summary = split(d, keys)
+    ranking = nearest(d, target, keys, own_2y=asset == 'US2Y')
+    _RUN[topic].append(dict(label=name, asset=asset, window=window, outcomes=keys,
+                            target=target, rows=d, summary=summary, ranking=ranking))
+    return ranking
+
+
+def _date(x):
+    return '—' if pd.isna(x) else str(x)[:10]
+
+
+def _pair(row, a, b, digits=2):
+    return ' / '.join(fmt(row.get(c), digits) for c in (a, b))
+
+
+def _state(row):
+    ma = ''.join('–' if pd.isna(row[c]) else 'A' if row[c] else 'B' for c in ('ma50', 'ma200'))
+    return [_date(row.pre), _pair(row, 'w', 'm'), ma, _pair(row, 'y5', 'y21', 1),
+            fmt(row.rv, 2, False), fmt(row.net / 1000, 1), fmt(row.pctile, 1, False)]
+
+
+def _render_splits(s, outcomes):
+    """Side-by-side conditional medians and the exact denominator for every outcome."""
+    cells = s.set_index(['feature', 'bucket', 'outcome'])
+    def show(feature, bucket):
+        value = [cells.loc[(feature, bucket, h)] for h in outcomes]
+        ns = [int(v.n) for v in value]
+        if len(set(ns)) == 1:
+            return ' / '.join(fmt(v['median']) for v in value) + f' ({ns[0]})'
+        return ' / '.join(f"{fmt(v['median'])} ({int(v.n)})" for v in value)
+    tracker = []
+    for f, name in [('w', '5-session move'), ('m', '21-session move')]:
+        tracker.append([name] + [show(f, k) for k in ('>', '<', '=')])
+    tracker.append(['**Size**', '**z < −1**', '**−1 to +1**', '**z > +1**'])
+    for f, name in [('zw', '5-session z'), ('zm', '21-session z')]:
+        tracker.append([name] + [show(f, k) for k in ('<-1', '-1..+1', '>+1')])
+    tracker.append(['**State**', '**Above**', '**At or below**', '**Cut**'])
+    for f, name, cut in [('ma50', '50-session mean', 'Mean'), ('ma200', '200-session mean', 'Mean'),
+                         ('y5', '2y over 5 marks', '0 bp'), ('y21', '2y over 21 marks', '0 bp'),
+                         ('rv', '20-day RV', '1×'), ('net', 'Leveraged net', '0'),
+                         ('pctile', 'Net percentile', '50th'), ('change', 'Weekly net change', '0')]:
+        tracker.append([name, show(f, '>'), show(f, '<='), cut])
+    return table(['Prior state', 'Rose', 'Fell', 'Flat'], tracker)
+
+
+def report_states(topic, title):
+    group = _RUN[topic]
+    if not group:
+        return
+    stem = 't' + topic
+    blocks = [f'# {topic} · {title}', '[Scan](../stands_out.md) · [Conventions and sources](README.md) · '
+              f'[Event ledger]({stem}_events.csv) · [All splits]({stem}_splits.csv) · '
+              f'[Nearest observations]({stem}_nearest.csv) · [Reference states]({stem}_targets.csv)',
+              'Cells give **median outcomes in the printed order (n)**. A shared n applies to every '
+              'horizon in that cell. Unavailable controls enter neither side. A/B means above / at or below '
+              'the 50- then 200-session mean. Net k is the named futures contract in thousands. '
+              'The 2y columns are bp. The RV ratio uses the preceding 252 daily estimates. '
+              'The reference is the last available setup for comparison. Each row below it is an earlier '
+              'event with complete outcomes, ranked using only the prior state.']
+    cols = ['Pre close', '5 / 21', 'MA', '2y 5 / 21', 'RV×', 'Net k', 'Rank %']
+    output = defaultdict(list)
+    for item in group:
+        s = item['label']
+        asset = item['asset']
+        target = item['target']
+        paths = item['ranking']
+        fields = item['outcomes']
+        order = ' / '.join(fields)
+        blocks.extend([f'## {s}', item['window'], f'**{order}**',
+                       _render_splits(item['summary'], fields)])
+        rows = [['Ref', *_state(target), '—', '—', '—']]
+        for i, (_, r) in enumerate(paths.iterrows(), 1):
+            event = _date(r.get('event', r.pre))
+            context = r.get('context', '')
+            if pd.notna(context) and str(context):
+                event += ' · ' + str(context)
+            rows.append([i, *_state(r), fmt(r.distance, 2, False), event,
+                         ' / '.join(fmt(r[h]) for h in fields)])
+        blocks.append(f'**Closest prior setups (n={len(paths)})**')
+        blocks.append(table(['#', *cols, 'Distance', 'Event', order], rows))
+        if len(paths) < 5:
+            blocks.append('Fewer than five eligible comparisons. See the ledger for all observations.')
+        for name, frame in [('events', item['rows']), ('splits', item['summary']),
+                            ('nearest', paths), ('targets', pd.DataFrame([target]))]:
+            frame = frame.copy()
+            frame['asset'] = asset
+            frame['sample'] = s
+            frame['window'] = item['window']
+            frame = frame[['sample', 'asset'] + [k for k in frame if k not in ('sample','asset')]]
+            output[name].append(frame)
+    for name, frames in output.items():
+        pd.concat(frames, ignore_index=True).to_csv(CODE / f'{stem}_{name}.csv', index=False,
+                                                   float_format='%.10g', date_format='%Y-%m-%d')
+    (CODE / f'{stem}_states.md').write_text('\n\n'.join(blocks) + '\n')
+
+
+def publish(topic, title, body, headline, n, caveat, assets, wanted=()):
+    topic = str(topic).zfill(2)
+    report_states(topic, title)
+    digest = dict(topic=title, headline=headline, n=int(n), caveat=caveat, assets=assets,
+                  as_of=str(END.date()))
+    payload = dict(digest=digest, body=body.strip(), wanted=list(wanted), states=bool(_RUN[topic]))
+    dest = WORK / 'run' / f't{topic}.json'
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    dest.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+    _RUN[topic].clear()

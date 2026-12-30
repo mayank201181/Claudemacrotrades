@@ -1,0 +1,167 @@
+[
+  {
+    "topic": "Year-end returns by 200-day trend",
+    "headline": "Below its 200-day mean, USDCNH fell 8/8 times from the last NY close before 22 Dec to the last on or before 30 Dec, 2011–25. Median −0.22%, median intraday high +0.16% from the same entry.",
+    "n": 8,
+    "caveat": "All 8 were below the 50-day mean and down over 21 sessions. Friday was above and up. DXY fell in 6/8 windows. Recheck on 21 Dec.",
+    "assets": [
+      "USDSGD",
+      "USDCAD",
+      "USDIDR",
+      "USDINR",
+      "USDTWD",
+      "USDCNH",
+      "AUDJPY",
+      "EURUSD",
+      "US10Y",
+      "US2Y",
+      "JP10Y",
+      "Brent",
+      "NIFTY",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Presidential threats, policy and FX reversals",
+    "headline": "16/33 currency moves from the last NY close before the post to D0+1 fully reversed by D0+10, including 9/14 losses. D0 is the next close.",
+    "n": 33,
+    "caveat": "25 first-close dates, selected posts and overlapping news. Five currencies share the Greenland shock. No Korea exit deadline in the 18 Dec feed.",
+    "assets": [
+      "EURUSD",
+      "GBPUSD",
+      "USDBRL",
+      "USDCAD",
+      "USDCNH",
+      "USDCOP",
+      "USDDKK",
+      "USDINR",
+      "USDJPY",
+      "USDKRW",
+      "USDMXN",
+      "USDNOK",
+      "USDRUB",
+      "USDSEK",
+      "USDUAH"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Korea · Export pace and foreign KOSPI selling",
+    "headline": "Korea 1–20 Dec at +72.3% y/y would match 1–10 Dec’s +83.4% per-workday growth. Calendar adjustment changed the direction in 37/119 months, Jan 2017–Nov 2026.",
+    "n": 119,
+    "caveat": "Revised totals. Only nine numerical report pairs. No ≥8-session foreign selling run coincided with USDKRW below its 200-day mean at the prior noon fix.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "US core PCE · Wednesday 23 Dec, 21:30 SGT",
+    "headline": "With >70% hike pricing and 2y up over five marks, the 2y moved +1.82 bp per core PCE surprise SD from last mark before to first after (n=15). At ≤25 bp priced the slope was −0.53 bp/SD (n=7).",
+    "n": 15,
+    "caveat": "Only one hot print in the seven. One date supplies 86% of the broader slope. Hike probabilities use futures proxies and surveys include retrospective quotes.",
+    "assets": [
+      "US2Y",
+      "US10Y",
+      "DXY",
+      "USDJPY",
+      "EURUSD",
+      "USDCAD",
+      "USDSGD"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Brent after weekend Red Sea and Gulf strikes",
+    "headline": "After Brent rose at least 6.19% in five sessions to Friday, 3/8 strike weekends ended higher Monday. 5/8 gaps faded on a +1…+5 close. Only 1/8 stayed reversed at +5.",
+    "n": 8,
+    "caveat": "6/8 in 2026. Keeping Friday through +5 in one month flips the Fri→Mon median from −1.06% to +1.02% (5). Older headlines lack clocks.",
+    "assets": [
+      "Brent"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "China LPR holds · 21 Dec",
+    "headline": "USDCNH fell from the prior NY close to D0 on 25/31 days when both LPRs held, Jan 2024–Nov 2026. The median was −0.09% both with and without ≥3 stronger fixes in the preceding five.",
+    "n": 31,
+    "caveat": "The groups split completely by date at Dec 2025. Only one of five fixes beat estimates on 14–18 Dec 2026.",
+    "assets": [
+      "USDCNH",
+      "CSI300"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Holiday FX ranges · Touch versus close",
+    "headline": "From 21 Dec 17:00 NY to 24 Dec 17:00 NY over three sessions, AUDUSD hit +1.2% in 2/5 years and USDCAD hit −1.2% in 1/5. All three finished inside. EURUSD, USDJPY and USDSGD had no hits.",
+    "n": 5,
+    "caveat": "Five calendar matches in 2005–25, including an early close in 2015. Broker quote highs and lows cannot establish executable barrier events.",
+    "assets": [
+      "EURUSD",
+      "USDJPY",
+      "AUDUSD",
+      "USDCAD",
+      "USDSGD"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Singapore core CPI and USDSGD",
+    "headline": "On Singapore core CPI misses versus mixed estimates, USDSGD rose 19/20 from just before 13:00 to 13:01 SGT but 9/20 from 13:01 to 13:15. It rose 11/20 from prior NY 17:00 to release-day NY 17:00.",
+    "n": 20,
+    "caveat": "Only one named survey in 46 comparisons. Headline CPI also missed in 16/18 overlapping cases. Spreads unknown.",
+    "assets": [
+      "USDSGD"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Mexico · Peso weakness alongside a stock rally",
+    "headline": "Only 25 Nov 2026 previously combined a verified USDMXN 52-week closing high, MEXBOL up ≥2% and MXN down ≥0.8%. From that close through +5 on 2 Dec, MXN gained 0.38% and MEXBOL gained 0.99%.",
+    "n": 1,
+    "caveat": "No +20 yet for the one high. Six prior divergences, two with single-print FX marks and one with an incomplete 52-week history.",
+    "assets": [
+      "USDMXN",
+      "MEXBOL"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "SPX squeezes and high-yield credit",
+    "headline": "SPX rose 16/22 times from a ≥5% three-session squeeze close to +10 sessions with ≥2 HY rating spreads wider. Friday credit is unconfirmed.",
+    "n": 22,
+    "caveat": "Rating breadth, overlapping dates and delayed credit marks. Only 37 of 73 prior squeezes have matched CDX. VIX on 18 Dec closed below all 73 prior signal closes.",
+    "assets": [
+      "SPX",
+      "VIX"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "India · inverted swaps and a cash deficit",
+    "headline": "The two runs of inverted Indian 1y/5y OIS and a deficit began on 23 Nov and 2 Dec 2026. Neither has 20 or 60 subsequent marks.",
+    "n": 0,
+    "caveat": "Only 67 paired dates. OIS stale by 8 days. The deficit-only history lacks a curve condition.",
+    "assets": [
+      "USDINR",
+      "IN10Y",
+      "NIFTY"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Japan · Megaquake advisories and large shocks",
+    "headline": "USDJPY fell in the first 60 minutes after 3/3 prior Japan notices but rose in 3/3 from the previous NY close to the last NY close within 168 hours.",
+    "n": 3,
+    "caveat": "From the minute before each notice to exactly +168 hours USDJPY rose in 2/3. Two notices overlap the high-intensity quake sample. Tail context only.",
+    "assets": [
+      "USDJPY",
+      "Nikkei",
+      "JP10Y"
+    ],
+    "as_of": "2026-12-18"
+  }
+]

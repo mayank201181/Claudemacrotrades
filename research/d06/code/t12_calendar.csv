@@ -1,0 +1,45 @@
+kind,name,intensity,trigger,anchor,included,evidence
+Quake,Tohoku,7,2011-03-11 14:46:18+09:00,2011-03-11 14:46:18+09:00,True,shiwaku_events.json 20110311144618
+Quake,Off Ibaraki,6+,2011-03-11 15:15:34+09:00,2011-03-11 14:46:18+09:00,False,shiwaku_events.json 20110311151534
+Quake,North Nagano,6+,2011-03-12 03:59:15+09:00,2011-03-11 14:46:18+09:00,False,shiwaku_events.json 20110312035915
+Quake,North Nagano,6−,2011-03-12 04:31:55+09:00,2011-03-11 14:46:18+09:00,False,shiwaku_events.json 20110312043155
+Quake,North Nagano,6−,2011-03-12 05:42:19+09:00,2011-03-11 14:46:18+09:00,False,shiwaku_events.json 20110312054219
+Quake,East Shizuoka,6+,2011-03-15 22:31:46+09:00,2011-03-11 14:46:18+09:00,False,shiwaku_events.json 20110315223146
+Quake,Off Miyagi,6+,2011-04-07 23:32:43+09:00,2011-04-07 23:32:43+09:00,True,shiwaku_events.json 20110407233243
+Quake,Coastal Fukushima,6−,2011-04-11 17:16:12+09:00,2011-04-07 23:32:43+09:00,False,shiwaku_events.json 20110411171612
+Quake,Central Fukushima,6−,2011-04-12 14:07:42+09:00,2011-04-07 23:32:43+09:00,False,shiwaku_events.json 20110412140742
+Quake,Awaji,6−,2013-04-13 05:33:17+09:00,2013-04-13 05:33:17+09:00,True,shiwaku_events.json 20130413053317
+Quake,North Nagano,6−,2014-11-22 22:08:17+09:00,2014-11-22 22:08:17+09:00,True,shiwaku_events.json 20141122220817
+Quake,Kumamoto,7,2016-04-14 21:26:34+09:00,2016-04-14 21:26:34+09:00,True,shiwaku_events.json 20160414212634
+Quake,Kumamoto,6−,2016-04-14 22:07:35+09:00,2016-04-14 21:26:34+09:00,False,shiwaku_events.json 20160414220735
+Quake,Kumamoto,6+,2016-04-15 00:03:46+09:00,2016-04-14 21:26:34+09:00,False,shiwaku_events.json 20160415000346
+Quake,Kumamoto,7,2016-04-16 01:25:05+09:00,2016-04-14 21:26:34+09:00,False,shiwaku_events.json 20160416012505
+Quake,Kumamoto,6−,2016-04-16 01:45:55+09:00,2016-04-14 21:26:34+09:00,False,shiwaku_events.json 20160416014555
+Quake,Aso,6+,2016-04-16 03:55:53+09:00,2016-04-14 21:26:34+09:00,False,shiwaku_events.json 20160416035553
+Quake,Kumamoto,6−,2016-04-16 09:48:32+09:00,2016-04-14 21:26:34+09:00,False,shiwaku_events.json 20160416094832
+Quake,Uchiura Bay,6−,2016-06-16 14:21:28+09:00,2016-06-16 14:21:28+09:00,True,shiwaku_events.json 20160616142128
+Quake,Central Tottori,6−,2016-10-21 14:07:22+09:00,2016-10-21 14:07:22+09:00,True,shiwaku_events.json 20161021140722
+Quake,North Ibaraki,6−,2016-12-28 21:38:49+09:00,2016-12-28 21:38:49+09:00,True,shiwaku_events.json 20161228213849
+Quake,North Osaka,6−,2018-06-18 07:58:34+09:00,2018-06-18 07:58:34+09:00,True,shiwaku_events.json 20180618075834
+Quake,Iburi,7,2018-09-06 03:07:59+09:00,2018-09-06 03:07:59+09:00,True,shiwaku_events.json 20180906030759
+Quake,Kumamoto,6−,2019-01-03 18:10:27+09:00,2019-01-03 18:10:27+09:00,True,shiwaku_events.json 20190103181027
+Quake,Iburi,6−,2019-02-21 21:22:40+09:00,2019-02-21 21:22:40+09:00,True,shiwaku_events.json 20190221212240
+Quake,Off Yamagata,6+,2019-06-18 22:22:19+09:00,2019-06-18 22:22:19+09:00,True,shiwaku_events.json 20190618222219
+Quake,Off Fukushima,6+,2021-02-13 23:07:50+09:00,2021-02-13 23:07:50+09:00,True,shiwaku_events.json 20210213230750
+Quake,Off Fukushima,6+,2022-03-16 23:36:32+09:00,2022-03-16 23:36:32+09:00,True,shiwaku_events.json 20220316233632
+Quake,Noto,6−,2022-06-19 15:08:07+09:00,2022-06-19 15:08:07+09:00,True,shiwaku_events.json 20220619150807
+Quake,Off Noto,6+,2023-05-05 14:42:04+09:00,2023-05-05 14:42:04+09:00,True,shiwaku_events.json 20230505144204
+Quake,Noto,7,2024-01-01 16:10:22+09:00,2024-01-01 16:10:22+09:00,True,shiwaku_events.json 20240101161022
+Quake,Off Noto,6−,2024-01-01 16:12:30+09:00,2024-01-01 16:10:22+09:00,False,shiwaku_events.json 20240101161230
+Quake,Off Noto,6−,2024-01-06 23:20:23+09:00,2024-01-01 16:10:22+09:00,False,shiwaku_events.json 20240106232023
+Quake,Bungo Channel,6−,2024-04-17 23:14:48+09:00,2024-04-17 23:14:48+09:00,True,shiwaku_events.json 20240417231448
+Quake,Hyuga-nada,6−,2024-08-08 16:42:55+09:00,2024-08-08 16:42:55+09:00,True,shiwaku_events.json 20240808164255
+Notice,Nankai,,2024-08-08 19:15:00+09:00,2024-08-08 19:15:00+09:00,True,nankai.html + nankai_thread.json + s27
+Quake,Tokara,6−,2025-07-03 16:13:00+09:00,2025-07-03 16:13:00+09:00,True,tokara.md + s32
+Quake,Aomori,6+,2025-12-08 23:15:00+09:00,2025-12-08 23:15:00+09:00,True,aomori.xml / news_20251209.md + s34
+Notice,Aomori,,2025-12-09 02:00:00+09:00,2025-12-09 02:00:00+09:00,True,aomori.xml + s42
+Notice,Sanriku,,2026-04-20 19:30:00+09:00,2026-04-20 19:30:00+09:00,True,nhk_20260420.md + s55
+Quake,Iwate,6+,2026-06-25 07:30:00+09:00,2026-06-25 07:30:00+09:00,True,iwate.md / nhk_20260626.md + s58
+Quake,Yamanashi,6−,2026-06-26 22:29:00+09:00,2026-06-25 07:30:00+09:00,False,nhk_20260703.md + s62
+Quake,Kumamoto,7,2026-07-28 16:27:00+09:00,2026-07-28 16:27:00+09:00,True,kumamoto.htm + s63
+Notice,Hokkaido,,2026-12-19 00:15:00+09:00,2026-12-19 00:15:00+09:00,False,nhk_20261219.md

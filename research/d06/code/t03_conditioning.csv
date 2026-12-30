@@ -1,0 +1,601 @@
+sample,clock,basis,pace,USDKRW_vs_200,prior_sells,D0_n,D0_median_pct,D0_up,D0_down,D5_n,D5_median_pct,D5_up,D5_down
+Paired reported growth,KOSPI Seoul,headline,slower,all,all,5,0.1564078334,3,2,5,-0.8150293796,2,3
+Paired reported growth,KOSPI Seoul,headline,slower,all,0,2,0.4824018769,1,1,2,-1.524582667,0,2
+Paired reported growth,KOSPI Seoul,headline,slower,all,1–4,2,0.2704954433,2,0,2,0.3105481,1,1
+Paired reported growth,KOSPI Seoul,headline,slower,all,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+Paired reported growth,KOSPI Seoul,headline,slower,all,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,slower,below,all,4,0.2704954433,3,1,4,0.7638874622,2,2
+Paired reported growth,KOSPI Seoul,headline,slower,below,0,1,1.646159179,1,0,1,-0.8150293796,0,1
+Paired reported growth,KOSPI Seoul,headline,slower,below,1–4,2,0.2704954433,2,0,2,0.3105481,1,1
+Paired reported growth,KOSPI Seoul,headline,slower,below,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+Paired reported growth,KOSPI Seoul,headline,slower,below,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,slower,above,all,1,-0.6813554256,0,1,1,-2.234135954,0,1
+Paired reported growth,KOSPI Seoul,headline,slower,above,0,1,-0.6813554256,0,1,1,-2.234135954,0,1
+Paired reported growth,KOSPI Seoul,headline,slower,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,slower,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,slower,above,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,all,all,4,0.9078433949,4,0,4,1.66381844,3,1
+Paired reported growth,KOSPI Seoul,headline,faster,all,0,1,0.8809820535,1,0,1,-0.9295768893,0,1
+Paired reported growth,KOSPI Seoul,headline,faster,all,1–4,3,0.9347047364,3,0,3,2.02861512,3,0
+Paired reported growth,KOSPI Seoul,headline,faster,all,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,all,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,below,all,2,2.087605784,2,0,2,3.674609402,1,1
+Paired reported growth,KOSPI Seoul,headline,faster,below,0,1,0.8809820535,1,0,1,-0.9295768893,0,1
+Paired reported growth,KOSPI Seoul,headline,faster,below,1–4,1,3.294229516,1,0,1,8.278795694,1,0
+Paired reported growth,KOSPI Seoul,headline,faster,below,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,below,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,above,all,2,0.8416680397,2,0,2,1.66381844,2,0
+Paired reported growth,KOSPI Seoul,headline,faster,above,0,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,above,1–4,2,0.8416680397,2,0,2,1.66381844,2,0
+Paired reported growth,KOSPI Seoul,headline,faster,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,headline,faster,above,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,slower,all,all,5,0.1564078334,3,2,5,1.29902176,3,2
+Paired reported growth,KOSPI Seoul,per workday,slower,all,0,1,-0.6813554256,0,1,1,-2.234135954,0,1
+Paired reported growth,KOSPI Seoul,per workday,slower,all,1–4,3,0.748631343,3,0,3,1.29902176,2,1
+Paired reported growth,KOSPI Seoul,per workday,slower,all,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+Paired reported growth,KOSPI Seoul,per workday,slower,all,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,slower,below,all,2,-1.579099223,1,1,2,2.745027721,1,1
+Paired reported growth,KOSPI Seoul,per workday,slower,below,0,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,slower,below,1–4,1,0.1564078334,1,0,1,-1.721708104,0,1
+Paired reported growth,KOSPI Seoul,per workday,slower,below,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+Paired reported growth,KOSPI Seoul,per workday,slower,below,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,slower,above,all,3,0.748631343,2,1,3,1.29902176,2,1
+Paired reported growth,KOSPI Seoul,per workday,slower,above,0,1,-0.6813554256,0,1,1,-2.234135954,0,1
+Paired reported growth,KOSPI Seoul,per workday,slower,above,1–4,2,0.8416680397,2,0,2,1.66381844,2,0
+Paired reported growth,KOSPI Seoul,per workday,slower,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,slower,above,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,all,all,4,1.263570616,4,0,4,0.7638874622,2,2
+Paired reported growth,KOSPI Seoul,per workday,faster,all,0,2,1.263570616,2,0,2,-0.8723031345,0,2
+Paired reported growth,KOSPI Seoul,per workday,faster,all,1–4,2,1.839406284,2,0,2,5.310799999,2,0
+Paired reported growth,KOSPI Seoul,per workday,faster,all,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,all,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,below,all,4,1.263570616,4,0,4,0.7638874622,2,2
+Paired reported growth,KOSPI Seoul,per workday,faster,below,0,2,1.263570616,2,0,2,-0.8723031345,0,2
+Paired reported growth,KOSPI Seoul,per workday,faster,below,1–4,2,1.839406284,2,0,2,5.310799999,2,0
+Paired reported growth,KOSPI Seoul,per workday,faster,below,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,below,8+,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,above,all,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,above,0,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,KOSPI Seoul,per workday,faster,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,all,all,5,-0.003051827663,2,3,5,-0.9483554464,1,4
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,all,0,2,-0.3768360232,1,1,2,-1.324603374,0,2
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,all,1–4,2,-0.141182121,0,2,2,0.4426287279,1,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,all,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,below,all,4,-0.141182121,1,3,4,-1.057084585,1,3
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,below,0,1,-0.9481472942,0,1,1,-2.031023725,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,below,1–4,2,-0.141182121,0,2,2,0.4426287279,1,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,below,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,above,all,1,0.1944752479,1,0,1,-0.6181830219,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,above,0,1,0.1944752479,1,0,1,-0.6181830219,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,slower,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,all,all,4,-0.2335395067,1,3,4,-0.390706778,2,2
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,all,0,1,-0.5985574335,0,1,1,-1.000466502,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,all,1–4,3,-0.04669975822,1,2,3,0.2190529456,2,1
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,all,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,below,all,2,-0.3226285959,0,2,2,0.1207982113,1,1
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,below,0,1,-0.5985574335,0,1,1,-1.000466502,0,1
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,below,1–4,1,-0.04669975822,0,1,1,1.242062924,1,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,below,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,above,all,2,0.01857311165,1,1,2,-0.4010972421,1,1
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,above,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,above,1–4,2,0.01857311165,1,1,2,-0.4010972421,1,1
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,headline,faster,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,all,all,5,0.05288995165,3,2,5,-0.6181830219,2,3
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,all,0,1,0.1944752479,1,0,1,-0.6181830219,0,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,all,1–4,3,-0.2793124144,1,2,3,0.2190529456,2,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,all,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,below,all,2,-0.1132112314,1,1,2,0.3338995896,1,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,below,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,below,1–4,1,-0.2793124144,0,1,1,1.833612902,1,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,below,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,above,all,3,0.1944752479,2,1,3,-0.6181830219,1,2
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,above,0,1,0.1944752479,1,0,1,-0.6181830219,0,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,above,1–4,2,0.01857311165,1,1,2,-0.4010972421,1,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,slower,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,all,all,4,-0.3226285959,0,4,4,-0.974410974,1,3
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,all,0,2,-0.7733523639,0,2,2,-1.515745113,0,2
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,all,1–4,2,-0.02487579294,0,2,2,0.1468537389,1,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,all,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,below,all,4,-0.3226285959,0,4,4,-0.974410974,1,3
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,below,0,2,-0.7733523639,0,2,2,-1.515745113,0,2
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,below,1–4,2,-0.02487579294,0,2,2,0.1468537389,1,1
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,below,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,above,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,above,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW H.10 noon NY,per workday,faster,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,all,all,2,-0.6492735672,0,2,2,-1.735697041,0,2
+Paired reported growth,USDKRW 17:00 NY,headline,slower,all,0,1,-0.9033441251,0,1,1,-1.909879262,0,1
+Paired reported growth,USDKRW 17:00 NY,headline,slower,all,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,all,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+Paired reported growth,USDKRW 17:00 NY,headline,slower,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,below,all,2,-0.6492735672,0,2,2,-1.735697041,0,2
+Paired reported growth,USDKRW 17:00 NY,headline,slower,below,0,1,-0.9033441251,0,1,1,-1.909879262,0,1
+Paired reported growth,USDKRW 17:00 NY,headline,slower,below,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,below,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+Paired reported growth,USDKRW 17:00 NY,headline,slower,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,above,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,above,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,unavailable,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,unavailable,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,unavailable,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,unavailable,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,slower,unavailable,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,all,all,2,-0.2647826723,1,1,2,-0.03915839222,1,1
+Paired reported growth,USDKRW 17:00 NY,headline,faster,all,0,1,-0.5710404517,0,1,1,-1.310666042,0,1
+Paired reported growth,USDKRW 17:00 NY,headline,faster,all,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,all,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,below,all,2,-0.2647826723,1,1,2,-0.03915839222,1,1
+Paired reported growth,USDKRW 17:00 NY,headline,faster,below,0,1,-0.5710404517,0,1,1,-1.310666042,0,1
+Paired reported growth,USDKRW 17:00 NY,headline,faster,below,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,below,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,above,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,above,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,unavailable,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,unavailable,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,unavailable,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,unavailable,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,headline,faster,unavailable,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,all,all,1,-0.3952030094,0,1,1,-1.561514821,0,1
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,all,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,all,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,all,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,below,all,1,-0.3952030094,0,1,1,-1.561514821,0,1
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,below,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,below,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,below,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,above,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,above,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,unavailable,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,unavailable,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,unavailable,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,unavailable,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,slower,unavailable,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,all,all,3,-0.5710404517,1,2,3,-1.310666042,1,2
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,all,0,2,-0.7371922884,0,2,2,-1.610272652,0,2
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,all,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,all,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,all,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,below,all,3,-0.5710404517,1,2,3,-1.310666042,1,2
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,below,0,2,-0.7371922884,0,2,2,-1.610272652,0,2
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,below,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,below,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,below,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,above,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,above,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,above,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,above,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,above,8+,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,unavailable,all,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,unavailable,0,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,unavailable,1–4,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,unavailable,5–7,0,,0,0,0,,0,0
+Paired reported growth,USDKRW 17:00 NY,per workday,faster,unavailable,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,all,all,27,-0.02132312243,13,14,27,-0.8150293796,11,16
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,all,0,13,-0.02132312243,6,7,13,-2.234135954,3,10
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,all,1–4,12,0.1788983443,7,5,12,0.2993306429,6,6
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,all,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,all,8+,1,-5.34367717,0,1,1,9.639561983,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,below,all,10,0.2465196131,6,4,10,-1.065582543,4,6
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,below,0,6,0.5080608547,4,2,6,-1.065582543,2,4
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,below,1–4,3,0.1564078334,2,1,3,-1.721708104,1,2
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,below,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,above,all,17,-0.192490865,7,10,17,-0.7034651768,7,10
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,above,0,7,-0.4117165683,2,5,7,-2.639718537,1,6
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,above,1–4,9,0.2013888552,5,4,9,0.7174746127,5,4
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,slower,above,8+,1,-5.34367717,0,1,1,9.639561983,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,all,all,20,0.3378097196,12,8,20,0.5460414564,10,10
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,all,0,10,-0.000843073213,5,5,10,-0.2295527204,4,6
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,all,1–4,8,0.7140597822,6,2,8,1.66381844,5,3
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,all,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,all,8+,2,3.531884603,1,1,2,8.630980852,1,1
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,below,all,9,0.6794882214,6,3,9,-0.407228524,3,6
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,below,0,6,-0.03850809392,3,3,6,-0.5908717412,2,4
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,below,1–4,3,1.48625002,3,0,3,-0.407228524,1,2
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,below,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,above,all,11,0.2398622169,6,5,11,1.955127561,7,4
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,above,0,4,0.1335980623,2,2,4,0.8740943565,2,2
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,above,1–4,5,0.2398622169,3,2,5,2.02861512,4,1
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,headline,faster,above,8+,2,3.531884603,1,1,2,8.630980852,1,1
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,all,all,29,0.1564078334,15,14,29,-0.2069388477,13,16
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,all,0,14,-0.1086316633,5,9,14,-0.83277036,4,10
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,all,1–4,13,0.2398622169,9,4,13,0.7174746127,7,6
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,all,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,all,8+,1,8.415095125,1,0,1,17.57814938,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,below,all,11,0.1564078334,6,5,11,-0.407228524,4,7
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,below,0,7,0.1668749513,4,3,7,-0.2521665931,3,4
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,below,1–4,3,0.1564078334,2,1,3,-1.721708104,0,3
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,below,5–7,1,-3.31460628,0,1,1,7.211763546,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,above,all,18,0.07634331317,9,9,18,0.2993306429,9,9
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,above,0,7,-0.6813554256,1,6,7,-2.234135954,1,6
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,above,1–4,10,0.3339012374,7,3,10,1.448029823,7,3
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,slower,above,8+,1,8.415095125,1,0,1,17.57814938,1,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,all,all,18,0.4101701378,10,8,18,-0.5656085298,8,10
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,all,0,9,0.4949086629,6,3,9,-0.9295768893,3,6
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,all,1–4,7,0.3845830531,4,3,7,1.882150909,4,3
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,all,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,all,8+,2,-3.347501544,0,2,2,4.661687152,1,1
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,below,all,8,0.8101720634,6,2,8,-0.8723031345,3,5
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,below,0,5,0.7393620734,3,2,5,-0.9295768893,1,4
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,below,1–4,3,1.48625002,3,0,3,2.342804304,2,1
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,below,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,above,all,10,-0.3178916101,4,6,10,0.7829816146,5,5
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,above,0,4,0.4653329427,3,1,4,-0.1638113466,2,2
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,above,1–4,4,-0.6119385073,1,3,4,-2.692041436,2,2
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",KOSPI Seoul,per workday,faster,above,8+,2,-3.347501544,0,2,2,4.661687152,1,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,all,all,27,0.09876142352,16,11,27,0.06424154822,15,12
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,all,0,13,0.09876142352,8,5,13,0.06424154822,7,6
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,all,1–4,12,0.09208712391,6,6,12,0.3561136277,8,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,all,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,all,8+,1,1.335412419,1,0,1,-2.114269721,0,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,below,all,10,0.024919062,5,5,10,-0.1764459759,5,5
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,below,0,6,-0.04737662969,3,3,6,-0.1764459759,3,3
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,below,1–4,3,-0.003051827663,1,2,3,1.155713911,2,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,below,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,above,all,17,0.1944752479,11,6,17,0.09281856891,10,7
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,above,0,7,0.1944752479,5,2,7,0.1090992126,4,3
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,above,1–4,9,0.1872260755,5,4,9,0.09281856891,6,3
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,slower,above,8+,1,1.335412419,1,0,1,-2.114269721,0,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,all,all,20,0.2104701088,12,8,20,0.2360488714,13,7
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,all,0,10,0.09431709759,6,4,10,-0.01518790869,5,5
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,all,1–4,8,0.19465769,4,4,8,0.5435621954,6,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,all,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,all,8+,2,0.5762059676,2,0,2,0.6659612618,2,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,below,all,9,-0.04669975822,4,5,9,0.2530447972,7,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,below,0,6,0.2261820135,4,2,6,0.1573243946,4,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,below,1–4,3,-0.3599464732,0,3,3,0.8900865589,3,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,below,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,above,all,11,0.4360151382,8,3,11,0.2190529456,6,5
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,above,0,4,-0.06526601247,2,2,4,-0.3287879803,1,3
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,above,1–4,5,0.4575254785,4,1,5,0.2190529456,3,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,headline,faster,above,8+,2,0.5762059676,2,0,2,0.6659612618,2,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,all,all,29,0.2737687629,20,9,29,0.1667346486,17,12
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,all,0,14,0.2341220054,10,4,14,-0.01386913054,7,7
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,all,1–4,13,0.3718984252,8,5,13,0.2190529456,9,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,all,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,all,8+,1,0.6471973685,1,0,1,0.3462839528,1,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,below,all,11,0.08434426818,7,4,11,0.1667346486,7,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,below,0,7,0.1471714547,5,2,7,0.06424154822,4,3
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,below,1–4,3,-0.2793124144,1,2,3,1.155713911,3,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,below,5–7,1,0.05288995165,1,0,1,-1.165813723,0,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,above,all,18,0.3669666584,13,5,18,0.1324069423,10,8
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,above,0,7,0.2737687629,5,2,7,-0.09197980931,3,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,above,1–4,10,0.4039567817,7,3,10,0.1324069423,6,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,slower,above,8+,1,0.6471973685,1,0,1,0.3462839528,1,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,all,all,18,-0.02487579294,8,10,18,0.1009588908,11,7
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,all,0,9,-0.1821718047,4,5,9,0.06160399194,5,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,all,1–4,7,-0.04669975822,2,5,7,0.6194086865,5,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,all,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,all,8+,2,0.9203134926,2,0,2,-0.5643155753,1,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,below,all,8,-0.1144357815,2,6,8,0.2405681583,5,3
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,below,0,5,-0.1821718047,2,3,5,0.06160399194,3,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,below,1–4,3,-0.04669975822,0,3,3,0.8900865589,2,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,below,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,above,all,10,0.07011208198,6,4,10,0.1009588908,6,4
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,above,0,4,-0.3568872223,2,2,4,-0.7927016468,2,2
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,above,1–4,4,0.2129287085,2,2,4,0.3561136277,3,1
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW H.10 noon NY,per workday,faster,above,8+,2,0.9203134926,2,0,2,-0.5643155753,1,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,all,all,4,-0.01765685317,2,2,4,-1.552037417,1,3
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,all,0,2,-0.2717274111,1,1,2,-1.726219637,0,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,all,1–4,1,0.6702836596,1,0,1,0.8483339992,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,all,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,all,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,below,all,2,-0.6492735672,0,2,2,-1.735697041,0,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,below,0,1,-0.9033441251,0,1,1,-1.909879262,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,below,1–4,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,below,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,above,all,2,0.5150864813,2,0,2,-0.3471130067,1,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,above,0,1,0.359889303,1,0,1,-1.542560013,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,above,1–4,1,0.6702836596,1,0,1,0.8483339992,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,above,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,all,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,0,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,1–4,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,all,all,7,-0.1602458514,3,4,6,-0.7271179903,2,4
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,all,0,3,-0.5710404517,0,3,3,-1.488129296,0,3
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,all,1–4,3,0.04147510706,2,1,2,0.7153106704,2,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,all,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,all,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,below,all,2,-0.2647826723,1,1,2,-0.03915839222,1,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,below,0,1,-0.5710404517,0,1,1,-1.310666042,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,below,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,below,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,above,all,3,0.4153762328,2,1,2,-1.7772938,0,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,above,0,1,-1.074428768,0,1,1,-3.411017662,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,above,1–4,1,0.7043350767,1,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,above,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,all,2,-0.3023707974,0,2,2,-0.6449286067,1,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,0,1,-0.1602458514,0,1,1,-1.488129296,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,1–4,1,-0.4444957435,0,1,1,0.1982720831,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,all,all,5,-0.1602458514,2,3,4,-0.8158496174,1,3
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,all,0,1,-0.1602458514,0,1,1,-1.488129296,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,all,1–4,2,0.1299196666,1,1,1,0.1982720831,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,all,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,all,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,below,all,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,below,0,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,below,1–4,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,below,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,above,all,2,0.5598556547,2,0,1,-0.1435699384,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,above,0,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,above,1–4,1,0.7043350767,1,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,above,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,all,2,-0.3023707974,0,2,2,-0.6449286067,1,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,0,1,-0.1602458514,0,1,1,-1.488129296,0,1
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,1–4,1,-0.4444957435,0,1,1,0.1982720831,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,all,all,6,-0.2647826723,3,3,6,-1.426613027,2,4
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,all,0,4,-0.7371922884,1,3,4,-1.726219637,0,4
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,all,1–4,2,0.3558793833,2,0,2,1.040341628,2,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,all,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,all,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,below,all,3,-0.5710404517,1,2,3,-1.310666042,1,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,below,0,2,-0.7371922884,0,2,2,-1.610272652,0,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,below,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,below,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,below,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,above,all,3,0.359889303,2,1,3,-1.542560013,1,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,above,0,2,-0.3572697327,1,1,2,-2.476788837,0,2
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,above,1–4,1,0.6702836596,1,0,1,0.8483339992,1,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,above,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,above,8+,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,all,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,0,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,1–4,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,5–7,0,,0,0,0,,0,0
+"Matched D20 dates, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,all,all,67,0.1716909563,40,27,67,0.3111263234,36,31
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,all,0,28,0.2131975363,17,11,28,-0.6741634217,13,15
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,all,1–4,32,0.1640493949,19,13,32,0.1523527462,17,15
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,all,5–7,4,0.008012960821,2,2,4,3.72541743,4,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,all,8+,3,0.2694932651,2,1,3,2.734184825,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,below,all,26,0.2832737857,17,9,26,0.5063324873,16,10
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,below,0,14,0.6405583685,11,3,14,0.5063324873,9,5
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,below,1–4,10,0.1781775009,6,4,10,0.144107491,5,5
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,below,5–7,2,-1.749957807,0,2,2,4.024092684,2,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,above,all,41,0.01839650273,23,18,41,-0.118813327,20,21
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,above,0,14,-0.1940009765,6,8,14,-2.088953841,4,10
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,above,1–4,22,0.09712630299,13,9,22,0.3650545683,12,10
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,above,5–7,2,1.162462656,2,0,2,3.72541743,2,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,slower,above,8+,3,0.2694932651,2,1,3,2.734184825,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,all,all,52,-0.001267771104,26,26,52,-0.2841771365,23,29
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,all,0,23,0.02048571222,12,11,23,-0.5575790469,8,15
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,all,1–4,25,0.01959262413,13,12,25,-0.03143636014,12,13
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,all,5–7,1,-0.2895446994,0,1,1,1.231165189,1,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,all,8+,3,-0.06687373353,1,2,3,0.9015868412,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,below,all,22,-0.0008212270598,11,11,22,-0.3296975586,10,12
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,below,0,11,-0.2438911392,5,6,11,-0.2521665931,5,6
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,below,1–4,11,0.3721937708,6,5,11,-0.407228524,5,6
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,below,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,above,all,30,-0.003320735724,15,15,30,-0.2615632638,13,17
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,above,0,12,0.2265607182,7,5,12,-1.258302727,3,9
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,above,1–4,14,-0.003320735724,7,7,14,0.04862432001,7,7
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,above,5–7,1,-0.2895446994,0,1,1,1.231165189,1,0
+"Scheduled windows, revised growth",KOSPI Seoul,headline,faster,above,8+,3,-0.06687373353,1,2,3,0.9015868412,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,all,all,62,0.1381405382,36,26,62,0.3294749537,34,28
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,all,0,30,-0.00635847064,15,15,30,-0.3007858037,13,17
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,all,1–4,26,0.2173895917,17,9,26,0.7750622689,16,10
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,all,5–7,3,-0.1853093338,1,2,3,2.635075823,3,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,all,8+,3,0.9704264975,3,0,3,2.734184825,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,below,all,26,0.1381405382,15,11,26,0.5017700811,16,10
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,below,0,14,0.1433740971,9,5,14,0.5017700811,9,5
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,below,1–4,10,0.1781775009,6,4,10,0.0886252926,5,5
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,below,5–7,2,-1.749957807,0,2,2,4.024092684,2,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,above,all,36,0.1119484526,21,15,36,-0.05308940158,18,18
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,above,0,16,-0.253930411,6,10,16,-1.682278294,4,12
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,above,1–4,16,0.3229348209,11,5,16,1.065835843,11,5
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,above,5–7,1,0.2013352554,1,0,1,2.635075823,1,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,slower,above,8+,3,0.9704264975,3,0,3,2.734184825,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,all,all,57,0.01959262413,30,27,57,-0.31618768,25,32
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,all,0,21,0.527898033,14,7,21,-0.9295768893,8,13
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,all,1–4,31,-0.02212816634,15,16,31,-0.2861309144,13,18
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,all,5–7,2,0.9170226784,1,1,2,3.023462114,2,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,all,8+,3,-1.351325918,0,3,3,0.9015868412,2,1
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,below,all,22,0.4562405431,13,9,22,-0.2807175168,10,12
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,below,0,11,0.6016264202,7,4,11,-0.5575790469,5,6
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,below,1–4,11,0.3331572433,6,5,11,-0.003855986612,5,6
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,below,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,above,all,35,-0.02623409558,17,18,35,-0.31618768,15,20
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,above,0,10,0.4653329427,7,3,10,-1.746654861,3,7
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,above,1–4,20,-0.1251503738,9,11,20,-0.678397746,8,12
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,above,5–7,2,0.9170226784,1,1,2,3.023462114,2,0
+"Scheduled windows, revised growth",KOSPI Seoul,per workday,faster,above,8+,3,-1.351325918,0,3,3,0.9015868412,2,1
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,all,all,66,0.04738633165,36,30,66,-0.1649072449,30,36
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,all,0,27,0.03375726836,14,13,27,-0.1153741743,13,14
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,all,1–4,32,0.1231328248,18,14,32,-0.01218232885,16,16
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,all,5–7,4,-0.02454195378,2,2,4,-1.170808328,1,3
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,all,8+,3,0.04188271165,2,1,3,-1.191968824,0,3
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,below,all,26,-0.05251284344,12,14,26,-0.1324916243,11,15
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,below,0,14,-0.2075488164,5,9,14,-0.1324916243,6,8
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,below,1–4,10,0.1227992975,6,4,10,0.0426494996,5,5
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,below,5–7,2,-0.02454195378,1,1,2,-1.170808328,0,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,above,all,40,0.1231328248,24,16,40,-0.2841119513,19,21
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,above,0,13,0.1944752479,9,4,13,0.1090992126,7,6
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,above,1–4,22,0.1231328248,12,10,22,-0.1480476159,11,11
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,above,5–7,2,-0.007181771615,1,1,2,-0.8304477725,1,1
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,slower,above,8+,3,0.04188271165,2,1,3,-1.191968824,0,3
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,all,all,51,0.1002973099,30,21,51,0.009781777438,26,25
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,all,0,23,0.04146274044,12,11,23,-0.09197980931,11,12
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,all,1–4,24,0.261661409,15,9,24,0.1534205784,13,11
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,all,5–7,1,-0.1089913427,0,1,1,-0.7638255075,0,1
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,all,8+,3,0.5052145666,3,0,3,0.3462839528,2,1
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,below,all,22,0.04736608496,11,11,22,-0.4117405403,10,12
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,below,0,11,0.1471714547,7,4,11,-0.394025146,5,6
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,below,1–4,11,-0.009340469452,4,7,11,-0.5085630568,5,6
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,below,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,above,all,29,0.1064658345,19,10,29,0.09742670854,16,13
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,above,0,12,-0.1050574036,5,7,12,-0.04109901594,6,6
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,above,1–4,13,0.4360151382,11,2,13,0.2190529456,8,5
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,above,5–7,1,-0.1089913427,0,1,1,-0.7638255075,0,1
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,headline,faster,above,8+,3,0.5052145666,3,0,3,0.3462839528,2,1
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,all,all,61,0.1872260755,37,24,61,-0.07012559674,30,31
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,all,0,29,0.1471714547,17,12,29,-0.1433935488,13,16
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,all,1–4,26,0.3112208632,17,9,26,0.1610796223,15,11
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,all,5–7,3,-0.1019738592,1,2,3,-1.165813723,1,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,all,8+,3,0.04188271165,2,1,3,-0.5989227767,1,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,below,all,26,0.06861710992,14,12,26,-0.1098673356,12,14
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,below,0,14,-0.0002798200271,7,7,14,-0.2833712872,6,8
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,below,1–4,10,0.2550848956,6,4,10,0.1610796223,6,4
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,below,5–7,2,-0.02454195378,1,1,2,-1.170808328,0,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,above,all,35,0.2307169225,23,12,35,0.04576093904,18,17
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,above,0,15,0.2307169225,10,5,15,-0.09197980931,7,8
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,above,1–4,16,0.3476387028,11,5,16,0.1324069423,9,7
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,above,5–7,1,-0.2086421401,0,1,1,0.9006034465,1,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,slower,above,8+,3,0.04188271165,2,1,3,-0.5989227767,1,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,all,all,56,0.02352609707,29,27,56,-0.2123195114,26,30
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,all,0,21,-0.1821718047,9,12,21,0.009781777438,11,10
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,all,1–4,30,0.02389323767,16,14,30,-0.4045986002,14,16
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,all,5–7,2,0.04264362707,1,1,2,-1.662662249,0,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,all,8+,3,0.5052145666,3,0,3,-0.1800630221,1,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,below,all,22,-0.007452804708,9,13,22,-0.3193005734,9,13
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,below,0,11,-0.1821718047,5,6,11,-0.1153741743,5,6
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,below,1–4,11,-0.005565139963,4,7,11,-0.7080075845,4,7
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,below,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,above,all,34,0.06474936869,20,14,34,-0.08514062231,17,17
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,above,0,10,-0.2972565534,4,6,10,0.05944049503,6,4
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,above,1–4,19,0.1387992538,12,7,19,0.09281856891,10,9
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,above,5–7,2,0.04264362707,1,1,2,-1.662662249,0,2
+"Scheduled windows, revised growth",USDKRW H.10 noon NY,per workday,faster,above,8+,3,0.5052145666,3,0,3,-0.1800630221,1,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,all,all,9,-0.1411910415,3,6,9,-0.0503363716,4,5
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,all,0,3,-0.5917485916,1,2,3,-1.542560013,0,3
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,all,1–4,3,-0.04564614923,1,2,3,0.6055720617,3,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,all,5–7,3,-0.1411910415,1,2,3,-1.561514821,1,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,all,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,below,all,2,-0.6492735672,0,2,2,-1.735697041,0,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,below,0,1,-0.9033441251,0,1,1,-1.909879262,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,below,1–4,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,below,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,above,all,4,0.3209187982,3,1,4,-0.4981080219,2,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,above,0,1,0.359889303,1,0,1,-1.542560013,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,above,1–4,2,0.3123187552,1,1,2,0.697338984,2,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,above,5–7,1,0.2819482934,1,0,1,-2.517852285,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,above,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,all,3,-0.3487286173,0,3,3,0.6055720617,2,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,0,1,-0.5917485916,0,1,1,-0.0503363716,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,1–4,1,-0.3487286173,0,1,1,0.6055720617,1,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,5–7,1,-0.1411910415,0,1,1,0.8569814323,1,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,slower,unavailable,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,all,all,12,-0.192652719,5,7,9,-0.4680457836,3,6
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,all,0,5,-0.3167723927,0,5,4,-1.399397669,0,4
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,all,1–4,6,0.1452395543,4,2,4,0.1252940844,3,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,all,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,all,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,below,all,2,-0.2647826723,1,1,2,-0.03915839222,1,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,below,0,1,-0.5710404517,0,1,1,-1.310666042,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,below,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,below,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,above,all,5,0.4153762328,3,2,4,-0.305807861,1,3
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,above,0,2,-0.6956005806,0,2,2,-1.939531723,0,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,above,1–4,2,0.7418095837,2,0,1,0.0523160857,1,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,above,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,above,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,all,5,-0.2250595866,1,4,3,-0.8801087833,1,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,0,2,-0.192652719,0,2,1,-1.488129296,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,1–4,3,-0.4444957435,1,2,2,-0.3409183501,1,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,headline,faster,unavailable,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,all,all,10,-0.192652719,3,7,8,-0.09695315501,3,5
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,all,0,3,-0.2250595866,0,3,2,-0.769232834,0,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,all,1–4,4,-0.04986230792,2,2,3,0.1982720831,2,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,all,5–7,2,-0.2681970254,0,2,2,-0.3522666942,1,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,all,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,below,all,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,below,0,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,below,1–4,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,below,5–7,1,-0.3952030094,0,1,1,-1.561514821,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,above,all,2,0.5598556547,2,0,1,-0.1435699384,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,above,0,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,above,1–4,1,0.7043350767,1,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,above,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,above,8+,1,0.4153762328,1,0,1,-0.1435699384,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,all,7,-0.2250595866,1,6,6,0.07396785574,3,3
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,0,3,-0.2250595866,0,3,2,-0.769232834,0,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,1–4,3,-0.3487286173,1,2,3,0.1982720831,2,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,5–7,1,-0.1411910415,0,1,1,0.8569814323,1,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,slower,unavailable,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,all,all,11,-0.04564614923,5,6,10,-0.8893559129,4,6
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,all,0,5,-0.5710404517,1,4,5,-1.542560013,0,5
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,all,1–4,5,0.04147510706,3,2,4,0.697338984,4,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,all,5–7,1,0.2819482934,1,0,1,-2.517852285,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,all,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,below,all,3,-0.5710404517,1,2,3,-1.310666042,1,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,below,0,2,-0.7371922884,0,2,2,-1.610272652,0,2
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,below,1–4,1,0.04147510706,1,0,1,1.232349258,1,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,below,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,below,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,above,all,7,0.2819482934,4,3,7,-0.4680457836,3,4
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,above,0,3,-0.3167723927,1,2,3,-1.542560013,0,3
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,above,1–4,3,0.6702836596,2,1,3,0.5463439688,3,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,above,5–7,1,0.2819482934,1,0,1,-2.517852285,0,1
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,above,8+,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,all,1,-1.396711381,0,1,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,0,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,1–4,1,-1.396711381,0,1,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,5–7,0,,0,0,0,,0,0
+"Scheduled windows, revised growth",USDKRW 17:00 NY,per workday,faster,unavailable,8+,0,,0,0,0,,0,0
