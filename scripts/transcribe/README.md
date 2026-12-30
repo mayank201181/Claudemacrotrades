@@ -46,7 +46,9 @@ first and send only what they lack to Podwise, which stays as the backup.
   first, then clips under three minutes, then what is over 110 minutes: a three-hour stream broke Gemini's run on 30 Dec); the Gemini
   app works through it and writes one text file (`##### VIDEO <id>`, then `SPEECH`, `NO SPEECH` or `NOT AVAILABLE`, the text, `##### END <id>`).
   `transcribe.py take <file>` keeps it in `listened/`; the next run puts its texts in the day's files, and their header says
-  that Gemini listened. A block without its END line is not used. Both folders exist only beside the running copy, never in the repo.
+  that Gemini listened. A block without its END line is not used. Daily: two tasks in the Gemini app at 17:00 and 20:00 SGT, which read
+  `listen_rules.txt` in the Drive folder `youtube_listen`; at 23:43 SGT the Haiku feeder thread downloads the day's `listened_YYYYMMDD_N` as
+  plain text and runs `take` on each. Details, limits and undo: `docs/status/156.md`. Both folders exist only beside the running copy, never in the repo.
 - **Open search (29 Dec 2026):** videos of channels nobody follows. The 49 searches of `youtube_searches.tsv` (the YouTube
   digest's own), up to 8 more that a small model writes from the day's headlines (each by views and by relevance, last 24
   hours, three credits a search), and the newest uploads of the 113 busy or mixed channels in `youtube_watch.tsv` give
