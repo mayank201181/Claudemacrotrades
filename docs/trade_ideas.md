@@ -1,6 +1,6 @@
 # Trades tab (trade ideas)
 
-The tab is called **Trades** (owner, 30 Dec 2026, 16:40 SGT); its id stays `tradeideas`. The frozen old books are **Old trades** under Analytics, id `trades`, links unchanged.
+The tab is called **Trades** (owner, 30 Dec 2026, 16:40 SGT); its id stays `tradeideas`. The frozen old books are **Old trades** under Sources, Analytics, id `trades`, links unchanged.
 
 Owner's ask, 30 Dec 2026 (15:21, 15:22 and 15:25 SGT). Fourth tab of the dashboard, live from 31 Dec 2026. Two models, Fable 5.2 (max)
 and Neon, may put on any idea in any asset class. The old trade books stay frozen and are not connected to it.
