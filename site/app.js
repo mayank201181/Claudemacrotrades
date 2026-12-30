@@ -945,6 +945,9 @@
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.6', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', antigravity_neon: 'Antigravity Neon', antigravity: 'Antigravity', grok: 'Grok', codex: 'Codex',
     antigravity_neon_writer: 'Antigravity + Neon', antigravity_opus_writer: 'Antigravity + Opus', grok_writer: 'Grok', codex_writer: 'Codex', neon_writer: 'Neon', antigravity_writer: 'Antigravity', opus_writer: 'Opus 5.6', fable_writer: 'Fable 5.2 max', carbon_writer: 'Carbon, same notes as the others', gemini_opus_writer: 'Gemini + Opus' };
+  // Podcast and YouTube: the mails signed "[Gemini]" are written by Neon (he looked it up in the scheduled task, 31 Dec 2026). The stored
+  // source stays 'gemini'; Neon's own reading lists (source 'neon') are not shown on these two tabs, so one name means one page.
+  const nameOn = (family, src) => (DIGESTS.includes(family) && src === 'gemini' ? 'Neon' : SOURCE_NAME[src] || src);
   const feedState = {};
 
   // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
@@ -1029,7 +1032,7 @@
     const timing = usual == null ? 'usual time and delay unknown'
       : `usual ${field === 'parsed' ? 'parse' : 'send'} ${clockOf(usual)} · ${delta == null ? 'delay unknown'
         : (received ? '' : 'now ') + (delta > 0 ? '+' : '') + delta + ' min'} · median n=${n} (${prior.at(-1).d} to ${prior[0].d})`;
-    return `<span class="edition" data-edition="${src}"><b class="${/delayed|unreadable/.test(status) ? 'ti-lag' : ''}">${esc(SOURCE_NAME[src])} · ${status}</b>
+    return `<span class="edition" data-edition="${src}"><b class="${/delayed|unreadable/.test(status) ? 'ti-lag' : ''}">${esc(nameOn(family, src))} · ${status}</b>
       <br>${over ? 'No further run planned' : `Expected ${due} · ${clock}`}${gap}
       <br>Last accepted (parse) ${last?.parsed ? sgtTime(last.parsed) : 'unknown'}${last?.sent ? ' · sent ' + sgtTime(last.sent) : ''}
       ${latest ? ' · edition ' + latest + (missing && !received ? ' unreadable' : '') : ' · no verified edition'}
@@ -1044,7 +1047,7 @@
   function digestWarning(family, late) {
     const fs = feedState[family] || {}, el = $('#feedWarn');
     const said = [...late.filter(([src]) => src === 'opus' || src === fs.shown).map(([src, text]) =>
-      /unreadable/.test(text) ? `${SOURCE_NAME[src]}'s digest could not be read.` : `Today's digest by ${SOURCE_NAME[src]} is late.`), ...(fs.warn || [])];
+      /unreadable/.test(text) ? `${nameOn(family, src)}'s digest could not be read.` : `Today's digest by ${nameOn(family, src)} is late.`), ...(fs.warn || [])];
     el.textContent = said.length ? '⚠ ' + said.join(' ') : '';
     el.hidden = !said.length;
   }
@@ -1118,7 +1121,7 @@
   }
 
   // What each reader wrote about the shows (his ask, 28 Dec 2026): on Podcast and YouTube the buttons are Opus 5.6, Codex, Grok
-  // and Gemini's own digest (his words, 31 Dec 2026: "please keep the Gemini tab there"; no model name, a scheduled Gemini run does not say which it had); Substack keeps Grok, Codex and Neon.
+  // and Gemini's own digest under the name of its model, Neon (his words, 31 Dec 2026: "put neon there in the tabs"); Substack keeps Grok, Codex and Neon.
   // Hidden pages stay stored. Not on a link with one tab. A failed read leaves the tab as it was, with its digests.
   const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['grok', 'codex', 'neon'];
   const readersOf = (family) => (DIGESTS.includes(family) ? ['codex', 'grok'] : READERS);
@@ -1207,7 +1210,7 @@
     // A reader's list opens only when it is pressed; the tab itself opens on a digest.
     const src = pref.find((s) => s && sources.includes(s) && (s === fs.source || !lists.some((x) => x.reader === s))) || sources.find((s) => !lists.some((x) => x.reader === s && x.list.d !== key)) || sources[0];
     // Only a click pins a source. An automatic choice should advance when a preferred edition arrives.
-    $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
+    $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(nameOn(family, s))}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
     document.querySelectorAll('#sourceSeg button').forEach((b) => (b.onclick = () => { fs.source = b.dataset.src; renderFeed(family); }));
     let parts = rows.filter((r) => r.source === src);
@@ -1222,13 +1225,13 @@
     }
     const list = lists.find((x) => x.reader === src)?.list;
     const listed = list ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
-    fs.title = `Viewing ${SOURCE_NAME[src] || src} · ${list?.d || key}${listed}`;
+    fs.title = `Viewing ${nameOn(family, src)} · ${list?.d || key}${listed}`;
     const intros = DIGESTS.includes(family) && !list ? parts.map((r) => digestIntro(r.intro)) : null;
     fs.shown = src; fs.warn = [...new Set(intros?.flatMap((x) => x.warn) || [])];
     delivery(family, fs.index, key, rows, active, fs.title);
     // Podcast and YouTube: whose words these are, of which day, and since when they stand here.
     const on = list?.d || key, up = list ? list.built_at : parts[0]?.sent_at, past = on < sgtToday();
-    const day = DIGESTS.includes(family) ? `<p data-day class="page-day${past ? ' past' : ''}"><b>${esc(SOURCE_NAME[src] || src)}, ${past ? '' : 'today, '}${esc(dayLabel(on))}</b>${
+    const day = DIGESTS.includes(family) ? `<p data-day class="page-day${past ? ' past' : ''}"><b>${esc(nameOn(family, src))}, ${past ? '' : 'today, '}${esc(dayLabel(on))}</b>${
       past ? key === ds[0] ? " · today's notes are not up yet" : on < key ? ` · none for ${esc(dayLabel(key))}` : ' · an earlier day' : up ? ` · up since ${sgtTime(up).slice(11)}` : ''}</p>` : '';
     if (list) {
       try {
@@ -3210,7 +3213,7 @@
   window.MacroDeskLinks?.start({ goTab, tab: () => state.tab, store, redraw: () => render() });
   window.MacroDeskSearch?.start({
     share: ONE, oneTab: ONE, rpc, esc, dayLabel, sgtTime, today: sgtToday, goTab,
-    tab: () => state.tab, sourceName: (s) => SOURCE_NAME[s] || s,
+    tab: () => state.tab, sourceName: (s, family) => nameOn(family, s),
     tabs: () => [...document.querySelectorAll(TAB_BUTTONS)].filter((b) => b.dataset.tab && !b.hidden).map((b) => ({ id: b.dataset.tab, name: buttonName(b) })),
     tabName: (id) => { const b = tabButton(id); return b ? buttonName(b) : 'This page'; },
     // The daily pages and the old ones of Opus alone: each day once, as its button opens it.

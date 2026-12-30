@@ -80,12 +80,12 @@
     const all = async (list, one) => (await Promise.all(list.map(one))).flat();
     const list = async (fn, args) => { const x = await d.rpc(fn, args); if (!Array.isArray(x)) throw new Error('no list'); return x; };
     const feedHtml = (r) => `${r.intro || ''}${(r.sections || []).map((s) => `<h4>${d.esc(s.title || '')}</h4>${s.html || ''}`).join('')}`;
-    // Podcast and YouTube show Opus 5.6, Codex, Grok and Gemini only (his words, 31 Dec 2026); a hidden page gives no hits.
+    // Podcast and YouTube show Opus 5.6, Codex, Grok and Neon (source 'gemini') only (his words, 31 Dec 2026); a hidden page gives no hits.
     const shows = (family) => ['youtube', 'podcast'].includes(family);
     const feed = (family, name, more) => ({ tab: family, name, says: `the last ${DAYS} editions of ${name}`, load: async () => {
       const days = recent((await list('dash_feed_index', { p_family: family })).filter((x) => !shows(family) || !Array.isArray(x.sources) || x.sources.some((s) => ['opus', 'gemini'].includes(s))).map((x) => x.d));
       const got = await all(days, async (day) => (await list('dash_feed', { p_family: family, p_d: day })).filter((r) => !shows(family) || ['opus', 'gemini'].includes(r.source)).flatMap((r) =>
-        fromHtml(feedHtml(r), { d: day, at: r.sent_at, from: d.sourceName(r.source), go: () => d.goFeed(family, day, r.source) })));
+        fromHtml(feedHtml(r), { d: day, at: r.sent_at, from: d.sourceName(r.source, family), go: () => d.goFeed(family, day, r.source) })));
       return more ? [...got, ...await more()] : got;
     } });
     // The readers' lists on YouTube, Podcast and Substack (owner only).

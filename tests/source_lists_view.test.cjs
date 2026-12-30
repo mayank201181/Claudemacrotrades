@@ -1,4 +1,4 @@
-// The readers' buttons on YouTube and Podcast: Opus 5.6, Codex, Grok, Gemini (owner's asks, 25, 28 and 31 Dec 2026). Made-up rows only.
+// The readers' buttons on YouTube and Podcast: Opus 5.6, Codex, Grok, Neon (owner's asks, 25, 28 and 31 Dec 2026). Made-up rows only.
 // Run: cd tests && npm ci && node source_lists_view.test.cjs
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -36,7 +36,7 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube_codex', built_
 (async () => {
   const o = load('https://desk.test/'), { $, d } = o;
   await until(() => /digest of 2026-12-25/.test(o.body()), 'the tab as before');
-  assert.deepEqual(o.names(), ['Opus 5.6', 'Codex', 'Gemini']);
+  assert.deepEqual(o.names(), ['Opus 5.6', 'Codex', 'Neon']);
   assert.notEqual($('#sourceSeg .active').textContent, 'Codex', 'the tab still opens on a digest');
   assert.equal(o.calls.includes('dash_source_list'), false, 'the list is read only when it is asked for');
   $('#sourceSeg [data-src="codex"]').click();
@@ -50,17 +50,17 @@ function load(url, { lists = [{ d: '2026-12-25', family: 'youtube_codex', built_
   for (const b of d.querySelectorAll('#feedBody [data-gt-jump]')) assert.ok(d.getElementById(b.dataset.gtJump));
   // A day without a list has the digest alone, and going back finds the list again.
   $('#feedDate').value = '2026-12-24'; $('#feedDate').dispatchEvent(new o.w.Event('change'));
-  await until(() => /digest of 2026-12-24/.test(o.body()), 'the day before'); assert.deepEqual(o.names(), ['Opus 5.6', 'Gemini']);
+  await until(() => /digest of 2026-12-24/.test(o.body()), 'the day before'); assert.deepEqual(o.names(), ['Opus 5.6', 'Neon']);
   // Grok's and Codex's lists have a button each, with what they noted under every show; a podcast list stays off YouTube.
   const g = load('https://desk.test/', { lists: ['youtube', 'youtube_grok', 'youtube_codex', 'youtube_neon', 'youtube_carbon', 'podcast_grok', 'youtube_other'].map((family) => ({ d: '2026-12-25', family, built_at: LIST.built_at })) });
   await until(() => /digest of 2026-12-25/.test(g.body()), 'with three lists');
-  assert.deepEqual(g.names(), ['Opus 5.6', 'Codex', 'Grok', 'Gemini'], 'the other models are hidden');
+  assert.deepEqual(g.names(), ['Opus 5.6', 'Codex', 'Grok', 'Neon'], 'the other models are hidden');
   g.$('#sourceSeg [data-src="grok"]').click();
   await until(() => /Grok line/.test(g.body()), "Grok's list");
   assert.match(g.body(), /2 noted[\s\S]*Fact <i>one<\/i>[\s\S]*View two/); assert.match(g.$('#feedMeta').textContent, /Viewing Grok · 2026-12-25 · on the dashboard since/);
   // The lists cannot be read: the tab works as before.
   const f = load('https://desk.test/', { fail: 'dash_source_lists' });
-  await until(() => /digest of 2026-12-25/.test(f.body()), 'without lists'); assert.deepEqual(f.names(), ['Opus 5.6', 'Gemini']);
+  await until(() => /digest of 2026-12-25/.test(f.body()), 'without lists'); assert.deepEqual(f.names(), ['Opus 5.6', 'Neon']);
   // A link with one tab never asks for them.
   const s = load('https://desk.test/?view=grok&k=abc', { session: null });
   await new Promise((r) => setTimeout(r, 300));
