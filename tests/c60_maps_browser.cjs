@@ -1,8 +1,8 @@
-// Offline desk checks. Optional arguments: directory containing replay maps.json + vol.json, PNG directory.
+// Offline desk checks. Optional arguments: directory containing replay maps5.json or maps.json + vol.json, PNG directory.
 // Screenshots are taken only from the supplied replay. Synthetic rows never enter a preview.
 'use strict';
 const assert = require('node:assert/strict');
-const {readFileSync,mkdirSync} = require('node:fs');
+const {existsSync,readFileSync,mkdirSync} = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
 const [source,out] = process.argv.slice(2);
@@ -12,7 +12,7 @@ const terms = {gamma:['1W','2W','1M','2M','3M'],vega:['6M','1Y','2Y'],fva:['1M1M
   correlation:['3M','6M','1Y'],spread:['3M','6M','1Y']};
 const fixtureIndex={build_id:'b'.repeat(20),as_of:'2026-12-28'};
 const rank=(value,p)=>({value,p,n:34,first:'2026-02-01'});
-function fixture() {
+function fixture(fiveDay) {
   const doc={v:1,...fixtureIndex,preview:false,maps:{}};
   for (const [key,list] of Object.entries(terms)) {
     const maps=doc.maps[key]={};
@@ -27,7 +27,8 @@ function fixture() {
             high_out:'2027-01-12',low_out:'2027-01-10',flat:rank(.51,20)}:key==='spread'?{rv:7}:corr?{realised:.25}:{};
           return {pair,score:100-a-b,watch:i<2?'Buy watch':i<5?'Sell watch':'Mixed',x:rank(corr ? .3 : 8,a),y:rank(corr ? .05 : .5,b),
             date:'2026-12-28',age:0,basis:'mixed',flags:i?[]:['Under 5 prints'],carry:pair.includes('JPY'),
-            inputs:[{symbol:pair,tenor:t.slice(0,2),iv:8,n:i?10:3,forward:i?8:2,pool:1}],extra};
+            inputs:[{symbol:pair,tenor:t.slice(0,2),iv:8,n:i?10:3,forward:i?8:2,pool:1,
+              ...(fiveDay?{days:4,first:'2026-12-22',last:'2026-12-28',last_iv:9+i,prints:30}:{})}],extra};
         });
         looks[look]={rows:t==='2Y'?[]:rows,missing};
       }
@@ -38,11 +39,11 @@ function fixture() {
 
 async function checkLayout(page,width) {
   const bounds=await page.evaluate(()=>{
-    const boxes=[...document.querySelectorAll('.mp-label text')].map(n=>n.getBoundingClientRect());
+    const boxes=[...document.querySelectorAll('.mp-chart svg text')].map(n=>n.getBoundingClientRect());
     return {
       overflow:document.documentElement.scrollWidth>innerWidth,
       overlaps:boxes.some((b,i)=>boxes.slice(i+1).some(a=>a.x<b.right && b.x<a.right && a.y<b.bottom && b.y<a.bottom)),
-      n:boxes.length,
+      n:document.querySelectorAll('.mp-label text').length,
       dots:document.querySelectorAll('.mp-dot').length,
       rows:document.querySelectorAll('.mp tbody tr').length
     };
@@ -54,7 +55,7 @@ async function checkLayout(page,width) {
   else assert(bounds.n>=Math.min(bounds.dots,3) && bounds.n<=4);
 }
 
-async function run(browser,width,dark,replay=false,full=true) {
+async function run(browser,width,dark,fiveDay,replay=false,full=true) {
   const page=await browser.newPage({viewport:{width,height:width>640?1100:1430},hasTouch:width===390,
     isMobile:width===390,colorScheme:dark?'dark':'light',timezoneId:'Asia/Singapore'});
   page.setDefaultTimeout(5000);
@@ -65,7 +66,9 @@ async function run(browser,width,dark,replay=false,full=true) {
     .replace(/<link[^>]*>/g,'').replace('</head>','<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="maps.css">'+
       '<script src="lag.js"></script><script src="maps.js"></script><script src="app.js"></script></head>');
   const index=replay?read('vol.json'):fixtureIndex;
-  const doc=replay?read('maps.json'):fixture();
+  const mapFile=fiveDay?'maps5.json':'maps.json';
+  const doc=replay?read(mapFile):fixture(fiveDay);
+  const script=readFileSync(path.join(site,'maps.js'),'utf8');
   const useTheme=dark?'dark':'light';
   await page.addInitScript(([theme,asOf])=>{
     Date.now=()=>Date.parse(asOf+'T23:59:00Z');
@@ -82,23 +85,29 @@ async function run(browser,width,dark,replay=false,full=true) {
     const req=route.request(),url=new URL(req.url()),file=url.pathname;
     if (url.origin==='https://desk.invalid') {
       if (file==='/') return route.fulfill({contentType:'text/html',body:html});
-      if (['/style.css','/maps.css','/app.js','/maps.js','/lag.js'].includes(file)) return route.fulfill({path:path.join(site,file)});
+      if (file==='/maps.js') return route.fulfill({contentType:'text/javascript',
+        body:script.replace(/const edition = '[15]-day'/, "const edition = '"+(fiveDay?5:1)+"-day'")});
+      if (['/style.css','/maps.css','/app.js','/lag.js'].includes(file)) return route.fulfill({path:path.join(site,file)});
     }
     if (url.origin==='https://raw.githubusercontent.com' && file.includes('/vol-data/')) {
       const headers=req.headers();
       if (headers.authorization || headers.cookie || headers.referer) errors.push('private request');
       if (file.endsWith('/vol.json')) return route.fulfill({json:index});
-      if (file.endsWith('/maps.json')) {
+      if (file.endsWith('/'+mapFile)) {
+        if (url.searchParams.get('v')!==index.build_id) errors.push('wrong edition');
         if (mode==='missing') return route.fulfill({status:404});
         if (mode==='broken') return route.fulfill({body:'{"incomplete":'});
         if (mode==='mismatch') return route.fulfill({json:{...doc,build_id:'c'.repeat(20)}});
-        if (mode==='damaged') {
+        if (mode==='damaged' || mode==='badWindow') {
           const damaged=structuredClone(doc);
-          damaged.maps.gamma['1M']['1Y'].rows[0].x.p=101;
+          const row=damaged.maps.gamma['1M']['1Y'].rows[0];
+          if (mode==='badWindow') row.inputs[0].days=2;
+          else row.x.p=101;
           return route.fulfill({json:damaged});
         }
         return route.fulfill({json:doc});
       }
+      errors.push('unexpected Vol request '+file);
     }
     return route.fulfill({status:404});
   });
@@ -116,15 +125,30 @@ async function run(browser,width,dark,replay=false,full=true) {
       await open();
       await page.locator('.mp-output').waitFor();
       assert.equal(await page.locator('[data-key=map],[data-key=term]').count(),0);
+      const title=await page.locator('.mp-head h1').innerText();
+      assert.match(title,/Gamma 1M/);
+      assert.equal(title.includes('5-day median vol'),fiveDay);
+      const note=await page.locator('.mp-note').innerText();
+      assert.match(note,fiveDay?/5-session median.*about two days behind the market/:/one day’s median.*dots jump/);
+      if (!replay && fiveDay) {
+        for (const selector of ['.mp-inputs','.mp tr[aria-current=true]']) {
+          const description=await page.locator(selector).innerText();
+          assert.match(description,/median of 4 days, 22 to 28 Dec/);
+          assert.match(description,/Latest 1-day IV 9.00%/);
+        }
+        assert.match(await page.locator('.mp-inputs').innerText(),/30 prints[\s\S]*3 prints · 2 forward/);
+        await tap(page.locator('.mp tr[data-id=AUDCAD]'));
+        assert.match(await page.locator('.mp-inputs').innerText(),/Latest 1-day IV 13.00%/);
+      }
       const all=doc.maps.gamma['1M']['1Y'].rows, now=all.filter(r=>r.age<=7 && r.x.n>=20);
       assert.equal(await page.locator('.mp-dot').count(),now.length);
       await checkLayout(page,width);
-      if (out) await page.screenshot({path:path.join(out,'live-'+width+'.png')});
+      if (replay && out) await page.screenshot({path:path.join(out,'live-'+width+'.png')});
       await select('show','all');
       assert.equal(await page.locator('.mp-dot').count(),all.length);
       await checkLayout(page,width);
       assert.deepEqual(errors,[]);
-      console.log(width,useTheme,'live page passed');
+      console.log(width,useTheme,mapFile,'Gamma 1M passed');
       return;
     }
     await page.addInitScript(t=>addEventListener('DOMContentLoaded',()=>Object.assign(window.MacroDeskMaps.shown,t)),terms);
@@ -186,9 +210,10 @@ async function run(browser,width,dark,replay=false,full=true) {
       }
     }
     if (!replay) {
-      for (mode of ['missing','broken','mismatch','damaged']) {
+      for (mode of ['missing','broken','mismatch','damaged',...(fiveDay?['badWindow']:[])]) {
         await open();
         await page.locator('.mp [role=alert]').waitFor();
+        if (fiveDay) assert.match(await page.locator('.mp [role=alert]').innerText(),/maps5\.json is missing/);
         assert.equal(await page.locator('.mp-dot').count(),0);
       }
       mode='ok';
@@ -196,7 +221,7 @@ async function run(browser,width,dark,replay=false,full=true) {
       await page.locator('.mp-output').waitFor();
     }
     assert.deepEqual(errors,[]);
-    console.log(width,useTheme,replay?'public replay':'fixtures','passed');
+    console.log(width,useTheme,mapFile,replay?'local files':'fixtures','passed');
   } catch (e) {
     console.error(errors,(await page.locator('body').innerText()).slice(0,650));
     throw e;
@@ -208,13 +233,19 @@ async function run(browser,width,dark,replay=false,full=true) {
 (async()=>{
   const browser=await chromium.launch();
   try {
-    for (const dark of [false,true]) await Promise.all([390,1280].map(width=>run(browser,width,dark)));
+    for (const fiveDay of [true,false]) for (const dark of [false,true]) {
+      await Promise.all([390,1280].map(async width=>{
+        await run(browser,width,dark,fiveDay,false,false);
+        await run(browser,width,dark,fiveDay);
+      }));
+    }
     if (source) {
       if (out) mkdirSync(out,{recursive:true});
-      await run(browser,1280,false,true,false);
-      await run(browser,390,true,true,false);
-      await run(browser,1280,false,true);
-      await run(browser,390,true,true);
+      const fiveDay=existsSync(path.join(source,'maps5.json'));
+      await run(browser,1280,false,fiveDay,true,false);
+      await run(browser,390,true,fiveDay,true,false);
+      await run(browser,1280,false,fiveDay,true);
+      await run(browser,390,true,fiveDay,true);
     }
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
