@@ -26,7 +26,7 @@
     if (!groups.length && !other.length && !none.length) return '<div class="card empty">This list is empty.</div>';
     const card = (g, i) => `<section class="card tt-group" id="${esc(uid)}-${i}"><h3>${esc(g.t)} <span class="muted small">${count(g.items)}</span></h3><div class="tt-text">${
       g.items.slice(0, TOP).map(line).join('')}${g.items.length > TOP ? `<details class="sl-more"><summary>${g.items.length - TOP} more</summary>${g.items.slice(TOP).map(line).join('')}</details>` : ''}</div></section>`;
-    return `<div class="sl"><p class="muted small">${esc(p.note || '')}</p>
+    return `<div class="sl"><p class="muted small" data-about>${esc(p.note || '')}</p>
       ${groups.length > 1 ? `<nav class="tt-jump" aria-label="Jump to a theme">${groups.map((g, i) => `<button type="button" class="pill" data-gt-jump="${esc(uid)}-${i}">${esc(short(g.t))} <b>${count(g.items)}</b></button>`).join('')}</nav>` : ''}
       ${groups.map(card).join('')}
       ${other.length ? fold('Not about markets', count(other), other.map(line).join('')) : ''}

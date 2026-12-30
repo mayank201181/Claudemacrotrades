@@ -66,7 +66,8 @@ button.icon { padding: 4px 8px; }
 .tt-about[aria-expanded="true"]::after { content: ' ▴'; }
 .toolbar:has(.ti-lag) .tt-about { color: var(--warn); }
 .toolbar:has(.ti-lag) .tt-about::before { content: '⚠ '; }
-.note.rest-note { font-size: 13px; margin: 0 0 10px; }
+.note:is(.rest-note, .feed-warn) { font-size: 13px; margin: 0 0 10px; }
+.note.feed-warn { color: var(--warn); }
 main { max-width: 1240px; margin: 0 auto; padding: 16px; }
 .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 #sourceSeg { flex-wrap: wrap; max-width: 100%; }
@@ -1259,10 +1260,10 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 .ti .ti-side-neutral, .ti .ti-side-mixed { color:var(--muted); }
 .ti .ti-compare + .ti-more, .ti [data-block="sorted"] > .ti-note { font-size:.82rem; color:var(--muted); }
 
-/* Sources sub-tab row (19 Dec 2026): YouTube, Podcast, Grok, Substack, Voices and Review sit under one Sources tab. */
+/* Sources sub-tab row (19 Dec 2026). Since 30 Dec 2026 Analytics and Research stand in it, each with a row of its own. */
 .subtabs { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; border-top: 1px solid var(--line); }
 .subtabs[hidden] { display: none; }
-#mainTabs button[data-group]::after { content: ' ▾'; font-size: 10px; }
+:is(#mainTabs, .subtabs) button[data-group]::after { content: ' ▾'; font-size: 10px; }
 /* Full card under a trade (trade-desk.js, 19 Dec 2026). */
 .cardextra { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line, #e5e7eb); }
 .cardextra h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
@@ -1305,11 +1306,14 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 /* The sub-tab row scrolls inside the page on a phone instead of widening it. */
 #tradeList > .toolbar { flex-wrap: wrap; }
 #tradeSeg { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-#mainTabs button[data-group].warn { color: var(--warn); }
+:is(#mainTabs, .subtabs) button[data-group].warn { color: var(--warn); }
 /* Phone: tighter tab rows so the top bar takes about a third of the screen and the frozen trade list gets the rest (21 Dec 2026). */
 @media (max-width: 640px) {
   #mainTabs button, .subtabs button, .bar-tool { padding: 5px; font-size: 14px; }
   #mainTabs button { padding: 5px 4px; font-size: 13.5px; }
+  /* With Analytics or Research open under it, the Sources row is one line that slides sideways, so the page keeps its room. */
+  #sourceTabs:has(~ .subtabs:not([hidden])) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #sourceTabs:has(~ .subtabs:not([hidden])) button { flex: none; }
   /* The tabs, light/dark and Sign out flow on from the name, so none of them takes a row of its own. */
   #mainTabs { display: contents; }
   /* On a phone the name gives its place to the tabs, so Sign out stays in Health's row. */

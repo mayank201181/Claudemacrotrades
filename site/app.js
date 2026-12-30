@@ -98,16 +98,21 @@
   // Top-level tab buttons plus the sub-tab rows; every tab keeps its own data-tab and share link. Search stands among them
   // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
-  // Groups (owner's asks 19 and 21 Dec 2026): each group button on the top row opens its own sub-tab row and reopens
-  // the tab used last in it. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
+  // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
+  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and Analytics and Research stand
+  // inside Sources (`in`): their buttons are in its row, and Sources reopens the tab used last in any of the three. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
-    analytics: { row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
-    research: { row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
+    analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
+    research: { in: 'sources', row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
+    sources: { row: 'sourceTabs', tabs: ['substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
-  const SOURCE_TABS = GROUPS.sources.tabs;
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
+  // The groups open for a tab: its own and the one that one stands in.
+  const groupsOf = (tab) => { const g = groupOf(tab); return g ? [g, GROUPS[g].in].filter(Boolean) : []; };
+  const inGroup = (g) => [g, ...Object.keys(GROUPS).filter((x) => GROUPS[x].in === g)].flatMap((x) => GROUPS[x].tabs);
+  // The digests he reads after News: what stands before their first words waits behind "Notes & data" (his ask, 30 Dec 2026).
+  const DIGESTS = ['podcast', 'youtube'], onDigest = () => !ONE && DIGESTS.includes(state.tab);
 
   document.addEventListener('keydown', event => {
     const el = event.target;
@@ -723,17 +728,20 @@
     });
     if (dayPages.model !== state.model) dayPages = { model: state.model, shown: '' };
     // What is not a theme waits behind one button (his ask, 25 Dec 2026, 17:45). It carries ⚠ when a page is late.
-    const notes = own && state.tab !== 'comparison';
+    const notes = (own && state.tab !== 'comparison') || onDigest();
     $('#app').classList.toggle('notes-shut', notes && !notesOpen);
-    document.querySelectorAll('.tt-about').forEach((b) => { b.hidden = !notes; b.setAttribute('aria-expanded', String(notesOpen)); });
+    document.querySelectorAll('.tt-about').forEach((b) => {
+      b.hidden = !notes; b.setAttribute('aria-expanded', String(notesOpen));
+      b.title = onDigest() ? 'When each digest came, what it covered, how to read it' : 'Next 48 hours, key data, the closes this page rests on, what was read';
+    });
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
-    const grp = groupOf(state.tab);
-    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || ONE; }
+    const grps = groupsOf(state.tab);
+    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = !grps.includes(g) || ONE; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (['history', 'admin'].includes(b.dataset.tab)) b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       if (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab)) b.hidden = ONE;
-      b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
+      b.classList.toggle('active', b.dataset.group ? grps.includes(b.dataset.group) : b.dataset.tab === state.tab);
     });
     groupWarnings();
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
@@ -759,14 +767,16 @@
       $('#freshness').textContent = '';
     }
   }
-  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves).
+  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves). Sources speaks for the
+  // rows inside it too. Written only when it changes: the buttons of Analytics and Research stand in a row that is watched.
   function groupWarnings() {
-    for (const [g, x] of Object.entries(GROUPS)) {
-      const gb = document.querySelector(`#mainTabs [data-group="${g}"]`);
+    for (const g of Object.keys(GROUPS)) {
+      const gb = document.querySelector(`#mainTabs [data-group="${g}"], .subtabs [data-group="${g}"]`);
       if (!gb) continue;
       if (gb.dataset.label == null) gb.dataset.label = gb.textContent;
-      const warn = [...document.querySelectorAll(`#${x.row} button`)].filter((c) => !c.hidden && /⚠/.test(c.textContent));
-      gb.textContent = gb.dataset.label + (warn.length ? ' ⚠' : '');
+      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => inGroup(g).includes(c.dataset.tab) && !c.hidden && /⚠/.test(c.textContent));
+      const text = gb.dataset.label + (warn.length ? ' ⚠' : '');
+      if (gb.textContent !== text) gb.textContent = text;
       gb.classList?.toggle('warn', warn.length > 0);
       gb.title = warn.length ? 'Behind: ' + warn.map((c) => c.textContent.replace(/\s*⚠/, '')).join(', ') : '';
     }
@@ -779,15 +789,15 @@
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
     if ((['history', 'admin'].includes(b.dataset.tab) && SHARE) || (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab) && ONE)) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
-    const g = b.dataset.group;
+    const g = b.dataset.group, from = state.tab;
     if (g) {
-      if (groupOf(state.tab) === g) return;
+      if (groupsOf(state.tab).includes(g)) return;
       const last = store(g === 'sources' ? 'sourceTab' : g + 'Tab');
-      const open = (t) => { const x = document.querySelector(`#${GROUPS[g].row} [data-tab="${t}"]`); return x && !x.hidden; };
-      state.tab = GROUPS[g].tabs.includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
+      const open = (t) => { const x = tabButton(t); return x && !x.hidden; };
+      state.tab = inGroup(g).includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
     } else { state.tab = b.dataset.tab; if (state.tab === 'grok') grokView = 'live'; }
-    const ng = groupOf(state.tab);
-    if (ng) store(ng === 'sources' ? 'sourceTab' : ng + 'Tab', state.tab);
+    for (const x of groupsOf(state.tab)) store(x === 'sources' ? 'sourceTab' : x + 'Tab', state.tab);
+    if (state.tab !== from) notesOpen = false;
     if (!['history', 'admin'].includes(state.tab)) store('tab', state.tab);
     syncChrome(); render();
   }));
@@ -1026,6 +1036,33 @@
   // Show today's delivery even when browsing an archive. Limit comparisons to the selected
   // family/model, on its existing gated RPC, after the selected edition is on screen.
   const receiptCache = new WeakMap();
+  // Podcast and YouTube: the one line that stays in sight while the notes are closed. It says that today's Opus digest, or
+  // the one on screen, is late or unreadable, and what that digest itself says is out of date or missing.
+  function digestWarning(family, late) {
+    const fs = feedState[family] || {}, el = $('#feedWarn');
+    const said = [...late.filter(([src]) => src === 'opus' || src === fs.shown).map(([src, text]) =>
+      /unreadable/.test(text) ? `${SOURCE_NAME[src]}'s digest could not be read.` : `Today's digest by ${SOURCE_NAME[src]} is late.`), ...(fs.warn || [])];
+    el.textContent = said.length ? '⚠ ' + said.join(' ') : '';
+    el.hidden = !said.length;
+  }
+  // What a digest prints before its first section: run counts, the reading key and flags go behind "Notes & data"; a summary
+  // of the day (Gemini's "Desk Synthesis") stays in sight. `warn`: its own words, one sentence each, on what is out of date
+  // since the recordings or was not covered.
+  function digestIntro(html) {
+    const box = new DOMParser().parseFromString(html || '', 'text/html').body;
+    const words = (x) => x.textContent.replace(/\s+/g, ' ').trim();
+    const nodes = [...box.childNodes], at = nodes.findIndex((x) => /^(desk synthesis|top line|bottom line|the take)\b/i.test(words(x)));
+    const out = (list) => { const d = document.createElement('div'); d.append(...list); return words(d) ? d.innerHTML : ''; };
+    const warn = [];
+    for (const x of box.querySelectorAll('p, li')) {
+      const parts = words(x).split(/(?<=[.!?])\s+(?=\S)|\s+·\s+/);
+      if (/^🔴/.test(parts[0])) warn.push(parts[0].replace(/^🔴\s*/, ''));
+      else for (const t of parts) if (/\bnot covered\b|\bno (?:digest )?hand-off exists\b|\bappears? to have failed\b|\bcould not be read\b/i.test(t)
+        || (/\bstale\b/i.test(t) && !/not stale|stale since|omitted|excluded/i.test(t))) warn.push(t);
+    }
+    const line = (t) => { t = t.charAt(0).toUpperCase() + t.slice(1); return /[.!?]$/.test(t) ? t : t + '.'; };
+    return { notes: out(at < 0 ? nodes : nodes.slice(0, at)), lead: out(at < 0 ? [] : nodes.slice(at)), warn: [...new Set(warn.map(line))].slice(0, 2) };
+  }
   function delivery(family, index, date, rows, active, title = '') {
     const digest = family === 'digest', model = state.model, at = Date.now(), today = sgtToday();
     if (digest && indexFailed) index = null;
@@ -1053,8 +1090,9 @@
     for (const src of sources) for (const d of days[src]?.slice(0, 6) || []) if (d >= shiftDay(today, -14)) wanted.add(d);
     const paint = () => {
       const records = new Map([...wanted].filter(d => history.has(entry(d))).map(d => [d, history.get(entry(d))]));
-      box.innerHTML = esc(title) + `<span class="deliveries">${sources.map(src =>
-        editionStatus(family, src, days[src], records, at)).join('')}</span>SGT · checked ${sgtTime(checked)} · last parse may include replays.`;
+      const told = sources.map((src) => [src, editionStatus(family, src, days[src], records, at)]);
+      box.innerHTML = esc(title) + `<span class="deliveries">${told.map((x) => x[1]).join('')}</span>SGT · checked ${sgtTime(checked)} · last parse may include replays.`;
+      if (DIGESTS.includes(family)) digestWarning(family, told.flatMap(([src, html]) => { const m = /<b class="ti-lag">([^<]*)/.exec(html); return m ? [[src, m[1]]] : []; }));
     };
     paint();
     if (digest && ONE) return; // stripped digest RPC omits both clocks
@@ -1098,6 +1136,7 @@
     const view = feedView(family), mine = inView(family);
     const fs = (feedState[view] ||= { index: null, date: null, source: null, rows: {} });
     const active = () => my === seq && feedTab() === family && feedView(family) === view;
+    fs.warn = []; fs.shown = ''; $('#feedWarn').hidden = true;
     if (family !== 'deepdive') $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = false;
     if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
       $('#feedMeta').textContent = '';
@@ -1154,7 +1193,8 @@
       return;
     }
     const sources = [...new Set(rows.map((r) => r.source))];
-    const pref = [fs.source, state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
+    // Podcast and YouTube open on the Opus digest, the one he likes (30 Dec 2026), whatever book is picked elsewhere.
+    const pref = [fs.source, DIGESTS.includes(family) ? 'opus' : state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     // A reader's list opens only when it is pressed; the tab itself opens on a digest.
     const src = pref.find((s) => s && sources.includes(s) && (s === fs.source || !lists.some((x) => x.reader === s))) || sources[0];
     // Only a click pins a source. An automatic choice should advance when a preferred edition arrives.
@@ -1174,6 +1214,8 @@
     const list = lists.find((x) => x.reader === src)?.list;
     const listed = list ? ` · on the dashboard since ${sgtTime(list.built_at)}` : Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
     fs.title = `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`;
+    const intros = DIGESTS.includes(family) && !list ? parts.map((r) => digestIntro(r.intro)) : null;
+    fs.shown = src; fs.warn = [...new Set(intros?.flatMap((x) => x.warn) || [])];
     delivery(family, fs.index, key, rows, active, fs.title);
     if (list) {
       try {
@@ -1201,9 +1243,10 @@
       document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
     }
-    $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
+    $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r, k) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
-      ${r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
+      ${intros ? (intros[k].notes ? `<div class="card rich small" data-about>${intros[k].notes}</div>` : '') + (intros[k].lead ? `<div class="card rich small" style="margin-bottom:12px">${intros[k].lead}</div>` : '')
+        : r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
       ${(r.sections || []).filter(included).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
         <summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
     `).join('') || '<div class="card empty">Nothing for this date.</div>';

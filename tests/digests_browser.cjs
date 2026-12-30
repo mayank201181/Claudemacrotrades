@@ -1,0 +1,102 @@
+// Podcast and YouTube as main tabs (his ask, 30 Dec 2026): the Opus digest opens first, what stands before its first words is
+// closed behind "Notes & data", one line of warning stays in sight. Made-up rows, no network.
+// node tests/digests_browser.cjs [SCREENSHOT_DIR]
+'use strict';
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs'), path = require('node:path');
+const site = path.join(__dirname, '..', 'site'), shots = process.argv[2];
+const DAYS = ['2026-12-30', '2026-12-29', '2026-12-28', '2026-12-27', '2026-12-26'], D = DAYS[0], NOW = Date.parse(`${D}T14:00:00Z`);
+const sec = (title, n = 3) => ({ title, html: `<p>${`Made-up words under ${title}. `.repeat(12 * n)}</p>` });
+const INTRO = {
+  youtube: { opus: '<p style="color:#1a1a1a">\r\n<p>[Opus] Window 1 to 2 · 400 channels · <b>58 items digested</b>, all from transcripts. No hand-off exists for 28 December, so Sunday\'s videos are not covered here.</p><p>Reading key: <span>yellow</span> = skim layer · 🔴 = stale since recording.</p><p>🔴 <b>Most of these tapes were made before the auction, which went badly.</b> It cleared at <b>4.985%</b>.</p>',
+    gemini: '<p>\r\n<p>Wednesday · 51 episodes</p><p><b>ADMIN FLAGS</b><ul><li>closes_latest: 22.8h old, NOT stale; PAIR MISMATCH/STALE omitted</li></ul></p><p><b>Desk Synthesis:</b> The made-up story of the day.</p>' },
+  podcast: { opus: '<p><b>Bold text is the skim layer</b>.</p><p>Run stats: 6 episodes, all digested · 0 still processing · nothing outstanding.</p>',
+    gemini: '<p>Podcast Digest · 5 episodes · <span>closes_latest stale (&gt;20h)</span></p>' },
+};
+const row = (family, source, d) => ({ family, source, d, gmail_id: `${family}-${source}-${d}`, subject: 'Made-up digest', sent_at: `${d}T00:10:00Z`, parsed_at: `${d}T00:15:00Z`,
+  intro: INTRO[family][source], sections: source === 'opus' ? [sec('The take'), sec('Stance shifts vs ledger'), sec('1. A show'), sec('2. Another show')] : [sec('Market Snapshot'), sec('Part 1')] });
+const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rates', items: [['A made-up takeaway.', [['A show', 'A title', D, '']]]] }], other: [], none: [] };
+
+(async () => {
+  const browser = await chromium.launch();
+  await Promise.all([run(390), run(1280), late()]);
+  await browser.close();
+  console.log('digests: Opus first, notes closed, warnings in sight OK');
+
+  async function open(width, store = {}, days = DAYS) {
+    const answer = (fn, a) => {
+      const x = { dash_index: { digests: [], book: {} }, dash_theme_pages: [], dash_trades: { trades: [], tested: [], book: {} },
+        dash_feed_index: INTRO[a?.p_family] ? DAYS.map((d) => ({ d, sources: days.includes(d) ? ['gemini', 'opus'] : ['gemini'] })) : [],
+        dash_feed: INTRO[a?.p_family] ? ['gemini', ...(days.includes(a.p_d) ? ['opus'] : [])].map((s) => row(a.p_family, s, a.p_d)) : [],
+        dash_source_lists: [{ family: 'youtube_grok', d: D, built_at: `${D}T01:00:00Z` }], dash_source_list: LIST }[fn];
+      return x === undefined ? { error: { message: 'none' } } : { data: x };
+    };
+    const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, hasTouch: width < 600 });
+    await ctx.exposeFunction('answer', answer);
+    const page = await ctx.newPage(), errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.route('**/*', (r) => {
+      const u = new URL(r.request().url());
+      if (u.hostname !== 'desk.invalid') return u.pathname.includes('supabase') ? r.fulfill({ contentType: 'text/javascript', body: `window.supabase = { createClient: () => ({ auth: { getSession: async () => ({ data: { session: { user: { email: 'x' } } } }), onAuthStateChange() {} }, rpc: (f, a) => window.answer(f, a) }) };` }) : r.abort();
+      const f = path.join(site, u.pathname === '/' ? 'index.html' : u.pathname);
+      return fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort();
+    });
+    await page.addInitScript(({ s, now }) => { for (const k in s) localStorage.setItem(k, s[k]); const at = performance.now(); Date.now = () => now + performance.now() - at; }, { s: store, now: NOW });
+    await page.goto('https://desk.invalid/');
+    await page.waitForSelector('#app:not([hidden])');
+    return { page, errors, ctx };
+  }
+  function text(page, sel) { return page.evaluate((s) => document.querySelector(s)?.innerText || '', sel); }
+  async function fits(page, what) { assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what}: no sideways scroll`); }
+  async function shot(page, name) { if (shots) await page.screenshot({ path: path.join(shots, name + '.png') }); }
+
+  async function run(width) {
+    // The book picked elsewhere is Gemini's; these tabs open on Opus all the same.
+    const { page, errors, ctx } = await open(width, { model: 'gemini' });
+    await page.click('#mainTabs [data-tab="podcast"]');
+    await page.waitForSelector('#feedBody >> text=Made-up words under The take');
+    assert.equal(await text(page, '#sourceSeg .active'), 'Opus 5.6');
+    assert.doesNotMatch(await text(page, '#view-feed'), /Run stats|skim layer|last parse/);
+    assert.equal(await page.isVisible('#feedWarn'), false, 'nothing to warn of');
+    await fits(page, 'Podcast'); await shot(page, `podcast-${width}`);
+
+    await page.click('#mainTabs [data-tab="youtube"]');
+    await page.waitForSelector('#feedBody >> text=Made-up words under The take');
+    assert.equal(await text(page, '#feedWarn'), "⚠ No hand-off exists for 28 December, so Sunday's videos are not covered here. Most of these tapes were made before the auction, which went badly.");
+    assert.doesNotMatch(await text(page, '#feedBody'), /Reading key|400 channels/);
+    const about = '#view-feed .tt-about';
+    assert.equal(await page.getAttribute(about, 'aria-expanded'), 'false');
+    await shot(page, `youtube-${width}`);
+    await page.click(about);
+    assert.match(await text(page, '#feedBody'), /400 channels[\s\S]*Reading key[\s\S]*4\.985%/);
+    assert.match(await text(page, '#feedMeta'), /Opus 5\.6 · accepted/);
+    await fits(page, 'YouTube, notes open'); await shot(page, `youtube-notes-${width}`);
+    // Open on one tab is not open on the next.
+    await page.click('#mainTabs [data-tab="podcast"]'); await page.click('#mainTabs [data-tab="youtube"]');
+    assert.equal(await page.getAttribute(about, 'aria-expanded'), 'false');
+
+    // Gemini's summary of the day stays in sight, its flags do not; a reader's list opens as before.
+    await page.click('#sourceSeg [data-src="gemini"]');
+    await page.waitForSelector('#feedBody >> text=The made-up story of the day');
+    assert.doesNotMatch(await text(page, '#feedBody'), /ADMIN FLAGS|51 episodes/);
+    assert.equal(await page.isVisible('#feedWarn'), false, 'NOT stale is no warning');
+    await page.click('#sourceSeg [data-src="grok"]');
+    await page.waitForSelector('#feedBody >> text=A made-up takeaway.');
+    assert.doesNotMatch(await text(page, '#feedBody'), /Made-up note/);
+
+    // Sources, with Analytics inside, at this width.
+    await page.click('#mainTabs [data-group="sources"]'); await page.click('#sourceTabs [data-group="analytics"]');
+    await fits(page, 'Sources, Analytics'); await shot(page, `sources-${width}`);
+    if (width < 600) assert(await page.evaluate(() => document.querySelector('.topbar').offsetHeight) < 300, 'the top bar leaves the page two thirds of a phone');
+    assert.deepEqual(errors, []); await ctx.close();
+  }
+  // No Opus digest today: Gemini's shows, and the page says that Opus is late.
+  async function late() {
+    const { page, ctx } = await open(390, {}, DAYS.slice(1));
+    await page.click('#mainTabs [data-tab="youtube"]');
+    await page.waitForSelector('#feedBody >> text=The made-up story of the day');
+    await page.waitForFunction(() => document.querySelector('#feedWarn').textContent === "⚠ Today's digest by Opus 5.6 is late.");
+    await ctx.close();
+  }
+})().catch((e) => { console.error(e); process.exit(1); });

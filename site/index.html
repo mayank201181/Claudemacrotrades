@@ -60,16 +60,16 @@
     <span id="visitorTag" class="visitor-tag" hidden></span>
     <nav class="tabs" id="mainTabs">
       <button data-tab="themes" class="active">News</button>
-      <button data-tab="grok">Grok</button>
-      <button data-tab="debates">Themes</button>
       <button data-tab="tradeideas">Trades</button>
+      <button data-tab="grok">Grok</button>
+      <button data-tab="podcast">Podcast</button>
+      <button data-tab="youtube">YouTube</button>
+      <button data-tab="debates">Themes</button>
       <button data-tab="movers">Movers</button>
       <button data-tab="attention">Watch</button>
       <button data-tab="asiaflows">Asia flows</button>
       <button id="searchBtn" class="bar-tool" title="Search (press /)" aria-label="Search" aria-expanded="false" aria-controls="searchBox"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14.4 14.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search</span></button>
       <button data-group="sources">Sources</button>
-      <button data-group="analytics">Analytics</button>
-      <button data-group="research">Research</button>
       <button data-tab="health">Health</button>
       <button data-tab="admin" hidden>Admin</button>
     </nav>
@@ -90,7 +90,20 @@
     </div>
     <div class="spacer"></div>
     <span id="freshness" class="muted small"></span>
-    <!-- Grouped tabs (owner's asks 19 and 21 Dec 2026): a group button on the top row opens its own sub-tab row. -->
+    <!-- Grouped tabs: the Sources button opens its own row, and Analytics and Research stand in that row, each with a row of
+         its own under it (owner's asks, 19, 21 and 30 Dec 2026). -->
+    <nav class="tabs subtabs" id="sourceTabs" aria-label="Sources" hidden>
+      <button data-group="analytics">Analytics</button>
+      <button data-group="research">Research</button>
+      <button data-tab="substack">Substack</button>
+      <button data-tab="voices">Voices</button>
+      <button data-tab="review">Review</button>
+      <button data-tab="questions">Questions</button>
+      <button data-tab="miltonberg">Milton Berg</button>
+      <button data-tab="countries">Countries</button>
+      <button data-tab="olderpages" hidden>Older pages</button>
+      <button data-tab="comparison" hidden>Comparison</button>
+    </nav>
     <nav class="tabs subtabs" id="analyticsTabs" aria-label="Analytics" hidden>
       <button data-tab="positioning">Positioning</button>
       <button data-tab="cftc">CFTC</button>
@@ -108,18 +121,6 @@
       <button data-tab="research">Studies</button>
       <button data-tab="deepdive">Deep dives</button>
       <button data-tab="altdata">Alt data</button>
-    </nav>
-    <nav class="tabs subtabs" id="sourceTabs" aria-label="Sources" hidden>
-      <button data-tab="youtube">YouTube</button>
-      <button data-tab="podcast">Podcast</button>
-      <button data-tab="substack">Substack</button>
-      <button data-tab="voices">Voices</button>
-      <button data-tab="review">Review</button>
-      <button data-tab="questions">Questions</button>
-      <button data-tab="miltonberg">Milton Berg</button>
-      <button data-tab="countries">Countries</button>
-      <button data-tab="olderpages" hidden>Older pages</button>
-      <button data-tab="comparison" hidden>Comparison</button>
     </nav>
   </header>
 
@@ -158,6 +159,7 @@
         <button type="button" class="ghost small tt-about" aria-expanded="false" title="Next 48 hours, key data, the closes this page rests on, what was read" hidden>Notes &amp; data</button>
         <span id="feedMeta" class="muted small"></span>
       </div>
+      <p id="feedWarn" class="note feed-warn" role="status" hidden></p>
       <div id="feedBody"></div>
     </section>
 

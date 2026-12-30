@@ -69,7 +69,7 @@ separate evidence. **External** marks those limits. No production access is impl
 | Old lines | Where to read it now | Check against the repository |
 | --- | --- | --- |
 | 155 | [History (A64)](historical_data.md) | The [Analytics menu](../site/index.html#L84-L87) uses the label Historical data. |
-| 157–159 | [Access and storage](historical_data.md) | **Corrected.** The view is grouped under Analytics. [Private reads](../site/api/history/read.mjs#L34-L65) check a session and membership. Data lives in [Blob](../site/lib/history-store.mjs). **External.** The signed-in URL is retained from the old guide. |
+| 157–159 | [Access and storage](historical_data.md) | **Corrected.** The view is grouped under Sources, Analytics. [Private reads](../site/api/history/read.mjs#L34-L65) check a session and membership. Data lives in [Blob](../site/lib/history-store.mjs). **External.** The signed-in URL is retained from the old guide. |
 | 161 | [Trace a reading](historical_data.md#trace-a-reading) | [History view](../site/history.js) presents instrument and source details. |
 | 163–168 | [Search, dates and sources](historical_data.md#trace-a-reading) | [Default range](../site/history.js#L783), [publisher directory](../history/publishers_reference.csv) and [export metadata](../site/history-export.js#L113-L165) identify what is shown and where to compare it. |
 | 170–172 | [FX cut](historical_data.md#trace-a-reading) | [Source readers](../history/sources.py) and [triangle checks](../history/accuracy_fx.py#L108-L174) separate same-cut prices from earlier fixes. |
