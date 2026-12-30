@@ -1,0 +1,15 @@
+release,second_source,paired,same_minute,within_15m,print_pairs,prints_agree,forecast_pairs,forecasts_agree
+jp_ip,Investing,127,127,127,127,127,126,58
+jp_ip,TradingView,1,1,1,1,1,1,0
+jp_retail,Investing,127,127,127,127,127,127,60
+jp_retail,TradingView,1,1,1,1,0,1,1
+cn_mfg,Investing,127,109,125,127,127,127,73
+cn_mfg,TradingView,6,6,6,6,6,6,3
+cn_nonmfg,Investing,127,109,124,127,127,53,43
+cn_nonmfg,TradingView,6,6,6,6,6,0,0
+us_chicago,Investing,126,125,125,126,126,126,40
+us_chicago,TradingView,6,6,6,6,6,6,1
+us_claims,Investing,554,553,554,554,553,554,264
+us_claims,TradingView,27,27,27,27,2,27,11
+us_goods,Investing,118,117,118,118,118,86,66
+us_goods,TradingView,6,6,6,6,6,6,1

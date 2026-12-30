@@ -1,0 +1,41 @@
+release,series,time_utc,period,actual,consensus,source
+cn_mfg,cn_private,2026-12-01 01:45:00+00:00,2026-12,51.6,51.4,FF 708acbc • RatingDog Manufacturing PMI
+cn_mfg,cn_trade,2026-12-08 03:00:00+00:00,2026-12,117.54,122,TV 456d79b • General Administration of Customs • 1001621850403
+cn_mfg,cn_fai,2026-12-15 02:00:00+00:00,2026-12,-8.9,-8.3,TV 456d79b • National Bureau of Statistics • 1001661131203
+cn_mfg,cn_ip,2026-12-15 02:00:00+00:00,2026-12,4.6,5,TV 456d79b • National Bureau of Statistics • 1001661131201
+cn_mfg,cn_retail,2026-12-15 02:00:00+00:00,2026-12,0.5,0.7,TV 456d79b • National Bureau of Statistics • 1001661131202
+cn_mfg,kr_cn20,2026-12-21 15:00:00+00:00,2026-12,129.2,,KCS 156794646
+cn_mfg,cn_logistics,2026-12-21 16:00:00+00:00,2026-12,-1.4774509,,China MoT • china-logistics-pulse cf5e365
+cn_nonmfg,cn_services,2026-12-03 01:45:00+00:00,2026-12,51.4,50.7,FF 708acbc • RatingDog Services PMI
+cn_nonmfg,cn_fai,2026-12-15 02:00:00+00:00,2026-12,-8.9,-8.3,TV 456d79b • National Bureau of Statistics • 1001661131203
+cn_nonmfg,cn_retail,2026-12-15 02:00:00+00:00,2026-12,0.5,0.7,TV 456d79b • National Bureau of Statistics • 1001661131202
+cn_nonmfg,kr_cn20,2026-12-21 15:00:00+00:00,2026-12,129.2,,KCS 156794646
+cn_nonmfg,cn_logistics,2026-12-21 16:00:00+00:00,2026-12,-1.4774509,,China MoT • china-logistics-pulse cf5e365
+in_iip,in_diwali,2026-11-23 20:00:00+00:00,2026-11,-1,,IN calendar • Diwali month vs prior year
+in_iip,in_core,2026-12-21 11:30:00+00:00,2026-11,4.5,,PIB 2352445 • OEA
+jp_ip,jp_flash,2026-11-24 00:30:00+00:00,2026-11,53.7,53.5,FF 708acbc • Flash Manufacturing PMI
+jp_ip,jp_meti1,2026-11-29 23:50:00+00:00,2026-11,3.9,,TV 456d79b • Ministry of Economy Trade and Industry (METI)
+jp_ip,jp_exports,2026-12-15 23:50:00+00:00,2026-11,11.5,15.1,FXStreet 8d26a27 • TV survey
+jp_retail,jp_conf,2026-12-02 05:00:00+00:00,2026-11,34.5,34.6,FF 708acbc • Consumer Confidence
+jp_retail,jp_watch,2026-12-08 05:00:00+00:00,2026-11,45.7,,TV 456d79b • Cabinet Office • 1001683277901
+jp_retail,jp_chain,2026-12-24 05:00:00+00:00,2026-11,-0.1,,TV 456d79b • Japan Chain Stores Association
+kr_cpi,kr_fx,2026-12-24 20:00:00+00:00,2026-12,-0.747235279,,ECB USDKRW cross
+kr_cpi,kr_oil,2026-12-24 20:00:00+00:00,2026-12,-4.09355053,,EIA Brent × ECB USDKRW
+kr_cpi,kr_base,2026-12-26 04:55:00+00:00,2026-12,2.55845482,,Statistics Korea • historical MoM + OECD Dec 2025 revised
+kr_exports,kr_xprice,2026-12-14 21:00:00+00:00,2026-12,-6,,BOK via FXStreet • YoY change
+kr_exports,kr_20wd,2026-12-21 15:00:00+00:00,2026-12,95.3387097,,KCS 156794646
+kr_exports,kr_days,2026-12-24 20:00:00+00:00,2026-12,0,,KR calendar • statutory holidays and half Saturdays
+us_chicago,ny,2026-12-15 13:30:00+00:00,2026-12,15.9,10,TV 456d79b • Federal Reserve Bank of New York • 1001652132101
+us_chicago,flash,2026-12-16 14:45:02+00:00,2026-12,52.2,54,Jin10 20261216224502151800 • 55db393
+us_chicago,philly,2026-12-17 13:30:00+00:00,2026-12,2.3,12,TV 456d79b • Federal Reserve Bank of Philadelphia • 1001693680703
+us_chicago,kc,2026-12-17 16:00:00+00:00,2026-12,14,,TV 456d79b • Federal Reserve Bank of Kansas City • 1001654039301
+us_chicago,richmond,2026-12-22 15:00:00+00:00,2026-12,4,,TV 456d79b • Federal Reserve Bank of Richmond • 1001654692202
+us_claims,adp_week,2026-12-22 13:15:02+00:00,2026-12-26,4.75,,Jin10 20261222211502564800 • TV clock
+us_dallas,ny,2026-12-15 13:30:00+00:00,2026-12,15.9,10,TV 456d79b • Federal Reserve Bank of New York • 1001652132101
+us_dallas,flash,2026-12-16 14:45:02+00:00,2026-12,52.2,54,Jin10 20261216224502151800 • 55db393
+us_dallas,philly,2026-12-17 13:30:00+00:00,2026-12,2.3,12,TV 456d79b • Federal Reserve Bank of Philadelphia • 1001693680703
+us_dallas,kc,2026-12-17 16:00:00+00:00,2026-12,14,,TV 456d79b • Federal Reserve Bank of Kansas City • 1001654039301
+us_dallas,richmond,2026-12-22 15:00:00+00:00,2026-12,4,,TV 456d79b • Federal Reserve Bank of Richmond • 1001654692202
+us_goods,us_trade,2026-12-08 13:30:00+00:00,2026-11,-120.3,-119.4,TV 456d79b • Bureau of Economics Analysis • 1001661641502
+us_goods,us_retail,2026-12-16 13:30:00+00:00,2026-11,0,0,TV 456d79b • Census Bureau • 1001661350303
+us_goods,us_import,2026-12-17 13:30:00+00:00,2026-11,0.8,-0.4,TV 456d79b • Bureau of Labour Statistics • 1001660567903

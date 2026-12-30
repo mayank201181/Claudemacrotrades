@@ -1,0 +1,9 @@
+# Tested with Python 3.12. The reusable engine needs only the first two.
+numpy==2.3.5
+pandas==2.2.3
+requests==2.32.3
+urllib3==2.8.0
+holidays==0.110
+pyarrow==19.0.1
+xlrd==2.0.1
+tzdata==2026.6

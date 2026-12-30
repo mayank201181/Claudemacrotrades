@@ -1,0 +1,317 @@
+release,benchmark,model,window,eligible,called,right,exact,base_mae,new_mae
+cn_mfg,consensus,activity,2010–18,90,43,15,6,0.3822222222,0.3941377126
+cn_mfg,consensus,activity,2019–26,88,51,26,3,0.5170454545,0.5357095697
+cn_mfg,consensus,activity,year end,15,6,2,0,0.4,0.4192150896
+cn_mfg,consensus,activity,other,163,88,39,9,0.4533742331,0.4682614106
+cn_mfg,consensus,month,2010–18,69,36,16,5,0.3028985507,0.383963078
+cn_mfg,consensus,month,2019–26,95,37,25,1,0.6115789474,0.6509508473
+cn_mfg,consensus,month,year end,13,1,0,0,0.3538461538,0.3630769231
+cn_mfg,consensus,month,other,151,72,41,6,0.4927152318,0.5537336614
+cn_mfg,consensus,physical,2010–18,0,0,0,0,,
+cn_mfg,consensus,physical,2019–26,15,5,1,0,0.36,0.4188231834
+cn_mfg,consensus,physical,year end,1,0,0,0,0.9,0.9
+cn_mfg,consensus,physical,other,14,5,1,0,0.3214285714,0.3844534108
+cn_mfg,consensus,physical_revised,2010–18,7,5,2,0,0.3285714286,0.3172755204
+cn_mfg,consensus,physical_revised,2019–26,92,59,31,5,0.6152173913,0.6704799921
+cn_mfg,consensus,physical_revised,year end,8,5,4,0,0.475,0.3446435564
+cn_mfg,consensus,physical_revised,other,91,59,29,5,0.6054945055,0.6719553788
+cn_mfg,consensus,repeat,2010–18,99,43,21,3,0.4222222222,0.5656565657
+cn_mfg,consensus,repeat,2019–26,95,24,9,4,0.6115789474,0.9589473684
+cn_mfg,consensus,repeat,year end,16,6,3,1,0.4875,0.55625
+cn_mfg,consensus,repeat,other,178,61,27,6,0.5174157303,0.7764044944
+cn_mfg,consensus,unbiased,2010–18,99,0,0,0,0.4222222222,0.4222222222
+cn_mfg,consensus,unbiased,2019–26,95,0,0,0,0.6115789474,0.6115789474
+cn_mfg,consensus,unbiased,year end,16,0,0,0,0.4875,0.4875
+cn_mfg,consensus,unbiased,other,178,0,0,0,0.5174157303,0.5174157303
+cn_nonmfg,consensus,activity,2010–18,0,0,0,0,,
+cn_nonmfg,consensus,activity,2019–26,80,23,7,2,1.15625,1.260033058
+cn_nonmfg,consensus,activity,year end,7,1,0,0,1.271428571,1.294791703
+cn_nonmfg,consensus,activity,other,73,22,7,2,1.145205479,1.256700038
+cn_nonmfg,consensus,month,2010–18,0,0,0,0,,
+cn_nonmfg,consensus,month,2019–26,63,11,5,1,0.9365079365,1.387488662
+cn_nonmfg,consensus,month,year end,5,0,0,0,1.52,1.52
+cn_nonmfg,consensus,month,other,58,11,5,1,0.8862068966,1.376065271
+cn_nonmfg,consensus,physical,2010–18,0,0,0,0,,
+cn_nonmfg,consensus,physical,2019–26,15,6,2,0,0.4666666667,0.6093259079
+cn_nonmfg,consensus,physical,year end,1,0,0,0,0.6,0.6
+cn_nonmfg,consensus,physical,other,14,6,2,0,0.4571428571,0.6099920442
+cn_nonmfg,consensus,physical_revised,2010–18,0,0,0,0,,
+cn_nonmfg,consensus,physical_revised,2019–26,84,57,32,4,1.372619048,1.473941325
+cn_nonmfg,consensus,physical_revised,year end,7,4,4,0,1.271428571,0.8323333043
+cn_nonmfg,consensus,physical_revised,other,77,53,28,4,1.381818182,1.532269327
+cn_nonmfg,consensus,repeat,2010–18,0,0,0,0,,
+cn_nonmfg,consensus,repeat,2019–26,93,27,9,3,1.284946237,1.953763441
+cn_nonmfg,consensus,repeat,year end,7,1,0,0,1.271428571,1.457142857
+cn_nonmfg,consensus,repeat,other,86,26,9,3,1.286046512,1.994186047
+cn_nonmfg,consensus,unbiased,2010–18,0,0,0,0,,
+cn_nonmfg,consensus,unbiased,2019–26,93,0,0,0,1.284946237,1.284946237
+cn_nonmfg,consensus,unbiased,year end,7,0,0,0,1.271428571,1.271428571
+cn_nonmfg,consensus,unbiased,other,86,0,0,0,1.286046512,1.286046512
+cn_nonmfg,seasonal,activity,2010–18,92,62,30,0,2.756521739,2.820934753
+cn_nonmfg,seasonal,activity,2019–26,87,37,10,2,1.674137931,1.883334832
+cn_nonmfg,seasonal,activity,year end,12,5,0,0,1.854166667,2.131338768
+cn_nonmfg,seasonal,activity,other,167,94,40,2,2.25748503,2.382036302
+cn_nonmfg,seasonal,month,2010–18,77,50,44,1,3.188311688,2.05626881
+cn_nonmfg,seasonal,month,2019–26,95,50,38,1,1.921578947,2.403734979
+cn_nonmfg,seasonal,month,year end,12,12,10,0,1.854166667,1.676827288
+cn_nonmfg,seasonal,month,other,160,88,72,2,2.53625,2.291034962
+cn_nonmfg,seasonal,physical,2010–18,0,0,0,0,,
+cn_nonmfg,seasonal,physical,2019–26,15,8,3,0,0.57,0.7622084715
+cn_nonmfg,seasonal,physical,year end,1,0,0,0,0.3,0.3
+cn_nonmfg,seasonal,physical,other,14,8,3,0,0.5892857143,0.7952233623
+cn_nonmfg,seasonal,physical_revised,2010–18,7,5,3,0,0.6142857143,1.561806181
+cn_nonmfg,seasonal,physical_revised,2019–26,92,55,29,2,1.951630435,2.123811132
+cn_nonmfg,seasonal,physical_revised,year end,8,4,3,0,1.375,1.362032639
+cn_nonmfg,seasonal,physical_revised,other,91,56,29,2,1.899450549,2.14754952
+cn_nonmfg,seasonal,repeat,2010–18,107,59,16,0,2.871028037,4.894859813
+cn_nonmfg,seasonal,repeat,2019–26,95,16,6,0,1.921578947,2.793684211
+cn_nonmfg,seasonal,repeat,year end,12,5,0,0,1.854166667,4.4
+cn_nonmfg,seasonal,repeat,other,190,70,22,0,2.460526316,3.875526316
+cn_nonmfg,seasonal,unbiased,2010–18,107,0,0,0,2.871028037,2.871028037
+cn_nonmfg,seasonal,unbiased,2019–26,95,0,0,0,1.921578947,1.921578947
+cn_nonmfg,seasonal,unbiased,year end,12,0,0,0,1.854166667,1.854166667
+cn_nonmfg,seasonal,unbiased,other,190,0,0,0,2.460526316,2.460526316
+in_iip,consensus,core,2010–18,32,20,10,0,1.334375,1.467829031
+in_iip,consensus,core,2019–26,82,22,13,0,2.115853659,2.229709304
+in_iip,consensus,core,year end,0,0,0,0,,
+in_iip,consensus,core,other,114,42,23,0,1.896491228,2.015848174
+in_iip,consensus,festival,2010–18,30,3,3,0,1.33,1.280000605
+in_iip,consensus,festival,2019–26,85,12,10,1,2.152941176,2.039129367
+in_iip,consensus,festival,year end,0,0,0,0,,
+in_iip,consensus,festival,other,115,15,13,1,1.93826087,1.841095777
+in_iip,consensus,momentum,2010–18,30,12,5,0,1.37,1.483333333
+in_iip,consensus,momentum,2019–26,80,17,6,0,1.97,2.3378125
+in_iip,consensus,momentum,year end,0,0,0,0,,
+in_iip,consensus,momentum,other,110,29,11,0,1.806363636,2.104772727
+in_iip,consensus,repeat,2010–18,36,18,8,1,1.452777778,2.341666667
+in_iip,consensus,repeat,2019–26,82,22,8,0,2.207317073,3.169512195
+in_iip,consensus,repeat,year end,0,0,0,0,,
+in_iip,consensus,repeat,other,118,40,16,1,1.977118644,2.916949153
+in_iip,consensus,unbiased,2010–18,36,0,0,0,1.452777778,1.452777778
+in_iip,consensus,unbiased,2019–26,85,0,0,0,2.152941176,2.152941176
+in_iip,consensus,unbiased,year end,0,0,0,0,,
+in_iip,consensus,unbiased,other,121,0,0,0,1.944628099,1.944628099
+jp_ip,consensus,exports,2010–18,36,19,11,0,0.8583333333,0.8856149165
+jp_ip,consensus,exports,2019–26,93,53,29,1,1.301075269,1.252535949
+jp_ip,consensus,exports,year end,10,5,1,0,0.76,0.7949029608
+jp_ip,consensus,exports,other,119,67,39,1,1.212605042,1.179991182
+jp_ip,consensus,flash,2010–18,41,25,10,1,0.8731707317,0.9943266984
+jp_ip,consensus,flash,2019–26,95,49,29,2,1.312631579,1.303606671
+jp_ip,consensus,flash,year end,11,7,3,0,0.7454545455,0.8537214363
+jp_ip,consensus,flash,other,125,67,36,3,1.2184,1.241752741
+jp_ip,consensus,plans,2010–18,37,25,12,0,0.8459459459,0.8514917211
+jp_ip,consensus,plans,2019–26,85,50,23,1,1.342352941,1.393883689
+jp_ip,consensus,plans,year end,10,7,3,0,0.75,0.8528665413
+jp_ip,consensus,plans,other,112,68,32,1,1.23125,1.263005731
+jp_ip,consensus,repeat,2010–18,108,66,32,1,1.087037037,1.617592593
+jp_ip,consensus,repeat,2019–26,95,50,17,2,1.312631579,1.964210526
+jp_ip,consensus,repeat,year end,16,10,2,1,0.8375,1.74375
+jp_ip,consensus,repeat,other,187,106,47,2,1.222994652,1.782887701
+jp_ip,consensus,unbiased,2010–18,108,0,0,0,1.087037037,1.087037037
+jp_ip,consensus,unbiased,2019–26,95,0,0,0,1.312631579,1.312631579
+jp_ip,consensus,unbiased,year end,16,0,0,0,0.8375,0.8375
+jp_ip,consensus,unbiased,other,187,0,0,0,1.222994652,1.222994652
+jp_retail,consensus,confidence,2010–18,108,63,28,3,0.8416666667,0.8738631336
+jp_retail,consensus,confidence,2019–26,95,52,22,5,0.9873684211,1.035710771
+jp_retail,consensus,confidence,year end,16,10,3,0,0.825,0.9465741605
+jp_retail,consensus,confidence,other,187,105,47,8,0.9171122995,0.9498639311
+jp_retail,consensus,households,2010–18,108,55,24,2,0.8416666667,1.035966169
+jp_retail,consensus,households,2019–26,95,40,14,4,0.9873684211,1.245762477
+jp_retail,consensus,households,year end,16,8,2,0,0.825,0.9973180711
+jp_retail,consensus,households,other,187,87,36,6,0.9171122995,1.14585397
+jp_retail,consensus,repeat,2010–18,108,62,28,1,0.8416666667,1.183333333
+jp_retail,consensus,repeat,2019–26,95,54,21,4,0.9873684211,1.574736842
+jp_retail,consensus,repeat,year end,16,9,4,0,0.825,1.31875
+jp_retail,consensus,repeat,other,187,107,45,5,0.9171122995,1.370588235
+jp_retail,consensus,unbiased,2010–18,108,0,0,0,0.8416666667,0.8416666667
+jp_retail,consensus,unbiased,2019–26,95,0,0,0,0.9873684211,0.9873684211
+jp_retail,consensus,unbiased,year end,16,0,0,0,0.825,0.825
+jp_retail,consensus,unbiased,other,187,0,0,0,0.9171122995,0.9171122995
+kr_cpi,consensus,base_roll,2010–18,18,16,7,2,0.2388888889,0.2335648148
+kr_cpi,consensus,base_roll,2019–26,80,36,15,8,0.1875,0.1917531678
+kr_cpi,consensus,base_roll,year end,8,2,0,1,0.125,0.1354166667
+kr_cpi,consensus,base_roll,other,90,50,22,9,0.2033333333,0.2051231862
+kr_cpi,consensus,fuel,2010–18,30,21,10,3,0.2233333333,0.2226764912
+kr_cpi,consensus,fuel,2019–26,85,53,26,9,0.1811764706,0.1821507712
+kr_cpi,consensus,fuel,year end,9,7,3,2,0.1111111111,0.1302530337
+kr_cpi,consensus,fuel,other,106,67,33,10,0.1990566038,0.1980267263
+kr_cpi,consensus,repeat,2010–18,36,25,9,5,0.2083333333,0.3027777778
+kr_cpi,consensus,repeat,2019–26,83,40,26,4,0.1831325301,0.2180722892
+kr_cpi,consensus,repeat,year end,9,8,4,2,0.1111111111,0.3
+kr_cpi,consensus,repeat,other,110,57,31,7,0.1972727273,0.2390909091
+kr_cpi,consensus,unbiased,2010–18,36,0,0,0,0.2083333333,0.2083333333
+kr_cpi,consensus,unbiased,2019–26,85,0,0,0,0.1811764706,0.1811764706
+kr_cpi,consensus,unbiased,year end,9,0,0,0,0.1111111111,0.1111111111
+kr_cpi,consensus,unbiased,other,112,0,0,0,0.1955357143,0.1955357143
+kr_cpi,consensus,won,2010–18,30,12,5,2,0.2233333333,0.228247285
+kr_cpi,consensus,won,2019–26,85,51,29,7,0.1811764706,0.1781938039
+kr_cpi,consensus,won,year end,9,6,3,3,0.1111111111,0.1201631873
+kr_cpi,consensus,won,other,106,57,31,6,0.1990566038,0.1972870113
+kr_cpi,seasonal,base_roll,2010–18,11,4,3,1,0.2363636364,0.2272727273
+kr_cpi,seasonal,base_roll,2019–26,81,48,41,4,0.3654320988,0.3251978003
+kr_cpi,seasonal,base_roll,year end,7,4,4,0,0.3142857143,0.2780952381
+kr_cpi,seasonal,base_roll,other,85,48,40,5,0.3529411765,0.3164041783
+kr_cpi,seasonal,fuel,2010–18,5,5,3,2,0.32,0.3203312165
+kr_cpi,seasonal,fuel,2019–26,85,51,33,5,0.3576470588,0.3393931647
+kr_cpi,seasonal,fuel,year end,7,6,4,1,0.3142857143,0.3066236889
+kr_cpi,seasonal,fuel,other,83,50,32,6,0.3590361446,0.3410085453
+kr_cpi,seasonal,repeat,2010–18,11,4,0,2,0.2363636364,0.4181818182
+kr_cpi,seasonal,repeat,2019–26,84,54,29,6,0.3607142857,0.4214285714
+kr_cpi,seasonal,repeat,year end,7,5,2,1,0.3142857143,0.5857142857
+kr_cpi,seasonal,repeat,other,88,53,27,7,0.3488636364,0.4079545455
+kr_cpi,seasonal,unbiased,2010–18,11,0,0,0,0.2363636364,0.2363636364
+kr_cpi,seasonal,unbiased,2019–26,85,0,0,0,0.3576470588,0.3576470588
+kr_cpi,seasonal,unbiased,year end,7,0,0,0,0.3142857143,0.3142857143
+kr_cpi,seasonal,unbiased,other,89,0,0,0,0.3460674157,0.3460674157
+kr_cpi,seasonal,won,2010–18,5,1,0,1,0.32,0.3279789612
+kr_cpi,seasonal,won,2019–26,85,53,30,6,0.3576470588,0.3534436479
+kr_cpi,seasonal,won,year end,7,4,3,1,0.3142857143,0.3136886014
+kr_cpi,seasonal,won,other,83,50,27,6,0.3590361446,0.3552624659
+kr_exports,consensus,calendar,2010–18,25,11,9,0,2.376,1.935703269
+kr_exports,consensus,calendar,2019–26,93,51,23,2,2.852688172,2.986460738
+kr_exports,consensus,calendar,year end,10,4,4,0,2.75,2.344113177
+kr_exports,consensus,calendar,other,108,58,28,2,2.751851852,2.802706468
+kr_exports,consensus,partial,2010–18,0,0,0,0,,
+kr_exports,consensus,partial,2019–26,11,10,7,0,5.881818182,5.69276599
+kr_exports,consensus,partial,year end,0,0,0,0,,
+kr_exports,consensus,partial,other,11,10,7,0,5.881818182,5.69276599
+kr_exports,consensus,partial_revised,2010–18,10,4,1,0,1.95,2.416110529
+kr_exports,consensus,partial_revised,2019–26,90,46,25,2,2.792222222,2.736034115
+kr_exports,consensus,partial_revised,year end,8,5,5,0,3.2625,2.819262931
+kr_exports,consensus,partial_revised,other,92,45,21,2,2.659782609,2.694022524
+kr_exports,consensus,prices,2010–18,25,13,7,1,2.376,2.547422719
+kr_exports,consensus,prices,2019–26,81,51,27,2,2.674074074,2.807407331
+kr_exports,consensus,prices,year end,9,6,3,1,2.455555556,2.669549426
+kr_exports,consensus,prices,other,97,58,31,2,2.617525773,2.753191927
+kr_exports,consensus,repeat,2010–18,29,14,4,0,2.568965517,4.324137931
+kr_exports,consensus,repeat,2019–26,90,48,29,0,2.88,3.753333333
+kr_exports,consensus,repeat,year end,9,7,2,0,2.766666667,4.2
+kr_exports,consensus,repeat,other,110,55,31,0,2.807272727,3.867272727
+kr_exports,consensus,unbiased,2010–18,31,0,0,0,2.774193548,2.774193548
+kr_exports,consensus,unbiased,2019–26,93,0,0,0,2.852688172,2.852688172
+kr_exports,consensus,unbiased,year end,10,0,0,0,2.75,2.75
+kr_exports,consensus,unbiased,other,114,0,0,0,2.840350877,2.840350877
+kr_exports,seasonal,calendar,2010–18,4,2,2,0,22.6,17.64849625
+kr_exports,seasonal,calendar,2019–26,96,48,37,0,7.780208333,6.853312619
+kr_exports,seasonal,calendar,year end,8,2,2,0,7.5875,6.913353959
+kr_exports,seasonal,calendar,other,92,48,37,0,8.441304348,7.317447443
+kr_exports,seasonal,partial,2010–18,0,0,0,0,,
+kr_exports,seasonal,partial,2019–26,11,5,5,0,11.44090909,9.657961944
+kr_exports,seasonal,partial,year end,0,0,0,0,,
+kr_exports,seasonal,partial,other,11,5,5,0,11.44090909,9.657961944
+kr_exports,seasonal,partial_revised,2010–18,9,8,8,0,17.81111111,13.59377445
+kr_exports,seasonal,partial_revised,2019–26,93,49,49,0,7.54516129,5.949625308
+kr_exports,seasonal,partial_revised,year end,8,3,3,0,7.5875,6.599034509
+kr_exports,seasonal,partial_revised,other,94,54,54,0,8.524468085,6.626243059
+kr_exports,seasonal,prices,2010–18,4,2,1,0,22.6,22.60706105
+kr_exports,seasonal,prices,2019–26,84,62,34,0,7.611309524,7.605627799
+kr_exports,seasonal,prices,year end,7,6,4,0,8.171428571,8.0743782
+kr_exports,seasonal,prices,other,81,58,31,0,8.30308642,8.305930023
+kr_exports,seasonal,repeat,2010–18,10,7,1,0,16.49,30.005
+kr_exports,seasonal,repeat,2019–26,96,53,18,0,7.780208333,12.4203125
+kr_exports,seasonal,repeat,year end,8,3,1,0,7.5875,11.8625
+kr_exports,seasonal,repeat,other,98,57,18,0,8.684693878,14.26020408
+kr_exports,seasonal,unbiased,2010–18,10,0,0,0,16.49,16.49
+kr_exports,seasonal,unbiased,2019–26,96,0,0,0,7.780208333,7.780208333
+kr_exports,seasonal,unbiased,year end,8,0,0,0,7.5875,7.5875
+kr_exports,seasonal,unbiased,other,98,0,0,0,8.684693878,8.684693878
+us_chicago,consensus,east,2010–18,108,56,30,1,3.464814815,3.454727277
+us_chicago,consensus,east,2019–26,95,53,26,0,4.218947368,4.29076123
+us_chicago,consensus,east,year end,16,11,5,0,3.44375,3.510437118
+us_chicago,consensus,east,other,187,98,51,1,3.84973262,3.874683791
+us_chicago,consensus,late,2010–18,108,61,36,0,3.464814815,3.428167944
+us_chicago,consensus,late,2019–26,95,57,41,0,4.218947368,3.944660475
+us_chicago,consensus,late,year end,16,10,6,0,3.44375,3.503008089
+us_chicago,consensus,late,other,187,108,71,0,3.84973262,3.684153763
+us_chicago,consensus,regions,2010–18,108,70,40,1,3.464814815,3.425336255
+us_chicago,consensus,regions,2019–26,95,61,27,0,4.218947368,4.38728843
+us_chicago,consensus,regions,year end,16,14,6,0,3.44375,3.562552555
+us_chicago,consensus,regions,other,187,117,61,1,3.84973262,3.902288104
+us_chicago,consensus,repeat,2010–18,108,70,34,1,3.464814815,4.944444444
+us_chicago,consensus,repeat,2019–26,95,63,31,0,4.218947368,6.056842105
+us_chicago,consensus,repeat,year end,16,12,6,0,3.44375,5.0625
+us_chicago,consensus,repeat,other,187,121,59,1,3.84973262,5.499465241
+us_chicago,consensus,unbiased,2010–18,108,0,0,0,3.464814815,3.464814815
+us_chicago,consensus,unbiased,2019–26,95,0,0,0,4.218947368,4.218947368
+us_chicago,consensus,unbiased,year end,16,0,0,0,3.44375,3.44375
+us_chicago,consensus,unbiased,other,187,0,0,0,3.84973262,3.84973262
+us_claims,consensus,adp,2010–18,0,0,0,0,,
+us_claims,consensus,adp,2019–26,32,19,11,0,7.125,7.043242024
+us_claims,consensus,adp,year end,0,0,0,0,,
+us_claims,consensus,adp,other,32,19,11,0,7.125,7.043242024
+us_claims,consensus,repeat,2010–18,469,242,129,6,11.08315565,15.08742004
+us_claims,consensus,repeat,2019–26,409,150,92,8,34.799511,36.28606357
+us_claims,consensus,repeat,year end,22,9,3,1,10.22727273,14.68181818
+us_claims,consensus,repeat,other,856,383,218,13,22.43691589,25.22663551
+us_claims,consensus,states,2010–18,118,84,48,3,8.822033898,8.865262842
+us_claims,consensus,states,2019–26,397,218,124,5,35.51133501,57.27824794
+us_claims,consensus,states,year end,13,4,2,1,9.384615385,24.76806932
+us_claims,consensus,states,other,502,298,170,7,29.91434263,46.7402003
+us_claims,consensus,unbiased,2010–18,469,0,0,0,11.08315565,11.08315565
+us_claims,consensus,unbiased,2019–26,410,0,0,0,34.73170732,34.73170732
+us_claims,consensus,unbiased,year end,22,0,0,0,10.22727273,10.22727273
+us_claims,consensus,unbiased,other,857,0,0,0,22.41890315,22.41890315
+us_claims,consensus,week,2010–18,462,258,116,6,11.0021645,12.99600871
+us_claims,consensus,week,2019–26,409,107,60,4,34.79706601,40.32842405
+us_claims,consensus,week,year end,22,7,2,1,10.22727273,11.33180569
+us_claims,consensus,week,other,849,358,174,9,22.4852768,26.20633891
+us_dallas,consensus,east,2010–18,26,11,9,0,5.942307692,5.618316825
+us_dallas,consensus,east,2019–26,29,20,10,0,7.751724138,7.430855403
+us_dallas,consensus,east,year end,4,3,3,0,10.275,8.65203352
+us_dallas,consensus,east,other,51,28,16,0,6.631372549,6.411037452
+us_dallas,consensus,level,2010–18,32,19,14,0,6.628125,6.031063943
+us_dallas,consensus,level,2019–26,29,17,16,0,7.751724138,6.517295223
+us_dallas,consensus,level,year end,4,3,3,0,10.275,7.936962118
+us_dallas,consensus,level,other,57,33,27,0,6.943859649,6.144697529
+us_dallas,consensus,regions,2010–18,31,19,14,0,6.209677419,5.71449522
+us_dallas,consensus,regions,2019–26,29,16,9,0,7.751724138,7.399997738
+us_dallas,consensus,regions,year end,4,3,3,0,10.275,8.546145585
+us_dallas,consensus,regions,other,56,32,20,0,6.717857143,6.385083998
+us_dallas,consensus,repeat,2010–18,29,18,13,0,6.372413793,7.948275862
+us_dallas,consensus,repeat,2019–26,18,12,6,0,5.188888889,7.105555556
+us_dallas,consensus,repeat,year end,3,3,2,0,12.43333333,11.03333333
+us_dallas,consensus,repeat,other,44,27,17,0,5.475,7.393181818
+us_dallas,consensus,unbiased,2010–18,32,0,0,0,6.628125,6.628125
+us_dallas,consensus,unbiased,2019–26,29,0,0,0,7.751724138,7.751724138
+us_dallas,consensus,unbiased,year end,4,0,0,0,10.275,10.275
+us_dallas,consensus,unbiased,other,57,0,0,0,6.943859649,6.943859649
+us_dallas,seasonal,east,2010–18,5,3,2,0,11.82,11.39907468
+us_dallas,seasonal,east,2019–26,95,52,30,0,7.490526316,7.307374257
+us_dallas,seasonal,east,year end,8,7,3,0,7.34375,8.114007132
+us_dallas,seasonal,east,other,92,48,29,0,7.738586957,7.459607291
+us_dallas,seasonal,level,2010–18,11,9,6,0,8.563636364,7.492383094
+us_dallas,seasonal,level,2019–26,95,48,30,0,7.490526316,6.995885073
+us_dallas,seasonal,level,year end,8,5,2,0,7.34375,7.75795185
+us_dallas,seasonal,level,other,98,52,34,0,7.622959184,6.98940491
+us_dallas,seasonal,regions,2010–18,11,5,3,0,8.563636364,8.177757335
+us_dallas,seasonal,regions,2019–26,95,37,24,0,7.490526316,7.05297963
+us_dallas,seasonal,regions,year end,8,3,1,0,7.34375,7.159132321
+us_dallas,seasonal,regions,other,98,39,26,0,7.622959184,7.170564663
+us_dallas,seasonal,repeat,2010–18,11,7,4,0,8.563636364,9.413636364
+us_dallas,seasonal,repeat,2019–26,95,44,19,0,7.490526316,11.56210526
+us_dallas,seasonal,repeat,year end,8,4,2,0,7.34375,7.86875
+us_dallas,seasonal,repeat,other,98,47,21,0,7.622959184,11.62244898
+us_dallas,seasonal,unbiased,2010–18,11,0,0,0,8.563636364,8.563636364
+us_dallas,seasonal,unbiased,2019–26,95,0,0,0,7.490526316,7.490526316
+us_dallas,seasonal,unbiased,year end,8,0,0,0,7.34375,7.34375
+us_dallas,seasonal,unbiased,other,98,0,0,0,7.622959184,7.622959184
+us_goods,consensus,demand,2010–18,21,17,10,0,2.214285714,2.263192259
+us_goods,consensus,demand,2019–26,86,43,19,0,6.568604651,6.659960253
+us_goods,consensus,demand,year end,7,3,2,0,5.185714286,5.016791808
+us_goods,consensus,demand,other,100,57,27,0,5.751,5.851660766
+us_goods,consensus,external,2010–18,21,8,6,0,2.214285714,2.098804344
+us_goods,consensus,external,2019–26,86,49,24,0,6.568604651,6.838592227
+us_goods,consensus,external,year end,7,5,3,0,5.185714286,5.008174461
+us_goods,consensus,external,other,100,52,27,0,5.751,5.971366015
+us_goods,consensus,imports,2010–18,21,14,7,0,2.214285714,2.316792704
+us_goods,consensus,imports,2019–26,87,64,35,0,6.555172414,6.635992823
+us_goods,consensus,imports,year end,7,4,3,0,5.185714286,4.941864531
+us_goods,consensus,imports,other,101,74,39,0,5.747524752,5.855356145
+us_goods,consensus,repeat,2010–18,27,17,12,0,2.425925926,2.537037037
+us_goods,consensus,repeat,2019–26,84,54,24,0,6.701190476,9.848809524
+us_goods,consensus,repeat,year end,8,7,4,0,5.0125,6.9
+us_goods,consensus,repeat,other,103,64,32,0,5.711650485,8.161165049
+us_goods,consensus,unbiased,2010–18,27,0,0,0,2.425925926,2.425925926
+us_goods,consensus,unbiased,2019–26,87,0,0,0,6.555172414,6.555172414
+us_goods,consensus,unbiased,year end,8,0,0,0,5.0125,5.0125
+us_goods,consensus,unbiased,other,106,0,0,0,5.619811321,5.619811321

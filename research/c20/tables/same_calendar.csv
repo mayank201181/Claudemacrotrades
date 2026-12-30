@@ -1,0 +1,46 @@
+release,slot,period,time_utc,surprise,ready,lean,year_end_window
+us_claims,last Saturday,2006-12-30,2007-01-04 13:30:00+00:00,11,False,0,False
+us_claims,last Saturday,2007-12-29,2008-01-03 13:30:00+00:00,-9,False,0,False
+us_claims,last Saturday,2008-12-27,2008-12-31 13:30:00+00:00,-83,False,0,True
+us_claims,last Saturday,2009-12-26,2009-12-31 13:30:00+00:00,-28,False,0,True
+us_claims,last Saturday,2010-12-25,2010-12-30 13:30:00+00:00,-28,True,-1,True
+us_claims,last Saturday,2011-12-31,2012-01-05 13:30:00+00:00,-3,True,-1,False
+us_claims,last Saturday,2012-12-29,2013-01-03 13:30:00+00:00,16,True,-1,False
+us_claims,last Saturday,2013-12-28,2014-01-02 13:30:00+00:00,5,True,-1,True
+us_claims,last Saturday,2014-12-27,2014-12-31 13:30:00+00:00,11,True,-1,True
+us_claims,last Saturday,2015-12-26,2015-12-31 13:30:00+00:00,13,True,-1,True
+us_claims,last Saturday,2016-12-31,2017-01-05 13:30:00+00:00,-27,True,-1,False
+us_claims,last Saturday,2017-12-30,2018-01-04 13:30:00+00:00,9,True,-1,False
+us_claims,last Saturday,2018-12-29,2019-01-03 13:30:00+00:00,11,True,-1,False
+us_claims,last Saturday,2019-12-28,2020-01-02 13:30:00+00:00,0,True,-1,True
+us_claims,last Saturday,2020-12-26,2020-12-31 13:30:00+00:00,-45,True,-1,True
+us_claims,last Saturday,2021-12-25,2021-12-30 13:30:00+00:00,-7,True,0,True
+us_claims,last Saturday,2022-12-31,2023-01-05 13:30:00+00:00,-26,True,0,False
+us_claims,last Saturday,2023-12-30,2024-01-04 13:30:00+00:00,-15,True,0,False
+us_claims,last Saturday,2024-12-28,2025-01-02 13:30:00+00:00,-11,True,0,True
+us_claims,last Saturday,2025-12-27,2025-12-31 13:30:00+00:00,-20,True,0,True
+cn_mfg,December,2009-12,2010-01-01 01:00:00+00:00,1.2,False,0,True
+cn_mfg,December,2010-12,2011-01-01 01:00:00+00:00,-1.8,False,0,True
+cn_mfg,December,2011-12,2012-01-01 01:00:00+00:00,1,False,0,True
+cn_mfg,December,2012-12,2013-01-01 01:00:00+00:00,-0.4,False,0,True
+cn_mfg,December,2013-12,2014-01-01 01:00:00+00:00,-0.3,True,0,True
+cn_mfg,December,2014-12,2015-01-01 01:00:00+00:00,0.1,True,0,True
+cn_mfg,December,2015-12,2016-01-01 01:00:00+00:00,-0.2,True,0,True
+cn_mfg,December,2016-12,2017-01-01 01:00:00+00:00,-0.2,True,0,True
+cn_mfg,December,2017-12,2017-12-31 00:42:00+00:00,0,True,0,True
+cn_mfg,December,2018-12,2018-12-31 01:00:00+00:00,-0.6,True,0,True
+cn_mfg,December,2019-12,2019-12-31 01:00:00+00:00,0.1,True,-1,True
+cn_mfg,December,2020-12,2020-12-31 01:00:00+00:00,-0.1,True,0,True
+cn_mfg,December,2021-12,2021-12-31 01:00:00+00:00,0.3,True,0,True
+cn_mfg,December,2022-12,2022-12-31 01:30:00+00:00,-1,True,0,True
+cn_mfg,December,2023-12,2023-12-31 01:30:00+00:00,-0.6,True,0,True
+cn_mfg,December,2024-12,2024-12-31 01:30:00+00:00,-0.2,True,0,True
+cn_mfg,December,2025-12,2025-12-31 01:30:00+00:00,0.9,True,0,True
+cn_nonmfg,December,2018-12,2018-12-31 01:00:00+00:00,0.6,False,0,True
+cn_nonmfg,December,2019-12,2019-12-31 01:00:00+00:00,-0.7,False,0,True
+cn_nonmfg,December,2020-12,2020-12-31 01:00:00+00:00,-0.6,False,0,True
+cn_nonmfg,December,2021-12,2021-12-31 01:00:00+00:00,0.7,True,0,True
+cn_nonmfg,December,2022-12,2022-12-31 01:30:00+00:00,-4.2,True,0,True
+cn_nonmfg,December,2023-12,2023-12-31 01:30:00+00:00,-0.1,True,0,True
+cn_nonmfg,December,2024-12,2024-12-31 01:30:00+00:00,2,True,0,True
+cn_nonmfg,December,2025-12,2025-12-31 01:30:00+00:00,0.6,True,0,True

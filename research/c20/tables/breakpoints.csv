@@ -1,0 +1,46 @@
+release,benchmark,model,kind,base,raw,gate,active,measure,measure_now,benchmark_below_for_up,benchmark_above_for_down,absolute_input_needed,alternate_forecast,alternate_lean
+jp_ip,consensus,plans,bridge,1.2,-0.17875,0.218868194,0,benchmark in release units,0.485,-0.390472776,1.360472776,,1.3,0
+jp_ip,consensus,exports,surprise,1.2,-0.81677332,0.1751983125,-1,mean signed input z,-1.851542778,,,0.3971569128,1.3,-1
+jp_ip,consensus,flash,surprise,1.2,0.197387566,0.230483307,0,mean signed input z,0.4474577136,,,0.5224824221,1.3,0
+jp_retail,consensus,households,change,2.4,0.23579368,0.2828478365,0,benchmark in release units,3.34317472,2.211783374,4.474566066,,2.7,0
+jp_retail,consensus,confidence,surprise,2.4,0.034899149,0.153583113,0,mean signed input z,0.1237081968,,,0.5444112684,2.7,0
+jp_retail,consensus,chains,bridge,2.4,-0.0125,,0,benchmark in release units,2.35,,,,2.7,
+cn_mfg,consensus,activity,surprise,49.5,-0.0315829388,0.083485266,0,mean signed input z,-0.2052035326,,,0.5424280372,49.4,0
+cn_mfg,consensus,physical,value,49.5,0.0326508011,0.1626124685,0,mean signed input z,0.2121417443,,,1.056540469,49.4,0
+cn_mfg,consensus,month,season,49.5,-0.105882353,0.210596259,0,historical mean surprise,-0.105882353,,,0.210596259,49.4,0
+cn_nonmfg,consensus,activity,surprise,49.7,-0.00345919442,0.1811877905,0,mean signed input z,-0.009969280821,,,0.5221770579,,
+cn_nonmfg,consensus,physical,value,49.7,0.0736100779,0.3352143495,0,mean signed input z,0.2121417442,,,0.9660763692,,
+cn_nonmfg,consensus,month,season,49.7,-0.2125,0.853659425,0,historical mean surprise,-0.2125,,,0.853659425,,
+cn_nonmfg,seasonal,activity,surprise,50.1,-0.0070531485,0.249436256,0,mean signed input z,-0.009969280795,,,0.3525659606,,
+cn_nonmfg,seasonal,physical,value,50.1,0.15008778,0.51072212,0,mean signed input z,0.2121417439,,,0.7218807632,,
+cn_nonmfg,seasonal,month,season,50.1,-1.52058824,0.972679695,-1,historical mean surprise,-1.52058824,,,0.972679695,,
+us_chicago,consensus,east,surprise,55.9,-0.151782478,0.4105784745,0,mean signed input z,-0.1205313842,,,0.3260428511,56.6,0
+us_chicago,consensus,regions,change,55.9,0.109823586,0.441838491,0,benchmark in release units,56.33929434,54.57194038,58.10664831,,56.6,0
+us_chicago,consensus,late,level,55.9,-0.81860747,0.4959886185,-1,benchmark in release units,52.62557012,50.64161565,54.60952459,,56.6,-1
+us_claims,consensus,week,season,190,-11.3,14.7240039,0,historical mean surprise,-11.3,,,14.7240039,185,0
+us_claims,consensus,states,value,190,,1.47768629,0,mean signed input z,,,,0.6142427929,185,
+us_claims,consensus,adp,value,190,2.26712079,1.14448544,1,mean signed input z,0.9423939406,,,0.4757382794,185,1
+kr_exports,consensus,partial,direct,,,0.52642357,0,benchmark in release units,95.3387097,93.23301542,97.44440398,,,
+kr_exports,consensus,calendar,value,,,0.480403444,0,mean signed input z,0.01151345755,,,0.467482119,,
+kr_exports,consensus,prices,value,,,0.59762267,0,mean signed input z,-1.740346912,,,0.5815485206,,
+kr_exports,seasonal,partial,direct,103.9,-2.14032258,1.24381587,-1,benchmark in release units,95.33870968,90.3634462,100.3139732,,,
+kr_exports,seasonal,calendar,value,103.9,0.0270718324,1.31662644,0,mean signed input z,0.01151345755,,,0.5599518499,,
+kr_exports,seasonal,prices,value,103.9,-4.09211392,1.847549845,-1,mean signed input z,-1.740346912,,,0.7857497936,,
+kr_cpi,consensus,base_roll,direct,,,0.0185519484,0,benchmark in release units,2.55845482,2.484247026,2.632662614,,,
+kr_cpi,consensus,fuel,value,,,0.0269616644,0,mean signed input z,-0.459096574,,,0.5133155374,,
+kr_cpi,consensus,won,value,,,0.03926633145,0,mean signed input z,-0.4253563593,,,0.7475806289,,
+kr_cpi,seasonal,base_roll,direct,2.7,-0.0353862955,0.03721186985,0,benchmark in release units,2.558454818,2.409607339,2.707302297,,,
+kr_cpi,seasonal,fuel,value,2.7,-0.0479840086,0.04972280935,0,mean signed input z,-0.459096574,,,0.475732897,,
+kr_cpi,seasonal,won,value,2.7,-0.0444575376,0.0720183485,0,mean signed input z,-0.4253563593,,,0.6890499153,,
+in_iip,consensus,core,bridge,5.5,-0.3175,1.127329355,0,benchmark in release units,4.23,-0.27931742,8.73931742,,,
+in_iip,consensus,momentum,delta,5.5,0.325,1.050549925,0,benchmark in release units,6.8,2.5978003,11.0021997,,,
+in_iip,consensus,festival,flag,5.5,-0.624337361,0.255574561,-1,festival indicator,-1.000000002,,,0.4093533038,,
+us_dallas,consensus,east,surprise,6.5,-0.368468648,0.98899663,0,mean signed input z,-0.1205313842,,,0.3235149949,,
+us_dallas,consensus,level,level,6.5,-2.61770172,1.061226235,-1,benchmark in release units,-3.97080688,-8.21571182,0.27409806,,,
+us_dallas,consensus,regions,change,6.5,-0.828762029,0.90936207,0,benchmark in release units,3.184951884,-0.452496396,6.822400164,,,
+us_dallas,seasonal,east,surprise,4.9,-0.255922258,1.023984285,0,mean signed input z,-0.1205313839,,,0.4822645906,,
+us_dallas,seasonal,level,level,4.9,-2.21770172,1.185175875,-1,benchmark in release units,-3.97080688,-8.71151038,0.76989662,,,
+us_dallas,seasonal,regions,change,4.9,-0.428762029,0.74876256,0,benchmark in release units,3.184951884,0.189901644,6.180002124,,,
+us_goods,consensus,imports,surprise,-148,-7.00246335,1.17527509,-1,mean signed input z,-2.334586271,,,0.391830839,-145.8,-1
+us_goods,consensus,demand,surprise,-148,0.298985144,0.3093304155,0,mean signed input z,0.09968015217,,,0.103129214,-145.8,0
+us_goods,consensus,external,surprise,-148,-1.44897954,1.08916475,-1,mean signed input z,-0.4830825342,,,0.3631220821,-145.8,-1
