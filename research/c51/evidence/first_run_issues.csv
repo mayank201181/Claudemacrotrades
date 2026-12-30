@@ -1,0 +1,6 @@
+input,reason,resolution,checked_utc
+MT4 NOK minute history,ValueError need at least one array to concatenate,No pre-2005 marks in the pinned file. Active BID available from August 2003.,2026-12-27
+MT4 SEK minute history,ValueError need at least one array to concatenate,No pre-2005 marks in the pinned file. Active BID available from August 2003.,2026-12-27
+Brent cash FRED,RuntimeError brent.csv HTTP 503,Used EIA Europe Brent physical assessment XLS. The offline replay logs the absence of the failed FRED response.,2026-12-27
+10y daily SE,ValueError Missing column provided to 'parse_dates': 'Date',HTML response instead of CSV. Used ECB monthly IRS convergence yield.,2026-12-27
+10y daily DE,ValueError Missing column provided to 'parse_dates': 'Date',HTML response instead of CSV. Used ECB monthly IRS convergence yield.,2026-12-27

@@ -1,0 +1,6 @@
+input,reason
+MT4 NOK minute history,ValueError need at least one array to concatenate
+MT4 SEK minute history,ValueError need at least one array to concatenate
+Brent cash FRED,FileNotFoundError brent.csv
+10y daily SE,ValueError Missing column provided to 'parse_dates': 'Date'
+10y daily DE,ValueError Missing column provided to 'parse_dates': 'Date'
