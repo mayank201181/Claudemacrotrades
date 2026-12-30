@@ -70,7 +70,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [134](docs/status/134.md) · 29 Dec · Review the eleven remaining Opus reading jobs. Keep them running pending approval.
 - [157](docs/status/157.md) · 29 Dec · Choose the permanent News writer after the shared-package comparison.
 - [138](docs/status/138.md) · 31 Dec · Show actual costs and ask whether to renew the paid-job trial.
-- [158](docs/status/158.md) · After 1 Jan comparison · Await explicit approval to stop digests. Change watchdog first, then both digests, then Gemini feeds check.
 
 ### Checks, builds and dates
 - [31](docs/status/31.md) · 27 Nov · Add the second source field to the Exa prompt on replacement — no result recorded.
@@ -125,7 +124,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [151](docs/status/151.md), [157](docs/status/157.md) · 31 Dec · Wed done (Codex 25 points of its week, Grok 14). Codex as fact checker tried Wed: stricter and faster than Neon, 5 points. Repeat Thu with Mac awake and app open, then report both days together.
 - [156](docs/status/156.md) · 30 Dec 22:20 · Build the second caption check and Gemini listening for videos without captions (owner’s yes, 28 Dec 10:35).
 - [159](docs/status/159.md) · 30 Dec 22:15 · Check Codex’s vol percentile maps. A Maps tab goes live only if they work.
-- [158](docs/status/158.md) · 30 Dec–1 Jan · Check expanded search against both digests each morning and watch transcription credits. Searches stop below 2,000. Backup for failed YouTube feeds live since 30 Dec, at most 2,000 credits a day.
+- [158](docs/status/158.md) · 30 Dec · Opus YouTube and Podcast digests run on (he likes them), comparison closed. Watch transcription credits: 17,137 of 30,000 used 30 Dec, captions paid once a night since then. Searches stop below 2,000. Backup for failed YouTube feeds, at most 2,000 credits a day.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.
 - [139](docs/status/139.md) · Around 31 Dec · Judge unique finds. At next approved edit split late news, search More and exclude deals from Asia Colour.
