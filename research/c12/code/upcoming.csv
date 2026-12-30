@@ -1,0 +1,10 @@
+bank,date,release_utc,event,source,clock_note
+BoE,2026-12-17,2026-12-17T12:00:00Z,GB_BOE,https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates,12:00 London | issuer_date_calendar_time
+ECB,2026-12-17,2026-12-17T13:15:00Z,EA_ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,14:15 Frankfurt | issuer_date_calendar_time
+BoJ,2026-12-18,,JP_BOJ,https://www.boj.or.jp/en/mopo/mpmsche_minu/,time unfixed in Tokyo | date_only
+BoC,2027-01-27,2027-01-27T14:45:00Z,CA_BOC,https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/,09:45 Toronto | issuer_snapshot
+Fed,2027-01-27,2027-01-27T19:00:00Z,US_FED,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm,14:00 New York | issuer_date_standard_time
+BoE,2027-02-04,2027-02-04T12:00:00Z,GB_BOE,https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates,12:00 London | issuer_date_standard_time
+ECB,2027-02-04,2027-02-04T13:15:00Z,EA_ECB,https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html,14:15 Frankfurt | issuer_date_standard_time
+RBA,2027-02-09,2027-02-09T03:30:00Z,AU_RBA,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,14:30 Sydney | issuer_snapshot
+RBNZ,2027-02-10,2027-02-10T01:00:00Z,NZ_RBNZ,https://www.rbnz.govt.nz/en/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028,14:00 Auckland | issuer_snapshot

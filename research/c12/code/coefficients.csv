@@ -1,0 +1,724 @@
+group,horizon,feature,log_odds,n,clock,window,fit
+All,0,intercept_BoC,-0.132624744219,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,intercept_BoE,0.123174236835,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,intercept_BoJ,0.0253128279321,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,intercept_ECB,0.180531875927,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,intercept_Fed,0.324765164699,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,intercept_RBA,-0.136702173054,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,intercept_RBNZ,-0.146639676352,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,fx_5d_pct,0.115883803968,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,fx_21d_pct,-0.0608244943114,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_fx_21d_pct,0.177422955693,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,fx_63d_pct,0.0374064708398,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_fx_63d_pct,0.320610787875,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,z_5d,-0.0607663448265,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_z_5d,0.4488746658,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,z_21d,0.194892016661,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_z_21d,-0.270210459038,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,z_63d,-0.140364969954,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_z_63d,-0.134932460507,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,above_50,-0.135423143445,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_above_50,0.320610787875,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,above_200,0.0505468723213,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_above_200,0.0716041169442,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,mom_20_sign,0.00766556227394,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_mom_20_sign,0.177422955693,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,from_high_pct,-0.00222863589853,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_from_high_pct,0.4488746658,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,from_low_pct,0.064449274977,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_from_low_pct,0.4488746658,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,y2_5_bp,0.0210076103061,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_y2_5_bp,0.221900173402,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,y2_21_bp,-0.0919973190191,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_y2_21_bp,0.124999445218,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,repricing_bp,-0.186209141365,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_repricing_bp,-0.139406547487,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,tff_net,0.121248001298,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_tff_net,-0.104632525244,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,tff_pctile,-0.131187112335,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_tff_pctile,-0.270155725471,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,tff_change,0.0103834880888,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_tff_change,0.344594911222,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,rv_ratio,-0.0886550948121,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,missing_rv_ratio,-0.270210459038,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,dxy_5d_pct,0.00160676275662,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,0,priced_bp,0.144763433013,1816,17 NY (US DXY daily),last strictly before to first strictly after +0 observed sessions,in-sample
+All,1,intercept_BoC,0.0576989419951,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,intercept_BoE,0.141292020393,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,intercept_BoJ,-0.0337453716932,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,intercept_ECB,0.0802845650358,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,intercept_Fed,0.255678237079,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,intercept_RBA,-0.0478704330583,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,intercept_RBNZ,-0.0326655438053,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,fx_5d_pct,-0.0197618954395,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,fx_21d_pct,0.142090084532,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_fx_21d_pct,0.185924572791,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,fx_63d_pct,0.0907452848358,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_fx_63d_pct,0.374314737062,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,z_5d,0.0143499512216,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_z_5d,-0.0740586614754,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,z_21d,-0.0345495742735,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_z_21d,0.0532142905198,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,z_63d,-0.126639230001,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_z_63d,0.218105400981,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,above_50,-0.126034103807,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_above_50,0.374314737062,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,above_200,0.114141952576,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_above_200,0.434127911172,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,mom_20_sign,-0.00630345793119,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_mom_20_sign,0.185924572791,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,from_high_pct,-0.0699201836018,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_from_high_pct,-0.0740586614754,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,from_low_pct,-0.0767179163075,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_from_low_pct,-0.0740586614754,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,y2_5_bp,-0.028221966306,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_y2_5_bp,0.400520211038,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,y2_21_bp,0.00588536789891,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_y2_21_bp,0.14846279968,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,repricing_bp,-0.13333857918,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_repricing_bp,0.0654946129278,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,tff_net,-0.0627264826381,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_tff_net,0.0699353805734,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,tff_pctile,0.0293793732395,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_tff_pctile,-0.748586804618,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,tff_change,-0.0385493628463,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_tff_change,0.584078451847,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,rv_ratio,-0.0885773079663,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,missing_rv_ratio,0.0532142905198,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,dxy_5d_pct,-0.0401699502139,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,1,priced_bp,0.124935245333,1816,17 NY (US DXY daily),last strictly before to first strictly after +1 observed sessions,in-sample
+All,5,intercept_BoC,-0.0348965748533,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,intercept_BoE,0.0946937394203,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,intercept_BoJ,-0.00814607289447,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,intercept_ECB,-0.0134502951396,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,intercept_Fed,-0.0756155766276,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,intercept_RBA,0.0690069371204,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,intercept_RBNZ,-0.0770237813425,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,fx_5d_pct,0.152242154603,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,fx_21d_pct,0.169728692249,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_fx_21d_pct,0.0546410905812,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,fx_63d_pct,0.0136635881636,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_fx_63d_pct,0.0998671553126,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,z_5d,-0.077730792372,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_z_5d,0.674369619247,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,z_21d,-0.1077516463,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_z_21d,0.235282106543,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,z_63d,-0.0472069665379,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_z_63d,-0.44273595866,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,above_50,-0.145155471369,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_above_50,0.0998671553126,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,above_200,0.0358490980772,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_above_200,0.581995542938,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,mom_20_sign,0.0467184474625,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_mom_20_sign,0.0546410905812,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,from_high_pct,-0.0282609916179,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_from_high_pct,0.674369619247,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,from_low_pct,-0.0193054974298,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_from_low_pct,0.674369619247,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,y2_5_bp,-0.0691220800552,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_y2_5_bp,0.341229249121,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,y2_21_bp,-0.00721306707858,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_y2_21_bp,-0.0267403605231,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,repricing_bp,-0.0465655648544,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_repricing_bp,-0.401265822311,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,tff_net,0.113996217218,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_tff_net,-0.0712684649497,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,tff_pctile,-0.0556607873117,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_tff_pctile,-0.451291449213,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,tff_change,0.0148902526124,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_tff_change,0.404303214943,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,rv_ratio,-0.0876172011173,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,missing_rv_ratio,0.235282106543,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,dxy_5d_pct,0.100541378318,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+All,5,priced_bp,0.0748907649105,1816,17 NY (US DXY daily),last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,0,intercept_BoE,0.0790185488692,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,fx_5d_pct,-0.232000515879,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,fx_21d_pct,0.29788124097,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,fx_63d_pct,0.473660614026,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,z_5d,-0.137753366847,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,z_21d,0.0445439245654,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_z_21d,-0.252062983654,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,z_63d,-0.444438899879,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_z_63d,-0.0721262891011,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,above_50,0.128088096343,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,above_200,-0.117433953755,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,mom_20_sign,-0.0184375564999,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,from_high_pct,-0.189821372181,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,from_low_pct,0.0468403482229,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,y2_5_bp,0.0788125477763,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_y2_5_bp,0.22048674765,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,y2_21_bp,-0.2503266729,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,repricing_bp,-0.541192844999,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_repricing_bp,-0.290932361662,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,tff_net,0.124702356399,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_tff_net,0.0342924406854,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,tff_pctile,-0.108104964382,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_tff_pctile,0.0102005569986,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,tff_change,-0.337645597538,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_tff_change,0.0342924406854,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,rv_ratio,-0.0736605592137,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,missing_rv_ratio,-0.252062983654,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,dxy_5d_pct,-0.159002136376,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,0,priced_bp,0.287548710648,281,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoE,1,intercept_BoE,0.241234347317,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,fx_5d_pct,-0.395648534982,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,fx_21d_pct,-0.0646878052007,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,fx_63d_pct,0.394942121281,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,z_5d,0.317599506858,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,z_21d,0.133254253481,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_z_21d,0.217353446716,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,z_63d,-0.420972163506,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_z_63d,1.00189092548,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,above_50,0.144238346539,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,above_200,0.132081492701,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,mom_20_sign,0.116837563323,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,from_high_pct,-0.378961367818,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,from_low_pct,-0.0423041816715,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,y2_5_bp,-0.115566779195,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_y2_5_bp,0.287128158759,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,y2_21_bp,-0.00833159827198,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,repricing_bp,-0.351926049317,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_repricing_bp,-0.398391028255,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,tff_net,0.371653238013,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_tff_net,0.127662277986,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,tff_pctile,-0.168882841496,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_tff_pctile,-0.611001855247,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,tff_change,-0.219270602152,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_tff_change,0.127662277986,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,rv_ratio,-0.20737205305,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,missing_rv_ratio,0.217353446716,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,dxy_5d_pct,0.0349157164623,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,1,priced_bp,0.282662387398,281,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoE,5,intercept_BoE,0.134891047531,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,fx_5d_pct,0.238461620378,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,fx_21d_pct,-0.165294122274,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,fx_63d_pct,-0.284641335359,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,z_5d,-0.313727229929,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,z_21d,0.209117357426,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_z_21d,-0.386479199712,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,z_63d,0.188258054937,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_z_63d,0.428323738465,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,above_50,-0.0697348399606,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,above_200,0.0590694345417,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,mom_20_sign,-0.0284698667415,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,from_high_pct,0.127824695147,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,from_low_pct,0.209839540422,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,y2_5_bp,0.0114692835927,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_y2_5_bp,0.281004479268,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,y2_21_bp,-0.0538366997751,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,repricing_bp,-0.0425123376872,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_repricing_bp,0.149264959786,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,tff_net,-0.0721482835349,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_tff_net,0.141773344334,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,tff_pctile,0.113875301718,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_tff_pctile,-0.433815552132,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,tff_change,-0.085720396522,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_tff_change,0.141773344334,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,rv_ratio,-0.168435875775,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,missing_rv_ratio,-0.386479199712,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,dxy_5d_pct,0.125528152036,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoE,5,priced_bp,0.0594232758139,281,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,0,intercept_ECB,0.223213582181,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,fx_5d_pct,0.0674798093656,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,fx_21d_pct,-0.300667270463,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,fx_63d_pct,0.0373912212479,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,z_5d,0.30803732082,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,z_21d,0.496639383191,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_z_21d,-0.369202628807,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,z_63d,-0.160880558541,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_z_63d,-0.741578179454,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,above_50,-0.3996483525,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,above_200,0.054226884264,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,mom_20_sign,0.106737636221,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,from_high_pct,0.108567657697,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,from_low_pct,0.140060320937,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,y2_5_bp,0.0752516509048,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_y2_5_bp,0.304799669555,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,y2_21_bp,-0.0448102026531,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,repricing_bp,-0.180415699496,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,tff_net,-0.00129368303046,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_tff_net,0.213664440839,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,tff_pctile,0.0767278008976,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_tff_pctile,-0.567303277806,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,tff_change,0.0693666427446,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_tff_change,0.213664440839,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,rv_ratio,-0.0747441787506,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,missing_rv_ratio,-0.369202628807,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,dxy_5d_pct,0.406429408801,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,0,priced_bp,0.166357679171,298,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+ECB,1,intercept_ECB,0.331683755187,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,fx_5d_pct,0.636573077029,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,fx_21d_pct,-0.144949255908,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,fx_63d_pct,-0.095562291414,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,z_5d,-0.672947229745,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,z_21d,0.218362501854,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_z_21d,-0.0602945890425,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,z_63d,0.0579873320461,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_z_63d,0.0646784455266,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,above_50,-0.415411745092,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,above_200,0.000823517018075,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,mom_20_sign,0.472992409199,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,from_high_pct,0.0796328862202,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,from_low_pct,0.0833847658194,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,y2_5_bp,-0.0130716723434,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_y2_5_bp,0.376511926866,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,y2_21_bp,0.119364008248,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,repricing_bp,-0.136766714355,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,tff_net,-0.251962166272,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_tff_net,0.0737573867338,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,tff_pctile,-0.0555423991378,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_tff_pctile,-0.667563097485,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,tff_change,-0.0615598812661,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_tff_change,0.0737573867338,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,rv_ratio,-0.00532848446642,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,missing_rv_ratio,-0.0602945890425,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,dxy_5d_pct,0.138748927786,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,1,priced_bp,0.108837177359,298,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+ECB,5,intercept_ECB,-0.0827052297812,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,fx_5d_pct,-0.543751205437,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,fx_21d_pct,0.290649838504,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,fx_63d_pct,0.0723130841767,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,z_5d,0.148323112716,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,z_21d,-0.407401429136,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_z_21d,0.0266720612443,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,z_63d,0.0890164671003,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_z_63d,-0.48653587036,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,above_50,-0.167945570847,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,above_200,0.0570015690397,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,mom_20_sign,0.279063992113,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,from_high_pct,-0.227172924403,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,from_low_pct,-0.0127284501616,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,y2_5_bp,-0.0755866288339,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_y2_5_bp,0.483926304915,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,y2_21_bp,0.0786796990134,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,repricing_bp,-0.0338739770361,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,tff_net,0.580946310976,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_tff_net,-0.030177418305,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,tff_pctile,-0.52946027412,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_tff_pctile,0.0186129074161,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,tff_change,-0.0745879263663,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_tff_change,-0.030177418305,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,rv_ratio,-0.0458284684846,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,missing_rv_ratio,0.0266720612443,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,dxy_5d_pct,-0.370077284713,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+ECB,5,priced_bp,0.067764420801,298,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,0,intercept_Fed,0.472223168272,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,fx_5d_pct,-0.10444653802,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,fx_21d_pct,0.173013127819,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,fx_63d_pct,0.732718985026,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,z_5d,0.0436929420697,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,z_21d,-0.0493628689417,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,z_63d,-0.681015643678,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,above_50,-0.06316086779,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,above_200,-0.0988516593985,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,mom_20_sign,-0.130920145166,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,from_high_pct,-0.211583138791,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,from_low_pct,-0.129773314948,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,y2_5_bp,0.220457311547,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,y2_21_bp,-0.0362139676934,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,repricing_bp,0.027123926056,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,missing_repricing_bp,0.281026933785,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,tff_net,0.0168839642576,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,missing_tff_net,-0.206935716922,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,tff_pctile,-0.329252213905,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,missing_tff_pctile,-0.127058698006,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,tff_change,-0.306015608168,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,missing_tff_change,-0.206935716922,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,rv_ratio,-0.0698114161528,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,0,priced_bp,0.0678023960078,215,DXY daily proxy,last strictly before to first strictly after +0 observed sessions,in-sample
+Fed,1,intercept_Fed,0.114224462244,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,fx_5d_pct,-0.563710808979,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,fx_21d_pct,0.230771938585,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,fx_63d_pct,0.573856203318,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,z_5d,0.465777404232,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,z_21d,0.0905315205684,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,z_63d,-0.368723265299,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,above_50,-0.0385498654846,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,above_200,-0.150913013554,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,mom_20_sign,-0.471042841853,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,from_high_pct,0.181056775833,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,from_low_pct,-0.104970638265,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,y2_5_bp,0.0852145901438,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,y2_21_bp,-0.119154419303,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,repricing_bp,0.0621303539848,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,missing_repricing_bp,0.287678918845,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,tff_net,-0.0286545054677,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,missing_tff_net,-0.0173940600542,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,tff_pctile,-0.0582699473552,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,missing_tff_pctile,0.215524849959,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,tff_change,-0.373552682906,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,missing_tff_change,-0.0173940600542,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,rv_ratio,-0.231931533279,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,1,priced_bp,0.0148913689224,215,DXY daily proxy,last strictly before to first strictly after +1 observed sessions,in-sample
+Fed,5,intercept_Fed,-0.21031058839,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,fx_5d_pct,-0.531083217213,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,fx_21d_pct,0.00978629959905,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,fx_63d_pct,0.356956754531,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,z_5d,0.507427462404,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,z_21d,0.247691776483,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,z_63d,-0.200408511232,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,above_50,-0.0215181034903,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,above_200,-0.245130189346,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,mom_20_sign,-0.2459978462,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,from_high_pct,-0.0394272362942,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,from_low_pct,0.157277207941,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,y2_5_bp,-0.224079498978,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,y2_21_bp,-0.13838088905,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,repricing_bp,0.129466389258,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,missing_repricing_bp,-0.877030955612,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,tff_net,-0.583459523315,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,missing_tff_net,0.201466403999,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,tff_pctile,0.496678747252,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,missing_tff_pctile,-0.107464781369,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,tff_change,-0.0798790098303,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,missing_tff_change,0.201466403999,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,rv_ratio,-0.203661123149,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+Fed,5,priced_bp,0.253988588263,215,DXY daily proxy,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,0,intercept_BoJ,-0.155632386477,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,fx_5d_pct,0.414892088485,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,fx_21d_pct,0.384972633846,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,fx_63d_pct,-0.780667223225,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,z_5d,-0.449806752366,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,z_21d,0.0819151081012,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_z_21d,-0.323156231519,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,z_63d,0.404201490958,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_z_63d,-0.0303096634894,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,above_50,0.118562542779,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,above_200,0.0504489797289,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,mom_20_sign,-0.204661622076,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,from_high_pct,-0.0440353837509,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,from_low_pct,-0.00360555222533,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,y2_5_bp,0.132498804584,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,y2_21_bp,-0.170135349925,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,repricing_bp,-0.0969420414695,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_repricing_bp,-0.577058552998,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,tff_net,0.0336184060707,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_tff_net,0.292805639412,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,tff_pctile,-0.138915190296,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_tff_pctile,-0.298553295568,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,tff_change,0.373128062981,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_tff_change,0.292805639412,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,rv_ratio,-0.288494722838,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,missing_rv_ratio,-0.323156231519,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,dxy_5d_pct,0.0567403909279,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,0,priced_bp,0.16880161465,321,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoJ,1,intercept_BoJ,-0.182368447777,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,fx_5d_pct,0.140298645684,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,fx_21d_pct,0.911227575759,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,fx_63d_pct,-0.272683010447,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,z_5d,-0.307166972427,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,z_21d,-0.353444799471,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_z_21d,-0.202880555747,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,z_63d,0.00819119600961,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_z_63d,-0.173523637643,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,above_50,-0.0183486980554,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,above_200,0.367605027505,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,mom_20_sign,-0.291588872763,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,from_high_pct,-0.103647479804,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,from_low_pct,-0.324921947498,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,y2_5_bp,0.0998604926998,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,y2_21_bp,-0.0899039037411,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,repricing_bp,-0.189378136784,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_repricing_bp,-0.562102107211,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,tff_net,-0.432061767872,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_tff_net,0.13483264733,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,tff_pctile,0.112089530831,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_tff_pctile,-0.0147406756627,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,tff_change,0.171749906253,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_tff_change,0.13483264733,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,rv_ratio,-0.0698000836288,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,missing_rv_ratio,-0.202880555747,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,dxy_5d_pct,-0.181452566505,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,1,priced_bp,0.260565908756,321,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoJ,5,intercept_BoJ,-0.0172914615892,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,fx_5d_pct,0.21812138489,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,fx_21d_pct,0.540866898663,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,fx_63d_pct,-0.0929268730264,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,z_5d,-0.124197617107,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,z_21d,-0.233552387113,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_z_21d,-0.189144525029,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,z_63d,-0.116827678582,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_z_63d,-0.615533894344,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,above_50,0.0339227920748,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,above_200,0.159279588541,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,mom_20_sign,-0.197176285746,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,from_high_pct,-0.127172701375,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,from_low_pct,0.0154465898692,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,y2_5_bp,-0.118466042055,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,y2_21_bp,-0.102168661453,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,repricing_bp,-0.129531407333,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_repricing_bp,-0.130082241788,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,tff_net,-0.269388181442,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_tff_net,0.114590980135,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,tff_pctile,-0.0832257069608,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_tff_pctile,-0.349924587336,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,tff_change,0.20212343163,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_tff_change,0.114590980135,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,rv_ratio,-0.219917286574,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,missing_rv_ratio,-0.189144525029,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,dxy_5d_pct,0.145686346108,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoJ,5,priced_bp,0.282933651946,321,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,0,intercept_RBA,-0.161779887124,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,fx_5d_pct,-0.0727487027688,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,fx_21d_pct,-0.132023411,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,fx_63d_pct,0.386642925825,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,z_5d,0.605933381302,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,z_21d,0.167147459038,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,z_63d,-0.409446085566,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,missing_z_63d,-0.489294314751,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,above_50,-0.174259008414,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,above_200,0.105201281377,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,mom_20_sign,-0.0324595547436,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,from_high_pct,0.114512948124,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,from_low_pct,-0.0797865913795,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,y2_5_bp,-0.305661224048,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,y2_21_bp,-0.127714640736,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,repricing_bp,-0.239892655479,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,missing_repricing_bp,-0.472884198003,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,tff_net,0.336945388295,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,missing_tff_net,0.158243352467,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,tff_pctile,-0.1852547692,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,missing_tff_pctile,-0.261355091743,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,tff_change,0.0340100526968,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,missing_tff_change,0.158243352467,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,rv_ratio,0.033306008565,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,dxy_5d_pct,0.189761793507,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,0,priced_bp,0.515781808554,288,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBA,1,intercept_RBA,-0.0667207973415,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,fx_5d_pct,-0.0443716789104,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,fx_21d_pct,-0.135732874469,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,fx_63d_pct,0.335726043596,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,z_5d,0.329807727401,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,z_21d,0.209356965866,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,z_63d,-0.35035776321,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,missing_z_63d,-0.558474347705,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,above_50,-0.162584706365,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,above_200,-0.0327350268376,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,mom_20_sign,-0.0983341628441,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,from_high_pct,-0.0887563052592,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,from_low_pct,0.0764813597461,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,y2_5_bp,-0.125846759127,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,y2_21_bp,0.173495578196,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,repricing_bp,-0.328004601769,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,missing_repricing_bp,-0.00452635192685,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,tff_net,0.073789459968,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,missing_tff_net,0.401228458167,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,tff_pctile,0.0994862001648,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,missing_tff_pctile,-0.982265352457,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,tff_change,-0.0752395809275,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,missing_tff_change,0.401228458167,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,rv_ratio,-0.0622149236929,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,dxy_5d_pct,0.0822094232184,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,1,priced_bp,0.542581832537,288,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBA,5,intercept_RBA,0.209635561731,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,fx_5d_pct,0.2513884775,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,fx_21d_pct,0.0315477704856,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,fx_63d_pct,0.148497042918,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,z_5d,-0.0135745832632,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,z_21d,-0.163503464678,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,z_63d,-0.0759104778172,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,missing_z_63d,-0.728817967792,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,above_50,-0.323566569897,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,above_200,-0.110954542524,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,mom_20_sign,0.266395121596,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,from_high_pct,0.0333197880092,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,from_low_pct,-0.0892927316865,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,y2_5_bp,0.162747475448,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,y2_21_bp,-0.0897164544872,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,repricing_bp,-0.142965185096,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,missing_repricing_bp,0.391712475352,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,tff_net,0.246594253445,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,missing_tff_net,0.143538793912,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,tff_pctile,0.173228376749,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,missing_tff_pctile,-0.698858491992,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,tff_change,-0.0670406702673,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,missing_tff_change,0.143538793912,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,rv_ratio,-0.0925626223904,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,dxy_5d_pct,0.171138888575,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBA,5,priced_bp,0.237556201146,288,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,0,intercept_BoC,-0.13655517356,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,fx_5d_pct,0.300035402734,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,fx_21d_pct,-0.190886973835,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,fx_63d_pct,-0.349069798259,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,z_5d,-0.0936827548094,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,z_21d,-0.126193589108,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,z_63d,0.250797163664,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,above_50,-0.200161046951,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,above_200,0.128688499808,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,mom_20_sign,0.0663656975281,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,from_high_pct,0.109318575374,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,from_low_pct,0.228791112006,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,y2_5_bp,-0.0600186552598,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,y2_21_bp,0.0170233524784,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,repricing_bp,0.405170735315,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,missing_repricing_bp,-0.0237348896032,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,tff_net,0.322140315243,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,missing_tff_net,0.00709035865524,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,tff_pctile,-0.218471424706,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,missing_tff_pctile,-0.103582639419,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,tff_change,0.00739451950971,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,missing_tff_change,0.00709035865524,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,rv_ratio,0.11929815249,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,dxy_5d_pct,-0.11898610793,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,0,priced_bp,-0.422063823509,209,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+BoC,1,intercept_BoC,-0.0312625127133,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,fx_5d_pct,0.187064109197,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,fx_21d_pct,0.679459080032,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,fx_63d_pct,-0.210478353979,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,z_5d,0.0674297975131,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,z_21d,-0.960554494677,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,z_63d,0.249828203307,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,above_50,-0.161756066507,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,above_200,0.279699977388,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,mom_20_sign,-0.0566867032486,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,from_high_pct,-0.0798361521788,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,from_low_pct,-0.396085025127,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,y2_5_bp,-0.0453092755155,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,y2_21_bp,-0.0452627204255,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,repricing_bp,0.0786934169475,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,missing_repricing_bp,-0.11626175844,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,tff_net,0.0483372873266,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,missing_tff_net,0.0948102389011,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,tff_pctile,0.180029637929,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,missing_tff_pctile,-0.0097044815961,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,tff_change,-0.0351130903894,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,missing_tff_change,0.0948102389011,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,rv_ratio,0.0665599670325,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,dxy_5d_pct,-0.0551715149126,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,1,priced_bp,-0.293753093541,209,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+BoC,5,intercept_BoC,-0.0654404402055,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,fx_5d_pct,0.347416221273,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,fx_21d_pct,0.0551093903666,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,fx_63d_pct,-0.051298439787,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,z_5d,0.122442316233,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,z_21d,-0.537598656485,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,z_63d,-0.370170819089,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,above_50,-0.154144257101,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,above_200,0.191498005285,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,mom_20_sign,0.321153145747,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,from_high_pct,0.0847353842254,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,from_low_pct,-0.08022958766,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,y2_5_bp,-0.550283023199,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,y2_21_bp,0.251955803065,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,repricing_bp,-0.106166530055,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,missing_repricing_bp,0.463176738997,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,tff_net,-0.302328197979,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,missing_tff_net,-0.157243357246,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,tff_pctile,0.402126849774,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,missing_tff_pctile,0.165394350805,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,tff_change,0.183141709947,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,missing_tff_change,-0.157243357246,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,rv_ratio,0.018868324033,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,dxy_5d_pct,0.175135875167,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+BoC,5,priced_bp,-0.0933383697036,209,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,0,intercept_RBNZ,-0.162230659377,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,fx_5d_pct,0.423873200924,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,fx_21d_pct,-0.105229638067,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_fx_21d_pct,0.156494835589,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,fx_63d_pct,-0.130201671366,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_fx_63d_pct,0.252922894885,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,z_5d,-0.272626491237,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_z_5d,0.0119375680502,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,z_21d,0.382208177264,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_z_21d,0.355920647497,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,z_63d,0.0635478207265,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_z_63d,0.752854206835,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,above_50,-0.272301561258,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_above_50,0.252922894885,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,above_200,0.17414740305,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_above_200,-0.235003264271,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,mom_20_sign,0.0419110521633,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_mom_20_sign,0.156494835589,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,from_high_pct,0.0922332759894,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_from_high_pct,0.0119375680502,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,from_low_pct,0.0578279366094,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_from_low_pct,0.0119375680502,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,y2_5_bp,-0.0102760640368,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_y2_5_bp,-0.0817190991239,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,y2_21_bp,0.17102832018,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_y2_21_bp,0.487767764017,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,repricing_bp,-0.444891932534,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,tff_net,0.0354114215677,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_tff_net,-0.469055282885,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,tff_pctile,0.000573181936728,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_tff_pctile,0.590648833115,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,tff_change,-0.384376945786,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_tff_change,-0.0837350040193,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,rv_ratio,-0.0680258858931,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,missing_rv_ratio,0.355920647497,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,dxy_5d_pct,0.15520242374,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,0,priced_bp,0.186116007836,204,17 NY,last strictly before to first strictly after +0 observed sessions,in-sample
+RBNZ,1,intercept_RBNZ,-0.0672013631336,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,fx_5d_pct,-0.159206249171,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,fx_21d_pct,-0.29625835836,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_fx_21d_pct,0.220418495301,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,fx_63d_pct,-0.0217344027528,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_fx_63d_pct,0.363340257014,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,z_5d,0.299747807794,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_z_5d,-0.150238148659,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,z_21d,0.254622905799,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_z_21d,0.246366016933,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,z_63d,-0.108409595793,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_z_63d,0.601381096292,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,above_50,-0.187736784977,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_above_50,0.363340257014,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,above_200,0.150878145575,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_above_200,0.0530946614654,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,mom_20_sign,0.111651976595,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_mom_20_sign,0.220418495301,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,from_high_pct,-0.0247923416598,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_from_high_pct,-0.150238148659,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,from_low_pct,-0.0460563887782,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_from_low_pct,-0.150238148659,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,y2_5_bp,0.0543867775125,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_y2_5_bp,0.126314374228,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,y2_21_bp,0.148246824543,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_y2_21_bp,0.488434024135,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,repricing_bp,-0.537457674228,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,tff_net,-0.18406772993,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_tff_net,-0.36157735896,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,tff_pctile,0.180236279447,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_tff_pctile,0.130296792798,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,tff_change,-0.257985786882,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_tff_change,0.120784215466,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,rv_ratio,-0.154378847193,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,missing_rv_ratio,0.246366016933,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,dxy_5d_pct,0.0521243975697,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,1,priced_bp,0.482599517007,204,17 NY,last strictly before to first strictly after +1 observed sessions,in-sample
+RBNZ,5,intercept_RBNZ,0.111608473745,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,fx_5d_pct,0.195889578884,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,fx_21d_pct,0.504084685935,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_fx_21d_pct,0.0449488385053,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,fx_63d_pct,0.0199473442263,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_fx_63d_pct,0.0741835531354,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,z_5d,-0.188974538013,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_z_5d,0.496486322726,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,z_21d,-0.0309152983924,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_z_21d,0.78551732118,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,z_63d,-0.0861972195065,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_z_63d,0.320617715593,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,above_50,-0.13971570612,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_above_50,0.0741835531354,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,above_200,0.108959713849,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_above_200,0.456100540385,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,mom_20_sign,-0.161788854854,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_mom_20_sign,0.0449488385053,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,from_high_pct,-0.0297362283419,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_from_high_pct,0.496486322726,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,from_low_pct,-0.0509338598454,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_from_low_pct,0.496486322726,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,y2_5_bp,-0.0263437864136,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_y2_5_bp,-0.199968232892,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,y2_21_bp,0.270379551626,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_y2_21_bp,0.32342294293,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,repricing_bp,-0.520919644382,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,tff_net,0.132773448617,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_tff_net,-0.502978820221,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,tff_pctile,-0.209198136106,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_tff_pctile,-0.149015925249,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,tff_change,-0.186625923117,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_tff_change,0.000505150722588,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,rv_ratio,-0.0485235528416,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,missing_rv_ratio,0.78551732118,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,dxy_5d_pct,0.0988426994679,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample
+RBNZ,5,priced_bp,0.162893717109,204,17 NY,last strictly before to first strictly after +5 observed sessions,in-sample

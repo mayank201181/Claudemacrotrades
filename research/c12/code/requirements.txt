@@ -1,0 +1,12 @@
+# Tested with CPython 3.12. The last seven packages are only needed for --raw.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.5
+requests==2.32.3
+pyarrow==20.0.0
+lxml==6.2.1
+openpyxl==3.1.5
+xlrd==2.0.1
+exchange-calendars==4.13.4
+zstandard==0.24.0

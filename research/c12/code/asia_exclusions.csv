@@ -1,0 +1,19 @@
+bank,date,release_utc,delivered_bp,source,clock_note,decision_note,exclude
+BoJ,2001-09-18,2001-09-18T09:48:00Z,,BoJ minutes@70a90d3 + BIS,Meeting end proxy JST,"Current-account target or transition, no comparable bp",Decision advanced within meeting after 9/11 (minutes section I)
+RBNZ,2001-09-19,,-50,NZ OCR@735132b + BIS,Date only,OCR,Intermeeting cut after 9/11 (Governor speech 2001-11-21)
+BoJ,2003-03-25,2003-03-25T02:41:00Z,,BoJ minutes@70a90d3 + BIS,Meeting end proxy JST,"Current-account target or transition, no comparable bp",Ad hoc Iraq response (minutes section I)
+BoJ,2008-09-18,2008-09-18T06:42:00Z,0,BoJ minutes@70a90d3 + BIS,Meeting end proxy JST,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2008-09-29,2008-09-29T13:45:00Z,0,BoJ minutes@70a90d3 + BIS,Meeting end proxy JST,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2008-10-14,2008-10-14T12:34:00Z,0,BoJ minutes@70a90d3 + BIS,Meeting end proxy JST,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2008-12-02,2008-12-02T05:29:00Z,0,BoJ minutes@70a90d3 + BIS,Meeting end proxy JST,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2009-12-01,2009-12-01T06:38:00Z,0,C03@9d8052a/events.csv#L4249,C03 archive_day_corroborated,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2010-05-10,2010-05-10T03:11:00Z,0,C03@9d8052a/events.csv#L4256,C03 archive_day_corroborated,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2010-08-30,2010-08-30T03:11:00Z,0,C03@9d8052a/events.csv#L4261,C03 archive_day_corroborated,"Overnight call, upper bound for ranges",Unscheduled decision (BoJ minutes)
+BoJ,2011-03-14,2011-03-14T05:48:00Z,0,C03@9d8052a/events.csv#L4269,C03 archive_day_corroborated,"Overnight call, upper bound for ranges",Decision advanced within meeting after earthquake
+BoJ,2011-11-30,2011-11-30T12:43:00Z,0,BoJ minutes@70a90d3,Meeting end proxy JST,Call-rate upper bound,Unscheduled decision (BoJ minutes)
+BoJ,2020-03-16,2020-03-16T05:06:00Z,0,C03@9d8052a/events.csv#L4370,C03 archive_day_corroborated,"Policy-rate balance only, excludes YCC and purchases",Emergency action replacing scheduled decision
+RBNZ,2020-03-16,2020-03-15T19:00:00Z,-75,C03@9d8052a/events.csv#L5655,C03 archive,OCR,Emergency action replacing scheduled decision
+RBA,2020-03-19,2020-03-19T03:30:00Z,-25,C03@9d8052a/events.csv#L462,C03 official,Cash target,Emergency cut (C03)
+RBNZ,2020-03-23,,,NZ OCR@735132b,Date only,OCR series observation,No scheduled review in C03 or IRD
+RBNZ,2020-04-07,,,NZ OCR@735132b,Date only,OCR series observation,No scheduled review in C03 or IRD
+BoJ,2020-05-22,2020-05-22T01:00:00Z,0,C03@9d8052a/events.csv#L4372,C03 archive_day_corroborated,"Policy-rate balance only, excludes YCC and purchases",Unscheduled decision (BoJ minutes)
