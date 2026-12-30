@@ -35,8 +35,15 @@ def meta(path):
 def token():
     with _lock:
         if time.time() > _token["until"]:
-            t = json.loads(meta("service-accounts/default/token?scopes=" + urllib.parse.quote(SCOPE)))
-            _token.update(value=t["access_token"], until=time.time() + min(t["expires_in"] - 120, 1800))
+            # The machine's own token does not cover Drive, so it asks Google for a one-hour Drive token of itself.
+            own = json.loads(meta("service-accounts/default/token"))["access_token"]
+            who = meta("service-accounts/default/email").strip()
+            req = urllib.request.Request(
+                f"https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/{who}:generateAccessToken",
+                data=json.dumps({"scope": [SCOPE], "lifetime": "3600s"}).encode(), method="POST",
+                headers={"Authorization": "Bearer " + own, "Content-Type": "application/json"})
+            t = json.loads(urllib.request.urlopen(req, timeout=30).read())
+            _token.update(value=t["accessToken"], until=time.time() + 2700)
         return _token["value"]
 
 

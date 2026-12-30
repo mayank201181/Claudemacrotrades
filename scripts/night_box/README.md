@@ -23,3 +23,8 @@ machine overwrites, because it cannot own Drive files) and `job_ID.json`:
 
 The machine takes no connection except the owner's own sign-in window through Google. The agents run as a user
 without rights and cannot reach the machine's Google identity. No job, input or result belongs in this public repo.
+
+Made by hand in the Google Cloud console on 30 Dec 2026 (Cloud Shell needs a pop-up only the owner can open):
+network `night-net` with one rule (port 22 from Google's sign-in range 35.235.240.0/20), machine identity `night-box`
+whose only right is to issue tokens for itself, machine `night-box` (e2-standard-2, Debian 12, us-central1), scope
+cloud-platform, the two settings above, `setup.sh` as startup script. APIs on: Drive, IAM Credentials, IAP.
