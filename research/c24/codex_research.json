@@ -1,0 +1,17 @@
+{
+  "topic": "C24 | Which big days are foreseeable at the previous close?",
+  "headline": "After realised volatility reached a one-year low, the chance of a big move the following session rose from 7.0% to 15.4% against a 21-session benchmark. Against a 250-session benchmark on the same dates, it fell from 6.8% to 2.7%.",
+  "n": 2742,
+  "base_rate": 0.070279489,
+  "caveat": "Grade A applies to the 21-session outcome. Each date has one vote across 5,168 qualifying market observations in 55 of 56 markets. A big day is an absolute move at least twice the preceding scale.",
+  "assets": [
+    "FX",
+    "Rates",
+    "Equity",
+    "Commodity",
+    "Volatility"
+  ],
+  "as_of": "2026-12-24",
+  "grade": "A",
+  "why_rejected": "Reject the inference that quiet conditions predict larger moves against a long benchmark. That contrast reversed. No cash-close SPX one-day premium comparison cleared the separate after-cost multiplicity test."
+}

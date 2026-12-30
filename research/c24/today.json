@@ -1,0 +1,3784 @@
+{
+  "as_of": "2026-12-24",
+  "horizon_sessions": 5,
+  "model_year": 2026,
+  "units": "probability from zero to one",
+  "normal": "resolved same-market entries by the stated cut",
+  "note": "Stale rows are historical forecasts at their own close. They were not refreshed on 24 Dec.",
+  "reason_basis": "Two largest log-odds contributions versus own training averages. Unavailable signals omitted.",
+  "markets": [
+    {
+      "market": "USDPHP",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "last active quote by 17:00 NY",
+      "last_quote_age_hours": 1.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": false,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.6444268589180498,
+      "normal": 0.3577586206896552,
+      "normal_n": 696,
+      "reason": "21-day vs 250-day movement raises the estimate. Year-end raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "extreme52",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "slow_ratio",
+          "delta": 0.716117
+        },
+        {
+          "feature": "year_end",
+          "delta": 0.311243
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.247518
+        },
+        {
+          "feature": "extreme52",
+          "delta": 0.190969
+        }
+      ]
+    },
+    {
+      "market": "USDJPY",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.494413856704822,
+      "normal": 0.3087749533247164,
+      "normal_n": 6963,
+      "reason": "21-day vs 250-day movement raises the estimate. Year-end raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "slow_ratio",
+          "delta": 0.555193
+        },
+        {
+          "feature": "year_end",
+          "delta": 0.309797
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.186814
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.110076
+        }
+      ]
+    },
+    {
+      "market": "HSI",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T04:10:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:10 Asia/Hong_Kong",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T04:10:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.4777078133461295,
+      "normal": 0.30689029918404354,
+      "normal_n": 6618,
+      "reason": "Year-end raises the estimate. Realised-vol rank raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309498
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.165592
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.164312
+        },
+        {
+          "feature": "tight_range",
+          "delta": 0.097914
+        }
+      ]
+    },
+    {
+      "market": "USDTWD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.463478147382833,
+      "normal": 0.28865979381443296,
+      "normal_n": 679,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.311174
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.283831
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.126796
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.094314
+        }
+      ]
+    },
+    {
+      "market": "HSCEI",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T04:10:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:10 Asia/Hong_Kong",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T04:10:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.4572983625113215,
+      "normal": 0.2828649138712602,
+      "normal_n": 6618,
+      "reason": "Year-end raises the estimate. Realised-vol rank raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309498
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.183729
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.157276
+        },
+        {
+          "feature": "tight_range",
+          "delta": 0.098953
+        }
+      ]
+    },
+    {
+      "market": "SILVER",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T17:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T17:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.431972475991537,
+      "normal": 0.33889219773674806,
+      "normal_n": 5037,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "futures_roll",
+        "post_holiday",
+        "year_end",
+        "pre_roll",
+        "cot_low",
+        "cot_tail"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.313972
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.170922
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.101013
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.08024
+        }
+      ]
+    },
+    {
+      "market": "USDINR",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "last active quote by 17:00 NY",
+      "last_quote_age_hours": 8.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": false,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.42874810605857666,
+      "normal": 0.3735632183908046,
+      "normal_n": 696,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.311263
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.196451
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.104057
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.094048
+        }
+      ]
+    },
+    {
+      "market": "USDTHB",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.41590392312428376,
+      "normal": 0.3049669435497542,
+      "normal_n": 5899,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "tight_range",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309951
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.125864
+        },
+        {
+          "feature": "tight_range",
+          "delta": 0.102495
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.10247
+        }
+      ]
+    },
+    {
+      "market": "DE2Y",
+      "asset_class": "rates",
+      "close": "2026-12-23",
+      "close_utc": "2026-12-23T11:00:00Z",
+      "last_price_state": "2026-12-21",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 1,
+      "basis": "12:00 Europe/Berlin",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-22T16:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.4003769839363211,
+      "normal": 0.33260041043682204,
+      "normal_n": 6822,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309776
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.106949
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.102996
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.096429
+        }
+      ]
+    },
+    {
+      "market": "USDSGD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.40033154596017245,
+      "normal": 0.28132387706855794,
+      "normal_n": 6345,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309733
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.245315
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.119992
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.093806
+        }
+      ]
+    },
+    {
+      "market": "GOLD",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T17:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T17:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3984095509880109,
+      "normal": 0.32855778414517667,
+      "normal_n": 5235,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.312701
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.119957
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.100812
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.079247
+        }
+      ]
+    },
+    {
+      "market": "USDCNH",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.39487059184661405,
+      "normal": 0.2894607843137255,
+      "normal_n": 4080,
+      "reason": "Year-end raises the estimate. Big day in the last three sessions raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "big1",
+        "big3",
+        "big5"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.310092
+        },
+        {
+          "feature": "big3",
+          "delta": 0.102192
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.091725
+        },
+        {
+          "feature": "abs_z",
+          "delta": 0.091038
+        }
+      ]
+    },
+    {
+      "market": "JCI",
+      "asset_class": "equity",
+      "close": "2026-12-23",
+      "close_utc": "2026-12-23T09:05:00Z",
+      "last_price_state": "2026-12-23",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 1,
+      "basis": "16:05 Asia/Jakarta",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-23T09:05:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3838751844656034,
+      "normal": 0.2922486569455104,
+      "normal_n": 6515,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "big5"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309657
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.277137
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.090733
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075281
+        }
+      ]
+    },
+    {
+      "market": "USDKRW",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3754461091624087,
+      "normal": 0.3144560357675112,
+      "normal_n": 671,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "local_cpi",
+        "eia_gas",
+        "own_event",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.311028
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.095718
+        },
+        {
+          "feature": "cnh_big",
+          "delta": 0.088691
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.087473
+        }
+      ]
+    },
+    {
+      "market": "WTI",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T17:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T17:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.37073020058803174,
+      "normal": 0.2695198650099708,
+      "normal_n": 6519,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cot_low",
+        "cot_tail"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309502
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.224856
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.100376
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075279
+        }
+      ]
+    },
+    {
+      "market": "KOSPI",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T06:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:30 Asia/Seoul",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T06:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3696169667054885,
+      "normal": 0.30576137910176926,
+      "normal_n": 6613,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "local_cpi",
+        "eia_gas",
+        "own_event",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309544
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.160571
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.09303
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075326
+        }
+      ]
+    },
+    {
+      "market": "NIFTY",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T10:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:30 Asia/Kolkata",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T10:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3685507553596852,
+      "normal": 0.27286470143613,
+      "normal_n": 6615,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "local_expiry",
+        "local_quarterly"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309546
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.143063
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.092346
+        },
+        {
+          "feature": "local_expiry",
+          "delta": 0.079728
+        }
+      ]
+    },
+    {
+      "market": "COPPER",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T17:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T17:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3565066372197238,
+      "normal": 0.30761562998405106,
+      "normal_n": 5016,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "futures_roll",
+        "post_holiday",
+        "year_end",
+        "pre_roll"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.313966
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.100955
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.096214
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.080215
+        }
+      ]
+    },
+    {
+      "market": "USDZAR",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.35444208451155795,
+      "normal": 0.26728765393116516,
+      "normal_n": 6334,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309982
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.264212
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.094371
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.088108
+        }
+      ]
+    },
+    {
+      "market": "GBPUSD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.35033591757925786,
+      "normal": 0.2913793103448276,
+      "normal_n": 6960,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309842
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.166986
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.094125
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075639
+        }
+      ]
+    },
+    {
+      "market": "CSI300",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T07:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:00 Asia/Shanghai",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T07:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.34459085494427055,
+      "normal": 0.3058576607517649,
+      "normal_n": 5241,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "month_end",
+        "quarter_end",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309426
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.275614
+        },
+        {
+          "feature": "us_event",
+          "delta": 0.084539
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.079619
+        }
+      ]
+    },
+    {
+      "market": "BRENT",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T17:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T17:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3381359321391399,
+      "normal": 0.28050229085355505,
+      "normal_n": 5893,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "futures_roll",
+        "post_holiday",
+        "year_end",
+        "pre_roll"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.311329
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.147918
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.100719
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.076924
+        }
+      ]
+    },
+    {
+      "market": "US2Y",
+      "asset_class": "rates",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T19:00:00Z",
+      "last_price_state": "2026-12-23",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "14:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-23T23:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.33626465189502525,
+      "normal": 0.3101548540798094,
+      "normal_n": 6716,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "big5"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "inside_week",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309587
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.088299
+        },
+        {
+          "feature": "payrolls",
+          "delta": -0.081734
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075401
+        }
+      ]
+    },
+    {
+      "market": "DE10Y",
+      "asset_class": "rates",
+      "close": "2026-12-23",
+      "close_utc": "2026-12-23T11:00:00Z",
+      "last_price_state": "2026-12-21",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 1,
+      "basis": "12:00 Europe/Berlin",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-22T16:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.32720179878201183,
+      "normal": 0.2905306361770742,
+      "normal_n": 6822,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309776
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.096429
+        },
+        {
+          "feature": "payrolls",
+          "delta": -0.082135
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075514
+        }
+      ]
+    },
+    {
+      "market": "USDMYR",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "last active quote by 17:00 NY",
+      "last_quote_age_hours": 12.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": false,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3213574136804162,
+      "normal": 0.362406015037594,
+      "normal_n": 665,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.31105
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.146866
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.093532
+        },
+        {
+          "feature": "cnh_big",
+          "delta": 0.088958
+        }
+      ]
+    },
+    {
+      "market": "N225",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T06:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:30 Asia/Tokyo",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T06:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.3073801107108654,
+      "normal": 0.2875608272506083,
+      "normal_n": 6576,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "pre_roll",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309462
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.086346
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075265
+        },
+        {
+          "feature": "rv_rank",
+          "delta": 0.073876
+        }
+      ]
+    },
+    {
+      "market": "SX5E",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T13:05:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "14:05 Europe/Berlin",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T13:05:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.30591627348437606,
+      "normal": 0.312983312983313,
+      "normal_n": 4914,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.310666
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.100502
+        },
+        {
+          "feature": "us_event",
+          "delta": 0.083212
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075719
+        }
+      ]
+    },
+    {
+      "market": "DAX",
+      "asset_class": "equity",
+      "close": "2026-12-23",
+      "close_utc": "2026-12-23T16:35:00Z",
+      "last_price_state": "2026-12-23",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 1,
+      "basis": "17:35 Europe/Berlin",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-23T16:35:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2927644921378766,
+      "normal": 0.2936519571910277,
+      "normal_n": 6821,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "local_cpi",
+        "eia_gas",
+        "own_event",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309677
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.140489
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.098428
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075499
+        }
+      ]
+    },
+    {
+      "market": "NZDUSD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2899592244393686,
+      "normal": 0.2753956834532374,
+      "normal_n": 6950,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.31021
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.094126
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.077316
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075728
+        }
+      ]
+    },
+    {
+      "market": "USDIDR",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "last active quote by 17:00 NY",
+      "last_quote_age_hours": 5.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": false,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.285537115913656,
+      "normal": 0.2691131498470948,
+      "normal_n": 654,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "cnh_big"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.311867
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.142254
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.105548
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.089121
+        }
+      ]
+    },
+    {
+      "market": "JP10Y",
+      "asset_class": "rates",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T06:00:00Z",
+      "last_price_state": "2026-12-23",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:00 Asia/Tokyo",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T01:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.27870513402978375,
+      "normal": 0.3028276071754333,
+      "normal_n": 6578,
+      "reason": "Year-end raises the estimate. Realised-vol rank lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end",
+        "big5"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309514
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.104355
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.086335
+        },
+        {
+          "feature": "payrolls",
+          "delta": -0.083907
+        }
+      ]
+    },
+    {
+      "market": "TOPIX",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T06:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:30 Asia/Tokyo",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T06:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-25",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2765596409486152,
+      "normal": 0.27596815056098445,
+      "normal_n": 5526,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309457
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.086332
+        },
+        {
+          "feature": "us_event",
+          "delta": 0.080578
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075275
+        }
+      ]
+    },
+    {
+      "market": "USDCHF",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2722505132950603,
+      "normal": 0.30341757610568637,
+      "normal_n": 6964,
+      "reason": "Year-end raises the estimate. Realised-vol rank lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309798
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.118015
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.095626
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075631
+        }
+      ]
+    },
+    {
+      "market": "RUT",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T18:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "13:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T18:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.27010539501930997,
+      "normal": 0.25803108808290154,
+      "normal_n": 6755,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309621
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.090958
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075438
+        },
+        {
+          "feature": "us_event",
+          "delta": 0.069456
+        }
+      ]
+    },
+    {
+      "market": "NATGAS",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T17:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T17:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.26935952274439745,
+      "normal": 0.2708076448828607,
+      "normal_n": 6488,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "futures_roll",
+        "post_holiday",
+        "year_end",
+        "pre_roll"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309771
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.100322
+        },
+        {
+          "feature": "eia_gas",
+          "delta": -0.094101
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.08292
+        }
+      ]
+    },
+    {
+      "market": "USDMXN",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.26750096949831126,
+      "normal": 0.27540570348196,
+      "normal_n": 6347,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.30989
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.103806
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.094015
+        },
+        {
+          "feature": "fed",
+          "delta": -0.078454
+        }
+      ]
+    },
+    {
+      "market": "USDSEK",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2674461311642146,
+      "normal": 0.2812448270153948,
+      "normal_n": 6041,
+      "reason": "Year-end raises the estimate. 5-day vs 21-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309701
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.152058
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.095793
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.085685
+        }
+      ]
+    },
+    {
+      "market": "USDCAD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.267065668345249,
+      "normal": 0.2735496840896037,
+      "normal_n": 6964,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309798
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.089602
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075631
+        },
+        {
+          "feature": "fed",
+          "delta": -0.072449
+        }
+      ]
+    },
+    {
+      "market": "ASX200",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T03:22:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "14:22 Australia/Sydney",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T03:22:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2597251993099886,
+      "normal": 0.27386262265834077,
+      "normal_n": 6726,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309493
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.134769
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.096405
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075443
+        }
+      ]
+    },
+    {
+      "market": "AUDUSD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.25933453393750555,
+      "normal": 0.2823090178058587,
+      "normal_n": 6964,
+      "reason": "Year-end raises the estimate. Realised-vol rank lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309798
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.101785
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.096513
+        },
+        {
+          "feature": "quarter_end",
+          "delta": -0.075631
+        }
+      ]
+    },
+    {
+      "market": "USDNOK",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2558330690212729,
+      "normal": 0.28041714947856317,
+      "normal_n": 6041,
+      "reason": "Year-end raises the estimate. First session back after a long holiday raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "sox_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309701
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.096786
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.085292
+        },
+        {
+          "feature": "fed",
+          "delta": -0.078306
+        }
+      ]
+    },
+    {
+      "market": "US5Y",
+      "asset_class": "rates",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T20:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T20:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.25174926644218104,
+      "normal": 0.2727677247107683,
+      "normal_n": 6742,
+      "reason": "Year-end raises the estimate. 5-day vs 21-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309609
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.121154
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.087908
+        },
+        {
+          "feature": "payrolls",
+          "delta": -0.081229
+        }
+      ]
+    },
+    {
+      "market": "FTSE",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T12:35:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:35 Europe/London",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T12:35:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2493079554156991,
+      "normal": 0.300324196875921,
+      "normal_n": 6786,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309695
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.208356
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.093971
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.087468
+        }
+      ]
+    },
+    {
+      "market": "STI",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T04:10:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:10 Asia/Singapore",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T04:10:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.23790152072101384,
+      "normal": 0.29515025290092234,
+      "normal_n": 6722,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309737
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.207636
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.157094
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.093663
+        }
+      ]
+    },
+    {
+      "market": "US10Y",
+      "asset_class": "rates",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T20:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T20:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.23704826809900215,
+      "normal": 0.2712568630360588,
+      "normal_n": 6739,
+      "reason": "Year-end raises the estimate. 5-day vs 21-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309606
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.145332
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.087933
+        },
+        {
+          "feature": "payrolls",
+          "delta": -0.081267
+        }
+      ]
+    },
+    {
+      "market": "EURUSD",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.23532152090342512,
+      "normal": 0.2917863296955773,
+      "normal_n": 6964,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309798
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.200937
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.166691
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.099143
+        }
+      ]
+    },
+    {
+      "market": "VIX",
+      "asset_class": "vol",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T18:15:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "13:15 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T18:15:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.2338280139255511,
+      "normal": 0.3021604024859426,
+      "normal_n": 6758,
+      "reason": "21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "slow_ratio",
+          "delta": -0.31041
+        },
+        {
+          "feature": "year_end",
+          "delta": 0.309621
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.139545
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.090958
+        }
+      ]
+    },
+    {
+      "market": "TTF",
+      "asset_class": "commodity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T12:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "12:30 Europe/London",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T12:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.21985807796884632,
+      "normal": 0.23969820081253626,
+      "normal_n": 1723,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "futures_roll",
+        "post_holiday",
+        "year_end",
+        "pre_roll"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cpi",
+        "local_cb",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.314918
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.195874
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.118381
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.095144
+        }
+      ]
+    },
+    {
+      "market": "IBOV",
+      "asset_class": "equity",
+      "close": "2026-12-23",
+      "close_utc": "2026-12-23T21:00:00Z",
+      "last_price_state": "2026-12-23",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 1,
+      "basis": "18:00 America/Sao_Paulo",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-23T21:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-04",
+        "2027-01-05"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.21554276195005898,
+      "normal": 0.2622482717162609,
+      "normal_n": 6654,
+      "reason": "Year-end raises the estimate. Realised-vol rank lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309531
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.159346
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.159181
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.09344
+        }
+      ]
+    },
+    {
+      "market": "US30Y",
+      "asset_class": "rates",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T20:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "15:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T20:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.21432143769707615,
+      "normal": 0.2615841930407414,
+      "normal_n": 5719,
+      "reason": "Year-end raises the estimate. Realised-vol rank lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.309654
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.128223
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.108288
+        },
+        {
+          "feature": "payrolls",
+          "delta": -0.094009
+        }
+      ]
+    },
+    {
+      "market": "NDX",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T18:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "13:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T18:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.20941118249177965,
+      "normal": 0.3059955588452998,
+      "normal_n": 6755,
+      "reason": "21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "slow_ratio",
+          "delta": -0.352302
+        },
+        {
+          "feature": "year_end",
+          "delta": 0.309621
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.164835
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.090958
+        }
+      ]
+    },
+    {
+      "market": "TAIEX",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T05:30:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "13:30 Asia/Taipei",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T05:30:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.20913404298290345,
+      "normal": 0.3028554070473876,
+      "normal_n": 6584,
+      "reason": "21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "futures_roll",
+        "pre_roll",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "slow_ratio",
+          "delta": -0.379203
+        },
+        {
+          "feature": "year_end",
+          "delta": 0.309521
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.173615
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.093117
+        }
+      ]
+    },
+    {
+      "market": "SPX",
+      "asset_class": "equity",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T18:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "13:00 America/New_York",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T18:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.20089918030586681,
+      "normal": 0.2985936343449297,
+      "normal_n": 6755,
+      "reason": "21-day vs 250-day movement lowers the estimate. Year-end raises the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "own_event",
+        "local_expiry",
+        "local_quarterly",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "slow_ratio",
+          "delta": -0.384376
+        },
+        {
+          "feature": "year_end",
+          "delta": 0.309621
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.193182
+        },
+        {
+          "feature": "post_holiday",
+          "delta": 0.090958
+        }
+      ]
+    },
+    {
+      "market": "AU10Y",
+      "asset_class": "rates",
+      "close": "2026-12-16",
+      "close_utc": "2026-12-16T06:00:00Z",
+      "last_price_state": "2026-12-09",
+      "stale_by_sessions": 6,
+      "stale_by_calendar_days": 8,
+      "basis": "17:00 Australia/Sydney",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-11T04:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "holiday_thinned": false,
+      "probability": 0.2001079756608715,
+      "normal": 0.24378330373001778,
+      "normal_n": 6756,
+      "reason": "Loan prime rate lowers the estimate. Big day in the last three sessions raises the estimate.",
+      "active": [
+        "ecb",
+        "boj",
+        "boe",
+        "lpr",
+        "eia_gas",
+        "option_month",
+        "option_quarter",
+        "big3",
+        "big5"
+      ],
+      "unavailable_or_inapplicable": [
+        "payrolls",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "us_event",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "lpr",
+          "delta": -0.1415
+        },
+        {
+          "feature": "big3",
+          "delta": 0.107562
+        },
+        {
+          "feature": "fed",
+          "delta": -0.059609
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": 0.057066
+        }
+      ]
+    },
+    {
+      "market": "USDBRL",
+      "asset_class": "FX",
+      "close": "2026-12-24",
+      "close_utc": "2026-12-24T22:00:00Z",
+      "last_price_state": "2026-12-24",
+      "stale_by_sessions": 0,
+      "stale_by_calendar_days": 0,
+      "basis": "17:00 NY",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-24T22:00:00Z",
+      "exact_ny17": true,
+      "target_sessions": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-04"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.19784234112442137,
+      "normal": 0.29714553111839026,
+      "normal_n": 2137,
+      "reason": "Year-end raises the estimate. 21-day vs 250-day movement lowers the estimate.",
+      "active": [
+        "eia_gas",
+        "month_end",
+        "quarter_end",
+        "post_holiday",
+        "year_end"
+      ],
+      "unavailable_or_inapplicable": [
+        "boe",
+        "rba",
+        "opec",
+        "local_expiry",
+        "local_quarterly",
+        "tight_range",
+        "inside_week",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "year_end",
+          "delta": 0.310849
+        },
+        {
+          "feature": "slow_ratio",
+          "delta": -0.239395
+        },
+        {
+          "feature": "short_ratio",
+          "delta": -0.19688
+        },
+        {
+          "feature": "rv_rank",
+          "delta": -0.140048
+        }
+      ]
+    },
+    {
+      "market": "GB10Y",
+      "asset_class": "rates",
+      "close": "2026-12-17",
+      "close_utc": "2026-12-17T16:30:00Z",
+      "last_price_state": "2026-12-14",
+      "stale_by_sessions": 5,
+      "stale_by_calendar_days": 7,
+      "basis": "16:30 Europe/London",
+      "last_quote_age_hours": 0.0,
+      "last_price_known_utc": "2026-12-16T18:00:00Z",
+      "exact_ny17": null,
+      "target_sessions": [
+        "2026-12-18",
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "holiday_thinned": true,
+      "probability": 0.17750694620093832,
+      "normal": 0.27300884955752214,
+      "normal_n": 6780,
+      "reason": "Loan prime rate lowers the estimate. No Fed meeting lowers the estimate.",
+      "active": [
+        "boj",
+        "lpr",
+        "eia_gas",
+        "option_month",
+        "option_quarter"
+      ],
+      "unavailable_or_inapplicable": [
+        "payrolls",
+        "boe",
+        "rba",
+        "local_cb",
+        "opec",
+        "own_event",
+        "us_event",
+        "futures_roll",
+        "local_expiry",
+        "local_quarterly",
+        "pre_roll",
+        "inside_week",
+        "cot_low",
+        "cot_high",
+        "cot_tail",
+        "us2y_big",
+        "us10y_big",
+        "sox_big",
+        "brent_big",
+        "copper_big",
+        "cnh_big",
+        "us_rates_big"
+      ],
+      "log_odds_vs_market_training_mean": [
+        {
+          "feature": "lpr",
+          "delta": -0.141463
+        },
+        {
+          "feature": "fed",
+          "delta": -0.059141
+        },
+        {
+          "feature": "boj",
+          "delta": -0.050054
+        },
+        {
+          "feature": "option_quarter",
+          "delta": 0.043242
+        }
+      ]
+    }
+  ]
+}
