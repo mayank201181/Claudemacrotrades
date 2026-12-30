@@ -1,0 +1,98 @@
+[
+  {
+    "topic": "Christmas to New Year",
+    "headline": "Below its 200-day mean, USDKRW fell in 12/13 years from the last pre-22 Dec fix to the last on or before 30 Dec (median −0.99%).",
+    "n": 13,
+    "caveat": "NY noon marks omit NDF carry and intraday risk. Recheck trend on 21 Dec.",
+    "assets": [
+      "USDKRW"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Korea December exports",
+    "headline": "A +72.3% y/y print for 1–20 Dec would match the +83.4% daily pace of 1–10 Dec. The workday adjustment cut full-month MAE from 6.04 to 3.64 pp.",
+    "n": 119,
+    "caveat": "Jan 2017–Nov 2026 revised data. The flash is pending.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "BoJ follow-through",
+    "headline": "After USDJPY rose on a BoJ hike day, it fell only 2/6 times from the first NY close to close +5 (median +0.15%).",
+    "n": 6,
+    "caveat": "Only one prior rise was below 0.50%.",
+    "assets": [
+      "USDJPY",
+      "JGB2Y"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Bank of Thailand",
+    "headline": "From the first post-BoT close to close +5, SET fell after 9/10 surprise cuts versus 2/8 in-line cuts.",
+    "n": 18,
+    "caveat": "Only 3/18 cuts have a verified poll median. No 23 Dec meeting price verified.",
+    "assets": [
+      "USDTHB",
+      "SET"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "US core PCE",
+    "headline": "November CPI and PPI imply +0.193% m/m core PCE versus +0.2% on three calendars.",
+    "n": 147,
+    "caveat": "Jan 2014–Oct 2026 aggregate fit. In-sample MAE is 0.067 pp. GDP and durables coincide.",
+    "assets": [
+      "US2Y",
+      "DXY",
+      "USDJPY",
+      "SPX"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Year-end funding",
+    "headline": "SOFR was 2 bp over IORB on 17 Dec while both GC rates were 1 bp under. Both cleared the reserve rate in the two prior years with positive SOFR spreads.",
+    "n": 8,
+    "caveat": "Latest fixing by each 18 Dec NY close, 2018–25. One-week FX points unverified.",
+    "assets": [
+      "SOFR",
+      "IORB",
+      "BGCR",
+      "TGCR",
+      "SRF",
+      "USDJPY",
+      "EURUSD"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Holiday gaps",
+    "headline": "Brent continued in 11/21 winters from the first ≥1% move on 21 Dec–2 Jan to five closes later (median signed +0.07%).",
+    "n": 21,
+    "caveat": "Dec 2005–25 seasons. Contract changes distort some closes.",
+    "assets": [
+      "DXY",
+      "USDJPY",
+      "Brent",
+      "SPX"
+    ],
+    "as_of": "2026-12-18"
+  },
+  {
+    "topic": "Korea December CPI",
+    "headline": "The 1–18 Dec inputs imply 2.72% y/y headline and 2.96% ex food and energy on existing weights.",
+    "n": 46,
+    "caveat": "Feb 2023–Nov 2026 includes three Decembers. The 31 Dec release may reweight the basket.",
+    "assets": [
+      "USDKRW",
+      "KOSPI"
+    ],
+    "as_of": "2026-12-18"
+  }
+]
