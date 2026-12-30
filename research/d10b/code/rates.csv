@@ -1,0 +1,19 @@
+currency,date,annual_pct,file,description,age_days_at_23_dec,n,source_url,fetched_utc
+USD,2026-12-21,4.125,policy.zip,BIS WS_CBPOL daily US,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+EUR,2026-12-21,2.5,policy.zip,BIS WS_CBPOL daily XM,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+GBP,2026-12-18,4,policy.zip,BIS WS_CBPOL daily GB,5,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+JPY,2026-12-21,1.5,policy.zip,BIS WS_CBPOL daily JP,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+CHF,2026-12-21,0,policy.zip,BIS WS_CBPOL daily CH,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+CAD,2026-12-18,2.75,policy.zip,BIS WS_CBPOL daily CA,5,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+AUD,2026-12-17,4.85,policy.zip,BIS WS_CBPOL daily AU,6,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+NZD,2026-12-18,3,policy.zip,BIS WS_CBPOL daily NZ,5,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+NOK,2026-12-16,4.5,policy.zip,BIS WS_CBPOL daily NO,7,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+SEK,2026-12-21,2,policy.zip,BIS WS_CBPOL daily SE,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+KRW,2026-12-07,3.25,policy.zip,BIS WS_CBPOL daily KR,16,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+MYR,2026-12-21,2.75,policy.zip,BIS WS_CBPOL daily MY,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+INR,2026-10-19,5.5,policy.zip,BIS WS_CBPOL daily IN,65,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+IDR,2026-12-21,6.25,policy.zip,BIS WS_CBPOL daily ID,2,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+THB,2026-12-17,1,policy.zip,BIS WS_CBPOL daily TH,6,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+CNH,2026-12-19,3,policy.zip,BIS WS_CBPOL daily CN onshore policy proxy only,4,1,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2026-12-24T03:01:01+00:00
+SGD,2026-12-22,1.6481,sg_rates.csv,"MAS SORA via Numbers.sg, published 2026-12-23",1,1,https://raw.githubusercontent.com/numbers-sg/data/7117698531efce93fc45c365eba30b7fb05ca724/datasets/sora/sora.csv,2026-12-24T03:15:19+00:00
+TWD,2026-12-23,0.939,tw_rates.json,CBC interbank overnight via Taiwan Funding Stress Dashboard,0,1,https://raw.githubusercontent.com/johncyl0723/taiwan-funding-stress-dashboard/c0808fdee5626efed908c4693c9576d273b0ec10/public/data/dashboard.json,2026-12-24T03:15:12+00:00
