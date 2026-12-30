@@ -51,6 +51,12 @@ def priority():
         hit=(q.EURUSD<0)&(q.ER>0)&(q.FGBS>0)&(q.FGBL>0)
         focus=hit[hit.index.isin(ea[ea.packet=="+-"].date)]
         assert (focus.sum(),len(focus),hit.sum(),len(hit))==want
+    tail=frame("t03_recent_ny")
+    assert len(tail)==12 and tail.prior_overlap_n.eq(707).all() and tail.abs_p95_bp.max()<4.34
+    assert frame("t03_nearest").groupby("sample").size().tolist()==[5]*4
+    state=frame('t03_state')
+    t=state[(state.date=='2026-12-30')&state.asset.isin(['ECB','EURUSD'])].set_index('asset')
+    assert t.pos.eq(-80125).all() and t.pctile.lt(1).all() and t.at['EURUSD','rv']>1>t.at['ECB','rv']
     jobs=frame("t04_roster")
     assert len(jobs)==239 and jobs.date.is_unique and jobs.jobs_actual.iloc[-1]==-6
     for k in ["jobs","jobless","pay"]:
@@ -132,6 +138,9 @@ def funding():
     assert np.allclose((d.SOFR-d.reserve_rate)*100,d.gap_bp,equal_nan=True)
     assert len(d)==2183 and d.SOFR.count()==2182
     assert d.index[-1]=='2026-12-29' and pd.isna(d.SOFR.iloc[-1])
+    euro=frame('t03_recent_ny').set_index('date')
+    assert np.allclose(d.loc[euro.index,'EURUSD_NY'],euro.close,atol=1e-7,rtol=0)
+    assert frame('t08_nearest').groupby(['asset','sample']).size().tolist()==[5]*14
     assert d.gap_bp.iloc[-2]==7 and d.published_bp.iloc[-1]==7
     assert np.allclose(d.gap_bp.shift(),d.published_bp,equal_nan=True)
     p=frame('t08_turns')

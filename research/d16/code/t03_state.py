@@ -25,7 +25,7 @@ def target():
     return days.difference(dates)
 
 
-def spot():
+def oanda():
     with ZipFile(CACHE/'EURUSD.zip') as f:
         x = pd.concat([pd.read_parquet(io.BytesIO(f.read(n))) for n in f.namelist()
                        if '/D/' in n and n.endswith('.parquet')])
@@ -38,6 +38,17 @@ def spot():
     grid = pd.bdate_range('2010-01-01', END)
     grid = grid[~grid.strftime('%m-%d').isin(['12-25','01-01'])]
     return prices.reindex(grid)
+
+
+def spot():
+    # Original archive through 10 Dec. Use the reconciled hourly observations
+    # already captured by the separate Hong Kong and cross-country study.
+    prices=oanda()
+    extra=pd.read_csv(OUT/'t03_recent_ny.csv',index_col='date',parse_dates=['date'])
+    assert len(extra)==12 and extra.index.equals(prices.loc['2026-12-11':END].index)
+    assert prices.loc[extra.index].isna().all()
+    prices.loc[extra.index]=extra.close
+    return prices
 
 
 def fixing():
@@ -165,6 +176,14 @@ def prestate(panel):
         sel = nearest(z,proxy).copy()
         assert len(sel)==5
         sel['sample'] = title
+        picks.append(sel)
+    match = p[p.asset.eq('EURUSD') & p.packet.isin(SIGNS)].copy()
+    current = states.loc[states.asset.eq('EURUSD') & states.date.eq('2026-12-30')].iloc[0]
+    assert current.price_date == END and current[FIELDS].notna().all()
+    for title,z in [('NY paired',match),('NY opposed',match[match.packet.isin(['-+','+-'])])]:
+        sel=nearest(z,current).copy()
+        assert len(sel)==5
+        sel['sample']=title
         picks.append(sel)
     fields = ['sample','date','packet','distance','blocks','price_date',*FIELDS,*WINDOWS]
     neighbours = pd.concat(picks,ignore_index=True)[fields]

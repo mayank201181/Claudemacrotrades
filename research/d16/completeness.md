@@ -1,6 +1,6 @@
 # D16 • coverage by request
 
-**202 checks** · 121 done · 76 partial · 5 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
+**202 checks** · 122 done · 75 partial · 5 not done. A completed calculation can have few cases. A missing source, proxy, shortened interval or incomplete list is marked where it affects the request. See the [common method](code/README.md) and [findings](stands_out.md).
 
 | Topic | Requested item | Status | Evidence or reason |
 |---:|---|---|---|
@@ -49,7 +49,7 @@
 | 3 | Ordinary and all comparable releases | done | [All windows](details/t03_tables.md) show ordinary double in-lines and unconditional paired observations. Counts include flat prices. |
 | 3 | C12 returns, trends, 2y yield and RV splits | partial | [Counts and missing buckets](details/t03_splits.csv) for each covered horizon. Incomplete futures history and rate clocks. |
 | 3 | Leveraged funds | done | C12 release-gated CME EUR 099741. No direct matching TFF series identified for European rates. |
-| 3 | Five nearest | partial | [Two sets of five](details/t03_nearest.csv), 29 Dec ECB fix vs matching historical fix states. NY and European futures closes stale, actual 5 Jan state unknown. |
+| 3 | Five nearest | partial | [Four sets of five](details/t03_nearest.csv), 29 Dec New York close and ECB fix against each clock’s own history. European rates marks stale, actual 5 Jan state unknown. |
 | 3 | 22–29 Dec blank closes, dates and year turn | done | [Audit](details/t03_endpoints.csv) retains blanks. FX via dated NY bars and separate ECB fix. No release reaction spans 31 Dec. |
 | 3 | Chart and thin-case audit | done | [Seven dates](charts/t03.png), [exact random draws](details/t03_joint.csv) and later US events. |
 | 4 | Monthly release list, gaps and dates | done | [239 reports](details/t04_roster.csv) with three simultaneous fields, October 2025 absent. Both intervals above 38 days checked against C21 before joining outcomes. |
@@ -125,12 +125,12 @@
 | 8 | Bill yields | done | Direct 4- and 13-week Treasury coupon-equivalent quotes, D−10, D−1, D0 and next two. |
 | 8 | 1m JPY and EUR basis | not done | No reliable one-month daily series on allowed hosts. |
 | 8 | 3m JPY and EUR basis | partial | [DTCC Public Price Dissemination monthly aggregates](details/t08_basis.csv), Oct 2024–Nov 2026. No daily turn comparison. |
-| 8 | EURUSD and USDJPY spot | partial | [New York D0, +1 and +2](details/t08_tables.md) for all completed turns. Missing leads and 29 Dec NY euro. ECB fixing separate. |
+| 8 | EURUSD and USDJPY spot | partial | [New York D0, +1 and +2](details/t08_tables.md) for all completed turns. One lead in each NY series is missing in Dec 2022. Both 29 Dec 2026 closes available. ECB fixing separate. |
 | 8 | Above +5bp a week before | done | [Calendar week, five sessions, published alternatives, D−3](details/t08_compare.csv). No prior December on either week definition. |
 | 8 | Did reserves rise within a month? | done | Wednesday balances, Reserve Bank credit, TGA and securities. November 2026 endpoint not yet observed. Distinguish stock movements from policy intent. |
 | 8 | Current reserves and bill stock | done | [H.4.1](details/t08_weekly.csv) through 23 Dec and [MSPD Table 1](details/t08_outstanding.csv) through 30 Nov, independently corroborated vintage. |
 | 8 | Standard pre-event setup | done | [State and year-end legs](details/t08_state.csv). Published gap, rate and spot splits, SR1 futures as context and FX TFF by release. |
-| 8 | Five nearest | partial | [All-turn and December matches](details/t08_nearest.csv). ECB substitutes for unavailable current NY euro state in a separate comparison. |
+| 8 | Five nearest | done | [All-turn and December matches](details/t08_nearest.csv). Five on each of seven series for both samples, including separate 29 Dec NY and ECB euro marks. |
 | 8 | Base comparisons, exact horizons and year split | done | [Each turn and each market](details/t08_tables.md). D0 and post legs meet at December close. Multi-year waits apportioned by year. |
 | 8 | 22–29 Dec audit | done | [20+ series and publication checks](details/t08_audit.csv). Unavailable marks retained. |
 | 8 | Seasonal mechanism | done | [BIS reporting-date and collateral discussion](details/t08_notes.md). |
@@ -216,7 +216,7 @@
 - **Credit and volatility** · FRED and ALFRED returned 503, Cboe 403. Point-in-time HY vintages, missing spread and VVIX closes and early cross histories remain open. [Alternatives and gaps](details/t05.md#sources-wanted).
 - **Commodities** · Issuer calendars, annual pre-2025 target and production files, ICE Europe and LME OI, full historical delivery curves and tracker capital. [Source gaps and expired Yahoo contracts](details/t06_notes.md#sources-wanted).
 - **January corporate issuance** · Comparable pre-January US IG syndicate estimates and weekly primary prints, full OAS vintages and early swap marks. SIFMA and BLS returned 403, direct FRED 503. [Forecast search](details/t07.md#sources-wanted).
-- **Dollar funding** · Daily 1m and 3m JPY and EUR cross-currency basis, facility-specific repo totals, current 17:00 New York euro quotes. NY Fed and Fiscal Data original hosts excluded. [Evidence and publication clocks](details/t08_notes.md#sources-wanted).
+- **Dollar funding** · Daily 1m and 3m JPY and EUR cross-currency basis, facility-specific repo totals and missing 26 Dec 2022 spot closes. NY Fed and Fiscal Data original hosts excluded. [Evidence and publication clocks](details/t08_notes.md#sources-wanted).
 - **Sovereign plans** · Dated historical funding remits, original timestamps and surveys, especially Korea, Italy, Indonesia, India, Germany and the UK. BoE ZIP downloads returned 403. [Other gaps](details/t09_notes.md#sources-wanted).
 - **China equity purchases** · Complete timestamped agency, issuer and local disclosures, particularly 2015–18. Dated mainland bond fix times and a matched SOE portfolio. [Gaps](details/t10.md#sources-wanted).
 - **JGBs** · MOF average prices and yields on nine early 30y sales, 28–29 Dec cash marks and continuous current OSE settlements. [Specific sources](details/t11_notes.md).

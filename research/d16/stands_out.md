@@ -73,7 +73,7 @@ From just before 10:00 to 15:00 New York, 10y futures followed the headline on *
 | BTP−Bund | 1/2 · −1.35 | 1/2 · −0.6 | 3/7 · −0.2 | 16/20 · +1.95 | 4/6 · +0.5 | 36/57 · +0.7 |
 
 - **Already known?** On double beats, first-hour EUR/USD absolute moves shrank to 3.6 pips after three country beats (9) vs 8.8 after mixed or flat prints (23). On double misses they grew to 10.0 (8) vs 3.8 (18), against 6.45 all. Only two triple-miss cases remain with annual polls only.
-- **Prior state** · Leveraged funds were net short EUR before 7/7 splits vs 106/160, a 5.2% random draw. EUR/USD still rose in just 3/7 first hours vs 54/106 on all short setups and 74/160 overall. [State splits and all windows](details/t03_tables.md) · [Five nearest using the 29 Dec ECB fix](details/t03_nearest.csv) · [Gaps and sources wanted](details/t03_notes.md#sources-wanted).
+- **Prior state** · The 21 Dec CFTC report, public on the 23rd, showed leveraged funds short 80,125 EUR contracts, in the bottom 1% of the past three years. They were net short before 7/7 splits vs 106/160, a 5.2% random draw. EUR/USD still rose in just 3/7 first hours vs 54/106 on all short setups and 74/160 overall. [State splits and all windows](details/t03_tables.md) · [Five nearest by 29 Dec NY close and ECB fix](details/t03_nearest.csv) · [Gaps and sources wanted](details/t03_notes.md#sources-wanted).
 
 ![EUR/USD pips after all seven split euro inflation releases, first half-hour, first hour and New York close](charts/t03.png)
 
