@@ -933,7 +933,7 @@
   const onButton = (m, src) => src === m || src === SAME[m];
   const feedView = (family) => family === 'takeaways' && ownThemes() ? `${family}/${state.model}` : family;
   const inView = (family) => {
-    if (DIGESTS.includes(family)) return (src) => src === 'opus';
+    if (DIGESTS.includes(family)) return (src) => src === 'opus' || src === 'gemini';
     if (feedView(family) === family) return () => true;
     const m = state.model;
     return MAILED.includes(m) ? (src) => onButton(m, src) : (src) => !MAILED.includes(src) && src !== SAME.carbon;
@@ -951,8 +951,8 @@
   // and docs/history.md (Grok crowding moved to daily on 1 Nov). A start isn't a deadline.
   const editions = {
     digest: { fable: { target: '09:30', limit: '10:00' }, opus: { target: '09:30', limit: '10:00' } },
-    youtube: { opus: { start: '05:00' } },
-    podcast: { opus: { start: '06:00' } },
+    youtube: { opus: { start: '05:00' }, gemini: {} },
+    podcast: { opus: { start: '06:00' }, gemini: { start: '05:15' } },
     grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
     substack: { gemini: {}, chatgpt: {} },
     // Carbon alone since 25 Dec 2026 (owner's words, 09:22 SGT): Neon and Pipeline Neon are paused, item 136. It starts at 08:00 since 24 Dec.
@@ -1118,10 +1118,11 @@
   }
 
   // What each reader wrote about the shows (his ask, 28 Dec 2026): on Podcast and YouTube the buttons are Opus 5.6, Codex, Grok
-  // and nothing else (his words, 31 Dec 2026: "Opus 5.6, Codex, and then Grok, these three"); Substack keeps Grok, Codex and Neon.
+  // and Gemini's own digest (his words, 31 Dec 2026: "please keep the Gemini tab there"; no model name, a scheduled Gemini run does not say which it had); Substack keeps Grok, Codex and Neon.
   // Hidden pages stay stored. Not on a link with one tab. A failed read leaves the tab as it was, with its digests.
   const LISTED = ['youtube', 'podcast', 'substack'], READERS = ['grok', 'codex', 'neon'];
   const readersOf = (family) => (DIGESTS.includes(family) ? ['codex', 'grok'] : READERS);
+  const DIGEST_ORDER = ['opus', 'codex', 'grok', 'gemini'];
   const listKey = (family, reader) => `${family}_${reader}`;
   let sourceLists = null, sourceListsAt = 0;
   async function readLists(force) {
@@ -1200,6 +1201,7 @@
       return;
     }
     const sources = [...new Set(rows.map((r) => r.source))];
+    if (DIGESTS.includes(family)) sources.sort((a, b) => DIGEST_ORDER.indexOf(a) - DIGEST_ORDER.indexOf(b));
     // Podcast and YouTube open on the Opus digest, the one he likes (30 Dec 2026), whatever book is picked elsewhere.
     const pref = [fs.source, DIGESTS.includes(family) ? 'opus' : state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     // A reader's list opens only when it is pressed; the tab itself opens on a digest.
