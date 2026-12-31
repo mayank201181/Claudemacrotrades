@@ -1,0 +1,5 @@
+test,up,n,median_pct,base_n,base_up,base_median_pct,p_all_up,base_years,base_unique_dates
+other-month 12m lows,6,6,0.5001757,76,37,0,0.017410391,,
+nonzero time only,6,6,0.5001757,72,37,0.067605597,0.023735317,,
+other Decembers,6,6,0.5001757,132,100,0.62835287,0.15594185,22,88
+all Decembers,6,6,0.5001757,168,119,0.41377713,0.10621591,28,112

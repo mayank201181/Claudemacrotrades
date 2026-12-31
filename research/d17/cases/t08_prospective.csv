@@ -1,0 +1,5 @@
+horizon,monitor,decision_close,jan_start,jan_end,jan_sessions,calendar,status
+J5,2026-12-30,2026-12-31,2026-12-31,2027-01-08,5,XNYS 4.13.4,scheduled only
+J10,2026-12-30,2026-12-31,2026-12-31,2027-01-15,10,XNYS 4.13.4,scheduled only
+J5_J10,2026-12-30,2026-12-31,2027-01-08,2027-01-15,5,XNYS 4.13.4,scheduled only
+Jan14,2026-12-30,2026-12-31,2026-12-31,2027-01-14,9,XNYS 4.13.4,scheduled only

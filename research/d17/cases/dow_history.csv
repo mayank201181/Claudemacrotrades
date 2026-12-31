@@ -1,0 +1,5 @@
+series,first,last,n,max_gap_points,non_flat
+Dow date overlap,1992-01-02,2023-11-21,8033,5.000001692678779e-07,
+Dow historical Saturdays,1927-12-31,1952-05-24,1085,,
+gt/sp500.csv high/low check,1950-01-03,1961-12-29,3013,,0.0
+openintro/sp500_1950_2018.csv high/low check,1950-01-03,1961-12-29,3013,,0.0

@@ -1,0 +1,13 @@
+month,broker_credit_usd_mn,abs_gap_pct,same_nearest_million,decision
+1993-12,60310,0.895374,False,exclude interpolation
+1994-12,61160,10.284500,False,exclude interpolation
+1995-12,76680,7.391524,False,exclude interpolation
+1996-01,73530,13.766054,False,exclude interpolation
+1996-02,77090,10.204337,False,exclude interpolation
+1996-03,78308,10.155891,False,exclude interpolation
+1996-04,81170,7.878796,False,exclude interpolation
+1996-05,86100,3.216690,False,exclude interpolation
+1996-06,87160,3.457910,False,exclude interpolation
+1996-07,79860,14.548292,False,exclude interpolation
+1996-08,82980,11.813219,False,exclude interpolation
+1996-09,89300,5.360539,False,exclude interpolation

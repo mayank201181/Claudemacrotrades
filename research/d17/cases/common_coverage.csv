@@ -1,0 +1,26 @@
+series,source,first,last,observed,missing_on_grid,calendar_days_to_cut,flat_ranges,out_of_range_close,nonpositive_close
+^GSPC,Yahoo D XNYS,1927-12-30,2026-12-30,24867,0,0,8547,0,0
+^NDX,Yahoo D XNYS,1985-10-01,2026-12-30,10392,0,0,1,0,0
+^N225,Yahoo D XTKS,1965-01-05,2026-12-30,15238,80,0,5734,0,0
+^KS11,Yahoo D XKRX,1996-12-11,2026-12-30,7397,6,0,2,0,0
+^GDAXI,Yahoo D XETR,1987-12-30,2026-12-30,9863,55,0,1490,0,0
+^HSI,Yahoo D XHKG,1986-12-31,2026-12-30,9872,4,0,573,0,0
+^IXIC,Yahoo D XNYS,1971-02-05,2026-12-30,14093,0,0,3459,0,0
+^DJI,Yahoo D XNYS,1992-01-02,2026-12-30,8811,0,0,0,0,0
+^FTSE,Yahoo D XLON,1984-01-03,2026-12-30,10861,6,0,5,0,0
+^VIX,Yahoo D XNYS,1990-01-02,2026-12-30,9317,0,0,508,0,0
+ZN=F,Yahoo D XNYS reference grid,2000-09-21,2026-12-30,6598,18,0,9,18,0
+GC=F,Yahoo D XNYS reference grid,2000-08-30,2026-12-30,6609,19,0,979,430,0
+CL=F,Yahoo D XNYS reference grid,2000-08-23,2026-12-30,6617,15,0,0,5,1
+ES=F,Yahoo D XNYS reference grid,2000-09-18,2026-12-30,6636,2,0,0,10,0
+NQ=F,Yahoo D XNYS reference grid,2000-09-18,2026-12-30,6636,2,0,1,22,0
+NKD=F,Yahoo D XNYS reference grid,2004-02-17,2026-12-30,5756,18,0,100,173,0
+6E=F,Yahoo D XNYS reference grid,2000-09-12,2026-12-30,6638,7,0,36,15,0
+6J=F,Yahoo D XNYS reference grid,2000-09-13,2026-12-30,6561,84,0,66,37,0
+6A=F,Yahoo D XNYS reference grid,2000-11-08,2026-12-30,6541,64,0,81,39,0
+EURUSD=X,"OANDA D, then Yahoo H1 at NY17",2005-01-03,2026-12-30,5704,3,0,0,0,0
+USDJPY=X,"OANDA D, then Yahoo H1 at NY17",2005-01-03,2026-12-30,5704,3,0,0,0,0
+AUDUSD=X,"OANDA D, then Yahoo H1 at NY17",2005-01-03,2026-12-30,5704,3,0,0,0,0
+Nikkei reference,"Nikkei Inc., check only",2023-01-04,2026-12-30,976,0,0,,,
+US policy,BIS WS_CBPOL daily,1954-07-01,2026-12-21,26472,0,9,,,
+Effective federal funds,Federal Reserve H.15 daily,1954-07-01,2026-12-29,26480,0,1,,,

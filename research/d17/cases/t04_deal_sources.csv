@@ -1,0 +1,5 @@
+file,url,fetched,sha256
+bond.md,https://raw.githubusercontent.com/jmchale-osu/bond-tracker/fa74832db0a9d4f245eaeec3a7a492444fecf9f3/README.md,2026-12-31T00:47:07+00:00,09686ed26ee9e1a9f129d68b8b9f6011c82352819b1858e28f4731b8257f9842
+deals.js,https://raw.githubusercontent.com/jmchale-osu/bond-tracker/fa74832db0a9d4f245eaeec3a7a492444fecf9f3/site/data.js,2026-12-31T00:47:22+00:00,df587963776b4ad98d40e109ab49ba672ada917dfd644dbcd46f05a39c431c10
+bondsrev.json,https://api.github.com/repos/jmchale-osu/bond-tracker/commits/fa74832db0a9d4f245eaeec3a7a492444fecf9f3,2026-12-31T00:47:48+00:00,cc535569f2e86a7e51da353b22f5817ac4925adc51988d5103367f595f33e900
+ig.xlsx,https://raw.githubusercontent.com/CandiaAntonio/project1/d862ebaa598cb4b936e74cc5f39ff238e479f918/ig_issuance.xlsx,2026-12-31T00:47:07+00:00,33ae84f203add40d4e600dc8999c593d47c1d9dac871becaafa73bf3122c67e9

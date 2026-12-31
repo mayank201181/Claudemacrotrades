@@ -1,0 +1,13 @@
+decision,definition,fx_steps_since_anchor,eligible_again_from,sp_open,h,first_end,first_sessions,second_start,second_sessions,end,within_window,observed
+2026-12-03,40-session anchor,0,2027-02-01,2026-12-04,5,2026-12-10,5,,0,2026-12-10,True,True
+2026-12-03,40-session anchor,0,2027-02-01,2026-12-04,21,2026-12-31,19,2026-12-31,2,2027-01-05,True,False
+2026-12-03,40-session anchor,0,2027-02-01,2026-12-04,63,2026-12-31,19,2026-12-31,44,2027-03-08,True,False
+2026-12-03,40-session anchor,0,2027-02-01,2026-12-04,79,2026-12-31,19,2026-12-31,60,2027-03-31,True,False
+2026-12-29,AEX standalone only,17,2027-02-01,2026-12-30,5,2026-12-31,2,2026-12-31,3,2027-01-06,True,False
+2026-12-29,AEX standalone only,17,2027-02-01,2026-12-30,21,2026-12-31,2,2026-12-31,19,2027-01-29,True,False
+2026-12-29,AEX standalone only,17,2027-02-01,2026-12-30,63,2026-12-31,2,2026-12-31,61,2027-04-01,False,False
+2026-12-29,AEX standalone only,17,2027-02-01,2026-12-30,62,2026-12-31,2,2026-12-31,60,2027-03-31,True,False
+2026-12-30,"joint repetition, no new episode",18,2027-02-01,2026-12-31,5,2026-12-31,1,2026-12-31,4,2027-01-07,True,False
+2026-12-30,"joint repetition, no new episode",18,2027-02-01,2026-12-31,21,2026-12-31,1,2026-12-31,20,2027-02-01,True,False
+2026-12-30,"joint repetition, no new episode",18,2027-02-01,2026-12-31,63,2026-12-31,1,2026-12-31,62,2027-04-02,False,False
+2026-12-30,"joint repetition, no new episode",18,2027-02-01,2026-12-31,61,2026-12-31,1,2026-12-31,60,2027-03-31,True,False

@@ -1,0 +1,11 @@
+{
+  "topic": 2,
+  "headline": "Nikkei gap continuation fades after the opening day. S&P pullback and breakout signals conflict.",
+  "n": 925,
+  "base_rate": "Nikkei ≥0.5 prior ATR up gap, reported open to second subsequent close. Long +34.3 bp after 5 bp vs −3.3 bp on 7,013 same-trend ordinary dates. Positive 57.4% vs 50.8%.",
+  "grade": "C",
+  "caveat": "Calculated index opens can mix staggered prints. The independent execution clock is THIN at five calendar half-years. Continuous futures include rolls. The common final-hour sample spans 59 sessions. Longer S&P and Nikkei checks each span just two half-years.",
+  "assets": ["S&P 500", "Nasdaq 100", "Nikkei 225", "KOSPI", "Hang Seng", "DAX", "EURUSD", "USDJPY", "AUDUSD", "US 10-year futures", "Gold futures", "WTI futures"],
+  "as_of": "2026-12-30",
+  "why_rejected": "Nikkei half-ATR up gaps show +37.6 bp beyond trend over two sessions from the reported open, adjusted p=.0021. Waiting to the same close leaves +1.6 bp beyond trend. The effect survives across eras at the published open, but the 10:00 Tokyo futures check returns −3.3 vs +18.7 bp to T+2 at 15:00. Pass on a 2–63-session continuation rule until executable fills replicate. Smaller two-day moves after upward NR7 breaks caution against buying an automatic volatility expansion."
+}

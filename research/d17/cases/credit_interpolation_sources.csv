@@ -1,0 +1,3 @@
+file,fetched,sha256,url
+nyse_arc.txt,2026-12-31T00:47:05+00:00,363338890b3c8033d8639efff20e1b15dd70571284cd8829202908fb64f2caed,https://raw.githubusercontent.com/danieldf/bubble-detector/07eba01f5d13d16a93ddfc6a4ae626a4b2a545e9/bubble_detector/data/etl_finra.py
+nyse_arc.parquet,2026-12-31T00:47:06+00:00,c4e2a620f0ae2f76f56f3b0d841a1bb853cd403732fd44e2e2d77dcf007a95e4,https://raw.githubusercontent.com/danieldf/bubble-detector/07eba01f5d13d16a93ddfc6a4ae626a4b2a545e9/data/provenance/finra_margin_debt.parquet

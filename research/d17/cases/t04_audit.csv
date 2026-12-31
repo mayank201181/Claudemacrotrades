@@ -1,0 +1,298 @@
+market,date,status,value,unit,first,last,internal_blanks,source
+Y5,2026-12-22,observed,4.86,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-23,observed,4.87,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-24,observed,4.86,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-25,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-26,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-27,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-28,observed,4.87,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-29,observed,4.89,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y5,2026-12-30,observed,4.87,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-22,observed,5.02,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-23,observed,5.03,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-24,observed,5.04,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-25,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-26,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-27,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-28,observed,5.04,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-29,observed,5.07,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y10,2026-12-30,observed,5.06,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-22,observed,5.44,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-23,observed,5.45,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-24,observed,5.46,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-25,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-26,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-27,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-28,observed,5.47,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-29,observed,5.49,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y20,2026-12-30,observed,5.5,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30direct,2026-12-22,observed,5.41,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-23,observed,5.42,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-24,observed,5.43,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-25,closed,,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-26,closed,,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-27,closed,,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-28,observed,5.44,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-29,observed,5.46,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30direct,2026-12-30,observed,5.47,pct,1996-12-02,2026-12-30,994,see t04_sources.csv
+Y30,2026-12-22,observed,5.41,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-23,observed,5.42,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-24,observed,5.43,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-25,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-26,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-27,closed,,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-28,observed,5.44,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-29,observed,5.46,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Y30,2026-12-30,observed,5.47,pct,1996-12-02,2026-12-30,0,see t04_sources.csv
+Fed10,2026-12-22,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-23,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-24,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-25,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-26,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-27,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-28,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-29,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed10,2026-12-30,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Xlib10,2026-12-22,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-23,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-24,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-25,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-26,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-27,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-28,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-29,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib10,2026-12-30,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xois10,2026-12-22,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-23,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-24,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-25,closed,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-26,closed,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-27,closed,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-28,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-29,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois10,2026-12-30,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+LIB10,2026-12-22,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-23,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-24,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-25,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-26,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-27,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-28,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-29,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB10,2026-12-30,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+OIS10,2026-12-22,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-23,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-24,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-25,closed,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-26,closed,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-27,closed,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-28,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-29,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS10,2026-12-30,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+F15_10,2026-12-22,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-23,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-24,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-25,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-26,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-27,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-28,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-29,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_10,2026-12-30,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+evirtz_10,2026-12-22,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-23,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-24,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-25,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-26,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-27,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-28,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-29,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_10,2026-12-30,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+Fed30,2026-12-22,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-23,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-24,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-25,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-26,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-27,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-28,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-29,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed30,2026-12-30,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Xlib30,2026-12-22,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-23,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-24,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-25,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-26,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-27,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-28,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-29,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib30,2026-12-30,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xois30,2026-12-22,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-23,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-24,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-25,closed,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-26,closed,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-27,closed,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-28,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-29,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+Xois30,2026-12-30,unknown,,pct,2018-08-01,2026-09-03,4,see t04_sources.csv
+LIB30,2026-12-22,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-23,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-24,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-25,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-26,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-27,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-28,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-29,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB30,2026-12-30,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+OIS30,2026-12-22,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-23,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-24,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-25,closed,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-26,closed,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-27,closed,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-28,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-29,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+OIS30,2026-12-30,unknown,,bp,2018-08-01,2026-09-03,4,see t04_sources.csv
+F15_30,2026-12-22,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-23,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-24,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-25,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-26,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-27,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-28,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-29,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_30,2026-12-30,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+evirtz_30,2026-12-22,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-23,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-24,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-25,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-26,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-27,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-28,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-29,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_30,2026-12-30,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+Fed5,2026-12-22,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-23,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-24,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-25,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-26,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-27,closed,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-28,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-29,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Fed5,2026-12-30,unknown,,pct,2000-07-03,2016-10-28,4,see t04_sources.csv
+Xlib5,2026-12-22,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-23,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-24,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-25,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-26,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-27,closed,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-28,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-29,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Xlib5,2026-12-30,unknown,,pct,2010-01-04,2023-06-30,0,see t04_sources.csv
+Rejected_Xois5,2026-12-22,unknown,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-23,unknown,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-24,unknown,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-25,closed,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-26,closed,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-27,closed,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-28,unknown,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-29,unknown,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_Xois5,2026-12-30,unknown,,pct,2018-08-01,2026-09-03,432,see t04_sources.csv
+LIB5,2026-12-22,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-23,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-24,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-25,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-26,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-27,closed,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-28,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-29,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+LIB5,2026-12-30,unknown,,bp,2000-07-03,2023-06-30,4,see t04_sources.csv
+Rejected_OIS5,2026-12-22,unknown,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-23,unknown,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-24,unknown,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-25,closed,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-26,closed,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-27,closed,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-28,unknown,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-29,unknown,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+Rejected_OIS5,2026-12-30,unknown,,bp,2018-08-01,2026-09-03,432,see t04_sources.csv
+F15_5,2026-12-22,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-23,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-24,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-25,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-26,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-27,closed,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-28,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-29,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+F15_5,2026-12-30,unknown,,bp,2000-07-03,2016-10-28,4,see t04_sources.csv
+evirtz_5,2026-12-22,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-23,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-24,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-25,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-26,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-27,closed,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-28,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-29,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+evirtz_5,2026-12-30,unknown,,bp,2010-01-04,2023-06-30,0,see t04_sources.csv
+Direct10,2026-12-22,unknown,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-23,unknown,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-24,unknown,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-25,closed,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-26,closed,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-27,closed,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-28,unknown,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-29,unknown,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Direct10,2026-12-30,unknown,,bp,2021-02-19,2026-09-03,34,see t04_sources.csv
+Tape10,2026-12-22,observed,-38.061,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-23,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-24,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-25,closed,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-26,closed,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-27,closed,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-28,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-29,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape10,2026-12-30,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-22,observed,-37.8,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-23,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-24,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-25,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-26,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-27,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-28,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-29,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC10,2026-12-30,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-22,observed,-28.273,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-23,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-24,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-25,closed,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-26,closed,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-27,closed,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-28,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-29,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape5,2026-12-30,unknown,,bp,2024-10-15,2026-12-22,15,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-22,observed,-28.2,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-23,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-24,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-25,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-26,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-27,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-28,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-29,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC5,2026-12-30,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-22,observed,-63.6,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-23,unknown,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-24,unknown,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-25,closed,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-26,closed,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-27,closed,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-28,unknown,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-29,unknown,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+Tape30,2026-12-30,unknown,,bp,2024-10-15,2026-12-22,18,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-22,observed,-63.648,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-23,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-24,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-25,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-26,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-27,closed,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-28,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-29,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"
+FullUTC30,2026-12-30,unknown,,bp,2024-10-15,2026-12-22,0,"DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)"

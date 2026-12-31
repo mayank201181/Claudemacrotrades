@@ -1,0 +1,14 @@
+# Topic 6 coverage
+
+| Item | Status | Evidence or limit |
+|---|---|---|
+| 6.01 · AEX, OMX, DAX, EURO STOXX 50, EURUSD, 1999–2026 | partial | [Eligible dates](../cases/t06_coverage.csv). FX starts Jan 1999. A full clean 52-week window first forms Sep 2000. Stockholm and EURO STOXX have shorter primary histories. [Longer archive checks](../cases/europe_history.csv) add earlier closes and an index proxy. |
+| 6.02 · All-time and 52-week highs near a 52-week low | done | Strict closes. [Each pair](../cases/t06_pairs.csv), [longer records](../cases/t06_long_pairs.csv), literal 364 days and 252-session check. ATH means observed record. Two early Stockholm records fail on longer history. |
+| 6.03 · Either order, five-session tolerance and 40-session separation | done | [Causal clock](../notes/t06_design.md). Later of the two legs, pooled anchor and independent per-index counters on the FX grid. [Membership and overlap](../cases/t06_membership.csv). |
+| 6.04 · 5/21/63-session returns in EUR and USD vs S&P | done | [Portfolios](../cases/t06_episodes.csv), [individual prices](../cases/t06_paths.csv) and [means and medians](../cases/t06_summary.csv). Next local opens, later NY17 currency mark. US and local session endpoints. Unknown and pending paths retained. |
+| 6.05 · Euro catch-up, equity fallback or both | done | [Attribution and conditional counts](../notes/t06_evidence.md). Sign combinations and dominant contribution to relative moves. [Common complete paths and non-overlap](../cases/t06_fixed_sample.csv). |
+| 6.06 · Controls, eras, trend, previous moves, VIX and Fed | done | [Full splits](../cases/t06_splits.csv), [same baskets](../cases/t06_same_basket.csv), [same years](../cases/t06_same_year.csv) with conditional and base counts. |
+| 6.07 · Linked assets, S&P, DXY, 10y, 2s10s and Fed layers | done | [Ordinary and conditional layers](../cases/t06_layers.csv) for all and both eras. Sequential, separate and majority flags. Missing states remain unknown. |
+| 6.08 · Date cutoff, missing marks, FX and clocks | done | [22–30 Dec audit](../cases/scan_close_audit.csv) and [signal monitor](../cases/t06_monitor.csv). The attempted independent [2016 gap check](../cases/t06_sources_wanted.csv) returned HTTP 403. No forward window crosses an unknown required close. |
+| 6.09 · Each 31 Dec leg and forward calendar | done | [Case legs](../cases/t06_yearlegs.csv), [controls](../cases/t06_turn_summary.csv) and [2026–27 schedule](../cases/t06_clock.csv). Local holidays use last scheduled close. |
+| 6.10 · Chance, thin samples and chart | done | [Within-year randomisation](../cases/t06_chance.csv) and [longer-history checks](../cases/t06_long_chance.csv). 216 primary comparisons, [444 separate THIN checks and dates](../cases/t06_thin.csv), [chart](../charts/t06_gap.png), [validation](../code/t06_verify.py). No trading conclusion. |

@@ -1,0 +1,190 @@
+symbol,date,raw,used,status
+serial_AL,2026-12-22,,,archive ended
+serial_AL,2026-12-23,,,archive ended
+serial_AL,2026-12-24,,,archive ended
+serial_AL,2026-12-25,,,archive ended
+serial_AL,2026-12-26,,,archive ended
+serial_AL,2026-12-27,,,archive ended
+serial_AL,2026-12-28,,,archive ended
+serial_AL,2026-12-29,,,archive ended
+serial_AL,2026-12-30,,,archive ended
+serial_CU,2026-12-22,,,archive ended
+serial_CU,2026-12-23,,,archive ended
+serial_CU,2026-12-24,,,archive ended
+serial_CU,2026-12-25,,,archive ended
+serial_CU,2026-12-26,,,archive ended
+serial_CU,2026-12-27,,,archive ended
+serial_CU,2026-12-28,,,archive ended
+serial_CU,2026-12-29,,,archive ended
+serial_CU,2026-12-30,,,archive ended
+serial_NI,2026-12-22,,,archive ended
+serial_NI,2026-12-23,,,archive ended
+serial_NI,2026-12-24,,,archive ended
+serial_NI,2026-12-25,,,archive ended
+serial_NI,2026-12-26,,,archive ended
+serial_NI,2026-12-27,,,archive ended
+serial_NI,2026-12-28,,,archive ended
+serial_NI,2026-12-29,,,archive ended
+serial_NI,2026-12-30,,,archive ended
+serial_ZN,2026-12-22,,,archive ended
+serial_ZN,2026-12-23,,,archive ended
+serial_ZN,2026-12-24,,,archive ended
+serial_ZN,2026-12-25,,,archive ended
+serial_ZN,2026-12-26,,,archive ended
+serial_ZN,2026-12-27,,,archive ended
+serial_ZN,2026-12-28,,,archive ended
+serial_ZN,2026-12-29,,,archive ended
+serial_ZN,2026-12-30,,,archive ended
+serial_I,2026-12-22,,,archive ended
+serial_I,2026-12-23,,,archive ended
+serial_I,2026-12-24,,,archive ended
+serial_I,2026-12-25,,,archive ended
+serial_I,2026-12-26,,,archive ended
+serial_I,2026-12-27,,,archive ended
+serial_I,2026-12-28,,,archive ended
+serial_I,2026-12-29,,,archive ended
+serial_I,2026-12-30,,,archive ended
+main_AL,2026-12-22,19200,19200,ok
+main_AL,2026-12-23,18765,18765,ok
+main_AL,2026-12-24,18545,18545,ok
+main_AL,2026-12-25,18200,18200,ok
+main_AL,2026-12-26,,,closed
+main_AL,2026-12-27,,,closed
+main_AL,2026-12-28,18065,18065,ok
+main_AL,2026-12-29,17870,17870,ok
+main_AL,2026-12-30,17645,17645,ok
+main_CU,2026-12-22,91150,91150,ok
+main_CU,2026-12-23,90850,90850,ok
+main_CU,2026-12-24,91870,91870,ok
+main_CU,2026-12-25,92830,92830,ok
+main_CU,2026-12-26,,,closed
+main_CU,2026-12-27,,,closed
+main_CU,2026-12-28,92840,92840,ok
+main_CU,2026-12-29,91720,91720,ok
+main_CU,2026-12-30,91680,91680,ok
+main_NI,2026-12-22,113590,113590,ok
+main_NI,2026-12-23,112790,112790,ok
+main_NI,2026-12-24,113140,113140,ok
+main_NI,2026-12-25,110040,110040,ok
+main_NI,2026-12-26,,,closed
+main_NI,2026-12-27,,,closed
+main_NI,2026-12-28,109810,109810,ok
+main_NI,2026-12-29,111460,111460,ok
+main_NI,2026-12-30,109850,109850,ok
+main_ZN,2026-12-22,23785,23785,ok
+main_ZN,2026-12-23,23805,23805,ok
+main_ZN,2026-12-24,24005,24005,ok
+main_ZN,2026-12-25,24060,24060,ok
+main_ZN,2026-12-26,,,closed
+main_ZN,2026-12-27,,,closed
+main_ZN,2026-12-28,24040,24040,ok
+main_ZN,2026-12-29,23955,23955,ok
+main_ZN,2026-12-30,23975,23975,ok
+main_I,2026-12-22,618.5,618.5,ok
+main_I,2026-12-23,621.5,621.5,ok
+main_I,2026-12-24,619,619,ok
+main_I,2026-12-25,625.5,625.5,ok
+main_I,2026-12-26,,,closed
+main_I,2026-12-27,,,closed
+main_I,2026-12-28,626,626,ok
+main_I,2026-12-29,611,611,ok
+main_I,2026-12-30,606.5,606.5,ok
+ALI=F,2026-12-22,2852.75,2852.75,ok
+ALI=F,2026-12-23,2756.25,2756.25,ok
+ALI=F,2026-12-24,2735.5,2735.5,ok
+ALI=F,2026-12-25,,,closed
+ALI=F,2026-12-26,,,closed
+ALI=F,2026-12-27,,,closed
+ALI=F,2026-12-28,2655.75,2655.75,ok
+ALI=F,2026-12-29,2670,2670,ok
+ALI=F,2026-12-30,2571,2571,ok
+HG=F,2026-12-22,5.3885002,5.3885002,ok
+HG=F,2026-12-23,5.4109998,5.4109998,ok
+HG=F,2026-12-24,5.4549999,5.4549999,ok
+HG=F,2026-12-25,,,closed
+HG=F,2026-12-26,,,closed
+HG=F,2026-12-27,,,closed
+HG=F,2026-12-28,5.395,5.395,ok
+HG=F,2026-12-29,5.3779998,5.3779998,ok
+HG=F,2026-12-30,,5.5100002,hourly fill
+NICK.L,2026-12-22,12.8275,12.8275,ok
+NICK.L,2026-12-23,12.7375,12.7375,ok
+NICK.L,2026-12-24,12.9725,12.9725,ok
+NICK.L,2026-12-25,,,closed
+NICK.L,2026-12-26,,,closed
+NICK.L,2026-12-27,,,closed
+NICK.L,2026-12-28,,,closed
+NICK.L,2026-12-29,12.59,12.59,ok
+NICK.L,2026-12-30,,12.56,hourly fill
+ZINC.L,2026-12-22,12.61,12.61,ok
+ZINC.L,2026-12-23,12.7625,12.7625,ok
+ZINC.L,2026-12-24,12.965,12.965,ok
+ZINC.L,2026-12-25,,,closed
+ZINC.L,2026-12-26,,,closed
+ZINC.L,2026-12-27,,,closed
+ZINC.L,2026-12-28,,,closed
+ZINC.L,2026-12-29,12.845,12.845,ok
+ZINC.L,2026-12-30,,12.78,hourly fill
+TIO=F,2026-12-22,89,89,ok
+TIO=F,2026-12-23,88.889999,88.889999,ok
+TIO=F,2026-12-24,88.809998,88.809998,ok
+TIO=F,2026-12-25,,,closed
+TIO=F,2026-12-26,,,closed
+TIO=F,2026-12-27,,,closed
+TIO=F,2026-12-28,88.699997,88.699997,ok
+TIO=F,2026-12-29,88.5,88.5,ok
+TIO=F,2026-12-30,,,unknown
+SSE,2026-12-22,3603.0569,3603.0569,ok
+SSE,2026-12-23,3578.627,3578.627,ok
+SSE,2026-12-24,3583.7241,3583.7241,ok
+SSE,2026-12-25,3557.7371,3557.7371,ok
+SSE,2026-12-26,,,closed
+SSE,2026-12-27,,,closed
+SSE,2026-12-28,3553.6699,3553.6699,ok
+SSE,2026-12-29,3562.502,3562.502,ok
+SSE,2026-12-30,,3583.5686,hourly fill
+AUD_noon,2026-12-22,,,archive ended
+AUD_noon,2026-12-23,,,archive ended
+AUD_noon,2026-12-24,,,archive ended
+AUD_noon,2026-12-25,,,archive ended
+AUD_noon,2026-12-26,,,archive ended
+AUD_noon,2026-12-27,,,archive ended
+AUD_noon,2026-12-28,,,archive ended
+AUD_noon,2026-12-29,,,archive ended
+AUD_noon,2026-12-30,,,archive ended
+AUDUSD,2026-12-22,0.65057576,0.65057576,ok
+AUDUSD,2026-12-23,0.65078747,0.65078747,ok
+AUDUSD,2026-12-24,0.65184796,0.65184796,ok
+AUDUSD,2026-12-25,,,closed
+AUDUSD,2026-12-26,,,closed
+AUDUSD,2026-12-27,,,closed
+AUDUSD,2026-12-28,0.65133852,0.65133852,ok
+AUDUSD,2026-12-29,0.64964598,0.64964598,ok
+AUDUSD,2026-12-30,0.64733297,0.64733297,ok
+CLP_BIS,2026-12-22,,,unknown
+CLP_BIS,2026-12-23,,,unknown
+CLP_BIS,2026-12-24,,,unknown
+CLP_BIS,2026-12-25,,,closed
+CLP_BIS,2026-12-26,,,closed
+CLP_BIS,2026-12-27,,,closed
+CLP_BIS,2026-12-28,,,unknown
+CLP_BIS,2026-12-29,,,unknown
+CLP_BIS,2026-12-30,,,unknown
+CLP_13,2026-12-22,1017.2,1017.2,ok
+CLP_13,2026-12-23,1013.29,1013.29,ok
+CLP_13,2026-12-24,1012.93,1012.93,ok
+CLP_13,2026-12-25,,,closed
+CLP_13,2026-12-26,,,closed
+CLP_13,2026-12-27,,,closed
+CLP_13,2026-12-28,1017.22,1017.22,ok
+CLP_13,2026-12-29,1026.13,1026.13,ok
+CLP_13,2026-12-30,1022.93,1022.93,ok
+official manufacturing PMI,2026-12-22,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-23,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-24,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-25,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-26,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-27,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-28,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-29,,49.4,"no release, previous published observation"
+official manufacturing PMI,2026-12-30,,49.4,"no release, previous published observation"

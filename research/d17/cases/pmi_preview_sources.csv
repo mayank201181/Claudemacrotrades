@@ -1,0 +1,4 @@
+feed,file,fetched,sha256,url
+Forex Factory,pmi_preview_forexfactory_21days.json,2026-12-31T01:03:14+00:00,f7265f8ff26dae270450ba5deb5ec2cf9c888c122bdc6e696ff54c964743da11,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/d779399f9b610124cdba76833fd4ae28bfd60440/output/forexfactory_21days.json
+Myfxbook,pmi_preview_myfxbook_21days.json,2026-12-31T01:03:14+00:00,da6bab4ebf71779789106de517157ff991e1a9be6761dc3a97f337354b1be125,https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/d779399f9b610124cdba76833fd4ae28bfd60440/output/myfxbook_21days.json
+TradingView,pmi_preview_data.json,2026-12-31T01:03:14+00:00,a2f9cfe6786ec496d37a2760116ea2cdbd9251baa612900cbf8bfce3775925e3,https://raw.githubusercontent.com/worrawoot-git/economic-calendar/b95ae7f6af105a5ecce1af15c0645e6f190304b9/data.json

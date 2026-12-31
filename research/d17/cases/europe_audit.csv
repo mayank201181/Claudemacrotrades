@@ -1,0 +1,37 @@
+series,date,status
+^OMX,2026-12-22,primary at cut
+^OMX,2026-12-23,primary at cut
+^OMX,2026-12-24,closed
+^OMX,2026-12-25,closed
+^OMX,2026-12-26,closed
+^OMX,2026-12-27,closed
+^OMX,2026-12-28,primary at cut
+^OMX,2026-12-29,primary at cut
+^OMX,2026-12-30,primary at cut
+^STOXX50E,2026-12-22,primary at cut
+^STOXX50E,2026-12-23,primary at cut
+^STOXX50E,2026-12-24,closed
+^STOXX50E,2026-12-25,closed
+^STOXX50E,2026-12-26,closed
+^STOXX50E,2026-12-27,closed
+^STOXX50E,2026-12-28,primary at cut
+^STOXX50E,2026-12-29,primary at cut
+^STOXX50E,2026-12-30,primary at cut
+USDSEK_noon,2026-12-22,observed
+USDSEK_noon,2026-12-23,observed
+USDSEK_noon,2026-12-24,observed
+USDSEK_noon,2026-12-25,no print or publication pending
+USDSEK_noon,2026-12-26,weekend
+USDSEK_noon,2026-12-27,weekend
+USDSEK_noon,2026-12-28,no print or publication pending
+USDSEK_noon,2026-12-29,no print or publication pending
+USDSEK_noon,2026-12-30,no print or publication pending
+EURUSD_noon,2026-12-22,observed
+EURUSD_noon,2026-12-23,observed
+EURUSD_noon,2026-12-24,observed
+EURUSD_noon,2026-12-25,no print or publication pending
+EURUSD_noon,2026-12-26,weekend
+EURUSD_noon,2026-12-27,weekend
+EURUSD_noon,2026-12-28,no print or publication pending
+EURUSD_noon,2026-12-29,no print or publication pending
+EURUSD_noon,2026-12-30,no print or publication pending

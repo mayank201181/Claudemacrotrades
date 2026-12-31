@@ -1,0 +1,11 @@
+{
+  "topic": 5,
+  "headline": "Both sub-17 VIX volatility overshoots at 21 sessions followed 2018 corrections",
+  "n": 3,
+  "base_rate": "First VIX close below 17 within sessions 1–10 of a 10% correction low, 1990–30 Dec 2026. S&P next open to +21 positive 1/3 vs 329/529 eligible post-low dates. Signal-close realised volatility through +21 less VIX median +3.04 vs −5.23 vol points. Separate below-median threshold positive 3/4 vs 305/488.",
+  "grade": "scan",
+  "caveat": "THIN. All three sub-17 precedents are since 2010. Two share 2018. Recovery days overlap. Credit has a two-session information lag and the VIX mark is an implied proxy. December 2026 remains unresolved at +21.",
+  "assets": ["S&P 500", "VIX", "VIX3M", "VVIX", "US HY OAS", "USDJPY", "AUDJPY", "DXY", "US 10y", "US 2s10s", "Fed"],
+  "as_of": "2026-12-30",
+  "why_rejected": "The sub-17 cases realised above VIX twice in three starts, vs 131/529 recovery dates, two-tail p=.306. Both overshoots still had VIX above its yearly median. The one below both thresholds gained 7.65% in the S&P and realised 4.64 vol points under VIX. All 4,041 adjusted label tests reach 1.00. Four linked confirmations and one regime flag on 23 December leave just one earlier case in the same two majority buckets. This scan describes outcomes without inferring an option P&L."
+}

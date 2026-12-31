@@ -1,0 +1,673 @@
+profile,tenor,gate,window,round_trip_bp,prior_window,january,prior_bp,january_delta_bp,peer,source,peer_prior_bp,peer_delta_bp,distance_bp,rank,full_triplet
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2004-05,Fed_LIBOR,8,3,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2003-09,Fed_LIBOR,9,-16,1,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2007-02,Fed_LIBOR,7,-5,1,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2003-11,Fed_LIBOR,0,3,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2005-08,Fed_LIBOR,0,-1,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2011-11,Fed_LIBOR,0,-6,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2002-04,Fed_LIBOR,-2,2,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-12,Fed_LIBOR,-2,0,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2006-02,Fed_LIBOR,-2,0,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2005-12,Fed_LIBOR,6,2,1,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-05,Fed_LIBOR,4,1,1,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-07,Fed_LIBOR,4,9,1,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-06,Fed_LIBOR,-1,5,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2006-04,Fed_LIBOR,-1,-2,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2011-07,Fed_LIBOR,-1,4,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2000-11,Fed_LIBOR,-3,2,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2001-06,Fed_LIBOR,-3,-6,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2006-06,Fed_LIBOR,-3,5,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2005-12,Fed_LIBOR,6,2,1,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-05,Fed_LIBOR,4,1,1,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-07,Fed_LIBOR,4,9,1,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2017-07,Workbook_LIBOR,3.45,-1.4,0.79,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2021-03,Workbook_LIBOR,3.06,2.99,1.18,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2020-10,Workbook_LIBOR,3.01,-1.77,1.23,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2021-04,Workbook_LIBOR,1.17,-1.43,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-11,Workbook_LIBOR,1.1,0.13,0.07,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-10,Workbook_LIBOR,1.42,-1.42,0.25,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-11,Workbook_LIBOR,-1.02,1.21,0.13,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2020-12,Workbook_LIBOR,-1.08,-1.51,0.19,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2020-11,Workbook_LIBOR,-0.48,-0.5,0.41,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2022-09,Workbook_SOFR,8.125,-2.54,0.175,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2026-06,Workbook_SOFR,5.71,-1.4,2.24,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2022-05,Workbook_SOFR,3.755,-5.425,4.195,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2005-08,Fed_LIBOR,1,-1,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2007-07,Fed_LIBOR,1,-5,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2008-06,Fed_LIBOR,1,14,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2005-08,Fed_LIBOR,1,-1,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2007-07,Fed_LIBOR,1,-5,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2008-06,Fed_LIBOR,1,14,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-11,Fed_LIBOR,-6,2,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2011-12,Fed_LIBOR,-6,3,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2003-11,Fed_LIBOR,-7,3,1,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2006-07,Fed_LIBOR,6,-1,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2007-02,Fed_LIBOR,6,-5,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2010-11,Fed_LIBOR,6,0,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2006-07,Fed_LIBOR,6,-1,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2007-02,Fed_LIBOR,6,-5,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2010-11,Fed_LIBOR,6,0,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2021-02,Workbook_LIBOR,-1.35,5.11,0.02,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-11,Workbook_LIBOR,-1.38,1.21,0.05,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-02,Workbook_LIBOR,-1.13,0.03,0.2,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-12,Workbook_LIBOR,1.11,-1.51,0.24,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-10,Workbook_LIBOR,1.25,-1.77,0.38,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2017-07,Workbook_LIBOR,0.45,-1.4,0.42,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2016-11,Workbook_LIBOR,0.4,1.6,0,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-07,Workbook_LIBOR,0.45,-1.4,0.05,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2021-05,Workbook_LIBOR,0.13,-1.98,0.27,3,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-06,Workbook_SOFR,-2.485,0.41,0.025,1,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2025-02,Workbook_SOFR,-2.22,8.415,0.29,2,True
+D16_clock,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2023-10,Workbook_SOFR,-2.85,3.85,0.34,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2001-01,-18,-18,2001-02,Fed_LIBOR,-19,9,1,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2001-01,-18,-18,2000-10,Fed_LIBOR,-21,10,3,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2001-01,-18,-18,2008-11,Fed_LIBOR,-15,-1,3,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2000-09,Fed_LIBOR,8,-1,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2004-05,Fed_LIBOR,8,3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2007-08,Fed_LIBOR,8,-6,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2003-01,-10,1,2001-12,Fed_LIBOR,-10,4,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2003-01,-10,1,2009-05,Fed_LIBOR,-10,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2003-01,-10,1,2010-04,Fed_LIBOR,-10,5,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2004-01,3,-3,2001-09,Fed_LIBOR,3,-3,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2004-01,3,-3,2002-07,Fed_LIBOR,3,2,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2004-01,3,-3,2003-02,Fed_LIBOR,3,3,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2003-11,Fed_LIBOR,0,3,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2004-03,Fed_LIBOR,0,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2005-08,Fed_LIBOR,0,-1,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2006-01,-1,-3,2004-06,Fed_LIBOR,-1,5,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2006-01,-1,-3,2004-10,Fed_LIBOR,-1,1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2006-01,-1,-3,2004-11,Fed_LIBOR,-1,-1,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2002-04,Fed_LIBOR,-2,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-04,Fed_LIBOR,-2,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-12,Fed_LIBOR,-2,0,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2008-01,-3,-1,2000-11,Fed_LIBOR,-3,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2008-01,-3,-1,2001-06,Fed_LIBOR,-3,-6,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2008-01,-3,-1,2006-06,Fed_LIBOR,-3,5,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2009-01,-1,-9,2004-06,Fed_LIBOR,-1,5,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2009-01,-1,-9,2004-10,Fed_LIBOR,-1,1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2009-01,-1,-9,2004-11,Fed_LIBOR,-1,-1,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2003-03,Fed_LIBOR,5,-6,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2011-06,Fed_LIBOR,5,6,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2005-12,Fed_LIBOR,6,2,1,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-06,Fed_LIBOR,-1,5,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-10,Fed_LIBOR,-1,1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-11,Fed_LIBOR,-1,-1,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2012-01,0,-5,2003-11,Fed_LIBOR,0,3,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2012-01,0,-5,2004-03,Fed_LIBOR,0,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2012-01,0,-5,2005-08,Fed_LIBOR,0,-1,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2000-11,Fed_LIBOR,-3,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2001-06,Fed_LIBOR,-3,-6,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2006-06,Fed_LIBOR,-3,5,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2002-11,Fed_LIBOR,-5,-6,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-04,Fed_LIBOR,-5,3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-05,Fed_LIBOR,-5,-3,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2015-01,-2,-4,2002-04,Fed_LIBOR,-2,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2015-01,-2,-4,2004-04,Fed_LIBOR,-2,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2015-01,-2,-4,2004-12,Fed_LIBOR,-2,0,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2003-03,Fed_LIBOR,5,-6,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2011-06,Fed_LIBOR,5,6,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2005-12,Fed_LIBOR,6,2,1,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2020-03,Workbook_LIBOR,4.5,11.33,0.26,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2018-06,Workbook_LIBOR,4.56,-3.07,0.32,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2017-07,Workbook_LIBOR,3.45,-1.4,0.79,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2021-04,Workbook_LIBOR,1.17,-1.43,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-11,Workbook_LIBOR,1.1,0.13,0.07,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2019-02,Workbook_LIBOR,0.97,0.63,0.2,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,-0.75,0.84,2020-08,Workbook_LIBOR,-0.76,3.56,0.01,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,-0.75,0.84,2018-03,Workbook_LIBOR,-0.72,0.55,0.03,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,-0.75,0.84,2018-11,Workbook_LIBOR,-1.02,1.21,0.27,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2018-06,Workbook_LIBOR,4.56,-3.07,0.88,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2020-03,Workbook_LIBOR,4.5,11.33,0.94,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2017-07,Workbook_LIBOR,3.45,-1.4,1.99,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-11,Workbook_LIBOR,-1.02,1.21,0.13,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2020-08,Workbook_LIBOR,-0.76,3.56,0.13,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-03,Workbook_LIBOR,-0.72,0.55,0.17,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-2.388,0.348,2024-10,Workbook_SOFR,-2.175,2.685,0.213,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-2.388,0.348,2025-04,Workbook_SOFR,-1.84,-2.305,0.548,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-2.388,0.348,2024-05,Workbook_SOFR,-1.74,-1.008,0.648,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2022-09,Workbook_SOFR,8.125,-2.54,0.175,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2024-03,Workbook_SOFR,6.455,-0.185,1.495,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2026-06,Workbook_SOFR,5.71,-1.4,2.24,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2024-01,0.645,5.7,2023-09,Workbook_SOFR,0.835,-2.235,0.19,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2024-01,0.645,5.7,2023-02,Workbook_SOFR,0.925,1.84,0.28,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2024-01,0.645,5.7,2024-09,Workbook_SOFR,1.375,0.265,0.73,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-08,Workbook_SOFR,-3.42,1.675,0.03,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2024-02,Workbook_SOFR,-3.525,9.525,0.075,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-02,Workbook_SOFR,-3.304,-0.69,0.146,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2022-07,Workbook_SOFR,3.5,-3.035,0.011,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2025-10,Workbook_SOFR,3.61,1.61,0.099,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2023-06,Workbook_SOFR,3.725,-0.95,0.214,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2001-01,-3,-18,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2001-01,-3,-18,2004-07,Fed_LIBOR,-3,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2001-01,-3,-18,2004-09,Fed_LIBOR,-3,8,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2002-07,Fed_LIBOR,1,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2005-08,Fed_LIBOR,1,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2006-08,Fed_LIBOR,1,-3,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2003-01,-8,1,2001-10,Fed_LIBOR,-8,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2003-01,-8,1,2003-12,Fed_LIBOR,-8,5,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2003-01,-8,1,2009-05,Fed_LIBOR,-8,-1,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2004-01,6,-3,2004-10,Fed_LIBOR,6,1,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2004-01,6,-3,2006-07,Fed_LIBOR,6,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2004-01,6,-3,2007-02,Fed_LIBOR,6,-5,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2002-07,Fed_LIBOR,1,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2005-08,Fed_LIBOR,1,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2006-08,Fed_LIBOR,1,-3,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2006-01,-1,-3,2001-08,Fed_LIBOR,-1,-2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2006-01,-1,-3,2005-09,Fed_LIBOR,-1,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2006-01,-1,-3,2006-04,Fed_LIBOR,-1,-2,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-10,Fed_LIBOR,-6,10,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-11,Fed_LIBOR,-6,2,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2005-05,Fed_LIBOR,-6,2,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2008-01,8,-1,2001-12,Fed_LIBOR,8,4,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2008-01,8,-1,2008-04,Fed_LIBOR,8,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2008-01,8,-1,2011-09,Fed_LIBOR,8,9,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2009-01,-11,-9,2002-11,Fed_LIBOR,-11,-6,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2009-01,-11,-9,2007-12,Fed_LIBOR,-11,4,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2009-01,-11,-9,2002-04,Fed_LIBOR,-10,2,1,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2004-10,Fed_LIBOR,6,1,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2006-07,Fed_LIBOR,6,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2007-02,Fed_LIBOR,6,-5,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2004-10,Fed_LIBOR,6,1,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2006-07,Fed_LIBOR,6,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2007-02,Fed_LIBOR,6,-5,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2012-01,3,-5,2001-06,Fed_LIBOR,3,-6,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2012-01,3,-5,2001-07,Fed_LIBOR,3,-5,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2012-01,3,-5,2002-06,Fed_LIBOR,3,-4,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2004-07,Fed_LIBOR,-3,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2004-09,Fed_LIBOR,-3,8,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2002-07,Fed_LIBOR,1,2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2005-08,Fed_LIBOR,1,-1,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2006-08,Fed_LIBOR,1,-3,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2015-01,8,-4,2001-12,Fed_LIBOR,8,4,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2015-01,8,-4,2008-04,Fed_LIBOR,8,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2015-01,8,-4,2011-09,Fed_LIBOR,8,9,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2004-07,Fed_LIBOR,-3,-3,0,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2004-09,Fed_LIBOR,-3,8,0,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2021-02,Workbook_LIBOR,-1.35,5.11,0.02,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-11,Workbook_LIBOR,-1.38,1.21,0.05,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2019-03,Workbook_LIBOR,-1.4,2.28,0.07,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-02,Workbook_LIBOR,0.82,0.75,0.05,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2021-09,Workbook_LIBOR,0.8,-0.76,0.07,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-12,Workbook_LIBOR,1.11,-1.51,0.24,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-2.08,0.84,2020-08,Workbook_LIBOR,-2.08,3.56,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-2.08,0.84,2020-05,Workbook_LIBOR,-2.37,-2.72,0.29,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-2.08,0.84,2019-06,Workbook_LIBOR,-1.63,4.16,0.45,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2020-06,Workbook_LIBOR,1.77,-2.92,0.03,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2018-10,Workbook_LIBOR,1.53,-2.73,0.27,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2016-12,Workbook_LIBOR,2.08,0.55,0.28,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2016-11,Workbook_LIBOR,0.4,1.6,0,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-06,Workbook_LIBOR,0.43,1.65,0.03,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-07,Workbook_LIBOR,0.45,-1.4,0.05,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.633,0.348,2026-06,Workbook_SOFR,-0.647,-1.4,0.014,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.633,0.348,2023-05,Workbook_SOFR,-0.725,2.725,0.092,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.633,0.348,2023-09,Workbook_SOFR,-0.515,-2.235,0.118,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-06,Workbook_SOFR,-2.485,0.41,0.025,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-09,Workbook_SOFR,-2.745,0.265,0.235,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2025-04,Workbook_SOFR,-2.77,-2.305,0.26,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2024-01,-1.18,5.7,2026-05,Workbook_SOFR,-1.005,3.44,0.175,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2024-01,-1.18,5.7,2025-09,Workbook_SOFR,-0.94,-0.397,0.24,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2024-01,-1.18,5.7,2022-11,Workbook_SOFR,-1.5,2.065,0.32,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2022-02,Workbook_SOFR,-2.055,0.605,0.095,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2025-02,Workbook_SOFR,-2.22,8.415,0.26,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2025-07,Workbook_SOFR,-1.65,-1.74,0.31,3,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2026-07,Workbook_SOFR,1.745,-0.79,0.149,1,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2024-07,Workbook_SOFR,1.345,-4.015,0.251,2,True
+D16_clock,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2023-02,Workbook_SOFR,1.125,1.84,0.471,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2004-05,Fed_LIBOR,8,3,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2003-09,Fed_LIBOR,9,-16,1,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2007-02,Fed_LIBOR,7,-5,1,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2003-11,Fed_LIBOR,0,3,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2005-08,Fed_LIBOR,0,-1,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2011-11,Fed_LIBOR,0,-6,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2002-04,Fed_LIBOR,-2,2,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-12,Fed_LIBOR,-2,0,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2006-02,Fed_LIBOR,-2,0,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2005-12,Fed_LIBOR,6,2,1,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-05,Fed_LIBOR,4,1,1,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-07,Fed_LIBOR,4,9,1,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-06,Fed_LIBOR,-1,5,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2006-04,Fed_LIBOR,-1,-2,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2011-07,Fed_LIBOR,-1,4,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2000-11,Fed_LIBOR,-3,2,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2001-06,Fed_LIBOR,-3,-6,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2006-06,Fed_LIBOR,-3,5,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-05,Fed_LIBOR,-5,-3,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-12,Fed_LIBOR,-4,5,1,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2008-06,Fed_LIBOR,-4,14,1,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2005-12,Fed_LIBOR,6,2,1,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-05,Fed_LIBOR,4,1,1,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-07,Fed_LIBOR,4,9,1,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2017-07,Workbook_LIBOR,3.45,-1.4,0.79,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2021-03,Workbook_LIBOR,3.06,2.99,1.18,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2020-10,Workbook_LIBOR,3.01,-1.77,1.23,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2021-04,Workbook_LIBOR,1.17,-1.43,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-11,Workbook_LIBOR,1.1,0.13,0.07,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-12,Workbook_LIBOR,1.41,2.33,0.24,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2017-07,Workbook_LIBOR,3.45,-1.4,1.99,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2021-03,Workbook_LIBOR,3.06,2.99,2.38,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2020-10,Workbook_LIBOR,3.01,-1.77,2.43,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-11,Workbook_LIBOR,-1.02,1.21,0.13,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-03,Workbook_LIBOR,-0.72,0.55,0.17,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2020-12,Workbook_LIBOR,-1.08,-1.51,0.19,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2022-09,Workbook_SOFR,8.125,-2.54,0.175,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2024-03,Workbook_SOFR,6.455,-0.185,1.495,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2026-06,Workbook_SOFR,5.71,-1.4,2.24,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-08,Workbook_SOFR,-3.42,1.675,0.03,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-02,Workbook_SOFR,-3.304,-0.69,0.146,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2023-08,Workbook_SOFR,-4.35,-2.25,0.9,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2023-06,Workbook_SOFR,3.725,-0.95,0.214,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2022-05,Workbook_SOFR,3.755,-5.425,0.244,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2024-12,Workbook_SOFR,3.03,-0.1,0.481,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2005-08,Fed_LIBOR,1,-1,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2007-07,Fed_LIBOR,1,-5,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2008-06,Fed_LIBOR,1,14,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2005-08,Fed_LIBOR,1,-1,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2007-07,Fed_LIBOR,1,-5,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2008-06,Fed_LIBOR,1,14,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-11,Fed_LIBOR,-6,2,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2011-12,Fed_LIBOR,-6,3,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2003-11,Fed_LIBOR,-7,3,1,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2006-07,Fed_LIBOR,6,-1,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2007-02,Fed_LIBOR,6,-5,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2010-11,Fed_LIBOR,6,0,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2006-07,Fed_LIBOR,6,-1,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2007-02,Fed_LIBOR,6,-5,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2010-11,Fed_LIBOR,6,0,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2005-08,Fed_LIBOR,1,-1,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2007-07,Fed_LIBOR,1,-5,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2008-06,Fed_LIBOR,1,14,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2021-02,Workbook_LIBOR,-1.35,5.11,0.02,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-11,Workbook_LIBOR,-1.38,1.21,0.05,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2019-03,Workbook_LIBOR,-1.4,2.28,0.07,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-12,Workbook_LIBOR,1.11,-1.51,0.24,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-10,Workbook_LIBOR,1.25,-1.77,0.38,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2017-07,Workbook_LIBOR,0.45,-1.4,0.42,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2018-10,Workbook_LIBOR,1.53,-2.73,0.27,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2016-12,Workbook_LIBOR,2.08,0.55,0.28,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2021-11,Workbook_LIBOR,2.11,1.52,0.31,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2016-11,Workbook_LIBOR,0.4,1.6,0,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-07,Workbook_LIBOR,0.45,-1.4,0.05,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2021-05,Workbook_LIBOR,0.13,-1.98,0.27,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-06,Workbook_SOFR,-2.485,0.41,0.025,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2025-02,Workbook_SOFR,-2.22,8.415,0.29,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2023-10,Workbook_SOFR,-2.85,3.85,0.34,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2022-02,Workbook_SOFR,-2.055,0.605,0.095,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2025-02,Workbook_SOFR,-2.22,8.415,0.26,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2022-11,Workbook_SOFR,-1.5,2.065,0.46,3,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2026-08,Workbook_SOFR,1.095,1.675,0.501,1,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2025-06,Workbook_SOFR,0.92,2.049,0.676,2,True
+D16_clock,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2023-06,Workbook_SOFR,2.275,-0.95,0.679,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2004-05,Fed_LIBOR,8,3,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2003-09,Fed_LIBOR,9,-16,1,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2007-02,Fed_LIBOR,7,-5,1,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2003-11,Fed_LIBOR,0,3,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2005-08,Fed_LIBOR,0,-1,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2011-11,Fed_LIBOR,0,-6,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2002-04,Fed_LIBOR,-2,2,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-12,Fed_LIBOR,-2,0,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2006-02,Fed_LIBOR,-2,0,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2005-12,Fed_LIBOR,6,2,1,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-05,Fed_LIBOR,4,1,1,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-07,Fed_LIBOR,4,9,1,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-06,Fed_LIBOR,-1,5,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2006-04,Fed_LIBOR,-1,-2,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2011-07,Fed_LIBOR,-1,4,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2000-11,Fed_LIBOR,-3,2,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2001-06,Fed_LIBOR,-3,-6,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2006-06,Fed_LIBOR,-3,5,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2005-12,Fed_LIBOR,6,2,1,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-05,Fed_LIBOR,4,1,1,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-07,Fed_LIBOR,4,9,1,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2023-06,Workbook_LIBOR,3.97,-1.23,0.27,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2022-05,Workbook_LIBOR,4.72,-5.87,0.48,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2017-07,Workbook_LIBOR,3.45,-1.4,0.79,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2021-04,Workbook_LIBOR,1.17,-1.43,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-11,Workbook_LIBOR,1.1,0.13,0.07,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-10,Workbook_LIBOR,1.42,-1.42,0.25,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-11,Workbook_LIBOR,-1.02,1.21,0.13,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2022-02,Workbook_LIBOR,-0.72,1.12,0.17,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2020-12,Workbook_LIBOR,-1.08,-1.51,0.19,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2022-09,Workbook_LIBOR,7.48,-2.63,0.36,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2022-05,Workbook_LIBOR,4.72,-5.87,2.4,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2023-06,Workbook_LIBOR,3.97,-1.23,3.15,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2005-08,Fed_LIBOR,1,-1,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2007-07,Fed_LIBOR,1,-5,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2008-06,Fed_LIBOR,1,14,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2005-08,Fed_LIBOR,1,-1,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2007-07,Fed_LIBOR,1,-5,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2008-06,Fed_LIBOR,1,14,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-11,Fed_LIBOR,-6,2,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2011-12,Fed_LIBOR,-6,3,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2003-11,Fed_LIBOR,-7,3,1,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2006-07,Fed_LIBOR,6,-1,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2007-02,Fed_LIBOR,6,-5,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2010-11,Fed_LIBOR,6,0,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2006-07,Fed_LIBOR,6,-1,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2007-02,Fed_LIBOR,6,-5,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2010-11,Fed_LIBOR,6,0,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2021-02,Workbook_LIBOR,-1.35,5.11,0.02,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-11,Workbook_LIBOR,-1.38,1.21,0.05,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2022-11,Workbook_LIBOR,-1.28,1.92,0.05,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-12,Workbook_LIBOR,1.11,-1.51,0.24,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-10,Workbook_LIBOR,1.25,-1.77,0.38,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2017-07,Workbook_LIBOR,0.45,-1.4,0.42,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2016-11,Workbook_LIBOR,0.4,1.6,0,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-07,Workbook_LIBOR,0.45,-1.4,0.05,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2022-10,Workbook_LIBOR,0.3,-4.04,0.1,3,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2022-02,Workbook_LIBOR,-2.6,1.12,0.02,1,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2022-04,Workbook_LIBOR,-3.01,-4.94,0.39,2,True
+all_LIBOR,10,D16,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2018-11,Workbook_LIBOR,-1.38,1.21,1.24,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2001-01,-18,-18,2001-02,Fed_LIBOR,-19,9,1,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2001-01,-18,-18,2000-10,Fed_LIBOR,-21,10,3,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2001-01,-18,-18,2008-11,Fed_LIBOR,-15,-1,3,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2000-09,Fed_LIBOR,8,-1,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2004-05,Fed_LIBOR,8,3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2007-08,Fed_LIBOR,8,-6,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2003-01,-10,1,2001-12,Fed_LIBOR,-10,4,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2003-01,-10,1,2009-05,Fed_LIBOR,-10,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2003-01,-10,1,2010-04,Fed_LIBOR,-10,5,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2004-01,3,-3,2001-09,Fed_LIBOR,3,-3,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2004-01,3,-3,2002-07,Fed_LIBOR,3,2,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2004-01,3,-3,2003-02,Fed_LIBOR,3,3,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2003-11,Fed_LIBOR,0,3,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2004-03,Fed_LIBOR,0,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2005-08,Fed_LIBOR,0,-1,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2006-01,-1,-3,2004-06,Fed_LIBOR,-1,5,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2006-01,-1,-3,2004-10,Fed_LIBOR,-1,1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2006-01,-1,-3,2004-11,Fed_LIBOR,-1,-1,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2002-04,Fed_LIBOR,-2,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-04,Fed_LIBOR,-2,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-12,Fed_LIBOR,-2,0,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2008-01,-3,-1,2000-11,Fed_LIBOR,-3,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2008-01,-3,-1,2001-06,Fed_LIBOR,-3,-6,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2008-01,-3,-1,2006-06,Fed_LIBOR,-3,5,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2009-01,-1,-9,2004-06,Fed_LIBOR,-1,5,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2009-01,-1,-9,2004-10,Fed_LIBOR,-1,1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2009-01,-1,-9,2004-11,Fed_LIBOR,-1,-1,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2003-03,Fed_LIBOR,5,-6,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2011-06,Fed_LIBOR,5,6,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2005-12,Fed_LIBOR,6,2,1,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-06,Fed_LIBOR,-1,5,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-10,Fed_LIBOR,-1,1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-11,Fed_LIBOR,-1,-1,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2012-01,0,-5,2003-11,Fed_LIBOR,0,3,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2012-01,0,-5,2004-03,Fed_LIBOR,0,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2012-01,0,-5,2005-08,Fed_LIBOR,0,-1,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2000-11,Fed_LIBOR,-3,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2001-06,Fed_LIBOR,-3,-6,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2006-06,Fed_LIBOR,-3,5,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2002-11,Fed_LIBOR,-5,-6,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-04,Fed_LIBOR,-5,3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-05,Fed_LIBOR,-5,-3,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2015-01,-2,-4,2002-04,Fed_LIBOR,-2,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2015-01,-2,-4,2004-04,Fed_LIBOR,-2,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2015-01,-2,-4,2004-12,Fed_LIBOR,-2,0,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2003-03,Fed_LIBOR,5,-6,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2011-06,Fed_LIBOR,5,6,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2005-12,Fed_LIBOR,6,2,1,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2020-03,Workbook_LIBOR,4.5,11.33,0.26,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2023-06,Workbook_LIBOR,3.97,-1.23,0.27,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2018-06,Workbook_LIBOR,4.56,-3.07,0.32,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2021-04,Workbook_LIBOR,1.17,-1.43,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-11,Workbook_LIBOR,1.1,0.13,0.07,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2023-05,Workbook_LIBOR,1.31,2.89,0.14,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,-0.75,0.84,2020-08,Workbook_LIBOR,-0.76,3.56,0.01,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,-0.75,0.84,2018-03,Workbook_LIBOR,-0.72,0.55,0.03,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,-0.75,0.84,2022-02,Workbook_LIBOR,-0.72,1.12,0.03,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2022-05,Workbook_LIBOR,4.72,-5.87,0.72,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2023-03,Workbook_LIBOR,4.6,-1.29,0.84,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2018-06,Workbook_LIBOR,4.56,-3.07,0.88,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-11,Workbook_LIBOR,-1.02,1.21,0.13,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2020-08,Workbook_LIBOR,-0.76,3.56,0.13,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-03,Workbook_LIBOR,-0.72,0.55,0.17,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-3.1,0.9,2019-03,Workbook_LIBOR,-3.07,2.28,0.03,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-3.1,0.9,2017-04,Workbook_LIBOR,-3.01,-0.68,0.09,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-3.1,0.9,2023-04,Workbook_LIBOR,-2.99,3.43,0.11,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2022-09,Workbook_LIBOR,7.48,-2.63,0.36,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2021-12,Workbook_LIBOR,8,-0.26,0.88,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2022-05,Workbook_LIBOR,4.72,-5.87,2.4,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2001-01,-3,-18,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2001-01,-3,-18,2004-07,Fed_LIBOR,-3,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2001-01,-3,-18,2004-09,Fed_LIBOR,-3,8,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2002-07,Fed_LIBOR,1,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2005-08,Fed_LIBOR,1,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2006-08,Fed_LIBOR,1,-3,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2003-01,-8,1,2001-10,Fed_LIBOR,-8,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2003-01,-8,1,2003-12,Fed_LIBOR,-8,5,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2003-01,-8,1,2009-05,Fed_LIBOR,-8,-1,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2004-01,6,-3,2004-10,Fed_LIBOR,6,1,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2004-01,6,-3,2006-07,Fed_LIBOR,6,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2004-01,6,-3,2007-02,Fed_LIBOR,6,-5,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2002-07,Fed_LIBOR,1,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2005-08,Fed_LIBOR,1,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2006-08,Fed_LIBOR,1,-3,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2006-01,-1,-3,2001-08,Fed_LIBOR,-1,-2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2006-01,-1,-3,2005-09,Fed_LIBOR,-1,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2006-01,-1,-3,2006-04,Fed_LIBOR,-1,-2,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-10,Fed_LIBOR,-6,10,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-11,Fed_LIBOR,-6,2,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2005-05,Fed_LIBOR,-6,2,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2008-01,8,-1,2001-12,Fed_LIBOR,8,4,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2008-01,8,-1,2008-04,Fed_LIBOR,8,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2008-01,8,-1,2011-09,Fed_LIBOR,8,9,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2009-01,-11,-9,2002-11,Fed_LIBOR,-11,-6,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2009-01,-11,-9,2007-12,Fed_LIBOR,-11,4,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2009-01,-11,-9,2002-04,Fed_LIBOR,-10,2,1,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2004-10,Fed_LIBOR,6,1,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2006-07,Fed_LIBOR,6,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2007-02,Fed_LIBOR,6,-5,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2004-10,Fed_LIBOR,6,1,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2006-07,Fed_LIBOR,6,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2007-02,Fed_LIBOR,6,-5,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2012-01,3,-5,2001-06,Fed_LIBOR,3,-6,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2012-01,3,-5,2001-07,Fed_LIBOR,3,-5,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2012-01,3,-5,2002-06,Fed_LIBOR,3,-4,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2004-07,Fed_LIBOR,-3,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2004-09,Fed_LIBOR,-3,8,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2002-07,Fed_LIBOR,1,2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2005-08,Fed_LIBOR,1,-1,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2006-08,Fed_LIBOR,1,-3,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2015-01,8,-4,2001-12,Fed_LIBOR,8,4,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2015-01,8,-4,2008-04,Fed_LIBOR,8,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2015-01,8,-4,2011-09,Fed_LIBOR,8,9,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2004-07,Fed_LIBOR,-3,-3,0,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2004-09,Fed_LIBOR,-3,8,0,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2021-02,Workbook_LIBOR,-1.35,5.11,0.02,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-11,Workbook_LIBOR,-1.38,1.21,0.05,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2022-11,Workbook_LIBOR,-1.28,1.92,0.05,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2023-02,Workbook_LIBOR,0.88,1.81,0.01,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2023-03,Workbook_LIBOR,0.83,-1.29,0.04,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-02,Workbook_LIBOR,0.82,0.75,0.05,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-2.08,0.84,2020-08,Workbook_LIBOR,-2.08,3.56,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-2.08,0.84,2020-05,Workbook_LIBOR,-2.37,-2.72,0.29,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-2.08,0.84,2019-06,Workbook_LIBOR,-1.63,4.16,0.45,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2020-06,Workbook_LIBOR,1.77,-2.92,0.03,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2018-10,Workbook_LIBOR,1.53,-2.73,0.27,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2016-12,Workbook_LIBOR,2.08,0.55,0.28,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2016-11,Workbook_LIBOR,0.4,1.6,0,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-06,Workbook_LIBOR,0.43,1.65,0.03,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-07,Workbook_LIBOR,0.45,-1.4,0.05,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.76,0.9,2019-11,Workbook_LIBOR,-0.74,0.16,0.02,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.76,0.9,2020-11,Workbook_LIBOR,-0.79,-0.5,0.03,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.76,0.9,2023-05,Workbook_LIBOR,-0.7,2.89,0.06,3,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2022-02,Workbook_LIBOR,-2.6,1.12,0.02,1,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2020-05,Workbook_LIBOR,-2.37,-2.72,0.25,2,True
+all_LIBOR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2018-03,Workbook_LIBOR,-2.9,0.55,0.28,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2004-05,Fed_LIBOR,8,3,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2003-09,Fed_LIBOR,9,-16,1,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2002-01,8,-10,2007-02,Fed_LIBOR,7,-5,1,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2003-11,Fed_LIBOR,0,3,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2005-08,Fed_LIBOR,0,-1,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2005-01,0,-4,2011-11,Fed_LIBOR,0,-6,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2002-04,Fed_LIBOR,-2,2,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2004-12,Fed_LIBOR,-2,0,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2007-01,-2,-2,2006-02,Fed_LIBOR,-2,0,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2005-12,Fed_LIBOR,6,2,1,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-05,Fed_LIBOR,4,1,1,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2010-01,5,-5,2008-07,Fed_LIBOR,4,9,1,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2004-06,Fed_LIBOR,-1,5,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2006-04,Fed_LIBOR,-1,-2,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2011-01,-1,-1,2011-07,Fed_LIBOR,-1,4,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2000-11,Fed_LIBOR,-3,2,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2001-06,Fed_LIBOR,-3,-6,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2013-01,-3,0,2006-06,Fed_LIBOR,-3,5,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-05,Fed_LIBOR,-5,-3,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2003-12,Fed_LIBOR,-4,5,1,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2014-01,-5,0,2008-06,Fed_LIBOR,-4,14,1,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2005-12,Fed_LIBOR,6,2,1,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-05,Fed_LIBOR,4,1,1,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2016-01,5,0,2008-07,Fed_LIBOR,4,9,1,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2023-06,Workbook_LIBOR,3.97,-1.23,0.27,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2023-03,Workbook_LIBOR,4.6,-1.29,0.36,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2017-01,4.24,-3.32,2022-05,Workbook_LIBOR,4.72,-5.87,0.48,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2021-04,Workbook_LIBOR,1.17,-1.43,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-11,Workbook_LIBOR,1.1,0.13,0.07,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2018-01,1.17,-1.85,2017-12,Workbook_LIBOR,1.41,2.33,0.24,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2022-05,Workbook_LIBOR,4.72,-5.87,0.72,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2023-03,Workbook_LIBOR,4.6,-1.29,0.84,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.44,-2.78,2023-06,Workbook_LIBOR,3.97,-1.23,1.47,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-11,Workbook_LIBOR,-1.02,1.21,0.13,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2018-03,Workbook_LIBOR,-0.72,0.55,0.17,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-0.89,0.03,2022-02,Workbook_LIBOR,-0.72,1.12,0.17,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2022-09,Workbook_LIBOR,7.48,-2.63,0.36,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2022-05,Workbook_LIBOR,4.72,-5.87,2.4,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.12,-1.05,2023-03,Workbook_LIBOR,4.6,-1.29,2.52,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2005-08,Fed_LIBOR,1,-1,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2007-07,Fed_LIBOR,1,-5,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2002-01,1,-10,2008-06,Fed_LIBOR,1,14,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2005-08,Fed_LIBOR,1,-1,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2007-07,Fed_LIBOR,1,-5,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2005-01,1,-4,2008-06,Fed_LIBOR,1,14,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2000-11,Fed_LIBOR,-6,2,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2011-12,Fed_LIBOR,-6,3,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2007-01,-6,-2,2003-11,Fed_LIBOR,-7,3,1,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2006-07,Fed_LIBOR,6,-1,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2007-02,Fed_LIBOR,6,-5,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2010-01,6,-5,2010-11,Fed_LIBOR,6,0,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2006-07,Fed_LIBOR,6,-1,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2007-02,Fed_LIBOR,6,-5,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2011-01,6,-1,2010-11,Fed_LIBOR,6,0,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2013-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2005-08,Fed_LIBOR,1,-1,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2007-07,Fed_LIBOR,1,-5,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2014-01,1,0,2008-06,Fed_LIBOR,1,14,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2002-12,Fed_LIBOR,-3,-2,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2005-12,Fed_LIBOR,-3,2,0,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2016-01,-3,0,2009-02,Fed_LIBOR,-3,3,0,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2021-02,Workbook_LIBOR,-1.35,5.11,0.02,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2018-11,Workbook_LIBOR,-1.38,1.21,0.05,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2017-01,-1.33,-3.32,2022-11,Workbook_LIBOR,-1.28,1.92,0.05,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2023-03,Workbook_LIBOR,0.83,-1.29,0.04,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-12,Workbook_LIBOR,1.11,-1.51,0.24,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2018-01,0.87,-1.85,2020-10,Workbook_LIBOR,1.25,-1.77,0.38,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2018-10,Workbook_LIBOR,1.53,-2.73,0.27,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2016-12,Workbook_LIBOR,2.08,0.55,0.28,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,1.8,-2.78,2021-11,Workbook_LIBOR,2.11,1.52,0.31,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2016-11,Workbook_LIBOR,0.4,1.6,0,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2017-07,Workbook_LIBOR,0.45,-1.4,0.05,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,0.4,0.03,2022-10,Workbook_LIBOR,0.3,-4.04,0.1,3,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2022-02,Workbook_LIBOR,-2.6,1.12,0.02,1,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2018-03,Workbook_LIBOR,-2.9,0.55,0.28,2,True
+all_LIBOR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.62,-1.05,2022-04,Workbook_LIBOR,-3.01,-4.94,0.39,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,1.797,-0.93,2019-10,Workbook_SOFR,1.79,2.87,0.007,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,1.797,-0.93,2021-11,Workbook_SOFR,1.82,1.315,0.023,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2019-01,1.797,-0.93,2019-11,Workbook_SOFR,1.77,0.53,0.027,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.025,-2.975,2023-03,Workbook_SOFR,4.825,-1.17,0.2,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.025,-2.975,2025-11,Workbook_SOFR,4.76,0.53,0.265,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.025,-2.975,2025-03,Workbook_SOFR,4.47,-0.07,0.555,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-1.405,0.46,2025-09,Workbook_SOFR,-1.46,-0.397,0.055,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-1.405,0.46,2025-06,Workbook_SOFR,-1.51,2.049,0.105,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-1.405,0.46,2020-06,Workbook_SOFR,-1.1,-4.18,0.305,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-2.388,0.348,2019-06,Workbook_SOFR,-2.308,3.02,0.08,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-2.388,0.348,2024-10,Workbook_SOFR,-2.175,2.685,0.213,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2022-01,-2.388,0.348,2020-02,Workbook_SOFR,-2.925,3.05,0.537,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2022-09,Workbook_SOFR,8.125,-2.54,0.175,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2021-12,Workbook_SOFR,7.125,-0.04,0.825,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2024-03,Workbook_SOFR,6.455,-0.185,1.495,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2024-01,0.645,5.7,2020-04,Workbook_SOFR,0.62,0.61,0.025,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2024-01,0.645,5.7,2023-09,Workbook_SOFR,0.835,-2.235,0.19,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2024-01,0.645,5.7,2023-02,Workbook_SOFR,0.925,1.84,0.28,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-08,Workbook_SOFR,-3.42,1.675,0.03,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2018-11,Workbook_SOFR,-3.401,2.285,0.049,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2024-02,Workbook_SOFR,-3.525,9.525,0.075,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2022-07,Workbook_SOFR,3.5,-3.035,0.011,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2018-10,Workbook_SOFR,3.542,-1.729,0.031,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2025-10,Workbook_SOFR,3.61,1.61,0.099,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-0.332,-0.93,2022-03,Workbook_SOFR,-0.325,-1.64,0.007,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-0.332,-0.93,2024-03,Workbook_SOFR,-0.31,-0.185,0.022,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2019-01,-0.332,-0.93,2019-05,Workbook_SOFR,-0.36,0.892,0.028,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,2.375,-2.975,2023-06,Workbook_SOFR,2.275,-0.95,0.1,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,2.375,-2.975,2025-10,Workbook_SOFR,2.71,1.61,0.335,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,2.375,-2.975,2020-03,Workbook_SOFR,2.75,13.35,0.375,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,-0.46,0.46,2023-09,Workbook_SOFR,-0.515,-2.235,0.055,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,-0.46,0.46,2019-05,Workbook_SOFR,-0.36,0.892,0.1,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,-0.46,0.46,2022-03,Workbook_SOFR,-0.325,-1.64,0.135,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.633,0.348,2019-03,Workbook_SOFR,-0.623,2.637,0.01,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.633,0.348,2026-06,Workbook_SOFR,-0.647,-1.4,0.014,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2022-01,-0.633,0.348,2023-05,Workbook_SOFR,-0.725,2.725,0.092,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-06,Workbook_SOFR,-2.485,0.41,0.025,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-09,Workbook_SOFR,-2.745,0.265,0.235,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2025-04,Workbook_SOFR,-2.77,-2.305,0.26,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2024-01,-1.18,5.7,2020-11,Workbook_SOFR,-1.09,-0.515,0.09,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2024-01,-1.18,5.7,2019-11,Workbook_SOFR,-1.3,0.53,0.12,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2024-01,-1.18,5.7,2026-05,Workbook_SOFR,-1.005,3.44,0.175,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2022-02,Workbook_SOFR,-2.055,0.605,0.095,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2020-08,Workbook_SOFR,-1.85,3.85,0.11,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2025-02,Workbook_SOFR,-2.22,8.415,0.26,3,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2019-08,Workbook_SOFR,1.53,-0.52,0.066,1,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2020-06,Workbook_SOFR,1.52,-4.18,0.076,2,True
+all_SOFR,10,ungated,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2026-07,Workbook_SOFR,1.745,-0.79,0.149,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.025,-2.975,2023-03,Workbook_SOFR,4.825,-1.17,0.2,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.025,-2.975,2026-06,Workbook_SOFR,5.71,-1.4,0.685,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2020-01,5.025,-2.975,2020-09,Workbook_SOFR,3.9,0.3,1.125,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-1.405,0.46,2025-06,Workbook_SOFR,-1.51,2.049,0.105,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-1.405,0.46,2020-11,Workbook_SOFR,-1.1,-0.515,0.305,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2021-01,-1.405,0.46,2024-05,Workbook_SOFR,-1.74,-1.008,0.335,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2022-09,Workbook_SOFR,8.125,-2.54,0.175,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2024-03,Workbook_SOFR,6.455,-0.185,1.495,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2023-01,7.95,-1.15,2026-06,Workbook_SOFR,5.71,-1.4,2.24,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-08,Workbook_SOFR,-3.42,1.675,0.03,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2018-11,Workbook_SOFR,-3.401,2.285,0.049,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2025-01,-3.45,4.628,2026-02,Workbook_SOFR,-3.304,-0.69,0.146,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2018-10,Workbook_SOFR,3.542,-1.729,0.031,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2023-06,Workbook_SOFR,3.725,-0.95,0.214,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,"month before anchor, final close to final close",2026-01,3.511,-1.384,2022-05,Workbook_SOFR,3.755,-5.425,0.244,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,2.375,-2.975,2023-06,Workbook_SOFR,2.275,-0.95,0.1,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,2.375,-2.975,2021-11,Workbook_SOFR,1.865,1.315,0.51,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2020-01,2.375,-2.975,2023-11,Workbook_SOFR,3,-7.22,0.625,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,-0.46,0.46,2023-09,Workbook_SOFR,-0.515,-2.235,0.055,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,-0.46,0.46,2022-03,Workbook_SOFR,-0.325,-1.64,0.135,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2021-01,-0.46,0.46,2024-03,Workbook_SOFR,-0.31,-0.185,0.15,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2024-06,Workbook_SOFR,-2.485,0.41,0.025,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2025-02,Workbook_SOFR,-2.22,8.415,0.29,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2023-01,-2.51,-1.15,2023-10,Workbook_SOFR,-2.85,3.85,0.34,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2022-02,Workbook_SOFR,-2.055,0.605,0.095,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2025-02,Workbook_SOFR,-2.22,8.415,0.26,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2025-01,-1.96,4.628,2022-11,Workbook_SOFR,-1.5,2.065,0.46,3,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2018-10,Workbook_SOFR,1.398,-1.729,0.198,1,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2021-11,Workbook_SOFR,1.865,1.315,0.269,2,True
+all_SOFR,10,UST_only,"last prior month close to S5 close, 5 sessions",0,last 5 sessions ending at anchor,2026-01,1.596,-1.384,2026-08,Workbook_SOFR,1.095,1.675,0.501,3,True

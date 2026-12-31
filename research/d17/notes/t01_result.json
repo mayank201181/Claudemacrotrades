@@ -1,0 +1,11 @@
+{
+  "topic": 1,
+  "headline": "The 24 December S&P breakout had worse barrier odds than all nine resolved cases",
+  "n": 9,
+  "base_rate": "1950–30 Dec 2026, close through the bounce to first strict record or lower low. Driftless 7.83 of 9 expected, matching both observed distances on all dates 8.17, prior-path replay 8.45. At +63 sessions net positive 6/9 vs 68.7% on 10,555 ordinary closes above both means.",
+  "grade": "D",
+  "caveat": "THIN. The ninth historical observation requires carrying a 1929 peak into 1954. Original chart roster unavailable. The 24 Dec 2026 signal is unresolved. No December breakout on daily highs and lows.",
+  "assets": ["S&P 500", "Nasdaq Composite", "Dow", "DAX", "Nikkei", "FTSE 100", "KOSPI", "Hang Seng"],
+  "as_of": "2026-12-30",
+  "why_rejected": "Eight records first in nine and all four since 2010 look strong. The two distances alone give 67.0% odds of at least eight wins. Net +63-session mean +2.22% vs +2.19% above both averages. The +21-session mean still beats that comparator by 1.11 pp. Pass on a fresh 2–63-session long. A close below 6,893.46 ends the current race in a loss. Require new evidence of excess returns at comparable distances before upgrading."
+}

@@ -1,0 +1,2 @@
+series,period,report_or_capture_utc,source,item,actual,previous,change,bucket,archive_sha256,archive_url,fetched
+NBS Manufacturing PMI,2026-12,2026-12-31T01:35:08+00:00,Forex Factory via TraderGlobalNews,CNY|manufacturing pmi|2026-12-31T01:30:00Z,49.5,49.4,0.1,below,9326f5cde0a851c8d76ec89f4fbd4bb45389a2c7bacbeee18bba65f4a1a360d6,https://raw.githubusercontent.com/CharlesAXFerreira/traderglobalnews/ec532ddd647f24572067d37a3c3ec0f480357571/data/calendar.json,2026-12-31T01:35:42+00:00

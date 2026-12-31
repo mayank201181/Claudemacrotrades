@@ -1,0 +1,11 @@
+{
+  "topic": 8,
+  "headline": "Low-momentum shares led in all 11 ten-session January windows after a December drawdown and rebound",
+  "n": 11,
+  "base_rate": "Final December close to tenth January S&P session, 1950–2025 formation years. Inverse French momentum positive 11/11 vs 51/76, median +5.35 vs +0.95 pp. S&P positive 7/11 vs 48/76. Calendar-year losers led 5/6 vs 14/30.",
+  "grade": "scan",
+  "caveat": "The French sort skips the latest month. The calendar-year sort is THIN and subject to survivor bias. Only two post-2009 signals. December 2026 remains open at the 30 December cutoff. Story unknown.",
+  "assets": ["S&P 500", "French SMB", "French momentum", "S&P constituent quintiles", "Russell 2000", "Russell 1000", "S&P 600", "S&P 500 Equal Weight", "RSP", "SPY", "VIX"],
+  "as_of": "2026-12-30",
+  "why_rejected": "The 11/11 momentum result has two-sided p 1.27%, 100% after 180 comparisons. Most of the average spread accrued by session five. Direct calendar losers still led 6/6 vs 15/30 through 14 January, but missing securities restrict that evidence. All 11 drawdowns had some rebound. Requiring half the loss back left S&P gains in 2/6 vs 48/76 through session ten. Descriptive scan only."
+}

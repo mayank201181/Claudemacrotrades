@@ -1,0 +1,22 @@
+{
+  "topic": 7,
+  "headline": "Mainland iron ore, nickel and aluminium set 12-month lows on 21–23 Dec. Three-of-five breadth on 15–30 Dec occurred in 1/9 observable Decembers vs 2/99 other months.",
+  "n": 6,
+  "base_rate": "Separate CNY contract archive, first 12-month closing low on 15–31 Dec to +21 sessions up 5/6, median +1.93%, vs 31/77 and −0.43% for 15th to month-end Jan–Nov lows. Through the last Dec close up 5/6 vs 34/77, then 4/6 vs 31/77.",
+  "grade": "scan",
+  "caveat": "THIN. The 1995–28 Aug 2026 archive has uneven coverage. Today's main-contract panel starts in 2016. No historical 12-month December observation in the archive shared the current rising Fed regime. PMI below 50 has two precedents. December official manufacturing PMI printed 49.5 on 31 Dec at 09:30 SGT. Only November’s 49.4 was public at the lows. No December analogue had a fresh sub-50 print between the low and month-end.",
+  "assets": [
+    "SHFE aluminium",
+    "SHFE copper",
+    "SHFE nickel",
+    "SHFE zinc",
+    "DCE iron ore",
+    "USD futures and ETC proxies",
+    "AUDUSD",
+    "USDCLP",
+    "Shanghai Composite",
+    "China NBS manufacturing PMI"
+  ],
+  "as_of": "2026-12-30",
+  "why_rejected": "Counting repeated 12-month lows gave 14/15 gains from 15–31 Dec to +21 sessions vs 104/219 for Jan–Nov. Nine prints came from 1997 copper. First lows gave 5/6 vs 31/77, one-sided within-year chance 6.9%, falling to 3/6 vs 31/75 at +42. AUDUSD rose 6/6 to year-end vs 37/76 to other month-ends. Equal-duration windows across 22 other Decembers gave 100/132 gains and a 15.6% chance of six gains. The breadth is unusual. Seasonality and thin samples limit any directional inference."
+}

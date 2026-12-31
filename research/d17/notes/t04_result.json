@@ -1,0 +1,11 @@
+{
+  "topic": 4,
+  "headline": "Only one of 11 January spreads widened, but just one case used SOFR and waiting one close erased the edge",
+  "n": 11,
+  "base_rate": "Last December close to fifth US bond close, 10y yield above its 50-session mean and payrolls by S5. Wider 1/11 vs 55/114 other starts. D16's 56/125 included January. Strict narrowing 8/11 vs 54/114. Median change −1.85 vs 0 bp.",
+  "grade": "D",
+  "caveat": "Historical payroll dates are retrospective. Ten of eleven observations used LIBOR. The 31 Dec 2026 entry is pending and a current simultaneous SOFR spread is unavailable. Incomplete issuance coverage. No independent post-discovery January.",
+  "assets": ["USD 10y swap spread", "USD 5y swap spread", "USD 30y swap spread", "US Treasury par yields"],
+  "as_of": "2026-12-30",
+  "why_rejected": "Two flat years inflate the apparent success rate. Strict narrowing has year-conditioned p=.141, adjusted 1.00. A 0.50 bp round trip leaves mean +2.07 vs −0.81 bp on the historical filter but −0.96 vs −0.95 from S1 to S5. Across all eight SOFR Januaries since 2019, mean net −1.09 vs −0.81 over 85 other openings. Keep the supply calendar, pass on a standalone receiver against short Treasuries. Revisit with prospectively timed SOFR fills and evidence of issuer receiving."
+}
