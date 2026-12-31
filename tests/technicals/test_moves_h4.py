@@ -160,6 +160,21 @@ def test_actual_hour_bins_volume_cut_and_missing_slot():
     assert m.Measures(broken.values,"%").reading(now)["move"] == [None]*6
 
 
+def test_currency_bar_without_its_last_hour_has_no_close():
+    now = pd.Timestamp("2026-12-31 10:00Z")
+    starts = pd.date_range("2026-08-03", "2026-12-31 09:00", freq="h", tz="UTC")
+    local = starts.tz_convert(m.NY)
+    starts = starts[(local.tz_localize(None) + 7*m.HOUR).weekday < 5]
+    df = pd.DataFrame({k: np.exp(np.arange(len(starts))*1e-4) for k in ("open","high","low","close")}, index=starts)
+    df["volume"] = 0
+    whole = m.tape("EURUSD", "EURUSD=X", now, (df, now, None))
+    assert whole.ends[-1] == now
+    cut = m.tape("EURUSD", "EURUSD=X", now, (df.iloc[:-1], now, None))
+    assert cut.ends[-1] == now - 4*m.HOUR            # shown as one bar behind
+    middle = m.tape("EURUSD", "EURUSD=X", now, (df.drop(now - 5*m.HOUR), now, None))
+    assert np.isnan(middle.values[now - 4*m.HOUR]) and middle.ends[-1] == now
+
+
 def test_cash_over_holiday_and_short_close():
     # The half day on Christmas Eve and closed Christmas should contribute
     # no Friday gap on the way to Monday's first bar.

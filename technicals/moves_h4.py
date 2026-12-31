@@ -170,6 +170,10 @@ def tape(sid, symbol, now, raw):
     if bars.empty:
         raise ValueError("No complete bar")
     series = bars.close
+    if fx:
+        # Currencies quote every hour. Without the bar's last hour its close is an
+        # earlier price. A future or an index can end early on a half day.
+        series = series.where(series.index.isin(hours.index + HOUR))
     market = venue(sid)
     # exchange_calendars maintains a process-wide factory cache.
     with CALENDAR_LOCK:
