@@ -19,6 +19,7 @@ PREVIEW = {
     'asqw77918/Perps-news': '7c2ccf94f7df934b27c4a3577a00c15b1da0140d'
 }
 FEEDS = {
+    'CharlesAXFerreira/traderglobalnews': [('data/calendar.json','ff_tgn',None)],
     '448776129/news-aggregator': [('data/2026-12-31/finance.json','wire',None)],
     'linxyes/dyxw': [('cls_latest.json','cls',None),('cls_daily.json','cls_daily',None)],
     'choastao/xauusd-truth': [('truth_bundle.json','wscn',None)],
@@ -79,6 +80,13 @@ def reported(src,doc):
         rows = [] if r['actual'] is None else [dict(id=str(r['item']),source=src,
             time=r['feed_asof_utc'],title=r['title'],content=str(r['actual']))]
         return r['feed_asof_utc'],rows
+    if src=='ff_tgn':
+        r, = [e for e in doc['events'] if e.get('cur')=='CNY' and e.get('en')=='Manufacturing PMI'
+              and pd.Timestamp(e['t'])==RELEASE and e.get('src')=='ff']
+        assert r['k']=='CNY|manufacturing pmi' and float(r['p'])==49.4
+        entries = [] if r['a'] in ('',None) else [dict(id=r['id'],time=doc['updated'],
+            source='Forex Factory via TraderGlobalNews',title=r['en'],content=str(r['a']))]
+        return doc['updated'],entries
     if src=='wire':
         assert doc['date']=='2026-12-31' and doc['timezone']=='Asia/Shanghai'
         rows = [dict(id=sha256(r['id'].encode()).hexdigest()[:24],time=r['published_at'],
@@ -171,7 +179,7 @@ def releases(label,value,items):
         stamp = pd.Timestamp(r['time']).tz_convert('UTC')
         assert RELEASE<=stamp<=pd.Timestamp(d.fetched)
         message = r['title']+' '+r['content']
-        if src in {'wscn','Myfxbook','TradingView','Forex Factory'}:
+        if src in {'ff_tgn','wscn','Myfxbook','TradingView','Forex Factory'}:
             assert float(r['content'])==value
         else:
             assert re.search(r'(?<!非)制造业',message)
@@ -203,7 +211,7 @@ def verify():
             entry, = [e for e in items if str(e['id'])==str(r.item)]
             assert entry['source']==r.source and pd.Timestamp(entry['time'])==pd.Timestamp(r.report_or_capture_utc)
             assert RELEASE<=pd.Timestamp(r.report_or_capture_utc)<=pd.Timestamp(r.fetched)
-            if row.feed in {'wscn','Myfxbook','TradingView','Forex Factory'}:
+            if row.feed in {'ff_tgn','wscn','Myfxbook','TradingView','Forex Factory'}:
                 assert float(entry['content'])==r.actual
             else:
                 assert f'{r.actual:.1f}' in entry['content']+entry['title']

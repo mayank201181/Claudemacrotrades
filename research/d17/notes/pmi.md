@@ -1,6 +1,6 @@
 # China NBS manufacturing PMI · 31 December 2026
 
-**Release check at 09:34 SGT.** The permitted calendars and public financial news snapshots had no verified headline actual. The WSCN calendar captured at 09:30:03 SGT still had a blank field. The later news archive reached 09:30:50 SGT on one feed, while its Jin10 coverage stopped earlier. The release remains unclassified in this snapshot. A blank gives no evidence about the direction of the surprise.
+**December official manufacturing PMI printed 49.5** (+0.1 vs November’s 49.4). It remained below 50 and came within the 49.3–49.5 pre-release calendar range. [Dated report](../cases/pmi_release.csv) from Forex Factory via TraderGlobalNews at 09:35:08 SGT on 31 December, retrieved at 09:35:42 SGT through a public archive. Direct NBS access was outside the permitted sources. No December analogue had a fresh sub-50 print between the low and month-end. The actual can inform the remaining leg only after publication. The 31 December closes remain outstanding.
 
 **Signal-time reading was 49.4** in all three late-December metal events. The [November reading](../cases/t07_pmi.csv) was released on 30 November at 09:30 Singapore time. It was the latest public observation when iron ore, nickel and aluminium set lows on 21–23 December.
 
