@@ -150,7 +150,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - 23 Dec · Use settlements for Movers futures or label the substitute. Date delayed prints. Use the agreed late swap close in History and Technicals.
 - 27 Dec · Movers σ = move divided by (1.2533 × prior mean absolute move of the same length). Look back 1 month for 1–2 sessions, 3 for 5 or 10, 6 for 20.
 - 13 Dec · Repair silently, flag lag on the tab and spare the owner checks. Tabs other than the morning page may be up to 12 h late. No repair count cap (24 Dec).
-- 31 Dec · Top row: News, Grok, Themes, Trades, YouTube, Podcast, Deep dives, Studies, Movers, Watch, Asia flows, Search, Sources (Analytics and Alt data inside it), Health ([161](docs/status/161.md)). Watch opens on Upcoming (2 or 5 business days), then Attention and Money due. No Potential trades view.
+- 31 Dec · Top row: News, Grok, Themes, Trades, YouTube, Podcast, Deep dives, Studies, Analytics (Movers and Watch first inside it), Asia flows, Search, Sources, Health ([161](docs/status/161.md)). Watch opens on Upcoming (2 or 5 business days), then Attention and Money due. No Potential trades view.
 - 26 Dec · For rare stays, three consecutive closes over half an average range outside the extreme end the case. One stay counts once. Owner judges regime and season.
 - 12 Oct · Pre-register research, never peek, log deviations and keep outcome values out of chat and the repository.
 - 17–26 Dec · Condition releases on prior moves, judge surprises against consensus and measure reactions through day two at most. Flag actionable findings until acknowledged.

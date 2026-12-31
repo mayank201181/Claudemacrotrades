@@ -100,18 +100,15 @@
   // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
-  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and Analytics stands
-  // inside Sources (`in`): its button is in that row, and Sources reopens the tab used last in either. Deep dives and Studies are main tabs
-  // since 31 Dec 2026 (his ask), so the Research group ended and Alt data stands in Sources. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
+  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs. Since 31 Dec 2026
+  // (his asks) Deep dives and Studies are too, the Research group ended (Alt data stands in Sources), and Analytics is on the top row again
+  // with Movers and Watch in it, in his order: Movers, Watch, Seasonality, Trend, CFTC, Technicals, then the others as they stood. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
-    analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'maps', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
+    analytics: { row: 'analyticsTabs', tabs: ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades'] },
     sources: { row: 'sourceTabs', tabs: ['altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
-  // The groups open for a tab: its own and the one that one stands in.
-  const groupsOf = (tab) => { const g = groupOf(tab); return g ? [g, GROUPS[g].in].filter(Boolean) : []; };
-  const inGroup = (g) => [g, ...Object.keys(GROUPS).filter((x) => GROUPS[x].in === g)].flatMap((x) => GROUPS[x].tabs);
   // The digests he reads after News: what stands before their first words waits behind "Notes & data" (his ask, 30 Dec 2026).
   const DIGESTS = ['podcast', 'youtube'], onDigest = () => !ONE && DIGESTS.includes(state.tab);
 
@@ -745,13 +742,13 @@
       b.title = onDigest() ? 'When each digest came, what it covered, how to read it' : 'Next 48 hours, key data, the closes this page rests on, what was read';
     });
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
-    const grps = groupsOf(state.tab);
-    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = !grps.includes(g) || ONE; }
+    const grp = groupOf(state.tab);
+    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || ONE; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (['history', 'admin'].includes(b.dataset.tab)) b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       if (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab)) b.hidden = ONE;
-      b.classList.toggle('active', b.dataset.group ? grps.includes(b.dataset.group) : b.dataset.tab === state.tab);
+      b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
@@ -777,14 +774,14 @@
       $('#freshness').textContent = '';
     }
   }
-  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves). Sources speaks for the
-  // rows inside it too. Written only when it changes: the Analytics button stands in a row that is watched.
+  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves).
+  // Written only when it changes.
   function groupWarnings() {
     for (const g of Object.keys(GROUPS)) {
-      const gb = document.querySelector(`#mainTabs [data-group="${g}"], .subtabs [data-group="${g}"]`);
+      const gb = document.querySelector(`#mainTabs [data-group="${g}"]`);
       if (!gb) continue;
       if (gb.dataset.label == null) gb.dataset.label = gb.textContent;
-      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => inGroup(g).includes(c.dataset.tab) && !c.hidden && /⚠/.test(c.textContent));
+      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => GROUPS[g].tabs.includes(c.dataset.tab) && !c.hidden && /⚠/.test(c.textContent));
       const text = gb.dataset.label + (warn.length ? ' ⚠' : '');
       if (gb.textContent !== text) gb.textContent = text;
       gb.classList?.toggle('warn', warn.length > 0);
@@ -801,12 +798,13 @@
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group, from = state.tab;
     if (g) {
-      if (groupsOf(state.tab).includes(g)) return;
+      if (groupOf(state.tab) === g) return;
       const last = store(g === 'sources' ? 'sourceTab' : g + 'Tab');
       const open = (t) => { const x = tabButton(t); return x && !x.hidden; };
-      state.tab = inGroup(g).includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
+      state.tab = GROUPS[g].tabs.includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
     } else { state.tab = b.dataset.tab; if (state.tab === 'grok') grokView = 'live'; }
-    for (const x of groupsOf(state.tab)) store(x === 'sources' ? 'sourceTab' : x + 'Tab', state.tab);
+    const own = groupOf(state.tab);
+    if (own) store(own === 'sources' ? 'sourceTab' : own + 'Tab', state.tab);
     if (state.tab !== from) notesOpen = false;
     if (!['history', 'admin'].includes(state.tab)) store('tab', state.tab);
     syncChrome(); render();
