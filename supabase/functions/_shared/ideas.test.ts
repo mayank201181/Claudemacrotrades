@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
+import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -35,6 +35,9 @@ test('entry is the close of the first full hour that starts after the post', () 
   const r = go([hour(0, 990), hour(1, 1000), hour(2, 1010)]);
   assert.equal(r.status, 'open'); assert.equal(r.s.entry, 1000); assert.equal(r.s.entry_at, T0 + 2 * HOUR);
   near(r.s.atr!, 100); assert.deepEqual([r.s.lv![0].stop, r.s.lv![0].target], [900, 1200]); near(r.s.r!, .1); near(r.s.loss!, 1.3); near(r.s.ev!, .38);
+  const w = seen(row(), HSI, [hour(0, 990), hour(1, 995)], T0 + 90 * 60000); // the second hour is still running
+  assert.deepEqual([w.status, w.s], ['waiting', { last: 990, last_at: T0 + HOUR }]); assert.equal(seen(w, HSI, [hour(0, 990)], T0 + 9 * HOUR), w, 'nothing new, nothing to write');
+  assert.equal(go([hour(1, 1000)], w).s.last_at, T0 + 2 * HOUR); assert.equal(seen({ ...w, status: 'open' }, HSI, [hour(5, 1)], T0 + 90 * HOUR).s.last, 990);
   assert.match(advance(row(), HSI, { h: [hour(0, 990)], d: daily }, T0 + 9 * HOUR) as string, /waiting/);
   assert.match(advance(row(), HSI, { h: [hour(1, 990)], d: daily }, T0 + 2 * HOUR + 60000) as string, /waiting/, 'the hour is over but its quote may still be late');
 });

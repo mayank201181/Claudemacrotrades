@@ -1787,6 +1787,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .ti-table small { font-size: 12px; color: var(--muted); }
 .ti-table .pos, .ti-sheet .pos { color: var(--pos); } .ti-table .neg, .ti-sheet .neg { color: var(--neg); }
 .ti-c1 { width: 6%; } .ti-c2 { width: 34%; } .ti-c3 { width: 11%; } .ti-c4, .ti-c5, .ti-c6 { width: 14%; } .ti-c7 { width: 7%; }
+.ti-live .ti-c2 { width: 27%; } .ti-live .ti-c3 { width: 9%; } .ti-live :is(.ti-c4, .ti-c5, .ti-c6, .ti-c8) { width: 13%; }
 .ti-table .ti-fable, .ti-table .ti-neon { font-weight: 600; color: var(--accent); }
 .ti-table .ti-neon { color: var(--warn); }
 .ti-link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
@@ -1813,9 +1814,12 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 @media (max-width: 600px) {
   .ti-table { font-size: 12.5px; } .ti-table small { font-size: 11px; } .ti-table th { font-size: 11px; } .ti-table th, .ti-table td { padding-left: 2px; padding-right: 3px; }
   .ti-c1 { width: 7%; } .ti-c2 { width: 26%; } .ti-c3 { width: 13.5%; } .ti-c4, .ti-c5, .ti-c6 { width: 14.8%; } .ti-c7 { width: 9%; }
-  .ti-bar select { flex: 1 1 40%; } .ti-table td:nth-child(3) span { font-size: 11.5px; }
+  .ti-live { font-size: 12px; } .ti-live td:first-child { white-space: nowrap; } .ti-live small { font-size: 10.5px; } .ti-live th { font-size: 10.5px; } .ti-live :is(th, td) { padding-left: 1px; }
+  .ti-live .ti-c1 { width: 5.4%; } .ti-live .ti-c2 { width: 19%; } .ti-live .ti-c3 { width: 11.3%; } .ti-live :is(.ti-c4, .ti-c5, .ti-c6, .ti-c8) { width: 13.8%; } .ti-live .ti-c7 { width: 9.1%; }
+  .ti-bar select { flex: 1 1 40%; } .ti-table td:nth-child(3) span { font-size: 11.5px; } .ti-live td:nth-child(3) span { font-size: 11px; } .ti-live .ti-link { font-size: 11.5px; }
   .ti-events li { grid-template-columns: 5.6rem minmax(0, 1fr); } .ti-in { padding: 12px 14px 20px; }
 }
+@media (max-width: 385px) { .ti-table.ti-live { font-size: 11.5px; } }
 
 /* The day of a News page, above it; an earlier morning's page says so in the warning colour (30 Dec 2026). */
 .page-day { margin: 0 0 10px; font-size: 14px; }

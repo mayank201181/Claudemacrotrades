@@ -6,7 +6,7 @@
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, type Prices, reviewDue, spreadBars, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, type Prices, reviewDue, seen, spreadBars, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -50,12 +50,12 @@ async function price(only?: string) {
     try {
       const p = await load(r, m);
       if (!p.h.length) { out[name] = 'no price'; continue; }
-      const a = advance(row(r), m, p, now);
-      if (typeof a === 'string') { out[name] = a; continue; }
+      const was = row(r), now1 = seen(was, m, p.h, now), said = advance(now1, m, p, now), a = typeof said === 'string' ? now1 : said;
+      if (typeof said === 'string' && now1 === was) { out[name] = said; continue; }
       // Only if nobody changed the row in between: a change of mind that arrives now is priced on the next run.
       const w = await sql`update dash.trade_ideas set status = ${a.status}, s = ${sql.json(a.s as never)}, updated_at = now()
         where model = ${r.model} and n = ${r.n} and status = ${r.status} and s = ${sql.json(r.s as never)}`;
-      out[name] = w.count ? a.status : 'changed meanwhile';
+      out[name] = !w.count ? 'changed meanwhile' : typeof said === 'string' ? said : a.status;
     } catch (e) { out[name] = String((e as Error)?.message ?? e).slice(0, 160); }
   }
   return out;
