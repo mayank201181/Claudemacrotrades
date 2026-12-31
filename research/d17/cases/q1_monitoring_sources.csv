@@ -1,0 +1,6 @@
+file,fetched,sha256,url
+Y_ESH27.CME_1h.json,2026-12-31T01:15:18+00:00,2766293ec744a3070d961364da34d18de21a8e8fc8b8cdc69a1b242375d357e3,https://query1.finance.yahoo.com/v8/finance/chart/ESH27.CME?interval=1h&range=729d
+Y_ESM27.CME_1h.json,2026-12-31T01:16:13+00:00,05f8600e7d62d0776b7aab3954e3287fe0ae1b5cacd113e4532dd39b5720ca87,https://query1.finance.yahoo.com/v8/finance/chart/ESM27.CME?interval=1h&range=729d
+Y_^GSPC_1d.json,2026-12-31T00:21:38+00:00,790de897c1a18734504d4245763d9ad6c2971df1281cb005b55e2c5e427384a0,https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?interval=1d&period1=-2208988800&period2=1798675200
+Y_^VIX_1d.json,2026-12-31T00:21:39+00:00,58396dc9771272fa9b10ecea6a24e4daef5eb7d82fd139c2265f1e219e045963,https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?interval=1d&period1=-2208988800&period2=1798675200
+Y_^VIX3M_1d.json,2026-12-31T00:37:56+00:00,d9a67a7f0828f7bd3640f5dff7828e8a07529bf357cbab01c61f4ad35fecea9e,https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX3M?interval=1d&period1=-2208988800&period2=1798675200

@@ -35,7 +35,7 @@ do
     python "code/$step.py"
 done
 
-for step in t01_study t01_verify t01_chart t01_evidence q1_barriers
+for step in t01_study t01_verify t01_chart t01_evidence q1_barriers q1_monitoring verify_monitoring
 do
     python "code/$step.py"
 done
