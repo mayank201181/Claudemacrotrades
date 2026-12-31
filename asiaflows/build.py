@@ -139,7 +139,7 @@ PH_CAP = 80                           # weekly PDFs read per run for backfill   
 BULK_START = "2019-01-02"             # full-history sources fetched whole every run (Hong Kong, Vietnam)
 BULK = dict(kospi=lambda since: S.naver_bulk("KOSPI", since), kosdaq=lambda since: S.naver_bulk("KOSDAQ", since),
             hk=S.hk_southbound, vn=S.vn_foreign)
-MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
+MOF_READY = (9, 0)                    # SGT (08:50 JST + margin) on the ministry's release day, C.mof_release
 FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X", HKD="HKD=X", VND="VND=X", PHP="PHP=X")
 GAPS = [
     "Korean buying of foreign bonds and of stocks outside the US: SEIBro has blocked every non-Korean IP address since "
@@ -168,14 +168,18 @@ def is_session(src, d, closed):
             and not any(d in holidays.financial_holidays(c, years=d.year) for c in cals))
 
 
+def mof_due(saturday):
+    return dt.datetime.combine(C.mof_release(saturday), dt.time(*MOF_READY), SGT)
+
+
 def expected_asof(src, now, closed):
     """Latest date whose print should be out by now (SGT): a session day of the venue, today only after its ready
-    time. MOF: the Saturday ending the week published on the most recent Thursday at or before now."""
+    time. MOF: the latest Saturday whose week the ministry has released by now."""
     if src == "mof":
-        d = now.date()
-        while d.weekday() != MOF_READY[0] or (d == now.date() and (now.hour, now.minute) < MOF_READY[1]):
-            d -= dt.timedelta(days=1)
-        return d - dt.timedelta(days=(d.weekday() - 5) % 7)          # Saturday before that Thursday
+        d = now.date() - dt.timedelta(days=(now.date().weekday() - 5) % 7)
+        while mof_due(d) > now:
+            d -= dt.timedelta(weeks=1)
+        return d
     d = now.date() if ready_passed(src, now) else now.date() - dt.timedelta(days=1)
     if src == "ksd":                  # the day before's settlements
         d -= dt.timedelta(days=1)
@@ -205,10 +209,7 @@ def next_print(src, now, closed):
     four scheduled runs hours late or not at all."""
     if src != "mof":
         return next_cash_print(src, expected_asof(src, now, closed), closed)
-    d = now.date()
-    while d.weekday() != MOF_READY[0] or (d == now.date() and (now.hour, now.minute) >= MOF_READY[1]):
-        d += dt.timedelta(days=1)
-    return dt.datetime.combine(d, dt.time(*MOF_READY[1]), SGT).isoformat()
+    return mof_due(expected_asof(src, now, closed) + dt.timedelta(weeks=1)).isoformat()
 
 
 def overdue(src, as_of, expected, closed):
