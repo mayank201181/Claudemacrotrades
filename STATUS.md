@@ -71,6 +71,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [154](docs/status/154.md) · 27 Dec · Confirm X call caps for both routines.
 - [134](docs/status/134.md) · 29 Dec · Review the eleven remaining Opus reading jobs. Keep them running pending approval.
 - [157](docs/status/157.md) · 29 Dec · Choose the permanent News writer after the shared-package comparison.
+- [139](docs/status/139.md) · 31 Dec · Grok sweeps: keep all three with two edits. "Missed" idle since 26 Dec, it looks for the old page name.
 - [138](docs/status/138.md) · 31 Dec · Show actual costs and ask whether to renew the paid-job trial.
 
 ### Checks, builds and dates
