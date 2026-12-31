@@ -102,7 +102,10 @@
       if (base.hash.startsWith('#legs=')) base.hash='';
     }
     const canSet=!base.hash && (!base.search || base.searchParams.get('view')==='analogs');
-    const setURL=url=>{
+    const setURL=to=>{
+      // The gate keeps a shared link's key in the address (app.js, keepKey). A copied link never carries it.
+      const url=new URL(to), k=new URLSearchParams(location.search).get('k');
+      if (k) url.searchParams.set('k',k);
       if (canSet && (!location.hash || location.hash.startsWith('#legs=')) && url.href!==location.href) {
         try { history.replaceState(history.state,'',url.href); } catch { /* Explicit copy still works. */ }
       }

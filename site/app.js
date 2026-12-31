@@ -1,7 +1,8 @@
 /* Macro Desk — reads only the email-gated dash_* RPCs. Everything shown is what the
    routines wrote at the time; live marks come from the hourly dash-mark job. */
 (function start(query) {
-  // Run first in the head. Keep the existing RPC argument only in this closure.
+  // Run first in the head. Keep the existing RPC argument only in this closure. A link that also asks for a code gets its key
+  // back in the address at the gate (keepKey), so a home screen icon, a bookmark or a reload opens it.
   const qs = query || new URLSearchParams(location.search);
   if (!query && qs.has('k')) {
     const clean = new URL(location.href);
@@ -345,7 +346,16 @@
   }
   // Trades share link: name once, then an 8-character code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
+  // The home screen saves the address as it stands, and a home screen app cannot read what the browser stored. So the key of a
+  // link that also asks for a code goes back into the address (owner's ask, 31 Dec 2026). The key opens nothing without an
+  // approved device. The Themes and Grok links open with the key alone: theirs stays out.
+  function keepKey() {
+    const full = new URL(location.href);
+    full.searchParams.set('k', shareKey);
+    history.replaceState(history.state, '', full.href);
+  }
   async function tradesGate() {
+    keepKey();
     const ACC = ALL || ANALOGS ? 'dash_all_access' : SCAN ? 'dash_scan_access' : TH ? 'dash_th_access' : 'dash_trades_access', UNL = ALL || ANALOGS ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : TH ? 'dash_th_unlock' : 'dash_trades_unlock';
     tradesDevice = store('tradesDevice') || '';
     if (tradesDevice.length < 24) {
@@ -438,7 +448,7 @@
   async function bootShare() {
     if (['themes', 'grok', 'trades', 'all', 'scan', 'analogs'].includes(SHARE) && !shareKey) {
       $('#login').hidden = true; $('#app').hidden = true;
-      $('#codeForm').textContent = 'Reopen the original link to refresh this shared view.';
+      $('#codeForm').textContent = 'This saved page is missing its key. Open the original link again. If you saved this page, delete it and save it again from there.';
       $('#codeGate').hidden = false;
       return;
     }
