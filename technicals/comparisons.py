@@ -70,6 +70,8 @@ def with_running_week(day, week):
     friday = last + pd.Timedelta(days=(4 - last.weekday()) % 7)
     due = scheduled_dates(name, label.year, friday.year)
     due = due[(due > label) & (due <= friday)]
+    if name is None:  # plain weekdays: no market closes a day's bar on Christmas Day or New Year's Day
+        due = due[~due.strftime("%m-%d").isin(["12-25", "01-01"])]
     part = day.loc[day.index > label, ["open", "high", "low", "close"]]
     bars = part.resample("W-FRI").agg(dict(open="first", high="max", low="min", close="last")).dropna(subset=["close"])
     whole = part.notna().all(axis=1).resample("W-FRI").min().reindex(bars.index).astype(bool)

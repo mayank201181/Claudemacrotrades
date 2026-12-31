@@ -72,3 +72,12 @@ def test_side_and_age_match_the_published_strength_bar_by_bar():
     signs = [int(np.sign(sum(tapes[s["id"]].state.fillna(0).iloc[-k] for s in indicators.CATALOG))) for k in range(1, 61)]
     assert side == signs[0]
     assert age == next((k for k, v in enumerate(signs) if v != side), None)
+
+
+def test_christmas_and_new_year_are_not_missing_sessions():
+    day = bars(end="2026-12-31")
+    shut = day.drop(pd.Timestamp("2026-12-25"))
+    shut.attrs.update(day.attrs)
+    out, complete, missing = c.with_running_week(shut, weeks(day, "2026-12-18"))
+    assert missing == 0 and complete and out.index[-1] == pd.Timestamp("2027-01-01")
+    assert c.with_running_week(cut(shut, "2026-12-30"), weeks(day, "2026-12-18"))[1:] == (False, 0)
