@@ -588,21 +588,22 @@
       against:['Turned against weekly','The daily vote changed side in the last 3 sessions and now opposes the weekly vote'],
       split:['Opposed','The daily vote has opposed the weekly vote for more than 3 sessions'],
       agree:['Agree','Both votes on one side for more than 3 sessions'],
+      tie:['Vote tied','As many bullish as bearish studies on one of the frames'],
     };
-    const dwRead = r => { const fresh = r.d.side_age !== null && r.d.side_age <= 3; return r.d.side === r.w.side ? (fresh ? 'with' : 'agree') : fresh ? 'against' : 'split'; };
+    const dwRead = r => { if (!r.d.side || !r.w.side) return 'tie'; const fresh = r.d.side_age !== null && r.d.side_age <= 3; return r.d.side === r.w.side ? (fresh ? 'with' : 'agree') : fresh ? 'against' : 'split'; };
     function dailyWeekly(all, frameBtns) {
       const title = 'Market overview · Daily vs weekly';
       if (!validBuild()) return block('overview',title,frameBtns + '<p class="ti-lag">Future or invalid snapshot. Comparisons withheld.</p>');
       const rows = all.filter(a => status(a,'D') === 'fresh').flatMap(asset => {
         const c = comparisons?.[asset.id], d = c?.D, w = c?.W?.now;
-        if (!d?.side || !w?.side || w.through !== asset.daily) return [];
+        if (!Number.isInteger(d?.side) || !Number.isInteger(w?.side) || w.through !== asset.daily) return [];
         const r = {asset, d, w, ds:index.confluence.D[asset.id].strength, done:w.done, turning:w.side_age === 1};
         r.read = dwRead(r);
         return [r];
       });
       if (!rows.length) return block('overview',title,frameBtns + '<p class="ti-empty" role="status">No daily against weekly comparison in this snapshot.</p>');
       const match = (r,k) => k === 'all' || (k === 'weekly' ? r.turning : r.read === k);
-      const filters = [['all','All'],['with',DW.with[0]],['against',DW.against[0]],['weekly','Weekly turning this week'],['split',DW.split[0]],['agree',DW.agree[0]]];
+      const filters = [['all','All'],['with',DW.with[0]],['against',DW.against[0]],['weekly','Weekly turning this week'],['split',DW.split[0]],['agree',DW.agree[0]],['tie',DW.tie[0]]];
       const age = x => x.side_age === null ? 999 : x.side_age, order = Object.keys(DW);
       const keys = {name:r => r.asset.id, read:r => order.indexOf(r.read) * 1000 + age(r.d), d:r => r.ds, dage:r => age(r.d),
         w:r => r.w.strength, wage:r => age(r.w), done:r => r.done};
@@ -619,7 +620,7 @@
       const cols = [['name','Market'],['read','Read'],['d','Daily<br>strength'],['dage','Daily side<br>since'],['w','Weekly<br>now'],['wage','Weekly side<br>since'],['done','Last full<br>week']];
       const head = `<thead><tr>${cols.map(([id,l],i) => `<th scope="col"${i ? '' : ' class="ti-c1"'}><button type="button" class="ti-sort" data-dwsort="${id}" aria-pressed="${dwSort === id}">${l}${dwSort === id ? (dwDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
       const chips = `<div class="ti-groups" role="group" aria-label="Daily against weekly">${filters.map(([id,l]) => `<button type="button" data-dwfilter="${id}" aria-pressed="${dwFilter === id}"${DW[id] ? ` title="${safe(DW[id][1])}"` : ''}>${l} ${rows.filter(r => match(r,id)).length}</button>`).join('')}</div>`;
-      const note = '<details class="ti-guide"><summary>How to read it</summary><p>Each frame has one vote: bullish minus bearish studies, shown as strength from −100 to +100. “Since” counts the bars since that vote changed side, 1 = the latest bar. “Weekly now” includes the running week and can still flip back before it ends. “Turning” means the weekly vote changed side in the latest week. ~ marks a missing session in the latest weeks. Ties are left out. Descriptive only.</p></details>';
+      const note = '<details class="ti-guide"><summary>How to read it</summary><p>Each frame has one vote: bullish minus bearish studies, shown as strength from −100 to +100. “Since” counts the bars since that vote changed side, 1 = the latest bar. “Weekly now” includes the running week and can still flip back before it ends. “Turning” means the weekly vote changed side in the latest week. ~ marks a missing session in the latest weeks. “Vote tied” means as many bullish as bearish studies on one frame, often the step before a turn. Descriptive only.</p></details>';
       const more = list.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + list.length}</button>` : '';
       return block('overview', `${title} · ${list.length} of ${rows.length} rows`, frameBtns + chips + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="DW" aria-label="Daily against weekly">${head}<tbody>${body || '<tr><td colspan="7">No market in this group.</td></tr>'}</tbody></table></div>` + more);

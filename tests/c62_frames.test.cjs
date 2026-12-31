@@ -47,7 +47,7 @@ test('Trend: filters, order and missing readings', async t => {
 test('Technicals: reads, running week and a snapshot without the fields', async t => {
   const vote = strength => ({net:1, bull:1, bear:0, fresh:0, fresh1:0, fresh3:0, fresh5:0, bull_studies:[], bear_studies:[], fresh_studies:[],
     available:1, without_family:{}, bull_raw:strength > 0 ? 1 : 0, bear_raw:strength < 0 ? 1 : 0, strength, fresh_s1:0, fresh_s2:0, fresh_s3:0, fresh_s5:0});
-  const spec = {EURUSD:[100, 2, 100, 100], USDJPY:[-100, 1, 100, 100], SPX:[-100, 8, -100, 100], DAX:[100, 9, 100, 100]};
+  const spec = {EURUSD:[100, 2, 100, 100], USDJPY:[-100, 1, 100, 100], SPX:[-100, 8, -100, 100], DAX:[100, 9, 100, 100], NDX:[100, 7, 0, 100]};
   const assets = Object.keys(spec).map(id => ({id, name:id, group:id.length === 6 ? 'FX G10' : 'Indices', daily:day, weekly:'2026-12-11',
     weeklySession:'2026-12-11', status:'fresh', weeklyStatus:'fresh', barType:'ohlc', as_of:day, last_bar_date:day, sessions_behind:0, underlying:id}));
   const side = Math.sign, item = extra => ({net:1, prior_date:null, change_1:0, change_5:0, new:[], ranks:{}, extension20:[null, 0], ...extra});
@@ -63,9 +63,11 @@ test('Technicals: reads, running week and a snapshot without the fields', async 
   const click = async s => { el.querySelector(s).click(); await settle(); };
   const got = () => Array.from(el.querySelectorAll('[data-frame=DW] tbody tr[data-row]'), r => r.dataset.row + ':' + r.cells[1].textContent);
   await click('[data-ovtf=DW]');
-  assert.deepEqual(got(), ['EURUSD:Turned with weekly', 'USDJPY:Turned against weekly', 'SPX:Agree', 'DAX:Agree']);
+  assert.deepEqual(got(), ['EURUSD:Turned with weekly', 'USDJPY:Turned against weekly', 'SPX:Agree', 'DAX:Agree', 'NDX:Vote tied']);
+  await click('[data-dwfilter=tie]');
+  assert.deepEqual(got(), ['NDX:Vote tied']);
   await click('[data-dwfilter=weekly]');
-  assert.deepEqual(got(), ['SPX:Agree']);
+  assert.deepEqual(got(), ['SPX:Agree', 'NDX:Vote tied']);
   assert.match(el.querySelector('tr[data-row=SPX]').textContent, /turning/);
   for (const r of Object.values(rows)) { delete r.W.now; delete r.D.side; }
   await w.MacroDeskTechnicals.render(el, {esc:x => String(x ?? ''), active:() => true});
