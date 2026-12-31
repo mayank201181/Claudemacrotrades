@@ -11,7 +11,9 @@ from . import alignment
 from .core import LOOKBACKS, YEARS, Series, shift_year
 
 HOLDS = tuple(range(3, 11))
-ENTRIES = 20
+BLOCK = 10
+PARTS = 25
+ENTRIES = BLOCK * PARTS
 REPEATS = 20
 MINIMUM = {"%": 0.3, "bp": 4, "pts": 1, "pips": 5}
 
@@ -19,7 +21,7 @@ MINIMUM = {"%": 0.3, "bp": 4, "pts": 1, "pips": 5}
 def sessions(calendar, asof):
     """All entries plus enough sessions to exit the longest hold at the last entry."""
     days = []
-    exact = 1
+    exact = []
     start = asof + timedelta(days=1)
     need = ENTRIES + max(HOLDS)
     while len(days) < need:
@@ -28,13 +30,18 @@ def sessions(calendar, asof):
             month = alignment._month(calendar, y, m) if isinstance(calendar, str) and calendar else ()
         except (KeyError, ValueError, TypeError, NotImplementedError):
             month = ()
+        supported = bool(month)
         if not month:
-            exact = 0
             candidates = (date(y, m, d) for d in range(1, monthrange(y, m)[1]+1))
             month = [d for d in candidates if d.weekday() < 5 and (m, d.day) not in ((1, 1), (12, 25))]
-        days.extend(d for d in month if d >= start)
+        for day in month:
+            if day >= start:
+                days.append(day)
+                exact.append(supported)
         start = date(y + (m == 12), m % 12 + 1, 1)
-    return days[:need], exact
+    # Each block uses every session from its first entry to its last exit.
+    flags = [int(all(exact[i:i + BLOCK + max(HOLDS)])) for i in range(0, ENTRIES, BLOCK)]
+    return days[:need], flags
 
 
 def crosses(items, history_ids=()):
@@ -75,13 +82,15 @@ def _commodity(s):
     return s
 
 
-def _windows(s, entries, offsets, asof):
+def _targets(entries, offsets, asof):
     # Targets [repeat, entry, prior year]. Each actual calendar year gets one
     # offset, even across New Year. Repeat zero is the unshifted calendar.
     past = np.array([[shift_year(d, j) for j in range(1, YEARS+1)] for d in entries], dtype="datetime64[D]")
     years = past.astype("datetime64[Y]").astype(int) + 1970
     targets = past + offsets[:, asof.year - years]
-    return np.stack([np.rint(s.windows(targets, h) * s.scale) for h in HOLDS], axis=-2)
+    shifted = targets[1:]
+    shifted[shifted + 20 > np.datetime64(asof)] -= 365
+    return targets
 
 
 def evaluate(moves, unit, scale, hit=90, agree=3, minimum=None):
@@ -101,7 +110,11 @@ def evaluate(moves, unit, scale, hit=90, agree=3, minimum=None):
         hits.append(np.where(np.isfinite(med), same, -1))
     med = np.stack(medians, axis=-1)
     counts = np.stack(hits, axis=-1)
-    qualifies = (counts * 100 >= np.array(LOOKBACKS) * hit) & (np.abs(med) >= minimum * scale)
+    return _votes(med, counts, hit, agree, minimum * scale)
+
+
+def _votes(med, counts, hit, agree, cutoff):
+    qualifies = (counts * 100 >= np.array(LOOKBACKS) * hit) & (np.abs(med) >= cutoff)
     up = (qualifies & (med > 0)).sum(axis=-1)
     down = (qualifies & (med < 0)).sum(axis=-1)
     sign = (up > 0).astype(int) - (down > 0)
@@ -140,19 +153,37 @@ def _summary(row, score, ij):
     return (*_rank(score, ij), entry, row["id"]), " | ".join(fields)
 
 
+def _compact(grid, part, moves):
+    """Keep only grouped candidates, but count neighbours from the full block."""
+    loose = _votes(grid["med"], grid["hit"], 80, 3, 0)
+    ten = np.where(grid["hit"][..., 2] >= 8, np.sign(grid["med"][..., 2]), 0)
+    for i, j in np.argwhere(loose["passed"]).tolist():
+        neighbours = ten[max(0, i-1):i+2, max(0, j-1):j+2]
+        sign = loose["sign"][i, j]
+        same = int(np.count_nonzero(neighbours == sign)) - int(ten[i, j] == sign)
+        yield [part.start + i, j, same, neighbours.size - 1, moves[i][j]]
+
+
 def run(items, asof: date, history_ids=()):
-    """Build the two session grids and their default-filter shortlists."""
+    """Build full grids, default shortlists and a compact grouped edition."""
     docs = [dict(version=1, asof=str(asof), part=p, holds=list(HOLDS), lookbacks=list(LOOKBACKS),
-                 series=[]) for p in (1, 2)]
-    counts = np.zeros((2, REPEATS+1), dtype=int)
-    summaries = [[], []]
+                 series=[]) for p in range(1, PARTS+1)]
+    labels, _ = sessions(None, asof)
+    year = dict(version=1, asof=str(asof), holds=list(HOLDS), lookbacks=list(LOOKBACKS),
+                hit=80, agree=3, parts=[], series=[])
+    counts = np.zeros((PARTS, REPEATS+1), dtype=int)
+    summaries = [[] for _ in docs]
     rng = np.random.default_rng(19)
     offsets = rng.integers(30, 331, size=(REPEATS+1, YEARS+1))
+    # Late local entries can reach January of the second year ahead. Append
+    # a column for index -1 without changing any of the original seeded draws.
+    offsets = np.column_stack((offsets, rng.integers(30, 331, size=REPEATS+1)))
     offsets[0] = 0
     for meta, original in [*items, *crosses(items, history_ids)]:
         s = _commodity(original)
         days, exact = sessions(meta.get("calendar"), asof)
-        moves = _windows(s, days[:ENTRIES], offsets, asof)
+        targets = _targets(days[:ENTRIES], offsets, asof)
+        moves = np.stack([np.rint(s.windows(targets, h) * s.scale) for h in HOLDS], axis=-2)
         score = evaluate(moves, s.label, s.scale)
         sid = meta["id"]
         attrs = dict(id=sid, name=meta.get("name") or sid, group=meta.get("group") or meta.get("asset_class") or "Other",
@@ -160,23 +191,29 @@ def run(items, asof: date, history_ids=()):
                      status=meta.get("status") or "", stale=meta.get("stale") or 0)
         if meta.get("derived"):
             attrs.update(derived=1, last=meta["last"])
+        dates = list(map(str, days))
+        compact = dict(attrs, days=dates, rows=[])
+        year["series"].append(compact)
         for p, doc in enumerate(docs):
-            part = slice(10*p, 10*p+10)
+            part = slice(BLOCK*p, BLOCK*(p+1))
             grid = {k: v[0, part] for k, v in score.items()}
-            row = dict(attrs, entries=list(map(str, days[part])),
-                       exits=[[str(days[i+h]) for h in HOLDS] for i in range(part.start, part.stop)],
+            row = dict(attrs, cal=exact[p], entries=dates[part],
+                       exits=[[dates[i+h] for h in HOLDS] for i in range(part.start, part.stop)],
                        moves=[[_trim(years) for years in entry] for entry in moves[0, part]])
             doc["series"].append(row)
+            compact["rows"].extend(_compact(grid, part, row["moves"]))
             # Best per market contributes exactly one iff any window passes.
             counts[p] += score["passed"][:, part].any(axis=(1, 2))
             winner = best(grid)
             if winner is not None:
                 summaries[p].append(_summary(row, grid, winner))
     lines = []
-    for doc, totals, rows in zip(docs, counts, summaries):
+    for p, (doc, totals, rows) in enumerate(zip(docs, counts, summaries)):
         fake = totals[1:]
         doc["placebo"] = dict(real=int(totals[0]), mean=float(fake.mean()), lo=int(fake.min()),
                               hi=int(fake.max()), repeats=REPEATS)
+        year["parts"].append({"part": doc["part"], "from": str(labels[p*BLOCK]), "to": str(labels[(p+1)*BLOCK-1]),
+                              "placebo": dict(real=int(totals[0]), counts=fake.tolist())})
         lines.append(f"Part {doc['part']} | as of {asof} | {len(rows)} matches")
         lines.extend(line for _, line in sorted(rows))
-    return docs, "\n".join(lines) + "\n"
+    return docs, "\n".join(lines) + "\n", year
