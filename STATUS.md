@@ -117,7 +117,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [107](docs/status/107.md) · 29 Dec 06:29 · Check Vol in the next desk list. All five input rows expired in this edition.
 - [154](docs/status/154.md) · Sat 2 Jan · Backfill of X writers ends (56 of 96 accounts read on 30 Dec), then its 06:30 routine goes off.
 - [140](docs/status/140.md) · 29 Dec 10:15 · Check delivery of the writing-only proposal for 31 Dec — no result recorded.
-- [62](docs/status/62.md) · 30 Dec · Weekly yield, gold and silver studies on Technicals skip holiday weeks and stay at 18 Dec until after 8 Jan; the fix changes the frozen bar builder. Bank Indonesia and IMF port calls still open.
+- [62](docs/status/62.md) · 30 Dec · Weekly yield, gold and silver studies on Technicals skip holiday weeks and stay at 18 Dec until after 8 Jan; the fix changes the frozen bar builder. Bank Indonesia, Banca d'Italia, Korean exports and IMF port calls still open.
 - [136](docs/status/136.md) · Fri 1 Jan · First night of Neon's notes check and of the web searches from Gemini's own schedule: look at the result. Sun 3 Jan: compare with Antigravity's searches.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
 - [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.
@@ -133,7 +133,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [62](docs/status/62.md) · 2 Jan · Confirm FX, Hybrid and Vol end on 31 Dec without false stale flags.
 - [146](docs/status/146.md) · 2 Jan · Deliver first Saturday look-back after catch-up from 28 Dec.
 - [150](docs/status/150.md) · 3 Jan · Start weekly changes and report first-week usage.
-- [62](docs/status/62.md) · 4 Jan · Recheck Australian releases when the statistics office reopens.
+- [62](docs/status/62.md) · 4 Jan · Recheck Australian releases, and the source of its current account, when the statistics office reopens.
 - [Jobs](docs/status/what_runs.md) · 4 Jan 10:00 · Extend the event-moves calendar beyond January.
 - [134](docs/status/134.md) · 4 Jan 12:00 · Check remaining use of the expiring page upload key.
 - [62](docs/status/62.md) · Around 20 Jan · Save the Taiwan export orders seed after each release.
