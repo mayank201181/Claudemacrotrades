@@ -43,7 +43,8 @@ first and send only what they lack to Podwise, which stays as the backup.
   next three nights ask again, one request a night over all runs, after the open search; of the 57 without a text on 29 and 30 Dec,
   21 had captions by the evening of the 30th. A refusal costs a credit too (HTTP 206; a 400 does not). A video taken late carries its true
   publication time and today's index date. `run --upload` also puts the list `youtube_waiting_latest` on Drive (lengths from the provider, one credit a video once; shows and speeches
-  first, then clips under three minutes, then what is over 110 minutes: a three-hour stream broke Gemini's run on 30 Dec); the Gemini
+  first, then clips under three minutes, then what is over 110 minutes: a three-hour stream broke Gemini's run on 30 Dec; among them the
+  title score of the open search decides, and CNBC International Live stands last, because its streams are closed to Gemini's region); the Gemini
   app works through it and writes one text file (`##### VIDEO <id>`, then `SPEECH`, `NO SPEECH` or `NOT AVAILABLE`, the text, `##### END <id>`).
   `transcribe.py take <file>` keeps it in `listened/`; the next run puts its texts in the day's files, and their header says
   that Gemini listened. A block without its END line is not used. Daily: two tasks in the Gemini app at 17:00 and 20:00 SGT, which read
