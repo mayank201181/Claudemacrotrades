@@ -348,3 +348,20 @@ test('full match count stays visible while grouped rows expand in batches of 300
   await click('[data-signal="324"] button');
   assert.match(el.querySelector('.ss-drawer').textContent,/2027-12-24 → 2028-01-07/);
 });
+
+test('a failed research download is shown as such and cannot be filtered on', async t => {
+  const docs=edition(), stories=docs['stories.json'];
+  delete docs['stories.json'];
+  const {el,set,click,rows}=await openSignals(t,docs);
+  await set('next',250);
+  assert.equal(rows().length,25);
+  assert.match(rows()[0].querySelector('.ss-why').textContent,/research unavailable/);
+  assert.match(el.textContent,/Research unavailable/);
+  assert.ok([...el.querySelectorAll('[data-k=research] button')].every(b=>b.disabled));
+  docs['stories.json']=stories;
+  await click('[data-retry]');
+  assert.ok(!el.querySelector('[data-retry]'));
+  assert.match(rows()[0].textContent,/Explained/);
+  await set('research','yes');
+  assert.equal(rows().length,1);
+});

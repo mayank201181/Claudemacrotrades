@@ -93,6 +93,23 @@ def _targets(entries, offsets, asof):
     return targets
 
 
+def _repeated(s, targets):
+    """Shifted years that roll to a close already used by a later year of the same repeat."""
+    start = np.searchsorted(s.d, targets, side="right")
+    same = start[..., :, None] == start[..., None, :]
+    out = np.tril(same, -1).any(axis=-1)
+    out[0] = False
+    return out
+
+
+def _through(items, asof):
+    """Drop closes after the edition date, so a market that closed later cannot use them."""
+    for meta, s in items:
+        keep = s.d <= np.datetime64(asof)
+        if keep.any():
+            yield meta, s if keep.all() else Series(meta, s.d[keep], s.c[keep])
+
+
 def evaluate(moves, unit, scale, hit=90, agree=3, minimum=None):
     """Evaluate any grid of stored moves, with prior years on the last axis."""
     moves = np.asarray(moves, dtype=float)
@@ -166,6 +183,7 @@ def _compact(grid, part, moves):
 
 def run(items, asof: date, history_ids=()):
     """Build full grids, default shortlists and a compact grouped edition."""
+    items = list(_through(items, asof))
     docs = [dict(version=1, asof=str(asof), part=p, holds=list(HOLDS), lookbacks=list(LOOKBACKS),
                  series=[]) for p in range(1, PARTS+1)]
     labels, _ = sessions(None, asof)
@@ -184,6 +202,7 @@ def run(items, asof: date, history_ids=()):
         days, exact = sessions(meta.get("calendar"), asof)
         targets = _targets(days[:ENTRIES], offsets, asof)
         moves = np.stack([np.rint(s.windows(targets, h) * s.scale) for h in HOLDS], axis=-2)
+        moves[np.broadcast_to(_repeated(s, targets)[:, :, None], moves.shape)] = np.nan
         score = evaluate(moves, s.label, s.scale)
         sid = meta["id"]
         attrs = dict(id=sid, name=meta.get("name") or sid, group=meta.get("group") or meta.get("asset_class") or "Other",

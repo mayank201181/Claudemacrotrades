@@ -264,3 +264,31 @@ def test_grouped_rows_and_nearby_match_every_grid():
             # at the shortest hold. Neighbours never cross the block boundary.
             assert [r[:4] for r in expected if r[0] in (9, 10) and r[1] == 0] == [
                 [9, 0, 3, 3], [10, 0, 3, 3]]
+
+
+def test_exchange_holidays_of_2027():
+    # SSE notice of 31 Dec 2026 and NSE/CMTR/78111. Shanghai has no weekend sessions.
+    shanghai = [str(d) for d in signals.sessions("XSHG", date(2026, 12, 31))[0]]
+    assert not {"2027-02-11", "2027-02-12", "2027-05-05", "2027-05-08", "2027-10-06", "2027-10-07"} & set(shanghai)
+    assert {"2027-02-15", "2027-05-06", "2027-10-08"} <= set(shanghai)
+    mumbai = [str(d) for d in signals.sessions("XNSE", date(2026, 12, 31))[0]]
+    assert "2027-04-19" not in mumbai and {"2027-04-16", "2027-04-20"} <= set(mumbai)
+
+
+def test_close_after_the_edition_date_changes_nothing():
+    cut = date(2026, 12, 30)
+    days = [d for d in np.arange("2006-01-02", "2027-01-01", dtype="datetime64[D]") if np.is_busday(d)]
+    meta = dict(id="A", asset_class="Equities", unit="price", calendar="XHKG", status="ok", last="2026-12-31")
+    s = core.Series(meta, days, np.exp(np.arange(len(days)) * 0.002))
+    early = core.Series(meta, s.d[:-1], s.c[:-1])
+    late = core.Series(dict(meta, id="NEW"), ["2026-12-31"], [1.0])
+    assert signals.run([(meta, s), (late.meta, late)], cut) == signals.run([(meta, early)], cut)
+
+
+def test_a_shifted_trade_counts_once():
+    days = [d for d in np.arange("2005-01-03", "2027-01-01", dtype="datetime64[D]") if np.is_busday(d)]
+    s = core.Series(dict(id="A", asset_class="Rates", unit="bp"), days, np.zeros(len(days)))
+    # Friday 12 Dec and Sunday 14 Dec 2025 both enter at Friday's close.
+    same = np.array(["2025-12-12", "2025-12-14", "2024-12-13"], dtype="datetime64[D]")
+    targets = np.stack([same, same])[:, None, :]
+    assert signals._repeated(s, targets)[:, 0].tolist() == [[False]*3, [False, True, False]]

@@ -707,7 +707,8 @@
     if (!stories?.signals || typeof stories.signals !== 'object') return null;
     return signalIndex(stories.signals).get(s.id + '|' + (sign > 0 ? 'UP' : 'DN') + '|' + entry);
   }
-  function signalWhy(match, esc) {
+  function signalWhy(match, esc, unavailable) {
+    if (unavailable) return '<span class="muted">research unavailable</span>';
     const story = match?.story;
     const verdict = typeof story?.verdict === 'string' && story.verdict;
     const mechanism = typeof story?.mechanism === 'string' && story.mechanism;
@@ -731,7 +732,7 @@
       ${odds ? `<div>10Y ${hitCell(ten, true)}${odds}</div>` : ''}
       <div class="ss-years">${Array.from({length:20}, (_, i) =>
         `<span>${year(i)} <b class="${tone(values[i])}">${esc(fmt(values[i], s))}</b></span>`).join('')}</div>
-      <p>${signalWhy(match, esc)}</p>${typeof story?.story === 'string' ? `<p>${esc(story.story)}</p>` : ''}
+      <p>${signalWhy(match, esc, !stories)}</p>${typeof story?.story === 'string' ? `<p>${esc(story.story)}</p>` : ''}
       ${links.length ? `<p>Sources · ${links.join(' · ')}</p>` : ''}
       ${s.derived ? '' : '<button type="button" class="ghost small" data-signal-deep>Open the deep dive</button>'}</section>`;
   }
@@ -787,7 +788,9 @@
     return {real, mean: counts.reduce((a,b) => a+b, 0) / counts.length, lo: Math.min(...counts), hi: Math.max(...counts)};
   }
 
-  function signalsView(el, meta, doc, stories, esc, draw) {
+  function signalsView(el, meta, doc, stories, esc, draw, retry) {
+    // A failed download is not an empty research list, so it cannot be filtered on.
+    if (!stories) signalFilter.research = 'all';
     const f = signalFilter, controls = signalControls(meta, doc, esc);
     const { rows, total, covered, markets } = signalRows(doc, f, stories);
     const grouped = !!doc.parts, baseYear = grouped && Number(doc.asof.slice(0,4)) + 1;
@@ -804,7 +807,7 @@
           ${s.name.replace('/', '') !== s.id ? `<span class="small muted ss-name" title="${esc(s.name)}">${esc(s.name)}</span>` : ''}${signalNote(s, meta, esc)}</td>
           <td>${cal ? '' : '<span class="warn" title="Approximate dates: no holiday calendar for this market">≈</span> '}${esc(signalDay(entry, baseYear))}</td><td>${esc(signalDay(exit, baseYear))}</td>
           <td>${h}D</td><td>${agree}/4 ${arrow(sign)}</td>${doc.lookbacks.map(n => cell(cells[n], s)).join('')}
-          <td>${esc(signalNearby(r))}</td><td class="small ss-why">${signalWhy(signalStory(r, stories), esc)}</td></tr>`;
+          <td>${esc(signalNearby(r))}</td><td class="small ss-why">${signalWhy(signalStory(r, stories), esc, !stories)}</td></tr>`;
     }).join('');
     const coverage = grouped ? `${markets} market${markets === 1 ? '' : 's'} with a match`
       : `${covered} of ${total} windows with 10 years of history | ${markets} markets with that history`;
@@ -812,6 +815,7 @@
       <div class="ss-lead" role="status"><b>${rows.length} ${rows.length === 1 ? 'match' : 'matches'}</b> | Sessions ${grouped ? '1–' + f.next : signalRange(doc.part)} |
         Holds ${f.holds.length === 8 ? '3–10D' : f.holds.map(h => h + 'D').join(', ') || 'none'} | ${coverage}</div>
       ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(grouped ? Math.round(p.mean) : p.mean)} ${grouped ? 'market windows' : 'markets'} (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
+      ${stories ? '' : '<p class="note warn">Research unavailable · <button type="button" data-retry>Try again</button></p>'}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry</th><th>Exit</th><th>Hold</th><th>Agree</th>
       ${doc.lookbacks.map(n => `<th class="num">${n}Y</th>`).join('')}<th title="Neighbouring windows, a day either side in entry or hold, that also worked in at least 8 of the last 10 years">Nearby</th><th>Why</th></tr></thead><tbody>
       ${renderRows(0) || '<tr><td colspan="11" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>
@@ -820,6 +824,10 @@
       Shaded lookbacks meet both cutoffs. They must agree on direction. All years must be present and flat moves count against the hit rate.
       Nearby checks up to 8 windows in the same 10-session block (enter a day earlier or later, hold a day shorter or longer) and counts those that went the same way in at least 8 of the last 10 years. Low means the signal depends on the exact day. ≈ marks approximate dates.
       Attention screens the whole year with looser thresholds and ranks by luck share. Added CNH crosses use USDCNH and a second FX leg.</p>`;
+    if (!stories) {
+      el.querySelectorAll('[data-k=research] button').forEach(b => { b.disabled = true; });
+      el.querySelector('[data-retry]').onclick = retry;
+    }
     el.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
       const k = b.parentElement.dataset.k, v = b.dataset.v;
       f[k] = ['group','sort','research'].includes(k) ? v : k === 'best' ? Boolean(+v) : +v;
@@ -1064,7 +1072,7 @@
               && doc.parts.every((p, i) => p.part === meta.signal_blocks[i].part) : doc.part === part;
             if (doc.version !== 1 || doc.asof !== meta.asof || !matches)
               throw new Error('Seasonality edition changed. Refresh to reload all views.');
-            signalsView(body, meta, doc, stories, esc, draw);
+            signalsView(body, meta, doc, stories, esc, draw, () => { storiesRequest = null; draw(); });
           }).catch(e => {
             if (!live() || !body.isConnected) return;
             body.innerHTML = 'Signals unavailable · ' + esc(e.message) + ' <button type="button">Try again</button>'
