@@ -1,0 +1,55 @@
+market,class,A33_quote_units,floor,median_cost_units,sessions,segment
+ASX200,indices,1.737,5 bp of absolute level,0.085451449,6833,1
+AUDJPY,crosses,0.0099137951,3 bp of absolute level,0.04612466,7004,2
+AUDNZD,crosses,0.00025530087,3 bp of absolute level,0.11943216,7002,3
+AUDUSD,dollar_pairs,0.00011041748,2 bp of absolute level,0.049895611,7003,4
+BRENT,energy,0.017254545,15 bp of absolute level,0.077538946,6850,5
+CADJPY,crosses,0.013966964,3 bp of absolute level,0.052250936,7004,6
+COPPER,metals,,10 bp of absolute level,0.082125201,6810,7
+DAX,indices,,5 bp of absolute level,0.048928988,6859,8
+DE10Y,yields,,1 bp of yield,0.257781,6858,9
+EURAUD,crosses,0.00025858427,3 bp of absolute level,0.065528997,7004,10
+EURCHF,crosses,0.00012288745,3 bp of absolute level,0.12177093,7004,11
+EURGBP,crosses,9.7661866e-05,3 bp of absolute level,0.074215975,7004,12
+EURJPY,crosses,0.014647678,3 bp of absolute level,0.055134563,7003,13
+EURUSD,dollar_pairs,6.7395365e-05,2 bp of absolute level,0.039898213,7002,14
+FTSE,indices,,5 bp of absolute level,0.064358654,6822,15
+GBPJPY,crosses,0.023245663,3 bp of absolute level,0.054932354,7003,16
+GBPUSD,dollar_pairs,0.00011018092,2 bp of absolute level,0.041370666,7003,17
+GOLD,metals,,10 bp of absolute level,0.11596474,7002,18
+HSI,indices,3.01552,5 bp of absolute level,0.044806255,6666,19
+JP10Y,yields,,1 bp of yield,0.53877057,6611,20
+KOSPI,indices,,5 bp of absolute level,0.047930356,6667,21
+N225,indices,14.7925,5 bp of absolute level,0.15326634,6610,22
+NATGAS,energy,,25 bp of absolute level,0.072968653,6778,23
+NDX,indices,,5 bp of absolute level,0.044949686,6789,24
+NIFTY,indices,22.5,5 bp of absolute level,0.67466841,6711,25
+NZDUSD,dollar_pairs,0.0001138298,2 bp of absolute level,0.053719344,7001,26
+RTY,indices,,5 bp of absolute level,0.042161957,6789,27
+SILVER,metals,,10 bp of absolute level,0.069474336,6983,28
+SPX,indices,0.3396,5 bp of absolute level,0.064605725,6789,29
+STI,indices,,5 bp of absolute level,0.068157019,6794,30
+SX5E,indices,,5 bp of absolute level,0.049186582,6902,31
+TAIEX,indices,10.64636,5 bp of absolute level,0.25222751,6669,32
+UK10Y,yields,,1 bp of yield,0.22699675,6814,33
+US10Y,yields,,1 bp of yield,0.20187668,6751,34
+US2Y,yields,,1 bp of yield,0.24283717,6751,35
+US30Y,yields,,1 bp of yield,0.22642925,531,36
+US30Y,yields,,1 bp of yield,0.2148175,5226,37
+US5Y,yields,,1 bp of yield,0.19712664,6751,38
+USDBRL,dollar_pairs,,10 bp of absolute level,0.12486678,6999,39
+USDCAD,dollar_pairs,0.00016269526,2 bp of absolute level,0.060799188,7004,40
+USDCHF,dollar_pairs,0.00011573366,2 bp of absolute level,0.044067857,7004,41
+USDCNH,asian_fx,0.00043509024,10 bp of absolute level,0.49796475,3872,42
+USDIDR,asian_fx,2.9395093,10 bp of absolute level,0.31617741,6908,43
+USDINR,asian_fx,0.0044366129,10 bp of absolute level,0.35907121,6971,44
+USDJPY,dollar_pairs,0.009880503,2 bp of absolute level,0.039811181,7003,45
+USDKRW,asian_fx,0.77872025,10 bp of absolute level,0.2853602,6983,46
+USDMXN,dollar_pairs,,10 bp of absolute level,0.17509866,6997,47
+USDNOK,dollar_pairs,0.0027261146,2 bp of absolute level,0.11210046,7004,48
+USDSEK,dollar_pairs,0.0027071362,2 bp of absolute level,0.10318092,7004,49
+USDSGD,asian_fx,0.00018866397,10 bp of absolute level,0.37301614,7003,50
+USDTHB,asian_fx,0.012962702,10 bp of absolute level,0.33514273,6970,51
+USDTWD,asian_fx,0.0030547359,10 bp of absolute level,0.41555771,6909,52
+USDZAR,dollar_pairs,,10 bp of absolute level,0.11107154,6996,53
+WTI,energy,0.017803333,15 bp of absolute level,0.075393752,6768,54
