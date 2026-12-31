@@ -591,7 +591,7 @@
     fdm:r=>framesOk(r)?-r.frames2.daily.mom_n:null, fdt:r=>framesOk(r)?-r.frames2.daily.trend_n:null,
     fwm:r=>framesOk(r)?-r.frames2.now.mom_n:null, fwt:r=>framesOk(r)?-r.frames2.now.trend_n:null,
   };
-  const FRAMES_LEGEND = 'Momentum turns when the close breaks the prior 5-bar high or low, or moves clearly to the other side of the 5-bar average. Same rule on daily and weekly bars. With or against means the weekly 5/35 trend, not weekly momentum. The weekly includes the running week. d = sessions, w = weeks since the turn, + = older than the history, ~ = a session is missing in the last five weeks. Descriptive, not a signal.';
+  const FRAMES_LEGEND = 'Momentum turns when the close breaks the prior 5-bar high or low, or moves clearly to the other side of the 5-bar average. Same rule on daily and weekly bars. With or against means the weekly 5/35 trend, not weekly momentum. The weekly includes the running week. d = sessions, w = weeks since the turn, + = older than the history, ~ = a session is missing in the last five weeks. Tested on 53 markets since 2000 (study C62): the weekly trend gave the same answer as the daily 25/175 average on 98% of turns and paid no better. A map, not a signal.';
   function framesRow(r, esc, live) {
     const f=r.frames2, side=x=>x>0?'pos':x<0?'neg':'';
     const cell=(v,n,turned,unit,amber,tip='')=>`<td class="num ${amber?'tg-amber':side(v)}"${tip?` title="${esc(tip)}"`:''}>${v>0?'↑':v<0?'↓':'—'} ${n==null?'':num(n)+(turned?'':'+')+unit}</td>`;

@@ -127,7 +127,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [156](docs/status/156.md) · 30 Dec 23:30 · Live: late captions asked again, Gemini listens 17:00 and 20:00 SGT to videos without captions. Open: check the first runs, Thu 31 Dec.
 - [158](docs/status/158.md) · 31 Dec · Opus YouTube and Podcast digests run on (he likes them). Supadata credits: 18,978 of 30,000 used 31 Dec, about 1,700 a night, Auto Recharge on since 31 Dec (US$10 per 5,000 at 90%), cycle restarts 14 Jan. OPEN: check on 8 Jan that the searches go on after the first pack. Searches stop below 2,000. Backup for failed YouTube feeds, at most 2,000 credits a day.
 - [163](docs/status/163.md) · 1 Jan · Nights run in the cloud, laptop closed (first one 31 Dec). Move the daily Codex study off the laptop; keep branch `claude/project-thread-ld8k01`, the cloud machine loads its program from it.
-- [164](docs/status/164.md) · 31 Dec · Daily against weekly live on Trend and Technicals. Study C62 (do such turns change the odds) runs on the cloud machine; add its result.
 - [165](docs/status/165.md) · 31 Dec · Seasonality > Attention signals: next 10 and following 10 sessions at his 90% filter. Open: reasons for its "Why" column.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.
