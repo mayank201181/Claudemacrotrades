@@ -72,7 +72,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [134](docs/status/134.md) · 29 Dec · Review the eleven remaining Opus reading jobs. Keep them running pending approval.
 - [157](docs/status/157.md) · 29 Dec · Choose the permanent News writer after the shared-package comparison.
 - [139](docs/status/139.md) · 31 Dec · Grok sweeps: keep all three with two edits. "Missed" idle since 26 Dec, it looks for the old page name.
-- [138](docs/status/138.md) · 31 Dec · Show actual costs and ask whether to renew the paid-job trial.
 
 ### Checks, builds and dates
 - [31](docs/status/31.md) · 27 Nov · Add the second source field to the Exa prompt on replacement — no result recorded.
@@ -172,7 +171,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - 11 Nov · State expected cost before a long thread on the largest model at max effort.
 - 17–26 Dec · Read the meter before scanning in Codex. Owner lifted the 30-point stop on 17 Dec. Gemini checks supplied research files. Keep study PRs as records where specified.
 - 22–29 Dec · Claude default Opus 5.6, no Fable. Keep bulk reading off Opus. Existing digest jobs stay until approved. Check every subject reader before changing model labels.
-- 24 Dec · Through 31 Dec only, requested one-offs up to US$20 each and US$100 total. Check and log [138](docs/status/138.md), estimate, stop at limit, remove compute and report cost. Ask from 1 Jan unless renewed.
+- 31 Dec · Standing until he changes it: requested one-off paid jobs up to US$20 each and US$100 a calendar month. Check and log [138](docs/status/138.md), estimate, stop at limit, remove compute and report cost.
 - 25 Dec · Scheduled costs and weekly Claude usage are separate. Paid daily page work allowed. Check the meter before starting and report first paid use. Reset 30 Dec 22:00.
 ### Email
 - 27 Dec · Always include Trash. For deleted drafts use `list_drafts` with `in:trash`. Read full content including HTML and check unverified levels against originals.
