@@ -20,12 +20,25 @@ def local_links(root):
     pages = []
     for page in book:
         source = page.read_text()
+        cols = 0
+        for i, row in enumerate(source.splitlines(), 1):
+            if row.startswith("|"):
+                assert not cols or row.count("|")==cols, (page,i,"table width")
+                cols = row.count("|")
+            else:
+                cols = 0
         for link in re.findall(r"\]\(([^)]+)\)", source):
             if "://" in link or link.startswith("#"):
                 continue
             name = unquote(link.split("#")[0])
             path = (page.parent/name).resolve()
             assert path.is_file() or (path.is_dir() and any(path.iterdir())), (page, link)
+            if "#" in link and path.suffix==".md":
+                wanted = unquote(link.split("#",1)[1])
+                headings = [row.lstrip("# ").lower() for row in path.read_text().splitlines()
+                            if row.startswith("#")]
+                anchors = {re.sub(r"[^\w\s-]","",h).replace(" ","-") for h in headings}
+                assert wanted in anchors, (page,link)
             pages.append(path)
     print("Markdown", len(book), "pages,", len(pages), "local links")
     return pages
@@ -38,6 +51,10 @@ def inspect(topics):
     for cmd in (["git", "diff", "--name-only", BASE], ["git", "ls-files", "--others", "--exclude-standard"]):
         for s in subprocess.check_output(cmd, cwd=root).decode().splitlines():
             assert s.startswith("research/d17/"), s
+    history = subprocess.check_output(["git","rev-list","--reverse",BASE+"..HEAD"],cwd=ROOT).decode().splitlines()
+    assert history[0].startswith("130efe1") and history[1].startswith("a97d4a0")
+    priority = subprocess.check_output(["git","show",history[1]+":research/d17/codex_research.json"],cwd=ROOT)
+    assert [v["topic"] for v in json.loads(priority)]==[1,2,3]
     book = (ROOT/"stands_out.md").read_text()
     headline = book.split("## Claims at a glance")[0]
     lines = [s for s in headline.splitlines() if s.startswith("- ")]
@@ -45,6 +62,9 @@ def inspect(topics):
     records = json.loads((ROOT/"codex_research.json").read_text())
     assert len(records) == topics
     for n, obj in enumerate(records, 1):
+        assert obj == json.loads((ROOT/f"notes/t{n:02}_result.json").read_text())
+        section = (ROOT/f"notes/t{n:02}_section.md").read_text().strip().replace("](../","](")
+        assert section in book
         assert set(obj) == KEYS and obj["topic"] == n
         assert isinstance(obj["assets"], list) and len(obj["assets"]) > 0
         assert isinstance(obj["n"], int) and obj["n"] >= 0

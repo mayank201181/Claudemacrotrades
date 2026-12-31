@@ -13,3 +13,21 @@
 [Three dated entries](../cases/pmi_previews.csv) · [Retrieval times and digests](../cases/pmi_preview_sources.csv) · [Public release check](../code/pmi_release.py)
 
 The survey can only update the state after its release. The [historical split](../cases/t07_splits.csv) always uses the manufacturing figure known at each original metal close. Non-manufacturing, composite and private surveys are excluded.
+
+## Which part of the move follows the new reading?
+
+**Only one comparable December episode had a new release by its last local trading close.** Nickel on 16 Dec 2025 initially saw a 49.2 manufacturing PMI. The 31 Dec 09:30 SGT release printed 50.1. Nickel was up 18.14% by that day’s 15:00 Shanghai close. The subsequent move from that close to 16 Jan 2026 was +6.32%. A single event gives little evidence about the survey’s contribution.
+
+For the same six first 12-month closing lows on 15–31 Dec in the long Chinese contract archive, classify the **remaining** leg by the latest PMI at the last local close of the signal month. The original anchor and +21-session exit stay fixed. Compare with identical Jan–Nov lows, using each of their own month-end closes. Post-cut holding lengths vary.
+
+| PMI by month-end · THIN | Positive from month-end to original +21 | Median return vs control | One-sided chance |
+|---|---:|---:|---:|
+| All | 4/6 vs 31/77 | +1.77% vs −0.58% | 20.2% |
+| Below 50 | 1/1 vs 8/22 | +3.07% vs −1.52% | 39.1% |
+| Above 50 | 1/3 vs 15/37 | −2.60% vs −0.29% | 79.5% |
+| Unknown | 2/2 vs 7/14 | +1.93% vs +0.22% | 30.0% |
+| New release since signal | 1/1 vs 7/16 | +6.32% vs −0.26% | 47.1% |
+
+- The last row overlaps the rows above. None of the six had a reading of 50 at the cut. One of four controls did rise in that bucket. Of the 16 control months with a fresh release, 4/8 rose below 50, 1/1 at 50 and 2/7 above 50. No new sub-50 print was available between the trigger and year-end in the six historical December observations.
+- This timing check uses only releases available by 15:00 Shanghai at the cut, with a maximum age of 36 days. The exact upper tails reassign December labels in the combined state pool. All estimated tails reach 1.00 after charging 27 nonempty cells including the separate main-contract panel and groups without a December analogue. Return signs can cluster by year and metal. Both 1997 and 1998 copper lacked PMI coverage.
+- [Cases and original signal states](../cases/pmi_turn_cases.csv) · [Summaries, counts and test family](../cases/pmi_turn_summary.csv) · [Timing check](../code/pmi_turn.py). The three December 2026 local month-end closes remain pending.

@@ -70,13 +70,18 @@ for step in t07_study t07_aud t07_chart t07_verify
 do
     python "code/$step.py"
 done
+python code/pmi_turn.py
 python code/t08_study.py
 python code/t08_chart.py
 python code/t08_verify.py --raw
 
 python code/verify_later.py --raw
+python code/pmi_release.py --verify
+python code/verify_receipts.py
 python code/assemble.py --topics 8 --standardize
 python code/verify_delivery.py --topics 8
 ```
 
 The [31 December PMI check](../notes/pmi.md) is a separately timed observation. Run `python code/pmi_release.py --verify` to check the pinned public snapshots. It never changes a historical case, the late-December metals classification or the 30 December price cutoff.
+
+[Receipt verification](verify_receipts.py) hashes cached source bytes and the staged FINRA object. It requires a populated cache and reads no network. It checks the URL host and retrieval time separately. The [audit](../cases/receipt_checks.csv) records accepted and excluded rows per ledger. Rows can duplicate an input shared between topics. Counts cover the named receipt ledgers only. Other documented failures and additional context appear in the topic notes. The `--write` option regenerates that audit after an intentional change of snapshot.

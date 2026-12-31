@@ -6,7 +6,7 @@ The table links each requirement to the underlying evidence. A partial row names
 |---|---|---|
 | G.01 · Task digest and branch | done | Main `817e782`, byte-verified [brief](../../astra_tasks/D17_daily_2026-12-31.md). The [freeze](rules_frozen.md) is the first commit, `130efe1`. |
 | G.02 · First-wave priority | done | Topics 1–3 completed in the first results commit, `a97d4a0`. Later topics use separate commits. |
-| G.03 · Source scope and end dates | done | [Public receipts](cases/common_sources.csv), [first and last dates](cases/common_coverage.csv) and each topic’s supplement. FINRA is pinned to `55fe615` on codex-inputs. |
+| G.03 · Source scope and end dates | done | [Public receipts](cases/common_sources.csv), [first and last dates](cases/common_coverage.csv) and each topic’s supplement. FINRA is pinned to `55fe615` on codex-inputs. [Byte checks and excluded inputs by ledger](cases/receipt_checks.csv). |
 | G.04 · 22–30 Dec grid, weekends and missing marks | done | [Calendar audit](cases/common_close_audit.csv), [terminal timestamps](cases/common_terminal_checks.csv), [unresolved older gaps](cases/common_missing_sessions.csv). Missing marks never become flat returns. Additional clocks have topic-level checks. |
 | G.05 · FX day and publisher timing | done | [FX and regime clock](notes/common.md). Broker 17:00 New York session ends and separate intraday bars. Macro publication gaps are identified by topic. |
 | G.06 · Forward calendar and turn convention | done | [Reference dates](cases/forward_clock.csv), with the 31 Dec 2026 close pending. Event ledgers below link to annual legs. |
@@ -110,6 +110,7 @@ The table links each requirement to the underlying evidence. A partial row names
 | 7.12 · THIN dates and chance | done | [AUD seasonality test](cases/t07_aud_chance.csv), [All December episodes](cases/t07_matched.csv), [metal and within-year shuffles](cases/t07_chance.csv). Exploratory scan with correlated assets and horizons. |
 | 7.13 · Data checks, public sources and decision clock | done | [22–30 Dec audit](cases/t07_audit.csv), [source dates and hashes](cases/t07_sources.csv), [clocks and sources wanted](notes/t07_evidence.md#sources-wanted). No return crosses an unresolved blank. |
 | 7.14 · Chart and comparison without a trading recommendation | done | [Six observations, exact windows, both year-end legs and bases](charts/t07_turn.png). |
+| 7.15 · Survey refresh before year-end | done | [Release and month-end states](notes/pmi.md), [case-by-case timing](cases/pmi_turn_cases.csv) and [remaining +21 legs](cases/pmi_turn_summary.csv). Only one of six historical December observations had a newer release by the cut. |
 | 8.01 · S&P 1950–2026 December drawdown and recovery | done | [All 77 Decembers](cases/t08_calendar.csv). Running high including November close, ≥5% fall and a final close above the trough. Eleven complete events. The 2026 observation remains provisional. |
 | 8.02 · January first two weeks and year split | done | [Every case](cases/t08_events.csv) and [all years](cases/t08_paths.csv) include separate November-end to year-end and January legs. Sessions 1–5, 1–10, 6–10 and literal through 14 January. |
 | 8.03 · S&P market outcome | done | [Comparisons](cases/t08_tests.csv). January 1951–2026 covers all 76 outcomes for each clock. |
