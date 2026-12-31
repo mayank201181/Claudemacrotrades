@@ -9,13 +9,7 @@
    "story": "DBS, OCBC and UOB gave about 61% of the gain in the last ten Januaries, and institutions were net buyers of the banks in 6 of 8 years. The size of that buying barely explains the size of the gain, and Hong Kong banks rose 9 of 10 times too, so part of it is regional. No dividend, CPF or SRS date forces buying that week. The decade before won only 4 of 10. This time the banks come in after a 6% fall in December.",
    "holds_2027": "unclear: needs the banks to lead on the entry day",
    "confidence": "low",
-   "sources": [
-    {
-     "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/straits-times-index-quarterly-review-december-2026",
-     "title": "STI quarterly review, December 2026",
-     "date": "2026-12"
-    }
-   ],
+   "sources": [],
    "verified_at": "2026-12-31"
   },
   "CHFSGD|DN|2027-01-04": {
@@ -302,11 +296,6 @@
      "url": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
      "title": "Bloomberg commodity index: 2027 target weights",
      "date": "2026"
-    },
-    {
-     "url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261106-1485662/1485662_spgsci2027cpwindexannouncement.pdf",
-     "title": "S&P GSCI 2027 weights",
-     "date": "2026-11-06"
     }
    ],
    "verified_at": "2026-12-31"
@@ -342,11 +331,6 @@
      "url": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
      "title": "Bloomberg commodity index: 2027 target weights",
      "date": "2026"
-    },
-    {
-     "url": "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261106-1485662/1485662_spgsci2027cpwindexannouncement.pdf",
-     "title": "S&P GSCI 2027 weights",
-     "date": "2026-11-06"
     }
    ],
    "verified_at": "2026-12-31"
