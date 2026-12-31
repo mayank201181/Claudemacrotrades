@@ -1,1 +1,339 @@
-{"version":1,"updated":null,"episodes":{}}
+{
+ "version": 1,
+ "updated": "2026-12-31",
+ "episodes": {},
+ "signals": {
+  "STI|UP|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Three banks drive it; institutions often buy them, but no dated buyer",
+   "story": "DBS, OCBC and UOB gave about 61% of the gain in the last ten Januaries, and institutions were net buyers of the banks in 6 of 8 years. The size of that buying barely explains the size of the gain, and Hong Kong banks rose 9 of 10 times too, so part of it is regional. No dividend, CPF or SRS date forces buying that week. The decade before won only 4 of 10. This time the banks come in after a 6% fall in December.",
+   "holds_2027": "unclear: needs the banks to lead on the entry day",
+   "confidence": "low",
+   "sources": [],
+   "verified_at": "2026-12-31"
+  },
+  "CHFSGD|DN|2027-01-04": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the franc does the work, funding stories fail",
+   "story": "The franc leg does it; the Singapore dollar adds little. Year-end franc funding pressure is real but unwinds inside swaps already agreed, so nobody has to sell spot francs. That effect faded after 2022 while the franc kept falling in January. All five January MAS decisions since 2007 came after the exit. On New York noon rates it is 9 of 10, only 5 of 10 in 2007 to 2016, and an entry one day earlier gives about half.",
+   "holds_2027": "no",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXSZUS/",
+     "title": "Federal Reserve noon rates, DEXSZUS",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXSIUS/",
+     "title": "Federal Reserve noon rates, DEXSIUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CHFSGD|DN|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the franc does the work, funding stories fail",
+   "story": "Researched for the overlapping window 4 to 11 January. The franc leg does it; the Singapore dollar adds little. Year-end franc funding pressure is real but unwinds inside swaps already agreed, so nobody has to sell spot francs. That effect faded after 2022 while the franc kept falling in January. All five January MAS decisions since 2007 came after the exit. On New York noon rates it is 9 of 10, only 5 of 10 in 2007 to 2016, and an entry one day earlier gives about half.",
+   "holds_2027": "no",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXSZUS/",
+     "title": "Federal Reserve noon rates, DEXSZUS",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXSIUS/",
+     "title": "Federal Reserve noon rates, DEXSIUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CHFCNH|DN|2027-01-04": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: a falling franc plus two big yuan years",
+   "story": "The yuan part is mostly 2019 (trade talks) and 2023 (reopening); without them it averages near zero. Exporters do convert before the lunar new year, but over 16 years larger January conversion went with a higher USDCNH in this week, the opposite of the story. It is the same franc risk as CHFSGD lower.",
+   "holds_2027": "no",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXCHUS/",
+     "title": "Federal Reserve noon rates, DEXCHUS",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXSZUS/",
+     "title": "Federal Reserve noon rates, DEXSZUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CHFCNH|DN|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: a falling franc plus two big yuan years",
+   "story": "Researched for the overlapping window 4 to 11 January. The yuan part is mostly 2019 (trade talks) and 2023 (reopening); without them it averages near zero. Exporters do convert before the lunar new year, but over 16 years larger January conversion went with a higher USDCNH in this week, the opposite of the story. It is the same franc risk as CHFSGD lower.",
+   "holds_2027": "no",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXCHUS/",
+     "title": "Federal Reserve noon rates, DEXCHUS",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXSZUS/",
+     "title": "Federal Reserve noon rates, DEXSZUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CADCNH|DN|2027-01-07": {
+   "verdict": "PARTIAL",
+   "mechanism": "Pre-holiday exporter selling is likely, but its size does not fit the wins",
+   "story": "On New York noon rates it fell 19 of the last 20 years but 12 of 26 before 2007, so it starts with the end of the yuan peg. In 2007 to 2016 a falling loonie did the work, since then the yuan (USDCNH fell 9 of 10). Larger January exporter conversion went with smaller yuan gains, and timing to the lunar new year does not line up. A link with the 20 January Chinese tax date was found only afterwards.",
+   "holds_2027": "unclear: needs visible exporter selling",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXCHUS/",
+     "title": "Federal Reserve noon rates, DEXCHUS",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXCAUS/",
+     "title": "Federal Reserve noon rates, DEXCAUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EURGBP|DN|2027-01-14": {
+   "verdict": "PARTIAL",
+   "mechanism": "Sterling is bought: Vodafone's euro dividend and UK tax date, size unproven",
+   "story": "Sterling does the work, not the euro. Vodafone declares in euros and converts for UK holders at the average of five daily fixings, 21 to 27 January in 2027; EURGBP fell in 9 of the last 10 such periods. UK self-assessment tax falls due on 31 January. Against it: sterling gained before the fixing as often in the week before, the payout has halved, and tax receipts show no link with the size of the move. 2007 to 2016 won only 4 of 10.",
+   "holds_2027": "unclear: flow dates known, payout smaller",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/investors/shareholder-centre/dividends",
+     "title": "Vodafone: dividends",
+     "date": "2026-11-18"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/839923/000119312526466568/d98993d6k.htm",
+     "title": "Vodafone 6-K with the conversion dates",
+     "date": "2026-11-18"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXUSUK/",
+     "title": "Federal Reserve noon rates, DEXUSUK",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXUSEU/",
+     "title": "Federal Reserve noon rates, DEXUSEU",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EURGBP|DN|2027-01-15": {
+   "verdict": "PARTIAL",
+   "mechanism": "Sterling is bought: Vodafone's euro dividend and UK tax date, size unproven",
+   "story": "Researched for the overlapping window 14 to 28 January. Sterling does the work, not the euro. Vodafone declares in euros and converts for UK holders at the average of five daily fixings, 21 to 27 January in 2027; EURGBP fell in 9 of the last 10 such periods. UK self-assessment tax falls due on 31 January. Against it: sterling gained before the fixing as often in the week before, the payout has halved, and tax receipts show no link with the size of the move. 2007 to 2016 won only 4 of 10.",
+   "holds_2027": "unclear: flow dates known, payout smaller",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/investors/shareholder-centre/dividends",
+     "title": "Vodafone: dividends",
+     "date": "2026-11-18"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/839923/000119312526466568/d98993d6k.htm",
+     "title": "Vodafone 6-K with the conversion dates",
+     "date": "2026-11-18"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXUSUK/",
+     "title": "Federal Reserve noon rates, DEXUSUK",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXUSEU/",
+     "title": "Federal Reserve noon rates, DEXUSEU",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPCAD|UP|2027-01-15": {
+   "verdict": "PARTIAL",
+   "mechanism": "The same January sterling buying as EURGBP; no Canadian reason",
+   "story": "This is the sterling move again (see EURGBP lower in the same days). No separate Canadian flow was found. The Bank of Canada and the Fed both decide on 27 January 2027, inside the window.",
+   "holds_2027": "unclear: same as EURGBP",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/investors/shareholder-centre/dividends",
+     "title": "Vodafone: dividends",
+     "date": "2026-11-18"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXCAUS/",
+     "title": "Federal Reserve noon rates, DEXCAUS",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXUSUK/",
+     "title": "Federal Reserve noon rates, DEXUSUK",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPNOK|DN|2027-01-07": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: Norges Bank's January buying has never mattered here",
+   "story": "The krone rose against the dollar in only 4 of 10. Norges Bank buys NOK 324m a day in January 2027, down from 776m last January, and the size of that buying shows no link with this window over 27 years.",
+   "holds_2027": "no",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-30-fx/",
+     "title": "Norges Bank: January currency purchases",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXNOUS/",
+     "title": "Federal Reserve noon rates, DEXNOUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "NOKSEK|UP|2027-01-07": {
+   "verdict": "PARTIAL",
+   "mechanism": "Follows Brent in the last ten years, not in the ten before",
+   "story": "Brent and the cross moved the same way in all of the last ten windows but in only 3 of the ten before that. Government krone purchases show no link by size. The Riksbank starts buying SEK 16 to 26bn a month on 1 February 2027, and anticipation of that works against the cross.",
+   "holds_2027": "unclear: only if oil is firm",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-30-fx/",
+     "title": "Norges Bank: January currency purchases",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/the-riksbank-plans-to-finance-part-of-the-foreign-currency-reserve-with-foreign-currency-loans-via-the-swedish-national-debt-office2/",
+     "title": "Riksbank: reserve financing plan",
+     "date": "2026"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXNOUS/",
+     "title": "Federal Reserve noon rates, DEXNOUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "NOKSEK|UP|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Follows Brent in the last ten years, not in the ten before",
+   "story": "Researched for the overlapping window 7 to 15 January. Brent and the cross moved the same way in all of the last ten windows but in only 3 of the ten before that. Government krone purchases show no link by size. The Riksbank starts buying SEK 16 to 26bn a month on 1 February 2027, and anticipation of that works against the cross.",
+   "holds_2027": "unclear: only if oil is firm",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-30-fx/",
+     "title": "Norges Bank: January currency purchases",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/the-riksbank-plans-to-finance-part-of-the-foreign-currency-reserve-with-foreign-currency-loans-via-the-swedish-national-debt-office2/",
+     "title": "Riksbank: reserve financing plan",
+     "date": "2026"
+    },
+    {
+     "url": "https://fred.stlouisfed.org/series/DEXNOUS/",
+     "title": "Federal Reserve noon rates, DEXNOUS",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "ASX200|UP|2027-01-06": {
+   "verdict": "PARTIAL",
+   "mechanism": "Early-January ETF inflows line up, but the link fades one day earlier",
+   "story": "Four banks and three miners gave about 45% of the gain. Inflows into the two main ETFs before entry lined up closely with later gains, but the link nearly disappears when measured one day earlier. Australia beat world shares in only 5 of 10.",
+   "holds_2027": "unclear",
+   "confidence": "low",
+   "sources": [],
+   "verified_at": "2026-12-31"
+  },
+  "TSX|UP|2027-01-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: much of it comes on US inflation days",
+   "story": "Without the returns on US inflation days the count falls to 6 of 10. The two big Canadian index funds saw estimated inflows in only three of these windows, and years with a higher tax-free savings limit saw outflows. The next US inflation print is 13 January 2027.",
+   "holds_2027": "no",
+   "confidence": "medium",
+   "sources": [],
+   "verified_at": "2026-12-31"
+  },
+  "XAUUSD|UP|2027-01-08": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the dollar explains most of it",
+   "story": "It is 7 of 10 on futures closes and 6 of 10 at the London fixing. Lined up with the lunar new year it is 11 of 20, so Chinese holiday buying does not fit. Global fund inflows lose their link once 2026 is left out. Commodity index buying from 8 to 14 January 2027 helps this year, but past buying years did better only because the dollar fell.",
+   "holds_2027": "unclear: index buying helps, the dollar decides",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+     "title": "Bloomberg commodity index: 2027 target weights",
+     "date": "2026"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "XAGUSD|UP|2027-01-11": {
+   "verdict": "PARTIAL",
+   "mechanism": "Gold with a higher beta; no separate silver buyer proven",
+   "story": "Silver rose when gold rose. After hedging out gold it wins 9 of 20 with a small negative median. Restocking before the lunar new year fits some years, but the split was found afterwards and vanishes when entry is delayed. Commodity indices buy silver from 8 to 14 January 2027, the first days of the window.",
+   "holds_2027": "unclear: follows gold",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+     "title": "Bloomberg commodity index: 2027 target weights",
+     "date": "2026"
+    },
+    {
+     "url": "https://silverinstitute.org/wp-content/uploads/2026/04/World-Silver-Survey-2026.pdf",
+     "title": "World Silver Survey 2026",
+     "date": "2026-04"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BRENT|UP|2027-01-07": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: separate supply accidents, and index selling this year",
+   "story": "The wins came from separate events such as Iran in 2020 and 2026. The nine years before won only twice. In 2027 commodity indices are sellers of Brent from 8 to 14 January, which works against the window.",
+   "holds_2027": "no",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://assets.bbhub.io/professional/sites/27/BCOM-2027-Target-Weights.pdf",
+     "title": "Bloomberg commodity index: 2027 target weights",
+     "date": "2026"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  }
+ }
+}
