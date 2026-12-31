@@ -92,8 +92,12 @@ async function gateChecks(){
     assert.deepEqual(await p.locator('#mainTabs button:visible, .subtabs button:visible').allTextContents(),['Analogs']);
     await p.evaluate(()=>document.querySelector('[data-tab=trades]').click());
     assert.equal(await p.locator('.ag-svg').isVisible(),true);
+    // The key stays in the address of a link with a code gate, so a reload or a home screen icon meets the gate again.
+    assert.deepEqual(new URL(p.url()).searchParams.getAll('k'),[key]);
     await p.reload();
-    assert.equal(await p.locator('#login').isVisible(),true);
+    await p.waitForFunction(()=>window.release);
+    assert.equal(await p.locator('#login').isVisible(),false);
+    assert.equal(await p.locator('#app').isVisible(),false);
     assert.deepEqual(downloads,[...initial(),'assets/SPX.json']);
     await close();
   }
@@ -105,10 +109,14 @@ async function gateChecks(){
     await p.click('#codeForm button[type=submit]');
     await p.waitForSelector('.ag-svg');
     assert.deepEqual(await p.evaluate(()=>window.calls),['dash_all_access','dash_all_unlock']);
+    await p.click('[data-value=multi]');
+    await p.waitForFunction(()=>location.hash.startsWith('#legs='));
+    assert.deepEqual(new URL(p.url()).searchParams.getAll('k'),[key]);
     await close();
   }
   {
     const {p,close}=await open('https://desk.test/?view=all&k='+key);
+    await p.click('[data-group=sources]');
     await p.click('[data-group=analytics]');
     await p.click('[data-tab=analogs]');
     await p.waitForSelector('.ag-svg');
