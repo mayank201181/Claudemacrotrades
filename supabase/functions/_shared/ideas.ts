@@ -11,7 +11,7 @@ import { type Bar, barDate, completeDaily, dropBadTicks, fxNySessions, HOUR, isL
 import { normCdf } from './normal.ts';
 
 export const DAY = 24 * HOUR;
-export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string;
+export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string; fut?: string;
   legs?: [Market, Market]; curve?: [string, string]; note?: string };
 // Dated futures, never the rolling front: a roll in the middle of a trade would be booked as profit or loss.
 // `last` = the day by which an idea in it must end (before notice or expiry); `hist` = the series the count of past cases uses.
@@ -35,8 +35,8 @@ export const MARKETS: Market[] = [
   { code: 'DAX', name: 'DAX index', sym: '^GDAXI', cls: 'Equities', dp: 0 },
   { code: 'FTSE', name: 'FTSE 100 index', sym: '^FTSE', cls: 'Equities', dp: 0 },
   { code: 'IBOV', name: 'Bovespa index', sym: '^BVSP', cls: 'Equities', dp: 0 },
-  { code: 'SPX', name: 'S&P 500 index', sym: '^GSPC', cls: 'Equities', dp: 2, vol: '^VIX', divs: 'SPY' },
-  { code: 'NDX', name: 'Nasdaq 100 index', sym: '^NDX', cls: 'Equities', dp: 2, vol: '^VXN', divs: 'QQQ' },
+  { code: 'SPX', name: 'S&P 500 index', sym: '^GSPC', cls: 'Equities', dp: 2, vol: '^VIX', divs: 'SPY', fut: 'ESH27.CME' },
+  { code: 'NDX', name: 'Nasdaq 100 index', sym: '^NDX', cls: 'Equities', dp: 2, vol: '^VXN', divs: 'QQQ', fut: 'NQH27.CME' },
   { code: 'EEM', name: 'Emerging markets ETF (EEM)', sym: 'EEM', cls: 'Equities', dp: 2, vol: '^VXEEM', divs: 'EEM' },
   { code: 'FXI', name: 'China large caps ETF (FXI)', sym: 'FXI', cls: 'Equities', dp: 2, vol: '^VXFXI', divs: 'FXI' },
   { code: 'EWZ', name: 'Brazil ETF (EWZ)', sym: 'EWZ', cls: 'Equities', dp: 2, vol: '^VXEWZ', divs: 'EWZ' },
@@ -230,6 +230,27 @@ export function spreadBars(m: Market, a: Bar[], b: Bar[]): Bar[] {
   }
   return out;
 }
+// His words 31 Dec 2026, 14:21 SGT: an S&P idea need not wait for New York when the future trades nearly round the clock. While the cash index is shut its
+// level is the future less the gap between the two at the cash close, the median of the last three closes. Such an hour is an estimate (`est`). Hours that
+// touch 09:30 to 16:00 New York never come from the future, nor does anything after the cash close of an option's last day, which settles there.
+export const OVERNIGHT_FROM = Date.parse('2026-12-31T07:00:00Z'); // no entry at an hour that was already known when the rule began
+export function overnight(cash: Bar[], fut: Bar[], until: string): Bar[] {
+  const NY = 'America/New_York', f = new Map(fut.filter(isLive).map((x) => [x.ts, x.c])), days = new Map<string, Bar>(), local = (t: number) => new Date(t + tzOffset(t, NY));
+  for (const b of cash) if (isLive(b)) days.set(local(b.ts).toISOString().slice(0, 10), b);
+  const gaps: { at: number; v: number }[] = [];
+  for (const b of days.values()) {
+    const at = Math.floor((b.ts + HOUR) / HOUR) * HOUR, q = f.get(at - HOUR);
+    if ([13, 16].includes(local(at).getUTCHours()) && q != null && Math.abs(q / b.c - 1) < .03) gaps.push({ at, v: q - b.c });
+  }
+  const stop = zonedTime(until, 16, 0, NY), out = [...cash];
+  for (const x of fut) {
+    const a = local(x.ts), h = a.getUTCHours(), three = gaps.filter((g) => g.at <= x.ts).slice(-3), last = three.at(-1), seen = cash.findLast((b) => b.ts < x.ts);
+    if (!isLive(x) || x.ts < OVERNIGHT_FROM || x.ts >= stop || (h >= 9 && h < 16) || !last || x.ts - last.at > 5 * DAY || seen!.ts > last.at) continue;
+    const g = median(three.map((y) => y.v).sort((p, q) => p - q)), v = (p: number) => round(p - g, 2);
+    out.push({ ts: x.ts, o: v(x.o), h: v(x.h), l: v(x.l), c: v(x.c), live: true, est: true });
+  }
+  return out.sort((p, q) => p.ts - q.ts);
+}
 // Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday. A day with gaps, fewer than 60% of the usual number of common
 // hours, is no session: its range would be too small and its close too early.
 function spreadDays(h: Bar[]): Bar[] {
@@ -289,7 +310,7 @@ export function levels(i: Idea, entry: number, atr: number, m: Market): { stop: 
   return { stop, target, rr: Math.abs(target - entry) / Math.abs(entry - stop) };
 }
 
-export type Px = { px: number; at: number };
+export type Px = { px: number; at: number; est?: boolean };
 export type Exit = Px & { why: 'target' | 'stop' | 'time' | 'model' };
 export type Lv = { at: number; stop: number; target: number }; // levels in force for hours that start at or after `at`
 // Walk the usable hours since `from`. `ask` = when the model asked to close; `was` = the last price already seen.
@@ -299,7 +320,7 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
   for (const b of h) {
     if (b.ts < t.from) continue;
     if (b.ts + HOUR > end) break;
-    last = { px: b.c, at: b.ts + HOUR };
+    last = { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) };
     const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
     if (L && t.dir * (b.c - L.stop) <= 0) return { exit: { ...last, why: 'stop' }, last };
     if (L && t.dir * ((sym.includes('/') ? b.c : t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
@@ -315,6 +336,7 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
 export type State = {
   entry?: number; entry_at?: number; atr?: number; rr?: number; loss?: number; ev?: number; lv?: Lv[]; until?: string; ask?: number; last?: number; last_at?: number; r?: number;
   exit?: number; exit_at?: number; exit_why?: string; void_why?: string; K?: Strike[]; prem?: number; val?: number; vol?: number; rate?: number; div?: number; spot_exit?: number;
+  last_est?: boolean; entry_est?: boolean; exit_est?: boolean; // the index level came from the future
 };
 export type Row = { status: 'waiting' | 'open' | 'closed' | 'void'; body: Idea; posted: number; s: State };
 export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: number };
@@ -325,7 +347,7 @@ const YEAR = 365 * DAY;
 // An idea that waits for its entry already shows where its market stands: the last usable hour. Not a price of the idea, only for the eye.
 export function seen(row: Row, m: Market, h: Bar[], now: number): Row {
   const b = row.status === 'waiting' ? usable(h, m.sym, now).at(-1) : undefined, at = b && b.ts + HOUR;
-  return b && at! > (row.s.last_at ?? 0) ? { ...row, s: { ...row.s, last: b.c, last_at: at } } : row;
+  return b && at! > (row.s.last_at ?? 0) ? { ...row, s: { ...row.s, last: b.c, last_at: at, ...(m.fut ? { last_est: !!b.est } : {}) } } : row;
 }
 export function advance(row: Row, m: Market, given: Prices, now: number): Row | string {
   const p = { ...given, h: usable(given.h, m.sym, now), vol: given.vol && usable(given.vol, m.vol!, now) }; // nothing below sees another hourly bar
@@ -347,7 +369,7 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
       if (!(prem > 0)) return gone('the structure has no premium at the entry price');
       const ev = optionEV(K, b.c, i.option.ends, prem);
       if (!i.hedge && !(ev > 0)) return gone(`at the entry price the option costs too much: EV ${ev.toFixed(2)} of the premium`);
-      Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(atr ? { atr } : {}) });
+      Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(m.fut ? { last_est: !!b.est, entry_est: !!b.est } : {}), ...(atr ? { atr } : {}) });
     } else {
       if (atr == null) return 'fewer than 21 daily sessions for the ATR';
       if (behind(days, p.h, b.ts)) return 'the daily prices are behind, so the ATR would be an old one';
@@ -360,8 +382,8 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
     status = 'open';
   }
   if (status !== 'open') return row;
-  const w = walk(p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at! } }, m.sym, now);
-  if (w.last) { s.last = w.last.px; s.last_at = w.last.at; }
+  const w = walk(p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
+  if (w.last) { s.last = w.last.px; s.last_at = w.last.at; if (m.fut) s.last_est = !!w.last.est; }
   const px = w.exit?.px ?? s.last!, at = w.exit?.at ?? s.last_at!;
   if (i.option) {
     const settled = w.exit?.why === 'time', vol = settled ? 0 : nearest(p.vol, at);
@@ -369,7 +391,7 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
     s.val = value(s.K!, px, settled ? 0 : (endOf(until) - at) / YEAR, vol, s.rate!, s.div!);
     s.r = s.val / s.prem! - 1;
   } else s.r = (dir * (px - s.entry!)) / Math.abs(s.entry! - s.lv![0].stop);
-  if (w.exit) { Object.assign(s, { exit: px, exit_at: at, exit_why: w.exit.why }); status = 'closed'; }
+  if (w.exit) { Object.assign(s, { exit: px, exit_at: at, exit_why: w.exit.why, ...(w.exit.est ? { exit_est: true } : {}) }); status = 'closed'; }
   return { ...row, status, s };
 }
 

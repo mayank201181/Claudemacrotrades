@@ -3,7 +3,7 @@
 // A daily bar may carry its exchange-local session date `sd` and the time its session closes `ce` (ms UTC),
 // both set by yahooDaily from the venue's own time zone; bars built without them (tests, hourly bars) keep
 // the old +12h rule for the date.
-export type Bar = { ts: number; o: number; h: number; l: number; c: number; live?: boolean; sd?: string; ce?: number };
+export type Bar = { ts: number; o: number; h: number; l: number; c: number; live?: boolean; sd?: string; ce?: number; est?: boolean };
 
 export const HOUR = 3600000;
 

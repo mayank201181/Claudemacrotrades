@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
+import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -181,4 +181,24 @@ test('a currency that trades part of the day has an ATR of its latest days', () 
   const INR = market('USDINR')!, h = feed(3, 11), dead = feed(11, 24, { h: 100, l: 100, o: 100, c: 100, live: false }), all = [...h, ...dead].sort((a, b) => a.ts - b.ts), s = sessions(all, [], INR.sym, T0);
   assert.ok(s.length >= 21); assert.equal(s.at(-1)!.sd, '2027-01-01'); assert.equal(unpriceable(INR, all, [], T0), '');
   const eur = sessions(feed(0, 24), [], 'EURUSD=X', T0); assert.ok(eur.length >= 21 && eur.every((b) => b.h === 101));
+});
+
+test('S&P overnight: the future less the gap at the cash close, marked as an estimate', () => {
+  // Winter: cash 14:30 to 21:00 UTC, Monday to Wednesday; the future every hour but 22:00 UTC, always 60 above.
+  const b = (ts: number, c: number): Bar => ({ ts, o: c, h: c + 2, l: c - 2, c, live: true }), cash: Bar[] = [], fut: Bar[] = [], until = '2027-01-29';
+  for (let d = 0; d < 3; d++) for (let k = 0; k < 7; k++) cash.push(b(T0 + d * DAY + (14.5 + k) * HOUR, 7000 + 10 * d));
+  for (let i = 0; i < 82; i++) if (i % 24 !== 22) fut.push(b(T0 + i * HOUR, 7060 + 10 * Math.floor(i / 24)));
+  const all = overnight(cash, fut, until), est = all.filter((x) => x.est);
+  assert.equal(all.length - est.length, cash.length); assert.equal(est[0].ts, T0 + 21 * HOUR, 'nothing before the first cash close');
+  assert.equal(est[0].c, 7000); assert.equal(est.at(-1)!.c, 7030);
+  assert.ok(est.every((x) => { const h = new Date(x.ts).getUTCHours(); return h >= 21 || h < 14; }), 'never an hour that touches the cash session');
+  assert.deepEqual(overnight(cash, fut, '2027-01-05').filter((x) => x.est && x.ts >= T0 + DAY + 21 * HOUR), [], 'an expiry settles at the cash close');
+  assert.equal(overnight(cash, fut.map((x) => ({ ...x, c: 8000 })), until).length, cash.length, 'a gap that cannot be: no estimate');
+  assert.equal(overnight(cash, fut.map((x) => ({ ...x, ts: x.ts + 7 * DAY })), until).length, cash.length, 'no estimate without the gap at the close');
+  const SPX = market('SPX')!, posted = T0 + 72.5 * HOUR, vol = [b(T0 + 60 * HOUR, 17), b(T0 + 72 * HOUR, 17)];
+  const o = idea({ market: 'SPX', until, stop: undefined, target: undefined, odds: undefined, option: { quoted_at: new Date(T0 + 69 * HOUR).toISOString(), legs: [{ cp: 'put', side: 'buy', level: 6900, iv: .16 }], ends: [{ p: .5, pct: 102 }, { p: .5, pct: 90 }] } });
+  const r = advance({ ...row(o), posted }, SPX, { h: all, d: daily, vol, rate: .04, div: .012 }, T0 + 74.5 * HOUR) as Row;
+  assert.equal(r.status, 'open'); assert.equal(r.s.entry, 7030); assert.equal(r.s.entry_at, T0 + 74 * HOUR); assert.equal(r.s.entry_est, true);
+  const c = advance(r, SPX, { h: [...all, b(T0 + 86.5 * HOUR, 7000)], d: daily, vol: [...vol, b(T0 + 86 * HOUR, 17)] }, T0 + 88 * HOUR) as Row;
+  assert.equal(c.s.last, 7000); assert.equal(c.s.last_est, false, 'the cash price takes over'); assert.ok(c.s.r! > 0);
 });
