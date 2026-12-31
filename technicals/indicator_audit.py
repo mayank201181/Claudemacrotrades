@@ -57,6 +57,29 @@ def audit_rows(rows, meta):
         audit_cell(pair["W"], study, meta["weekly"] is not None)
 
 
+def audit_side(item, tally, meta, tf, retained):
+    """The vote side must be the published strength's own sign. The running week has no published twin."""
+    def aged(row):
+        require(type(row["side"]) is int and row["side"] in (-1, 0, 1), "comparison side")
+        require(row["side_age"] is None or integer(row["side_age"]) and 1 <= row["side_age"] <= 60, "comparison side age")
+
+    if retained:
+        require(item["side"] is None and item["side_age"] is None and item.get("now") is None, "retained comparison side")
+        return
+    aged(item)
+    require(item["side"] == (tally["bull_raw"] > tally["bear_raw"]) - (tally["bull_raw"] < tally["bear_raw"]),
+            "comparison side differs from the published votes")
+    now = item.get("now")
+    if tf == "W" and now is not None:
+        keys = {"side", "side_age", "strength", "through", "complete"}
+        fields(now, keys, keys)
+        aged(now)
+        require(numeric(now["strength"]) and -100 <= now["strength"] <= 100 and type(now["complete"]) is bool
+                and now["side"] == (now["strength"] > 0) - (now["strength"] < 0)
+                and now["through"] == meta["daily"], "running week comparison")
+        require(not now["complete"] or all(now[k] == item[k] for k in ("side", "side_age")), "completed week comparison")
+
+
 def audit_comparisons(path, idx, cells):
     """Accept only generation-matched comparisons, never arbitrary sidecars."""
     doc = read_json(path, 500_000)
@@ -82,7 +105,12 @@ def audit_comparisons(path, idx, cells):
             keys = {"net", "change_1", "change_5", "new", "ranks", "extension20"}
             if not retained:
                 keys.add("prior_date")
-            fields(item, keys, keys, ("new", "ranks", "extension20"))
+            # Daily against weekly (31 Dec 2026). Releases before it carry none of these fields.
+            if "side" in item:
+                keys |= {"side", "side_age"} | ({"now"} if tf == "W" else set())
+            fields(item, keys, keys, ("new", "ranks", "extension20", "now"))
+            if "side" in item:
+                audit_side(item, idx["confluence"][tf][asset], meta, tf, retained)
             prior = item.get("prior_date")
             require(prior is None or isinstance(prior, str) and
                     date.fromisoformat(prior) < date.fromisoformat(meta[key]), "comparison prior date")
