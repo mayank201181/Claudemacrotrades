@@ -1,0 +1,61 @@
+[
+  {
+    "topic": 1,
+    "headline": "The 24 December S&P breakout had worse barrier odds than all nine resolved cases",
+    "n": 9,
+    "base_rate": "1950–30 Dec 2026, close through the bounce to first strict record or lower low. Driftless 7.83 of 9 expected, prior-path replay 8.45. At +63 sessions net positive 6/9 vs 68.7% on 10,555 ordinary closes above both means.",
+    "grade": "D",
+    "caveat": "THIN. The ninth historical observation requires carrying a 1929 peak into 1954. Original chart roster unavailable. The 24 Dec 2026 signal is unresolved. No December breakout on daily highs and lows.",
+    "assets": [
+      "S&P 500",
+      "Nasdaq Composite",
+      "Dow",
+      "DAX",
+      "Nikkei",
+      "FTSE 100",
+      "KOSPI",
+      "Hang Seng"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "Eight records first in nine and all four since 2010 look strong. The two distances alone give 67.0% odds of at least eight wins. Net +63-session mean +2.22% vs +2.19% above both averages. The +21-session mean still beats that comparator by 1.11 pp. Pass on a fresh 2–63-session long. A close below 6,893.46 ends the current race in a loss. Require new evidence of excess returns at comparable distances before upgrading."
+  },
+  {
+    "topic": 2,
+    "headline": "Nikkei gap continuation fades after the opening day. S&P pullback and breakout signals conflict.",
+    "n": 925,
+    "base_rate": "Nikkei ≥0.5 prior ATR up gap, reported open to second subsequent close. Long +34.3 bp after 5 bp vs −3.3 bp on 7,013 same-trend ordinary dates. Positive 57.4% vs 50.8%.",
+    "grade": "C",
+    "caveat": "Calculated index opens can mix staggered prints. The independent execution clock is THIN at five calendar half-years. Continuous futures include rolls. Exact cash-index last hours cover just 59 sessions.",
+    "assets": [
+      "S&P 500",
+      "Nasdaq 100",
+      "Nikkei 225",
+      "KOSPI",
+      "Hang Seng",
+      "DAX",
+      "EURUSD",
+      "USDJPY",
+      "AUDUSD",
+      "US 10-year futures",
+      "Gold futures",
+      "WTI futures"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "Nikkei half-ATR up gaps show +37.6 bp beyond trend over two sessions from the reported open, adjusted p=.0021. Waiting to the same close leaves +1.6 bp beyond trend. The effect survives across eras at the published open, but the 10:00 Tokyo futures check returns −3.3 vs +18.7 bp to T+2 at 15:00. Pass on a 2–63-session continuation rule until executable fills replicate. Smaller two-day moves after upward NR7 breaks caution against buying an automatic volatility expansion."
+  },
+  {
+    "topic": 3,
+    "headline": "Margin debt/M2 fell 11.50% from June to November. The first 10% breach gave little incremental warning over 63 sessions.",
+    "n": 10,
+    "base_rate": "Next month-end close to +63 sessions, mean S&P net +2.70% vs +3.12% on 231 price-matched dates, +1.97% on all 331 eligible. Negative on 30.0% vs 32.0% of all dates.",
+    "grade": "D",
+    "caveat": "THIN, nine non-overlapping windows. Dated Fed H.6 releases but no FINRA publication timestamps or revision history. November's conservative entry proxy is 31 Dec, still pending at the 30 Dec cut.",
+    "assets": [
+      "S&P 500",
+      "FINRA debit balances",
+      "US M2 SA"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "The 21-session mean worst fall was 6.17% against 4.17% matched. Removing the February 2020 entry leaves 4.16% vs 3.89% (9 vs 230). At 63 sessions the matched shortfall was only 0.42 percentage points, p=.411 and 1.00 adjusted. The two earlier peaks and larger adverse paths merit attention, but a fixed short lost 2.80% on average over 63 sessions net of 5 bp. Do not use this alone to time a hedge."
+  }
+]

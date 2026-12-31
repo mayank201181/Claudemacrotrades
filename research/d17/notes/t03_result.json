@@ -1,0 +1,11 @@
+{
+  "topic": 3,
+  "headline": "Margin debt/M2 fell 11.50% from June to November. The first 10% breach gave little incremental warning over 63 sessions.",
+  "n": 10,
+  "base_rate": "Next month-end close to +63 sessions, mean S&P net +2.70% vs +3.12% on 231 price-matched dates, +1.97% on all 331 eligible. Negative on 30.0% vs 32.0% of all dates.",
+  "grade": "D",
+  "caveat": "THIN, nine non-overlapping windows. Dated Fed H.6 releases but no FINRA publication timestamps or revision history. November's conservative entry proxy is 31 Dec, still pending at the 30 Dec cut.",
+  "assets": ["S&P 500", "FINRA debit balances", "US M2 SA"],
+  "as_of": "2026-12-30",
+  "why_rejected": "The 21-session mean worst fall was 6.17% against 4.17% matched. Removing the February 2020 entry leaves 4.16% vs 3.89% (9 vs 230). At 63 sessions the matched shortfall was only 0.42 percentage points, p=.411 and 1.00 adjusted. The two earlier peaks and larger adverse paths merit attention, but a fixed short lost 2.80% on average over 63 sessions net of 5 bp. Do not use this alone to time a hedge."
+}
