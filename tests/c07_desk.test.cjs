@@ -331,3 +331,29 @@ test('G10-13 digest deadline and stripped share without clocks, plus bounded his
   assert.equal(count, 3);
   assert.doesNotMatch(owner.$('#digestMeta').textContent, /Fable/);
 });
+
+test('Voices and Questions say they are paused, keep the last real counts and show no later zeros', async t => {
+  const last = day(-9), wk = n => new Date(Date.parse(last) + n * 7 * 86400000).toISOString().slice(0, 10);
+  const payload = last_entry => ({ scope: 'all', last_entry, coverage: { last_bar: day(-1) }, leaders: [],
+    crowd: [{ series: 'EUR', name: 'EURUSD', d: last, bulls: 6, bears: 1, voices: 7, voices30: 12, one_sided: 0.86, share: 0.1, pct: null, path: [] }],
+    attention: [{ wk: wk(0), topic: 'fed', voices: 4 }, { wk: wk(1), topic: 'fed', voices: 0, partial: true, days: 3 }] });
+  const { render, src, $ } = desk(t, 'voices');
+  src.dash_voices = () => payload(last);
+  await render();
+  assert.match($('#scoresBody [role=status]').textContent, /Paused Nothing new since/);
+  assert.match($('#scoresBody').textContent, /7 days to 8 December/);
+  const cells = () => [...$('#scoresBody').querySelectorAll('tr')].find(r => r.children[0]?.textContent === 'fed').textContent;
+  assert.equal(cells(), 'fed4—');
+  const live = desk(t, 'voices');
+  live.src.dash_voices = () => payload(day(-1));
+  await live.render();
+  assert.equal(live.$('#scoresBody [role=status]'), null);
+  assert.match(live.$('#scoresBody').textContent, /last 7 days/);
+  const q = desk(t, 'questions');
+  const row = { model: 'fable', status: 'open', opened: day(-20), last_move: last };
+  q.state.model = 'fable';
+  q.src.dash_questions = () => ({ questions: [{ ...row, qid: 'Q1', resolves: day(-2) }, { ...row, qid: 'Q2', resolves: day(5) }] });
+  await q.render();
+  assert.match(q.$('#scoresBody [role=status]').textContent, /1 of the 2 open questions have passed/);
+  assert.equal(q.$('#scoresBody').textContent.match(/outcome not entered/g).length, 1);
+});

@@ -10,6 +10,8 @@ const long = 'Made-up finding with enough words to run over several lines on a p
 const live = (n, min, source = 'finds') => ({ gmail_id: 'm' + n, family: 'groklive', source, d: at(min).slice(0, 10), subject: `GROK FINDS · Fri 25 Dec · ${n} items`, sent_at: at(min), parsed_at: at(min),
   sections: [{ title: '', html: `<p>Intro ${n}</p><h3>Head ${n}</h3><ul><li><strong>${long}</strong> <a href="https://x.com/a/status/${n}">@a</a></li><li>${long}</li></ul>` }] });
 const report = { gmail_id: 'r1', family: 'grok', source: 'grokbot', d: '2026-12-25', subject: 'Grok Bot — GROK FULL CONSOLIDATED — 25 Dec 2026', sent_at: at(659), parsed_at: at(658), sections: [] };
+// A sweep that compared nothing says "0 gaps" in its subject; one that did compare keeps its count.
+const missed = (n, min, html) => ({ ...live(n, min, 'missed'), subject: 'DESK INPUT — Grok missed — 25 Dec 2026 · 0 gaps', sections: [{ title: '', html }] });
 const ROWS = [live(40, 0), live(39, 18, 'data_apac'), live(38, 72, 'asia_colour'), report, { ...live(103, 690, 'viral'), subject: 'VIRAL FINTWIT · FX · Fri 25 Dec 06:28 SGT · 3 posts' }, ...Array.from({ length: 35 }, (_, i) => live(37 - i, 700 + i * 30))];
 
 (async () => {
@@ -61,10 +63,15 @@ const ROWS = [live(40, 0), live(39, 18, 'data_apac'), live(38, 72, 'asia_colour'
     await page.click('#mainTabs [data-tab="grok"]');
     await page.waitForFunction(() => /60 items/.test(document.querySelector('#gkList .card').textContent));
     h = await heads(); assert.equal(h.length, 25); assert.ok(/51 items/.test(h[9]) && /41 items/.test(h[10]), h[10]);
+    await page.evaluate((r) => { window.__rows.unshift(...r); }, [missed(71, -45, '<p>Page not here, so no comparison was run.</p>'), missed(70, -40, '<p>Compared with the page.</p>')]);
+    await page.click('#mainTabs [data-tab="grok"]');
+    await page.waitForFunction(() => /Missed by the page/.test(document.querySelector('#gkList .card').textContent));
+    h = await heads(); assert.match(h[0], /Missed by the page no comparison run$/); assert.match(h[1], /Missed by the page 0 gaps$/);
+    await page.evaluate(() => { window.__rows.splice(0, 2); });
     // A failed check leaves the list and says so.
     await page.evaluate(() => { window.__fail = true; }); await page.click('#mainTabs [data-tab="grok"]');
     await page.waitForFunction(() => /Could not check/.test(document.querySelector('#grokNote').textContent));
-    assert.equal((await heads()).length, 25); await page.evaluate(() => { window.__fail = false; });
+    assert.equal((await heads()).length, 27); await page.evaluate(() => { window.__fail = false; });
     // The morning report opens from its line and from the button; the tab goes back to the list.
     await page.click('#gkList [data-report]');
     await page.waitForFunction(() => /Morning text/.test(document.querySelector('#feedBody').textContent));

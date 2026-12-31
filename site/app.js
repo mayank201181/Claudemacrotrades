@@ -2751,6 +2751,12 @@
   };
   const shiftDay = (day, n) => new Date(Date.parse(day) + n * 86400000).toISOString().slice(0, 10);
 
+  // Voices and Questions were filled by the old Takeaways, which stopped on 22 Dec 2026 (his card, 31 Dec: keep both, marked as
+  // paused). The day comes from the data, so the note goes by itself if entries return.
+  const pausedSince = (day) => (voiceAge(day) > 3 ? day : null);
+  const longDay = (day) => new Date(day + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const pausedNote = (day, what) => `<div class="card" role="status" style="margin-bottom:10px"><span class="pill missed">Paused</span> <b>Nothing new since ${longDay(day)}.</b> The old Takeaways process that filled this page stopped that day. ${what}</div>`;
+
   async function renderScores(tab, force = false) {
     const body = $('#scoresBody');
     if (!still()) body.innerHTML = '<div class="muted">Loading…</div>';
@@ -2842,12 +2848,15 @@
       : `The arrows called ${hit} of ${res.length}; always saying NO would have called ${noBase}. On arrows written at least two days before resolution: ${lh} hit, ${lm} miss of ${lead.length} with an early lean.`;
     const open = qs.filter((q) => q.status === 'open' || q.status === 'awaiting').sort((a, b) => String(a.resolves).localeCompare(String(b.resolves)));
     const done = qs.filter((q) => q.status !== 'open' && q.status !== 'awaiting').sort((a, b) => String(b.closed || '').localeCompare(String(a.closed || '')));
+    const paused = pausedSince(qs.flatMap((q) => [q.last_move, q.opened, q.closed]).filter(markDay).sort().at(-1));
+    const today = sgtToday(), over = (q) => paused && markDay(q.resolves) && q.resolves < today;
+    const past = open.filter(over).length;
     const qrow = (q, resolved) => {
       const id = `q-${q.model}-${q.qid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
         <td class="mono">${esc(q.qid)}</td>
         <td>${esc(q.question || '')}<div class="muted small">${esc(q.bucket || '')}${q.rule ? ' · rule: ' + esc(q.rule).slice(0, 160) : ''}</div></td>
-        <td class="num">${esc(q.resolves || '—')}</td>
+        <td class="num">${esc(q.resolves || '—')}${!resolved && over(q) ? '<div class="muted small">date passed, outcome not entered</div>' : ''}</td>
         <td class="num ${cls(q.net_total)}">${q.net_total == null ? '—' : (q.net_total > 0 ? '+' : '') + q.net_total}</td>
         ${resolved ? `<td>${q.status === 'resolved' ? `<b>${esc(q.outcome || '')}</b>` : `<span class="muted">${esc(q.status)}</span>`}</td><td>${verdictPill(q.verdict)}</td><td>${verdictPill(q.verdict_lead2)}</td>`
                    : `<td class="small">${esc(q.last_implied || 'n/a')}</td><td class="num">${esc(q.last_move || q.first_arrow || '—')}</td>`}
@@ -2855,6 +2864,7 @@
     };
     const ev = (d.evidence || []).filter((e) => e.n >= 2);
     $('#scoresBody').innerHTML = `
+      ${paused ? pausedNote(paused, `Odds and arrows below are as of then${past ? `, and ${past} of the ${open.length} open questions have passed their date without an outcome entered` : ''}.`) : ''}
       <div class="analytics">
         ${statBox('Resolved', res.length, `${hit} hit · ${miss} miss · ${flat} flat`)}
         ${statBox('Hit rate · all outcomes', pct(hit, res.length), `always-NO baseline ${pct(noBase, res.length)}`)}
@@ -2865,7 +2875,7 @@
       </div>
       <p class="note">${esc(read)} Every arrow is the routine's own, lifted from the digests and the brief-state file; nothing is re-judged here.</p>
       ${matchedQuestions(qs, state.model)}
-      <h2 class="sec" style="margin-top:16px">Open questions</h2>
+      <h2 class="sec" style="margin-top:16px">${paused ? `Open when the page stopped, ${longDay(paused)}` : 'Open questions'}</h2>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Q</th><th>Question</th><th>Resolves</th><th>Net</th><th>Last implied</th><th>Last arrow</th></tr></thead>
         <tbody>${open.map((q) => qrow(q, false)).join('') || '<tr><td colspan="6" class="muted">none</td></tr>'}</tbody></table></div>
       <h2 class="sec" style="margin-top:18px">Resolved and retired</h2>
@@ -3084,6 +3094,7 @@
       </tr>${isOpen ? `<tr class="detail"><td colspan="13" id="vd-${esc(v.voice)}"><span class="muted">Loading…</span></td></tr>` : ''}`;
     };
     const crowd = (d.crowd || []).filter((x) => x.voices30 > 0);
+    const paused = pausedSince(d.last_entry);
     const spark = (path) => {
       if (!path || !path.length) return '';
       const w = 90, h = 22, vals = path.map((p) => p[1] - p[2]), mx = Math.max(1, ...vals.map(Math.abs));
@@ -3103,6 +3114,7 @@
     const ids = (a) => a.map((s) => String(s).replace(/\.CLOSE$/, '')).join(', ');
     const feeds = [(c.stale || []).length ? `stale feed: ${ids(c.stale)}` : '', (c.short_hist || []).length ? `short price history: ${ids(c.short_hist)}` : ''].filter(Boolean).join(' · ');
     $('#scoresBody').innerHTML = `
+      ${paused ? pausedNote(paused, 'The counts below are the last real ones, not today\'s. Only the grades of earlier calls still move, with prices.') : ''}
       <div class="analytics">
         ${statBox('Views read', `${c.classified ?? 0}/${c.entries ?? 0}`, `${c.with_calls ?? 0} hold a market view`)}
         ${statBox('Market calls', c.episodes ?? 0, `from ${c.market ?? 0} priced market mentions · ${c.f_episodes ?? 0} forecasts kept apart${c.ungradable ? ` · ${c.ungradable} n/a: short price history` : ''}`)}
@@ -3119,7 +3131,7 @@
         <th>Voice</th><th title="market calls: a view counts again only on a change of direction or 15+ days after it was last counted">Calls</th><th title="graded at 2 weeks (independent clusters: distinct market group and week)">2w n</th><th>2w hit</th><th title="hit rate shrunk toward 50% by the independent clusters k: (hit rate × k + 5) / (k + 10)">2w shrunk</th><th title="average z at 2 weeks, in 10-session sigmas">2w avg z</th><th title="2-week grades with a non-flat trend. Expand a voice for matched comparisons.">Trend</th>
         <th title="graded at 2 months (independent clusters)">2m n</th><th>2m hit</th><th title="average z at 2 months, in 42-session sigmas">2m avg z</th><th title="calls against the prior trend: hits / graded">Contrarian</th><th title="conviction-1 forecasts graded at 2 weeks: right / graded (not ranked)">Forecasts</th><th title="2-week calls still inside their first 10 sessions: count · z so far">Live</th>
       </tr></thead><tbody>${rows.map(vrow).join('') || `<tr><td colspan="13" class="muted">No voice has ${minN} independent graded market calls yet. Grades accrue as views reach 10 and 42 sessions; the live ledger began on 16 Sep 2026.</td></tr>`}</tbody></table></div>
-      <h2 class="sec" style="margin-top:18px">Crowding — distinct voices per market, last 7 days</h2>
+      <h2 class="sec" style="margin-top:18px">Crowding — distinct voices per market, ${paused ? `7 days to ${longDay(paused)}` : 'last 7 days'}</h2>
       <p class="note">Market calls only, ${scope === 'live' ? 'from entries logged live' : 'from every entry'}. Each voice counts once per market, on its latest view inside the window; a latest day that holds both directions (two-sided, or a short-horizon and a long-horizon view that disagree) counts on neither side. Up/Down is the direction of the quoted number: for yields Up means higher yields (bond-bearish); for USDJPY Up means a stronger dollar. Majority share is the larger side's share of the voices: a crowd of 5+ voices with a majority share of 80%+ is ONE-SIDED, whatever its history. Share is this market's share of all voices active that week (it needs 20+ of them); EXTREME is a one-sided crowd whose share is in the top decile of this market's own trailing year, which needs 60 days with a share.</p>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Up</th><th>Down</th><th>Voices 7d</th><th>Voices 30d</th><th title="share of voices on the larger side">Majority share</th><th title="this market's share of all voices active this week (20+ needed)">Share</th><th title="percentile of the share against this market's own past year (needs 60 days with a share)">Participation pct</th><th>Net, 30d</th><th></th></tr></thead>
         <tbody>${crowd.map((x) => `<tr><td>${esc(x.name || x.series)}<div class="muted small mono">${esc(x.series)}</div></td><td class="num">${x.bulls} <span class="muted small">${esc(x.up_lbl || 'up')}</span></td><td class="num">${x.bears} <span class="muted small">${esc(x.dn_lbl || 'down')}</span></td><td class="num">${x.voices}</td><td class="num">${x.voices30}</td><td class="num">${x.one_sided == null ? '—' : Math.round(x.one_sided * 100) + '%'}</td><td class="num">${x.share == null ? '—' : Math.round(x.share * 100) + '%'}</td><td class="num">${pctCell(x)}</td><td>${spark(x.path)}</td><td>${x.extreme ? '<span class="pill missed">EXTREME</span>' : x.one_sided_flag ? '<span class="pill closed">ONE-SIDED</span>' : ''}</td></tr>`).join('') || '<tr><td colspan="10" class="muted">No market calls yet.</td></tr>'}</tbody></table></div>
@@ -3128,8 +3140,8 @@
       <div class="tablewrap"><table class="grid"><thead><tr><th>Day</th><th>Market</th><th>Crowd</th><th title="top-decile participation against the market's own history">Extreme</th><th title="next 10 sessions, in the crowd's direction, in 10-session sigmas">Next 10 sessions</th></tr></thead>
         <tbody>${flags.map((x) => `<tr><td class="mono">${esc(x.d)}</td><td>${esc(x.name || x.series)}</td><td>${side(x)}</td><td>${x.extreme ? '<span class="pill missed">yes</span>' : x.share == null ? '<span class="muted small" title="fewer than 20 voices active that week">n/a (&lt;20 voices)</span>' : x.pct == null ? '<span class="muted small">history &lt; 60d</span>' : 'no'}</td><td class="num ${cls(x.fwd10_z)}">${x.fwd10_z != null ? zf(x.fwd10_z) + (x.fwd10_z > 0 ? ' paid' : ' washed') : x.fwd_na ? '<span class="muted" title="too little price history to scale the move">n/a</span>' : 'pending'}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">none yet</td></tr>'}</tbody></table></div>
       <h2 class="sec" style="margin-top:18px">Attention — distinct voices per topic per week</h2>
-      <p class="note">Every entry, in both scopes. Weeks start on Monday (SGT); the last column is the week to date.</p>
-      ${attentionTable(d.attention || [])}`;
+      <p class="note">Every entry, in both scopes. Weeks start on Monday (SGT); ${paused ? `nothing was read after ${longDay(paused)}, so later weeks show a dash.` : 'the last column is the week to date.'}</p>
+      ${attentionTable(d.attention || [], paused)}`;
     document.querySelectorAll('#vminSeg button').forEach((b) => (b.onclick = () => { store('vmin', b.dataset.k); renderVoices(d); }));
     document.querySelectorAll('#vscopeSeg button').forEach((b) => (b.onclick = () => { store('vscope', b.dataset.s); state.open.clear(); renderScores('voices'); }));
     bindScoreRows(d);
@@ -3147,12 +3159,12 @@
   }
 
   // The SQL sends eight Monday weeks (SGT), oldest first, every topic in each; the current week is marked partial.
-  function attentionTable(rows) {
+  function attentionTable(rows, paused) {
     const wks = [...new Map(rows.map((r) => [r.wk, r])).values()], topics = [...new Set(rows.map((r) => r.topic))].sort();
     if (!wks.length || !topics.length) return '<div class="muted">No entries yet.</div>';
     const get = (w, t) => rows.find((r) => r.wk === w && r.topic === t)?.voices ?? 0;
-    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Topic</th>${wks.map((w) => `<th class="num${w.partial ? ' muted' : ''}"${w.partial ? ` title="week to date: ${w.days} of 7 days"` : ''}>${esc(String(w.wk).slice(5))}${w.partial ? ` <span class="small">(to date, ${w.days}d)</span>` : ''}</th>`).join('')}</tr></thead>
-      <tbody>${topics.map((t) => `<tr><td>${esc(t)}</td>${wks.map((w) => { const v = get(w.wk, t); return `<td class="num${v ? '' : ' muted'}">${v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Topic</th>${wks.map((w) => `<th class="num${w.partial ? ' muted' : ''}"${w.partial ? ` title="week to date: ${w.days} of 7 days"` : ''}>${esc(String(w.wk).slice(5))}${w.partial ? ` <span class="small">(to date, ${w.days}d)</span>` : paused && w.wk <= paused && shiftDay(w.wk, 6) > paused ? ` <span class="small">(to ${esc(paused.slice(5))})</span>` : ''}</th>`).join('')}</tr></thead>
+      <tbody>${topics.map((t) => `<tr><td>${esc(t)}</td>${wks.map((w) => { const v = get(w.wk, t); return `<td class="num${v ? '' : ' muted'}">${paused && w.wk > paused ? '—' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
 
   function voiceDetail(calls, scope) {
