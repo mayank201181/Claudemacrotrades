@@ -55,7 +55,8 @@ def decode(blob):
     deltas = column(count)
     masks = [next(it) for _ in range(count)]
     forward = [column(count, scale) for _ in range(3)]
-    events = sum((mask & 31).bit_count() for mask in masks)
+    width = len(data["h"])
+    events = sum((mask & ((1 << width) - 1)).bit_count() for mask in masks)
     codes = [next(it) for _ in range(events)]
     ages, changes, sigmas = column(events), column(events, scale), column(events, data.pop("zscale"))
     assert next(it, None) is None
@@ -69,7 +70,7 @@ def decode(blob):
             if mask & (1 << k):
                 band, size = divmod(codes[j], 12)
                 h["events"].append([str(day), str(day - timedelta(days=ages[j])), band - 1, changes[j],
-                                    sigmas[j], *(x[i] for x in forward), mask >> 5, size])
+                                    sigmas[j], *(x[i] for x in forward), mask >> width, size])
                 j += 1
     assert j == events
     return data
@@ -108,7 +109,8 @@ def test_edition_stays_identical_even_if_history_fails_after_save(tmp_path, monk
     expected, kept = moves.build(index, rows, **options)
     called = []
 
-    def failure(out, edition, captured, history, older, *, read):
+    def failure(out, edition, captured, history, older, *, read, stamp):
+        assert stamp["rows"] == edition
         assert read is None
         assert json.loads((out / "moves.json").read_text())["rows"] == expected["rows"]
         assert json.loads((out / "moves_kept.json").read_text()) == kept
@@ -545,3 +547,82 @@ def test_bad_print_reporting_never_changes_headlines_and_ranks_after_filtering()
     (20, -16.01, "bp", True), (-20, 16, "bp", False), (10, 15, "pts", False), (10, np.nan, "%", False)])
 def test_giveback_uses_the_full_event_and_original_base(move, after, unit, undone):
     assert bool(history.giveback(move, after, unit)) is undone
+
+
+def test_added_horizons_lookbacks_and_late_delivery(tmp_path):
+    from seasonality import moves_dates as dates
+
+    s = synthetic(1500)
+    # Same behavior if a second source disputes a close in both prior samples.
+    bad = s.n - 27
+    s.c[bad] += 300
+    # A genuine jump at the end cannot change its own denominator.
+    s.c[-1] += 40
+    cap = {}
+    day = str(s.d[-1])
+    r = moves.row("FGBL", "Bonds", "Germany 10Y yield", s, "", s.d[-1].astype(object),
+                  captured=cap, doubt=[str(s.d[bad])])
+    stamp = dict(rows=[r], asof=day, built_at=day + "T20:00:00Z")
+    lines = history.publish(tmp_path, [r], cap, {}, {}, stamp=stamp)
+    dates.publish(tmp_path, stamp, lines, cap)
+    entry = dates.averages(tmp_path, stamp)[r["id"]]
+    assert entry["sheet34"] and entry["first"] == str(s.d[0])
+    assert not dates.averages(tmp_path, dict(stamp, built_at=day + "T21:00:00Z"))
+    detail = decode((tmp_path / "moves_history/fgbl.json").read_bytes())
+    assert detail["move"] == r["move"] + r["m34"] and detail["sigma"] == r["sigma"] + r["s34"]
+    assert len(r["move"]) == len(r["sigma"]) == 5 and len(detail["h"]) == len(r["avg"]) == 7
+
+    def snapshot(day):
+        data = json.loads((tmp_path / "moves_dates" / f"{day}.json").read_bytes())
+        return dates.unpack(data)[0]
+
+    assert snapshot(day)["long"] == entry["long"] and snapshot(day)["avg"] == r["avg"]
+    for end in (s.n-1, s.n-4):
+        current = snapshot(str(s.d[end]))
+        for k, h in enumerate((1, 2, 5, 10, 20, 3, 4)):
+            n = 21 if h <= 2 else 126 if h == 20 else 63
+            sample = [(j, abs(s.c[j] - s.c[j-h])) for j in range(h, end) if bad not in (j, j-h)]
+            base = np.mean([v for j, v in sample if end-h-n < j <= end-h])
+            delta = s.c[end] - s.c[end-h]
+            assert current["avg"][k] == round(float(base), 6)
+            assert (current["move"] + current["m34"])[k] == round(float(delta), 3)
+            assert (current["sigma"] + current["s34"])[k] == round(float(delta / (moves.TO_SD * base)), 2)
+            for i, years in enumerate((1, 2, 5, 10, 20, None)):
+                last = s.d[end].astype(object)
+                cutoff = last.replace(year=last.year-years) if years else date.min
+                past = [v for j, v in sample if s.d[j].astype(object) >= cutoff]
+                assert current["long"][k][i] == round(float(np.mean(past)), 6)
+                rank = int(100 * sum(v < abs(delta) for v in past) / len(past))
+                assert (current["p"] + current["p34"])[k][i] == rank
+    assert "private text" not in json.dumps([r, detail, entry, snapshot(day)])
+    with pytest.raises(ValueError):
+        dates._encode(stamp, day, [dict(r, close=None)])
+    with pytest.raises(ValueError):
+        history.save_averages(tmp_path, stamp, {"FGBL": dict(entry, prices=[])})
+
+    s.c[-1] -= 40
+    latest = moves.row("FGBL", "Bonds", r["name"], s, "", s.d[-1].astype(object), captured=cap)
+    updated = dict(stamp, rows=[latest], built_at=day + "T21:00:00Z")
+    moves_late.reissue_averages(tmp_path, stamp, updated, cap)
+    dates.late(tmp_path, stamp, updated, cap)
+    fresh = dates.averages(tmp_path, updated)[r["id"]]
+    assert not fresh["sheet34"] and fresh["m34"] != entry["m34"]
+    assert snapshot(day)["p34"] == fresh["p34"] and snapshot(day)["long"] == fresh["long"]
+    assert snapshot(day)["s34"] == latest["s34"] and snapshot(day)["avg"] == latest["avg"]
+
+
+@pytest.mark.parametrize("day,expected", [("2026-03-06", "22:00"), ("2026-03-09", "21:00")])
+def test_fx_close_utc_moves_with_the_new_york_clock(day, expected):
+    item = dict(id="EURUSD")
+    moves.close_time(item, date.fromisoformat(day), "FX", "FX")
+    assert item["end"] == f"{day}T{expected}:00Z"
+
+
+def test_switch_average_uses_the_same_eligible_windows():
+    s = synthetic(430)
+    s.c[:] = np.arange(s.n)
+    s.c[114:] += 300
+    d, readings = history.measurements(s, rolls={str(s.d[114])}, raw_only=True, horizons=moves.DAILY)
+    assert len(d) == s.n - 1
+    for h, values in readings.items():
+        assert history.comparison(values[:-1], h) == (50, h)

@@ -1,10 +1,10 @@
-"""Attention > Moves: how far each market moved over 1, 2, 5, 10 and 20 sessions, against its own recent moves.
+"""Attention > Moves: how far each market moved over 1, 2, 3, 4, 5, 10 and 20 sessions, against its own recent moves.
 
 Owner's ask of 22 Dec 2026. Built inside the History job from the closes seasonality.build has already loaded, and
 published with the Seasonality files (seasonality-data/moves.json). Moves, dates, quote times and counts only, never a level.
 
     base(h) = mean absolute h-session change over overlapping windows ending at or before the starting close
-              (21 sessions for 1d/2d, 63 for 5d/10d, 126 for 20d, with 15/45/90 valid windows respectively)
+              (21 sessions for 1d/2d, 63 for 3d/4d/5d/10d, 126 for 20d, with 15/45/90 valid windows respectively)
     sigma   = move / (1.2533 x base(h))
 
 Only a window spanning extra sessions is scaled by sqrt(h / elapsed), in both the base and the numerator.
@@ -34,17 +34,21 @@ from functools import lru_cache, partial
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
 from history.fx_quotes import old_hours
-from scripts.settlement import at_settlement
+from scripts.settlement import NY, WINDOWS, at_settlement
 
 from . import core, moves_extremes as extremes, moves_feeds as feeds, moves_swaps
 from .moves_feeds import sessions_between
 
 HORIZONS = (1, 2, 5, 10, 20)
-BASE = {1: 21, 2: 21, 5: 63, 10: 63, 20: 126}
+# External readers index the first five. Append optional readings in this order.
+EXTRA = (3, 4)
+DAILY = HORIZONS + EXTRA
+BASE = {1: 21, 2: 21, 3: 63, 4: 63, 5: 63, 10: 63, 20: 126}
 MIN_BASE = {21: 15, 63: 45, 126: 90}
 # Two loose windows can each need two extra sessions. N ends span N-1 intervals.
 WARMUP = max(n + 2 * (h + 2) for h, n in BASE.items())
@@ -202,7 +206,7 @@ def _usual(values, one, clock, need):
     return np.divide(total, n, out=np.full_like(total, np.nan), where=ok)
 
 
-def rolling(clock, loose, change, bad, switches=None, *, raw_only=False):
+def rolling(clock, loose, change, bad, switches=None, *, raw_only=False, horizons=DAILY):
     """Shared live and historical measurements. Only the denominator uses past windows.
 
     clock counts venue sessions. The print clock also counts a real observation
@@ -212,7 +216,7 @@ def rolling(clock, loose, change, bad, switches=None, *, raw_only=False):
     end = np.arange(len(clock))
     traded = np.cumsum(np.r_[0, np.maximum(1, np.diff(clock))])
     result = {}
-    for h in HORIZONS:
+    for h in horizons:
         if loose:
             start = np.searchsorted(traded, traded - h, side="right") - 1
             i = np.maximum(start, 0)
@@ -281,7 +285,7 @@ def windows(series: core.Series, calendar="", loose=False):
 
 def measure(series: core.Series, calendar="", loose=False, *, excluded=(), bases=None, starts=None):
     """Raw move and sigma for the final close. A missing scale never erases the move."""
-    out = dict.fromkeys(HORIZONS)
+    out = dict.fromkeys(DAILY)
     if not series.n:
         return out
     readings, offset = _latest(series, calendar, loose, excluded)
@@ -314,12 +318,54 @@ def quote_notes(item, series, j):
             item.setdefault("oldStart", {})[pair] = times[start]
 
 
+@lru_cache(maxsize=64)
+def _bells(calendar, year):
+    """Exchange closes, including half days. Some OTC series have only a date."""
+    try:
+        import exchange_calendars as xc
+        cal = xc.get_calendar(calendar, start=f"{year}-01-01", end=f"{year}-12-31")
+        return {d.date(): t.to_pydatetime() for d, t in cal.schedule["close"].items()}
+    except Exception:  # noqa: BLE001 - an unknown calendar cannot cost the daily edition
+        return {}
+
+
+def close_time(item, day, calendar, group):
+    """Publish a verified session cut only. An execution or a release can differ."""
+    from datetime import datetime as instant
+
+    sid, contract = item["id"], item.get("contract", "")
+    root = sid[:-1] if sid in ("CLZ", "BZZ", "ZQZ") else sid
+    end = None
+    if group in ("FX", "FX crosses"):
+        end = instant(day.year, day.month, day.day, 17, tzinfo=NY)
+    elif sid.split("-")[0] in feeds.EUREX:
+        end = instant(day.year, day.month, day.day, 17, 15, tzinfo=ZoneInfo("Europe/Berlin"))
+    elif sid.startswith(("CRV_JP_GOV_", "JP2s", "JP5s", "JP10s")):
+        end = instant(day.year, day.month, day.day, 15, tzinfo=ZoneInfo("Asia/Tokyo"))
+    elif contract == "late trades":
+        from technicals.sdr_calendars import CLOSE, ZONES
+        zone = ZONES.get("USD" if sid == "USD5YSPREAD" else calendar)
+        if zone:
+            end = instant.combine(day, CLOSE, ZoneInfo(zone))
+    elif root in WINDOWS and (sid in FUTURES or root != sid) and not contract.endswith(UNSETTLED):
+        start, minutes = WINDOWS[root]
+        end = instant.combine(day, start, NY) + timedelta(minutes=minutes)
+    elif sid in INDICES or sid in FUNDS or sid in ("VIX", "INDIAVIX"):
+        venue = dict(XJPX="XTKS", XNSE="XBOM", BVMF="BMF", MYR="XKLS", PHP="XPHS", THB="XBKK").get(calendar, calendar)
+        if venue:
+            end = _bells(venue, day.year).get(day)
+            if sid == "VIX" and end:
+                end += timedelta(minutes=15)
+    if end:
+        item["end"] = end.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
 def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, doubt=(), older=None, other=None, basis="",
         captured=None):
     """One table row. doubt holds the dates on which another source disputes this market's close. older, other and basis
     are for its highs and lows: {name: a longer history}, the closes to look at instead, and what they are."""
-    starts = {}
-    got = measure(series, calendar, loose, excluded=set(doubt) | quarantined(series.meta), starts=starts)
+    starts, bases = {}, {}
+    got = measure(series, calendar, loose, excluded=set(doubt) | quarantined(series.meta), starts=starts, bases=bases)
     last = series.d[-1].astype(object)
     item = dict(id=sid, name=name, group=group, unit=series.label, last=str(last),
                 behind=sessions_between(calendar, last, asof) if last < asof else 0,
@@ -328,11 +374,15 @@ def row(sid, group, name, series, calendar, asof, *, contract="", loose=False, d
     quote_notes(item, series, series.n - 1)
     if contract:
         item["contract"] = contract
-    used = {str(last), *(str(series.d[i]) for i in starts.values())}
+    used = {str(last), *(str(series.d[starts[h]]) for h in HORIZONS if h in starts)}
     if used & set(doubt):
         item["disputed"] = sorted(used & set(doubt))
     if found := extremes.mark(series, (older or {}).get(name), other, basis):
         item["extreme"] = found
+    item.update(m34=[round(got[h][0], 3) if got[h] else None for h in EXTRA],
+                s34=[round(got[h][1], 2) if got[h] and got[h][1] is not None else None for h in EXTRA],
+                avg=[round(bases[h], 6) if bases.get(h) is not None else None for h in DAILY])
+    close_time(item, last, calendar, group)
     if captured is not None:
         # Multiple candidates can share an id or name. Keep only a private reference
         # by object identity, so edition() also selects the exact winning tape.
@@ -747,7 +797,21 @@ def build(index, rows, extra=None, swaps=moves_swaps.replace, *, archive=None):
     return edition(items, missing, index["asof"]), kept
 
 
+def check_price_free(value):
+    """Guard derived fields before encoding, including compressed supplements."""
+    if isinstance(value, dict):
+        if {"open", "high", "low", "close", "level", "price", "prices", "closes", "volume", "ohlc", "c"} & value.keys():
+            raise ValueError("Private market fields in public Movers output")
+        for part in value.values():
+            check_price_free(part)
+    elif isinstance(value, (list, tuple)):
+        for part in value:
+            if isinstance(part, (dict, list, tuple)):
+                check_price_free(part)
+
+
 def save(out: Path, doc, kept):
+    check_price_free(doc)
     out.mkdir(parents=True, exist_ok=True)
     for name, body in (("moves.json", doc), ("moves_kept.json", kept)):
         (out / name).write_text(json.dumps(body, separators=(",", ":"), allow_nan=False))
@@ -780,7 +844,7 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
             if sid in archive["history"]:
                 m, d, c = archive["history"][sid]
                 archive["history"][sid] = dict(m, _rolls=dates), d, c
-        lines = moves_history.publish(out, doc["rows"], **archive, read=feeds.fetch if extra is None else None)
+        lines = moves_history.publish(out, doc["rows"], **archive, stamp=doc, read=feeds.fetch if extra is None else None)
     except Exception as exc:  # noqa: BLE001 - no upstream text or observations in public logs
         print(f"Movers history unavailable ({type(exc).__name__})")
         lines = None
@@ -798,6 +862,8 @@ def write(index, rows, out: Path, extra=None, swaps=moves_swaps.replace, *, roll
         moves_dates.publish(out, doc, lines, archive["captured"])
     except Exception as exc:  # noqa: BLE001 - even a malformed tape cannot cost the other publications
         print(f"Movers dates unavailable ({type(exc).__name__})")
+    from . import moves_closes
+    moves_closes.send("daily", out, doc, archive["captured"])
     return doc
 
 

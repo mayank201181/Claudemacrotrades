@@ -38,12 +38,12 @@ WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml",
                 alt="alt.yml", flows="flows.yml", asiaflows="asiaflows.yml",
                 seasonality="seasonality.yml", analogs="analogs.yml", nextdays="nextdays.yml",
                 flowcal="flowcal.yml",
-                **{"technicals-h4": "technicals_h4.yml"})
+                **{"technicals-h4": "technicals_h4.yml", "moves-h4": "technicals_h4.yml"})
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
            cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows",
            seasonality="Seasonality", moves="Moves", analogs="Analogs", nextdays="Next 2 days",
            flowcal="Money due",
-           **{"technicals-h4": "Technicals 4H"})
+           **{"technicals-h4": "Technicals 4H", "moves-h4": "Movers 4H"})
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -332,6 +332,21 @@ def series_build(doc, now):
     return built
 
 
+def moves_grid_due(now):
+    """Only monitor completed trading bars, after a 100 minute publication allowance."""
+    ny = now.astimezone(ZoneInfo("America/New_York"))
+    session = ny.date() + timedelta(days=int(ny.hour >= 17))
+    if prior_close(session + timedelta(days=1), "FX", "daily") != session:
+        return None
+    cutoff = ny - timedelta(minutes=100)
+    end = cutoff.replace(minute=0, second=0, microsecond=0) - timedelta(hours=(cutoff.hour - 1) % 4)
+    while True:
+        day = (end + timedelta(hours=6)).date()
+        if prior_close(day + timedelta(days=1), "FX", "daily") == day:
+            return end.astimezone(UTC)
+        end -= timedelta(hours=4)
+
+
 def publication_tab(branch, doc, now):
     """Monitor these public editions. The hourly 4H edition is re-run here; Seasonality once History is known."""
     now = now.astimezone(UTC)
@@ -345,6 +360,13 @@ def publication_tab(branch, doc, now):
         rows = len(doc["rows" if branch == "moves" else "series"])
         if observed > prior_close(ny.date() + timedelta(days=int(ny.hour >= 17)), "FX", "daily"):
             raise ValueError("Future close")
+    elif branch == "moves-h4":
+        observed = datetime.fromisoformat(doc["bar_end"])
+        due = moves_grid_due(now) or observed
+        built = datetime.fromisoformat(doc["built_at"])
+        rows = len(doc["rows"])
+        if observed > now or observed > built:
+            raise ValueError("Future bar")
     elif branch == "analogs":
         # Weekly analogs, Sunday 02:37 UTC. Allow the workflow its 75-minute run window.
         cutoff = now - timedelta(minutes=75)
@@ -364,7 +386,7 @@ def publication_tab(branch, doc, now):
         rows = len(doc["assets"])
     if not rows or built > now + timedelta(minutes=5):
         raise ValueError("Empty or future publication")
-    repair = None
+    repair = WORKFLOW[branch] if branch == "moves-h4" and observed < due else None
     if branch == "technicals-h4" and (observed < due or (not weekend and now - built > H4_REFRESH)):
         repair = WORKFLOW[branch]
     return dict(tab=TAB[branch], branch=branch, status="fail" if observed < due else "ok",
@@ -617,7 +639,10 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                              error=f"Check unavailable ({type(e).__name__})", repair=None))
     meta = None
     for branch, path in (("seasonality", "seasonality-data/meta.json"), ("moves", "seasonality-data/moves.json"),
-                         ("analogs", "analogs-data/index.json"), ("technicals-h4", "technicals-h4-data/h4.json")):
+                         ("analogs", "analogs-data/index.json"), ("technicals-h4", "technicals-h4-data/h4.json"),
+                         ("moves-h4", "technicals-h4-data/moves_h4.json")):
+        if branch == "moves-h4" and moves_grid_due(now) is None:
+            continue
         try:
             doc = published(f"{RAW}/{path}")
             tabs.append(publication_tab(branch, doc, now))

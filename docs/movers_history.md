@@ -1,17 +1,47 @@
 # Movers · How rare was the move, and what followed?
 
-In Last market update, select 1Y, 2Y, 5Y, 10Y, 20Y or Max above Movers. The visit starts at 10Y.
-Open a cell for both tables. Bands from ±3σ or ±3 size steps open dates, newest first, 60 at a time.
+In Daily, select 1Y, 2Y, 5Y, 10Y, 20Y or Max above Movers. The visit starts at 10Y.
+Open a daily cell with history for both tables. Bands from ±3σ or ±3 size steps open dates, newest first, 60 at a time.
 Each date pairs move and σ. Signed-in readers can open History charts. The current move opens its own chart from the “Today” label in any band, and leads the opened list (not counted, no next moves yet). Share links never request private bars.
 
-## Comparing the same day
+**Find market** searches names, IDs and contracts in all groups. Press Escape to clear it.
+Select a column to rank by the absolute value of the displayed measure. The counts are buttons.
+Flat uses the printed move. The 2 and 3 filters use the magnitude of the printed score.
+On a small screen scroll inside the table to see more horizons.
+
+## Four-hour bars
+
+**4-hour** has its own 1Y, 2Y and Max lookbacks. Switching back to Daily restores the daily choice.
+Daily also holds the scanner cards and links to history. Site search opens the latest daily table.
+
+The grid follows 17:00 New York. In Singapore the bars end at 02, 06, 10, 14, 18 and 22 in
+New York winter, one hour earlier in summer. Only finished bars from hourly quotes count.
+Cash markets skip closed hours, so an overnight gap falls in the first bar. A missing trading bar
+leaves the windows that need it blank. The market label shows the end of the grid bar in Singapore.
+A market can be behind simply because it is closed. Selected date takes each market's last
+completed bar ending on that Singapore date.
+
+The six columns use 1, 2, 3, 4, 5 and 10 bars. The σ base runs through the start of the move,
+using one calendar month for the first two horizons and three months for the others.
+For futures the move and its base stay on the same delivery. If that delivery has too few
+eligible windows, comparisons can use a front history with switch dates removed.
+The Treasury futures rows show percentage changes in the contract price.
+For a move of at least 5σ, a contradictory reading in a second delivery or related market
+can add “Check print”. The move stays in the table.
+
+The [four-hour job](../.github/workflows/technicals_h4.yml) publishes `moves_h4.json` alongside
+`h4.json` on `technicals-h4-data`. The latest file lists up to 20 Singapore dates.
+`moves_h4_dates/YYYY-MM-DD.json` must have the same build time and the requested date.
+If the hourly source refuses requests, the last publication remains available with its age.
+
+## Comparing the same day in Daily
 
 **Last market update** opens on each visit. It uses each market’s latest close. The scanner,
-search and health checks always use this edition. **Selected date** opens on the newest listed date.
+search and health checks always use this edition. **Selected date** opens on the newest date with at least half the largest daily count.
 Pick another day to compare only markets that actually closed that day. Expand the number left out to
 see their names by group. Coverage counts every row of this edition’s table, including FX crosses.
-The All button still excludes crosses. The moved count in this view uses the selected group, direction
-and horizon and counts only rows with a measurable σ, including rows below the top 30.
+All excludes crosses until a search reaches across groups. Counts use the selected column,
+group, search and measure, including rows below the first 50.
 
 - A refresh keeps the date and filters. If the date has left the list, the page announces the switch
   to the newest date. Staleness refers to the edition, independently of the day selected.
@@ -54,8 +84,11 @@ the 13 weekday closes for 25 Dec 2026 selectable and excludes the single Sunday 
 
 The page fetches `moves_dates.json` only on request, then `moves_dates/YYYY-MM-DD.json` for the
 chosen day. Both v1 files must match `asof` and `built_at` in `moves.json`. A day contains market IDs,
-five moves, five sigmas, five sets of six ranks, history starts and applicable row notes. The ID maps
-to the edition’s name, group and unit. A change from percentage to points can require a different
+the original five moves, sigmas and sets of six ranks, history starts and applicable row notes.
+The optional `extra` string holds a gzip encoded as base64. Its JSON maps IDs to the additional
+readings in the same order as Latest. To stay within budget, larger files can store the entire
+array of rows with the extra fields in one `gzip` string instead. Each ID maps to the edition’s
+name, group and unit. A change from percentage to points can require a different
 unit at an earlier cut. No prices, volumes or private source fields are serialized. A missing,
 damaged or mismatched file leaves Last market update usable. Limits are 180 KB per date,
 9 MB for the supplement and 90 seconds for calculations. The index is written last.
@@ -76,7 +109,7 @@ Eurex and Australian bond futures use stored settlement changes. The latest deli
 not projected backwards.
 
 `_privacy_blocks` reserves the most recent 90 close dates across the history and available deliveries
-before encoding events. All five horizons, including forward moves on the sheet, respect the same
+before encoding events. All seven horizons, including forward moves on the sheet, respect the same
 cuts. A window crossing a cut loses its move, σ and ranks. Its close still counts. Short tapes can
 therefore have gaps even in a full set of dates. The latest public windows stay intact. Reserve
 space for a late close on eligible rows. On 24 Dec 2026 the published histories for Hong Kong 2Y,
@@ -91,7 +124,12 @@ invalidates the optional index.
 
 ## Reading the table
 
-- Each end date contributes at most one move over 1, 2, 5, 10 or 20 sessions.
+The default σ uses the recent base below. The second measure, × average, divides the signed move
+by the average absolute move over the chosen lookback. It uses the percentile sample in the same
+unit. A zero denominator gives a dash. Where known, Singapore time shows the session cut, including
+the settlement window end for futures. A feed that supplies only the observation date has no time.
+
+- Each end date contributes at most one move over 1, 2, 3, 4, 5, 10 or 20 sessions.
   Lookbacks include the calendar anniversary of this market’s close (28 Feb for a missing leap day).
   The close itself is excluded. Max uses everything held. * marks a shorter history and shows its start.
 - Percentile ranks the absolute move in %, bp or points. Smaller moves count one, ties half.
@@ -99,7 +137,7 @@ invalidates the optional index.
   Whole percentiles round down so the 90th and 99th badges only appear at their thresholds.
 - For each h, BASE is the mean absolute h-session close-to-close move over overlapping windows ending
   in the N sessions up to and including the starting close. Nothing inside the measured move enters.
-  Use one month (21 sessions, at least 15 valid) for 1d and 2d, three months (63, 45) for 5d and 10d,
+  Use one month (21 sessions, at least 15 valid) for 1d and 2d, three months (63, 45) for 3d through 5d and 10d,
   and six months (126, 90) for 20d. The line between tables compares this move’s BASE with historical bases.
   Fewer independent windows make 10d and 20d rougher. More than half the valid one-session changes
   must exceed 0.000000001 in magnitude. An absent or zero base means “No usual day”.
@@ -154,6 +192,15 @@ Early trading can be thin. SGX uses the available one-year feed. A failed extens
 
 ## Publication
 
+The five published positions stay 1, 2, 5, 10 and 20 days. The optional `m34` and `s34` carry
+3d and 4d moves and σ. The seven raw base means in `avg` follow the original five then 3 and 4.
+Version 1 `moves_avg.json` must match both `asof` and `built_at` in `moves.json`. Each entry gives
+the history start, last day, 3d and 4d moves and ranks (`p34`), and seven sets of six long averages
+(`long`) in that order. Lookbacks run from 1Y through Max. Late settlements use the winning
+replacement tape through that close, which can be shorter than the morning archive.
+A true `sheet34` indicates a seven-column sheet. The event check flag is bit 7 for these sheets
+and bit 5 for the original five. Over-budget sheets drop the two extra detail columns first.
+
 The History job saves `moves.json` first. Version 1 `moves_rank.json` retains the dates, moves, slugs
 and ranks, plus annual steps by market and unit. Late updates drop changed ranks and preserve steps.
 Version 2 `moves_history/<slug>.json` adds size bands (`s`) to σ bands (`b`), All days (`a`), missing σ
@@ -164,3 +211,15 @@ a JSON header and compact columns sharing each date’s next moves. Dense runs a
 linking values withheld, preserving dates and counts. No levels or daily paths leave the job.
 Limits are 180 KB per detail, 200 KB for ranks, 25 MB together and five minutes. A failed market
 shows unavailable. A failed supplement leaves the edition intact.
+
+## Optional desk closes
+
+The History, late-settlement and four-hour jobs may upload an in-memory gzip directly to the private
+Movers endpoint. The endpoint verifies the specific workflow and audience before accessing storage.
+There is one conditional-write Blob per frame. Each contains the latest close and selected cuts
+for its exact build time. Late settlements merge only unchanged market IDs from their parent build.
+A failure or a different build hides the column. Never stage these objects alongside published files.
+
+A read requires a verified Supabase session and current desk membership. The browser sends no share
+credentials and asks for one cut at a time. Sign-out removes the column. A sequence of changes with
+an arbitrary starting value cannot supply a close. Those rows and quarantined observations are omitted.

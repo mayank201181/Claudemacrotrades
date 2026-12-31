@@ -1,21 +1,24 @@
 /* Macro Desk — Movers tab (22 Dec 2026, owner's ask; a view of Attention until 25 Dec). Which markets moved most against their own usual move,
-   over 1, 2, 5, 10 and 20 sessions. seasonality/moves.py builds moves.json inside the History job (seasonality-data
+   over one to twenty sessions. seasonality/moves.py builds moves.json inside the History job (seasonality-data
    branch, no price levels); this file reads, sorts and draws it. A market whose last close is older than the
    edition's says so on its row. app.js calls MacroDeskMoves.tab(el, deps). */
 (() => {
   'use strict';
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
   const GROUPS = ['FX', 'FX crosses', 'Rates', 'Bonds', 'Commodities', 'Equities', 'Credit', 'Vol'];
-  const SHOWN = 30, HORIZONS = [1, 2, 5, 10, 20], DAY = 86400e3;
+  const SHOWN = 50, HORIZONS = [1, 2, 5, 10, 20], DAY = 86400e3;
+  // Daily supplements append 3 and 4. Preserve the scanner and sheet indices.
+  const DAILY = [...HORIZONS, 3, 4];
+  const FOUR = [1, 2, 3, 4, 5, 10];
   const YEARS = [1, 2, 5, 10, 20, 0];
   const lookbacks = YEARS.map((y, i) => [i, y ? y + 'Y' : 'Max']);
   // null means latest, '' means waiting for the newest date. Never persist a past date across visits.
-  const ui = {h: 0, group: '', way: 0, all: false, look: 3, date: null};
+  const ui = {h: 0, group: '', way: 0, all: false, look: 3, date: null, query: '', multiple: false};
   try {
     const saved = sessionStorage.getItem('moves-lookback');
     if (saved && /^[0-5]$/.test(saved)) ui.look = Number(saved);
   } catch { /* private browsing */ }
-  let cache, ranks, sheet;
+  let cache, ranks, averagesCache, sheet, fourLook = 2;
 
   const fin = v => typeof v === 'number' && Number.isFinite(v);
   const node = (tag, cls, txt) => {
@@ -29,7 +32,7 @@
   const day = s => dateText.format(new Date(s)).replace(',', '');
   const signed = (v, d) => (Number(v.toFixed(d)) > 0 ? '+' : '') + (Number(v.toFixed(d)) === 0 ? (0).toFixed(d) : v.toFixed(d));
   const sigma = v => fin(v) ? signed(v, 1) + 'σ' : '—';
-  const big = v => fin(v) && Number(Math.abs(v).toFixed(1)) >= 2;      // whatever the table prints as 2.0
+  const big = (v, n = 2) => fin(v) && Number(Math.abs(v).toFixed(1)) >= n;      // whatever the table prints as 2.0
   function move(v, unit, minimum = 0) {
     if (!fin(v)) return '';
     const a = Math.abs(v);
@@ -55,7 +58,8 @@
   async function get(file, timeout = 10000) {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), timeout);
     try {
-      const res = await fetch(URL_ + file + '?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
+      const root = file.startsWith('moves_h4') ? URL_.replace('seasonality-data/', 'technicals-h4-data/') : URL_;
+      const res = await fetch(root + file + '?t=' + Math.floor(Date.now() / 300e3), {cache: 'no-cache', credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error', signal: ctl.signal});
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
@@ -79,10 +83,45 @@
     return file.dates;
   }
 
-  function snapshot(file, d, {date, count}) {
+  function fourHour(file, edition, date) {
+    const validTime = s => typeof s === 'string' && fin(Date.parse(s)) && Date.parse(s) <= Date.now() + 300e3;
+    const grid = Date.parse(file?.bar_end);
+    if (file?.version !== 1 || !validTime(file.built_at) || !validTime(file.bar_end) ||
+        JSON.stringify(file.horizons) !== JSON.stringify(FOUR) || !file.rows?.length ||
+        (edition && (edition.built_at !== file.built_at || date !== file.date ||
+          singapore(file.bar_end).slice(0, 10) !== date || grid > Date.parse(edition.bar_end))))
+      throw Error('Wrong edition');
+    const ids = new Set();
+    const rows = file.rows.map(r => {
+      if (typeof r.id !== 'string' || ids.has(r.id) || typeof r.name !== 'string' || !GROUPS.includes(r.group) ||
+          !['%', 'bp', 'pts'].includes(r.unit) || !validTime(r.end) || Date.parse(r.end) > grid ||
+          ![r.move, r.sigma].every(a => Array.isArray(a) && a.length === FOUR.length && a.every(v => v === null || fin(v))))
+        throw Error('Invalid bar');
+      const last = singapore(r.end).slice(0, 10);
+      if (date && last !== date) throw Error('Wrong bar date');
+      ids.add(r.id);
+      return {...r, last};
+    });
+    return {...file, rows, date, h4:true};
+  }
+
+  async function decompress(text) {
+    const bytes = Uint8Array.from(atob(text), c => c.charCodeAt(0));
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  }
+
+  async function snapshot(file, d, {date, count}) {
+    if (!sameEdition(file, d) || file.date !== date) throw Error('Wrong edition');
+    if (file.gzip && !file.rows) file = {...file, rows:await decompress(file.gzip)};
     const markets = new Map(d.rows.map(r => [r.id, r]));
-    if (!sameEdition(file, d) || file.date !== date || !Array.isArray(file.rows) || file.rows.length !== count ||
+    if (!Array.isArray(file.rows) || file.rows.length !== count ||
         markets.size !== d.rows.length) throw Error('Wrong edition');
+    let extra;
+    if (typeof file.extra === 'string') {
+      try {
+        extra = await decompress(file.extra);
+      } catch { /* optional. The original date remains usable. */ }
+    }
     const vector = a => Array.isArray(a) && a.length === HORIZONS.length;
     const rank = p => p === null || (Number.isInteger(p) && p >= 0 && p <= 100);
     const rows = file.rows.map(r => {
@@ -99,11 +138,12 @@
           (r.contract !== undefined && typeof r.contract !== 'string')) throw Error('Invalid reading');
       markets.delete(r.id); // catches duplicates and leaves exactly the omitted markets
       const {name, group, unit} = market;
-      return {...r, name, group, unit:r.unit || unit, last:date, behind:0};
+      const {m34, s34, avg, long, p34, end = r.end} = extra?.[r.id] || r;
+      return {...r, m34, s34, avg, long, p34, end, name, group, unit:r.unit || unit, last:date, behind:0};
     });
     const left = [...markets.values()];
     if (left.some(r => r.last === date)) throw Error('Missing reading');
-    return {date, rows, asof:d.asof, left};
+    return {date, rows, asof:d.asof, built_at:d.built_at, left};
   }
 
   function coverage({rows, date, left}) {
@@ -135,7 +175,35 @@
     } catch { /* the moves stand on their own */ }
     return {};
   }
+  async function loadAverages(d) {
+    if (sameEdition(averagesCache?.file, d) && Date.now() - averagesCache.at < 5 * 60e3)
+      return averagesCache.file.rows;
+    try {
+      const file = await get('moves_avg.json', 6000);
+      if (sameEdition(file, d) && file.rows && !Array.isArray(file.rows)) {
+        averagesCache = {file, at:Date.now()};
+        return file.rows;
+      }
+    } catch { /* optional */ }
+    return {};
+  }
+
+  function dailyRow(r, context, selected) {
+    const rank = selected ? r : context.rows?.[r.id];
+    let extra = selected ? r : context.averages?.[r.id];
+    if (extra?.last !== r.last || JSON.stringify(extra?.m34) !== JSON.stringify(r.m34)) extra = null;
+    const valid = a => Array.isArray(a) && a.length === 2 && a.every(v => v === null || fin(v));
+    const added = valid(r.m34) && valid(r.s34);
+    return {...r, move: added ? r.move.concat(r.m34) : r.move, sigma: added ? r.sigma.concat(r.s34) : r.sigma,
+      long:extra?.long, sheet34:extra?.sheet34 === true,
+      rank, extra};
+  }
+
   function percentile(r, rank, i, look) {
+    if (i >= HORIZONS.length) {
+      const value = r.extra?.p34?.[i - HORIZONS.length]?.[look];
+      return fin(r.move[i]) && Number.isInteger(value) && value >= 0 && value <= 100 ? value : null;
+    }
     if (!fin(r.move[i]) || rank?.last !== r.last || rank.move?.[i] !== r.move[i]) return null;
     const p = rank.p?.[i]?.[look];
     return Number.isInteger(p) && p >= 0 && p <= 100 ? p : null;
@@ -172,12 +240,56 @@
     return [...notes.values()];
   }
 
-  // Biggest first in the chosen direction. "All" leaves the crosses to their own list.
-  function pick(rows, {h, group, way}) {
-    return rows.filter(r => (group ? r.group === group : r.group !== 'FX crosses') &&
-      (!way || (fin(r.sigma[h]) && Math.sign(r.sigma[h]) === way)))
-      .sort((a, b) => (fin(b.sigma[h]) ? Math.abs(b.sigma[h]) : -1) - (fin(a.sigma[h]) ? Math.abs(a.sigma[h]) : -1) ||
-        a.name.localeCompare(b.name));
+  function average(r, i, state) {
+    return state.multiple ? r.long?.[i]?.[state.look] : r.avg?.[i];
+  }
+  function score(r, i, state) {
+    if (!state.multiple) return r.sigma[i];
+    const a = average(r, i, state);
+    return fin(r.move[i]) && fin(a) && a > 0 ? r.move[i] / a : null;
+  }
+  const normalize = q => q.toLowerCase().replace(/[\s/.-]/g, '');
+  function inScope(r, group, query) {
+    if (!query) return group ? r.group === group : r.group !== 'FX crosses';
+    return (!group || r.group === group) && normalize([r.name, r.id, r.contract].join(' ')).includes(normalize(query));
+  }
+  function matches(r, state, way) {
+    if (!way) return true;
+    const v = score(r, state.h, state);
+    if (way >= 2) return big(v, way);
+    const change = parseFloat(move(r.move[state.h], r.unit));
+    return way === 'flat' ? change === 0 : Math.sign(change) === way;
+  }
+  function pick(rows, state) {
+    const magnitude = r => {
+      const v = score(r, state.h, state);
+      return fin(v) ? Math.abs(v) : -1;
+    };
+    return rows.filter(r => inScope(r, state.group, state.query) && matches(r, state, state.way))
+      .sort((a, b) => magnitude(b) - magnitude(a) || a.name.localeCompare(b.name));
+  }
+
+  function excluded(d) {
+    const items = [];
+    for (const [list, why] of [[d.left, 'No close on this date'], [d.late, 'Over five sessions old'],
+        [d.short, 'Too few closes'], [d.missing, 'Source unavailable'], [d.excluded, 'No hourly data']]) {
+      if (Array.isArray(list)) for (const r of list) {
+        items.push([typeof r === 'string' ? r : r.name, r.why || why]);
+      }
+    }
+    if (!items.length) return node('span', 'small muted', '0 excluded');
+    const more = node('details', 'mv-excluded small');
+    more.append(node('summary', '', items.length + ' excluded'));
+    for (const why of new Set(items.map(x => x[1]))) {
+      more.append(node('p', '', why + ' · ' + items.filter(x => x[1] === why).map(x => x[0]).join(', ')));
+    }
+    return more;
+  }
+  const singapore = s => new Date(Date.parse(s) + 8 * 3600e3).toISOString();
+  function closeTime(r) {
+    if (!fin(Date.parse(r.end))) return day(r.last) + ' · time unavailable';
+    const end = singapore(r.end);
+    return day(end.slice(0, 10)) + ' · ' + end.slice(11, 16) + ' SGT';
   }
 
   function seg(label, options, current, choose) {
@@ -201,11 +313,11 @@
     const notice = button.closest('.att-tab').querySelector('.mv-notice');
     notice.textContent = '';
     try {
-      const {open} = await import('./moves-history.js?c56');
+      const {open} = await import('./moves-history.js?c76');
       if (!context.live() || !button.isConnected || document.querySelector('.mv-sheet')) return;
       sheet = open({button, row: r, i, asof: d.asof, look: card ? YEARS.indexOf(0) : ui.look,
         choose: context.choose, ranks: context.reading, selected: !!d.date, card},
-        {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected});
+        {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS: DAILY, YEARS, expected});
     } catch {
       notice.textContent = 'Move history did not load. Select the move to retry.';
     } finally { button.removeAttribute('aria-busy'); }
@@ -213,42 +325,57 @@
 
   function draw(box, d, context) {
     const again = change => { Object.assign(ui, change); draw(box, d, context); };
-    const reading = r => d.date ? r : context.rows?.[r.id];
-    const count = g => d.rows.filter(r => g ? r.group === g : r.group !== 'FX crosses').length;
-    const rows = pick(d.rows, ui), h = HORIZONS[ui.h];
-    const scope = (d.date ? rows : pick(d.rows, {...ui, way: 0})).filter(r => fin(r.sigma[ui.h]));
-    const many = scope.filter(r => big(r.sigma[ui.h])).length;
-
-    const filters = node('div', 'att-filters mv-filters'), paints = [];
-    const look = seg('Lookback', lookbacks, ui.look, context.choose);
+    const previous = document.activeElement;
+    const index = [...box.querySelectorAll('.mv-filters button,.mv-table thead button')].indexOf(previous);
+    const scroll = box.querySelector('.mv-wrap')?.scrollLeft || 0;
+    const options = d.h4 ? [[0,'1Y'], [1,'2Y'], [2,'Max']] : lookbacks;
+    const state = d.h4 ? {...ui, look:fourLook} : ui;
+    const all = d.h4 ? d.rows : d.rows.map(r => dailyRow(r, context, !!d.date));
+    const horizons = d.h4 ? FOUR : all.some(r => r.move.length === 7) ? DAILY : HORIZONS;
+    if (!horizons[ui.h]) ui.h = 0;
+    const columns = horizons.map((n, i) => [n, i]).sort(([a], [b]) => a - b);
+    const count = g => all.filter(r => inScope(r, g, ui.query)).length;
+    const rows = pick(all, state), h = horizons[ui.h];
+    const scope = all.filter(r => inScope(r, ui.group, ui.query));
+    const measured = rows.filter(r => fin(score(r, ui.h, state)));
+    const many = measured.filter(r => big(score(r, ui.h, state))).length;
+    const filters = node('div', 'att-filters mv-filters');
+    const look = seg('Lookback', options, state.look, context.choose);
     const years = node('div', 'mv-look');
     years.append(node('span', 'small muted', 'Lookback'), look);
-    filters.append(
-      seg('Asset class', [['', `All ${count('')}`], ...GROUPS.filter(g => count(g) || ui.group === g).map(g => [g, `${g} ${count(g)}`])], ui.group,
-        group => again({group, all: false})),
-      seg('Direction', [[0, 'Absolute'], [1, 'Up'], [-1, 'Down']], ui.way, way => again({way, all: false})), years);
-
+    const counts = [[0, 'All'], [1, 'Up'], [-1, 'Down'], ['flat', 'Flat'], [2, '2 or more'], [3, '3 or more']];
+    filters.append(years,
+      seg('Measure', [[false, 'sigma'], [true, 'x average']], ui.multiple, multiple => again({multiple, all:false})),
+      seg('Asset class', [['', 'All ' + count('')], ...GROUPS.filter(g => count(g) || ui.group === g).map(g => [g, g + ' ' + count(g)])],
+        ui.group, group => again({group, all:false})),
+      seg('Counts', counts.map(([way, title]) => [way, title + ' ' + scope.filter(r => matches(r, state, way)).length]),
+        ui.way, way => again({way, all:false})));
     const table = node('table', 'mv-table');
     const head = table.createTHead().insertRow();
-    head.append(node('th', '', 'Market'));
-    HORIZONS.forEach((n, i) => {
-      const th = node('th', 'num'), b = node('button', '', `${n}d${i === ui.h ? ' ↓' : ''}`);
+    head.append(node('th', 'mv-number', '#'), node('th', 'mv-market', 'Market'));
+    const closes = context.closes;
+    if (closes) head.append(node('th', 'num', 'Close'));
+    columns.forEach(([n, i]) => {
+      const th = node('th', 'num'), b = node('button', '', n + (d.h4 ? n === 1 ? ' bar' : ' bars' : 'd') + (i === ui.h ? ' ↓' : ''));
       b.type = 'button';
-      b.title = `Sort by the biggest ${n}-day move against its usual move`;
+      b.title = 'Sort by the largest absolute ' + n + (d.h4 ? '-bar ' : '-day ') + (ui.multiple ? 'multiple' : 'sigma');
       if (i === ui.h) th.setAttribute('aria-sort', 'descending');
-      b.onclick = () => again({h: i});
+      b.onclick = () => again({h:i});
       th.append(b);
       head.append(th);
     });
     const body = table.createTBody();
     for (const r of ui.all ? rows : rows.slice(0, SHOWN)) {
-      const tr = body.insertRow(), name = node('th');
+      const tr = body.insertRow(), name = node('th', 'mv-market');
+      tr.append(node('td', 'mv-number muted', body.rows.length));
       name.scope = 'row';
       tr.dataset.name = r.name;
-      name.append(node('span', '', r.name));
+      name.append(node('span', '', r.name), node('small', 'muted', closeTime(r)));
       const small = [ui.group ? '' : r.group, r.contract].filter(Boolean).join(' · ');
       if (small) name.append(node('small', 'muted', small));
-      if (d.date) {
+      if (d.h4) {
+        if (r.behind > 0) name.append(node('small', 'warn', r.behind + (r.behind === 1 ? ' bar' : ' bars') + ' behind'));
+      } else if (d.date) {
         if (r.from) name.append(node('small', 'muted', '1d from ' + day(r.from)));
         if (r.late) name.append(node('small', 'warn', 'Before late settlement'));
         if (r.private) name.append(node('small', 'muted', 'Some moves withheld'));
@@ -257,32 +384,40 @@
       else if (r.last > d.asof) name.append(node('small', 'muted', `${day(r.last)} close`)); // an Asian close, on a daytime rebuild
       for (const note of quoteNotes(r)) name.append(node('small', 'warn mv-quote', note));
       if (r.disputed?.length) name.append(node('small', 'warn', `second source differs on ${r.disputed.map(day).join(', ')}`));
-      const short = node('small', 'muted');
-      name.append(short);
+      const from = cutoff(r.last, d.h4 && state.look === 2 ? 5 : state.look), rank = d.h4 ? r : r.rank;
+      const first = r.extra?.first || (rank?.last === r.last && rank.first);
+      const short = iso(first) && first < r.last && (!from || first > from) ? (from ? '* Since ' : 'Since ') + date(first) : '';
+      if (short) name.append(node('small', 'muted', short));
       tr.append(name);
-      paints.push(() => {
-        const rank = reading(r), from = cutoff(r.last, ui.look);
-        short.hidden = !(from && rank?.last === r.last && iso(rank.first) && rank.first > from && rank.first < r.last);
-        short.textContent = short.hidden ? '' : '* Since ' + date(rank.first);
-      });
-      HORIZONS.forEach((n, i) => {
-        const s = r.sigma[i], td = node('td', 'num' + (i === ui.h ? ' mv-on' : ''));
-        const value = node('strong', !fin(s) ? 'muted' : big(s) ? 'mv-big' : '', sigma(s));
-        const b = node('button', 'mv-cell'), badge = node('span', 'mv-rank');
-        b.type = 'button';
-        b.setAttribute('aria-haspopup', 'dialog');
-        b.onclick = () => detail(b, r, i, d, context);
-        const change = move(r.move[i], r.unit);
-        b.append(value, node('small', '', change), badge);
+      if (closes) {
+        const q = closes[r.id];
+        const value = Array.isArray(q) && fin(q[0]) && ['', '%', 'bp'].includes(q[1])
+          ? q[0].toLocaleString('en-US',{maximumSignificantDigits:8}) + q[1] : '—';
+        tr.append(node('td', 'num', value));
+      }
+      columns.forEach(([n, i]) => {
+        const s = score(r, i, state), td = node('td', 'num' + (i === ui.h ? ' mv-on' : ''));
+        const shown = ui.multiple && fin(s) ? signed(s, 1) + 'x' : sigma(s);
+        const value = node('strong', !fin(s) ? 'muted' : big(s) ? 'mv-big' : '', shown);
+        const clickable = !d.h4 && (i < HORIZONS.length || r.sheet34 || (d.date && r.move.length === 7));
+        const b = node(clickable ? 'button' : 'div', 'mv-cell'), badge = node('span', 'mv-rank');
+        if (clickable) {
+          b.type = 'button';
+          b.dataset.slot = i;
+          b.setAttribute('aria-haspopup', 'dialog');
+          b.onclick = () => detail(b, r, i, d, context);
+        }
+        const change = move(r.move[i], r.unit), a = average(r, i, state);
+        const avg = fin(a) && a >= 0 ? 'avg ' + move(a, r.unit).replace(/^\+/, '') : 'avg —';
+        b.append(value, node('small', '', change && '(' + change + ')'), node('small', 'muted mv-avg', avg), badge);
+        if (r.check?.[i]) b.append(node('small', 'warn', 'Check print'));
         td.append(b);
-        paints.push(() => {
-          const p = percentile(r, reading(r), i, ui.look);
-          badge.textContent = ordinal(p);
-          badge.classList.toggle('mv-rare', p >= 90);
-          badge.classList.toggle('mv-rarest', p >= 99);
-          b.setAttribute('aria-label', [r.name, n + '-day move', fin(s) ? sigma(s) : 'no sigma', change,
-            fin(p) ? ordinal(p) + ' percentile' : 'no percentile', lookbacks[ui.look][1], short.textContent].filter(Boolean).join(', '));
-        });
+        const p = d.h4 ? r.p?.[i]?.[state.look] : percentile(r, rank, i, state.look);
+        badge.textContent = ordinal(p);
+        badge.classList.toggle('mv-rare', p >= 90);
+        badge.classList.toggle('mv-rarest', p >= 99);
+        b.setAttribute('aria-label', [r.name, n + (d.h4 ? '-bar move' : '-day move'), shown, change, avg, r.check?.[i] && 'Check print',
+          fin(p) ? ordinal(p) + ' percentile' : 'no percentile', options[state.look][1], short].filter(Boolean).join(', '));
         if (fin(s) && Math.abs(s) >= .05) {
           td.classList.add(s > 0 ? 'mv-up' : 'mv-down');
           td.style.setProperty('--mv', Math.min(34, Math.round(Math.abs(s) * 9)) + '%');
@@ -291,23 +426,21 @@
       });
     }
 
-    context.paint = () => {
-      [...look.children].forEach((b, i) => {
-        b.classList.toggle('active', i === ui.look);
-        b.setAttribute('aria-pressed', String(i === ui.look));
-      });
-      paints.forEach(paint => paint());
-    };
-    context.paint();
+    context.paint = () => again({});
     const wrap = node('div', 'mv-wrap'), legend = node('p', 'small mv-legend'), notice = node('p', 'warn small mv-notice');
     notice.setAttribute('role', 'status');
     legend.append(node('span', 'mv-rank mv-rare', '90th'), ' or higher  ', node('span', 'mv-rank mv-rare mv-rarest', '99th'),
       ' or higher · * shorter history');
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'Market moves');
     wrap.append(table);
     box.replaceChildren(filters,
-      node('p', 'small mv-count', `${many} of ${scope.length} moved 2σ or more over ${h} day${h > 1 ? 's' : ''}.` +
-        (ui.group ? '' : ' FX crosses have their own list, so one currency does not fill the top.')), legend, notice, wrap);
-    if (!d.date) box.prepend(context.scan);
+      node('p', 'small mv-count', `${many} of ${measured.length} moved 2${ui.multiple ? 'x' : 'σ'} or more over ${h} ${d.h4 ? 'bar' : 'day'}${h > 1 ? 's' : ''}.` +
+        (ui.group || ui.query ? '' : ' FX crosses have their own list.')), legend, excluded(d), notice, wrap);
+    wrap.scrollLeft = scroll;
+    if (index >= 0) box.querySelectorAll('.mv-filters button,.mv-table thead button')[index]?.focus({preventScroll:true});
+    if (!d.h4 && !d.date) box.prepend(context.scan);
     if (!rows.length) box.append(node('p', 'muted', 'No markets match.'));
     if (rows.length > SHOWN) {
       const more = node('button', 'ghost', ui.all ? `Top ${SHOWN} ▴` : `Show all ${rows.length} ▾`);
@@ -319,17 +452,25 @@
     const notes = node('details', 'mv-notes small');
     const legacy = d.base?.[4] === 63;
     notes.append(node('summary', '', 'How it is measured, and what is missing'),
+      node('p', '', 'Avg is the average absolute move of that length. For σ the sample ends at the starting close. ' +
+        'For x average, divide the move by the average over the selected lookback, excluding the current reading.'),
+      node('p', '', '4-hour bars use completed hourly prices on a grid ending at 02, 06, 10, 14, 18 and 22 Singapore time ' +
+        'in New York winter and one hour earlier in summer. For cash markets, an overnight gap falls into the first bar. ' +
+        'Max shows the first available date, usually up to two years ago. Many yields and spreads have no hourly prices. See Excluded for names.'));
+    if (d.h4) notes.append(node('p', '', 'σ divides the move by 1.2533 times its usual size over one month for one and two bars, ' +
+      'three months otherwise. A missing trading bar leaves a gap. Percentile badges compare absolute moves. Check print flags a large move contradicted by another market or delivery.'));
+    else notes.append(
       node('p', '', 'The percentile compares the size of the move in either direction with earlier moves over the same number ' +
         'of sessions. Ties count half. It needs 120 past moves. The lookback counts calendar years from each market’s close. ' +
         'Max uses all available history. ' + (d.date ? 'Some moves are withheld to keep daily prices private.' :
-          'Select any move to see the dates and what followed.')),
+          'Select a linked move to see the dates and what followed.')),
       node('p', '', 'Bands use σ before rounding. A move of exactly +3σ goes in +3 to +4, and −3σ in −4 to −3. ' +
         'Windows overlap, so one shock can count on several days. For separate times, start with the oldest move in the ' +
         'band and count another only when it starts at or after the previous one ended.'),
       node('p', '', legacy ? 'This edition uses average daily moves over one month (1d, 2d and 5d) or three months (10d and 20d). ' +
         'It scales them by 1.2533 and the square root of the number of sessions.' :
         'σ divides the move by 1.2533 times the average size of moves of the same length over the preceding ' +
-        'month (1d and 2d), three months (5d and 10d) or six months (20d). The 10d and 20d estimates are rougher ' +
+        'month (1d and 2d), three months (3d, 4d, 5d and 10d) or six months (20d). The 10d and 20d estimates are rougher ' +
         'because few separate moves fit in that time.'),
       node('p', '', 'When the last FX update is at least two hours before the 17:00 New York cut, “price from” shows the ' +
         'end of its hourly bar because same-day moves can cover different hours. Older dates without hourly data are not checked. ' +
@@ -356,7 +497,7 @@
         'Development Bank’s, in whole basis points. No free daily source was found for New Zealand bond yields or the MOVE ' +
         'index.'),
       node('p', '', 'A dash means a session is missing, there is too little history, or the market did not move at all on most ' +
-        'days. The 1 and 2 day columns allow no gap and the longer ones allow one missing close. A swap has a rate only on ' +
+        'days. The 1 to 4 day columns allow no gap and the longer ones allow one missing close. A swap has a rate only on ' +
         'days it trades, so its 5, 10 and 20 day moves may start up to two sessions early, with σ scaled for the extra days. ' +
         '“Second source differs” names a close used here that is more than 2bp (yields), 0.25% (prices) or 0.1% (FX) away ' +
         'from another source, with nothing yet to say which is right.'));
@@ -387,25 +528,54 @@
   }
   function aim(name) {
     const r = cache?.data.rows.find(x => x.name === name);
-    if (r) { Object.assign(ui, {group: r.group, way: 0, all: true, date: null}); wanted = name; }
+    if (r) { Object.assign(ui, {group: r.group, way: 0, all: true, date: null, query: '', multiple:false}); wanted = name; }
   }
 
   let stop = () => {};
-  async function render(host, meta, live) {
+  async function render(host, meta, active, h4 = false) {
     stop();
+    let stopped = false;
+    const live = () => !stopped && active();
     let shown = null, busy = false;
     const picker = node('div', 'mv-date'), info = node('div'), box = node('div'), scan = node('div');
+    const bars = seg('Bars', [[false, 'Daily'], [true, '4-hour']], h4, next => {
+      if (next === h4) return;
+      Object.assign(ui, {h:0, group:'', way:0, date:null, all:false});
+      render(host, meta, active, next);
+      host.querySelector('[aria-label="Bars"] .active')?.focus({preventScroll:true});
+    });
     const mode = seg('View', [[false, 'Last market update'], [true, 'Selected date']], ui.date !== null,
       selected => { if (selected !== (ui.date !== null)) show(selected ? '' : null); });
     const select = node('select');
     select.setAttribute('aria-label', 'Market date');
     select.onchange = () => show(select.value);
-    picker.append(mode, select);
+    const find = node('input', 'mv-find');
+    find.type = 'search';
+    find.setAttribute('aria-label', 'Find market');
+    find.placeholder = 'Find market';
+    find.value = ui.query;
+    find.oninput = () => {
+      Object.assign(ui, {query:find.value.trim(), group:'', way:0, all:false});
+      context.paint?.();
+    };
+    find.onkeydown = e => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      find.value = '';
+      find.oninput();
+    };
+    picker.append(bars);
+    host.replaceChildren(picker, info, box);
+    meta.textContent = 'Loading…';
     info.setAttribute('role', 'status');
     const context = {live, scan, choose(value) {
+      if (h4) {
+        fourLook = value;
+        return context.paint?.();
+      }
       ui.look = value;
       try { sessionStorage.setItem('moves-lookback', String(value)); } catch { /* private browsing */ }
-      context.paint();
+      context.paint?.();
     }};
     // Never hold up the table. A late settlement can change the edition without changing its date.
     let request = 0, lastScan;
@@ -415,6 +585,14 @@
       scan.replaceChildren();
     }
     function stamp(d) {
+      if (h4) {
+        const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(d.built_at)) / 60000));
+        const age = minutes < 60 ? minutes + ' min' : Math.floor(minutes / 60) + ' h';
+        const end = singapore(d.bar_end).slice(0, 16).replace('T', ' ');
+        meta.textContent = (ui.date ? 'Selected ' + ui.date + ' · ' : '') + 'Latest bar ' + end + ' SGT · built ' + age + ' ago';
+        meta.className = minutes > 340 ? 'small warn' : 'small muted';
+        return;
+      }
       const due = expected(Date.now()), late = d.asof < due;
       const title = ui.date === null ? 'Closes to ' + day(d.asof) :
         ui.date ? 'Selected ' + day(ui.date) + ' ' + ui.date.slice(0, 4) : 'Selected date';
@@ -440,8 +618,29 @@
     // Only an explicit date request needs the index. A new edition, another pick or
     // switching to latest invalidates every pending response, even on the same day.
     let dates, revision = 0, failed = false;
+    const reader = window.MacroDeskChartData;
+    let closeRequest = 0;
+    const unwatch = reader?.watchMoves?.(() => {
+      closeRequest++;
+      context.closes = null;
+      if (live()) context.paint?.();
+    });
+    async function privateColumn(data) {
+      const request = ++closeRequest;
+      try {
+        const result = await reader?.movesCloses?.(h4 ? 'h4' : 'daily', data.built_at, data.date || 'latest');
+        if (live() && request === closeRequest && result && !reader.shared() &&
+            data.rows.some(row => fin(result[row.id]?.[0]))) {
+          context.closes = result;
+          context.paint?.();
+        }
+      } catch { /* The public table works independently. */ }
+    }
     function show(value) {
+      closeRequest++;
+      context.closes = null;
       revision++;
+      context.paint = null;
       const selected = value !== null;
       ui.date = value;
       failed = false;
@@ -454,7 +653,8 @@
       stamp(shown);
       if (!selected) {
         draw(box, shown, context);
-        if (shown.asof >= expected(Date.now())) refreshScan(shown);
+        privateColumn(shown);
+        if (!h4 && shown.asof >= expected(Date.now())) refreshScan(shown);
         return;
       }
       clearScan();
@@ -466,26 +666,34 @@
       const current = () => token === revision && live();
       try {
         if (!dates) {
-          const index = await get('moves_dates.json');
-          if (!current()) return;
-          dates = dateIndex(index, shown);
-          select.replaceChildren(...dates.map(({date, count}) =>
-            new Option(`${day(date)}, ${count} market${count === 1 ? '' : 's'}`, date)));
+          if (h4) {
+            dates = shown.dates.filter(iso).map(date => ({date}));
+            select.replaceChildren(...dates.map(({date}) => new Option(day(date), date)));
+          } else {
+            const index = await get('moves_dates.json');
+            if (!current()) return;
+            dates = dateIndex(index, shown);
+            select.replaceChildren(...dates.map(({date, count}) =>
+              new Option(`${day(date)}, ${count} market${count === 1 ? '' : 's'}`, date)));
+          }
           select.hidden = false;
         }
         // Open on the newest full day: a holiday with a handful of closes stays in the list only.
-        const full = Math.max(...dates.map(d => d.count)) / 2;
-        const entry = dates.find(d => d.date === value) || dates.find(d => d.count >= full);
+        const full = h4 ? 0 : Math.max(...dates.map(d => d.count)) / 2;
+        const entry = dates.find(d => d.date === value) || dates.find(d => h4 || d.count >= full);
         ui.date = select.value = entry.date;
         stamp(shown);
-        const file = await get('moves_dates/' + entry.date + '.json');
+        const file = await get((h4 ? 'moves_h4_dates/' : 'moves_dates/') + entry.date + '.json');
         if (!current()) return;
-        const data = snapshot(file, shown, entry);
-        info.replaceChildren(coverage(data), node('div', 'small muted', 'Includes later corrections to past closes.'));
+        const data = h4 ? fourHour(file, shown, entry.date) : await snapshot(file, shown, entry);
+        if (!current()) return;
+        if (h4) info.replaceChildren(node('p', 'small muted', 'Last completed bar for each market on this Singapore date.'));
+        else info.replaceChildren(coverage(data), node('div', 'small muted', 'Includes later corrections to past closes.'));
         if (value && value !== entry.date) {
           info.prepend(node('p', 'small warn', `${day(value)} is no longer available. Showing ${day(entry.date)}.`));
         }
         draw(box, data, context);
+        privateColumn(data);
       } catch {
         if (!current()) return;
         failed = true;
@@ -498,29 +706,35 @@
     }
     // While the view stays open: a new edition replaces the table, and an old one starts calling itself stale.
     async function refresh() {
-      if (!live()) return stop();
-      if (shown && shown.asof < expected(Date.now())) stamp(shown);
+      if (!live()) return;
+      if (shown && (h4 || shown.asof < expected(Date.now()))) stamp(shown);
       if (busy || document.hidden) return;
       busy = true;
       try {
-        context.reading = loadRanks();
-        const d = await load();
+        if (!h4) context.reading = loadRanks();
+        const d = h4 ? fourHour(await get('moves_h4.json')) : await load();
         if (!live()) return;
         if (d.built_at !== shown?.built_at || d.asof !== shown?.asof || failed) {
           clearScan();
           if (shown) sheet?.superseded();
-          else host.replaceChildren(picker, info, box);
+          else picker.append(mode, select, find);
           dates = null;
+          context.rows = context.averages = null;
           shown = d;
           show(ui.date);
-        } else if (ui.date === null && d.asof >= expected(Date.now())) refreshScan(d);
-        context.rows = await context.reading;
-        if (live() && ui.date === null) context.paint();
+        } else if (!h4 && ui.date === null && d.asof >= expected(Date.now())) refreshScan(d);
+        if (h4) return;
+        const [rows, averages] = await Promise.all([context.reading, loadAverages(d)]);
+        if (!live()) return;
+        if (context.rows === rows && context.averages === averages) return;
+        context.rows = rows;
+        context.averages = averages;
+        if (ui.date === null) context.paint?.();
       } catch {
         clearScan();
         if (live() && !shown) {
           box.replaceChildren();
-          meta.textContent = 'Movers unavailable right now. Select the tab again to retry.';
+          meta.textContent = (h4 ? '4-hour ' : '') + 'Movers unavailable right now. Select the tab again to retry.';
         }
       } finally { busy = false; }
       if (live() && shown) stamp(shown);
@@ -528,6 +742,9 @@
     const timer = setInterval(refresh, 5 * 60e3);
     document.addEventListener('visibilitychange', refresh);
     stop = () => {
+      stopped = true;
+      unwatch?.();
+      context.closes = null;
       revision++;
       clearScan();
       clearInterval(timer);

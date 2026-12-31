@@ -74,7 +74,8 @@ class Tape:
     unit: str
 
 
-def measurements(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), raw_only=False, sessions=None):
+def measurements(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), raw_only=False, sessions=None,
+                 horizons=moves.HORIZONS):
     """Vector equivalent of moves.measure on every prefix, plus exact forward sessions.
 
     The winning row sets the move unit. One nonpositive old oil close must not turn
@@ -96,7 +97,7 @@ def measurements(series: core.Series, calendar="", loose=False, *, unit=None, ro
             v[flat] = 0
         return np.where(ok & np.isfinite(v), v, np.nan)
 
-    result, trade_clock = moves.rolling(clock, loose, change, ~good, switches, raw_only=raw_only)
+    result, trade_clock = moves.rolling(clock, loose, change, ~good, switches, raw_only=raw_only, horizons=horizons)
     if raw_only:
         return d, result
     forward, targets = {}, {}
@@ -107,8 +108,8 @@ def measurements(series: core.Series, calendar="", loose=False, *, unit=None, ro
     return Tape(d, result, forward, targets, trade_clock, unit)
 
 
-def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), targets=None):
-    tape = measurements(series, calendar, loose, unit=unit, rolls=rolls, excluded=excluded)
+def measure_all(series: core.Series, calendar="", loose=False, *, unit=None, rolls=(), excluded=(), targets=None, horizons=moves.DAILY):
+    tape = measurements(series, calendar, loose, unit=unit, rolls=rolls, excluded=excluded, horizons=horizons)
     if targets is not None:
         targets.update(tape.targets)
     return tape.days, tape.windows, tape.forward
@@ -283,11 +284,13 @@ def _today(row, captured, excluded, *, starts=None):
     if row["last"] != str(s.d[-1]) or row["unit"] != s.label:
         raise ValueError("Row and captured closes disagree")
     out = {}
-    for k, h in enumerate(moves.HORIZONS):
+    values = row["move"] + row.get("m34", [])
+    sigmas = row["sigma"] + row.get("s34", [])
+    for k, h in enumerate(moves.DAILY[:len(values)]):
         pair = raw[h]
         if pair and not excluded.intersection((str(s.d[starts[h]]), row["last"])):
             move, sigma = pair
-            if _number(move) == row["move"][k] and _number(sigma, 2) == row["sigma"][k]:
+            if _number(move) == values[k] and _number(sigma, 2) == sigmas[k]:
                 out[h] = move, sigma, bases[h]
     return out
 
@@ -298,7 +301,7 @@ RECENT = 90  # 60 selected dates, their 20-session starts and room for gaps.
 def _privacy_blocks(windows, forward, targets, tails, days, own, line, starts, late):
     """A persistent trend can put *every* day in a tail, disclosing a daily path.
 
-    Count all endpoints across all five horizons, including next moves and today's
+    Count all endpoints across all published horizons, including next moves and today's
     already public windows. Split dense runs long enough to rank (half a short
     series, minimum a month). Do not publish a move that bridges the split, even
     via a longer horizon. Dates and aggregate statistics still cover every event.
@@ -367,7 +370,15 @@ def _privacy_blocks(windows, forward, targets, tails, days, own, line, starts, l
     return np.cumsum(split)[positions]
 
 
-def detail(row, line, captured, *, fixed=()):
+def comparison(values, current):
+    """Use precisely the same earlier finite ends for the average and percentile."""
+    sample = np.abs(values[np.isfinite(values)])
+    p = percentile(sample, current)
+    return (math.floor(p) if p is not None else None,
+            _number(sample.mean(), 6) if len(sample) else None)
+
+
+def detail(row, line, captured, *, fixed=(), averages=None):
     """Build one public sheet and its small table entry, using eligible past ends only."""
     s = line.series
     if str(s.d[-1]) != row["last"]:
@@ -376,8 +387,9 @@ def detail(row, line, captured, *, fixed=()):
     raw_starts = {}
     today = _today(row, captured, excluded, starts=raw_starts)
     targets = {}
+    horizons = moves.DAILY if averages is not None else moves.HORIZONS
     d, windows, forward = measure_all(s, line.calendar, line.loose, unit=row["unit"], rolls=line.rolls,
-                                      excluded=excluded, targets=targets)
+                                      excluded=excluded, targets=targets, horizons=horizons)
     last = s.d[-1].astype(object)
     starts = [int(d.searchsorted(np.datetime64(core.shift_year(last, years)))) if years else 0 for years in LOOKBACKS]
     # Even if a bad endpoint was removed, the cutoff remains the actual row date.
@@ -389,6 +401,9 @@ def detail(row, line, captured, *, fixed=()):
     doc = dict(version=VERSION, id=row["id"], name=row["name"], group=row["group"], unit=row["unit"], asof=row["last"],
                first=str(days[0]), source=list(line.source), left=left, chart=line.chart,
                move=row["move"], sigma=row["sigma"], band=[], h=[])
+    if averages is not None:
+        doc.update(move=row["move"] + row["m34"], sigma=row["sigma"] + row["s34"])
+        averages.update(first=doc["first"], last=row["last"], m34=row["m34"], p34=[], long=[])
     if line.chart and line.chart_first and line.chart_first > doc["first"]:
         doc["chartFirst"] = line.chart_first
     if line.chart and line.chart_last and line.chart_last < doc["asof"]:
@@ -416,10 +431,10 @@ def detail(row, line, captured, *, fixed=()):
     giveback = -np.sign(one.move) * retrace
     # Exactly 80% must stay unflagged, even after converting two percentage changes.
     check = (np.abs(one.sigma) >= 5) & (giveback - .8 * np.abs(one.move) > 1e-12)
-    for h in moves.HORIZONS:
+    for h in horizons:
         current, z, usual = today.get(h, (None, None, None))
         doc["band"].append(int(bands(z)) if z is not None else None)
-        w, tables, ranks, events = windows[h], [], [], []
+        w, tables, ranks, events, means = windows[h], [], [], [], []
         band, size = groups[h]
         current_size = int(size_bands(current, steps[h])) if current is not None else None
         eligible = np.flatnonzero(np.isfinite(w.move[:stop]))
@@ -428,10 +443,11 @@ def detail(row, line, captured, *, fixed=()):
             # Reuse identical tables on young contracts. Max still means all dates held.
             if not tables or tables[-1]["a"][0] != len(ends):
                 table = _table(w, band, size, ends, forward, normalized, days)
-                p = percentile(w.move[ends], current)
+                p, mean = comparison(w.move[ends], current)
             tables.append(table)
             # A displayed 90th or 99th must actually have reached that threshold.
-            ranks.append(None if p is None else math.floor(p))
+            ranks.append(p)
+            means.append(mean)
         for j in tails[h]:
             mask = block[j] != block[w.start[j]]
             after = [None if block[j] != block[targets[n][j]] else _number(forward[n][j]) for n in NEXT]
@@ -439,7 +455,12 @@ def detail(row, line, captured, *, fixed=()):
                            None if mask else _number(w.sigma[j], 2), *after, int(check[j]), int(size[j])])
         doc["h"].append(dict(step=steps[h], sizeBand=current_size, usual=_number(usual, 6),
                              tables=tables, events=events))
-        rank["p"].append(ranks)
+        if averages is not None:
+            averages["long"].append(means)
+        if h in moves.HORIZONS:
+            rank["p"].append(ranks)
+        else:
+            averages["p34"].append(ranks)
     return doc, rank
 
 
@@ -465,7 +486,7 @@ def _columns(doc):
     for i, horizon in enumerate(doc["h"]):
         for end, start, band, move, z, a, b, c, check, size in horizon["events"]:
             day = date.fromisoformat(end)
-            row = by_day.setdefault(day, [check << 5, a, b, c, []])
+            row = by_day.setdefault(day, [check << len(doc["h"]), a, b, c, []])
             row[0] |= 1 << i
             row[4].append(((band + 1) * 12 + size, (day - date.fromisoformat(start)).days, move, z))
     prior = date.fromisoformat(doc["first"])
@@ -566,7 +587,18 @@ def _previous_steps(out, read):
     return {}
 
 
-def publish(out: Path, rows, captured, history, older, *, read=None):
+def save_averages(out, edition, rows):
+    doc = dict(version=1, asof=edition["asof"], built_at=edition["built_at"],
+               horizons=moves.DAILY, lookbacks=LOOKBACKS, rows=rows)
+    moves.check_price_free(doc)
+    (out / "moves_avg.json").write_bytes(_json(doc))
+
+
+def _five(doc):
+    return dict(doc, **{k: doc[k][:len(moves.HORIZONS)] for k in ("move", "sigma", "band", "h")})
+
+
+def publish(out: Path, rows, captured, history, older, *, read=None, stamp=None):
     """Build and size-check the entire supplement in memory. Publish the index last."""
     from . import moves_sources
     from .build import slug
@@ -574,7 +606,7 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
     start = time.monotonic()
     lines = moves_sources.prepare(rows, captured, history, older)
     prior = _previous_steps(out, read)
-    files, ranks, steps = {}, {}, {}
+    files, ranks, steps, averages, fallback = {}, {}, {}, {}, {}
     failed = 0
     for row in rows:
         sid = row["id"]
@@ -590,8 +622,19 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
             fixed = [x if _valid_step(x) else None for x in previous[2:]]
             steps[sid] = [*anchor, *fixed]
         try:
-            doc, rank = detail(row, lines[sid], captured[id(row)], fixed=fixed)
-            body = encode(doc)
+            extra = {} if stamp and "m34" in row else None
+            doc, rank = detail(row, lines[sid], captured[id(row)], fixed=fixed, averages=extra)
+            try:
+                body = encode(doc)
+            except ValueError:
+                if extra is None:
+                    raise
+                doc = _five(doc)
+                body = encode(doc)
+            if extra is not None:
+                if len(doc["h"]) == len(moves.DAILY):
+                    fallback[key] = encode(_five(doc))
+                averages[sid] = dict(extra, sheet34=len(doc["h"]) == len(moves.DAILY))
             steps[sid] = [*anchor, *(h["step"] if h["tables"][-1]["a"][0] else old
                                      for h, old in zip(doc["h"], fixed or [None] * len(moves.HORIZONS)))]
         except Exception as exc:  # noqa: BLE001 - safely isolate a missing or malformed market
@@ -604,6 +647,20 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
         ranks[sid] = dict(rank, slug=key)
     index = _json(dict(version=1, rows=ranks, steps=steps))
     total = len(index) + sum(map(len, files.values()))
+    # Only retry the largest sheets if the combined budget is exceeded.
+    # The first five columns keep the same privacy cuts as the longer format.
+    if total > MAX_TOTAL and averages:
+        for sid in sorted(averages, key=lambda k: -len(files[ranks[k]["slug"]])):
+            if total <= MAX_TOTAL or time.monotonic() - start >= MAX_SECONDS - 5:
+                break
+            if not averages[sid]["sheet34"]:
+                continue
+            key = ranks[sid]["slug"]
+            short = fallback[key]
+            if len(short) < len(files[key]):
+                total -= len(files[key]) - len(short)
+                files[key] = short
+                averages[sid]["sheet34"] = False
     if len(index) >= MAX_INDEX or total > MAX_TOTAL or any(len(b) > MAX_DETAIL for b in files.values()):
         raise ValueError("Movers publication exceeds budget")
     directory = out / "moves_history"
@@ -611,6 +668,8 @@ def publish(out: Path, rows, captured, history, older, *, read=None):
     for key, data in files.items():
         (directory / f"{key}.json").write_bytes(data)
     (out / "moves_rank.json").write_bytes(index)
+    if stamp:
+        save_averages(out, stamp, averages)
     print(f"Movers history: {len(files)} files, {failed} unavailable, {total} bytes, "
           f"largest {max(map(len, files.values()), default=0)}, ranks {len(index)} in {time.monotonic() - start:.1f}s")
     return lines
