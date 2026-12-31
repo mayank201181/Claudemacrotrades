@@ -96,7 +96,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [119](docs/status/119.md) · 19 Dec 23:43 · Verify watchdog final line and no repeat chain — no result recorded.
 - [23](docs/status/23.md), [62](docs/status/62.md), [133](docs/status/133.md) · 20–23 Dec · Check History FRED rows, pack credit and funding, and section B after throttling — no result recorded.
 - [120](docs/status/120.md) · 20 Dec · Correct RATE_MATH in the private checker. Keep its flags excluded.
-- [103](docs/status/103.md) · 21 Dec · Verify highlight layout and call log in the deep dive email — no result recorded.
+- [103](docs/status/103.md) · Mon 4 Jan · Look at the first deep dive written with an IN SHORT section, on the Deep dives tab.
 - [132](docs/status/132.md), [133](docs/status/133.md) · 22 Dec · Rebuild FX volatility history on forwards before relying on percentiles or Hybrid gaps.
 - [85](docs/status/85.md) · 22 Dec · Need post-Feb 2020 NYSE breadth history for the 80-80 setup. Check gilt coverage on 4 Jan.
 - [137](docs/status/137.md) · 23 Dec · On the next edit use the fresher AAA 10Y close in Attention.
@@ -148,7 +148,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - 23 Dec · Use settlements for Movers futures or label the substitute. Date delayed prints. Use the agreed late swap close in History and Technicals.
 - 27 Dec · Movers σ = move divided by (1.2533 × prior mean absolute move of the same length). Look back 1 month for 1–2 sessions, 3 for 5 or 10, 6 for 20.
 - 13 Dec · Repair silently, flag lag on the tab and spare the owner checks. Tabs other than the morning page may be up to 12 h late. No repair count cap (24 Dec).
-- 31 Dec · Top row: News, Grok, Themes, Trades, YouTube, Podcast, Movers, Watch, Asia flows, Search, Sources (Analytics and Research inside it), Health ([161](docs/status/161.md)). Watch opens on Upcoming (2 or 5 business days), then Attention and Money due. No Potential trades view.
+- 31 Dec · Top row: News, Grok, Themes, Trades, YouTube, Podcast, Deep dives, Studies, Movers, Watch, Asia flows, Search, Sources (Analytics and Alt data inside it), Health ([161](docs/status/161.md)). Watch opens on Upcoming (2 or 5 business days), then Attention and Money due. No Potential trades view.
 - 26 Dec · For rare stays, three consecutive closes over half an average range outside the extreme end the case. One stay counts once. Owner judges regime and season.
 - 12 Oct · Pre-register research, never peek, log deviations and keep outcome values out of chat and the repository.
 - 17–26 Dec · Condition releases on prior moves, judge surprises against consensus and measure reactions through day two at most. Flag actionable findings until acknowledged.

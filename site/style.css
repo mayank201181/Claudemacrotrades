@@ -1260,7 +1260,7 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 .ti .ti-side-neutral, .ti .ti-side-mixed { color:var(--muted); }
 .ti .ti-compare + .ti-more, .ti [data-block="sorted"] > .ti-note { font-size:.82rem; color:var(--muted); }
 
-/* Sources sub-tab row (19 Dec 2026). Since 30 Dec 2026 Analytics and Research stand in it, each with a row of its own. */
+/* Sources sub-tab row (19 Dec 2026). Since 30 Dec 2026 Analytics stands in it with a row of its own. */
 .subtabs { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; border-top: 1px solid var(--line); }
 .subtabs[hidden] { display: none; }
 :is(#mainTabs, .subtabs) button[data-group]::after { content: ' ▾'; font-size: 10px; }

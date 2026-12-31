@@ -99,13 +99,13 @@
   // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
-  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and Analytics and Research stand
-  // inside Sources (`in`): their buttons are in its row, and Sources reopens the tab used last in any of the three. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
+  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and Analytics stands
+  // inside Sources (`in`): its button is in that row, and Sources reopens the tab used last in either. Deep dives and Studies are main tabs
+  // since 31 Dec 2026 (his ask), so the Research group ended and Alt data stands in Sources. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'maps', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
-    research: { in: 'sources', row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
   // The groups open for a tab: its own and the one that one stands in.
@@ -768,7 +768,7 @@
     }
   }
   // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves). Sources speaks for the
-  // rows inside it too. Written only when it changes: the buttons of Analytics and Research stand in a row that is watched.
+  // rows inside it too. Written only when it changes: the Analytics button stands in a row that is watched.
   function groupWarnings() {
     for (const g of Object.keys(GROUPS)) {
       const gb = document.querySelector(`#mainTabs [data-group="${g}"], .subtabs [data-group="${g}"]`);
@@ -913,7 +913,7 @@
     substack: { name: 'Newsletters (from the Email Digest)', open: /market/i },
     // Not a tab: the Gemini Takeaways editions, shown on Themes and Questions when the Gemini button is on.
     takeaways: { name: 'Gemini Macro Takeaways', open: /top line|trade book|positions/i },
-    // The Mon/Thu deep dives (17 Dec 2026, his ask): every one on one page, newest first, call log on top.
+    // The Mon/Thu deep dives (17 Dec 2026, his ask): every one on one page, newest first.
     deepdive: { name: 'Deep dive', open: /answer|call log/i },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
@@ -1269,13 +1269,15 @@
     if (family === 'grok') window.MacroDeskPosts?.wire($('#feedBody'));
   }
 
-  // Deep dives tab (17 Dec 2026, his ask): no date picker; every edition newest first, the newest open. On top, the
-  // call log: the newest edition's CALL LOG section (every call so far with its score; prompt step 6 from 21 Dec),
+  // Deep dives tab (17 Dec 2026, his ask): no date picker; every edition newest first, the newest open. Since 31 Dec 2026
+  // (his ask) each opens with its IN SHORT section (prompt step 6a): the headline names it in the list, its bullets stand in
+  // plain sight, and the sections of the note follow closed. The call log waits closed in one line on top:
+  // the newest edition's CALL LOG section (every call so far with its score; prompt step 6 from 21 Dec),
   // or, for editions before it, each edition's own scored-past-calls section.
   async function renderDeepDives(ds, fs, active) {
     $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; $('#sourceSeg').hidden = true;
     $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = true;
-    $('#feedMeta').textContent = `${ds.length} deep dive${ds.length > 1 ? 's' : ''} · Mon and Thu 16:37 SGT · newest first`;
+    $('#feedMeta').textContent = `${ds.length} deep dive${ds.length > 1 ? 's' : ''} · Mon and Thu 16:37 SGT · newest first · tap a day to open it`;
     const need = ds.slice(0, 60).filter((d) => !fs.rows[d]);
     if (need.length) $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
     try {
@@ -1291,23 +1293,35 @@
     const isScored = (t) => /scor|past calls/i.test(t || '');
     const day = (r) => new Date(`${r.d}T00:00:00Z`).toUTCString().slice(0, 11);
     const title = (r) => esc(String(r.subject || '').replace(/^DEEP DIVE\s*[—–-]\s*/i, '').replace(/\s*\[[^\]]*\]\s*$/, ''));
+    const isShort = (t) => /^\s*in short\b/i.test(t || '');
     const logEd = eds.find((r) => (r.sections || []).some((s) => isLog(s.title)));
+    // The line says what the log is and how the calls stand, so it need not be opened to know.
+    const logCard = (about, html) => `<div class="card" style="margin-bottom:12px"><details><summary><b>Call log</b> <span class="muted small">${esc(about)}</span></summary><div class="rich">${html}</div></details></div>`;
     let top;
     if (logEd) {
-      const s = logEd.sections.find((x) => isLog(x.title));
-      top = `<div class="card" style="margin-bottom:12px"><details open><summary><b>Call log</b> <span class="muted small">as of ${esc(day(logEd))}</span></summary><div class="rich">${s.html}</div></details></div>`;
+      const s = logEd.sections.find((x) => isLog(x.title)), box = document.createElement('template');
+      box.innerHTML = s.html;
+      const record = [...box.content.querySelectorAll('td, p, li')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).find((x) => /^Record:/i.test(x) && x.length < 120);
+      top = logCard(`every call made in these notes and how it turned out${record ? ` · ${record.replace(/^Record:\s*/i, '')}` : ''} · as of ${day(logEd)}`, s.html);
     } else {
       const scored = eds.map((r) => ({ r, s: (r.sections || []).find((x) => isScored(x.title)) })).filter((x) => x.s);
-      top = `<div class="card" style="margin-bottom:12px"><details open><summary><b>Call log</b></summary><div class="rich">${
-        scored.length ? scored.map(({ r, s }) => `<p class="muted small">Scored in the ${esc(day(r))} deep dive</p>${s.html}`).join('')
-          : '<p class="muted">The full call log (every call with its score) starts with the next deep dive; until then each deep dive scores the earlier calls inside its own note below.</p>'}</div></details></div>`;
+      top = logCard('every call made in these notes and how it turned out', scored.length ? scored.map(({ r, s }) => `<p class="muted small">Scored in the ${esc(day(r))} deep dive</p>${s.html}`).join('')
+        : '<p class="muted">No call log yet; each deep dive scores the earlier calls inside its own note below.</p>');
     }
+    // The first line of IN SHORT is the headline; the rest is the summary.
+    const short = (r) => {
+      const s = (r.sections || []).find((x) => isShort(x.title)); if (!s) return null;
+      const box = document.createElement('template'); box.innerHTML = s.html;
+      const head = box.content.querySelector('p'), name = head?.textContent.replace(/\s+/g, ' ').trim();
+      if (!name) return { name: '', html: s.html };
+      head.remove(); return { name, html: box.innerHTML };
+    };
     $('#feedBody').innerHTML = top + eds.map((r, i) => {
-      const secs = (r.sections || []).filter((s) => !isLog(s.title));
-      const inner = `${r.intro ? `<div class="rich small" style="margin-bottom:8px">${r.intro}</div>` : ''}${secs.map((s) => s.title
-        ? `<details ${FEEDS.deepdive.open.test(s.title) ? 'open' : ''} style="margin:6px 0"><summary><b>${esc(s.title)}</b></summary><div class="rich">${s.html}</div></details>`
+      const secs = (r.sections || []).filter((s) => !isLog(s.title) && !isShort(s.title)), brief = short(r);
+      const inner = `${brief ? `<div class="rich" style="margin:8px 0 12px">${r.d < sgtToday() ? '<p class="muted small">As written that day. The call log says how it turned out.</p>' : ''}${brief.html}</div>` : ''}${r.intro ? `<div class="rich small" style="margin-bottom:8px">${r.intro}</div>` : ''}${secs.map((s) => s.title || brief
+        ? `<details ${!brief && FEEDS.deepdive.open.test(s.title) ? 'open' : ''} style="margin:6px 0"><summary><b>${esc(s.title || 'The full note')}</b></summary><div class="rich">${s.html}</div></details>`
         : `<div class="rich">${s.html}</div>`).join('')}`;
-      return `<div class="card" style="margin-bottom:10px"><details ${i === 0 ? 'open' : ''}><summary><b>${esc(day(r))}</b> · ${title(r)}</summary>${inner}</details></div>`;
+      return `<div class="card" style="margin-bottom:10px"><details ${i === 0 ? 'open' : ''}><summary><b>${esc(day(r))}</b> · ${brief?.name ? esc(brief.name) : title(r)}</summary>${inner}</details></div>`;
     }).join('') || '<div class="card empty">No deep dives ingested yet.</div>';
   }
 
