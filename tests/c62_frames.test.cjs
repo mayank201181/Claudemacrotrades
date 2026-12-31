@@ -53,7 +53,7 @@ test('Technicals: reads, running week and a snapshot without the fields', async 
   const side = Math.sign, item = extra => ({net:1, prior_date:null, change_1:0, change_5:0, new:[], ranks:{}, extension20:[null, 0], ...extra});
   const index = {schema:1, build_id:'b'.repeat(20), as_of:day, snapshot_utc:asOf, studies:[], assets,
     confluence:{D:Object.fromEntries(Object.entries(spec).map(([k, v]) => [k, vote(v[0])])), W:Object.fromEntries(Object.entries(spec).map(([k, v]) => [k, vote(v[3])]))}, leaders:{}};
-  const rows = Object.fromEntries(Object.entries(spec).map(([k, [d, n, now, done]]) => [k, {D:item({side:side(d), side_age:n}),
+  const rows = Object.fromEntries(Object.entries(spec).map(([k, [d, n, now, done]]) => [k, {as_of:asOf, last_bar_date:day, sessions_behind:0, status:'fresh', D:item({side:side(d), side_age:n}),
     W:item({side:side(done), side_age:5, now:{side:side(now), side_age:now === done ? 6 : 1, strength:now, through:day, complete:false}})}]));
   const extra = {schema:1, build_id:index.build_id, as_of:asOf, rows};
   const {w, el} = dom(t, {'indicators.json':index, 'ta_comparisons.json':extra});
