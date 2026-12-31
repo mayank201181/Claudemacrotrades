@@ -76,10 +76,10 @@ test('nearby uses the grid even when holds are filtered, without wrapping edges'
   s.moves[9][7]=full(30,5);
   const rows=signalRows(grid(s), {...f,agree:2,best:false,holds:[3,5,10]}).rows;
   const nearby=(k,h)=>signalNearby(rows.find(r=>r.k===k && r.h===h));
-  assert.equal(nearby(0,3),'1 of 3');
-  assert.equal(nearby(9,3),'3 of 3');
-  assert.equal(nearby(9,5),'5 of 5');
-  assert.equal(nearby(5,5),'8 of 8');
+  assert.equal(nearby(0,3),'1/3');
+  assert.equal(nearby(9,3),'3/3');
+  assert.equal(nearby(9,5),'5/5');
+  assert.equal(nearby(5,5),'8/8');
   assert.equal(nearby(9,10),'—');
 });
 
@@ -108,15 +108,16 @@ test('loads on demand, isolates controls, escapes research and limits odds to de
   const tick=()=>new Promise(r=>setImmediate(r));
   const click=async sel=>{el.querySelector(sel).click();await tick();};
   await tick();
-  assert.equal(el.querySelector('.ss-views .active').textContent,'Attention');
-  assert.ok(!seen.includes('signals_1.json'));
-  await click('[data-view=signals]');
-  assert.equal(el.querySelector('.ss-views button:nth-child(2)').dataset.view,'signals');
+  assert.equal(el.querySelector('.ss-views .active').textContent,'Attention signals');
+  assert.equal(el.querySelector('.ss-views button').dataset.view,'signals');
+  assert.equal(el.querySelector('.ss-views button:nth-child(2)').dataset.view,'attention');
+  assert.deepEqual([...el.querySelectorAll('thead th')].map(x=>x.textContent).slice(0,4),['Instrument','Entry','Exit','Hold']);
+  assert.match(el.querySelector('[data-signal] td:nth-child(2)').textContent,/^(≈ )?\d+ Jan$/);
   assert.ok(!seen.includes('signals_2.json'));
   assert.equal(el.querySelectorAll('[data-signal]').length,doc.placebo.real);
   assert.match(el.textContent,/On random dates.*1\.25 markets \(0 to 2\).*real dates it finds 2/);
   assert.match(el.textContent,/2d behind/);
-  assert.match(el.textContent,/approximate/);
+  assert.match(el.innerHTML,/Approximate dates/);
   assert.match(el.textContent,/<img> · <svg>/);
   assert.doesNotMatch(el.textContent,/next time/);
   await click('[data-signal="1"] button');

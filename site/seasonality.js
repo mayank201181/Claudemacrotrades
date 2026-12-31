@@ -2,7 +2,7 @@
    Data: seasonality/build.py runs inside the History job over every History series and the Seasonality workflow
    publishes derived statistics (per-year window moves, month and ISO-week moves, analog dates, a 1-year
    walk-forward check) to the public seasonality-data branch. No price levels. This file only reads and draws.
-   Views: Attention (seasonal windows open now or opening soon, from the whole-year screen), Attention signals (local entries, agreement across lookbacks), Commentary (the seasonal lines each day's Takeaways edition printed, any past day), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
+   Views: Attention signals (opens first; local entries, agreement across lookbacks), Attention (seasonal windows open now or opening soon, from the whole-year screen), Commentary (the seasonal lines each day's Takeaways edition printed, any past day), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
    week heatmaps), Alignment (month + week agree), Analogs (path shape matches), Stories (whole-year screen + researched reasons), Deep dive (one instrument).
    Honesty columns the screenshots do not have: "Luck" = chance a coin flip gives at least this hit rate in either
    direction, and the expected count of signals by luck alone at the chosen filter. app.js calls
@@ -10,9 +10,9 @@
 (() => {
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
   let gen = 0, stop = () => {}, wanted = null;
-  const st = { view: 'attention', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
+  const st = { view: 'signals', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
     period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null, fs: 0.5, sv: 'all', soon: 0, ahead: 14 };
-  const VIEWS = [['attention', 'Attention'], ['signals', 'Attention signals'], ['commentary', 'Commentary'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
+  const VIEWS = [['signals', 'Attention signals'], ['attention', 'Attention'], ['commentary', 'Commentary'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
     ['analogs', 'Analogs'], ['stories', 'Stories'], ['deep', 'Deep dive']];
   // Reasons behind strong seasonals: Gemini web research, verified by Claude before it lands on this branch.
   const STORIES = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-stories/stories.json';
@@ -125,7 +125,9 @@
     .ss .ss-holds input{margin:0;accent-color:var(--accent)}
     .ss .ss-signals button.ss-id{background:none;border:none;font-size:13px;padding:0}
     .ss .ss-signals tr.click td{white-space:nowrap}
-    .ss .ss-signals tr.click td.ss-why,.ss .ss-signals tr.click td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:130px;max-width:300px}
+    .ss .ss-signals tr.click td.ss-why{white-space:normal;overflow-wrap:anywhere;min-width:130px;max-width:460px}
+    .ss .ss-signals tr[data-signal] td,.ss .ss-signals thead th{padding:4px 8px}
+    .ss .ss-name{display:block;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .ss .ss-qualified{background:var(--accent-soft)}
     .ss .ss-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:4px;margin:8px 0;font-variant-numeric:tabular-nums}
   </style>`;
@@ -628,6 +630,17 @@
     return { rows, total, covered, markets };
   }
 
+  // "5 Jan": the year is in the row's detail.
+  const signalDay = iso => Number(iso.slice(8)) + ' ' + MON[iso.slice(5,7) - 1];
+
+  // Only what is wrong with the data; the ordinary last close is in the page header.
+  const signalNote = (s, meta, esc) => {
+    const notes = [];
+    if (s.last < meta.asof) notes.push(`<span title="Last close ${esc(s.last)}">${behindDays(s, meta)}d behind</span>`);
+    if (s.status === 'mismatch') notes.push('<span title="Our two price sources differ for this market">source mismatch</span>');
+    return notes.length ? `<small class="warn ss-name">${notes.join(' · ')}</small>` : '';
+  };
+
   function signalNearby({s, k, hi, sign, cells}) {
     if (!cells[10]) return '—';
     let same = 0, total = 0;
@@ -638,7 +651,7 @@
       const x = stats(values.slice(0, 10));
       if (x?.n === 10 && x.sign === sign && x.hit >= 8) same++;
     }
-    return same + ' of ' + total;
+    return same + '/' + total;
   }
 
   const signalStory = ({s, sign, entry}, stories) => stories?.signals?.[s.id + '|' + (sign > 0 ? 'UP' : 'DN') + '|' + entry];
@@ -658,7 +671,7 @@
       if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return '';
       return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(source.title || url)}</a>${source.date ? ' (' + esc(source.date) + ')' : ''}`;
     }).filter(Boolean);
-    return `<section class="ss-drawer"><b>${esc(s.id)} · ${esc(entry)} → ${esc(exit)} · ${h}D</b>
+    return `<section class="ss-drawer"><b>${esc(s.id)}${s.name === s.id ? '' : ' · ' + esc(s.name)}${s.derived ? ' (cross)' : ''} · ${esc(entry)} → ${esc(exit)} · ${h}D</b>
       <div>Worst ${year(x.minI)} <b>${esc(fmt(x.min, s))}</b> · Best ${year(x.maxI)} <b>${esc(fmt(x.max, s))}</b>
         · Average ${esc(fmt(x.avg, s))} over ${x.n} years</div>
       ${odds ? `<div>10Y ${hitCell(ten, true)}${odds}</div>` : ''}
@@ -709,19 +722,19 @@
         Holds ${f.holds.length === 8 ? '3–10D' : f.holds.map(h => h + 'D').join(', ') || 'none'} |
         ${covered} of ${total} windows with 10 years of history | ${markets} markets with that history</div>
       ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(p.mean)} markets (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
-      <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Market</th><th>Entry</th><th>Exit</th><th>Hold</th><th>Agree</th>
-      ${doc.lookbacks.map(n => `<th class="num">${n}Y</th>`).join('')}<th>Nearby</th><th>Why</th></tr></thead><tbody>
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry</th><th>Exit</th><th>Hold</th><th>Agree</th>
+      ${doc.lookbacks.map(n => `<th class="num">${n}Y</th>`).join('')}<th title="Neighbouring windows, a day either side in entry or hold, that also worked in at least 8 of the last 10 years">Nearby</th><th>Why</th></tr></thead><tbody>
       ${rows.map((r, index) => {
         const {s, entry, exit, h, agree, sign, cells} = r;
         return `<tr class="click" data-signal="${index}"><td><button type="button" class="ss-id" aria-expanded="false">${esc(s.id)}</button>
-          ${s.name !== s.id ? `<span class="small muted">${esc(s.name)}</span>` : ''}${s.derived ? ' <small>cross</small>' : ''}<br>${behind(s, meta, esc)}</td>
-          <td>${esc(s.group)}</td><td>${esc(entry)}${s.cal ? '' : '<br><small class="warn">approximate dates</small>'}</td><td>${esc(exit)}</td>
+          ${s.name.replace('/', '') !== s.id ? `<span class="small muted ss-name" title="${esc(s.name)}">${esc(s.name)}</span>` : ''}${signalNote(s, meta, esc)}</td>
+          <td>${s.cal ? '' : '<span class="warn" title="Approximate dates: no holiday calendar for this market">≈</span> '}${signalDay(entry)}</td><td>${signalDay(exit)}</td>
           <td>${h}D</td><td>${agree}/4 ${arrow(sign)}</td>${doc.lookbacks.map(n => cell(cells[n], s)).join('')}
           <td>${signalNearby(r)}</td><td class="small ss-why">${signalWhy(signalStory(r, stories), esc)}</td></tr>`;
-      }).join('') || '<tr><td colspan="12" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>
+      }).join('') || '<tr><td colspan="11" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>
       <p class="note">Enter at the local close. In each prior year, use the close on or before that calendar day and hold for the chosen number of sessions.
       Shaded lookbacks meet both cutoffs. They must agree on direction. All years must be present and flat moves count against the hit rate.
-      Nearby counts adjacent entry and hold combinations in this grid with at least 8 of 10 years in the signal direction.
+      Nearby takes the up to 8 neighbouring windows (enter a day earlier or later, hold a day shorter or longer) and counts those that went the same way in at least 8 of the last 10 years. Low means the signal depends on the exact day. ≈ marks approximate dates.
       Attention screens the whole year with looser thresholds and ranks by luck share. Added CNH crosses use USDCNH and a second FX leg.</p>`;
     el.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
       const k = b.parentElement.dataset.k, v = b.dataset.v;
