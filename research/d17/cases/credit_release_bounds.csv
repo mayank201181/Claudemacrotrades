@@ -1,0 +1,7 @@
+month,first_snapshot_utc,later_snapshot_utc,h6_scheduled_utc,h6_source,first_snapshot_lag_days,h6_lag_days,entry_at_close,spx_entry,ratio_dd_pct,cross10
+2026-06,2026-07-20T14:35:47+00:00,2026-07-23T06:51:12+00:00,2026-07-28T17:00:00+00:00,https://www.federalreserve.gov/newsevents/2026-july.htm,20,28,2026-07-28,7428.7798,0.0,False
+2026-07,2026-08-15T11:47:39+00:00,2026-08-21T14:29:06+00:00,2026-08-25T17:00:00+00:00,https://www.federalreserve.gov/newsevents/2026-august.htm,15,25,2026-08-25,7677.2798,6.0664139,False
+2026-08,2026-09-15T15:39:20+00:00,2026-09-21T19:00:59+00:00,2026-09-22T17:00:00+00:00,https://www.federalreserve.gov/newsevents/2026-september.htm,15,22,2026-09-22,7764.6401,4.1565269,False
+2026-09,2026-10-16T15:28:48+00:00,2026-10-21T18:20:06+00:00,2026-10-27T17:00:00+00:00,https://www.federalreserve.gov/newsevents/2026-october.htm,16,27,2026-10-27,7722.6001,2.880693,False
+2026-10,2026-11-14T17:16:05+00:00,2026-11-21T20:20:21+00:00,2026-11-24T18:00:00+00:00,https://www.federalreserve.gov/newsevents/2026-november.htm,14,24,2026-11-24,7201.0898,5.4410134,False
+2026-11,2026-12-11T04:38:15+00:00,2026-12-21T21:55:15+00:00,2026-12-22T18:00:00+00:00,https://www.federalreserve.gov/newsevents/2026-december.htm,10,22,2026-12-22,7318.0698,11.503857,True

@@ -126,6 +126,29 @@ def claim_three(s):
     gross = leg.assign(growth=1+leg.gross_pct/100).groupby(by).growth.prod()
     gross = gross.reindex(g.set_index(by).index).values
     assert np.allclose((gross-1)*100, g.gross_pct, atol=1e-5)
+    # Reweight controls from scratch after each deletion under both entry clocks.
+    for clock, file in [('archive_eom','t03_influence'),('archive_21d','t03_fast_influence')]:
+        d = panel.loc[panel.mode_id==clock,['month','price_state','ratio_10']]
+        t = g[g.mode_id==clock].merge(d.dropna(),on='month',validate='many_to_one')
+        for r in pd.read_csv(C/(file+'.csv')).itertuples():
+            pool = t[(t.horizon==r.horizon)&(t.month!=r.excluded_observation)]
+            events = pool[pool.ratio_10==True]
+            weights = events.price_state.value_counts(normalize=True)
+            controls = pool[pool.price_state.isin(weights.index)]
+            assert len(events)==r.n and len(controls)==r.matched_n and len(pool)==r.base_n
+            for col in ['long_net_pct','worst_from_entry_pct']:
+                recomputed = sum(w*controls.loc[controls.price_state==k,col].mean()
+                                 for k,w in weights.items())
+                assert np.isclose(recomputed,getattr(r,'matched_mean_'+col),atol=1e-6)
+                assert np.isclose(events[col].mean(),getattr(r,'mean_'+col),atol=1e-6)
+    bounds = pd.read_csv(C/'credit_release_bounds.csv')
+    snapshots = pd.read_csv(C/'credit_snapshots.csv')
+    merged = snapshots.merge(bounds,on='month',validate='many_to_one')
+    assert len(merged)==12 and merged.different_months.eq(0).all()
+    assert (pd.to_datetime(merged.archive_time_utc,utc=True) <
+            pd.to_datetime(merged.h6_scheduled_utc,utc=True)).all()
+    assert np.allclose(bounds.spx_entry,s.reindex(pd.to_datetime(bounds.entry_at_close)))
+    assert bounds.loc[bounds.cross10,'entry_at_close'].tolist()==['2026-12-22']
     print(f"Monthly vintages {len(a)}, repriced {len(g)}, latest release {a.h6_release.max().date()}")
 
 

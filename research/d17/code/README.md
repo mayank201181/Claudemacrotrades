@@ -43,7 +43,7 @@ for step in t02_hour t02_minute t02_earlier_hour t02_run t02_chart t02_report t0
 do
     python "code/$step.py"
 done
-for step in t03_inputs credit_overlap credit_rejection t03_study t03_chart t03_verify
+for step in t03_inputs credit_overlap credit_rejection t03_study credit_clocks t03_chart t03_verify
 do
     python "code/$step.py"
 done

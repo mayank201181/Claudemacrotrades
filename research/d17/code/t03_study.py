@@ -300,18 +300,18 @@ def independent_windows(v):
     return count
 
 
-def leave_one_out(panel, windows):
-    """Influence, not another search for stronger results."""
-    main = panel[panel.mode_id.eq('archive_eom')]
+def leave_one_out(panel, windows, clock='archive_eom'):
+    """Descriptive influence under both preregistered publication clocks."""
+    main = panel[panel.mode_id.eq(clock)]
     rows = []
     for h in HORIZONS:
-        basis = windows.query('mode_id=="archive_eom" and status=="complete" and horizon==@h')
+        basis = windows.query('mode_id==@clock and status=="complete" and horizon==@h')
         dates = main[['month','price_state','ratio_10']].merge(basis,on='month',validate='one_to_one')
         dates = dates[dates.ratio_10.notna()]
         for event in dates.loc[dates.ratio_10,'month']:
             d = dates[dates.month.ne(event)]
             v = d[d.ratio_10]
-            result = dict(rule='ratio_10',mode_id='archive_eom',horizon=h,
+            result = dict(rule='ratio_10',mode_id=clock,horizon=h,
                           excluded_observation=event,n=len(v),base_n=len(d),
                           matched_n=d.price_state.isin(v.price_state).sum())
             for field in ['long_net_pct','worst_from_entry_pct']:
@@ -366,6 +366,7 @@ def run():
     save(regress,'regressions')
     save(audit(s),'audit')
     save(leave_one_out(panel, windows),'influence')
+    save(leave_one_out(panel, windows, 'archive_21d'),'fast_influence')
     result, splits, incremental, turns = summarize(panel, windows, legs)
     save(result,'tests')
     save(splits,'splits')
