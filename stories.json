@@ -2618,6 +2618,1526 @@
     }
    ],
    "verified_at": "2026-12-31"
+  },
+  "USDMXN|DN|2027-01-29": {
+   "verdict": "PARTIAL",
+   "mechanism": "Leveraged funds rebuild peso carry when risk and dollar funding permit",
+   "story": "The Fed noon series shows nine wins, including several against a rising dollar index. Leveraged funds added net pesos in nine surrounding intervals and the larger additions coincided with stronger returns. That relationship reversed in the shorter older positioning sample. January remittance levels and Banxico dates fail the timing test. In 2027 the policy decision follows exit and local banks close on 1 February.",
+   "holds_2027": "unclear, positive carry but no fixed demand",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://sidof.segob.gob.mx/notas/docFuente/5805364",
+     "title": "DISPOSICIONES de carácter general que señalan los días del año 2027 en que las entidades financieras sujetas a la supervisión de la Comisión Nacional Bancaria y de Valores deberán cerrar sus puertas y suspender sus operaciones",
+     "date": "signed 2026-11-11"
+    },
+    {
+     "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/%7B14AC4FB4-390E-3B0C-BA3D-C035E78959FF%7D.pdf#page=1",
+     "title": "BANCO DE MÉXICO",
+     "date": "2026-12-17"
+    },
+    {
+     "url": "https://www.banxico.org.mx/publicaciones-y-prensa/remesas/%7BFF43A2D7-52B6-3024-8A37-2649704DE7C0%7D.pdf#page=1",
+     "title": "Documento",
+     "date": "2026-12-01"
+    },
+    {
+     "url": "https://andramarkets.com/research/pdf/2026-249-the-peso-without-carry.pdf#page=5",
+     "title": "The Peso Without Its Carry: Banxico’s Cuts, a Hiking Fed and USD/MXN Near 20",
+     "date": "2026-12, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.cftc.gov/sites/default/files/files/dea/cotarchives/2026/futures/financial_lf020326.htm",
+     "title": "CFTC Traders in Financial Futures, MEXICAN PESO - CHICAGO MERCANTILE EXCHANGE",
+     "date": "2026-02-03"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPZAR|DN|2027-01-29": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: sterling weakness did more work than rand buying",
+   "story": "Sterling fell against the dollar in nine windows. Dollar/rand split evenly, so a story about South African exporters misses the dominant leg. Broad equities rose eight times and could have cushioned the rand. The cross won barely more than half the time in the earlier sample. The Bank of England decision falls inside the 2027 window, with US payrolls at exit.",
+   "holds_2027": "unclear, BoE direction unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates/",
+     "title": "Monetary Policy Committee dates for 2027 and 2028 | Bank of England – the UK's central bank",
+     "date": "2027 schedule, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+     "title": "CFTC Commitments of Traders Short Report - Financial Traders in Markets (Futures Only)",
+     "date": "2026-12-28 positions"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EURAUD|DN|2027-02-03": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: euro weakness and commodity risk overlap the RBA week",
+   "story": "Euro weakness did more work than a uniform Australian bid. The euro fell against the dollar eight times and the Australian dollar rose six times. A China-linked commodity bid is plausible, but other risk currencies often gained too and no exporter schedule emerged. In 2027 the ECB decision comes first, followed by the RBA during the Chinese closure.",
+   "holds_2027": "unclear, relative policy unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html",
+     "title": "Drivers of the Australian Dollar Exchange Rate | Explainer | Education | RBA",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+     "title": "Board Meeting Schedules | RBA",
+     "date": "2027 schedule, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.frbservices.org/about/holiday-schedules/",
+     "title": "Holiday Schedules | Federal Reserve Financial Services",
+     "date": "2027 schedule, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+     "title": "CFTC Commitments of Traders Short Report - Financial Traders in Markets (Futures Only)",
+     "date": "2026-12-28 positions"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "WHEAT|UP|2027-02-03": {
+   "verdict": "PARTIAL",
+   "mechanism": "Short funds cover Chicago wheat when cold threatens the crop",
+   "story": "Kansas and Chicago rallied together, with managed shorts shrinking in eight of ten surrounding CFTC intervals. Cold and Black Sea news can force buying. The biggest initial shorts did not produce the biggest median gains, and advancing the trade two sessions leaves only two wins. The February USDA report overlapped once. In 2027 it follows exit while a large speculative short remains.",
+   "holds_2027": "unclear, shorts present but no trigger",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/3t945q76s/gx41mj212/tt44pn234/wasde-02-09-2016.pdf#page=1",
+     "title": "USDA WASDE 550",
+     "date": "2016-02-09"
+    },
+    {
+     "url": "https://ocj.com/2013/page/93/",
+     "title": "Ohio Ag Net, Global Commodity Analytics closing comments, Feb 5–6",
+     "date": "2013-02-05/06"
+    },
+    {
+     "url": "https://www.brecorder.com/latest-news/2007-02-08",
+     "title": "Business Recorder archives, CBOT wheat futures down to four-week lows",
+     "date": "2007-02-08"
+    },
+    {
+     "url": "https://mrcc.purdue.edu/climatesummaries/612",
+     "title": "MRCC - February 1-7, 2007 (February 1 - 7, 2007)",
+     "date": "2007-02-01/07"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "INRJPY|DN|2027-02-04": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: yen funding reversals dominate the rupee calendar",
+   "story": "A post-Budget rupee hedge could contribute, but yen strength is the more informative leg. Dollar/yen fell in seven windows and explained most of the variation in the cross. Dollar/rupee rose seven times. The expected Indian Budget precedes entry in 2027, while the RBI decision and US payrolls coincide on 5 February.",
+   "holds_2027": "unclear, two policy shocks",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62422",
+     "title": "Press Releases | Official Website of Reserve Bank of India",
+     "date": "2026-03-23"
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms",
+     "title": "Union Budget 2027-28 Date and Time: When will the Finance Minister present the Budget? Key details to know - The Economic Times",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://www.bis.org/publications/qr-202409/carry-off-carry-on",
+     "title": "Carry off, carry on",
+     "date": "2024, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+     "title": "CFTC Commitments of Traders Short Report - Financial Traders in Markets (Futures Only)",
+     "date": "2026-12-28 positions"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "AUDCAD|UP|2027-02-05": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: AUD rises even when crude should help Canadian exporters",
+   "story": "Australian dollar strength drove most of this cross. Canadian dollar direction split evenly even as oil rose in nine windows. Chinese restocking and Canadian retirement saving are plausible influences, but neither explains a fixed ten-session relative bid. Many older observations fail and the 2020 drawdown remains relevant. The 2027 RBA meeting and Canadian inflation release create two-way risk.",
+   "holds_2027": "unclear, relative risk crowded",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html",
+     "title": "Drivers of the Australian Dollar Exchange Rate | Explainer | Education | RBA",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+     "title": "Board Meeting Schedules | RBA",
+     "date": "2027 schedule, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "RICE|DN|2027-02-05": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: February hedge supply fails the old-crop timing test",
+   "story": "February is a credible month for growers to hedge prospective production. But the March contract is old crop and net commercial shorts rose only twice across the recent windows. The 2026 loss occurred even in fixed March. Bigger USDA stock revisions did not produce bigger declines. In 2027 the February report is inside the trade, while projected US inventories are tight and funds are long.",
+   "holds_2027": "unclear, long liquidation possible",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.ers.usda.gov/media/30509/rcs-26k.pdf#page=6",
+     "title": "Rice Outlook: December 2026",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://wordpressua.uark.edu/fryar-center/files/2025/04/FC_Report_Rice-Futures.pdf#page=3",
+     "title": "Yang & McKenzie, Why Are Rice Futures Not in Favor for Rice Producers? FC-2025-002, pp. 2, 4, Fig. 1c",
+     "date": "2025-03"
+    },
+    {
+     "url": "https://cb.apps.fao.org/country/IND/pdf/IND.pdf#page=1",
+     "title": "FAO GIEWS Country Brief, India",
+     "date": "2026-02-13"
+    },
+    {
+     "url": "https://www.fao.org/giews/countrybrief/country.jsp?code=TH",
+     "title": "FAO GIEWS Country Brief on Thailand",
+     "date": "2026-01-23"
+    },
+    {
+     "url": "https://ers.usda.gov/sites/default/files/_laserfiche/outlooks/38820/43577_rcs-14b.pdf?v=57773#page=1",
+     "title": "Rice Outlook: February 2014",
+     "date": "2014-02-12"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "AUDTHB|UP|2027-02-05": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: an AUD rally fits better than predictable Thai outflows",
+   "story": "Australian dollar gains appeared eight times, while dollar/baht rose six times. A rebound in Chinese holiday spending would normally give Thai merchants foreign currency to sell, which works against the proposed position. Gold-related conversions also face different rules now. The RBA meeting during Lunar New Year is the clearer 2027 catalyst, with uncertain direction. Moving entry just one session later leaves four wins.",
+   "holds_2027": "unclear, policy overlaps holiday",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html",
+     "title": "Drivers of the Australian Dollar Exchange Rate | Explainer | Education | RBA",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+     "title": "Board Meeting Schedules | RBA",
+     "date": "2027 schedule, accessed 2026-12-31"
+    },
+    {
+     "url": "https://huarenworld.net/lunar-new-year?lang=en",
+     "title": "Lunar New Year dates | Huaren World",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.cftc.gov/dea/futures/financial_lf.htm",
+     "title": "CFTC Commitments of Traders Short Report - Financial Traders in Markets (Futures Only)",
+     "date": "2026-12-28 positions"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CSI300|UP|2027-02-05": {
+   "verdict": "PARTIAL",
+   "mechanism": "Returning margin buyers can lift mainland shares after the holiday",
+   "story": "CSI 300 gained 21/25 on the fixed calendar and 16/25 when anchored just before Lunar New Year. Returning margin buyers offer a plausible bid, but stronger first-day financing gave little edge over the following two days. The benchmark includes four February observations before its April 2005 launch. In 2027 the market closes on 5 February. The lower margin floor helps, yet no repeat state order is assured.",
+   "holds_2027": "unclear, holiday fits but flows unknown",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.cs.com.cn/gppd/gsyj/202602/t20260225_6538511.html",
+     "title": "A股三大指数马年首日上涨 机构称春季行情有望延续_中证网",
+     "date": "2026-02-25"
+    },
+    {
+     "url": "https://dzrb.dzng.com/general/0/NEWS1019183XBXNMYLYOYPAG",
+     "title": "什么信号？节后融资余额大增逾460亿元_大众新闻_大众新媒体大平台",
+     "date": "2024-02-28"
+    },
+    {
+     "url": "https://finance.caixin.com/2018-02-09/101209637.html",
+     "title": "全球股市连环跌 中美股市怎么了？_金融频道_财新网",
+     "date": "2018-02-09"
+    },
+    {
+     "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+     "title": "沪深北交易所调整融资保证金比例 | 上海证券交易所",
+     "date": "2026-11-22"
+    },
+    {
+     "url": "https://www.news.cn/money/20250408/534f5e40067d499492e351867f3d0cd0/c.html",
+     "title": "中央汇金再次增持ETF",
+     "date": "2025-04-08"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CSI300_ETF|UP|2027-02-05": {
+   "verdict": "PARTIAL",
+   "mechanism": "Returning margin buyers can lift mainland shares after the holiday",
+   "story": "Shanghai 510300 gained 12/14 on the fixed calendar and 10/14 when anchored just before Lunar New Year. Returning margin buyers offer a plausible bid, but stronger first-day financing gave little edge over the following two days. The fund shares virtually all CSI risk. Its 2026 January distribution preceded entry. In 2027 the market closes on 5 February. The lower margin floor helps, yet no repeat state order is assured.",
+   "holds_2027": "unclear, holiday fits but flows unknown",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.cs.com.cn/gppd/gsyj/202602/t20260225_6538511.html",
+     "title": "A股三大指数马年首日上涨 机构称春季行情有望延续_中证网",
+     "date": "2026-02-25"
+    },
+    {
+     "url": "https://dzrb.dzng.com/general/0/NEWS1019183XBXNMYLYOYPAG",
+     "title": "什么信号？节后融资余额大增逾460亿元_大众新闻_大众新媒体大平台",
+     "date": "2024-02-28"
+    },
+    {
+     "url": "https://finance.caixin.com/2018-02-09/101209637.html",
+     "title": "全球股市连环跌 中美股市怎么了？_金融频道_财新网",
+     "date": "2018-02-09"
+    },
+    {
+     "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+     "title": "沪深北交易所调整融资保证金比例 | 上海证券交易所",
+     "date": "2026-11-22"
+    },
+    {
+     "url": "https://www.news.cn/money/20250408/534f5e40067d499492e351867f3d0cd0/c.html",
+     "title": "中央汇金再次增持ETF",
+     "date": "2025-04-08"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "SSEC|UP|2027-02-05": {
+   "verdict": "PARTIAL",
+   "mechanism": "Returning margin buyers can lift mainland shares after the holiday",
+   "story": "Shanghai Composite gained 27/36 on the fixed calendar and 24/36 when anchored just before Lunar New Year. Returning margin buyers offer a plausible bid, but stronger first-day financing gave little edge over the following two days. The broad tape beat world equities more consistently than CSI did. In 2027 the market closes on 5 February. The lower margin floor helps, yet no repeat state order is assured.",
+   "holds_2027": "unclear, holiday fits but flows unknown",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh000001&scale=240&ma=no&datalen=10000",
+     "title": "Sina SSEC OHLC",
+     "date": "retrieved 2026-12-31 UTC"
+    },
+    {
+     "url": "https://www.cs.com.cn/gppd/gsyj/202602/t20260225_6538511.html",
+     "title": "A股三大指数马年首日上涨 机构称春季行情有望延续_中证网",
+     "date": "2026-02-25"
+    },
+    {
+     "url": "https://dzrb.dzng.com/general/0/NEWS1019183XBXNMYLYOYPAG",
+     "title": "什么信号？节后融资余额大增逾460亿元_大众新闻_大众新媒体大平台",
+     "date": "2024-02-28"
+    },
+    {
+     "url": "https://finance.caixin.com/2018-02-09/101209637.html",
+     "title": "全球股市连环跌 中美股市怎么了？_金融频道_财新网",
+     "date": "2018-02-09"
+    },
+    {
+     "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+     "title": "沪深北交易所调整融资保证金比例 | 上海证券交易所",
+     "date": "2026-11-22"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BRENT|UP|2027-02-08": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: supply headlines lift several crude grades, maintenance cuts demand",
+   "story": "Brent rose nine times, but so did WTI and cash Brent rose eight times. Refiners usually cut runs into maintenance. Weekly US inventory builds and uneven fund buying do not explain a scheduled rally. Older front contracts won only four of nine. Supply disruptions mattered in individual years. In 2027 the April contract survives the window and already carries a premium to May.",
+   "holds_2027": "unclear, event premium already visible",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://boereport.com/2018/02/12/oil-prices-tumble-as-hedge-funds-liquidate-record-bullish-position-kemp/",
+     "title": "Oil prices tumble as hedge funds liquidate record bullish position: Kemp | BOE Report",
+     "date": "2018-02-12"
+    },
+    {
+     "url": "https://www.engine.online/news/speculators-hike-net-long-positions-in-brent-8613",
+     "title": "Speculators hike net-long positions in Brent",
+     "date": "2026-12-29"
+    },
+    {
+     "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+     "title": "Commitments of Traders",
+     "date": "undated, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "KOSDAQ|UP|2027-02-11": {
+   "verdict": "PARTIAL",
+   "mechanism": "Retail ETF demand draws dealer hedges into Korean growth stocks",
+   "story": "KOSDAQ rose in 26 of 30 years, including seven of ten before the desk history. January momentum and returning brokerage cash fit the move. Deposits shrank in all ten recent run-ups to entry. When they then rebounded most, returns were larger, but a lagged cash signal failed. The trade beat Korean large caps only six times. In 2027 the review announcement precedes entry and implementation follows exit.",
+   "holds_2027": "unclear, cash recovery unconfirmed",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://biz.chosun.com/en/en-finance/2026/02/01/S45GDZTSMNESNE5PCUIYSNZ3HI/?outputType=amp",
+     "title": "Retail investors drive KOSDAQ ETF surge as institutions buy record 10T - CHOSUNBIZ",
+     "date": "2026-02-01"
+    },
+    {
+     "url": "https://www.koreatimes.co.kr/economy/20160212/kosdaq-falls-6-amid-circuit-breaker",
+     "title": "KOSDAQ falls 6% amid circuit breaker - The Korea Times",
+     "date": "2016-02-12"
+    },
+    {
+     "url": "https://m.ajupress.com/view/20261226084215801",
+     "title": "Seoul's Santa rally rekindles leveraged bets | Aju Press",
+     "date": "2026-12-26"
+    },
+    {
+     "url": "https://en.sedaily.com/market/2026/02/14/kosdaq-150-etfs-draw-heavy-inflows-despite-market-correction",
+     "title": "KOSDAQ 150 ETFs Draw Heavy Inflows Despite Market Correction",
+     "date": "2026-02-14"
+    },
+    {
+     "url": "https://www.atlas-stocks.com/market-hours/krx",
+     "title": "Korea Exchange (KRX: KOSPI and KOSDAQ) Trading Hours & Holidays 2027",
+     "date": "2027 calendar, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "SILVER_FUT|UP|2027-02-12": {
+   "verdict": "PARTIAL",
+   "mechanism": "Precious-metals demand and short covering can lift silver with gold",
+   "story": "Gold rose in eight of the ten silver windows. Short covering and joint precious-metal demand fit better than a compulsory Chinese restock. The big 2026 rally flatters the mean, though the other nine signs remain positive. Shanghai reopens on 15 February 2027 while COMEX skips settlement. Thin February delivery matched the last two years. Index rolling should already have ended.",
+   "holds_2027": "unclear, short covering possible",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.lbma.org.uk/articles/lbma-precious-metals-market-report-q1-2026",
+     "title": "LBMA Precious Metals Market Report: Q1 2026 | LBMA",
+     "date": "2026-04-15"
+    },
+    {
+     "url": "https://brianmlucey.wordpress.com/wp-content/uploads/2011/05/comex_goldsilver_seasonal.pdf#page=2",
+     "title": "Lucey & Tully, Seasonality, risk and return in daily COMEX gold and silver data 1982–2002",
+     "date": "2006"
+    },
+    {
+     "url": "https://silverinstitute.org/silver-market-set-for-sixth-consecutive-annual-deficit-in-2026/",
+     "title": "Silver Market Set for Sixth Consecutive Annual Deficit in 2026",
+     "date": "2026-11-12"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDCAD|UP|2027-02-15": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign allocations may sell CAD when crude weakens and USD funding firms",
+   "story": "The noon series cuts ten apparent wins to eight. Canadian savers subscribe to funds around retirement contributions, but February foreign buying has little relationship to the size of the currency move. All five falling-oil years worked, against three of five when Brent rose. The US holiday pushes the 2027 reference fixing back to 12 February. Canadian CPI then lands just inside.",
+   "holds_2027": "unclear, weak crude needed",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260417/dq260417a-eng.pdf#page=2",
+     "title": "Canada's international transactions in securities, February 2026",
+     "date": "2026-04-17"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250417/dq250417a-eng.htm",
+     "title": "The Daily — Canada's international transactions in securities, February 2025",
+     "date": "2025-04-17"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/240417/dq240417a-eng.pdf#page=2",
+     "title": "Canada's international transactions in securities, February 2024",
+     "date": "2024-04-17"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/230417/dq230417a-eng.htm",
+     "title": "The Daily — Canada's international transactions in securities, February 2023",
+     "date": "2023-04-17"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/220419/dq220419a-eng.htm",
+     "title": "The Daily — Canada's international transactions in securities, February 2022",
+     "date": "2022-04-19"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDNOK|UP|2027-02-16": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dollar buyers lift USD/NOK with DXY while petroleum conversions can lean against them",
+   "story": "USD/NOK tracks the dollar index unusually closely on these dates. The government conversion does not explain it. When Norges Bank sold kroner the pair rose once in three cases, against six of seven otherwise. Oil frequently rose too. The December announcement already commits some krone buying through February 2027. The variable leg is still unknown.",
+   "holds_2027": "unclear, policy flow may resist",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.norges-bank.no/en/topics/Statistics/foreign-exchange-transactions-daily/",
+     "title": "Foreign exchange transactions on behalf of the government",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.norges-bank.no/en/topics/liquidity-and-markets/faq-exchange-transactions/",
+     "title": "FAQs about Norges Bank’s foreign exchange transactions on behalf of the government",
+     "date": "2025-02-14"
+    },
+    {
+     "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-01-30-fx/",
+     "title": "Foreign exchange transactions in February 2026",
+     "date": "2026-01-30"
+    },
+    {
+     "url": "https://www.norges-bank.no/en/news-events/news/Press-releases/2026/2026-12-30-fx/",
+     "title": "Foreign exchange transactions in January 2027",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.norges-bank.no/en/topics/monetary-policy/Monetary-policy-meetings/2026/december-2026/",
+     "title": "Rate decision December 2026",
+     "date": "2026-12-17"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDZAR|UP|2027-02-16": {
+   "verdict": "PARTIAL",
+   "mechanism": "Global investors sell liquid rand exposure in equity stress around the Budget",
+   "story": "The rand weakened in all ten noon windows but only twice on the Budget or postponement day. Equity stress explains more of the size than rising US yields. Some of the largest losses came when yields fell, consistent with a flight from risk. Nonresident purchases also contradict a mechanical exit. The 2027 Budget is scheduled inside the trade. Pay away carry only when actual outflows and weaker equities support the hedge.",
+   "holds_2027": "unclear, dated Budget but no sell rule",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.resbank.co.za/content/dam/sarb/publications/working-papers/2026/26-12/us-rates-sa.pdf#page=12",
+     "title": "The impact of United States interest rates on the South African economy",
+     "date": "2026-06-11"
+    },
+    {
+     "url": "https://www.nedbank.co.za/content/dam/nedbank-crp/reports/FXatGlance/2020/SA%20FX_200221.pdf#page=1",
+     "title": "Nedbank, Rand: The Budget is a risk but also a lesser concern",
+     "date": "2020-02-21"
+    },
+    {
+     "url": "https://archive.treasury.gov.za/comm_media/press/2023/2023020101%20Media%20Advisory%20-%20Budget%202023%20Lock-Up%20Registration.pdf#page=1",
+     "title": "National Treasury, 2023 budget lockup notice",
+     "date": "2023-02-01"
+    },
+    {
+     "url": "https://www.treasury.gov.za/documents/national%20budget/2022/speech/speech.pdf#page=2",
+     "title": "South Africa, 2022 budget speech",
+     "date": "2022-02-23"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDTRY|UP|2027-02-19": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: managed lira depreciation creates a persistent upward drift",
+   "story": "The lira tends to lose ground under managed depreciation. Dollar/lira rose in 81 of 110 comparable windows in other months during this same decade. That gives the February streak a high starting probability. A currency manager smoothing the pace of adjustment need not choose this particular week. The 2027 policy path and funding cost remain uncertain.",
+   "holds_2027": "no, no seasonal trigger",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://think.ing.com/articles/monitoring-turkey-reserve-pressures-delay-monetary-easing/",
+     "title": "Monitoring Turkey: Reserve pressures delay monetary easing | ING THINK",
+     "date": "2026-12-16"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EEM|DN|2027-02-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "EM investors reduce common risk during global equity drawdowns",
+   "story": "EEM reflects a common equity selloff, with world stocks falling eight times. Korea and China together accounted for roughly two fifths of the fund at September end. Removing three shock years leaves six losses in seven but cuts the median loss below half a percent. February month-end lagged world equities nine times. MSCI implementation lands inside the 2027 window without a known net sale.",
+   "holds_2027": "unclear, index weights pending",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=7cmlR%2Fv8zHM%3D",
+     "title": "INDEX METHODOLOGY BOOK UPDATES FOLLOWING THE TRANSITION OF THE MSCI GIMI TO A QUARTERLY COMPREHENSIVE INDEX REVIEW SCHEDULE",
+     "date": "2023-02-23"
+    },
+    {
+     "url": "https://en.yna.co.kr/view/AEN20200228008051320",
+     "title": "(LEAD) Seoul stocks tumble 3.3 pct on coronavirus sell-off | Yonhap News Agency",
+     "date": "2020-02-28"
+    },
+    {
+     "url": "https://www.midf.com.my/sites/corporate/files/2025-03/weekly_fund_flow-week_ended_28_february-midf-030325_0.pdf#page=4",
+     "title": "MIDF Weekly Fund Flow Report",
+     "date": "2025-03-03"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "KOSPI200|DN|2027-02-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign investors sell Korean large caps when global risk budgets shrink",
+   "story": "Foreign selling can reach Korean index leaders much faster than the broader local market. During the last full February week of 2026, foreigners sold KOSPI shares but bought KOSDAQ. Other years included foreign buying despite a falling index. Removing 2020, 2022 and 2026 leaves six declines in seven with a median loss of just 0.62%. MSCI changes take effect in March 2027.",
+   "holds_2027": "unclear, foreign direction unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.etfstyle.com/us/market-basics/market-holidays",
+     "title": "Korean Stock Market Holidays 2027: When KRX Is Closed | ETFstyle",
+     "date": "2027 calendar, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.midf.com.my/sites/corporate/files/2023-02/Fund%20Flow%20Report-Week%2024%20Feb-MIDF-270223.pdf#page=1",
+     "title": "MIDF Weekly Fund Flow Report, week ended 24 Feb 2023",
+     "date": "2023-02-27"
+    },
+    {
+     "url": "https://www.midf.com.my/sites/corporate/files/2024-03/fund_flow_report-week_1_march-midf-040324.pdf#page=4",
+     "title": "MIDF Weekly Fund Flow Report, week ended 1 Mar 2024",
+     "date": "2024-03-04"
+    },
+    {
+     "url": "https://cbiz.chosun.com/svc/bulletin/bulletin_art.html?contid=2026030300732",
+     "title": "21조 던진 외국인, 삼성전자·하이닉스 팔고 소부장으로 이동",
+     "date": "2026-03-03"
+    },
+    {
+     "url": "https://www.yna.co.kr/view/AKR20260227179400008",
+     "title": "[마켓인사이트] 흔들리는 미국 반도체주…한국 증시 영향은 | 연합뉴스",
+     "date": "2026-03-01"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "FXI|DN|2027-02-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "Offshore funds cut China risk with EM, sometimes around the Hong Kong Budget",
+   "story": "FXI fell in nine of ten years and trailed world equities in 8/10. Removing 2020, 2022 and 2026 leaves six losses in seven with a median decline of 2.79%. Broad risk reduction matters, although southbound buyers often took the other side. The 2021 stamp duty surprise gives the Hong Kong Budget real relevance without a reliable sign. In 2027 it falls on 24 February.",
+   "holds_2027": "unclear, event known but sign unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://finance.eastmoney.com/a/202603013657670134.html",
+     "title": "人形机器人概念股火了 这路资金大幅加仓！ _ 东方财富网",
+     "date": "2026-03-01"
+    },
+    {
+     "url": "https://pdf.dfcfw.com/pdf/H3_AP202202281549727293_1.pdf#page=2",
+     "title": "光大证券-非银金融行业周报：完善上市公司退市后监管，短期调整后配置价值提升-220227.pdf",
+     "date": "2022-02-27"
+    },
+    {
+     "url": "https://pdf.dfcfw.com/pdf/H3_AP202103011466681836_1.pdf?1614607600000.pdf=#page=2",
+     "title": "光大证券 非银金融行业周报",
+     "date": "2021-02-28"
+    },
+    {
+     "url": "https://www.hkex.com.hk/products/listed-derivatives/equity-index/hang-seng-china-enterprises-index/hang-seng-china-enterprises-index-futures?sc_lang=en",
+     "title": "Hang Seng China Enterprises Index Futures",
+     "date": "undated, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.budget.gov.hk/2017/eng/speech.html",
+     "title": "The 2017-18 Budget - Budget Speech",
+     "date": "2017-02-22"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CSI300|DN|2027-02-23": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: ETF redemptions can meet returning margin demand",
+   "story": "The nine of ten count covers 2016 to 2025. The 2026 window was a reopening rally, reducing the short to eight wins in ten. ETF investors may withdraw cash after the holiday, yet onshore financing usually increased and the world comparison is weak. In 2027 the proposed entry is seven sessions after the holiday break. Aligning at that point historically gives ten recent gains, with much less consistency earlier.",
+   "holds_2027": "no, reopening analogues lean up",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+     "title": "沪深北交易所调整融资保证金比例 | 上海证券交易所",
+     "date": "2026-11-22"
+    },
+    {
+     "url": "https://www.news.cn/money/20250408/534f5e40067d499492e351867f3d0cd0/c.html",
+     "title": "中央汇金再次增持ETF",
+     "date": "2025-04-08"
+    },
+    {
+     "url": "https://www.cls.cn/detail/2577922",
+     "title": "两市融资余额减少81.08亿元",
+     "date": "2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CSI300_ETF|DN|2027-02-23": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: ETF redemptions can meet returning margin demand",
+   "story": "The nine of ten count covers 2016 to 2025. The 2026 window was a reopening rally, reducing the short to eight wins in ten. ETF investors may withdraw cash after the holiday, yet onshore financing usually increased and the world comparison is weak. In 2027 the proposed entry is seven sessions after the holiday break. Aligning at that point historically gives ten recent gains, with much less consistency earlier.",
+   "holds_2027": "no, reopening analogues lean up",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261122_10838649.shtml",
+     "title": "沪深北交易所调整融资保证金比例 | 上海证券交易所",
+     "date": "2026-11-22"
+    },
+    {
+     "url": "https://www.news.cn/money/20250408/534f5e40067d499492e351867f3d0cd0/c.html",
+     "title": "中央汇金再次增持ETF",
+     "date": "2025-04-08"
+    },
+    {
+     "url": "https://www.cls.cn/detail/2577922",
+     "title": "两市融资余额减少81.08亿元",
+     "date": "2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "HSCEI|DN|2027-02-23": {
+   "verdict": "PARTIAL",
+   "mechanism": "Offshore funds cut China risk with EM, sometimes around the Hong Kong Budget",
+   "story": "HSCEI fell in nine of ten years and trailed world equities in 7/10. Removing 2020, 2022 and 2026 leaves six losses in seven with a median decline of 2.61%. Broad risk reduction matters, although southbound buyers often took the other side. The 2021 stamp duty surprise gives the Hong Kong Budget real relevance without a reliable sign. In 2027 it falls on 24 February.",
+   "holds_2027": "unclear, event known but sign unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.info.gov.hk/gia/general/199805/29/0529154.htm",
+     "title": "First Quarter Economic Report 1998 published (Resent)",
+     "date": "1998-05-29"
+    },
+    {
+     "url": "https://finance.eastmoney.com/a/202603013657670134.html",
+     "title": "人形机器人概念股火了 这路资金大幅加仓！ _ 东方财富网",
+     "date": "2026-03-01"
+    },
+    {
+     "url": "https://pdf.dfcfw.com/pdf/H3_AP202202281549727293_1.pdf#page=2",
+     "title": "光大证券-非银金融行业周报：完善上市公司退市后监管，短期调整后配置价值提升-220227.pdf",
+     "date": "2022-02-27"
+    },
+    {
+     "url": "https://pdf.dfcfw.com/pdf/H3_AP202103011466681836_1.pdf?1614607600000.pdf=#page=2",
+     "title": "光大证券 非银金融行业周报",
+     "date": "2021-02-28"
+    },
+    {
+     "url": "https://www.hkex.com.hk/products/listed-derivatives/equity-index/hang-seng-china-enterprises-index/hang-seng-china-enterprises-index-futures?sc_lang=en",
+     "title": "Hang Seng China Enterprises Index Futures",
+     "date": "undated, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "SX5E|UP|2027-01-29": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: EZU issuance peaked in the 2018 selloff among these ten windows",
+   "story": "There is no reliable eurozone buyer. Companies report inside these ten sessions, yet L’Oréal rose in only five of ten windows containing its annual results. Eurozone fund EZU saw its biggest recent net creation during the 2018 selloff. The index beat US stocks in only 15 of 40 observations, including backfilled years. The ECB decision and Spanish banks’ results fall inside the 2027 window. A rebound from light positioning is possible.",
+   "holds_2027": "unclear, several news dates, no scheduled net demand",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.theguardian.com/business/2013/feb/04/eurozone-worries-spain-italy-markets-tumbling",
+     "title": "Eurozone crisis: political worries in Spain and Italy send markets tumbling | Eurozone crisis | The Guardian",
+     "date": "2013-02-04"
+    },
+    {
+     "url": "https://www.theguardian.com/business/2010/feb/04/spain-deficit-us-unemployment",
+     "title": "Markets fall on widening deficit fears and rising US unemployment | Economics | The Guardian",
+     "date": "2010-02-04"
+    },
+    {
+     "url": "https://www.bis.org/publications/equity-market-turbulence-5-february-role-exchange-traded-volatility-products",
+     "title": "The equity market turbulence of 5 February - the role of exchange-traded volatility products",
+     "date": "2018-03-21 (updated)"
+    },
+    {
+     "url": "https://www.theguardian.com/business/2016/feb/11/stock-markets-hit-by-global-rout-raising-fears-for-financial-sector",
+     "title": "Stock markets hit by global rout raising fears for financial sector | Stock markets | The Guardian",
+     "date": "2016-02-11"
+    },
+    {
+     "url": "https://www.theguardian.com/world/2009/feb/10/usa-banking",
+     "title": "US plan to pour $2tn into rescuing banks fails to impress Wall Street | US news | The Guardian",
+     "date": "2009-02-10"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_UK_REAL_5Y|UP|2027-01-29": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: linker dealers face supply, but larger sales did not lift real yields",
+   "story": "Five-year real yields rose in nine of ten windows, but only thirteen of the earlier thirty-two. Dealers could hedge new linkers by selling duration. The six windows with supply rose more than the four without, yet larger face amounts tracked smaller moves. In 2019 yields fell despite £2.5bn of issuance. The 2038 linker sale follows the February MPC in 2027, while January inflation prints after exit.",
+   "holds_2027": "unclear, dated supply and policy, no stable concession",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bankofengland.co.uk/inflation-report/2019/february-2019/prospects-for-inflation",
+     "title": "BoE inflation report, contemporaneous GDP assessment",
+     "date": "2019-02"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/-/media/boe/files/news/2007/february/mpc-february-2007.pdf#page=1",
+     "title": "BoE interest rate decision",
+     "date": "2007-02-08"
+    },
+    {
+     "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=ishares-uk&locale=en_GB&portfolioId=251717&component=fundDownloadV2&userType=individual",
+     "title": "BlackRock INXG historical NAVs and Ex-Date",
+     "date": "through 2026-12-30"
+    },
+    {
+     "url": "https://www.ishares.com/uk/individual/en/products/269670/ishares-index-linked-gilt-index-fund-uk?siteEntryPassthrough=true&switchLocale=y",
+     "title": "BlackRock index-linked gilt fund, benchmark",
+     "date": "2026-11-11"
+    },
+    {
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-actuaries-uk-gilts-index-series-ground-rules.pdf#page=11",
+     "title": "FTSE Actuaries UK Gilts rules 5.2.1–2",
+     "date": "2026-02"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_UK_REAL_7Y|UP|2027-01-29": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: linker dealers face supply, but larger sales did not lift real yields",
+   "story": "Seven years largely repeats the five-year move. The last twenty observations agree on direction every time. Issuance coincided with a larger median selloff, but amount and yield change were negatively correlated. The older record shows only eleven rises in thirty-two years. The 4 February 2027 policy meeting and 9 February linker sale both fit the dates. Neither gives a strong directional edge.",
+   "holds_2027": "unclear, dated supply and policy, no stable concession",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bankofengland.co.uk/inflation-report/2019/february-2019/prospects-for-inflation",
+     "title": "BoE inflation report, contemporaneous GDP assessment",
+     "date": "2019-02"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/-/media/boe/files/news/2007/february/mpc-february-2007.pdf#page=1",
+     "title": "BoE interest rate decision",
+     "date": "2007-02-08"
+    },
+    {
+     "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=ishares-uk&locale=en_GB&portfolioId=251717&component=fundDownloadV2&userType=individual",
+     "title": "BlackRock INXG historical NAVs and Ex-Date",
+     "date": "through 2026-12-30"
+    },
+    {
+     "url": "https://www.ishares.com/uk/individual/en/products/269670/ishares-index-linked-gilt-index-fund-uk?siteEntryPassthrough=true&switchLocale=y",
+     "title": "BlackRock index-linked gilt fund, benchmark",
+     "date": "2026-11-11"
+    },
+    {
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-actuaries-uk-gilts-index-series-ground-rules.pdf#page=11",
+     "title": "FTSE Actuaries UK Gilts rules 5.2.1–2",
+     "date": "2026-02"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "US2Y30Y|DN|2027-02-02": {
+   "verdict": "PARTIAL",
+   "mechanism": "Rates traders sell twos on firm data. Heavy dealer awards can blunt flattening",
+   "story": "Payrolls are the more credible catalyst. Four of five headline beats flattened the curve on release day. CPI moved inside every window after missing all ten in 2007–16, yet just two of five CPI beats flattened on the day. Deleting both releases cuts nine recent wins to five. In 2027 payrolls precede the refunding and CPI shares the long sale date.",
+   "holds_2027": "yes, both releases scheduled, direction conditional",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/",
+     "title": "Interest Rate Statistics | U.S. Department of the Treasury",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://www.federalreserve.gov/econres/feds/the-high-frequency-impact-of-news-on-long-term-yields-and-forward-rates-is-it-real.htm",
+     "title": "The Fed - The High-Frequency Impact of News on Long-Term Yields and Forward Rates: Is It Real?",
+     "date": "2008-08"
+    },
+    {
+     "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1188.pdf#page=12",
+     "title": "Intraday Price Pressure and Order Flow Around U.S. Treasury Auctions",
+     "date": "2026-10"
+    },
+    {
+     "url": "https://www.ftportfolios.com/Commentary/EconomicResearch/2017/2/3/nonfarm-payrolls-increased-227%2C000-in-january#page=1",
+     "title": "First Trust | January payroll report and consensus",
+     "date": "2017-02-03"
+    },
+    {
+     "url": "https://www.ftportfolios.com/Commentary/EconomicResearch/2018/2/2/nonfarm-payrolls-rose-200%2C000-in-january#page=1",
+     "title": "First Trust | January payroll report and consensus",
+     "date": "2018-02-02"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_CH_GOV_30Y|UP|2027-02-03": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: Swiss supply follows the move and the entire long end reprices",
+   "story": "Swiss auctions look tempting because bigger February placements coincided with larger yield rises. But the sale occurred by exit only twice in ten years, the twenty-year leg moved almost identically and the correlation with issue size halves over the full auction sample. The 2027 sale is on 10 February, after the trade, with just CHF3bn of planned gross annual issuance. Payrolls fall inside this time.",
+   "holds_2027": "unclear, auction follows exit again",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?dimSel=D0(CHF),D1(10J,20J,30J)&fromDate=1997-01-01",
+     "title": "SNB rendeiduebd CHF 30-year government spot",
+     "date": "2026-12-01"
+    },
+    {
+     "url": "https://www.efv.admin.ch/en/data-publications",
+     "title": "Data and publications",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://www.efv.admin.ch/en/newnsb/n0OIlvTuozJq",
+     "title": "Issuance calendar for Confederation bonds and money market debt register claims in 2027",
+     "date": "2026-11-24"
+    },
+    {
+     "url": "https://www.efv.admin.ch/en/newnsb/xO3wqgwAhg1L13psqGu25",
+     "title": "New Confederation bonds",
+     "date": "2026-02-10"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "YM|UP|2027-02-03": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the cash Dow tracks the future and the quarterly roll comes later",
+   "story": "The mini Dow rally survives the cash check, with nearly identical returns and no February quarterly roll. That removes a mechanical explanation without identifying a recurring buyer. ACWI rose seven times and the recent median excess over cash was slightly negative. The 2018 volatility shock cost more than two normal wins. Payrolls fall on 5 February 2027 but overlapped only twice in the latest ten windows.",
+   "holds_2027": "no, roll outside, no established recurring buyer",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bis.org/publications/equity-market-turbulence-5-february-role-exchange-traded-volatility-products",
+     "title": "The equity market turbulence of 5 February - the role of exchange-traded volatility products",
+     "date": "2018-03-21"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "IBEX|UP|2027-02-05": {
+   "verdict": "PARTIAL",
+   "mechanism": "Santander can repurchase stock after results if approvals come through",
+   "story": "Spanish buybacks offer a partial explanation. Santander spent about €1.12 billion in the 2026 window against €183 million in 2025. Spain rose less in the bigger year and beat broad Europe only three times in ten. Spain also beat US equities in nine of thirteen years before 2007. The 2027 Santander and BBVA results precede entry, leaving time for orders, though approvals and size matter. Santander rallied even in the 2021 index loss. Even when both banks led early, Spain failed to beat broad Europe over the remaining sessions in five recent cases.",
+   "holds_2027": "unclear, results timed well, approval and orders unconfirmed",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bolsasymercados.es/en/media/press-releases/2026/spanish-financial-markets-2027-trading-calendar.html",
+     "title": "Spanish Financial Market’s 2027 Trading Calendar | BME Bolsas y Mercados Españoles",
+     "date": "2026-11-25"
+    },
+    {
+     "url": "https://cincodias.elpais.com/cincodias/2021/02/09/mercados/1612852184_612550.html",
+     "title": "Ibex El Ibex se sitúa al borde de los 8.100 puntos penalizado por el sector energético: El Ibex se sitúa al borde de los 8.100 puntos penalizado por el sector energético | Mercados Financieros | Cinco Días",
+     "date": "2021-02-09"
+    },
+    {
+     "url": "https://www.santander.com/en/press-room/press-releases/2023/02/2023-santander-investor-day",
+     "title": "2023 Santander Investor Day: Santander increases shareholder payout policy from 40% to 50% of profits",
+     "date": "2023-02-28"
+    },
+    {
+     "url": "https://www.santander.com/content/dam/santander-com/en/documentos/otra-informacion-relevante/2024/02/hr-2024-02-29-banco-santander-communicates-the-transactions-over-its-own-shares-which-it-has-carried-out-between-20-and-28-february-under-the-buyback-programme-en.pdf#page=1",
+     "title": "Banco Santander communicates the transactions over its own shares which it has carried out between 20 and 28 February under the buyback programme",
+     "date": "2024-02-29"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "DAX|UP|2027-02-08": {
+   "verdict": "PARTIAL",
+   "mechanism": "Siemens buys its own stock around quarterly results and the dividend meeting",
+   "story": "German buybacks explain part of the timing. Siemens bought shares during all ten recent windows, yet spending peaked against both adjacent weeks only once. Germany beat the S&P in only five and the price index also rose in all ten. In 2027 Siemens reports on 11 February and goes ex dividend the next day if shareholders approve. The New York holiday complicates the exit comparison.",
+   "holds_2027": "unclear, AGM and ex date fit, execution size unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://press.siemens.com/global/en/pressrelease/siemens-issues-invitation-2027-annual-shareholders-meeting",
+     "title": "Siemens issues invitation to 2027 Annual Shareholders’ Meeting | Press | Company | Siemens",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://www.siemens.com/en-us/company/investor-relations/annual-shareholder-meeting/faq/",
+     "title": "Annual Shareholders Meeting - FAQs | Siemens",
+     "date": "2027-02-12 (event, accessed 2026-12-31)"
+    },
+    {
+     "url": "https://www.siemens.com/de-de/company/investor-relations/financial-calendar/",
+     "title": "Investor Relations Finanzkalender | Siemens",
+     "date": "2027-02-11 (event, accessed 2026-12-31)"
+    },
+    {
+     "url": "https://www.siemens.com/en-us/company/investor-relations/share-bonds-rating/share-buyback/2026/",
+     "title": "Share Buyback 2026 | Siemens",
+     "date": "2026-07-01 (programme start)"
+    },
+    {
+     "url": "https://www.deutsche-boerse.com/dbg-en/media/news-stories/explainers/spotlight/DAX-Benchmark-and-Barometer-for-the-German-Stock-Market-139948",
+     "title": "DAX – Benchmark and Barometer for the German Stock Market",
+     "date": "2026-12-31 (accessed)"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "SMI|UP|2027-02-08": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: two Swiss reports bracket the window and ETF demand is sporadic",
+   "story": "No dependable Swiss buyer was found. Swiss ETF EWL had unchanged shares outstanding across eight of ten windows. Its one positive net issue coincided with the only recent SMI loss. Median SMI gains were slightly smaller during Nestlé buyback programmes than outside them. Novartis reports on 3 February 2027 and Nestlé on 18 February, straddling the proposed holding period. The index did rise in eleven of sixteen earlier years, but so did US equities.",
+   "holds_2027": "unclear, two reporting dates miss the window",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.six-group.com/dam/download/the-swiss-stock-exchange/trading/trading-provisions/regulation/trading-guides/trading-calendar-2027.pdf#page=1",
+     "title": "SIX Swiss Exchange • Trading Calendar 2027",
+     "date": "2027 (accessed 2026-12-31)"
+    },
+    {
+     "url": "https://www.onvista.de/news/2023/02-09-aktien-zuerich-schluss-leichter-ausverkauf-bei-credit-suisse-10-26096398",
+     "title": "Aktien Zürich Schluss: Leichter - Ausverkauf bei Credit Suisse • news • onvista",
+     "date": "2023-02-09"
+    },
+    {
+     "url": "https://rpc.cfainstitute.org/research/cfa-digest/2013/11/the-earnings-announcement-premium-around-the-globe-digest-summary",
+     "title": "The Earnings Announcement Premium around the Globe (Digest Summary)",
+     "date": "2013-11"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "TSX|UP|2027-02-08": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the RRSP deadline falls weeks later and fund creations are mixed",
+   "story": "Canada gained ten times but beat ACWI only three. The domestic TSX 60 ETF also rose in every window with no ex-distributions, while US-listed Canada ETF creations were positive only half the time. The 2026 tax-year contribution deadline is 1 March 2027 and does not pin a five-day purchase to 8 February. Family Day extends the holding period.",
+   "holds_2027": "unclear, savings season continues but timing weak",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239615&component=fundDownload&userType=individual",
+     "title": "iShares EWC Historical | column D",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250401/t001a-eng.htm",
+     "title": "Number of tax filers reporting RRSP and/or TFSA contributions, total value of contributions and median contribution amount, by income group of tax filers, Canada, 2023",
+     "date": "2025-04-01"
+    },
+    {
+     "url": "https://www.tsx.com/en/trading/calendars-and-trading-hours/calendar?lang=en",
+     "title": "TMX TSX trading holidays",
+     "date": "2026-12-31 accessed"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BOVESPA|UP|2027-02-10": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: buyers varied and the move weakened when aligned to futures expiry",
+   "story": "No dependable buyer was found behind the local rally. Ibovespa rose in 29 of 37 years, including four high-inflation observations. In dollars it beat ACWI in every recent window, barely so in 2021. B3 foreigners sold in two of the four windows checked. All ten recent rallies included the estimated futures expiry, yet only six five-session runs ending on expiry gained. In 2027 MSCI announces during Carnival and trading resumes on entry day.",
+   "holds_2027": "unclear, the expiry fits but the holiday gap precedes entry",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://ri.bb.com.br/servicos-para-investidores/calendario-de-eventos-de-ri/",
+     "title": "Banco do Brasil investor calendar, Q4 2026",
+     "date": "2026-12-31 (accessed)"
+    },
+    {
+     "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-02-19/BDI_02_20250219.pdf",
+     "title": "B3 Boletim Diário, cumulative participant turnover to 2025-02-17 (R$ 000)",
+     "date": "2025-02-19"
+    },
+    {
+     "url": "https://www.b3.com.br/pt_br/noticias/como-era-a-bolsa-de-valores-em-1994.htm",
+     "title": "B3, Como era a bolsa de valores em 1994",
+     "date": "2024-07-05"
+    },
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.7/dados?formato=json&dataInicial=01/01/1985&dataFinal=31/12/1993",
+     "title": "BCB SGS 7, early index observations cross-checked against Yahoo",
+     "date": "2026-12-31 (download)"
+    },
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/1990&dataFinal=31/12/1993",
+     "title": "BCB SGS 1 daily dollar selling rate in prior currencies",
+     "date": "2026-12-31 (download)"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CAC40|UP|2027-02-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: routine TotalEnergies purchases fail to explain this specific window",
+   "story": "No reliable explanation was found for the French index move. TotalEnergies bought stock on all fifteen sessions across the last five windows, but the amount barely tracked returns. France beat US shares in thirteen of twenty years and only six of sixteen earlier years. TotalEnergies reports before entry in 2027 and plans $2.5 billion of quarterly buybacks. L’Oréal reports just after entry.",
+   "holds_2027": "unclear, one quarter of repurchases, no specific daily pace",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.euronext.com/en/media/16439/download#page=1",
+     "title": "Euronext • 2027 holiday calendar",
+     "date": "2027 (accessed 2026-12-31)"
+    },
+    {
+     "url": "https://www.lefigaro.fr/flash-eco/la-bourse-de-paris-cloture-en-baisse-de-2-27-a-6-852-20-points-20220214",
+     "title": "La Bourse de Paris clôture en baisse de 2,27%",
+     "date": "2022-02-14"
+    },
+    {
+     "url": "https://totalenergies.com/newsroom/resultats-du-troisieme-trimestre-2026-516472/?lang=eng",
+     "title": "Third quarter 2026 results | Newsroom TotalEnergies",
+     "date": "2026-10-29"
+    },
+    {
+     "url": "https://totalenergies.com/sites/g/files/nytnzq121/files/documents/totalenergies_disclosure-transactions-own-shares-16022026-20022026_2026.pdf",
+     "title": "TotalEnergies • Disclosure of trading in own shares, 2026-02-23",
+     "date": "2026-02-23"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "US2Y10Y|DN|2027-02-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: two-year supply fits the dates but its size fails the test",
+   "story": "There is little evidence that refunding relief pays for this trade. Tens usually rallied while twos rose only four times in ten. The two-year auction was always inside recently, but the three sessions into it had a flat median slope change. The 2027 entry close is already past CPI, payrolls and the long auction. There is an older flattening bias, yet the 2021 steepener cost five times a typical recent win.",
+   "holds_2027": "unclear, two-year sale inside, refunding and data already past",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn",
+     "title": "Federal Reserve H.15 daily constant maturities, percent",
+     "date": "2026-12-29"
+    },
+    {
+     "url": "https://www.treasurydirect.gov/TA_WS/securities/search?format=json&type=Note",
+     "title": "TreasuryDirect | notes auction records, February by competitive close",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://www.treasurydirect.gov/TA_WS/securities/search?format=json&type=Bond",
+     "title": "TreasuryDirect | auctions auction records, February by competitive close",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://home.treasury.gov/system/files/221/Tentative-Auction-Schedule.pdf",
+     "title": "US Treasury tentative schedule, 10-year auction",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://home.treasury.gov/news/press-releases/sb0678",
+     "title": "Quarterly Refunding Statement of Assistant Secretary for Financial Markets Hunter McMaster | U.S. Department of the Treasury",
+     "date": "2026-11-04"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "KRE|UP|2027-02-12": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: mixed creations and only a small advantage over financials",
+   "story": "Regional banks usually beat world equities in these sessions, but the median edge over US financials is only seven basis points of return. Creations were positive in just five of ten windows. The yield curve steepened only three times and scheduled index reweighting belongs to March. In 2027 CPI is over by entry and the US holiday extends the gap to the next session.",
+   "holds_2027": "unclear, no February rebalance, holiday gap remains",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.ssga.com/us/en/individual/etfs/state-street-spdr-sp-regional-banking-etf-kre",
+     "title": "KRE: State Street® SPDR® S&P® Regional Banking ETF",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://www.nyse.com/trade/hours-calendars?ecid=EMOWNSGCBAENES10",
+     "title": "Holidays & Trading Hours",
+     "date": "2026-12-31 accessed"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_JP_GOV_40Y|DN|2027-02-16": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dealers can cover duration after the 20-year sale. Insurers sold in 2025 and 2026",
+   "story": "The better clue is the neighbouring auction. Forty-year yields fell in three sessions after sixteen of nineteen February twenty-year sales. Insurers actually sold superlong bonds in the last two Februaries. Tens rallied just as often after the sale, and US thirties usually joined them. That points to broad duration demand. A recurring forty-year buyer is hard to identify. There is no forty-year sale in February 2027.",
+   "holds_2027": "yes, 20-year auction inside, no automatic insurer demand",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2702e.htm",
+     "title": "Auction Calendar February 2027 : Ministry of Finance",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://www.mof.go.jp/english/policy/jgbs/debt_management/plan/highlight261225.pdf#page=3",
+     "title": "Japan MOF FY2027 JGB issuance plan",
+     "date": "2026-12-25"
+    },
+    {
+     "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+     "title": "Bank of Japan | Change in the Guideline for Money Market Operations",
+     "date": "2026-12-18"
+    },
+    {
+     "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf#page=1",
+     "title": "長期国債買入れ（利回り・価格入札方式）の四半期予定（2027年1～3月）",
+     "date": "2026-12-25"
+    },
+    {
+     "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+     "title": "Japan MOF December rates, last column 40Y",
+     "date": "2026-12-25"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_DE_GOV_20Y|DN|2027-02-19": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: most 20-year Bund rallies finish before the index reset",
+   "story": "A steady Bund rally looks attractive until the timing changes. Advancing entry by one session halves the eighteen wins in twenty. Most trades miss the actual month-end and the Ifo release contributed a zero median move. A large bond will cross the one-year boundary in February 2027. The ECB raised rates in December and long supply returns on 24 February. A pre-positioning bid is plausible, but past flows do not justify buying the calendar.",
+   "holds_2027": "unclear, actual month-end in range this time, long supply competes",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251775&component=fundDownloadV2&userType=individual",
+     "title": "BlackRock EXX6 Historische NAVs and Ex-Tag",
+     "date": "through 2026-12-30"
+    },
+    {
+     "url": "https://www.deutsche-finanzagentur.de/bundeswertpapiere/handel/umlaufende-bundeswertpapiere",
+     "title": "Finanzagentur outstanding nominal face amounts",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.deutsche-finanzagentur.de/en/federal-securities/issuances/issuance-calendar/",
+     "title": "Finance Agency 24 February supply, two rows",
+     "date": "2026-12-17 outlook, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.mql5.com/en/economic-calendar/germany/ifo-business-climate-indicator",
+     "title": "MQL5 Ifo embedded fullData. First February observation",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+     "title": "ECB monetary policy decisions",
+     "date": "2026-12-17"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_HK_GOV_10Y|DN|2027-02-19": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: HK deals coincide with US duration, but local tenders rarely align",
+   "story": "The Hong Kong benchmark fell in fourteen of seventeen years. US yields also fell in thirteen, but pegged interbank rates alone cannot establish a ten-year trade. Rallies survived the morning fixing check and rarely followed a February long-bond placement. The proposed HK$1.25bn reopening settles on 18 February 2027, before entry. The Budget on 24 February brings local financing risk.",
+   "holds_2027": "unclear, planned supply precedes entry and Budget overlaps",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.hkgb.gov.hk/en/statistics/indicativepricings.html",
+     "title": "HKGB indicative reference time",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.hkgb.gov.hk/en/statistics/statistic.html",
+     "title": "Programme transition",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.hkma.gov.hk/media/eng/doc/market-data-and-statistics/monthly-statistical-bulletin/T100501.xls",
+     "title": "HKMA newer HKD issue dates and allotment",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20261009e3a1.pdf",
+     "title": "Tentative HKD tender and settlement. HKD bn. Annex 1",
+     "date": "2026-10-09"
+    },
+    {
+     "url": "https://www.fso.gov.hk/eng/blog/blog20261213.htm",
+     "title": "Financial Secretary, Innovation makes life better",
+     "date": "2026-12-13"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BOVESPA|DN|2027-02-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "EM investors may cut risk together, but local foreign selling is inconsistent",
+   "story": "EM weakness partly explains the local reversal. EEM fell in all ten recent windows and ACWI fell in nine. Brazilian shares fell only eight times in the preceding 27 years. In 2026 the local index lost 5.86% while nonresidents bought R$6.91 billion. Carnival is already over by the 2027 entry. The MSCI adjustment could draw orders at the February close, with direction unknown.",
+   "holds_2027": "unclear, February rebalance known, direction still open",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://arquivos.b3.com.br/bdi/download/bdi/2026-03-10/BDI_02_20260310.pdf",
+     "title": "B3 Boletim Diário, cumulative participant turnover to 2026-03-06 (R$ 000)",
+     "date": "2026-03-10"
+    },
+    {
+     "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-03-12/BDI_02_20250312.pdf",
+     "title": "B3 Boletim Diário, cumulative participant turnover to 2025-03-10 (R$ 000)",
+     "date": "2025-03-12"
+    },
+    {
+     "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-02-24/BDI_02_20250224.pdf",
+     "title": "B3 Boletim Diário, cumulative participant turnover to 2025-02-20 (R$ 000)",
+     "date": "2025-02-24"
+    },
+    {
+     "url": "https://www.b3.com.br/pt_br/noticias/como-era-a-bolsa-de-valores-em-1994.htm",
+     "title": "B3, Como era a bolsa de valores em 1994",
+     "date": "2024-07-05"
+    },
+    {
+     "url": "https://investnews.com.br/financas/quarta-feira-de-cinzas-o-que-o-ibovespa-fez-em-carnavais-passados/",
+     "title": "InvestNews, Carnival 2020 retrospective",
+     "date": "2024-02-14"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EWZ|DN|2027-02-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "EM selling can hit Brazilian stocks and the real together. ETF exits are irregular",
+   "story": "Local stocks drove the decline. The February close matters. On 28 February 2025 MSCI deleted six Brazilian stocks and foreigners sold R$1.23 billion net. Yet EWZ fell on five of six review dates before the 2023 rule change with no net deletions. Its own shares outstanding showed little relationship to returns.",
+   "holds_2027": "unclear, likely rebalance at exit, no known redemption",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://aprendervalor.bcb.gov.br/content/ri/relatorioinflacao/200203/RELINF200203-ri200203c3p.pdf#page=20",
+     "title": "BCB, March 2002 inflation report, capital markets",
+     "date": "2002-03"
+    },
+    {
+     "url": "https://arquivos.b3.com.br/bdi/download/bdi/2025-02-25/BDI_02_20250225.pdf",
+     "title": "B3 Boletim Diário, cumulative participant turnover to 2025-02-21 (R$ 000)",
+     "date": "2025-02-25"
+    },
+    {
+     "url": "https://arquivos.b3.com.br/bdi/download/bdi/2024-02-23/BDI_02_20240223.pdf",
+     "title": "B3 Boletim Diário, cumulative participant turnover to 2024-02-21 (R$ 000)",
+     "date": "2024-02-23"
+    },
+    {
+     "url": "https://investnews.com.br/financas/quarta-feira-de-cinzas-o-que-o-ibovespa-fez-em-carnavais-passados/",
+     "title": "InvestNews, Carnival 2020 retrospective",
+     "date": "2024-02-14"
+    },
+    {
+     "url": "https://app2.msci.com/webapp/index_ann/DocGet?format=html&lang=en&pub_key=8yAwiI%2FqtNY%3D",
+     "title": "MSCI transition to quarterly comprehensive index review schedule",
+     "date": "2023-02-09"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_AU_GOV_2Y|DN|2027-02-22": {
+   "verdict": "PARTIAL",
+   "mechanism": "IGB adjusts bond holdings for month-end. Larger changes poorly explain yield moves",
+   "story": "Yields fell on fifteen of twenty final sessions and in seventeen final weeks. AusBond excludes bonds with under one month left. The only March maturity in the 2007–26 F16 panel came in 2019, a losing year. No March 2027 redemption appears on the current roster. US removal pressure also fails the size test. Tracker IGB added duration in all twelve observable final sessions, but October extensions were larger. RBA minutes coincide with wages on 23 February.",
+   "holds_2027": "unclear, timing fits but no domestic March maturity identified",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.anz.com/documents/economics/LPIDec06.pdf#page=1",
+     "title": "ANZ December-quarter wage note",
+     "date": "2007-02-21"
+    },
+    {
+     "url": "https://www.abc.net.au/news/2007-02-08/unemployment-rate-falls-to-lowest-level-in-30-years/2189738",
+     "title": "ABC January labour release",
+     "date": "2007-02-08"
+    },
+    {
+     "url": "https://www.anz.com/Documents/FXOnline/080214_morning.pdf#page=2",
+     "title": "ANZ Australian Morning Note, calendar for 14 February",
+     "date": "2008-02-14"
+    },
+    {
+     "url": "https://www.blackrock.com/au/products/251979/ishares-ubs-treasury-fund/1535604546388.ajax?fileType=xls&fileName=iShares-Treasury-ETF_fund&dataType=fund",
+     "title": "BlackRock IGB Historical Prices daily shares and NAV",
+     "date": "through 2026-12-31"
+    },
+    {
+     "url": "https://www.blackrock.com/au/products/251979/ishares-ubs-treasury-fund/1478358644060.ajax?fileType=csv&fileName=IGB_holdings&dataType=fund&asOfDate=20190228",
+     "title": "IGB holdings. URLs for all daily files in late_igb*.csv",
+     "date": "2019-02-28"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_AU_GOV_3Y|DN|2027-02-22": {
+   "verdict": "PARTIAL",
+   "mechanism": "IGB adjusts bond holdings for month-end. Larger changes poorly explain yield moves",
+   "story": "The three-year is almost the same trade as the two-year. Fourteen of twenty month-end sessions saw yields fall, but the earlier twelve years produced only five winning windows. In 2021 actual RBA purchases distorted the short end. Wages fell inside only seven of twenty observations. IGB added the most duration in the losing 2019 window. In 2027 wages and the minutes coincide, and monthly CPI is provisionally due next day.",
+   "holds_2027": "unclear, timing fits but no domestic March maturity identified",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.anz.com/documents/economics/LPIDec06.pdf#page=1",
+     "title": "ANZ December-quarter wage note",
+     "date": "2007-02-21"
+    },
+    {
+     "url": "https://www.abc.net.au/news/2007-02-08/unemployment-rate-falls-to-lowest-level-in-30-years/2189738",
+     "title": "ABC January labour release",
+     "date": "2007-02-08"
+    },
+    {
+     "url": "https://www.anz.com/Documents/FXOnline/080214_morning.pdf#page=2",
+     "title": "ANZ Australian Morning Note, calendar for 14 February",
+     "date": "2008-02-14"
+    },
+    {
+     "url": "https://www.blackrock.com/au/products/251979/ishares-ubs-treasury-fund/1535604546388.ajax?fileType=xls&fileName=iShares-Treasury-ETF_fund&dataType=fund",
+     "title": "BlackRock IGB Historical Prices daily shares and NAV",
+     "date": "through 2026-12-31"
+    },
+    {
+     "url": "https://www.blackrock.com/au/products/251979/ishares-ubs-treasury-fund/1478358644060.ajax?fileType=csv&fileName=IGB_holdings&dataType=fund&asOfDate=20190228",
+     "title": "IGB holdings. URLs for all daily files in late_igb*.csv",
+     "date": "2019-02-28"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_UK_REAL_5Y|DN|2027-02-23": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: inflation hedgers could buy linkers, but RPI always came earlier",
+   "story": "Five-year real yields fell in seventeen of twenty years, but in only nine of the preceding twenty-two. The nominal gilt alone fell twelve times. Inflation compensation rose fourteen times and explains much of the 2022 outlier. None of the last twenty January RPI releases landed in this late window. The 2027 release is again early and the DMO may sell linkers on 24 February.",
+   "holds_2027": "unclear, month-end yes, tender direction depends on security choice",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2022/march-2022",
+     "title": "March MPC minutes on invasion of Ukraine",
+     "date": "2022-03"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/-/media/boe/files/news/2007/february/mpc-february-2007.pdf#page=1",
+     "title": "BoE interest rate decision",
+     "date": "2007-02-08"
+    },
+    {
+     "url": "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=ishares-uk&locale=en_GB&portfolioId=251717&component=fundDownloadV2&userType=individual",
+     "title": "BlackRock INXG historical NAVs and Ex-Date",
+     "date": "through 2026-12-30"
+    },
+    {
+     "url": "https://www.ishares.com/uk/individual/en/products/269670/ishares-index-linked-gilt-index-fund-uk?siteEntryPassthrough=true&switchLocale=y",
+     "title": "BlackRock index-linked gilt fund, benchmark",
+     "date": "2026-11-11"
+    },
+    {
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-actuaries-uk-gilts-index-series-ground-rules.pdf#page=11",
+     "title": "FTSE Actuaries UK Gilts rules 5.2.1–2",
+     "date": "2026-02"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPUSD|DN|2027-02-23": {
+   "verdict": "PARTIAL",
+   "mechanism": "Funds reset currency hedges at month-end. Dollar demand dominates recent declines",
+   "story": "The common dollar leg explains more of the recent move than a standing sterling seller. The peer basket fell nine times against the dollar and sterling beat the Australian dollar six times. The month-end session was weak in eight years, yet US versus UK equity performance predicts little over five sessions. The February 2027 fix is on the 26th. The MPC is earlier and the spring forecast has no confirmed date here.",
+   "holds_2027": "unclear, month-end recurs, order direction unknown",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://econpapers.repec.org/article/eeefinmar/v_3a22_3ay_3a2015_3ai_3ac_3ap_3a50-72.htm",
+     "title": "EconPapers: Equity hedging and exchange rates at the London 4p.m. fix",
+     "date": "2015"
+    },
+    {
+     "url": "https://www.poundsterlinglive.com/usd/8604-gbp-to-usd-month-end",
+     "title": "US Dollar Buying seen at Month-End Leaving Pound-to-Dollar Rate Exposed Today Warn Analysts",
+     "date": "2018-02-28"
+    },
+    {
+     "url": "https://www.gov.uk/government/speeches/pm-statement-to-the-house-of-commons-26-february-2019",
+     "title": "PM statement to the House of Commons: 26 February 2019 - GOV.UK",
+     "date": "2019-02-26"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+     "title": "Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes | Bank of England – the UK's central bank",
+     "date": "2026-12-17"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/news/2025/december/mpc-dates-for-2027",
+     "title": "Monetary Policy Committee dates for 2027 | Bank of England – the UK's central bank",
+     "date": "2025-12-18"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "VXEEM|UP|2027-02-23": {
+   "verdict": "PARTIAL",
+   "mechanism": "EM investors may buy protection on equity declines. Actual option orders are unknown",
+   "story": "The selloff helps explain this move. EEM fell nine times and developed-market ETF volatility rose seven times. VXEEM still exceeded a rolling spot-based estimate in eight windows, so some independent repricing is possible. No recurring signed orders were found. The likely 26 February 2027 MSCI adjustment lies inside the trade, and the March Fed meeting already sits inside its thirty-day horizon.",
+   "holds_2027": "unclear, rebalance likely, hedge demand unverified",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG12-021.pdf",
+     "title": "Cboe circular RG12-021, benchmark description",
+     "date": "2012-01-30"
+    },
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+     "title": "Federal Reserve revised 2027 meeting calendar",
+     "date": "2026-11-12"
+    },
+    {
+     "url": "https://ideas.repec.org/a/eee/ememar/v37y2018icp17-31.html",
+     "title": "Badshah et al., Emerging Markets Review 37, 17–31",
+     "date": "2018"
+    },
+    {
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2016.htm",
+     "title": "Federal Reserve, 2016 FOMC scheduled March date",
+     "date": "2016-03-16"
+    },
+    {
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2015.htm",
+     "title": "Federal Reserve, 2015 FOMC scheduled March date",
+     "date": "2015-03-18"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "VXEWZ|UP|2027-02-23": {
+   "verdict": "PARTIAL",
+   "mechanism": "Brazil hedgers may pay more during EM selloffs, but VIX often moves alongside",
+   "story": "Brazil risk and US volatility partly explain this pattern. EWZ fell and VIX rose nine times each. There is some older support, yet in 2016 Brazil rallied hard while implied volatility rose too. The March 2027 EWZ options already carry a higher ATM volatility than February. Carnival ends well before the trade.",
+   "holds_2027": "unclear, the March premium is visible and realised stress is unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG12-043.pdf",
+     "title": "Cboe circular RG12-043, benchmark description",
+     "date": "2012-03-06"
+    },
+    {
+     "url": "https://ideas.repec.org/a/eee/glofin/v35y2018icp138-146.html",
+     "title": "Dutta, Global Finance Journal 35, 138–146",
+     "date": "2018"
+    },
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+     "title": "Federal Reserve revised 2027 meeting calendar",
+     "date": "2026-11-12"
+    },
+    {
+     "url": "https://ideas.repec.org/a/eee/ememar/v37y2018icp17-31.html",
+     "title": "Badshah et al., Emerging Markets Review 37, 17–31",
+     "date": "2018"
+    },
+    {
+     "url": "https://www.infomoney.com.br/mercados/ibovespa-hoje-bolsa-de-valores-ao-vivo-03032026/",
+     "title": "InfoMoney, Ibovespa during the Iran conflict",
+     "date": "2026-03-03"
+    }
+   ],
+   "verified_at": "2026-12-31"
   }
  }
 }
