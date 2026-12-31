@@ -68,7 +68,7 @@ verified stories live on the separate branch `seasonality-stories` (the data bra
 
 ## Attention signals
 
-Select **Attention signals** beside Attention to scan the next ten local closes. **Following 10 sessions**
+**Attention signals** is the view the tab opens on (his ask 31 Dec 2026). It scans the next ten local closes. **Following 10 sessions**
 loads entries 11–20 on demand. Each exit is 3–10 sessions after its entry, using the same market calendar.
 Joint calendars require every leg to be open. Approximate dates use weekdays excluding 1 January and
 25 December when the calendar is missing or unsupported. Historical windows start at the close on or
@@ -79,7 +79,8 @@ magnitude of at least 0.3%, 4 bp, 1 vol point or 5 pips. A flat year counts agai
 Three lookbacks must qualify in one direction. A qualifying vote the other way rules out the window.
 The best window has the most votes, then the highest 10Y and 20Y hit rates, then the largest absolute
 10Y median, earliest entry and shortest hold. **Nearby** checks adjacent entries and holds within the
-displayed ten-session grid for 8/10 or better in the same direction, including unselected holds.
+displayed ten-session grid for 8/10 or better in the same direction, including unselected holds: 3/8 means three
+of the eight neighbouring windows also worked. A late or mismatched price source is marked under the ticker.
 
 Open a row for individual years and research from the `signals` map in `stories.json`, keyed by
 `ID|UP|YYYY-MM-DD` or `ID|DN|YYYY-MM-DD`. Tested odds appear here when available. The scanner alone
