@@ -117,6 +117,8 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [154](docs/status/154.md) · Sat 2 Jan · Backfill of X writers ends (56 of 96 accounts read on 30 Dec), then its 06:30 routine goes off.
 - [140](docs/status/140.md) · 29 Dec 10:15 · Check delivery of the writing-only proposal for 31 Dec — no result recorded.
 - [62](docs/status/62.md) · 30 Dec · Weekly yield, gold and silver studies on Technicals skip holiday weeks and stay at 18 Dec until after 8 Jan; the fix changes the frozen bar builder. Bank Indonesia, Banca d'Italia, Korean exports and IMF port calls still open.
+- [139](docs/status/139.md) · Fri 1 Jan 09:45 · First "missed by the page" run that opens the attachment; check it compared.
+- Voices and Questions stay visible, marked paused since 22 Dec (his card 31 Dec, [62](docs/status/62.md)).
 - [136](docs/status/136.md) · Fri 1 Jan · First night of Neon's notes check and of the web searches from Gemini's own schedule: look at the result. Sun 3 Jan: compare with Antigravity's searches.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
 - [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.

@@ -75,3 +75,23 @@ test('Technicals: reads, running week and a snapshot without the fields', async 
   await click('[data-ovtf=DW]');
   assert.match(el.textContent, /No daily against weekly comparison in this snapshot/);
 });
+
+test('Technicals: a currency week with 25 December says which week it shows', async t => {
+  const now = '2026-12-31T09:16:00Z', vote = {net:1, bull:1, bear:0, fresh:0, fresh1:0, fresh3:0, fresh5:0, bull_studies:[], bear_studies:[], fresh_studies:[],
+    available:1, without_family:{}, bull_raw:1, bear_raw:0, strength:100, fresh_s1:0, fresh_s2:0, fresh_s3:0, fresh_s5:0};
+  const asset = (id, group, weekly) => ({id, name:id, group, daily:'2026-12-30', weekly, weeklySession:weekly === '2026-12-25' ? '2026-12-24' : weekly, status:'fresh', weeklyStatus:'fresh',
+    barType:'ohlc', as_of:'2026-12-31', last_bar_date:'2026-12-30', sessions_behind:0, underlying:id});
+  const assets = [asset('EURUSD', 'FX G10', '2026-12-18'), asset('SPX', 'Indices', '2026-12-25')];
+  const index = {schema:1, build_id:'c'.repeat(20), as_of:'2026-12-31', snapshot_utc:now, studies:[], assets, leaders:{},
+    confluence:{D:{EURUSD:vote, SPX:vote}, W:{EURUSD:vote, SPX:vote}}};
+  const {w, el} = dom(t, {'indicators.json':index});
+  w.Date.now = () => Date.parse(now);
+  w.eval(readFileSync('site/technicals.js', 'utf8'));
+  await w.MacroDeskTechnicals.render(el, {esc:x => String(x ?? ''), active:() => true});
+  await settle();
+  assert.doesNotMatch(el.textContent, /closes ago/);
+  el.querySelector('[data-ovtf=W]').click(); await settle();
+  assert.match(el.textContent, /Currencies: week to 2026-12-18, 7 closes ago/);
+  assert.match(el.querySelector('tr[data-row=EURUSD]').textContent, /holiday week left out, 7 closes since/);
+  assert.doesNotMatch(el.querySelector('tr[data-row=SPX]').textContent, /holiday week/);
+});

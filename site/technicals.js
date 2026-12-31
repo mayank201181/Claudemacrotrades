@@ -307,10 +307,30 @@
         ${issue ? `<div class="ti-comparison-issue" role="status">${safe(issue)} ${index.assets.some(a => 'sessions_behind' in a) ? '<button type="button" data-refresh-comparisons>Retry</button>' : ''}</div>` : ''}`;
     }
 
+    // A currency week with 25 Dec or 1 Jan has four closes and is left out of the weekly studies (as in the tested history),
+    // so an older week can be current under the rule. Say so, with the closes since.
+    function leftOut(asset) {
+      if (!asset.group?.startsWith('FX') || asset.id === 'DXY') return null;
+      const from = Date.parse(asset.weekly), to = Date.parse(asset.daily);
+      let since = 0, short = false;
+      for (let t = from + DAY; t <= to; t += DAY) {
+        const weekday = new Date(t).getUTCDay();
+        if (weekday > 0 && weekday < 6 && !fxHoliday(t)) since++;
+        if (weekday === 5 && [0,1,2,3,4].some(i => fxHoliday(t - i * DAY))) short = true;
+      }
+      return short ? since : null;
+    }
+    function holidayNote(rows) {
+      const old = rows.filter(a => status(a,'W') === 'fresh' && leftOut(a));
+      if (!old.length) return '';
+      const to = old.map(a => a.weekly).sort().at(-1), since = Math.max(...old.map(leftOut));
+      return `<p class="ti-note"><b class="ti-lag">Currencies: week to ${safe(to)}, ${since} closes ago.</b> A week with 25 December or 1 January has four closes and is left out, as in the tested history. “Daily vs weekly” includes it and runs to the latest close.</p>`;
+    }
     function barStamp(asset, timeframe) {
       const s = status(asset, timeframe);
       const n = s === 'stale' && sessionLag(asset, timeframe);
-      const label = s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : s === 'stale' ? 'source stale' : 'unavailable';
+      const old = s === 'fresh' && timeframe === 'W' ? leftOut(asset) : null;
+      const label = old ? `holiday week left out, ${old} closes since` : s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : s === 'stale' ? 'source stale' : 'unavailable';
       return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${label ? ' · <b class="ti-lag">' + safe(label) + '</b>' : ''}</small>`;
     }
     // Older releases may omit the clock. Keep their original rows, but
@@ -682,7 +702,7 @@
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. A tie is flat. Without directional votes there is no score. Drop one family recalculates both net raw votes and strength on the same bar, omitting cases with no votes left. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
       const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
-      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + filters + note +
+      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + (frame === 'W' ? holidayNote(rows.map(r => r.asset)) : '') + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="${frame}" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
     function boards() {
