@@ -13,9 +13,9 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 |---|---|---|
 | [News](docs/status/157.md) | Package closes when both source checks are in, about 07:50 to 08:00 | Opens on Neon. Buttons Neon and Opus 5.6 (Grok and Codex pages ended 30 Dec). 25 items a page, the rest in a closed list. Opus page written in its own thread from 31 Dec, no Duet. Code publishes from Drive. |
 | Writers | 30–31 Dec, pages about 30 to 40 minutes after the package | From 31 Dec two: Opus 5.6 high in its own thread and Neon, from one shared package. The Opus mail carries the full page with charts. |
-| Readers | Overnight | From the night to 1 Jan Codex alone, twice; Grok's reading is paused (his words 31 Dec 08:43), Neon in the Gemini app is the backup. Neon checks Codex's notes if it can, otherwise they go unchecked (31 Dec 08:51). Codex and Grok have buttons beside the Opus 5.6 and Neon digests on YouTube and Podcast ([161](docs/status/161.md)); lists on Substack too. |
+| Readers | Overnight | From the night to 1 Jan Codex alone, twice; Grok's reading is paused (his words 31 Dec 08:43), Neon in the Gemini app is the backup. Neon in the Gemini app checks Codex's notes from tonight ([136](docs/status/136.md)); what it cannot finish goes to the writers marked unchecked (31 Dec 08:51). Codex and Grok have buttons beside the Opus 5.6 and Neon digests on YouTube and Podcast ([161](docs/status/161.md)); lists on Substack too. |
 | [Codex](docs/status/151.md) | Nightly 00:25 to about 07:35 | Reads all sources twice, checks no notes, on the cloud machine, Mac closed; worked on 31 Dec. |
-| Gemini from 30 Dec | Writers expected 08:15, latest 08:40 | Neon alone reads and writes in Gemini. Start the fact checks by hand. Local and subject searches 23:00. |
+| [Gemini order files](docs/status/136.md) | 22:03, 01:20, 05:17, 07:02 | From 31 Dec: seven daily Neon tasks do what an order file in Drive says (notes check, web searches), steered from the cloud, Mac closed. Local and subject searches 23:00. |
 | Gemini inputs | 02:00–07:00 | GRES 02:00/03:00, makers 03:00/04:00, market searches 03:00/04:00/07:00, analogs and scenarios 04:00, AI 05:00, preview 06:05. |
 | Gemini updates | 06:10, 06:12, 06:40 | Marker checks closes independently. Maker checker follows. Pipeline still supplies correlation inputs. 23:00 sweep. Checks at 15:00 weekdays and 17:00 daily. |
 | Morning sources | 04:03–06:44 | Slack via Drive 04:03, transcripts 04:20 (expanded 30 Dec), freezes 04:33/06:44, Opus YouTube 05:00 and Podcast 06:00, inbox 06:02. |
@@ -108,7 +108,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [78](docs/status/78.md) · 27 Dec · Verify first Sunday brief by 18:30 — no result recorded.
 - [71](docs/status/71.md) · 27 Dec · Confirm first revised Gemini digest reads and independent Marker comparison — no result recorded.
 - [154](docs/status/154.md) · 27 Dec · Reassess Grok prompts on the 4.8 release.
-- [140](docs/status/140.md) · Fri 1 and Sat 2 Jan · Antigravity's check of the 25 full items on Opus and Neon, in the cloud. 13.7% of its week left 31 Dec 08:31 SGT, refresh Sun 3 Jan 05:46; its 50 web searches move to Gemini's own schedule if good enough.
+- [140](docs/status/140.md) · Fri 1 and Sat 2 Jan · Antigravity's check of the 25 full items on Opus and Neon, in the cloud. 13.7% of its week left 31 Dec 08:31 SGT, refresh Sun 3 Jan 05:46; its 50 web searches run on Gemini's schedule these two days, on both from Sun 3 Jan (his tap 31 Dec 08:44).
 - [32](docs/status/32.md) · 28 Dec · Refresh installed Access.gs to point code emails to Admin.
 - [133](docs/status/133.md) · 28 Dec · Align Asian equity and FX closes. Fill database event and consensus gaps separately from Watch.
 - [155](docs/status/155.md) · 28 Dec · Investigate four incomplete archived editions and three outstanding ingest tests.
@@ -118,9 +118,8 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [154](docs/status/154.md) · Sat 2 Jan · Backfill of X writers ends (56 of 96 accounts read on 30 Dec), then its 06:30 routine goes off.
 - [140](docs/status/140.md) · 29 Dec 10:15 · Check delivery of the writing-only proposal for 31 Dec — no result recorded.
 - [62](docs/status/62.md) · 30 Dec · Weekly yield, gold and silver studies on Technicals skip holiday weeks and stay at 18 Dec until after 8 Jan; the fix changes the frozen bar builder. Bank Indonesia and IMF port calls still open.
-- [136](docs/status/136.md) · 30 Dec · First full check of the notes done 30 Dec 09:41 (Neon and Codex). Decide who checks from 1 Jan and how to automate overnight starts. Trial of web searches on Neon 31 Dec; move 1 Jan if it holds.
+- [136](docs/status/136.md) · Fri 1 Jan · First night of Neon's notes check and of the web searches from Gemini's own schedule: look at the result. Sun 3 Jan: compare with Antigravity's searches.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
-- [140](docs/status/140.md) · 31 Dec 06:40 and 08:50 · Antigravity's 50 web searches beside Neon's trial, then its check of the 25 full items on Opus and Neon. 29% of its week left on 30 Dec 15:20.
 - [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
 - [151](docs/status/151.md), [157](docs/status/157.md) · 1 Jan · Codex reads alone from tonight, about 8 to 10 points of its week a night. First run of Neon as checker of Codex's notes.
