@@ -597,5 +597,10 @@ def test_take_keeps_a_drive_answer_and_refuses_another_file(late, tmp_path, caps
         f"##### VIDEO {V3}\r\n\r\n\r\nSPEECH\r\n\r\n\r\n[00:00] Oil is up.\r\n\r\n\r\n##### END {V3}\r\n", newline="")
     assert late.read_listened()[V3] == "[00:00] Oil is up."
     (tmp_path / "listened" / "blank_lines.txt").unlink()
+    # and when Docs turns the marks into headings, their signs are gone from the export (all five of 31 Dec)
+    got.write_bytes(b"\xef\xbb\xbf" + (f"VIDEO {V3}\r\nSPEECH\r\nVIDEO CAST 7. Oil is up.\r\n##### END {V3}\r\n"
+                                       f"VIDEO {V1[:-1]}x\r\nSPEECH\r\ncut off").encode())
+    assert late.main(["take", str(got)]) == 0 and "1 of them new" in capsys.readouterr().out
+    assert late.read_listened() == {V1: "Gold at 4,300.", V2: "Gold at 4,300.", V3: "VIDEO CAST 7. Oil is up."}
     got.write_text("nothing here")
-    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 2
+    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 3
