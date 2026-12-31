@@ -1,0 +1,14 @@
+# Versions used for the D17 snapshot on CPython 3.12, Linux.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+Pillow==13.0.0
+exchange-calendars==4.13.4
+holidays==0.111
+pandas-market-calendars==5.7.3
+pyarrow==27.0.0
+openpyxl==3.1.5
+lxml==6.1.1
+zstandard==0.25.0
+xlrd==2.0.1

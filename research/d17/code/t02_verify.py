@@ -46,7 +46,17 @@ def test_timing():
 
 
 def test_accounting(tests, pool):
-    assert len(tests) == 2490 and len(pool) == 404
+    assert len(tests) == 2514 and len(pool) == 404
+    extra = load('earlier_hour')
+    assert extra.groupby('market').size().to_dict() == {'NKY':204,'SPX':156}
+    assert extra.overlap_abs_bp.count()==59 and extra.overlap_abs_bp.max()<.001
+    assert len(tests[tests.rule=='b60_archive'])==24
+    for market,z in extra.groupby('market'):
+        raw = load("events_"+market)
+        got = raw.loc[raw.rule.eq('b60_archive')].set_index('signal').side
+        exp = z.loc[(z.day_bp*z.hour_bp)>0].set_index('signal').day_bp
+        assert set(got.index)==set(exp.index)
+        assert np.array_equal(got.reindex(exp.index).values, np.where(exp>0,'long','short'))
     assert not tests.duplicated(["market", "rule", "side", "question", "h"]).any()
     assert (tests.triggers == tests.n + tests.no_trend + tests.unpriced + tests.unmatched).all()
     for tab in [tests, pool]:

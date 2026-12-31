@@ -3,7 +3,7 @@
     "topic": 1,
     "headline": "The 24 December S&P breakout had worse barrier odds than all nine resolved cases",
     "n": 9,
-    "base_rate": "1950–30 Dec 2026, close through the bounce to first strict record or lower low. Driftless 7.83 of 9 expected, prior-path replay 8.45. At +63 sessions net positive 6/9 vs 68.7% on 10,555 ordinary closes above both means.",
+    "base_rate": "1950–30 Dec 2026, close through the bounce to first strict record or lower low. Driftless 7.83 of 9 expected, matching both observed distances on all dates 8.17, prior-path replay 8.45. At +63 sessions net positive 6/9 vs 68.7% on 10,555 ordinary closes above both means.",
     "grade": "D",
     "caveat": "THIN. The ninth historical observation requires carrying a 1929 peak into 1954. Original chart roster unavailable. The 24 Dec 2026 signal is unresolved. No December breakout on daily highs and lows.",
     "assets": [
@@ -25,7 +25,7 @@
     "n": 925,
     "base_rate": "Nikkei ≥0.5 prior ATR up gap, reported open to second subsequent close. Long +34.3 bp after 5 bp vs −3.3 bp on 7,013 same-trend ordinary dates. Positive 57.4% vs 50.8%.",
     "grade": "C",
-    "caveat": "Calculated index opens can mix staggered prints. The independent execution clock is THIN at five calendar half-years. Continuous futures include rolls. Exact cash-index last hours cover just 59 sessions.",
+    "caveat": "Calculated index opens can mix staggered prints. The independent execution clock is THIN at five calendar half-years. Continuous futures include rolls. The common final-hour sample spans 59 sessions. Longer S&P and Nikkei checks each span just two half-years.",
     "assets": [
       "S&P 500",
       "Nasdaq 100",
@@ -73,5 +73,92 @@
     ],
     "as_of": "2026-12-30",
     "why_rejected": "Two flat years inflate the apparent success rate. Strict narrowing has year-conditioned p=.141, adjusted 1.00. A 0.50 bp round trip leaves mean +2.07 vs −0.81 bp on the historical filter but −0.96 vs −0.95 from S1 to S5. Across all eight SOFR Januaries since 2019, mean net −1.09 vs −0.81 over 85 other openings. Keep the supply calendar, pass on a standalone receiver against short Treasuries. Revisit with prospectively timed SOFR fills and evidence of issuer receiving."
+  },
+  {
+    "topic": 5,
+    "headline": "Both sub-17 VIX volatility overshoots at 21 sessions followed 2018 corrections",
+    "n": 3,
+    "base_rate": "First VIX close below 17 within sessions 1–10 of a 10% correction low, 1990–30 Dec 2026. S&P next open to +21 positive 1/3 vs 329/529 eligible post-low dates. Signal-close realised volatility through +21 less VIX median +3.04 vs −5.23 vol points. Separate below-median threshold positive 3/4 vs 305/488.",
+    "grade": "scan",
+    "caveat": "THIN. All three sub-17 precedents are since 2010. Two share 2018. Recovery days overlap. Credit has a two-session information lag and the VIX mark is an implied proxy. December 2026 remains unresolved at +21.",
+    "assets": [
+      "S&P 500",
+      "VIX",
+      "VIX3M",
+      "VVIX",
+      "US HY OAS",
+      "USDJPY",
+      "AUDJPY",
+      "DXY",
+      "US 10y",
+      "US 2s10s",
+      "Fed"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "The sub-17 cases realised above VIX twice in three starts, vs 131/529 recovery dates, two-tail p=.306. Both overshoots still had VIX above its yearly median. The one below both thresholds gained 7.65% in the S&P and realised 4.64 vol points under VIX. All 4,041 adjusted label tests reach 1.00. Four linked confirmations and one regime flag on 23 December leave just one earlier case in the same two majority buckets. This scan describes outcomes without inferring an option P&L."
+  },
+  {
+    "topic": 6,
+    "headline": "Equity declines accounted for most first-week convergence between European highs and EURUSD lows",
+    "n": 18,
+    "base_rate": "52-week closing extremes within five FX sessions, 40-session spacing. FX from later NY17 close, shares from next opens. By US close +5 EURUSD beat shares in EUR on 12/18 vs 2,709/5,942 ordinary dates. Europe beat the S&P in USD on 6/18 vs 2,964/5,942.",
+    "grade": "scan",
+    "caveat": "The 30 Dec AEX and OMXS30 records repeated inside the 3 Dec episode. Incomplete early histories and asynchronous conversions. The longer record-high check has only nine episodes. Entries overlap at 63 sessions.",
+    "assets": [
+      "AEX",
+      "OMX Stockholm 30",
+      "DAX",
+      "EURO STOXX 50",
+      "EURUSD",
+      "USDSEK",
+      "S&P 500"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "At +5 equity declines dominated in 9/18 vs 1,831/5,942, euro rises in 3/18 vs 878/5,942. Year-block p=.046 for any narrowing, 1.00 adjusted. Counting every joint date yields just 53/109 vs 2,709/5,942. On the same 15 complete episodes the gap narrowed 10, 4 and 3 times by +5, +21 and +63 vs 2,382, 2,272 and 2,077 of 5,171. The initial equity response remains visible with longer price archives and delayed entry. Descriptive only."
+  },
+  {
+    "topic": 7,
+    "headline": "Mainland iron ore, nickel and aluminium set 12-month lows on 21–23 Dec. Three-of-five breadth on 15–30 Dec occurred in 1/9 observable Decembers vs 2/99 other months.",
+    "n": 6,
+    "base_rate": "Separate CNY contract archive, first 12-month closing low on 15–31 Dec to +21 sessions up 5/6, median +1.93%, vs 31/77 and −0.43% for 15th to month-end Jan–Nov lows. Through the last Dec close up 5/6 vs 34/77, then 4/6 vs 31/77.",
+    "grade": "scan",
+    "caveat": "THIN. The 1995–28 Aug 2026 archive has uneven coverage. Today's main-contract panel starts in 2016. No historical 12-month December observation in the archive shared the current rising Fed regime. PMI below 50 has two precedents.",
+    "assets": [
+      "SHFE aluminium",
+      "SHFE copper",
+      "SHFE nickel",
+      "SHFE zinc",
+      "DCE iron ore",
+      "USD futures and ETC proxies",
+      "AUDUSD",
+      "USDCLP",
+      "Shanghai Composite",
+      "China NBS manufacturing PMI"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "Counting repeated 12-month lows gave 14/15 gains from 15–31 Dec to +21 sessions vs 104/219 for Jan–Nov. Nine prints came from 1997 copper. First lows gave 5/6 vs 31/77, one-sided within-year chance 6.9%, falling to 3/6 vs 31/75 at +42. AUDUSD rose 6/6 to year-end vs 37/76 to other month-ends. Equal-duration windows across 22 other Decembers gave 100/132 gains and a 15.6% chance of six gains. The breadth is unusual. Seasonality and thin samples limit any directional inference."
+  },
+  {
+    "topic": 8,
+    "headline": "Low-momentum shares led in all 11 ten-session January windows after a December drawdown and rebound",
+    "n": 11,
+    "base_rate": "Final December close to tenth January S&P session, 1950–2025 formation years. Inverse French momentum positive 11/11 vs 51/76, median +5.35 vs +0.95 pp. S&P positive 7/11 vs 48/76. Calendar-year losers led 5/6 vs 14/30.",
+    "grade": "scan",
+    "caveat": "The French sort skips the latest month. The calendar-year sort is THIN and subject to survivor bias. Only two post-2009 signals. December 2026 remains open at the 30 December cutoff. Story unknown.",
+    "assets": [
+      "S&P 500",
+      "French SMB",
+      "French momentum",
+      "S&P constituent quintiles",
+      "Russell 2000",
+      "Russell 1000",
+      "S&P 600",
+      "S&P 500 Equal Weight",
+      "RSP",
+      "SPY",
+      "VIX"
+    ],
+    "as_of": "2026-12-30",
+    "why_rejected": "The 11/11 momentum result has two-sided p 1.27%, 100% after 180 comparisons. Most of the average spread accrued by session five. Direct calendar losers still led 6/6 vs 15/30 through 14 January, but missing securities restrict that evidence. All 11 drawdowns had some rebound. Requiring half the loss back left S&P gains in 2/6 vs 48/76 through session ten. Descriptive scan only."
   }
 ]

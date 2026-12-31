@@ -1,0 +1,2 @@
+url,utc,status,purpose
+https://freeserv.dukascopy.com/2.0/index.php?path=chart%2Fjson3&instrument=EUR%2FUSD&offer_side=BID&interval=1HOUR&time_direction=P&last_update=1485907200000&limit=6500&splits=true&stocks=true&jsonp=a45,2026-12-31T00:59:16+00:00,HTTP Error 403: Forbidden,Check for an independent NY17 mark on late 2016 / early 2017 gaps

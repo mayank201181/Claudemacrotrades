@@ -16,7 +16,7 @@ from verify_priority import BASE, provenance
 
 
 def local_links(root):
-    book = list(root.glob("*.md")) + list((root / "notes").glob("*.md"))
+    book = list(root.glob("*.md")) + list((root / "notes").glob("*.md")) + list((root / "code").glob("*.md"))
     pages = []
     for page in book:
         source = page.read_text()

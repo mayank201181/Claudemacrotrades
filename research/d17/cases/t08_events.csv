@@ -1,0 +1,433 @@
+year,signal_date,status,asset,unit,horizon,dec_start,dec_end,dec,jan_start,jan_end,result,n_sessions,dec_long,dec_short,jan_long,jan_short,peak_any,peak_half,nov_any,nov_half,peak_back_to_nov,trend,w5,w21,vix,fed,era
+1957,1957-12-31,closed,SPX,%,J5,1957-11-29,1957-12-31,-4.146691015,1957-12-31,1958-01-08,2.500625051,5.000000000,-4.146691015,,2.500625051,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SPX,%,J10,1957-11-29,1957-12-31,-4.146691015,1957-12-31,1958-01-15,2.500625051,10.000000000,-4.146691015,,2.500625051,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SPX,%,J5_J10,1957-11-29,1957-12-31,-4.146691015,1958-01-08,1958-01-15,0.000000000,5.000000000,-4.146691015,,0.000000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SPX,%,Jan14,1957-11-29,1957-12-31,-4.146691015,1957-12-31,1958-01-14,1.700416259,9.000000000,-4.146691015,,1.700416259,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,VIX,vol pts,J5,1957-11-29,1957-12-31,,1957-12-31,1958-01-08,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,VIX,vol pts,J10,1957-11-29,1957-12-31,,1957-12-31,1958-01-15,,10.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,VIX,vol pts,J5_J10,1957-11-29,1957-12-31,,1958-01-08,1958-01-15,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,VIX,vol pts,Jan14,1957-11-29,1957-12-31,,1957-12-31,1958-01-14,,9.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Russell 2000 - 1000,pp,J5,1957-11-29,1957-12-31,,1957-12-31,1958-01-08,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Russell 2000 - 1000,pp,J10,1957-11-29,1957-12-31,,1957-12-31,1958-01-15,,10.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Russell 2000 - 1000,pp,J5_J10,1957-11-29,1957-12-31,,1958-01-08,1958-01-15,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Russell 2000 - 1000,pp,Jan14,1957-11-29,1957-12-31,,1957-12-31,1958-01-14,,9.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SP600 - SPX,pp,J5,1957-11-29,1957-12-31,,1957-12-31,1958-01-08,,5.000000000,,-4.146691015,,2.500625051,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SP600 - SPX,pp,J10,1957-11-29,1957-12-31,,1957-12-31,1958-01-15,,10.000000000,,-4.146691015,,2.500625051,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SP600 - SPX,pp,J5_J10,1957-11-29,1957-12-31,,1958-01-08,1958-01-15,,5.000000000,,-4.146691015,,0.000000000,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SP600 - SPX,pp,Jan14,1957-11-29,1957-12-31,,1957-12-31,1958-01-14,,9.000000000,,-4.146691015,,1.700416259,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Equal - cap,pp,J5,1957-11-29,1957-12-31,,1957-12-31,1958-01-08,,5.000000000,,-4.146691015,,2.500625051,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Equal - cap,pp,J10,1957-11-29,1957-12-31,,1957-12-31,1958-01-15,,10.000000000,,-4.146691015,,2.500625051,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Equal - cap,pp,J5_J10,1957-11-29,1957-12-31,,1958-01-08,1958-01-15,,5.000000000,,-4.146691015,,0.000000000,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Equal - cap,pp,Jan14,1957-11-29,1957-12-31,,1957-12-31,1958-01-14,,9.000000000,,-4.146691015,,1.700416259,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,RSP - SPY,pp,J5,1957-11-29,1957-12-31,,1957-12-31,1958-01-08,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,RSP - SPY,pp,J10,1957-11-29,1957-12-31,,1957-12-31,1958-01-15,,10.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,RSP - SPY,pp,J5_J10,1957-11-29,1957-12-31,,1958-01-08,1958-01-15,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,RSP - SPY,pp,Jan14,1957-11-29,1957-12-31,,1957-12-31,1958-01-14,,9.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SMB,pp,J5,1957-11-29,1957-12-31,-0.940000000,1957-12-31,1958-01-08,2.050000000,5.000000000,-0.940000000,,2.050000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SMB,pp,J10,1957-11-29,1957-12-31,-0.940000000,1957-12-31,1958-01-15,2.870000000,10.000000000,-0.940000000,,2.870000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SMB,pp,J5_J10,1957-11-29,1957-12-31,-0.940000000,1958-01-08,1958-01-15,0.820000000,5.000000000,-0.940000000,,0.820000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,SMB,pp,Jan14,1957-11-29,1957-12-31,-0.940000000,1957-12-31,1958-01-14,3.150000000,9.000000000,-0.940000000,,3.150000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Low - high momentum,pp,J5,1957-11-29,1957-12-31,-8.380000000,1957-12-31,1958-01-08,6.080000000,5.000000000,-8.380000000,,6.080000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Low - high momentum,pp,J10,1957-11-29,1957-12-31,-8.380000000,1957-12-31,1958-01-15,5.740000000,10.000000000,-8.380000000,,5.740000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Low - high momentum,pp,J5_J10,1957-11-29,1957-12-31,-8.380000000,1958-01-08,1958-01-15,-0.340000000,5.000000000,-8.380000000,,-0.340000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Low - high momentum,pp,Jan14,1957-11-29,1957-12-31,-8.380000000,1957-12-31,1958-01-14,5.290000000,9.000000000,-8.380000000,,5.290000000,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Calendar losers - winners,pp,J5,1957-11-29,1957-12-31,,1957-12-31,1958-01-08,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Calendar losers - winners,pp,J10,1957-11-29,1957-12-31,,1957-12-31,1958-01-15,,10.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Calendar losers - winners,pp,J5_J10,1957-11-29,1957-12-31,,1958-01-08,1958-01-15,,5.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1957,1957-12-31,closed,Calendar losers - winners,pp,Jan14,1957-11-29,1957-12-31,,1957-12-31,1958-01-14,,9.000000000,,,,,True,False,True,False,False,BB,up,down,unknown,other,pre2010
+1973,1973-12-31,closed,SPX,%,J5,1973-11-30,1973-12-31,1.656944542,1973-12-31,1974-01-08,-1.465915182,5.000000000,1.656944542,,-1.465915182,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SPX,%,J10,1973-11-30,1973-12-31,1.656944542,1973-12-31,1974-01-15,-3.403382461,10.000000000,1.656944542,,-3.403382461,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SPX,%,J5_J10,1973-11-30,1973-12-31,1.656944542,1974-01-08,1974-01-15,-1.966291444,5.000000000,1.656944542,,-1.966291444,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SPX,%,Jan14,1973-11-30,1973-12-31,1.656944542,1973-12-31,1974-01-14,-4.233731167,9.000000000,1.656944542,,-4.233731167,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,VIX,vol pts,J5,1973-11-30,1973-12-31,,1973-12-31,1974-01-08,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,VIX,vol pts,J10,1973-11-30,1973-12-31,,1973-12-31,1974-01-15,,10.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,VIX,vol pts,J5_J10,1973-11-30,1973-12-31,,1974-01-08,1974-01-15,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,VIX,vol pts,Jan14,1973-11-30,1973-12-31,,1973-12-31,1974-01-14,,9.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Russell 2000 - 1000,pp,J5,1973-11-30,1973-12-31,,1973-12-31,1974-01-08,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Russell 2000 - 1000,pp,J10,1973-11-30,1973-12-31,,1973-12-31,1974-01-15,,10.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Russell 2000 - 1000,pp,J5_J10,1973-11-30,1973-12-31,,1974-01-08,1974-01-15,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Russell 2000 - 1000,pp,Jan14,1973-11-30,1973-12-31,,1973-12-31,1974-01-14,,9.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SP600 - SPX,pp,J5,1973-11-30,1973-12-31,,1973-12-31,1974-01-08,,5.000000000,,1.656944542,,-1.465915182,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SP600 - SPX,pp,J10,1973-11-30,1973-12-31,,1973-12-31,1974-01-15,,10.000000000,,1.656944542,,-3.403382461,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SP600 - SPX,pp,J5_J10,1973-11-30,1973-12-31,,1974-01-08,1974-01-15,,5.000000000,,1.656944542,,-1.966291444,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SP600 - SPX,pp,Jan14,1973-11-30,1973-12-31,,1973-12-31,1974-01-14,,9.000000000,,1.656944542,,-4.233731167,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Equal - cap,pp,J5,1973-11-30,1973-12-31,,1973-12-31,1974-01-08,,5.000000000,,1.656944542,,-1.465915182,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Equal - cap,pp,J10,1973-11-30,1973-12-31,,1973-12-31,1974-01-15,,10.000000000,,1.656944542,,-3.403382461,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Equal - cap,pp,J5_J10,1973-11-30,1973-12-31,,1974-01-08,1974-01-15,,5.000000000,,1.656944542,,-1.966291444,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Equal - cap,pp,Jan14,1973-11-30,1973-12-31,,1973-12-31,1974-01-14,,9.000000000,,1.656944542,,-4.233731167,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,RSP - SPY,pp,J5,1973-11-30,1973-12-31,,1973-12-31,1974-01-08,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,RSP - SPY,pp,J10,1973-11-30,1973-12-31,,1973-12-31,1974-01-15,,10.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,RSP - SPY,pp,J5_J10,1973-11-30,1973-12-31,,1974-01-08,1974-01-15,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,RSP - SPY,pp,Jan14,1973-11-30,1973-12-31,,1973-12-31,1974-01-14,,9.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SMB,pp,J5,1973-11-30,1973-12-31,-5.340000000,1973-12-31,1974-01-08,6.580000000,5.000000000,-5.340000000,,6.580000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SMB,pp,J10,1973-11-30,1973-12-31,-5.340000000,1973-12-31,1974-01-15,6.890000000,10.000000000,-5.340000000,,6.890000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SMB,pp,J5_J10,1973-11-30,1973-12-31,-5.340000000,1974-01-08,1974-01-15,0.310000000,5.000000000,-5.340000000,,0.310000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,SMB,pp,Jan14,1973-11-30,1973-12-31,-5.340000000,1973-12-31,1974-01-14,7.240000000,9.000000000,-5.340000000,,7.240000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Low - high momentum,pp,J5,1973-11-30,1973-12-31,-7.290000000,1973-12-31,1974-01-08,3.620000000,5.000000000,-7.290000000,,3.620000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Low - high momentum,pp,J10,1973-11-30,1973-12-31,-7.290000000,1973-12-31,1974-01-15,3.520000000,10.000000000,-7.290000000,,3.520000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Low - high momentum,pp,J5_J10,1973-11-30,1973-12-31,-7.290000000,1974-01-08,1974-01-15,-0.100000000,5.000000000,-7.290000000,,-0.100000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Low - high momentum,pp,Jan14,1973-11-30,1973-12-31,-7.290000000,1973-12-31,1974-01-14,3.830000000,9.000000000,-7.290000000,,3.830000000,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Calendar losers - winners,pp,J5,1973-11-30,1973-12-31,,1973-12-31,1974-01-08,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Calendar losers - winners,pp,J10,1973-11-30,1973-12-31,,1973-12-31,1974-01-15,,10.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Calendar losers - winners,pp,J5_J10,1973-11-30,1973-12-31,,1974-01-08,1974-01-15,,5.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1973,1973-12-31,closed,Calendar losers - winners,pp,Jan14,1973-11-30,1973-12-31,,1973-12-31,1974-01-14,,9.000000000,,,,,True,True,False,False,True,BB,up,up,unknown,other,pre2010
+1974,1974-12-31,closed,SPX,%,J5,1974-11-29,1974-12-31,-2.015154548,1974-12-31,1975-01-08,2.158698089,5.000000000,-2.015154548,,2.158698089,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SPX,%,J10,1974-11-29,1974-12-31,-2.015154548,1974-12-31,1975-01-15,5.221706474,10.000000000,-2.015154548,,5.221706474,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SPX,%,J5_J10,1974-11-29,1974-12-31,-2.015154548,1975-01-08,1975-01-15,2.998284476,5.000000000,-2.015154548,,2.998284476,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SPX,%,Jan14,1974-11-29,1974-12-31,-2.015154548,1974-12-31,1975-01-14,4.550762628,9.000000000,-2.015154548,,4.550762628,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,VIX,vol pts,J5,1974-11-29,1974-12-31,,1974-12-31,1975-01-08,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,VIX,vol pts,J10,1974-11-29,1974-12-31,,1974-12-31,1975-01-15,,10.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,VIX,vol pts,J5_J10,1974-11-29,1974-12-31,,1975-01-08,1975-01-15,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,VIX,vol pts,Jan14,1974-11-29,1974-12-31,,1974-12-31,1975-01-14,,9.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Russell 2000 - 1000,pp,J5,1974-11-29,1974-12-31,,1974-12-31,1975-01-08,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Russell 2000 - 1000,pp,J10,1974-11-29,1974-12-31,,1974-12-31,1975-01-15,,10.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Russell 2000 - 1000,pp,J5_J10,1974-11-29,1974-12-31,,1975-01-08,1975-01-15,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Russell 2000 - 1000,pp,Jan14,1974-11-29,1974-12-31,,1974-12-31,1975-01-14,,9.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SP600 - SPX,pp,J5,1974-11-29,1974-12-31,,1974-12-31,1975-01-08,,5.000000000,,-2.015154548,,2.158698089,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SP600 - SPX,pp,J10,1974-11-29,1974-12-31,,1974-12-31,1975-01-15,,10.000000000,,-2.015154548,,5.221706474,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SP600 - SPX,pp,J5_J10,1974-11-29,1974-12-31,,1975-01-08,1975-01-15,,5.000000000,,-2.015154548,,2.998284476,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SP600 - SPX,pp,Jan14,1974-11-29,1974-12-31,,1974-12-31,1975-01-14,,9.000000000,,-2.015154548,,4.550762628,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Equal - cap,pp,J5,1974-11-29,1974-12-31,,1974-12-31,1975-01-08,,5.000000000,,-2.015154548,,2.158698089,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Equal - cap,pp,J10,1974-11-29,1974-12-31,,1974-12-31,1975-01-15,,10.000000000,,-2.015154548,,5.221706474,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Equal - cap,pp,J5_J10,1974-11-29,1974-12-31,,1975-01-08,1975-01-15,,5.000000000,,-2.015154548,,2.998284476,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Equal - cap,pp,Jan14,1974-11-29,1974-12-31,,1974-12-31,1975-01-14,,9.000000000,,-2.015154548,,4.550762628,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,RSP - SPY,pp,J5,1974-11-29,1974-12-31,,1974-12-31,1975-01-08,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,RSP - SPY,pp,J10,1974-11-29,1974-12-31,,1974-12-31,1975-01-15,,10.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,RSP - SPY,pp,J5_J10,1974-11-29,1974-12-31,,1975-01-08,1975-01-15,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,RSP - SPY,pp,Jan14,1974-11-29,1974-12-31,,1974-12-31,1975-01-14,,9.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SMB,pp,J5,1974-11-29,1974-12-31,-4.970000000,1974-12-31,1975-01-08,3.450000000,5.000000000,-4.970000000,,3.450000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SMB,pp,J10,1974-11-29,1974-12-31,-4.970000000,1974-12-31,1975-01-15,5.500000000,10.000000000,-4.970000000,,5.500000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SMB,pp,J5_J10,1974-11-29,1974-12-31,-4.970000000,1975-01-08,1975-01-15,2.050000000,5.000000000,-4.970000000,,2.050000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,SMB,pp,Jan14,1974-11-29,1974-12-31,-4.970000000,1974-12-31,1975-01-14,5.490000000,9.000000000,-4.970000000,,5.490000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Low - high momentum,pp,J5,1974-11-29,1974-12-31,-2.190000000,1974-12-31,1975-01-08,5.460000000,5.000000000,-2.190000000,,5.460000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Low - high momentum,pp,J10,1974-11-29,1974-12-31,-2.190000000,1974-12-31,1975-01-15,9.550000000,10.000000000,-2.190000000,,9.550000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Low - high momentum,pp,J5_J10,1974-11-29,1974-12-31,-2.190000000,1975-01-08,1975-01-15,4.090000000,5.000000000,-2.190000000,,4.090000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Low - high momentum,pp,Jan14,1974-11-29,1974-12-31,-2.190000000,1974-12-31,1975-01-14,9.070000000,9.000000000,-2.190000000,,9.070000000,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Calendar losers - winners,pp,J5,1974-11-29,1974-12-31,,1974-12-31,1975-01-08,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Calendar losers - winners,pp,J10,1974-11-29,1974-12-31,,1974-12-31,1975-01-15,,10.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Calendar losers - winners,pp,J5_J10,1974-11-29,1974-12-31,,1975-01-08,1975-01-15,,5.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1974,1974-12-31,closed,Calendar losers - winners,pp,Jan14,1974-11-29,1974-12-31,,1974-12-31,1975-01-14,,9.000000000,,,,,True,True,True,True,False,BB,up,down,unknown,other,pre2010
+1980,1980-12-31,closed,SPX,%,J5,1980-11-28,1980-12-31,-3.387425008,1980-12-31,1981-01-08,-1.988801604,5.000000000,-3.387425008,,-1.988801604,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SPX,%,J10,1980-11-28,1980-12-31,-3.387425008,1980-12-31,1981-01-15,-1.134349844,10.000000000,-3.387425008,,-1.134349844,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SPX,%,J5_J10,1980-11-28,1980-12-31,-3.387425008,1981-01-08,1981-01-15,0.871789932,5.000000000,-3.387425008,,0.871789932,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SPX,%,Jan14,1980-11-28,1980-12-31,-3.387425008,1980-12-31,1981-01-14,-1.686795359,9.000000000,-3.387425008,,-1.686795359,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,VIX,vol pts,J5,1980-11-28,1980-12-31,,1980-12-31,1981-01-08,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,VIX,vol pts,J10,1980-11-28,1980-12-31,,1980-12-31,1981-01-15,,10.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,VIX,vol pts,J5_J10,1980-11-28,1980-12-31,,1981-01-08,1981-01-15,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,VIX,vol pts,Jan14,1980-11-28,1980-12-31,,1980-12-31,1981-01-14,,9.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Russell 2000 - 1000,pp,J5,1980-11-28,1980-12-31,,1980-12-31,1981-01-08,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Russell 2000 - 1000,pp,J10,1980-11-28,1980-12-31,,1980-12-31,1981-01-15,,10.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Russell 2000 - 1000,pp,J5_J10,1980-11-28,1980-12-31,,1981-01-08,1981-01-15,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Russell 2000 - 1000,pp,Jan14,1980-11-28,1980-12-31,,1980-12-31,1981-01-14,,9.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SP600 - SPX,pp,J5,1980-11-28,1980-12-31,,1980-12-31,1981-01-08,,5.000000000,,-3.387425008,,-1.988801604,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SP600 - SPX,pp,J10,1980-11-28,1980-12-31,,1980-12-31,1981-01-15,,10.000000000,,-3.387425008,,-1.134349844,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SP600 - SPX,pp,J5_J10,1980-11-28,1980-12-31,,1981-01-08,1981-01-15,,5.000000000,,-3.387425008,,0.871789932,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SP600 - SPX,pp,Jan14,1980-11-28,1980-12-31,,1980-12-31,1981-01-14,,9.000000000,,-3.387425008,,-1.686795359,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Equal - cap,pp,J5,1980-11-28,1980-12-31,,1980-12-31,1981-01-08,,5.000000000,,-3.387425008,,-1.988801604,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Equal - cap,pp,J10,1980-11-28,1980-12-31,,1980-12-31,1981-01-15,,10.000000000,,-3.387425008,,-1.134349844,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Equal - cap,pp,J5_J10,1980-11-28,1980-12-31,,1981-01-08,1981-01-15,,5.000000000,,-3.387425008,,0.871789932,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Equal - cap,pp,Jan14,1980-11-28,1980-12-31,,1980-12-31,1981-01-14,,9.000000000,,-3.387425008,,-1.686795359,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,RSP - SPY,pp,J5,1980-11-28,1980-12-31,,1980-12-31,1981-01-08,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,RSP - SPY,pp,J10,1980-11-28,1980-12-31,,1980-12-31,1981-01-15,,10.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,RSP - SPY,pp,J5_J10,1980-11-28,1980-12-31,,1981-01-08,1981-01-15,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,RSP - SPY,pp,Jan14,1980-11-28,1980-12-31,,1980-12-31,1981-01-14,,9.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SMB,pp,J5,1980-11-28,1980-12-31,-0.260000000,1980-12-31,1981-01-08,-0.410000000,5.000000000,-0.260000000,,-0.410000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SMB,pp,J10,1980-11-28,1980-12-31,-0.260000000,1980-12-31,1981-01-15,1.020000000,10.000000000,-0.260000000,,1.020000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SMB,pp,J5_J10,1980-11-28,1980-12-31,-0.260000000,1981-01-08,1981-01-15,1.430000000,5.000000000,-0.260000000,,1.430000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,SMB,pp,Jan14,1980-11-28,1980-12-31,-0.260000000,1980-12-31,1981-01-14,1.010000000,9.000000000,-0.260000000,,1.010000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Low - high momentum,pp,J5,1980-11-28,1980-12-31,6.370000000,1980-12-31,1981-01-08,7.170000000,5.000000000,6.370000000,,7.170000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Low - high momentum,pp,J10,1980-11-28,1980-12-31,6.370000000,1980-12-31,1981-01-15,5.040000000,10.000000000,6.370000000,,5.040000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Low - high momentum,pp,J5_J10,1980-11-28,1980-12-31,6.370000000,1981-01-08,1981-01-15,-2.130000000,5.000000000,6.370000000,,-2.130000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Low - high momentum,pp,Jan14,1980-11-28,1980-12-31,6.370000000,1980-12-31,1981-01-14,6.270000000,9.000000000,6.370000000,,6.270000000,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Calendar losers - winners,pp,J5,1980-11-28,1980-12-31,,1980-12-31,1981-01-08,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Calendar losers - winners,pp,J10,1980-11-28,1980-12-31,,1980-12-31,1981-01-15,,10.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Calendar losers - winners,pp,J5_J10,1980-11-28,1980-12-31,,1981-01-08,1981-01-15,,5.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1980,1980-12-31,closed,Calendar losers - winners,pp,Jan14,1980-11-28,1980-12-31,,1980-12-31,1981-01-14,,9.000000000,,,,,True,True,True,True,False,AA,up,down,unknown,raising,pre2010
+1982,1982-12-31,closed,SPX,%,J5,1982-11-30,1982-12-31,1.523136237,1982-12-31,1983-01-07,3.228095354,5.000000000,1.523136237,,3.228095354,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SPX,%,J10,1982-11-30,1982-12-31,1.523136237,1982-12-31,1983-01-14,4.273318069,10.000000000,1.523136237,,4.273318069,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SPX,%,J5_J10,1982-11-30,1982-12-31,1.523136237,1983-01-07,1983-01-14,1.012537054,5.000000000,1.523136237,,1.012537054,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SPX,%,Jan14,1982-11-30,1982-12-31,1.523136237,1982-12-31,1983-01-14,4.273318069,10.000000000,1.523136237,,4.273318069,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,VIX,vol pts,J5,1982-11-30,1982-12-31,,1982-12-31,1983-01-07,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,VIX,vol pts,J10,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,VIX,vol pts,J5_J10,1982-11-30,1982-12-31,,1983-01-07,1983-01-14,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,VIX,vol pts,Jan14,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Russell 2000 - 1000,pp,J5,1982-11-30,1982-12-31,,1982-12-31,1983-01-07,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Russell 2000 - 1000,pp,J10,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Russell 2000 - 1000,pp,J5_J10,1982-11-30,1982-12-31,,1983-01-07,1983-01-14,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Russell 2000 - 1000,pp,Jan14,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SP600 - SPX,pp,J5,1982-11-30,1982-12-31,,1982-12-31,1983-01-07,,5.000000000,,1.523136237,,3.228095354,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SP600 - SPX,pp,J10,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,1.523136237,,4.273318069,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SP600 - SPX,pp,J5_J10,1982-11-30,1982-12-31,,1983-01-07,1983-01-14,,5.000000000,,1.523136237,,1.012537054,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SP600 - SPX,pp,Jan14,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,1.523136237,,4.273318069,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Equal - cap,pp,J5,1982-11-30,1982-12-31,,1982-12-31,1983-01-07,,5.000000000,,1.523136237,,3.228095354,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Equal - cap,pp,J10,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,1.523136237,,4.273318069,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Equal - cap,pp,J5_J10,1982-11-30,1982-12-31,,1983-01-07,1983-01-14,,5.000000000,,1.523136237,,1.012537054,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Equal - cap,pp,Jan14,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,1.523136237,,4.273318069,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,RSP - SPY,pp,J5,1982-11-30,1982-12-31,,1982-12-31,1983-01-07,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,RSP - SPY,pp,J10,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,RSP - SPY,pp,J5_J10,1982-11-30,1982-12-31,,1983-01-07,1983-01-14,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,RSP - SPY,pp,Jan14,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SMB,pp,J5,1982-11-30,1982-12-31,-0.350000000,1982-12-31,1983-01-07,-0.120000000,5.000000000,-0.350000000,,-0.120000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SMB,pp,J10,1982-11-30,1982-12-31,-0.350000000,1982-12-31,1983-01-14,1.530000000,10.000000000,-0.350000000,,1.530000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SMB,pp,J5_J10,1982-11-30,1982-12-31,-0.350000000,1983-01-07,1983-01-14,1.650000000,5.000000000,-0.350000000,,1.650000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,SMB,pp,Jan14,1982-11-30,1982-12-31,-0.350000000,1982-12-31,1983-01-14,1.530000000,10.000000000,-0.350000000,,1.530000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Low - high momentum,pp,J5,1982-11-30,1982-12-31,0.570000000,1982-12-31,1983-01-07,4.930000000,5.000000000,0.570000000,,4.930000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Low - high momentum,pp,J10,1982-11-30,1982-12-31,0.570000000,1982-12-31,1983-01-14,4.980000000,10.000000000,0.570000000,,4.980000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Low - high momentum,pp,J5_J10,1982-11-30,1982-12-31,0.570000000,1983-01-07,1983-01-14,0.050000000,5.000000000,0.570000000,,0.050000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Low - high momentum,pp,Jan14,1982-11-30,1982-12-31,0.570000000,1982-12-31,1983-01-14,4.980000000,10.000000000,0.570000000,,4.980000000,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Calendar losers - winners,pp,J5,1982-11-30,1982-12-31,,1982-12-31,1983-01-07,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Calendar losers - winners,pp,J10,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Calendar losers - winners,pp,J5_J10,1982-11-30,1982-12-31,,1983-01-07,1983-01-14,,5.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1982,1982-12-31,closed,Calendar losers - winners,pp,Jan14,1982-11-30,1982-12-31,,1982-12-31,1983-01-14,,10.000000000,,,,,True,True,False,False,True,AA,up,up,unknown,other,pre2010
+1997,1997-12-31,closed,SPX,%,J5,1997-11-28,1997-12-31,1.573159711,1997-12-31,1998-01-08,-1.481817853,5.000000000,1.573159711,,-1.481817853,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SPX,%,J10,1997-11-28,1997-12-31,1.573159711,1997-12-31,1998-01-15,-2.030029199,10.000000000,1.573159711,,-2.030029199,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SPX,%,J5_J10,1997-11-28,1997-12-31,1.573159711,1998-01-08,1998-01-15,-0.556457025,5.000000000,1.573159711,,-0.556457025,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SPX,%,Jan14,1997-11-28,1997-12-31,1.573159711,1997-12-31,1998-01-14,-1.287057318,9.000000000,1.573159711,,-1.287057318,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,VIX,vol pts,J5,1997-11-28,1997-12-31,-3.420000076,1997-12-31,1998-01-08,2.000000000,5.000000000,-3.420000076,,2.000000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,VIX,vol pts,J10,1997-11-28,1997-12-31,-3.420000076,1997-12-31,1998-01-15,-0.559999466,10.000000000,-3.420000076,,-0.559999466,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,VIX,vol pts,J5_J10,1997-11-28,1997-12-31,-3.420000076,1998-01-08,1998-01-15,-2.559999466,5.000000000,-3.420000076,,-2.559999466,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,VIX,vol pts,Jan14,1997-11-28,1997-12-31,-3.420000076,1997-12-31,1998-01-14,-0.260000229,9.000000000,-3.420000076,,-0.260000229,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Russell 2000 - 1000,pp,J5,1997-11-28,1997-12-31,-0.240450023,1997-12-31,1998-01-08,-0.898576925,5.000000000,1.651464311,1.891914334,-2.587981750,-1.689404824,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Russell 2000 - 1000,pp,J10,1997-11-28,1997-12-31,-0.240450023,1997-12-31,1998-01-15,-1.232499230,10.000000000,1.651464311,1.891914334,-3.494116836,-2.261617606,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Russell 2000 - 1000,pp,J5_J10,1997-11-28,1997-12-31,-0.240450023,1998-01-08,1998-01-15,-0.348162825,5.000000000,1.651464311,1.891914334,-0.930208718,-0.582045893,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Russell 2000 - 1000,pp,Jan14,1997-11-28,1997-12-31,-0.240450023,1997-12-31,1998-01-14,-1.868628614,9.000000000,1.651464311,1.891914334,-3.452930465,-1.584301851,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SP600 - SPX,pp,J5,1997-11-28,1997-12-31,0.368203644,1997-12-31,1998-01-08,-1.493452229,5.000000000,1.941363355,1.573159711,-2.975270082,-1.481817853,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SP600 - SPX,pp,J10,1997-11-28,1997-12-31,0.368203644,1997-12-31,1998-01-15,-1.916763145,10.000000000,1.941363355,1.573159711,-3.946792344,-2.030029199,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SP600 - SPX,pp,J5_J10,1997-11-28,1997-12-31,0.368203644,1998-01-08,1998-01-15,-0.444857034,5.000000000,1.941363355,1.573159711,-1.001314060,-0.556457025,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SP600 - SPX,pp,Jan14,1997-11-28,1997-12-31,0.368203644,1997-12-31,1998-01-14,-2.759090664,9.000000000,1.941363355,1.573159711,-4.046147981,-1.287057318,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Equal - cap,pp,J5,1997-11-28,1997-12-31,,1997-12-31,1998-01-08,,5.000000000,,1.573159711,,-1.481817853,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Equal - cap,pp,J10,1997-11-28,1997-12-31,,1997-12-31,1998-01-15,,10.000000000,,1.573159711,,-2.030029199,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Equal - cap,pp,J5_J10,1997-11-28,1997-12-31,,1998-01-08,1998-01-15,,5.000000000,,1.573159711,,-0.556457025,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Equal - cap,pp,Jan14,1997-11-28,1997-12-31,,1997-12-31,1998-01-14,,9.000000000,,1.573159711,,-1.287057318,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,RSP - SPY,pp,J5,1997-11-28,1997-12-31,,1997-12-31,1998-01-08,,5.000000000,,1.907195450,,-1.481021430,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,RSP - SPY,pp,J10,1997-11-28,1997-12-31,,1997-12-31,1998-01-15,,10.000000000,,1.907195450,,-2.173220978,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,RSP - SPY,pp,J5_J10,1997-11-28,1997-12-31,,1998-01-08,1998-01-15,,5.000000000,,1.907195450,,-0.702605283,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,RSP - SPY,pp,Jan14,1997-11-28,1997-12-31,,1997-12-31,1998-01-14,,9.000000000,,1.907195450,,-1.352260546,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SMB,pp,J5,1997-11-28,1997-12-31,-2.430000000,1997-12-31,1998-01-08,0.230000000,5.000000000,-2.430000000,,0.230000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SMB,pp,J10,1997-11-28,1997-12-31,-2.430000000,1997-12-31,1998-01-15,-0.450000000,10.000000000,-2.430000000,,-0.450000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SMB,pp,J5_J10,1997-11-28,1997-12-31,-2.430000000,1998-01-08,1998-01-15,-0.680000000,5.000000000,-2.430000000,,-0.680000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,SMB,pp,Jan14,1997-11-28,1997-12-31,-2.430000000,1997-12-31,1998-01-14,-1.070000000,9.000000000,-2.430000000,,-1.070000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Low - high momentum,pp,J5,1997-11-28,1997-12-31,-4.310000000,1997-12-31,1998-01-08,1.930000000,5.000000000,-4.310000000,,1.930000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Low - high momentum,pp,J10,1997-11-28,1997-12-31,-4.310000000,1997-12-31,1998-01-15,1.100000000,10.000000000,-4.310000000,,1.100000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Low - high momentum,pp,J5_J10,1997-11-28,1997-12-31,-4.310000000,1998-01-08,1998-01-15,-0.830000000,5.000000000,-4.310000000,,-0.830000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Low - high momentum,pp,Jan14,1997-11-28,1997-12-31,-4.310000000,1997-12-31,1998-01-14,1.210000000,9.000000000,-4.310000000,,1.210000000,,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Calendar losers - winners,pp,J5,1997-11-28,1997-12-31,-11.948297450,1997-12-31,1998-01-08,2.734913954,5.000000000,-5.551482522,6.396814927,0.487840724,-2.247073230,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Calendar losers - winners,pp,J10,1997-11-28,1997-12-31,-11.948297450,1997-12-31,1998-01-15,1.376985049,10.000000000,-5.551482522,6.396814927,-1.471343447,-2.848328496,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Calendar losers - winners,pp,J5_J10,1997-11-28,1997-12-31,-11.948297450,1998-01-08,1998-01-15,-1.334596387,5.000000000,-5.551482522,6.396814927,-1.949672873,-0.615076485,True,True,False,False,True,AA,up,down,high,other,pre2010
+1997,1997-12-31,closed,Calendar losers - winners,pp,Jan14,1997-11-28,1997-12-31,-11.948297450,1997-12-31,1998-01-14,1.426859009,9.000000000,-5.551482522,6.396814927,-0.916251415,-2.343110424,True,True,False,False,True,AA,up,down,high,other,pre2010
+2000,2000-12-29,closed,SPX,%,J5,2000-11-30,2000-12-29,0.405344562,2000-12-29,2001-01-08,-1.849610946,5.000000000,0.405344562,,-1.849610946,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SPX,%,J10,2000-11-30,2000-12-29,0.405344562,2000-12-29,2001-01-16,0.482473034,10.000000000,0.405344562,,0.482473034,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SPX,%,J5_J10,2000-11-30,2000-12-29,0.405344562,2001-01-08,2001-01-16,2.376031316,5.000000000,0.405344562,,2.376031316,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SPX,%,Jan14,2000-11-30,2000-12-29,0.405344562,2000-12-29,2001-01-12,-0.131031329,9.000000000,0.405344562,,-0.131031329,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,VIX,vol pts,J5,2000-11-30,2000-12-29,-2.799999237,2000-12-29,2001-01-08,2.989999771,5.000000000,-2.799999237,,2.989999771,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,VIX,vol pts,J10,2000-11-30,2000-12-29,-2.799999237,2000-12-29,2001-01-16,-1.569999695,10.000000000,-2.799999237,,-1.569999695,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,VIX,vol pts,J5_J10,2000-11-30,2000-12-29,-2.799999237,2001-01-08,2001-01-16,-4.559999466,5.000000000,-2.799999237,,-4.559999466,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,VIX,vol pts,Jan14,2000-11-30,2000-12-29,-2.799999237,2000-12-29,2001-01-12,-2.290000916,9.000000000,-2.799999237,,-2.290000916,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Russell 2000 - 1000,pp,J5,2000-11-30,2000-12-29,7.318754244,2000-12-29,2001-01-08,-1.936022752,5.000000000,8.429384252,1.110630007,-4.527120176,-2.591097424,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Russell 2000 - 1000,pp,J10,2000-11-30,2000-12-29,7.318754244,2000-12-29,2001-01-16,1.647903154,10.000000000,8.429384252,1.110630007,2.016420910,0.368517756,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Russell 2000 - 1000,pp,J5_J10,2000-11-30,2000-12-29,7.318754244,2001-01-08,2001-01-16,3.815480267,5.000000000,8.429384252,1.110630007,6.853821837,3.038341569,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Russell 2000 - 1000,pp,Jan14,2000-11-30,2000-12-29,7.318754244,2000-12-29,2001-01-12,0.700521657,9.000000000,8.429384252,1.110630007,0.459123783,-0.241397874,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SP600 - SPX,pp,J5,2000-11-30,2000-12-29,11.836526744,2000-12-29,2001-01-08,-2.285368781,5.000000000,12.241871306,0.405344562,-4.134979727,-1.849610946,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SP600 - SPX,pp,J10,2000-11-30,2000-12-29,11.836526744,2000-12-29,2001-01-16,0.883709419,10.000000000,12.241871306,0.405344562,1.366182454,0.482473034,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SP600 - SPX,pp,J5_J10,2000-11-30,2000-12-29,11.836526744,2001-01-08,2001-01-16,3.362414433,5.000000000,12.241871306,0.405344562,5.738445749,2.376031316,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SP600 - SPX,pp,Jan14,2000-11-30,2000-12-29,11.836526744,2000-12-29,2001-01-12,0.727596555,9.000000000,12.241871306,0.405344562,0.596565226,-0.131031329,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Equal - cap,pp,J5,2000-11-30,2000-12-29,,2000-12-29,2001-01-08,,5.000000000,,0.405344562,,-1.849610946,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Equal - cap,pp,J10,2000-11-30,2000-12-29,,2000-12-29,2001-01-16,,10.000000000,,0.405344562,,0.482473034,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Equal - cap,pp,J5_J10,2000-11-30,2000-12-29,,2001-01-08,2001-01-16,,5.000000000,,0.405344562,,2.376031316,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Equal - cap,pp,Jan14,2000-11-30,2000-12-29,,2000-12-29,2001-01-12,,9.000000000,,0.405344562,,-0.131031329,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,RSP - SPY,pp,J5,2000-11-30,2000-12-29,,2000-12-29,2001-01-08,,5.000000000,,-0.522655448,,-0.762228438,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,RSP - SPY,pp,J10,2000-11-30,2000-12-29,,2000-12-29,2001-01-16,,10.000000000,,-0.522655448,,1.262550544,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,RSP - SPY,pp,J5_J10,2000-11-30,2000-12-29,,2001-01-08,2001-01-16,,5.000000000,,-0.522655448,,2.040330966,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,RSP - SPY,pp,Jan14,2000-11-30,2000-12-29,,2000-12-29,2001-01-12,,9.000000000,,-0.522655448,,0.619372958,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SMB,pp,J5,2000-11-30,2000-12-29,0.840000000,2000-12-29,2001-01-08,1.030000000,5.000000000,0.840000000,,1.030000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SMB,pp,J10,2000-11-30,2000-12-29,0.840000000,2000-12-29,2001-01-16,6.360000000,10.000000000,0.840000000,,6.360000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SMB,pp,J5_J10,2000-11-30,2000-12-29,0.840000000,2001-01-08,2001-01-16,5.330000000,5.000000000,0.840000000,,5.330000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,SMB,pp,Jan14,2000-11-30,2000-12-29,0.840000000,2000-12-29,2001-01-12,5.180000000,9.000000000,0.840000000,,5.180000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Low - high momentum,pp,J5,2000-11-30,2000-12-29,-8.440000000,2000-12-29,2001-01-08,11.920000000,5.000000000,-8.440000000,,11.920000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Low - high momentum,pp,J10,2000-11-30,2000-12-29,-8.440000000,2000-12-29,2001-01-16,19.010000000,10.000000000,-8.440000000,,19.010000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Low - high momentum,pp,J5_J10,2000-11-30,2000-12-29,-8.440000000,2001-01-08,2001-01-16,7.090000000,5.000000000,-8.440000000,,7.090000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Low - high momentum,pp,Jan14,2000-11-30,2000-12-29,-8.440000000,2000-12-29,2001-01-12,18.970000000,9.000000000,-8.440000000,,18.970000000,,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Calendar losers - winners,pp,J5,2000-11-30,2000-12-29,-5.378017052,2000-12-29,2001-01-08,12.885086964,5.000000000,2.677669455,8.055686507,4.669033078,-8.216053887,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Calendar losers - winners,pp,J10,2000-11-30,2000-12-29,-5.378017052,2000-12-29,2001-01-16,16.154472375,10.000000000,2.677669455,8.055686507,6.895853141,-9.258619234,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Calendar losers - winners,pp,J5_J10,2000-11-30,2000-12-29,-5.378017052,2001-01-08,2001-01-16,3.263377734,5.000000000,2.677669455,8.055686507,2.127486992,-1.135890742,True,False,False,False,True,BB,up,down,high,other,pre2010
+2000,2000-12-29,closed,Calendar losers - winners,pp,Jan14,2000-11-30,2000-12-29,-5.378017052,2000-12-29,2001-01-12,15.186959269,9.000000000,2.677669455,8.055686507,5.864201007,-9.322758262,True,False,False,False,True,BB,up,down,high,other,pre2010
+2002,2002-12-31,closed,SPX,%,J5,2002-11-29,2002-12-31,-6.033257189,2002-12-31,2003-01-08,3.422289230,5.000000000,-6.033257189,,3.422289230,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SPX,%,J10,2002-11-29,2002-12-31,-6.033257189,2002-12-31,2003-01-15,4.364524910,10.000000000,-6.033257189,,4.364524910,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SPX,%,J5_J10,2002-11-29,2002-12-31,-6.033257189,2003-01-08,2003-01-15,0.911056685,5.000000000,-6.033257189,,0.911056685,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SPX,%,Jan14,2002-11-29,2002-12-31,-6.033257189,2002-12-31,2003-01-14,5.892110362,9.000000000,-6.033257189,,5.892110362,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,VIX,vol pts,J5,2002-11-29,2002-12-31,1.120000839,2002-12-31,2003-01-08,-3.090000153,5.000000000,1.120000839,,-3.090000153,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,VIX,vol pts,J10,2002-11-29,2002-12-31,1.120000839,2002-12-31,2003-01-15,-3.110000610,10.000000000,1.120000839,,-3.110000610,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,VIX,vol pts,J5_J10,2002-11-29,2002-12-31,1.120000839,2003-01-08,2003-01-15,-0.020000458,5.000000000,1.120000839,,-0.020000458,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,VIX,vol pts,Jan14,2002-11-29,2002-12-31,1.120000839,2002-12-31,2003-01-14,-4.050001144,9.000000000,1.120000839,,-4.050001144,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Russell 2000 - 1000,pp,J5,2002-11-29,2002-12-31,0.098091940,2002-12-31,2003-01-08,-1.791789515,5.000000000,-5.724131762,-5.822223702,1.560993773,3.352783287,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Russell 2000 - 1000,pp,J10,2002-11-29,2002-12-31,0.098091940,2002-12-31,2003-01-15,-1.036474010,10.000000000,-5.724131762,-5.822223702,3.247279376,4.283753386,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Russell 2000 - 1000,pp,J5_J10,2002-11-29,2002-12-31,0.098091940,2003-01-08,2003-01-15,0.759598114,5.000000000,-5.724131762,-5.822223702,1.660367372,0.900769258,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Russell 2000 - 1000,pp,Jan14,2002-11-29,2002-12-31,0.098091940,2002-12-31,2003-01-14,-1.756508402,9.000000000,-5.724131762,-5.822223702,4.009505864,5.766014266,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SP600 - SPX,pp,J5,2002-11-29,2002-12-31,2.581256702,2002-12-31,2003-01-08,-2.328804737,5.000000000,-3.452000486,-6.033257189,1.093484492,3.422289230,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SP600 - SPX,pp,J10,2002-11-29,2002-12-31,2.581256702,2002-12-31,2003-01-15,-2.833648173,10.000000000,-3.452000486,-6.033257189,1.530876737,4.364524910,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SP600 - SPX,pp,J5_J10,2002-11-29,2002-12-31,2.581256702,2003-01-08,2003-01-15,-0.478395523,5.000000000,-3.452000486,-6.033257189,0.432661162,0.911056685,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SP600 - SPX,pp,Jan14,2002-11-29,2002-12-31,2.581256702,2002-12-31,2003-01-14,-3.552569004,9.000000000,-3.452000486,-6.033257189,2.339541358,5.892110362,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Equal - cap,pp,J5,2002-11-29,2002-12-31,,2002-12-31,2003-01-08,,5.000000000,,-6.033257189,,3.422289230,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Equal - cap,pp,J10,2002-11-29,2002-12-31,,2002-12-31,2003-01-15,,10.000000000,,-6.033257189,,4.364524910,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Equal - cap,pp,J5_J10,2002-11-29,2002-12-31,,2003-01-08,2003-01-15,,5.000000000,,-6.033257189,,0.911056685,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Equal - cap,pp,Jan14,2002-11-29,2002-12-31,,2002-12-31,2003-01-14,,9.000000000,,-6.033257189,,5.892110362,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,RSP - SPY,pp,J5,2002-11-29,2002-12-31,,2002-12-31,2003-01-08,,5.000000000,,-5.656996912,,3.581481163,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,RSP - SPY,pp,J10,2002-11-29,2002-12-31,,2002-12-31,2003-01-15,,10.000000000,,-5.656996912,,4.726241254,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,RSP - SPY,pp,J5_J10,2002-11-29,2002-12-31,,2003-01-08,2003-01-15,,5.000000000,,-5.656996912,,1.105178337,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,RSP - SPY,pp,Jan14,2002-11-29,2002-12-31,,2002-12-31,2003-01-14,,9.000000000,,-5.656996912,,5.780276522,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SMB,pp,J5,2002-11-29,2002-12-31,-0.070000000,2002-12-31,2003-01-08,-1.480000000,5.000000000,-0.070000000,,-1.480000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SMB,pp,J10,2002-11-29,2002-12-31,-0.070000000,2002-12-31,2003-01-15,-0.640000000,10.000000000,-0.070000000,,-0.640000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SMB,pp,J5_J10,2002-11-29,2002-12-31,-0.070000000,2003-01-08,2003-01-15,0.840000000,5.000000000,-0.070000000,,0.840000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,SMB,pp,Jan14,2002-11-29,2002-12-31,-0.070000000,2002-12-31,2003-01-14,-1.280000000,9.000000000,-0.070000000,,-1.280000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Low - high momentum,pp,J5,2002-11-29,2002-12-31,-9.910000000,2002-12-31,2003-01-08,3.430000000,5.000000000,-9.910000000,,3.430000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Low - high momentum,pp,J10,2002-11-29,2002-12-31,-9.910000000,2002-12-31,2003-01-15,6.160000000,10.000000000,-9.910000000,,6.160000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Low - high momentum,pp,J5_J10,2002-11-29,2002-12-31,-9.910000000,2003-01-08,2003-01-15,2.730000000,5.000000000,-9.910000000,,2.730000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Low - high momentum,pp,Jan14,2002-11-29,2002-12-31,-9.910000000,2002-12-31,2003-01-14,7.010000000,9.000000000,-9.910000000,,7.010000000,,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Calendar losers - winners,pp,J5,2002-11-29,2002-12-31,-13.462232412,2002-12-31,2003-01-08,4.505898334,5.000000000,-12.547726894,0.914505518,5.695713030,1.189814697,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Calendar losers - winners,pp,J10,2002-11-29,2002-12-31,-13.462232412,2002-12-31,2003-01-15,7.686617353,10.000000000,-12.547726894,0.914505518,8.796316876,1.109699522,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Calendar losers - winners,pp,J5_J10,2002-11-29,2002-12-31,-13.462232412,2003-01-08,2003-01-15,3.012692181,5.000000000,-12.547726894,0.914505518,2.933519020,-0.079173160,True,False,True,False,False,BB,down,down,high,other,pre2010
+2002,2002-12-31,closed,Calendar losers - winners,pp,Jan14,2002-11-29,2002-12-31,-13.462232412,2002-12-31,2003-01-14,8.729217626,9.000000000,-12.547726894,0.914505518,10.755387237,2.026169612,True,False,True,False,False,BB,down,down,high,other,pre2010
+2008,2008-12-31,closed,SPX,%,J5,2008-11-28,2008-12-31,0.782157663,2008-12-31,2009-01-08,0.717407193,5.000000000,0.782157663,,0.717407193,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SPX,%,J10,2008-11-28,2008-12-31,0.782157663,2008-12-31,2009-01-15,-6.588431748,10.000000000,0.782157663,,-6.588431748,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SPX,%,J5_J10,2008-11-28,2008-12-31,0.782157663,2009-01-08,2009-01-15,-7.253799660,5.000000000,0.782157663,,-7.253799660,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SPX,%,Jan14,2008-11-28,2008-12-31,0.782157663,2008-12-31,2009-01-14,-6.712427886,9.000000000,0.782157663,,-6.712427886,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,VIX,vol pts,J5,2008-11-28,2008-12-31,-15.279998779,2008-12-31,2009-01-08,2.560001373,5.000000000,-15.279998779,,2.560001373,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,VIX,vol pts,J10,2008-11-28,2008-12-31,-15.279998779,2008-12-31,2009-01-15,11.000000000,10.000000000,-15.279998779,,11.000000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,VIX,vol pts,J5_J10,2008-11-28,2008-12-31,-15.279998779,2009-01-08,2009-01-15,8.439998627,5.000000000,-15.279998779,,8.439998627,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,VIX,vol pts,Jan14,2008-11-28,2008-12-31,-15.279998779,2008-12-31,2009-01-14,9.139999390,9.000000000,-15.279998779,,9.139999390,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Russell 2000 - 1000,pp,J5,2008-11-28,2008-12-31,4.243811999,2008-12-31,2009-01-08,-0.543267202,5.000000000,5.560721297,1.316909298,0.512563319,1.055830521,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Russell 2000 - 1000,pp,J10,2008-11-28,2008-12-31,4.243811999,2008-12-31,2009-01-15,-1.143722404,10.000000000,5.560721297,1.316909298,-7.374114764,-6.230392360,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Russell 2000 - 1000,pp,J5_J10,2008-11-28,2008-12-31,4.243811999,2009-01-08,2009-01-15,-0.636363526,5.000000000,5.560721297,1.316909298,-7.846460007,-7.210096482,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Russell 2000 - 1000,pp,Jan14,2008-11-28,2008-12-31,4.243811999,2008-12-31,2009-01-14,-2.771329314,9.000000000,5.560721297,1.316909298,-9.266192341,-6.494863028,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SP600 - SPX,pp,J5,2008-11-28,2008-12-31,5.117123864,2008-12-31,2009-01-08,-1.550965285,5.000000000,5.899281527,0.782157663,-0.833558092,0.717407193,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SP600 - SPX,pp,J10,2008-11-28,2008-12-31,5.117123864,2008-12-31,2009-01-15,-2.171292727,10.000000000,5.899281527,0.782157663,-8.759724475,-6.588431748,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SP600 - SPX,pp,J5_J10,2008-11-28,2008-12-31,5.117123864,2009-01-08,2009-01-15,-0.738991279,5.000000000,5.899281527,0.782157663,-7.992790939,-7.253799660,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SP600 - SPX,pp,Jan14,2008-11-28,2008-12-31,5.117123864,2008-12-31,2009-01-14,-3.684631079,9.000000000,5.899281527,0.782157663,-10.397058965,-6.712427886,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Equal - cap,pp,J5,2008-11-28,2008-12-31,1.726494165,2008-12-31,2009-01-08,3.295356186,5.000000000,2.508651829,0.782157663,4.012763379,0.717407193,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Equal - cap,pp,J10,2008-11-28,2008-12-31,1.726494165,2008-12-31,2009-01-15,1.558601671,10.000000000,2.508651829,0.782157663,-5.029830077,-6.588431748,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Equal - cap,pp,J5_J10,2008-11-28,2008-12-31,1.726494165,2009-01-08,2009-01-15,-1.439934802,5.000000000,2.508651829,0.782157663,-8.693734463,-7.253799660,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Equal - cap,pp,Jan14,2008-11-28,2008-12-31,1.726494165,2008-12-31,2009-01-14,0.928072979,9.000000000,2.508651829,0.782157663,-5.784354907,-6.712427886,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,RSP - SPY,pp,J5,2008-11-28,2008-12-31,2.104659590,2008-12-31,2009-01-08,2.782547181,5.000000000,3.084301819,0.979642229,3.669054517,0.886507336,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,RSP - SPY,pp,J10,2008-11-28,2008-12-31,2.104659590,2008-12-31,2009-01-15,1.111947851,10.000000000,3.084301819,0.979642229,-5.359686269,-6.471634120,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,RSP - SPY,pp,J5_J10,2008-11-28,2008-12-31,2.104659590,2009-01-08,2009-01-15,-1.415711465,5.000000000,3.084301819,0.979642229,-8.709195649,-7.293484184,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,RSP - SPY,pp,Jan14,2008-11-28,2008-12-31,2.104659590,2008-12-31,2009-01-14,0.497649971,9.000000000,3.084301819,0.979642229,-6.007202236,-6.504852207,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SMB,pp,J5,2008-11-28,2008-12-31,3.700000000,2008-12-31,2009-01-08,1.460000000,5.000000000,3.700000000,,1.460000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SMB,pp,J10,2008-11-28,2008-12-31,3.700000000,2008-12-31,2009-01-15,2.530000000,10.000000000,3.700000000,,2.530000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SMB,pp,J5_J10,2008-11-28,2008-12-31,3.700000000,2009-01-08,2009-01-15,1.070000000,5.000000000,3.700000000,,1.070000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,SMB,pp,Jan14,2008-11-28,2008-12-31,3.700000000,2008-12-31,2009-01-14,0.230000000,9.000000000,3.700000000,,0.230000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Low - high momentum,pp,J5,2008-11-28,2008-12-31,5.340000000,2008-12-31,2009-01-08,12.100000000,5.000000000,5.340000000,,12.100000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Low - high momentum,pp,J10,2008-11-28,2008-12-31,5.340000000,2008-12-31,2009-01-15,1.920000000,10.000000000,5.340000000,,1.920000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Low - high momentum,pp,J5_J10,2008-11-28,2008-12-31,5.340000000,2009-01-08,2009-01-15,-10.180000000,5.000000000,5.340000000,,-10.180000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Low - high momentum,pp,Jan14,2008-11-28,2008-12-31,5.340000000,2008-12-31,2009-01-14,3.780000000,9.000000000,5.340000000,,3.780000000,,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Calendar losers - winners,pp,J5,2008-11-28,2008-12-31,0.125394696,2008-12-31,2009-01-08,11.440553883,5.000000000,5.572475240,5.447080544,9.120437503,-2.320116380,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Calendar losers - winners,pp,J10,2008-11-28,2008-12-31,0.125394696,2008-12-31,2009-01-15,-1.719257210,10.000000000,5.572475240,5.447080544,-8.523934945,-6.804677735,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Calendar losers - winners,pp,J5_J10,2008-11-28,2008-12-31,0.125394696,2009-01-08,2009-01-15,-11.578551580,5.000000000,5.572475240,5.447080544,-16.169631328,-4.591079748,True,True,True,True,True,AB,up,up,high,other,pre2010
+2008,2008-12-31,closed,Calendar losers - winners,pp,Jan14,2008-11-28,2008-12-31,0.125394696,2008-12-31,2009-01-14,0.102273634,9.000000000,5.572475240,5.447080544,-7.576254447,-7.678528081,True,True,True,True,True,AB,up,up,high,other,pre2010
+2018,2018-12-31,closed,SPX,%,J5,2018-11-30,2018-12-31,-9.177689468,2018-12-31,2019-01-08,2.695008151,5.000000000,-9.177689468,,2.695008151,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SPX,%,J10,2018-11-30,2018-12-31,-9.177689468,2018-12-31,2019-01-15,4.126690753,10.000000000,-9.177689468,,4.126690753,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SPX,%,J5_J10,2018-11-30,2018-12-31,-9.177689468,2019-01-08,2019-01-15,1.394111192,5.000000000,-9.177689468,,1.394111192,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SPX,%,Jan14,2018-11-30,2018-12-31,-9.177689468,2018-12-31,2019-01-14,3.022119665,9.000000000,-9.177689468,,3.022119665,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,VIX,vol pts,J5,2018-11-30,2018-12-31,7.350000381,2018-12-31,2019-01-08,-4.950000763,5.000000000,7.350000381,,-4.950000763,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,VIX,vol pts,J10,2018-11-30,2018-12-31,7.350000381,2018-12-31,2019-01-15,-6.819999695,10.000000000,7.350000381,,-6.819999695,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,VIX,vol pts,J5_J10,2018-11-30,2018-12-31,7.350000381,2019-01-08,2019-01-15,-1.869998932,5.000000000,7.350000381,,-1.869998932,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,VIX,vol pts,Jan14,2018-11-30,2018-12-31,7.350000381,2018-12-31,2019-01-14,-6.350000381,9.000000000,7.350000381,,-6.350000381,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Russell 2000 - 1000,pp,J5,2018-11-30,2018-12-31,-2.784623808,2018-12-31,2019-01-08,2.933310221,5.000000000,-12.046799232,-9.262175424,5.783204814,2.849894593,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Russell 2000 - 1000,pp,J10,2018-11-30,2018-12-31,-2.784623808,2018-12-31,2019-01-15,2.842584501,10.000000000,-12.046799232,-9.262175424,7.167638660,4.325054159,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Russell 2000 - 1000,pp,J5_J10,2018-11-30,2018-12-31,-2.784623808,2019-01-08,2019-01-15,-0.125537621,5.000000000,-12.046799232,-9.262175424,1.308746363,1.434283984,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Russell 2000 - 1000,pp,Jan14,2018-11-30,2018-12-31,-2.784623808,2018-12-31,2019-01-14,3.004515435,9.000000000,-12.046799232,-9.262175424,6.247404368,3.242888932,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SP600 - SPX,pp,J5,2018-11-30,2018-12-31,-3.077360978,2018-12-31,2019-01-08,2.342035596,5.000000000,-12.255050446,-9.177689468,5.037043747,2.695008151,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SP600 - SPX,pp,J10,2018-11-30,2018-12-31,-3.077360978,2018-12-31,2019-01-15,2.362529420,10.000000000,-12.255050446,-9.177689468,6.489220173,4.126690753,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SP600 - SPX,pp,J5_J10,2018-11-30,2018-12-31,-3.077360978,2019-01-08,2019-01-15,-0.011573780,5.000000000,-12.255050446,-9.177689468,1.382537412,1.394111192,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SP600 - SPX,pp,Jan14,2018-11-30,2018-12-31,-3.077360978,2018-12-31,2019-01-14,2.791310280,9.000000000,-12.255050446,-9.177689468,5.813429945,3.022119665,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Equal - cap,pp,J5,2018-11-30,2018-12-31,,2018-12-31,2019-01-08,,5.000000000,,-9.177689468,,2.695008151,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Equal - cap,pp,J10,2018-11-30,2018-12-31,,2018-12-31,2019-01-15,,10.000000000,,-9.177689468,,4.126690753,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Equal - cap,pp,J5_J10,2018-11-30,2018-12-31,,2019-01-08,2019-01-15,0.229461913,5.000000000,,-9.177689468,1.623573105,1.394111192,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Equal - cap,pp,Jan14,2018-11-30,2018-12-31,,2018-12-31,2019-01-14,,9.000000000,,-9.177689468,,3.022119665,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,RSP - SPY,pp,J5,2018-11-30,2018-12-31,-0.746996615,2018-12-31,2019-01-08,0.803970130,5.000000000,-9.551852590,-8.804855974,3.544850286,2.740880155,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,RSP - SPY,pp,J10,2018-11-30,2018-12-31,-0.746996615,2018-12-31,2019-01-15,1.045485303,10.000000000,-9.551852590,-8.804855974,5.218803106,4.173317803,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,RSP - SPY,pp,J5_J10,2018-11-30,2018-12-31,-0.746996615,2019-01-08,2019-01-15,0.222421521,5.000000000,-9.551852590,-8.804855974,1.616645169,1.394223648,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,RSP - SPY,pp,Jan14,2018-11-30,2018-12-31,-0.746996615,2018-12-31,2019-01-14,1.427199268,9.000000000,-9.551852590,-8.804855974,4.420147044,2.992947776,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SMB,pp,J5,2018-11-30,2018-12-31,-2.550000000,2018-12-31,2019-01-08,2.870000000,5.000000000,-2.550000000,,2.870000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SMB,pp,J10,2018-11-30,2018-12-31,-2.550000000,2018-12-31,2019-01-15,2.880000000,10.000000000,-2.550000000,,2.880000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SMB,pp,J5_J10,2018-11-30,2018-12-31,-2.550000000,2019-01-08,2019-01-15,0.010000000,5.000000000,-2.550000000,,0.010000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,SMB,pp,Jan14,2018-11-30,2018-12-31,-2.550000000,2018-12-31,2019-01-14,2.880000000,9.000000000,-2.550000000,,2.880000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Low - high momentum,pp,J5,2018-11-30,2018-12-31,-3.040000000,2018-12-31,2019-01-08,4.600000000,5.000000000,-3.040000000,,4.600000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Low - high momentum,pp,J10,2018-11-30,2018-12-31,-3.040000000,2018-12-31,2019-01-15,5.350000000,10.000000000,-3.040000000,,5.350000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Low - high momentum,pp,J5_J10,2018-11-30,2018-12-31,-3.040000000,2019-01-08,2019-01-15,0.750000000,5.000000000,-3.040000000,,0.750000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Low - high momentum,pp,Jan14,2018-11-30,2018-12-31,-3.040000000,2018-12-31,2019-01-14,6.500000000,9.000000000,-3.040000000,,6.500000000,,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Calendar losers - winners,pp,J5,2018-11-30,2018-12-31,-8.021540044,2018-12-31,2019-01-08,5.089490042,5.000000000,-15.361239595,-7.339699551,6.968997898,1.879507856,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Calendar losers - winners,pp,J10,2018-11-30,2018-12-31,-8.021540044,2018-12-31,2019-01-15,5.533339730,10.000000000,-15.361239595,-7.339699551,9.228219242,3.694879512,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Calendar losers - winners,pp,J5_J10,2018-11-30,2018-12-31,-8.021540044,2019-01-08,2019-01-15,0.330152695,5.000000000,-15.361239595,-7.339699551,2.112033757,1.781881062,True,False,True,False,False,BB,up,down,high,raising,post2009
+2018,2018-12-31,closed,Calendar losers - winners,pp,Jan14,2018-11-30,2018-12-31,-8.021540044,2018-12-31,2019-01-14,6.867653814,9.000000000,-15.361239595,-7.339699551,8.927213321,2.059559507,True,False,True,False,False,BB,up,down,high,raising,post2009
+2022,2022-12-30,closed,SPX,%,J5,2022-11-30,2022-12-30,-5.897147407,2022-12-30,2023-01-09,1.369711887,5.000000000,-5.897147407,,1.369711887,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SPX,%,J10,2022-11-30,2022-12-30,-5.897147407,2022-12-30,2023-01-17,3.945044165,10.000000000,-5.897147407,,3.945044165,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SPX,%,J5_J10,2022-11-30,2022-12-30,-5.897147407,2023-01-09,2023-01-17,2.540534278,5.000000000,-5.897147407,,2.540534278,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SPX,%,Jan14,2022-11-30,2022-12-30,-5.897147407,2022-12-30,2023-01-13,4.156533087,9.000000000,-5.897147407,,4.156533087,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,VIX,vol pts,J5,2022-11-30,2022-12-30,1.090000153,2022-12-30,2023-01-09,0.299999237,5.000000000,1.090000153,,0.299999237,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,VIX,vol pts,J10,2022-11-30,2022-12-30,1.090000153,2022-12-30,2023-01-17,-2.309999466,10.000000000,1.090000153,,-2.309999466,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,VIX,vol pts,J5_J10,2022-11-30,2022-12-30,1.090000153,2023-01-09,2023-01-17,-2.609998703,5.000000000,1.090000153,,-2.609998703,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,VIX,vol pts,Jan14,2022-11-30,2022-12-30,1.090000153,2022-12-30,2023-01-13,-3.319999695,9.000000000,1.090000153,,-3.319999695,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Russell 2000 - 1000,pp,J5,2022-11-30,2022-12-30,-0.693567776,2022-12-30,2023-01-09,0.552848127,5.000000000,-6.643235854,-5.949668078,1.967922452,1.415074325,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Russell 2000 - 1000,pp,J10,2022-11-30,2022-12-30,-0.693567776,2022-12-30,2023-01-17,2.783946073,10.000000000,-6.643235854,-5.949668078,6.985949698,4.202003625,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Russell 2000 - 1000,pp,J5_J10,2022-11-30,2022-12-30,-0.693567776,2023-01-09,2023-01-17,2.173139741,5.000000000,-6.643235854,-5.949668078,4.921182197,2.748042457,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Russell 2000 - 1000,pp,Jan14,2022-11-30,2022-12-30,-0.693567776,2022-12-30,2023-01-13,2.774731481,9.000000000,-6.643235854,-5.949668078,7.141520471,4.366788990,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SP600 - SPX,pp,J5,2022-11-30,2022-12-30,-0.990944433,2022-12-30,2023-01-09,1.086373996,5.000000000,-6.888091841,-5.897147407,2.456085883,1.369711887,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SP600 - SPX,pp,J10,2022-11-30,2022-12-30,-0.990944433,2022-12-30,2023-01-17,2.704456821,10.000000000,-6.888091841,-5.897147407,6.649500985,3.945044165,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SP600 - SPX,pp,J5_J10,2022-11-30,2022-12-30,-0.990944433,2023-01-09,2023-01-17,1.552355926,5.000000000,-6.888091841,-5.897147407,4.092890204,2.540534278,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SP600 - SPX,pp,Jan14,2022-11-30,2022-12-30,-0.990944433,2022-12-30,2023-01-13,2.871360231,9.000000000,-6.888091841,-5.897147407,7.027893318,4.156533087,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Equal - cap,pp,J5,2022-11-30,2022-12-30,1.001203500,2022-12-30,2023-01-09,1.438365015,5.000000000,-4.895943908,-5.897147407,2.808076902,1.369711887,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Equal - cap,pp,J10,2022-11-30,2022-12-30,1.001203500,2022-12-30,2023-01-17,1.279601902,10.000000000,-4.895943908,-5.897147407,5.224646067,3.945044165,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Equal - cap,pp,J5_J10,2022-11-30,2022-12-30,1.001203500,2023-01-09,2023-01-17,-0.189970744,5.000000000,-4.895943908,-5.897147407,2.350563534,2.540534278,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Equal - cap,pp,Jan14,2022-11-30,2022-12-30,1.001203500,2022-12-30,2023-01-13,1.305416691,9.000000000,-4.895943908,-5.897147407,5.461949778,4.156533087,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,RSP - SPY,pp,J5,2022-11-30,2022-12-30,1.065787069,2022-12-30,2023-01-09,1.440319471,5.000000000,-4.697024835,-5.762811904,2.860203182,1.419883710,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,RSP - SPY,pp,J10,2022-11-30,2022-12-30,1.065787069,2022-12-30,2023-01-17,1.291516967,10.000000000,-4.697024835,-5.762811904,5.302692855,4.011175888,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,RSP - SPY,pp,J5_J10,2022-11-30,2022-12-30,1.065787069,2023-01-09,2023-01-17,-0.180441864,5.000000000,-4.697024835,-5.762811904,2.374572087,2.555013951,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,RSP - SPY,pp,Jan14,2022-11-30,2022-12-30,1.065787069,2022-12-30,2023-01-13,1.334237375,9.000000000,-4.697024835,-5.762811904,5.536325312,4.202087937,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SMB,pp,J5,2022-11-30,2022-12-30,-0.720000000,2022-12-30,2023-01-09,0.940000000,5.000000000,-0.720000000,,0.940000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SMB,pp,J10,2022-11-30,2022-12-30,-0.720000000,2022-12-30,2023-01-17,3.950000000,10.000000000,-0.720000000,,3.950000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SMB,pp,J5_J10,2022-11-30,2022-12-30,-0.720000000,2023-01-09,2023-01-17,3.010000000,5.000000000,-0.720000000,,3.010000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,SMB,pp,Jan14,2022-11-30,2022-12-30,-0.720000000,2022-12-30,2023-01-13,3.750000000,9.000000000,-0.720000000,,3.750000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Low - high momentum,pp,J5,2022-11-30,2022-12-30,-5.110000000,2022-12-30,2023-01-09,4.210000000,5.000000000,-5.110000000,,4.210000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Low - high momentum,pp,J10,2022-11-30,2022-12-30,-5.110000000,2022-12-30,2023-01-17,8.550000000,10.000000000,-5.110000000,,8.550000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Low - high momentum,pp,J5_J10,2022-11-30,2022-12-30,-5.110000000,2023-01-09,2023-01-17,4.340000000,5.000000000,-5.110000000,,4.340000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Low - high momentum,pp,Jan14,2022-11-30,2022-12-30,-5.110000000,2022-12-30,2023-01-13,7.830000000,9.000000000,-5.110000000,,7.830000000,,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Calendar losers - winners,pp,J5,2022-11-30,2022-12-30,-5.132603281,2022-12-30,2023-01-09,4.654015002,5.000000000,-8.318275194,-3.185671913,4.927971917,0.273956915,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Calendar losers - winners,pp,J10,2022-11-30,2022-12-30,-5.132603281,2022-12-30,2023-01-17,8.448352473,10.000000000,-8.318275194,-3.185671913,10.045087176,1.596734702,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Calendar losers - winners,pp,J5_J10,2022-11-30,2022-12-30,-5.132603281,2023-01-09,2023-01-17,3.557624645,5.000000000,-8.318275194,-3.185671913,4.876788491,1.319163847,True,False,True,False,False,BB,up,down,low,raising,post2009
+2022,2022-12-30,closed,Calendar losers - winners,pp,Jan14,2022-11-30,2022-12-30,-5.132603281,2022-12-30,2023-01-13,7.831773840,9.000000000,-8.318275194,-3.185671913,9.791055359,1.959281519,True,False,True,False,False,BB,up,down,low,raising,post2009
+2026,,pending,SPX,%,J5,2026-11-30,2026-12-30,-0.180946598,,,,,-0.180946598,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SPX,%,J10,2026-11-30,2026-12-30,-0.180946598,,,,,-0.180946598,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SPX,%,J5_J10,2026-11-30,2026-12-30,-0.180946598,,,,,-0.180946598,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SPX,%,Jan14,2026-11-30,2026-12-30,-0.180946598,,,,,-0.180946598,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,VIX,vol pts,J5,2026-11-30,2026-12-30,-5.139999390,,,,,-5.139999390,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,VIX,vol pts,J10,2026-11-30,2026-12-30,-5.139999390,,,,,-5.139999390,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,VIX,vol pts,J5_J10,2026-11-30,2026-12-30,-5.139999390,,,,,-5.139999390,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,VIX,vol pts,Jan14,2026-11-30,2026-12-30,-5.139999390,,,,,-5.139999390,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Russell 2000 - 1000,pp,J5,2026-11-30,2026-12-30,-3.713099295,,,,,-3.855885988,-0.142786693,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Russell 2000 - 1000,pp,J10,2026-11-30,2026-12-30,-3.713099295,,,,,-3.855885988,-0.142786693,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Russell 2000 - 1000,pp,J5_J10,2026-11-30,2026-12-30,-3.713099295,,,,,-3.855885988,-0.142786693,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Russell 2000 - 1000,pp,Jan14,2026-11-30,2026-12-30,-3.713099295,,,,,-3.855885988,-0.142786693,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SP600 - SPX,pp,J5,2026-11-30,2026-12-30,-3.840699855,,,,,-4.021646454,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SP600 - SPX,pp,J10,2026-11-30,2026-12-30,-3.840699855,,,,,-4.021646454,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SP600 - SPX,pp,J5_J10,2026-11-30,2026-12-30,-3.840699855,,,,,-4.021646454,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SP600 - SPX,pp,Jan14,2026-11-30,2026-12-30,-3.840699855,,,,,-4.021646454,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Equal - cap,pp,J5,2026-11-30,2026-12-30,-0.684579900,,,,,-0.865526499,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Equal - cap,pp,J10,2026-11-30,2026-12-30,-0.684579900,,,,,-0.865526499,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Equal - cap,pp,J5_J10,2026-11-30,2026-12-30,-0.684579900,,,,,-0.865526499,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Equal - cap,pp,Jan14,2026-11-30,2026-12-30,-0.684579900,,,,,-0.865526499,-0.180946598,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,RSP - SPY,pp,J5,2026-11-30,2026-12-30,-0.565949973,,,,,-0.693010083,-0.127060111,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,RSP - SPY,pp,J10,2026-11-30,2026-12-30,-0.565949973,,,,,-0.693010083,-0.127060111,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,RSP - SPY,pp,J5_J10,2026-11-30,2026-12-30,-0.565949973,,,,,-0.693010083,-0.127060111,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,RSP - SPY,pp,Jan14,2026-11-30,2026-12-30,-0.565949973,,,,,-0.693010083,-0.127060111,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SMB,pp,J5,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SMB,pp,J10,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SMB,pp,J5_J10,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,SMB,pp,Jan14,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Low - high momentum,pp,J5,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Low - high momentum,pp,J10,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Low - high momentum,pp,J5_J10,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Low - high momentum,pp,Jan14,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Calendar losers - winners,pp,J5,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Calendar losers - winners,pp,J10,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Calendar losers - winners,pp,J5_J10,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009
+2026,,pending,Calendar losers - winners,pp,Jan14,2026-11-30,2026-12-30,,,,,,,,,,True,True,True,True,False,BB,up,down,low,raising,post2009

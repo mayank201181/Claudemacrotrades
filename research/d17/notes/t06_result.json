@@ -1,0 +1,11 @@
+{
+  "topic": 6,
+  "headline": "Equity declines accounted for most first-week convergence between European highs and EURUSD lows",
+  "n": 18,
+  "base_rate": "52-week closing extremes within five FX sessions, 40-session spacing. FX from later NY17 close, shares from next opens. By US close +5 EURUSD beat shares in EUR on 12/18 vs 2,709/5,942 ordinary dates. Europe beat the S&P in USD on 6/18 vs 2,964/5,942.",
+  "grade": "scan",
+  "caveat": "The 30 Dec AEX and OMXS30 records repeated inside the 3 Dec episode. Incomplete early histories and asynchronous conversions. The longer record-high check has only nine episodes. Entries overlap at 63 sessions.",
+  "assets": ["AEX", "OMX Stockholm 30", "DAX", "EURO STOXX 50", "EURUSD", "USDSEK", "S&P 500"],
+  "as_of": "2026-12-30",
+  "why_rejected": "At +5 equity declines dominated in 9/18 vs 1,831/5,942, euro rises in 3/18 vs 878/5,942. Year-block p=.046 for any narrowing, 1.00 adjusted. Counting every joint date yields just 53/109 vs 2,709/5,942. On the same 15 complete episodes the gap narrowed 10, 4 and 3 times by +5, +21 and +63 vs 2,382, 2,272 and 2,077 of 5,171. The initial equity response remains visible with longer price archives and delayed entry. Descriptive only."
+}

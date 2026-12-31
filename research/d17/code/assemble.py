@@ -9,12 +9,14 @@ NOTES = ROOT / "notes"
 TITLE = "# 31 December 2026 · What survives the comparison?"
 SUBHEAD = "## Claims at a glance"
 BULLETS = [
-    "**The S&P’s 8/9 is almost exactly the barrier arithmetic.** Breakout close to record or lower low, 7.83 wins expected without drift, P(≥8) 67%. THIN. The 24 Dec trigger had worse starting odds than all nine.",
-    "**One close erased the January 10y narrower.** Last December close → fifth US bond close earned +2.07 vs −0.81 bp net (11 / 114). First January close → fifth earned −0.96 vs −0.95. Ten cases used LIBOR and payroll timing was retrospective.",
-    "**By 31 March the S&P race looks two-sided.** At 30 Dec distances, below both averages, upper/lower first over 61 closes ran 38.2%/37.7% vs 34.7%/24.5% on all ordinary starts (3,767 / 18,659). Overlapping windows.",
-    "**The Nikkei premium is in the opening print.** A half-ATR up gap to the second subsequent close earned +34.3 vs −3.3 bp net (925 / 7,013). Starting at that day’s close left +1.6 vs −0.03 bp. The index open is hard to replicate.",
-    "**One month drives the leverage warning.** First 10% decline in debt/M2 from its annual high, next month-end → +21 sessions, mean worst fall −6.17% vs −4.17% matched (10 / 231). Excluding February 2020 leaves −4.16% vs −3.89% (9 / 230).",
-    "**Upside NR7 breaks preceded smaller moves in all six indices.** Breakout close → +2 sessions, gross absolute move 130 vs 141 bp (3,110 / 50,192). Adjusted p=.099, without a premium comparison.",
+    "**The S&P’s 8/9 is almost entirely distance.** Breakout close → record or lower low, 7.83 wins expected without drift, P(≥8) 67%. THIN. The 24 Dec entry had worse starting odds than all nine.",
+    "**Waiting one close erased the January 10y narrower.** Last December close → fifth US bond close earned +2.07 vs −0.81 bp net (11 / 114). First close → fifth earned −0.96 vs −0.95. Ten used LIBOR and the payroll screen was retrospective.",
+    "**January’s distinction was in the laggards.** Low minus high momentum won 11/11 vs 51/76 from December close to January session 10. The sort skips the latest month and p=.013 adjusts to 1.",
+    "**The Nikkei premium depends on the opening print.** Half-ATR up gap → second subsequent close earned +34.3 vs −3.3 bp net (925 / 7,013). Starting at that day’s close left +1.6 vs −0.03 bp. Index open hard to replicate.",
+    "**The European gap narrowed briefly.** From the later equity high / euro low, EURUSD beat shares in EUR in 10/15 vs 2,382/5,171 by US close +5, just 3/15 vs 2,077/5,171 by +63. Same complete paths, staggered opens.",
+    "**One month drives the leverage warning.** First 10% debt/M2 retreat, next month-end → +21 sessions, mean worst fall −6.17% vs −4.17% matched (10 / 231). Excluding February 2020 leaves −4.16% vs −3.89% (9 / 230).",
+    "**AUDUSD rose 6/6 after December metal lows.** NY mark → year-end median +0.50% vs +0.63% in 132 duration-matched windows across 22 other Decembers. THIN, 15.6% chance of six gains.",
+    "**Two 2018 episodes dominate the sub-17 VIX result.** First close below 17 within ten sessions of a correction low → +21, median realised less VIX +3.04 vs −5.23 vol points (3 / 529). THIN, spot VIX proxy.",
 ]
 CLAIMS = """| Claim | What we found | Usable or not | Count |
 |---|---|---|---:|
@@ -34,15 +36,23 @@ CLOCK = """**Read the counts as events / comparisons.** Returns are simple price
 
 **Cutoff and calendar.** Latest completed close 30 Dec 2026. The window ahead runs from 31 Dec through 31 Mar 2027. There are 60 scheduled NYSE sessions from the 31 Dec close to 31 Mar. A 63-session exit from 31 Dec falls on 5 Apr. Year-crossing returns in the ledgers split at the last tradable close of December. [Dates and data checks](notes/common.md) · [Frozen rules](rules_frozen.md) · [Coverage and gaps](completeness.md) · [Machine-readable results](codex_research.json)"""
 COMMON = """| G.01 · Task digest and branch | done | Main `817e782`, byte-verified [brief](../../astra_tasks/D17_daily_2026-12-31.md). The [freeze](rules_frozen.md) is the first commit, `130efe1`. |
-| G.02 · First-wave priority | done | Topics 1–3 completed and committed as the first result set. Later topics use separate commits. |
+| G.02 · First-wave priority | done | Topics 1–3 completed in the first results commit, `a97d4a0`. Later topics use separate commits. |
 | G.03 · Source scope and end dates | done | [Public receipts](cases/common_sources.csv), [first and last dates](cases/common_coverage.csv) and each topic’s supplement. FINRA is pinned to `55fe615` on codex-inputs. |
 | G.04 · 22–30 Dec grid, weekends and missing marks | done | [Calendar audit](cases/common_close_audit.csv), [terminal timestamps](cases/common_terminal_checks.csv), [unresolved older gaps](cases/common_missing_sessions.csv). Missing marks never become flat returns. Additional clocks have topic-level checks. |
 | G.05 · FX day and publisher timing | done | [FX and regime clock](notes/common.md). Broker 17:00 New York session ends and separate intraday bars. Macro publication gaps are identified by topic. |
 | G.06 · Forward calendar and turn convention | done | [Reference dates](cases/forward_clock.csv), with the 31 Dec 2026 close pending. Event ledgers below link to annual legs. |
 | G.07 · Counts, controls and conditioning | done | Event and comparison denominators are in the topic tables and split CSVs, with missing statuses retained. Pooled index estimates use equal market weights. |
-| G.08 · Reproduction and verification | done | [Independent checks](code/verify_priority.py) and the topic-level scripts reprice outcomes, validate dates and reconcile year turns. |
+| G.08 · Reproduction and verification | done | [Run order](code/README.md), [independent checks of 1–3](code/verify_priority.py) and [4–8](code/verify_later.py), [package audit](code/verify_delivery.py). |
 | G.09 · Positioning context | done | [CFTC participant data](notes/positioning.md) released 30 Dec, [six contracts and daily publication status](cases/positions_audit.csv). This context never selects cases. |
 | G.10 · Additional market data and trading calendars | done | [Scan inputs](notes/scan_inputs.md), [19 series](cases/scan_coverage.csv), [all dates](cases/scan_close_audit.csv), [clock checks](cases/scan_fx_clocks.csv). HY through 29 Dec. |"""
+WANTED = """## Sources wanted
+
+- [Shared market inputs](notes/common.md#sources-wanted) and [scan feeds](notes/scan_inputs.md#sources-wanted) document unavailable Cboe and FRED endpoints, holidays and unresolved closes.
+- [1](notes/t01_evidence.md) · The original chart’s nine-date roster and uninterrupted early index high/low histories. [2](notes/t02_evidence.md#source-coverage-and-exceptions) · Historical auction fills, rolls, exact final-hour cash marks and option premiums.
+- [3](notes/t03_method.md#sources-wanted) · FINRA publication vintages and a definition-consistent NYSE panel before 1997. [4](notes/t04_evidence.md#next-turn-and-sources-wanted) · Synchronous SOFR/Treasury quotes, historical payroll schedules, issue pricing and swapped fractions.
+- [5](notes/t05_evidence.md) · Tradable volatility and linked series before inception. [6](notes/t06_evidence.md) · Holiday FX closes and early European opens. [7](notes/t07_evidence.md#sources-wanted) · Longer metal histories, publication vintages and verified fixing times. [8](notes/t08_evidence.md#sources-wanted) · Point-in-time stocks including delistings and evidence of the motive for January flows.
+
+Unavailable observations stay missing. The topic notes list access failures and their impact. All sources are public or staged on the designated inputs branch."""
 KEYS = {"topic", "headline", "n", "base_rate", "grade", "caveat", "assets", "as_of", "why_rejected"}
 
 
@@ -80,6 +90,7 @@ def assemble(limit, standardize):
     ledger = ["# D17 · Coverage and data gaps", "", "The table links each requirement to the underlying evidence. A partial row names the missing input or unverified inference.", "",
               "| Item | Status | Evidence or limit |", "|---|---|---|", COMMON]
     ledger.extend(fragment(n, "check") for n in topics)
+    ledger.extend(["", WANTED])
     (ROOT/"completeness.md").write_text("\n".join(ledger)+"\n")
 
 

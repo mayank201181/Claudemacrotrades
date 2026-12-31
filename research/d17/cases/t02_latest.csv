@@ -12,6 +12,7 @@ SPX,^GSPC,d7,close,2026-12-30,short,BB,up,down,low,raising,post2009
 SPX,^GSPC,d6,close,2026-12-30,short,BB,up,down,low,raising,post2009
 SPX,^GSPC,e25,close,2026-12-30,no_new_high,BB,up,down,low,raising,post2009
 SPX,^GSPC,e20,close,2026-12-30,no_new_high,BB,up,down,low,raising,post2009
+SPX,^GSPC,b60_archive,close,2026-12-30,ordinary,BB,up,down,low,raising,post2009
 SPX,ES=F,c0.5,open,2026-12-30,ordinary,AA,up,up,low,raising,post2009
 SPX,ES=F,c1,open,2026-12-30,ordinary,AA,up,up,low,raising,post2009
 SPX,ES=F,c1.5,open,2026-12-30,ordinary,AA,up,up,low,raising,post2009
@@ -44,6 +45,7 @@ NKY,^N225,d7,close,2026-12-30,long,AB,up,up,low,raising,post2009
 NKY,^N225,d6,close,2026-12-30,long,AB,up,up,low,raising,post2009
 NKY,^N225,e25,close,2026-12-30,no_new_high,AB,up,up,low,raising,post2009
 NKY,^N225,e20,close,2026-12-30,no_new_high,AB,up,up,low,raising,post2009
+NKY,^N225,b60_archive,close,2026-12-30,unknown,AB,up,up,low,raising,post2009
 NKY,^N225,c0.5,open,2026-12-30,ordinary,AB,down,up,low,raising,post2009
 NKY,^N225,c1,open,2026-12-30,ordinary,AB,down,up,low,raising,post2009
 NKY,^N225,c1.5,open,2026-12-30,ordinary,AB,down,up,low,raising,post2009

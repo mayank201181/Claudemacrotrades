@@ -80,6 +80,16 @@ def panels(name, hour, old):
             # Retain and count the initial short Yahoo window as a sensitivity.
             from t02_signals import Signal
             template.append(Signal("b60recent", recent.reindex(x.index), "close", (1,) + HOLDS))
+        if not is_gap and name in ('SPX','NKY'):
+            # Preserve the common 59-session index test and add two different
+            # archive clocks separately. No duplicate in the pooled result.
+            from t02_signals import Signal
+            if not (OUT/'t02_earlier_hour.csv').exists():
+                from t02_earlier_hour import save as save_check
+                save_check()
+            extra = pd.read_csv(OUT/'t02_earlier_hour.csv', parse_dates=['signal']).set_index('signal')
+            side = extra.loc[extra.market==name,'hour_side'].reindex(x.index)
+            template.append(Signal('b60_archive', side, 'close', (1,) + HOLDS))
         yield symbol, x, state, template
         if name == "NKY" and is_gap:
             yield from checks(x, state, template)
