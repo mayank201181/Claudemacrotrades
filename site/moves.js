@@ -326,6 +326,8 @@
   function draw(box, d, context) {
     const again = change => { Object.assign(ui, change); draw(box, d, context); };
     const previous = document.activeElement;
+    // Averages and closes arrive after the first table. A row opened from Search keeps its mark and its place.
+    const marked = box.querySelector('.mv-table tr.at-target'), top = marked?.getBoundingClientRect().top;
     const index = [...box.querySelectorAll('.mv-filters button,.mv-table thead button')].indexOf(previous);
     const scroll = box.querySelector('.mv-wrap')?.scrollLeft || 0;
     const options = d.h4 ? [[0,'1Y'], [1,'2Y'], [2,'Max']] : lookbacks;
@@ -513,6 +515,12 @@
       const row = [...body.rows].find(x => x.dataset.name === wanted);
       wanted = '';
       if (row) window.MacroDeskAttention?.reveal(row);
+    } else if (marked) {
+      const row = [...body.rows].find(x => x.dataset.name === marked.dataset.name);
+      if (row) {
+        window.MacroDeskAttention?.reveal(row);
+        window.scrollBy({top: row.getBoundingClientRect().top - top, behavior: 'instant'});
+      }
     }
   }
 
