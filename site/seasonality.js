@@ -2,7 +2,7 @@
    Data: seasonality/build.py runs inside the History job over every History series and the Seasonality workflow
    publishes derived statistics (per-year window moves, month and ISO-week moves, analog dates, a 1-year
    walk-forward check) to the public seasonality-data branch. No price levels. This file only reads and draws.
-   Views: Attention (seasonal windows open now or opening soon, from the whole-year screen), Commentary (the seasonal lines each day's Takeaways edition printed, any past day), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
+   Views: Attention (seasonal windows open now or opening soon, from the whole-year screen), Attention signals (local entries, agreement across lookbacks), Commentary (the seasonal lines each day's Takeaways edition printed, any past day), Briefing (entries at the latest close), Upcoming (entries over the next 10 weekdays), Multi-table (month and
    week heatmaps), Alignment (month + week agree), Analogs (path shape matches), Stories (whole-year screen + researched reasons), Deep dive (one instrument).
    Honesty columns the screenshots do not have: "Luck" = chance a coin flip gives at least this hit rate in either
    direction, and the expected count of signals by luck alone at the chosen filter. app.js calls
@@ -12,7 +12,7 @@
   let gen = 0, stop = () => {}, wanted = null;
   const st = { view: 'attention', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
     period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null, fs: 0.5, sv: 'all', soon: 0, ahead: 14 };
-  const VIEWS = [['attention', 'Attention'], ['commentary', 'Commentary'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
+  const VIEWS = [['attention', 'Attention'], ['signals', 'Attention signals'], ['commentary', 'Commentary'], ['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
     ['analogs', 'Analogs'], ['stories', 'Stories'], ['deep', 'Deep dive']];
   // Reasons behind strong seasonals: Gemini web research, verified by Claude before it lands on this branch.
   const STORIES = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-stories/stories.json';
@@ -119,6 +119,15 @@
     .ss [data-compare]{display:block;font-size:12px;margin-top:5px;padding:4px 7px;white-space:nowrap}
     .ss .ss-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
     .ss select,.ss input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+    .ss .ss-signals select{max-width:min(100%,320px)}
+    .ss .ss-holds{display:flex;flex-wrap:wrap;gap:4px 8px;padding:4px 0}
+    .ss .ss-holds label{display:flex;align-items:center;gap:3px;cursor:pointer;color:var(--ink);font-size:13px;text-transform:none}
+    .ss .ss-holds input{margin:0;accent-color:var(--accent)}
+    .ss .ss-signals button.ss-id{background:none;border:none;font-size:13px;padding:0}
+    .ss .ss-signals tr.click td{white-space:nowrap}
+    .ss .ss-signals tr.click td.ss-why,.ss .ss-signals tr.click td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:130px;max-width:300px}
+    .ss .ss-qualified{background:var(--accent-soft)}
+    .ss .ss-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:4px;margin:8px 0;font-variant-numeric:tabular-nums}
   </style>`;
 
   // Same global FX calendar as scripts/freshness.py. Give the NY 17:00 close three hours.
@@ -565,6 +574,190 @@
         <td class="num">${Math.round(e.false_share * 100)}%</td><td class="num">${e.combos.length}/${nVar}</td>
         <td class="small">${k ? `<b>${esc(k.verdict)}</b> · ${esc(k.mechanism || '')}` : '<span class="muted">queued</span>'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>${oddsNote(rows.slice(0, 150).some((r) => r.e.best.years === 10))}`;
   }
+
+  // ---- Attention signals: ten local entry sessions at a time ---------------------------------------------------
+  const signalDefaults = { group: 'All', sid: '', hit: 90, agree: 3, med: { '%': 0.3, bp: 4, pts: 1, pips: 5 },
+    holds: [3,4,5,6,7,8,9,10], part: 1, best: true };
+  const signalFilter = { ...signalDefaults, med: { ...signalDefaults.med } };
+  // Each part has its own placebo for the same default thresholds and selection.
+  const signalDefault = f => ['group','sid','hit','agree','best'].every(k => f[k] === signalDefaults[k]) &&
+    signalDefaults.holds.every(h => f.holds.includes(h)) && Object.entries(signalDefaults.med).every(([u, m]) => f.med[u] === m);
+
+  function signalRule(values, s, filter = signalDefaults) {
+    const cells = {};
+    const minimum = (filter.med[s.unit] ?? 0.3) * s.scale;
+    let up = 0, down = 0;
+    for (const n of [3,5,10,20]) {
+      const x = values.length >= n && stats(values.slice(0, n));
+      if (!x || x.n !== n) { cells[n] = null; continue; }
+      x.qualifies = x.sign !== 0 && x.hit * 100 >= filter.hit * n && Math.abs(x.med) >= minimum;
+      if (x.qualifies && x.sign > 0) up++;
+      if (x.qualifies && x.sign < 0) down++;
+      cells[n] = x;
+    }
+    const agree = Math.max(up, down), sign = up && down ? 0 : Math.sign(up - down);
+    return { pass: sign !== 0 && agree >= filter.agree, agree, sign, cells };
+  }
+
+  // At each fixed lookback, comparing the hit count is equivalent to comparing rates.
+  const signalRank = (a, b) => b.agree - a.agree || (b.cells[10]?.hit ?? -1) - (a.cells[10]?.hit ?? -1)
+    || (b.cells[20]?.hit ?? -1) - (a.cells[20]?.hit ?? -1);
+  const signalBest = (a, b) => signalRank(a, b) || Math.abs(b.cells[10]?.med ?? 0) - Math.abs(a.cells[10]?.med ?? 0)
+    || a.entry.localeCompare(b.entry) || a.h - b.h;
+  function signalRows(doc, filter = signalDefaults) {
+    const rows = [];
+    let total = 0, covered = 0, markets = 0;
+    for (const s of doc.series) {
+      if ((filter.group !== 'All' && filter.group !== s.group) || (filter.sid && filter.sid !== s.id)) continue;
+      let best, history = false;
+      s.moves.forEach((day, k) => day.forEach((values, hi) => {
+        const h = doc.holds[hi];
+        if (!filter.holds.includes(h)) return;
+        total++;
+        const rule = signalRule(values, s, filter);
+        if (rule.cells[10]) { covered++; history = true; }
+        if (!rule.pass) return;
+        const row = { ...rule, s, k, hi, h, entry: s.entries[k], exit: s.exits[k][hi] };
+        if (!filter.best) rows.push(row);
+        else if (!best || signalBest(row, best) < 0) best = row;
+      }));
+      if (best) rows.push(best);
+      if (history) markets++;
+    }
+    rows.sort((a,b) => signalRank(a,b) || a.entry.localeCompare(b.entry) || (a.s.id < b.s.id ? -1 : a.s.id > b.s.id ? 1 : 0));
+    return { rows, total, covered, markets };
+  }
+
+  function signalNearby({s, k, hi, sign, cells}) {
+    if (!cells[10]) return '—';
+    let same = 0, total = 0;
+    for (let i = k-1; i <= k+1; i++) for (let j = hi-1; j <= hi+1; j++) {
+      const values = s.moves[i]?.[j];
+      if (!values || (i === k && j === hi)) continue;
+      total++;
+      const x = stats(values.slice(0, 10));
+      if (x?.n === 10 && x.sign === sign && x.hit >= 8) same++;
+    }
+    return same + ' of ' + total;
+  }
+
+  const signalStory = ({s, sign, entry}, stories) => stories?.signals?.[s.id + '|' + (sign > 0 ? 'UP' : 'DN') + '|' + entry];
+  function signalWhy(story, esc) {
+    const verdict = typeof story?.verdict === 'string' && story.verdict;
+    const mechanism = typeof story?.mechanism === 'string' && story.mechanism;
+    return [verdict && `<b>${esc(verdict)}</b>`, mechanism && esc(mechanism)].filter(Boolean).join(' · ')
+      || '<span class="muted">not researched yet</span>';
+  }
+  function signalDetail(row, stories, esc) {
+    const {s, entry, exit, h, k, hi, cells} = row, ten = cells[10];
+    const values = s.moves[k][hi], x = stats(values), year = i => Number(entry.slice(0,4)) - 1 - i;
+    const story = signalStory(row, stories);
+    const odds = ten?.hit >= 7 && nextTime(ten.hit, ten.n);
+    const links = (Array.isArray(story?.sources) ? story.sources : []).map(source => {
+      const url = typeof source === 'string' ? source : source?.url;
+      if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return '';
+      return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(source.title || url)}</a>${source.date ? ' (' + esc(source.date) + ')' : ''}`;
+    }).filter(Boolean);
+    return `<section class="ss-drawer"><b>${esc(s.id)} · ${esc(entry)} → ${esc(exit)} · ${h}D</b>
+      <div>Worst ${year(x.minI)} <b>${esc(fmt(x.min, s))}</b> · Best ${year(x.maxI)} <b>${esc(fmt(x.max, s))}</b>
+        · Average ${esc(fmt(x.avg, s))} over ${x.n} years</div>
+      ${odds ? `<div>10Y ${hitCell(ten, true)}${odds}</div>` : ''}
+      <div class="ss-years">${Array.from({length:20}, (_, i) =>
+        `<span>${year(i)} <b class="${tone(values[i])}">${esc(fmt(values[i], s))}</b></span>`).join('')}</div>
+      <p>${signalWhy(story, esc)}</p>${typeof story?.story === 'string' ? `<p>${esc(story.story)}</p>` : ''}
+      ${links.length ? `<p>Sources · ${links.join(' · ')}</p>` : ''}
+      ${s.derived ? '' : '<button type="button" class="ghost small" data-signal-deep>Open the deep dive</button>'}</section>`;
+  }
+
+  function signalControls(doc, esc) {
+    const f = signalFilter, groups = new Map();
+    for (const s of doc.series) groups.set(s.group, (groups.get(s.group) || 0) + 1);
+    if (!groups.has(f.group)) f.group = 'All';
+    const group = doc.series.filter(s => f.group === 'All' || f.group === s.group);
+    if (!group.some(s => s.id === f.sid)) f.sid = '';
+    const opts = group.map(s => `<option value="${esc(s.id)}" ${s.id === f.sid ? 'selected' : ''}>${esc(s.id)}${s.name === s.id ? '' : ' · ' + esc(s.name)}</option>`);
+    const units = new Set(group.map(s => s.unit));
+    const bars = { '%': [0,0.2,0.3,0.5,1], bp: [0,2,4,6,10], pts: [0,0.5,1,2], pips: [0,5,10,20] };
+    const medians = Object.entries(bars).filter(([u]) => units.has(u)).map(([u, vals]) =>
+      `<label class="ss-f"><span>Min |median| ${u === 'pts' ? 'vol points' : u}</span><select data-unit="${u}">
+      ${vals.map(v => `<option value="${v}" ${v === f.med[u] ? 'selected' : ''}>${v + unitTxt(u)}</option>`).join('')}</select></label>`);
+    const all = doc.holds.every(h => f.holds.includes(h));
+    return `<div class="ss-bar">
+      ${seg('group', [['All','All'], ...[...groups.keys()].sort().map(g => [esc(g), `${esc(g)} <small>${groups.get(g)}</small>`])], esc(f.group), 'Market')}
+      <label class="ss-f"><span>Instrument</span><select data-instrument><option value="">All instruments</option>${opts.join('')}</select></label>
+      ${seg('hit', [70,80,90,100].map(v => [v, v+'%']), f.hit, 'Min hit')}
+      ${medians.join('')}
+      ${seg('agree', [1,2,3,4].map(v => [v, v+' of 4']), f.agree, 'Min agreement')}
+      ${seg('best', [[1,'Best per instrument'], [0,'All windows']], +f.best, 'Windows')}
+      ${seg('part', [[1,'Next 10 sessions'], [2,'Following 10 sessions']], f.part, 'Entry')}
+      <div class="ss-f"><span>Holding periods</span><div class="ss-holds">
+      ${[0,...doc.holds].map(h => `<label><input type="checkbox" data-hold="${h}" ${(h ? f.holds.includes(h) : all) ? 'checked' : ''}>${h ? h+'D' : 'All'}</label>`).join('')}
+      </div></div></div>`;
+  }
+
+  function signalsView(el, meta, doc, stories, esc, draw) {
+    const f = signalFilter, controls = signalControls(doc, esc);
+    const { rows, total, covered, markets } = signalRows(doc, f);
+    const p = doc.placebo;
+    const cell = (x, s) => {
+      if (!x) return '<td class="num muted">—</td>';
+      const digits = (s.unit === 'bp' ? 1 : 2) + Number(!Number.isInteger(x.med));
+      return `<td class="num${x.qualifies ? ' ss-qualified' : ''}">${hitCell(x, x.qualifies)}<br><span class="${tone(x.med)}">${esc(fmt(x.med, s, digits))}</span></td>`;
+    };
+    el.innerHTML = controls + `
+      <div class="ss-lead" role="status"><b>${rows.length} ${rows.length === 1 ? 'match' : 'matches'}</b> | Sessions ${doc.part === 1 ? '1–10' : '11–20'} |
+        Holds ${f.holds.length === 8 ? '3–10D' : f.holds.map(h => h + 'D').join(', ') || 'none'} |
+        ${covered} of ${total} windows with 10 years of history | ${markets} markets with that history</div>
+      ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(p.mean)} markets (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Market</th><th>Entry</th><th>Exit</th><th>Hold</th><th>Agree</th>
+      ${doc.lookbacks.map(n => `<th class="num">${n}Y</th>`).join('')}<th>Nearby</th><th>Why</th></tr></thead><tbody>
+      ${rows.map((r, index) => {
+        const {s, entry, exit, h, agree, sign, cells} = r;
+        return `<tr class="click" data-signal="${index}"><td><button type="button" class="ss-id" aria-expanded="false">${esc(s.id)}</button>
+          ${s.name !== s.id ? `<span class="small muted">${esc(s.name)}</span>` : ''}${s.derived ? ' <small>cross</small>' : ''}<br>${behind(s, meta, esc)}</td>
+          <td>${esc(s.group)}</td><td>${esc(entry)}${s.cal ? '' : '<br><small class="warn">approximate dates</small>'}</td><td>${esc(exit)}</td>
+          <td>${h}D</td><td>${agree}/4 ${arrow(sign)}</td>${doc.lookbacks.map(n => cell(cells[n], s)).join('')}
+          <td>${signalNearby(r)}</td><td class="small ss-why">${signalWhy(signalStory(r, stories), esc)}</td></tr>`;
+      }).join('') || '<tr><td colspan="12" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>
+      <p class="note">Enter at the local close. In each prior year, use the close on or before that calendar day and hold for the chosen number of sessions.
+      Shaded lookbacks meet both cutoffs. They must agree on direction. All years must be present and flat moves count against the hit rate.
+      Nearby counts adjacent entry and hold combinations in this grid with at least 8 of 10 years in the signal direction.
+      Attention screens the whole year with looser thresholds and ranks by luck share. Added CNH crosses use USDCNH and a second FX leg.</p>`;
+    el.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+      const k = b.parentElement.dataset.k, v = b.dataset.v;
+      f[k] = k === 'group' ? v : k === 'best' ? Boolean(+v) : +v;
+      if (k === 'group') f.sid = '';
+      draw();
+    });
+    el.querySelector('[data-instrument]').onchange = e => { f.sid = e.target.value; draw(); };
+    el.querySelectorAll('[data-unit]').forEach(x => x.onchange = () => { f.med[x.dataset.unit] = +x.value; draw(); });
+    el.querySelectorAll('[data-hold]').forEach(x => x.onchange = () => {
+      const h = +x.dataset.hold;
+      f.holds = doc.holds.filter(v => (!h || h === v) ? x.checked : f.holds.includes(v));
+      draw();
+    });
+    el.querySelectorAll('[data-signal]').forEach(tr => tr.onclick = () => {
+      const button = tr.querySelector('button'), r = rows[tr.dataset.signal];
+      if (button.getAttribute('aria-expanded') === 'true') {
+        tr.nextElementSibling.remove();
+        button.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      const detail = document.createElement('tr'), td = detail.insertCell();
+      td.colSpan = tr.cells.length;
+      td.innerHTML = signalDetail(r, stories, esc);
+      tr.after(detail);
+      button.setAttribute('aria-expanded', 'true');
+      const deepButton = td.querySelector('[data-signal-deep]');
+      if (deepButton) deepButton.onclick = () => {
+        st.sid = r.s.id;
+        st.dh = meta.horizons.includes(r.h) ? r.h : st.h;
+        st.view = 'deep';
+        draw();
+      };
+    });
+  }
+
   function storiesView(el, meta, sc, stories, esc) {
     const known = stories && stories.episodes ? stories.episodes : {};
     const byId = new Map(meta.series.map((s) => [s.id, s]));
@@ -684,7 +877,8 @@
       if (!live()) return;
       const read = name => get(name, meta);
       const calP = g => read('calendar_' + slug(g) + '.json');
-      let ups;
+      let ups, storiesRequest;
+      const readStories = () => storiesRequest ||= (window.MacroDeskRead || fetch)(STORIES + '?t=' + Date.now(), { credentials: 'omit', cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (!live()) return;
       if (!meta.groups.some((g) => g.name === st.group) && st.group !== 'All') st.group = meta.groups.some((g) => g.name === 'FX') ? 'FX' : 'All';
       // A News link opens the deep dive of its market, the first of its tickers that this edition carries.
@@ -703,9 +897,9 @@
             if (!live() || !body.isConnected) return;
             ups = data;
             draw();
-          }).catch(() => {
+          }).catch(e => {
             if (!live() || !body.isConnected) return;
-            body.innerHTML = 'Could not load upcoming dates. <button type="button">Try again</button>';
+            body.innerHTML = 'Could not load upcoming dates. ' + esc(e.message) + ' <button type="button">Try again</button>';
             body.querySelector('button').onclick = draw;
           });
           return;
@@ -740,10 +934,27 @@
             if (live() && body.isConnected) analogsView(body, meta, an, esc);
           }).catch(e => { if (live() && body.isConnected) body.textContent = 'Analogs unavailable · ' + e.message; });
         }
+        else if (st.view === 'signals') {
+          const part = signalFilter.part;
+          body.className = 'ss-signals';
+          body.textContent = 'Loading attention signals…';
+          Promise.all([read('signals_' + part + '.json'), readStories()]).then(([doc, stories]) => {
+            if (!live() || !body.isConnected) return;
+            if (doc.version !== 1 || doc.asof !== meta.asof || doc.part !== part)
+              throw new Error('Seasonality edition changed. Refresh to reload all views.');
+            signalsView(body, meta, doc, stories, esc, draw);
+          }).catch(e => {
+            if (!live() || !body.isConnected) return;
+            body.innerHTML = 'Signals unavailable · ' + esc(e.message) + ' <button type="button">Try again</button>'
+              + (part === 2 ? ' <button type="button" data-first>Next 10 sessions</button>' : '');
+            body.querySelector('button').onclick = draw;
+            if (part === 2) body.querySelector('[data-first]').onclick = () => { signalFilter.part = 1; draw(); };
+          });
+          return; // The scanner owns its controls independently of st.
+        }
         else if (st.view === 'stories' || st.view === 'attention') {
           body.innerHTML = '<div class="muted">Loading…</div>';
-          const sp = (window.MacroDeskRead || fetch)(STORIES + '?t=' + Date.now(), { credentials: 'omit', cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-          Promise.all([read('screen.json'), sp]).then(([sc, stories]) => {
+          Promise.all([read('screen.json'), readStories()]).then(([sc, stories]) => {
             if (live() && body.isConnected) (st.view === 'attention' ? attentionView : storiesView)(body, meta, sc, stories, esc);
           }).catch(e => { if (live() && body.isConnected) body.textContent = 'Stories unavailable · ' + e.message + ' (the screen arrives with the next History run)'; });
         }
@@ -770,5 +981,6 @@
   }
 
   const aim = (ids) => { wanted = ids?.length ? ids : null; };
-  window.MacroDeskSeasonality = { render, aim, shown: () => (st.view === 'deep' ? st.sid : ''), _test: { storiesView, attentionView, stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd } };
+  window.MacroDeskSeasonality = { render, aim, shown: () => (st.view === 'deep' ? st.sid : ''), _test: { storiesView, attentionView, stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd,
+    signalDefaults, signalDefault, signalRule, signalRows, signalNearby, signalDetail, signalsView } };
 })();

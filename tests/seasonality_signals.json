@@ -1,0 +1,13 @@
+[
+  {"case":"inclusive rate and size with flat year","unit":"%","moves":[30,30,30,30,30,30,30,30,30,0],"sign":1,"agree":3,"pass":true,"ten":[9,30]},
+  {"case":"half tick below","unit":"%","moves":[30,30,30,30,30,29,29,29,29,29],"sign":1,"agree":2,"pass":false,"ten":[10,29.5]},
+  {"case":"half tick above on downside","unit":"%","moves":[-30,-30,-30,-30,-30,-31,-31,-31,-31,-31],"sign":-1,"agree":3,"pass":true,"ten":[10,-30.5]},
+  {"case":"missing year stays in place","unit":"bp","moves":[40,40,40,40,40,null,40,40,40,40,40,40],"sign":1,"agree":2,"pass":false,"ten":null},
+  {"case":"rates at cutoff","unit":"bp","moves":[-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,-40,0,0],"sign":-1,"agree":4,"pass":true,"ten":[10,-40]},
+  {"case":"vol points below cutoff","unit":"pts","moves":[99,99,99,99,99,99,99,99,99,99],"sign":0,"agree":0,"pass":false,"ten":[10,99]},
+  {"case":"pips at cutoff","unit":"pips","moves":[500,500,500,500,500,500,500,500,500,500],"sign":1,"agree":3,"pass":true,"ten":[10,500]},
+  {"case":"one qualifying vote each way","unit":"%","hit":70,"need":1,"moves":[40,40,40,-40,-40,-40,-40,-40,-40,-40],"sign":0,"agree":1,"pass":false,"ten":[7,-40]},
+  {"case":"flat median never votes","unit":"%","minimum":0,"need":1,"moves":[0,0,0,0,0,0,0,0,0,0],"sign":0,"agree":0,"pass":false,"ten":[0,0]},
+  {"case":"zero denies unanimity","unit":"%","hit":100,"moves":[30,30,30,30,30,30,30,30,30,0],"sign":1,"agree":2,"pass":false,"ten":[9,30]},
+  {"case":"four required","unit":"%","need":4,"moves":[30,30,30,30,30,30,30,30,30,30],"sign":1,"agree":3,"pass":false,"ten":[10,30]}
+]

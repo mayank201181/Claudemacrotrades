@@ -187,13 +187,28 @@ def build(index, rows, out: Path):
         print(f"screen: {doc['n_episodes']} episodes from {doc['tests']} tests in {doc['seconds']} s", file=sys.stderr)
     except Exception as exc:  # noqa: BLE001
         print(f"screen failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+    signal_files = []
+    try:
+        from . import signals
+        start = time.monotonic()
+        items = [(dict(m, group=group_of(m)), s) for m, s in screened]
+        known = {m["id"] for m in index.get("series", [])}
+        known.update(m["id"] for m, _, _ in rows)
+        docs, lines = signals.run(items, asof, known)
+        for doc in docs:
+            write(out / f"signals_{doc['part']}.json", doc)
+        (out / "signals_summary.txt").write_text(lines)
+        signal_files = ["signals_1.json", "signals_2.json"]
+        print(f"signals: {len(docs[0]['series'])} series in {time.monotonic()-start:.2f} s", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 - this optional view must never fail the tab
+        print(f"signals failed: {type(exc).__name__}", file=sys.stderr)
     write(out / "bt.json", bt)
     write(out / "analogs.json", analog)
     for g in groups:
         write(out / f"calendar_{slug(g)}.json", calendars.get(g, {}))
     # The public branch can advance while a reader has an older edition open.
     # Hash only the derived files for this edition, never any History inputs.
-    files = ["upcoming.json", "bt.json", "analogs.json"]
+    files = ["upcoming.json", "bt.json", "analogs.json", *signal_files]
     if (out / "screen.json").exists():
         files.append("screen.json")
     files.extend(g["file"] for g in meta["groups"])
@@ -261,7 +276,8 @@ def main():
     a = ap.parse_args()
     rolls = {}
     index, rows = demo_history() if a.demo else load_history(rolls=rolls)
-    if not a.demo and any(d.year == 2027 for d in core.weekdays_after(date.fromisoformat(index["asof"]), core.OFFSETS)):
+    # Attention signals can need India's calendar up to 30 local sessions ahead.
+    if not a.demo and date(2026, 11, 1) <= date.fromisoformat(index["asof"]) <= date(2027, 12, 31):
         alignment.load_india_2027()
     # Attention > Moves (seasonality/moves.py) reads the same closes. It never fails the Seasonality tab.
     if not a.demo:
