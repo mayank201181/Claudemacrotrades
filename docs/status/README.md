@@ -149,7 +149,7 @@
 | [136](136.md) | Gemini workflow | open | Check Neon launch and decide automation. |
 | [137](137.md) | Attention range | open | Use the fresher AAA close. |
 | [138](138.md) | Permissions and costs | live | Standing limit since 31 Dec; log of paid jobs. |
-| [139](139.md) | Grok sweeps | open | Reviewed 31 Dec; edits wait for his answer. |
+| [139](139.md) | Grok sweeps | done | Reviewed and edited 31 Dec. |
 | [140](140.md) | Reading trials | open | Confirm temporary pauses ended. |
 | [141](141.md) | Rule review | closed | 56 rules withdrawn. Ordering revised in 153. |
 | [142](142.md) | Grok mail | live | Five-minute collection includes Trash. |
