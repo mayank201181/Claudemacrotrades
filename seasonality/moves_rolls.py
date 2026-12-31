@@ -26,6 +26,10 @@ ALL = "FGHJKMNQUVXZ"
 #   mid     the business day before the 15th of the delivery month
 RULES = dict(
     CL=(ALL, "crude", 0), BZ=(ALL, "brent", 0), NG=(ALL, "before", 3), HO=(ALL, "before", 1), RB=(ALL, "before", 1),
+    # Quarterly Treasury futures and KC wheat. Use the exchange expiry
+    # calendar, without inspecting the magnitudes of intraday changes.
+    ZT=("HMUZ", "end", 1), ZF=("HMUZ", "end", 1), ZB=("HMUZ", "end", 8), ZN=("HMUZ", "end", 8),
+    KE=("HKNUZ", "mid", 0),
     TTF=(ALL, "month", 0), SB=("HKNV", "before", 1), GC=(ALL, "end", 3), SI=(ALL, "end", 3), HG=(ALL, "end", 3),
     PL=(ALL, "end", 3), PA=(ALL, "end", 3), ZW=("HKNUZ", "mid", 0), ZC=("HKNUZ", "mid", 0), ZO=("HKNUZ", "mid", 0),
     ZS=("FHKNQUX", "mid", 0), ZM=("FHKNQUVZ", "mid", 0), ZL=("FHKNQUVZ", "mid", 0), ZR=("FHKNUX", "mid", 0),

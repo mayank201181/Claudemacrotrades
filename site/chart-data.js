@@ -90,6 +90,28 @@
 
   window.MacroDeskChartData = {
     chart, shared, historySeries,
+    watchMoves(clear) {
+      if (!client || shared()) return;
+      const sub = client.auth.onAuthStateChange?.(event => {
+        if (event === 'SIGNED_OUT' || event === 'SIGNED_IN' || event === 'USER_UPDATED') clear();
+      });
+      return () => sub?.data.subscription.unsubscribe();
+    },
+    async movesCloses(frame, stamp, date) {
+      if (!client || shared()) return;
+      const session = async () => (await client.auth.getSession()).data.session;
+      const user = await session();
+      if (!user?.access_token || !user.user?.id || shared()) return;
+      const query = new URLSearchParams({frame,built_at:stamp,date});
+      const res = await fetch('/api/moves/closes?' + query, {
+        headers:{Authorization:'Bearer ' + user.access_token}, credentials:'omit', cache:'no-store',
+        redirect:'error', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(6000)
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if ((await session())?.user?.id === user.user.id && !shared() &&
+          data.built_at === stamp && data.date === date) return data.rows;
+    },
     loadCountry(country, indicator, sha) {
       return request('/api/countries/history', {country, indicator, sha});
     },

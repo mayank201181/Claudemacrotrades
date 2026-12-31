@@ -156,7 +156,7 @@ def with_tape(s, *, unit=None, calendar="", loose=False, excluded=(), held=(), r
     if unit:
         assert row["unit"] == unit
     line = Line(s, calendar, loose, set(excluded), set(held), set(rolls), ["History closes."], "X")
-    doc, rank = history.detail(row, line, captured[id(row)])
+    doc, rank = history.detail(row, line, captured[id(row)], averages={})
     return row, doc, rank
 
 
@@ -247,7 +247,7 @@ def test_120_windows_do_not_include_today_or_require_a_usual_day():
     s.c[-1] = 25
     _, doc, rank = with_tape(s)
     assert rank["p"][0][-1] == 100 and rank["p"][1][-1] is None
-    assert doc["band"] == [None] * 5
+    assert doc["band"] == [None] * 7
     assert not any(doc["h"][0]["tables"][-1]["b"])
     assert doc["h"][0]["tables"][-1]["u"] == 120
     assert doc["h"][0]["tables"][-1]["a"][0] == 120

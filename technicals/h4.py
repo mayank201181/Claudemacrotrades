@@ -60,11 +60,12 @@ def _refused(exc):
     return isinstance(exc, urllib.error.HTTPError) and exc.code in (401, 403, 429, 451)
 
 
-def hourly(sym):
+def hourly(sym, *, volume=False, span="730d"):
     from .feeds import yahoo_matches
 
-    q = urllib.parse.urlencode({"interval": "60m", "range": "730d", "includePrePost": "false"})
-    d = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?{q}")
+    q = urllib.parse.urlencode({"interval": "60m", "range": span, "includePrePost": "false"})
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?{q}"
+    d = get_json(url, tries=1) if volume else get_json(url)
     res = d["chart"]["result"][0]
     meta, ts = res["meta"], res.get("timestamp") or []
     # Yahoo can return JPY=X for USDJPY=X. Accept that only with the matching pair name.
@@ -76,6 +77,12 @@ def hourly(sym):
     df = pd.DataFrame({"open": qd["open"], "high": qd["high"], "low": qd["low"], "close": qd["close"]},
                       index=pd.to_datetime(ts, unit="s", utc=True)).dropna()
     df = df[(df.close > 0) | (df.close < 0)]
+    if volume:
+        # Keep OHLC eligibility identical even when the venue omits volume.
+        if not ts or df.empty:
+            raise ValueError("Empty hourly response")
+        df["volume"] = pd.Series(qd.get("volume") or [0] * len(ts),
+                                 index=pd.to_datetime(ts, unit="s", utc=True)).fillna(0)
     last_trade = pd.Timestamp(meta.get("regularMarketTime", ts[-1] if ts else 0), unit="s", tz="UTC")
     return df, last_trade, meta.get("symbol", sym)
 

@@ -138,6 +138,7 @@ jobs:
         id: seasonality
         continue-on-error: true
         env:
+          MOVES_PRIVATE: daily
           HISTORY_URL: https://macro-desk-lake.vercel.app/api/history/ingest
         run: |
           out="$RUNNER_TEMP/seasonality"

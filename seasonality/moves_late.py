@@ -104,6 +104,31 @@ def drop_ranks(folder, doc):
         print("Movers ranks unavailable for late closes")
 
 
+def reissue_averages(folder, before, after, captured):
+    """Keep matched rows. A new settlement has only its own tape in this job."""
+    from . import moves_dates, moves_history as history
+
+    if not (folder / "moves_avg.json").exists():
+        return
+    prior = moves_dates.averages(folder, before)
+    old = {r["id"]: r for r in before["rows"]}
+    fresh = {}
+    for row in after["rows"]:
+        sid = row["id"]
+        if row == old.get(sid) and sid in prior:
+            fresh[sid] = prior[sid]
+        elif id(row) in captured:
+            s, calendar, loose, doubt = captured[id(row)]
+            excluded = doubt | moves.quarantined(s.meta)
+            sample = history.measurements(s, calendar, loose, excluded=excluded, raw_only=True, horizons=moves.DAILY)
+            current = history._today(row, captured[id(row)], excluded)
+            raw = [current.get(h, (None,))[0] for h in moves.DAILY]
+            first, ranks, means = moves_dates._ranks(sample, row["last"], raw)
+            fresh[sid] = dict(first=first, last=row["last"], m34=row["m34"], p34=ranks[len(moves.HORIZONS):],
+                              long=means, sheet34=False)
+    history.save_averages(folder, after, fresh)
+
+
 def drop_cards(folder, before, after):
     """No tape is available here. Reissue only unchanged rows of this exact build."""
     path = folder / "moves_scan.json"
@@ -141,6 +166,11 @@ def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUS
         drop_ranks(folder, updated)
         drop_cards(folder, doc, updated)
         try:
+            reissue_averages(folder, doc, updated, captured)
+        except Exception as exc:  # noqa: BLE001 - never delay a close for an optional supplement
+            print(f"Movers averages unavailable for late closes ({type(exc).__name__})")
+            (folder / "moves_avg.json").unlink(missing_ok=True)
+        try:
             from . import moves_dates
 
             moves_dates.late(folder, doc, updated, captured)
@@ -150,6 +180,8 @@ def main(folder, read=feeds.settlements, refresh=feeds.refresh, pause=feeds.PAUS
                 (folder / "moves_dates.json").unlink(missing_ok=True)
             except OSError:
                 pass  # The reader also checks both edition stamps.
+        from . import moves_closes
+        moves_closes.send("late", folder, updated, captured, doc)
     if not left:
         print(f"Moves: the edition of {doc['asof']} is complete")
     return WAIT if left else 0
