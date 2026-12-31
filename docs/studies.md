@@ -1,4 +1,4 @@
-# Studies tab (Research group)
+# Studies tab (top row, after Deep dives; until 31 Dec 2026 inside Sources, Research)
 
 Owner's ask, 27 Dec 2026: one place for every study done by Codex, Gemini and Opus, each with what was studied in simple
 language and its main takeaway. "No particular relationship" is a takeaway. It replaced the Research tab of 19 Dec 2026;

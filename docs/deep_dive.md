@@ -40,8 +40,8 @@ never levels.
 
 ## Deep dives tab and layout (17 Dec 2026, owner's ask)
 
-- Tab "Deep dives" in the app, after Trades: every deep dive email, newest first (newest open), with the call log on
-  top. The feeder stores emails whose subject starts "DEEP DIVE" as `dash.feeds` family `deepdive` (migration 046),
+- Tab "Deep dives" on the top row of the app (since 31 Dec 2026): every deep dive email, newest first (newest open), each under
+  the headline of its IN SHORT section, with the call log closed in one line on top. The feeder stores emails whose subject starts "DEEP DIVE" as `dash.feeds` family `deepdive` (migration 046),
   dated by the SGT send day because the subject names the event, not the edition. Owner and `?view=all` only.
 - Call log: from the 21 Dec run each email ends with a CALL LOG section (every call so far, status OPEN / RIGHT /
   WRONG / VOID, signed score, record line); the tab shows the newest one on top. Older editions show their own
