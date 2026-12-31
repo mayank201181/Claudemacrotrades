@@ -334,6 +334,2290 @@
     }
    ],
    "verified_at": "2026-12-31"
+  },
+  "USDCHF|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: dollar strength and the first fix explain much of the pattern",
+   "story": "A Swiss year-end hedge unwind is plausible but leaves little trace in positions known at entry. Falling franc futures length coincides with gains over twenty years, yet the correlation changes sign recently. A funding swap already sets the return leg. The ten-year noon hit count falls to five after dropping day one. By 30 December USD/CHF was already up 3.44% from November at ECB fixes and futures accounts were short francs.",
+   "holds_2027": "unclear — no December franc rally to reverse against USD",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/communication/press-releases-restricted/pre_20261210/publications0_en/pre_20261210.en.pdf#page=1",
+     "title": "SNB monetary policy assessment",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://data.snb.ch/api/cube/snbgwdchfsgw/data/csv/en?fromDate=2000-01-01",
+     "title": "SNB weekly CHF sight deposits, CHF m • domestic GI, total TG",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://www.snb.ch/en/services-events/digital-services/faq-overview/qas_repos",
+     "title": "SNB • Repo transactions and other monetary policy instruments",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/working-papers/2016/working_paper_2016_08/publications0_en/working_paper_2016_08.n.pdf#page=3",
+     "title": "SNB WP 8/2016 • Capital Flows and the Swiss Franc",
+     "date": "2016"
+    },
+    {
+     "url": "https://www.snb.ch/public/asset/it/www-snb-ch/publications/research/working-papers/2024/working_paper_2024_05/publications0_it/working_paper_2024_05.pdf#page=13",
+     "title": "SNB WP 5/2024 • The role of hedge funds in the Swiss franc foreign exchange market",
+     "date": "2024-04"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EURCHF|UP|2027-01-05": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: CHF softness is visible but the post-fixing seller is missing",
+   "story": "Franc weakness helps. At noon USD/CHF rose seven times while EUR/USD rose only four. But EUR/SEK also rose eight times and the earlier desk decade had six EUR/CHF losses. Moves in sight deposits run against an intervention explanation. A December ECB hike widened policy support for the euro while the SNB held. Swiss CPI is due on 5 January and euro inflation on the sixth.",
+   "holds_2027": "unclear — easier Swiss policy but no scheduled sale",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/communication/press-releases-restricted/pre_20261210/publications0_en/pre_20261210.en.pdf#page=1",
+     "title": "SNB monetary policy assessment",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://data.snb.ch/api/cube/snbgwdchfsgw/data/csv/en?fromDate=2000-01-01",
+     "title": "SNB weekly CHF sight deposits, CHF m • domestic GI, total TG",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://www.snb.ch/en/services-events/digital-services/faq-overview/qas_repos",
+     "title": "SNB • Repo transactions and other monetary policy instruments",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/working-papers/2016/working_paper_2016_08/publications0_en/working_paper_2016_08.n.pdf#page=3",
+     "title": "SNB WP 8/2016 • Capital Flows and the Swiss Franc",
+     "date": "2016"
+    },
+    {
+     "url": "https://www.snb.ch/public/asset/it/www-snb-ch/publications/research/working-papers/2024/working_paper_2024_05/publications0_it/working_paper_2024_05.pdf#page=13",
+     "title": "SNB WP 5/2024 • The role of hedge funds in the Swiss franc foreign exchange market",
+     "date": "2024-04"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "NZDCHF|UP|2027-01-04": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: both legs help and the dairy auction can surprise either way",
+   "story": "This is the most persistent franc pattern. It won fifteen of twenty-one earlier post-float years. Both dollar legs help, and removing payrolls still leaves eight recent wins. However the franc position proxy barely tracks it and the Australian cross moves similarly. The New Zealand policy rate rose to 3% in December and the 5 January dairy auction could surprise. The pair already gained 1.95% in December through the 30th.",
+   "holds_2027": "unclear — positive carry but no scheduled NZD demand",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.interest.co.nz/economy/141457/rbnz-delivers-pre-christmas-25-basis-point-hike-lifting-official-cash-rate-30",
+     "title": "Interest.co.nz • December RBNZ review",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://www.bostonfed.org/publications/research-department-working-paper/2023/got-milk-the-effect-of-export-price-shocks-on-exchange-rates.aspx",
+     "title": "Boston Fed WP 23–1 • Got Milk?",
+     "date": "2023"
+    },
+    {
+     "url": "https://www.agriland.ie/farming-news/positive-start-to-2026-for-gdt-price-index-after-first-auction/",
+     "title": "Agriland • first auction 2026",
+     "date": "2026-01-06"
+    },
+    {
+     "url": "https://www.agriland.ie/farming-news/first-gdt-auction-of-2025-records-price-index-fall-of-1-4/",
+     "title": "Agriland • first auction 2025",
+     "date": "2025-01-07"
+    },
+    {
+     "url": "https://www.agriland.co.uk/farming-news/gdt-price-index-up-1-2-at-first-event-in-2024/",
+     "title": "Agriland • first auction 2024",
+     "date": "2024-01-02"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDJPY|UP|2026-12-31": {
+   "verdict": "PARTIAL",
+   "mechanism": "Japanese savers buy foreign funds as allowances reset. Managers may sell yen",
+   "story": "Japanese residents switch from net foreign security sales in late December to purchases early in January. Estimated first-day orders in two unhedged funds jumped under the new NISA, but USD/JPY gains shrank from 2.30% to 0.13% across the three reform years. Some 2027 orders were possible before January. The allowance now includes minors and the BoJ has tightened. The remaining move after a broad first-day yen decline won only four times in seven.",
+   "holds_2027": "yes — allowances reset, FX conversion uncertain",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+     "title": "Federal Reserve • FOMC statement, rate clause",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/montha2.csv",
+     "title": "Japan MoF • International Transactions in Securities by ten-day period, CP932 text, see yen_calendar.csv",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/monthb2.csv",
+     "title": "Japan MoF • Foreign equity and fund assets, Jan, column AY",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/faq_its_english.html",
+     "title": "Japan MoF • Publication lag, Q3",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.fsa.go.jp/policy/nisa2/know/index.html",
+     "title": "Japan FSA • NISAを知る",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "AUDJPY|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: AUD strength matters more than Japanese portfolio purchases",
+   "story": "Australian dollar strength accounts for most of the recent median leg move. Japanese purchases of foreign securities barely correlate with the cross and the opening is exposed to holiday liquidity. Moving entry to 4 January cuts the desk hit count to five. The 2027 allowance reset does not require Australian assets. Australian CPI falls on exit while tighter Japanese policy raises funding costs. The 2016 loss was over four times the typical winner.",
+   "holds_2027": "unclear — no AUD earmark and CPI at exit",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://numbra.com.au/calendar/cpi-2027-01-06/",
+     "title": "Numbra • Australian CPI calendar",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/montha2.csv",
+     "title": "Japan MoF • International Transactions in Securities by ten-day period, CP932 text, see yen_calendar.csv",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/monthb2.csv",
+     "title": "Japan MoF • Foreign equity and fund assets, Jan, column AY",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/faq_its_english.html",
+     "title": "Japan MoF • Publication lag, Q3",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.fsa.go.jp/policy/nisa2/know/index.html",
+     "title": "Japan FSA • NISAを知る",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CADJPY|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: joint labour releases explain much of the recent average gain",
+   "story": "North American jobs days account for nearly all of the recent mean gain at New York noon. Neither dollar leg wins consistently. Japanese security purchases have little relationship with the move, and only two of seven weak US equity windows won. Tokyo retail positioning was unusually short on 22 December, which could support covering. Both labour reports arrive on 8 January and US CPI follows on the thirteenth.",
+   "holds_2027": "unclear — employment dates recur, sign unknown",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.brecorder.com/news/391542/jgb-yields-up-20-to-40-yr-at-1-month-high-after-boj-trims-buying",
+     "title": "Reuters via Business Recorder • JGB yields up after BOJ trims buying, headline",
+     "date": "2018-01-09"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140110/dq140110a-eng.htm",
+     "title": "The Daily — Labour Force Survey, December 2013",
+     "date": "2014-01-10"
+    },
+    {
+     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/montha2.csv",
+     "title": "Japan MoF • International Transactions in Securities by ten-day period, CP932 text, see yen_calendar.csv",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/monthb2.csv",
+     "title": "Japan MoF • Foreign equity and fund assets, Jan, column AY",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/faq_its_english.html",
+     "title": "Japan MoF • Publication lag, Q3",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDSEK|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: pension contributions arrive in December and NOK also weakens",
+   "story": "Swedish pension credits started on 4 December and exceeded SEK57bn. The contribution amount has a correlation of only −0.02 with January EUR/SEK over ten years. The krona reversed a late December gain against EUR in seven of sixteen cases. AP7 now rebalances on birthdays. Riksbank purchases of kronor start in February and would go the other way. Moving entry to 4 January cuts nine recent wins to four.",
+   "holds_2027": "no — no January PPM sale identified",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://news.cision.com/se/pensionsmyndigheten/r/cirka-477-miljarder-kronor-satts-in-till-pensionsspararna-i-december,c2138478",
+     "title": "Cirka 477 miljarder kronor sätts in till pensionsspararna i december - Pensionsmyndigheten",
+     "date": "2016-12-06"
+    },
+    {
+     "url": "https://news.cision.com/se/pensionsmyndigheten/r/miljardbelopp-satts-in-pa-pensionsspararnas-konton,c2407247",
+     "title": "Miljardbelopp sätts in på pensionsspararnas konton - Pensionsmyndigheten",
+     "date": "2017-12-04"
+    },
+    {
+     "url": "https://www.ap7.se/blogg/adventstid-innebar-pensionsrattstid/",
+     "title": "Adventstid innebär pensionsrättstid | ap7.se",
+     "date": "2018-12-07"
+    },
+    {
+     "url": "https://news.cision.com/se/pensionsmyndigheten/r/530-miljarder-kronor-till-pensionsspararnas-konton,c2986712",
+     "title": "530 miljarder kronor till pensionsspararnas konton - Pensionsmyndigheten",
+     "date": "2019-12-10"
+    },
+    {
+     "url": "https://news.cision.com/se/pensionsmyndigheten/r/552-miljarder-till-pensionsspararnas-konton,c3248077",
+     "title": "552 miljarder till pensionsspararnas konton - Pensionsmyndigheten",
+     "date": "2020-12-02"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "IBEX|UP|2026-12-31": {
+   "verdict": "PARTIAL",
+   "mechanism": "Madrid banks and property lead a European rally; the buyer is not identified",
+   "story": "Madrid financials and property rose in all ten recent windows and beat the other five sectors in eight. The DAX also rose nine times. Domestic equity funds had net redemptions in six Januaries, so the buyer is still unidentified. In 2027 Redeia and Endesa mechanically subtract about three basis points from the price index on indicative weights. Iberdrola goes ex too late. After first-day sector leadership and a rising DAX, only six of ten qualifying windows gained further.",
+   "holds_2027": "unclear — sector leadership must recur",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://datos.bde.es/datos/es/datasets/000/026.html",
+     "title": "Tipos de interés diarios | Catálogo de datos BdE",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.endesa.com/en/shareholders-and-investors/the-share/shareholder-remuneration",
+     "title": "Shareholder Remuneration - Endesa",
+     "date": "undated page, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "TSX|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: new savings room need not be invested in Canadian stocks",
+   "story": "New contribution room could support purchases, but the TSX rose even during six recent Januaries with foreign net selling. Canadian research also finds January strength before capital gains taxation. Only six recent moves beat the global basket. The 2027 TFSA increment rises to C$7,500 and jobs data arrive on 8 January. Neither guarantees a domestic equity order.",
+   "holds_2027": "unclear — annual allowance rises but allocation unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://business.purdue.edu/faculty/mcconnell/publications/the-turn-of-the-year-in-canada.pdf#page=1",
+     "title": "Berges, McConnell & Schlarbaum • The Turn-of-the-Year in Canada",
+     "date": "1984-03"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260318/dq260318a-eng.htm?HPA=1",
+     "title": "Statistics Canada • January 2026 cross-border securities",
+     "date": "2026-03-18"
+    },
+    {
+     "url": "https://indexes.nasdaqomx.com/Index/Overview/NQCA",
+     "title": "Nasdaq NQCA",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://indexes.nasdaqomx.com/Index/Overview/NQGI",
+     "title": "Nasdaq Global Index",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://www.bis.org/publications/vi-2.pdf#page=11",
+     "title": "BIS 78th Annual Report • chronology for 2–4 January 2008",
+     "date": "2008-06"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_UK_GOV_40Y|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: dealers may hedge issuance, but auction size has little effect",
+   "story": "The first gilt sale falls by exit only four times in ten. Auction size barely tracks the move and the median change in the 25-year gilt spread to swaps is small. Real yields have done more work recently. The 2041 gilt reopens on 7 January, after exit. The 2056 follows on 26 January. Curve publication restarts on 4 January with changed inputs.",
+   "holds_2027": "no — no matching long auction in the window",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.dmo.gov.uk/media/llwfiegv/pr301226.pdf",
+     "title": "DMO Auction of British Government Stock, 5¼% 2041",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://dmo.gov.uk/media/fw0psaes/pr301126.pdf",
+     "title": "DMO Q4 auction and syndication calendar, table 1 and fn 1",
+     "date": "2026-11-30"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/statistics/yield-curves",
+     "title": "BoE Yield curves, changes and OIS history",
+     "date": "2026-12-18"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/markets/market-notices/2026/asset-purchase-facility-gilt-sales-market-notice-17-september-2026",
+     "title": "BoE APF Gilt Sales market notice",
+     "date": "2026-09-17"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/events/upcoming-events",
+     "title": "BoE Upcoming events, w/b 28 December 2026, 4 January and 11 January 2027",
+     "date": "accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_CH_GOV_20Y|UP|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Investors may sell liquid Confederation bonds to fund January issuance",
+   "story": "Swiss long yields tend to rise more when the January auction arrives by exit. Investors can sell liquid Confederation bonds to finance other issues. The amount allocated to long maturities explains little and only four of nine early daily windows won. The 2027 programme is smaller. The line announcement on 12 January and sale on the thirteenth both follow exit.",
+   "holds_2027": "no — auction notice and sale follow exit",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=1988-01-01&dimSel=D0(CHF,EUR),D1(10J,20J,30J)",
+     "title": "SNB spot rates, Swiss Confederation and euro area government bonds, daily",
+     "date": "2026-12-01"
+    },
+    {
+     "url": "https://www.efv.admin.ch/en/data-publications",
+     "title": "FFA Data and publications",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://www.efv.admin.ch/en/newnsb/n0OIlvTuozJq",
+     "title": "FFA issuance calendar announcement",
+     "date": "2026-11-24"
+    },
+    {
+     "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/economic-studies/2025/economic_studies_2025_13/publications0_en/economic_studies_2025_13.n.pdf",
+     "title": "Rossi, Swiss treasury bond auctions: An update, pp. 12–13",
+     "date": "2025"
+    },
+    {
+     "url": "https://www.efv.admin.ch/dam/en/sd-web/ISVThc8K1vNg/BT-T%C3%A4tigkeitsbericht_2024-e.pdf",
+     "title": "FFA Treasury Activity report 2024, pp. 11 and 13, excerpt and holder chart",
+     "date": "2025-03"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_DE_GOV_1Y|UP|2026-12-31": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dealers may absorb renewed bill supply as demand for year-end collateral eases",
+   "story": "Collateral scarcity could unwind as dealers take down bills. The one-year yield rose relative to two-year in fifteen of twenty windows, but December changes do not show a consistent reversal and outright gains were rare before 2007. Germany schedules bill reopenings on 4 January and plans higher annual issuance. The ECB raised rates in December.",
+   "holds_2027": "unclear — supply restarts, scarcity not measured",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R01XX.R.A.A._Z._Z.A?format=csv&lang=en",
+     "title": "Bundesbank daily Svensson 1Y",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A?format=csv&lang=en",
+     "title": "Bundesbank daily Svensson 02Y",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R05XX.R.A.A._Z._Z.A?format=csv&lang=en",
+     "title": "Bundesbank daily Svensson 05Y",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&lang=en",
+     "title": "Bundesbank daily Svensson 10Y",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.deutsche-finanzagentur.de/en/federal-securities/types-of-federal-securities/treasury-discount-paper/",
+     "title": "German Finance Agency • Treasury discount paper",
+     "date": "access 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BIZD|UP|2026-12-31": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: reinvestment is discretionary and payment dates vary",
+   "story": "A tax-loss bounce is plausible after a weak year. The fund went ex before entry and pays on 31 December. Reinvestment orders are unverified. The ETF won all nine windows when the S&P rose but only half the others. Its worst loss was almost four times the median win. The next scheduled index review is in March.",
+   "holds_2027": "unclear — payment known, reinvestment unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://redesign.marketvector.com/indexes/sector/mvis-us-business-development-companies",
+     "title": "MarketVector • MVBDC USD",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://stockanalysis.com/etf/bizd/dividend/",
+     "title": "S&P Global data via Stock Analysis • BIZD distributions",
+     "date": "2026-12-29"
+    },
+    {
+     "url": "https://chartexchange.com/symbol/nyse-bizd/historical/",
+     "title": "ChartExchange • BIZD daily closes",
+     "date": "2026-01-15"
+    },
+    {
+     "url": "https://chartexchange.com/symbol/nyse-bizd/historical/dividends/",
+     "title": "ChartExchange • BIZD distribution dates, rounded",
+     "date": "2026-12-31"
+    },
+    {
+     "url": "https://indexes.nasdaqomx.com/Index/Overview/NQGI",
+     "title": "Nasdaq Global Index",
+     "date": "access 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "AEX|UP|2027-01-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: Dutch index changes took effect in December",
+   "story": "Dutch index buying does not fit a review implemented in December. European beta explains much of the move. The AEX tracked the DAX closely and beat the five-market basket four times and the global index seven times in the last decade. January brings US inflation data and TSMC results on exit, both two-way risks for chip equipment. A one-session change in entry cuts the recent hit count sharply on the earlier side.",
+   "holds_2027": "no — index review already implemented",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.euronext.com/en/about/media/euronext-press-releases/euronext-announces-december-2026-quarterly-review-results-aexr",
+     "title": "Euronext • AEX quarterly review",
+     "date": "2026-12-08"
+    },
+    {
+     "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/aex-closes-wednesday-0-10-prozent-higher-at-record-1-146-94/70712264",
+     "title": "Ad Hoc News • Amsterdam close",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://live.euronext.com/nl/ajax/AwlHistoricalPrice/getFullDownloadAjax/NL0000000107-XAMS?format=csv&decimal_separator=.&date_form=d%2Fm%2FY&op=",
+     "title": "Euronext • AEX two-year historical CSV",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://indexes.nasdaqomx.com/Index/Overview/NQNL",
+     "title": "Nasdaq NQNL",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://investor.tsmc.com/schinese/encrypt/files/encrypt_file/reports/2022-01/e97803dd13e1a0bb2aa65a2597dd253a689ed578/TSMC%204Q21%20Transcript.pdf#page=4",
+     "title": "TSMC • Q4 results announcement or call",
+     "date": "2022-01-13"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "SOX|UP|2027-01-08": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: foundry guidance is a surprise and the index rebalances earlier",
+   "story": "Chip managers may adjust exposure around foundry results. Eight recent gains survive the controls but only five of the preceding ten raw moves were positive. There is no scheduled January index rebalance. TSMC reports monthly sales before the 8 January US close and results on 14 January. Neither fixes the direction of revisions.",
+   "holds_2027": "unclear — earnings fall inside but revisions are unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://indexes.nasdaqomx.com/docs/methodology_SOX.pdf#page=3",
+     "title": "Nasdaq • SOX methodology",
+     "date": "2026"
+    },
+    {
+     "url": "https://investor.tsmc.com/schinese/encrypt/files/encrypt_file/reports/2022-01/e97803dd13e1a0bb2aa65a2597dd253a689ed578/TSMC%204Q21%20Transcript.pdf#page=4",
+     "title": "TSMC • Q4 results announcement or call",
+     "date": "2022-01-13"
+    },
+    {
+     "url": "https://indexes.nasdaqomx.com/Index/Overview/NQGI",
+     "title": "Nasdaq Global Index",
+     "date": "access 2026-12-31"
+    },
+    {
+     "url": "https://www.bis.org/publications/vi-2.pdf#page=11",
+     "title": "BIS 78th Annual Report • chronology for 2–4 January 2008",
+     "date": "2008-06"
+    },
+    {
+     "url": "https://www.bis.org/publications/uneasy-calm-gives-way-turbulence",
+     "title": "BIS • Uneasy calm gives way to turbulence",
+     "date": "2016-03"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPINR|UP|2027-01-12": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign equity sellers may sell INR. Sterling has supplied most of the recent move",
+   "story": "Sterling supplied most of the rise. It beat the dollar and euro in eight recent windows apiece. Foreign sales offer a second leg. The dollar rose against the rupee in all seven selling windows with daily data, but the cross also rose in five of six buying windows. Two recent wins vanish if January 26 exits move to the preceding mark. UK tax receipts failed the size test.",
+   "holds_2027": "unclear — UK deadline intact, Indian selling unconfirmed",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.ons.gov.uk/releases/uklabourmarketjanuary2027",
+     "title": "UK Labour Market: January 2027 - Office for National Statistics",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027",
+     "title": "Monetary Policy Committee dates for 2027 | Bank of England – the UK's central bank",
+     "date": "2026-09-17"
+    },
+    {
+     "url": "https://www.gov.uk/government/statistics/hmrc-tax-and-nics-receipts-for-the-uk",
+     "title": "HMRC tax receipts and National Insurance contributions for the UK - GOV.UK",
+     "date": "2026-12-22"
+    },
+    {
+     "url": "https://www.theguardian.com/business/2009/jan/20/pound-sterling-dollar-low",
+     "title": "Pound hits 7-year low against the dollar | Currencies | The Guardian",
+     "date": "2009-01-20"
+    },
+    {
+     "url": "https://www.theguardian.com/business/2013/jan/25/uk-gdp-crunch-time-osborne",
+     "title": "UK GDP shrank by 0.3% in fourth quarter | Economic growth (GDP) | The Guardian",
+     "date": "2013-01-25"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EURINR|DN|2027-01-06": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the euro and rupee take turns, even when foreigners sell Indian shares",
+   "story": "The decline extends to six of eight older years. There is no consistent buyer of rupees. Across the recent decade, the euro fell against the dollar six times and the rupee strengthened five times. The cross fell on all seven occasions when foreigners sold Indian equities. The proposed dollar rotation from German equities has little support on these dates. The ECB flash inflation estimate lands on entry day in 2027, followed by India’s GDP estimate and US payrolls.",
+   "holds_2027": "unclear — data risk is dated, directional flow is missing",
+   "confidence": "low",
+   "sources": [],
+   "verified_at": "2026-12-31"
+  },
+  "INDIAVIX|UP|2027-01-13": {
+   "verdict": "STORY",
+   "mechanism": "Nifty traders price February Budget risk as its weight in India VIX rises",
+   "story": "Funds can hedge the February Budget in Nifty options. India VIX rose in four of eight windows before the date moved to February 1 and all ten since. February monthly implied volatility rose in all ten, compared with five for August options across matching July dates. The fixed-strike February straddle gained just once in the last four windows unhedged but three times with daily delta hedging before costs. The 2027 event week already carries a premium.",
+   "holds_2027": "yes — February 1 expected, with the event already priced",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://economictimes.indiatimes.com/news/budget-faqs/who-will-present-union-budget-2027-how-is-it-prepared-nirmala-sitharaman/articleshow/136630076.cms",
+     "title": "The Economic Times, Budget 2027",
+     "date": "2026-12-11"
+    },
+    {
+     "url": "https://archives.nseindia.com/content/indices/white_paper_IndiaVIX.pdf",
+     "title": "NSE India VIX white paper, sections 2, 3.1 and 6",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/web/sites/default/files/inline-files/India_VIX_comp_meth.pdf#page=1",
+     "title": "NSE, About India VIX",
+     "date": "2026-12-31 accessed"
+    },
+    {
+     "url": "https://nsearchives.nseindia.com/content/circulars/FAOP68747.pdf#page=1",
+     "title": "NSE FAOP68747 revised expiry dates",
+     "date": "2025-06-25"
+    },
+    {
+     "url": "https://www.hdfcsec.com/hsl.docs/HSL%20Prime%20Research_Pre-Budget%20Derivative%20Strategies_30%20Jan%202026-202601301028356407199.pdf",
+     "title": "HDFC Securities, pre-Budget derivative strategies",
+     "date": "2026-01-30"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDMXN|DN|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Overseas investors add peso bills and leveraged funds rebuild long futures",
+   "story": "Foreign investors added a median MXN4.79bn of Treasury bills in these twenty January windows versus MXN0.51bn over equivalent dates in other months. Bigger purchases accompanied a stronger peso, though that relationship vanished before 2007. Leveraged funds often rebuilt longs too. Neither measure proves unhedged demand and stripping US data sessions hurts the count. The indicative rate gap entering 2027 is below all ten recent entries, and some buying already happened in December.",
+   "holds_2027": "unclear — the carry cushion shrank and some buying came early",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html?trk=article-ssr-frontend-pulse_little-text-block",
+     "title": "Banco de México, target rate decisions, changes and levels",
+     "date": "2026-12-17"
+    },
+    {
+     "url": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do",
+     "title": "Banco de México FIX, row label and value",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.banxico.org.mx/monetary-policy/d/%7B0C35369C-BF8F-E5A8-7710-FD5A6716474F%7D.pdf#page=1",
+     "title": "Banco de México, minutes and statements, calendar note 4",
+     "date": "2027 calendar, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf?facet=app&mode=light#page=1",
+     "title": "INEGI, monthly CPI calendar",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://www.bis.org/publications/qr-202409/carry-off-carry-on",
+     "title": "BIS Quarterly Review, Carry off, carry on",
+     "date": "2024-09"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EWZ|UP|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign investors buy Brazilian shares and reais as they restore equity exposure",
+   "story": "Brazilian shares and the real both helped. EWZ beat world equities in seven of ten recent windows. In twenty years, strong January portfolio inflows coincided with better returns, but the closer relationship was with oil. Foreigners even sold R$3.78bn over the 2025 window while EWZ gained 2.32%. The Brazilian index reset moves to January 11 this year and EWZ follows a different benchmark. After December selling, require a turn in foreign purchases, firm oil and a stable real.",
+   "holds_2027": "unclear — Brazil’s rebalance moves, and December foreign sales need to reverse",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.22927/dados?formato=json",
+     "title": "Banco Central do Brasil SGS 22927, monthly net portfolio equity liabilities, USD millions",
+     "date": "2026-11 (last month, retrieved 2026-12-31)"
+    },
+    {
+     "url": "https://dadosabertos.bcb.gov.br/dataset/22927-sgs/resource/c8e531a2-d0c6-4a72-9ef6-c6a5e89904ec",
+     "title": "BCB catalogue for SGS 22927",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.b3.com.br/pt_br/noticias/b3-altera-calendario-de-vigencia-das-carteiras-de-indices-de-renda-variavel-a-partir-de-janeiro-de-2027.htm",
+     "title": "B3 moves from first to second Monday",
+     "date": "2026-10-29"
+    },
+    {
+     "url": "https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/indices/segunda-previa-da-carteira-do-ibovespa-b3-que-entra-em-vigor-em-janeiro-conta-com-duas-entradas/",
+     "title": "Bora Investir, indicative composition",
+     "date": "2026-12-16"
+    },
+    {
+     "url": "https://www.ishares.com/us/products/239612/EWZ",
+     "title": "iShares EWZ, benchmark, NAV, discount and shares outstanding",
+     "date": "2026-12-30"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BOVESPA|UP|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign equity buyers and oil gains can lift the resource-heavy Brazilian basket",
+   "story": "Foreign inflows helped, but oil and the broader equity rally explain much of the recent run. Ibovespa gained in nine of ten recent windows yet beat world equities only five times in common currency. It rose in just two of ten years with falling oil over the full desk sample. The reset now falls on January 11, directly before the inflation release. Index changes shift weights without guaranteeing net demand.",
+   "holds_2027": "unclear — Brazil’s rebalance moves, and December foreign sales need to reverse",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www1.folha.uol.com.br/fsp/dinheiro/fi100103.htm",
+     "title": "Folha on Dow-linked Brazilian decline",
+     "date": "1998-01-10"
+    },
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.22927/dados?formato=json",
+     "title": "Banco Central do Brasil SGS 22927, monthly net portfolio equity liabilities, USD millions",
+     "date": "2026-11 (last month, retrieved 2026-12-31)"
+    },
+    {
+     "url": "https://dadosabertos.bcb.gov.br/dataset/22927-sgs/resource/c8e531a2-d0c6-4a72-9ef6-c6a5e89904ec",
+     "title": "BCB catalogue for SGS 22927",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.b3.com.br/pt_br/noticias/b3-altera-calendario-de-vigencia-das-carteiras-de-indices-de-renda-variavel-a-partir-de-janeiro-de-2027.htm",
+     "title": "B3 moves from first to second Monday",
+     "date": "2026-10-29"
+    },
+    {
+     "url": "https://borainvestir.b3.com.br/tipos-de-investimentos/renda-variavel/indices/segunda-previa-da-carteira-do-ibovespa-b3-que-entra-em-vigor-em-janeiro-conta-com-duas-entradas/",
+     "title": "Bora Investir, indicative composition",
+     "date": "2026-12-16"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDPLN|UP|2027-01-14": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the result depends on the dollar and the fixing used",
+   "story": "The desk observed nine gains, but ECB references produced five and Yahoo closes six. The euro rose against the zloty just four times on ECB marks. This makes a targeted sale of Polish currency hard to defend. The reported January policy meeting ends just before entry. The American holiday falls inside the 2027 window.",
+   "holds_2027": "unclear — holiday present, no order verified",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://dev-of.nbp.pl/forma/dispatches/prezes-nbp-i-kwartal-2027-r-kluczowy-dla-decyzji-rpp/",
+     "title": "Prezes NBP: I kwartał 2027 r. kluczowy dla decyzji RPP",
+     "date": "2026-12-03"
+    },
+    {
+     "url": "https://finwire.pl/artykuly/stopy-nbp-grudzien-2026-bez-zmian-referencyjna-3-75",
+     "title": "Stopy NBP bez zmian, referencyjna 3,75% | finwire.pl",
+     "date": "2026-12-21"
+    },
+    {
+     "url": "https://think.ing.com/downloads/pdf/article/emea-fx-outlook-2027#page=3",
+     "title": "ING EMEA FX outlook 2027 p3",
+     "date": "2026-11-12"
+    },
+    {
+     "url": "https://api.nbp.pl/api/exchangerates/rates/a/usd/2026-01-01/2026-02-01/?format=json",
+     "title": "NBP Table A, PLN per USD",
+     "date": "2026-01-14 to 2026-01-19"
+    },
+    {
+     "url": "https://api.nbp.pl/api/exchangerates/rates/a/usd/2025-01-01/2025-02-01/?format=json",
+     "title": "NBP Table A, PLN per USD",
+     "date": "2025-01-14 to 2025-01-17"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "XAUUSD|UP|2027-01-05": {
+   "verdict": "PARTIAL",
+   "mechanism": "Index funds buy futures to reset weights. Chinese dealers replenish ahead of New Year",
+   "story": "The most credible buyer this year is an index tracker. Citi estimated $5bn of gold buying, although only part of the reset precedes the exit. Gold also rose in 2025 and 2026 when projections pointed to sales. January Chinese withdrawals were much larger in 2024 than 2026, yet the earlier window barely rose. The older bullion series won just 21 of 38.",
+   "holds_2027": "yes — dated buying is plausible this year, historical attribution is weak",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.mining.com.au/gold-silver-commodity-index-rebalancing/",
+     "title": "Reuters via Mining.com.au · January index buying",
+     "date": "2026-12-05"
+    },
+    {
+     "url": "https://www.tmgm.com/en-eu/analysis/market-insight/gold-index-rebalancing-inflows",
+     "title": "TMGM · Gold index rebalancing inflows",
+     "date": "2026-11-16"
+    },
+    {
+     "url": "https://www.home.saxo/content/articles/commodities/gold-and-silver-face-a-test-of-strength-as-annual-index-rebalancing-begins-08012026",
+     "title": "Gold and silver face a test of strength as annual index rebalancing begins | Saxo",
+     "date": "2026-01-08"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2024/02/chinas-gold-market-january-wholesale-gold-demand-jumped-official-gold",
+     "title": "China’s gold market in January: wholesale gold demand jumped, official gold reserves rose further | Post by Ray Jia | Insights | World Gold Council",
+     "date": "2024-02-14"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november",
+     "title": "China gold market update: Strong wholesale demand in November | Post by Ray Jia,Hanyang Ye | Insights | World Gold Council",
+     "date": "2026-12-14"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GOLD_FUT|UP|2027-01-05": {
+   "verdict": "PARTIAL",
+   "mechanism": "Trackers can buy April gold while they sell February during the annual reset",
+   "story": "The futures and spot records agree on both losses, which weakens the case for a mechanical jump in the continuous contract. The index reset is a two-sided trade. Société Générale estimated February selling of $17.2bn against $20.5bn of April purchases for 2027. Only two BCOM sessions are inside. Futures gained in 2026 despite projected selling. If the desk uses futures instead of spot, require bullion confirmation and watch April relative to February.",
+   "holds_2027": "unclear — net purchases expected but front-month supply",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.mining.com.au/gold-silver-commodity-index-rebalancing/",
+     "title": "Reuters via Mining.com.au · January index buying",
+     "date": "2026-12-05"
+    },
+    {
+     "url": "https://www.tmgm.com/en-eu/analysis/market-insight/gold-index-rebalancing-inflows",
+     "title": "TMGM · Gold index rebalancing inflows",
+     "date": "2026-11-16"
+    },
+    {
+     "url": "https://www.home.saxo/content/articles/commodities/gold-and-silver-face-a-test-of-strength-as-annual-index-rebalancing-begins-08012026",
+     "title": "Gold and silver face a test of strength as annual index rebalancing begins | Saxo",
+     "date": "2026-01-08"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2024/02/chinas-gold-market-january-wholesale-gold-demand-jumped-official-gold",
+     "title": "China’s gold market in January: wholesale gold demand jumped, official gold reserves rose further | Post by Ray Jia | Insights | World Gold Council",
+     "date": "2024-02-14"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2026/12/china-gold-market-update-strong-wholesale-demand-november",
+     "title": "China gold market update: Strong wholesale demand in November | Post by Ray Jia,Hanyang Ye | Insights | World Gold Council",
+     "date": "2026-12-14"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "WTI|UP|2027-01-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: inventory draws can lift crude, but this reset points to selling",
+   "story": "US Gulf Coast firms have a year-end inventory tax incentive to sell. Stocks fell in eighteen of twenty Decembers, then rose above December levels in fifteen Januaries but only eight times by exit. WTI won seven times in ten after both large and small draws. The last three reported weeks of December 2026 actually showed a build. Two banks expect tracker sales in January.",
+   "holds_2027": "no — the dated reset implies sales on the available estimates",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://drilltape.com/commodities/crude-oil-selling-january-index-rebalance/",
+     "title": "$7.88 billion of crude oil selling set for January index rebalance",
+     "date": "2026-12-08"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BRENT|UP|2027-01-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: index funds may sell Brent even as its target weight rises",
+   "story": "Brent futures gained nine times since 2017 but only twice in the previous nine Januaries. The change coincides with a new expiry regime. Europe spot rose seven times on the recent futures dates, which leaves room for a basis effect. Russian sanctions in 2025 and Red Sea worries in 2024 were separate events. The January 2027 target weight rises, but the bank estimate points to sales after price drift. A fresh physical disruption would matter more than this calendar.",
+   "holds_2027": "no — target rises but the available rebalance estimate is negative",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.marinelink.com/amp/news/iranian-market-braces403465",
+     "title": "US Crude Falls as Market Braces for More Iranian Oil",
+     "date": "2016-01-14"
+    },
+    {
+     "url": "https://ru.trend.az/business/energy/2108991.html",
+     "title": "Trend / Energy Intelligence, Обзор мировых цен на нефть",
+     "date": "2013-01-17"
+    },
+    {
+     "url": "https://ru.trend.az/business/energy/2107740.html",
+     "title": "Trend / Energy Intelligence, Обзор мировых цен на нефть",
+     "date": "2013-01-14"
+    },
+    {
+     "url": "https://ru.trend.az/business/energy/1981385.html",
+     "title": "Trend / Energy Intelligence, Обзор мировых цен на нефть",
+     "date": "2012-01-18"
+    },
+    {
+     "url": "https://ru.trend.az/business/energy/1980352.html",
+     "title": "Trend / Energy Intelligence, Обзор мировых цен на нефть",
+     "date": "2012-01-16"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "RBOB|UP|2027-01-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: gasoline followed crude even when US motor fuel stocks rose",
+   "story": "Gasoline rallied with crude despite persistent winter inventory builds. The second month and nearby conventional gasoline confirm most of the move, so a front switch is a weak explanation. In 2025 gasoline rose even as index trackers were expected to sell. January 2027 may bring another sale, with managed money already relatively long. A verified refinery outage and a stronger gasoline crack could justify a separate event trade.",
+   "holds_2027": "no — index selling is plausible and speculative longs are elevated",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://drilltape.com/commodities/crude-oil-selling-january-index-rebalance/",
+     "title": "$7.88 billion of crude oil selling set for January index rebalance",
+     "date": "2026-12-08"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "LME_COPPER|UP|2027-01-08": {
+   "verdict": "PARTIAL",
+   "mechanism": "Fabricators may draw stocks ahead of the holiday. Funds also reset copper exposure",
+   "story": "The better test of restocking is whether metal leaves warehouses and nearby availability tightens. Draws coincided with ten wins in twelve, but a tighter spread did little for the odds. Three-month copper matched the cash win count. The estimated LME buy is only 0.1% of open interest. December ended with high stocks, contango and weak Chinese orders.",
+   "holds_2027": "unclear — prospective financial buying, mixed physical evidence",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.moneycontrol.com/news/business/commodities/copper-futures-drop-on-lockdown-concerns-and-firm-dollar-further-downside-seen-6331281.html",
+     "title": "Copper futures drop on lockdown concerns and firm dollar, further downside seen- Moneycontrol.com",
+     "date": "2021-01-11"
+    },
+    {
+     "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
+     "title": "Westmetall, annual LME history, change year parameter for 2008–26",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://drilltape.com/commodities/commodity-index-rebalancing-gold-silver-january/",
+     "title": "Index rebalancing to drive $5 billion of gold buying in January, Citi estimates | DrillTape",
+     "date": "2026-12-06"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm",
+     "title": "General holidays for 2027 published",
+     "date": "2026-05-15"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "NATGAS_SPOT|UP|2027-01-08": {
+   "verdict": "PARTIAL",
+   "mechanism": "Utilities buy prompt gas into cold spells, especially ahead of long weekends",
+   "story": "The two Friday exits produced the two biggest jumps, 40% and 385%. Cash repriced multi-day deliveries into cold weather. In 2024 Henry Hub went from $2.72 to $13.20 while nearby futures rose only 11%. Warmer delivery dates still produced seven wins in eleven, so cold is an incomplete explanation. The January 2027 exit is Thursday, and the initial NOAA outlook leans warm nationally. A cash move is a poor futures target.",
+   "holds_2027": "unclear — a cold shock is possible but Thursday exit lacks the Friday package",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://ngi-content.s3.amazonaws.com/Methodology/NGIMethodology.pdf#page=5",
+     "title": "NGI price index methodology, daily gas convention",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://gasalpha.com/gas-trading-calendar",
+     "title": "Next-Day Gas Trading Calendar 2026–2027",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://ir.eia.gov/ngs/schedule.html",
+     "title": "Weekly Natural Gas Storage Report Schedule",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://cpc.ncep.noaa.gov/products/predictions/610day/fxus06.html",
+     "title": "NOAA CPC outlook for 7–13 January 2027, rolling link",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://ftp.cpc.ncep.noaa.gov/htdocs/degree_days/weighted/daily_data/2024/UtilityGas.Heating.txt",
+     "title": "NOAA CPC utility gas daily CONUS HDD, 2024",
+     "date": "2024 (accessed 2026-12-31)"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "WHEAT|UP|2027-01-11": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: report surprises cut both ways and index volume fails the size test",
+   "story": "The January USDA bundle moves prices but supplies no automatic buyer. Wheat rose in every recent window, including three without a stocks release inside. Removing report sessions leaves seven wins. Bigger index additions actually accompanied smaller median gains across twenty years. Only one of six earlier January trades worked. The annual update follows entry this year and index funds may sell. With speculative shorts already in place, watch for a surprise but leave the scheduled long.",
+   "holds_2027": "no — scheduled information but no predictable sign",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/795728/wtrc0126.pdf#page=1",
+     "title": "USDA NASS · Winter Wheat and Canola Seedings",
+     "date": "2026-01-12"
+    },
+    {
+     "url": "https://www.thepigsite.com/news/2009/01/weekly-roberts-report-1",
+     "title": "Weekly Roberts Report | The Pig Site",
+     "date": "2009-01-14"
+    },
+    {
+     "url": "https://www.abc.net.au/news/rural/2014-01-13/wheat-prices-down/5196950",
+     "title": "Wheat prices fall in US, with higher global stocks - ABC News",
+     "date": "2014-01-13"
+    },
+    {
+     "url": "https://www.kyfb.com/federation/newsroom/market-update-january-15-2015/",
+     "title": "Kentucky Farm Bureau · Market Update",
+     "date": "2015-01-15"
+    },
+    {
+     "url": "https://precios.maga.gob.gt/archivos/internacional-mensual/2026/01%20Informe%20Mensual%20Precios%20Internacionales%20Enero%202026.pdf#page=16",
+     "title": "MAGA Guatemala · Informe Mensual Precios Internacionales. March label, CME data.",
+     "date": "2026-01 report"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CORN|UP|2027-01-12": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the close misses USDA and larger index additions did less well",
+   "story": "The January stocks release fell inside none of the twenty corn holds. In 2021 the close bought a report rally just before a reversal. Managed buyers accompanied larger gains, yet disclosed index positioning does not support a repeating bid. The 2027 annual report again lands on entry day. USDA has lifted projected carryout and funds are short, so covering is possible.",
+   "holds_2027": "no — report before entry, no confirmed forced buying",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://ers.usda.gov/media/30511/fds-26l.pdf#page=2",
+     "title": "USDA Feed Outlook p3",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/795722/wasde0126.pdf#page=1",
+     "title": "USDA WASDE 667 p1",
+     "date": "2026-01-12"
+    },
+    {
+     "url": "https://www.realagriculture.com/2021/01/soybean-and-corn-futures-rally-following-usdas-first-wasde-report-of-2021/",
+     "title": "Soybean and corn futures rally following USDA's first WASDE report of 2021",
+     "date": "2021-01-12"
+    },
+    {
+     "url": "https://www.aginfo.net/report/15466//Wheat-prices-plummet",
+     "title": "Wheat prices plummet - AG INFORMATION NETWORK OF THE WEST",
+     "date": "2010-01-13"
+    },
+    {
+     "url": "https://www.ndsu.edu/agriculture/sites/default/files/2021-07/AMSO%20January%2014-%202021.pdf#page=25",
+     "title": "North Dakota State University, Reuters and USDA, Dec 1 stocks. Wheat then corn",
+     "date": "2021-01-14"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "RICE|UP|2027-01-14": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: expiry falls on entry and the first subsequent print dominates",
+   "story": "January rough rice expires on entry. The first subsequent session contributed a median 2.18%, making a continuous series especially hazardous. The remaining three sessions combined still rose in nine recent years, which argues against dismissing the whole pattern as a splice. Neither Vietnamese holiday demand nor Indian policy implies a dated Chicago buy. US stocks are tighter this year but funds are already unusually long. March-labelled prices confirm the past three gains.",
+   "holds_2027": "unclear — expiry recurs, demand is unverified",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://ers.usda.gov/media/30509/rcs-26k.pdf?v=35581#page=3",
+     "title": "Rice Outlook: December 2026",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://precios.maga.gob.gt/archivos/internacional-mensual/2026/01%20Informe%20Mensual%20Precios%20Internacionales%20Enero%202026.pdf#page=26",
+     "title": "MAGA Guatemala · Informe Mensual Precios Internacionales. March label, CME data.",
+     "date": "2026-01 report"
+    },
+    {
+     "url": "https://precios.maga.gob.gt/archivos/internacional-mensual/2025/01%20Informe%20Mensual%20Precios%20Internacionales%20Enero%202025.pdf#page=20",
+     "title": "MAGA Guatemala · Informe Mensual Precios Internacionales. March label, CME data.",
+     "date": "2025-01 report"
+    },
+    {
+     "url": "https://www.nass.usda.gov/Surveys/Guide_to_NASS_Surveys/Off-Farm_Grain_Stocks/index.php",
+     "title": "USDA NASS · Grain Stocks",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm",
+     "title": "General holidays for 2027 published",
+     "date": "2026-05-15"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "OATS|UP|2027-01-13": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: thin March trading magnifies moves without a dated buyer",
+   "story": "Oats rose ten times recently but only four times in the preceding decade. Gains were larger when managed positions increased, yet data are sparse and the move can attract buyers. Corn participated seven times. The stocks report normally precedes entry and the March contract does not expire in January. Canada expects a smaller crop this year, but that gives no reason to pay up specifically on the 13th.",
+   "holds_2027": "unclear — smaller crop, no dated flow",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://ers.usda.gov/media/30502/whs-26i.pdf?v=93254#page=2",
+     "title": "USDA Wheat Outlook p2",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://www.nass.usda.gov/Surveys/Guide_to_NASS_Surveys/Off-Farm_Grain_Stocks/index.php",
+     "title": "USDA NASS · Grain Stocks",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf#page=6",
+     "title": "USDA WASDE 678 p6 · 2027 release dates",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/795726/grst0126.txt",
+     "title": "NASS Grain Stocks, report date and year-over-year headlines",
+     "date": "2026-01-12"
+    },
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/xg94hp534/5d86qt759/8336jw50z/grst0125.txt",
+     "title": "NASS Grain Stocks, report date and year-over-year headlines",
+     "date": "2025-01-10"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "COTTON|UP|2027-01-04": {
+   "verdict": "PARTIAL",
+   "mechanism": "Index traders add ICE cotton exposure during some January resets",
+   "story": "Index traders expanded net cotton length in eleven windows and ten won. Their buying could help, although this comparison uses positions observed after the close and the recent decade still worked without additions. The front rose since November, but fixed March slipped. Index and managed length are high. JPMorgan projects net sales of 2.4% of open interest in the reset.",
+   "holds_2027": "no — expected selling against stretched long positioning",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.ice.com/products/254/Cotton-No.-2-Futures",
+     "title": "Cotton No. 2 Futures",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.ers.usda.gov/media/30499/cws-26k.pdf?v=32900#page=8",
+     "title": "Cotton and Wool Outlook: December 2026",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://ers.usda.gov/media/30502/whs-26i.pdf?v=93254#page=2",
+     "title": "USDA Wheat Outlook p2",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf#page=6",
+     "title": "USDA WASDE 678 p6 · 2027 release dates",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400300.htm",
+     "title": "General holidays for 2027 published",
+     "date": "2026-05-15"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_US_REAL_5Y|DN|2027-01-22": {
+   "verdict": "PARTIAL",
+   "mechanism": "Short TIPS funds replace maturities and add the newly eligible January 2032 issue",
+   "story": "Short TIPS funds have a specific bond to buy. The January 2032 issue enters the five-year bucket as STIP loses two holdings. Five-year breakevens beat tens over the final three January sessions in 16 of 20 years. But larger entrants did not produce larger relative gains, and July was weak. Negative inflation accrual explains only about two of nine and a half basis points of widening.",
+   "holds_2027": "yes, index turnover is visible. The price effect is uncertain.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.ishares.com/us/products/239452/SH",
+     "title": "iShares SHY",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.ishares.com/us/products/239455/ishares-710-year-treasury-bond-etf",
+     "title": "iShares IEI",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.ishares.com/us/products/239456/ief-ishares-7-10-year-treasury-bond-etf",
+     "title": "iShares IEF",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://advisors.vanguard.com/investments/products/vtip/vanguard-short-term-inflation-protected-securities-etf.html",
+     "title": "Vanguard VTIP (excerpt)",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm",
+     "title": "Federal Reserve • TIPS curve",
+     "date": "Accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_US_REAL_10Y|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dealers distribute January ten-year TIPS to funds after an auction concession",
+   "story": "The ten-year TIPS sale supplies a useful clock. Real yields rose into sixteen of twenty January sales and fell in fifteen of the next five-session periods. Investment funds took almost $15bn last January, but their allocations explain little of the move. Only one of four older official windows worked. In 2027 the $21bn sale is one day after entry.",
+   "holds_2027": "yes, the auction and settlement recur. Relief is conditional.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm",
+     "title": "Federal Reserve • TIPS curve",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.federalreserve.gov/Pubs/feds/2008/200805/index.html",
+     "title": "Gürkaynak, Sack & Wright • The TIPS Yield Curve and Inflation Compensation (excerpt)",
+     "date": "2007-11-12"
+    },
+    {
+     "url": "https://www.treasurydirect.gov/files/laws-and-regulations/auction-regulations-uoc/31-cfr-part-356.pdf",
+     "title": "31 CFR 356 App B • Reference CPI",
+     "date": "2020-07-01"
+    },
+    {
+     "url": "https://home.treasury.gov/news/press-releases/sb0324",
+     "title": "Treasury • missing October 2025 CPI",
+     "date": "2025-11-26"
+    },
+    {
+     "url": "https://www.ishares.com/us/literature/sai/sai-ishares-trust-10-31.pdf",
+     "title": "iShares Trust SAI pp 58–59 • both ICE TIPS indexes",
+     "date": "2026-02-27"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_US_REAL_7Y|DN|2027-01-22": {
+   "verdict": "PARTIAL",
+   "mechanism": "TIPS buyers add belly exposure after supply, with little unique to seven years",
+   "story": "Seven-year real yields share the post-auction rally. They fell in fifteen of twenty windows, but tens fell sixteen times on those same dates. Only three windows actually included month-end. The January 2027 exit does catch the final trading close, after the ten-year sale and the Fed. Bigger index extensions were associated with weaker gains. There is no evidence that a seven-year position adds enough to justify a third real-rate exposure.",
+   "holds_2027": "unclear, this year reaches month-end but historical seven-year demand is unproven.",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federalreserve.gov/data/tips-yield-curve-and-inflation-compensation.htm",
+     "title": "Federal Reserve • TIPS curve",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.federalreserve.gov/Pubs/feds/2008/200805/index.html",
+     "title": "Gürkaynak, Sack & Wright • The TIPS Yield Curve and Inflation Compensation (excerpt)",
+     "date": "2007-11-12"
+    },
+    {
+     "url": "https://www.treasurydirect.gov/files/laws-and-regulations/auction-regulations-uoc/31-cfr-part-356.pdf",
+     "title": "31 CFR 356 App B • Reference CPI",
+     "date": "2020-07-01"
+    },
+    {
+     "url": "https://home.treasury.gov/news/press-releases/sb0324",
+     "title": "Treasury • missing October 2025 CPI",
+     "date": "2025-11-26"
+    },
+    {
+     "url": "https://www.ishares.com/us/literature/sai/sai-ishares-trust-10-31.pdf",
+     "title": "iShares Trust SAI pp 58–59 • both ICE TIPS indexes",
+     "date": "2026-02-27"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_US_GOV_7Y|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Index trackers buy duration near month-end after coupon issuance",
+   "story": "Seven-year notes have a credible month-end buyer, but little evidence of a special January trade. Twelve of seventeen windows reaching the final session gained on that day. The Fed day split evenly and almost the entire variation follows ten-year yields. Before 2007 the hit rate was below half. A $44bn auction is planned for 28 January 2027 just after the Fed. The 2009 loss dwarfed the typical winner.",
+   "holds_2027": "yes, duration demand can recur, but supply is substantial and the direction unproven.",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "title": "FOMC statement (excerpt)",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://home.treasury.gov/news/press-releases/sb0678",
+     "title": "Treasury November refunding • planned issuance in $bn, table",
+     "date": "2026-11-04"
+    },
+    {
+     "url": "https://home.treasury.gov/system/files/221/Tentative-Buyback-ScheduleQ42026.pdf",
+     "title": "Buybacks • operation on 4 February, after these windows",
+     "date": "2026-11-04"
+    },
+    {
+     "url": "https://www.newyorkfed.org/research/staff_reports/sr1188",
+     "title": "Fleming, Liu & Nguyen • Treasury auctions, general intraday evidence (excerpt)",
+     "date": "2026-10 revision"
+    },
+    {
+     "url": "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+     "title": "Hartley & Schwarz • Predictable End-of-Month Treasury Returns",
+     "date": "2019-11-22"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "UST10_FUT|UP|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Managers can add duration in March notes as a liquid month-end hedge",
+   "story": "The note future reproduces the cash move almost exactly. January sits before the main March roll and seven-year cash explains the same four misses. Some managers could add duration with futures near month-end, but the data cannot identify them. All forty-two archived windows stayed in March contracts and just thirteen of twenty-four pre-screen returns were positive. Leveraged funds were already heavily short in late December, potentially against cash positions.",
+   "holds_2027": "unclear, March is active and any demand overlaps cash.",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "title": "FOMC statement (excerpt)",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://home.treasury.gov/news/press-releases/sb0678",
+     "title": "Treasury November refunding • planned issuance in $bn, table",
+     "date": "2026-11-04"
+    },
+    {
+     "url": "https://home.treasury.gov/system/files/221/Tentative-Buyback-ScheduleQ42026.pdf",
+     "title": "Buybacks • operation on 4 February, after these windows",
+     "date": "2026-11-04"
+    },
+    {
+     "url": "https://www.newyorkfed.org/research/staff_reports/sr1188",
+     "title": "Fleming, Liu & Nguyen • Treasury auctions, general intraday evidence (excerpt)",
+     "date": "2026-10 revision"
+    },
+    {
+     "url": "https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf",
+     "title": "Hartley & Schwarz • Predictable End-of-Month Treasury Returns",
+     "date": "2019-11-22"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_UK_REAL_7Y|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Linker trackers may add belly duration into the January close",
+   "story": "The UK seven-year real yield fell in all eight recent windows that reached month-end, against seven of twelve that stopped earlier. That fits benchmark buying, although the equivalent older split was only five of nine through month-end. Nominals fell eleven times in twenty, and an auction did not reliably produce relief. In 2027 the trade ends on the last weekday, after the inflation release and with no scheduled January linker auction. I would only participate if cash linkers strengthen against matched conventionals into the close.",
+   "holds_2027": "unclear — the close fits, the auction does not",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.dmo.gov.uk/media/fw0psaes/pr301126.pdf#page=1",
+     "title": "DMO operations calendar, January to March 2027, Tables 1–3",
+     "date": "2026-11-30"
+    },
+    {
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-custom-uk-index-linked-gilts-composite-index-ground-rules.pdf#page=8",
+     "title": "FTSE Custom UK Index-Linked Gilts Composite, example benchmark",
+     "date": "2026-01"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026",
+     "title": "BoE Financial Stability Report, section 4",
+     "date": "2026-07"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2006/recent-developments-in-sterling-inflation-linked-markets.pdf#page=9",
+     "title": "BoE Quarterly Bulletin, Recent developments in sterling inflation-linked markets",
+     "date": "2006 Q4"
+    },
+    {
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/december2015",
+     "title": "ONS December consumer price inflation bulletin",
+     "date": "2016-01-19"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_UK_REAL_10Y|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Linker dealers may cover hedges after January supply clears",
+   "story": "The UK ten-year real yield fell more when linker auctions landed inside the window. The median decline was 6.2 basis points against 1.5 otherwise. Dealers covering auction hedges could help, but yields had already fallen by the auction close in four of eight cases and month-end added little. Eight real rallies came with flat or higher nominal yields. In January 2027 the new benchmark is conventional and scheduled linker supply waits until February. I would leave the ten-year trade alone.",
+   "holds_2027": "no — no scheduled linker auction in the window",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.dmo.gov.uk/media/fw0psaes/pr301126.pdf#page=1",
+     "title": "DMO operations calendar, January to March 2027, Tables 1–3",
+     "date": "2026-11-30"
+    },
+    {
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/ftse-custom-uk-index-linked-gilts-composite-index-ground-rules.pdf#page=8",
+     "title": "FTSE Custom UK Index-Linked Gilts Composite, example benchmark",
+     "date": "2026-01"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026",
+     "title": "BoE Financial Stability Report, section 4",
+     "date": "2026-07"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2006/recent-developments-in-sterling-inflation-linked-markets.pdf#page=9",
+     "title": "BoE Quarterly Bulletin, Recent developments in sterling inflation-linked markets",
+     "date": "2006 Q4"
+    },
+    {
+     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/december2015",
+     "title": "ONS December consumer price inflation bulletin",
+     "date": "2016-01-19"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_AU_GOV_10Y|DN|2027-01-27": {
+   "verdict": "PARTIAL",
+   "mechanism": "Australian duration desks reprice bonds after US rallies and local CPI surprises",
+   "story": "Australian tens rallied every time the preceding US closes showed a Treasury rally over the same interval, but in only three of eight other cases. That comparison cannot predict the US move. Waiting for lower Australian threes and US tens, then buying at the next close, left just three wins in eleven. All eight windows containing quarterly CPI worked, against seven of twelve others. This time it comes before entry, the Fed follows overnight, and the RBA meets after exit.",
+   "holds_2027": "unclear — Fed risk remains, CPI precedes entry",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.rba.gov.au/statistics/tables/xls-hist/f02dhist.xls",
+     "title": "RBA F2 history, Data column E, 1995–May 2013",
+     "date": "2013-05-17 final observation"
+    },
+    {
+     "url": "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv",
+     "title": "RBA F2, FCMYGBAG10D",
+     "date": "2026-12-29"
+    },
+    {
+     "url": "https://www.rba.gov.au/publications/bulletin/2010/sep/5.html",
+     "title": "RBA, Interpreting Market Responses to Economic Data",
+     "date": "2010-09"
+    },
+    {
+     "url": "https://www.asx.com.au/content/dam/asx/data/dynamic_text.csv",
+     "title": "ASX RBA tracker dynamic fields",
+     "date": "2026-12-29"
+    },
+    {
+     "url": "https://www.asx.com.au/content/dam/asx/data/market_exp.csv",
+     "title": "ASX RBA tracker, meeting probabilities",
+     "date": "2026-12-29"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CRV_CN_GOV_5Y|DN|2027-01-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "Cash investors may buy CGBs for holiday carry if PBoC funding offsets withdrawals",
+   "story": "The five-year China rally fits cheap funding better than a fixed holiday rule. Yields fell in five of six windows with lower one-week SHIBOR, but only eleven of twenty in the nine sessions just before the holiday. The 2020 reopening contributed sixteen basis points in a single fixing. In 2027 the tax deadline falls a day after entry and the window ends on a Sunday working day. At year-end unsecured funding cost more than the bond yielded. Even waiting for easier funding and lower two-year yields gave only three wins in five.",
+   "holds_2027": "unclear — tax and holiday timing fit, net easing unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPTA_WEB_TREASURYYIELD&columns=ALL&pageNumber=1&pageSize=5000&sortTypes=-1&sortColumns=SOLAR_DATE&source=WEB&client=WEB",
+     "title": "Eastmoney CGB daily archive, pages 1–19 per intl_china.py",
+     "date": "2026-12-31"
+    },
+    {
+     "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_IMP_INTRESTRATEN&columns=ALL&filter=%28MARKET_CODE%3D%22001%22%29%28CURRENCY_CODE%3D%22CNY%22%29%28INDICATOR_ID%3D%22101%22%29&pageNumber=1&pageSize=500&sortTypes=-1&sortColumns=REPORT_DATE&source=WEB&client=WEB",
+     "title": "Eastmoney one-week SHIBOR daily archive, pages 1–11",
+     "date": "2026-12-31"
+    },
+    {
+     "url": "https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/showCbrc",
+     "title": "CCDC end-of-day government curve, 3m to 30y",
+     "date": "2026-12-31"
+    },
+    {
+     "url": "https://chinajob.mohrss.gov.cn/h5/c/2026-11-09/635850.shtml",
+     "title": "State Council 2027 holiday schedule, employment ministry reprint",
+     "date": "2026-11-05"
+    },
+    {
+     "url": "https://www.chinanews.com/fortune/2019/01-25/8739442.shtml",
+     "title": "China News Service on two-stage RRR cuts",
+     "date": "2019-01-25"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "VXN|UP|2027-01-15": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: Nasdaq volatility rose with broad equity hedging costs",
+   "story": "All five tracked earnings dates already lay inside the thirty-day horizon at entry in each recent year. More reports before exit coincided with larger VXN gains, but the ten-year correlation with VIX was 0.97 and VXN outpaced it only five times. In 2027 the Fed decision and two estimated earnings dates fall before exit, cutting event exposure. The 24 December forward volatility curve already implied most of the usual move.",
+   "holds_2027": "unclear, reports repeat but the rolling window loses them.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
+     "title": "Cboe VXN daily history",
+     "date": "12/30/2026"
+    },
+    {
+     "url": "https://www.nyse.com/markets/hours-calendars",
+     "title": "NYSE holiday calendar, 2027 column",
+     "date": "2026-12-31 (retrieved)"
+    },
+    {
+     "url": "https://www.federalreserve.gov/econres/ifdp/the-price-of-macroeconomic-uncertainty-evidence-from-daily-options.htm",
+     "title": "Londono and Samadi, Fed IFDP 1376",
+     "date": "2023-06"
+    },
+    {
+     "url": "https://www.cboe.com/insights/posts/why-trade-options-around-earnings-season",
+     "title": "Cboe, Why Trade Options Around Earnings Season",
+     "date": "2026-10-19"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "OVX|UP|2027-01-25": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: oil volatility rose even without an inventory release",
+   "story": "Inventory surprises could draw hedging, yet the oil volatility index rose in all four recent windows that missed the release. Six windows caught both inventories and the Fed, with only three gains on release day. Absolute inventory surprises correlated just 0.18 with the three-session gain, turning negative without the 2021 outlier. The two events coincide again on 27 January 2027. The 30 December ATM curve already implied a modest increase.",
+   "holds_2027": "unclear, the same-day releases recur but the mechanism is weak.",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
+     "title": "Cboe OVX daily history",
+     "date": "12/30/2026"
+    },
+    {
+     "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv",
+     "title": "Cboe GVZ daily history",
+     "date": "12/30/2026"
+    },
+    {
+     "url": "https://www.opec.org/pr-detail/628-29-november-2026.html",
+     "title": "42nd OPEC and non-OPEC Ministerial Meeting",
+     "date": "2026-11-29"
+    },
+    {
+     "url": "https://www.cftc.gov/dea/futures/deanymesf.htm",
+     "title": "CFTC legacy futures only, NYMEX WTI, first two columns noncommercial long and short",
+     "date": "2026-12-28"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "VIX9D|UP|2027-01-15": {
+   "verdict": "PARTIAL",
+   "mechanism": "SPX dealers price more trading days, payrolls and earnings into the nine-day strip",
+   "story": "The nine-day quote gains trading days after the holiday and picks up payroll and earnings risk. It beat VIX in all ten years, even as the S&P rose seven times. The same spread widened in 37 of 40 other holiday windows. Fixed February VIX futures gained only five times in the ten January windows. Larger earnings clusters did not reliably lift it further. On 1 February 2027 the Fed decision will be past, but payrolls and three estimated reports remain. The 29 December ATM curve already suggested a 3.55-point increase.",
+   "holds_2027": "yes, calendar effect only. Earnings timing remains provisional.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://cdn.cboe.com/resources/education/research_publications/VIXInterpolationWhitepaper.pdf",
+     "title": "Andersen, Bondarenko and Gonzalez-Perez, VIX Maturity Interpolation",
+     "date": "2024-08-05"
+    },
+    {
+     "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv",
+     "title": "Cboe VIX9D daily history",
+     "date": "12/30/2026"
+    },
+    {
+     "url": "https://www.cftc.gov/dea/futures/deacboesf.htm",
+     "title": "CFTC legacy futures only, VIX, first two columns noncommercial long and short",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/indexpc.csv",
+     "title": "Cboe index options volume archive",
+     "date": "2019-01-15"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CADJPY|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Yen shorts can cover around the BoJ, especially if equities also fall",
+   "story": "USD/JPY fell in all ten recent windows at noon, yet CAD/JPY fell only seven times. On 23 January 2026 yen rate checks were reported. Substituting Reuters’ later yen quote alone flips the cross from a gain to a loss close to the desk mark. Tokyo decides on 22 January 2027, Ottawa after exit. December futures show little net yen short to cover. The positioning rule fails in older years.",
+   "holds_2027": "unclear — BoJ inside but scant yen shorts and the BoC outside",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.newyorkfed.org/medialibrary/media/newsevents/news/markets/2026/q1-2026-fx-quarterly-report.pdf#page=6",
+     "title": "New York Fed Q1 report on market accounts of yen rate checks",
+     "date": "2026 Q1"
+    },
+    {
+     "url": "https://www.statcan.gc.ca/o1/en/the-daily/upcoming-releases",
+     "title": "Upcoming releases - Statistics Canada",
+     "date": "2027 calendar, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD,FXJPYCAD,FXCHFCAD/csv?start_date=2017-01-01",
+     "title": "Bank of Canada daily FX observations",
+     "date": "2026-12-31 access"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CADCHF|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Canadian rate surprises can hurt CAD while nervous investors mark up CHF",
+   "story": "Canadian announcements explain part of the pattern. The desk cross fell in all seven windows containing a decision on a weekday calendar. The public noon cross fell seven times in eight such windows, but only half the older years. The two cuts produced opposite Canadian dollar moves. Australian dollars also lost to francs frequently. Canada decides on 27 January 2027, after exit, and speculative CAD shorts are already large.",
+   "holds_2027": "no — the clearest historical event follows exit, while risk is contingent",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.snb.ch/en/publications/research/working-papers/2016/working_paper_2016_08",
+     "title": "Capital Flows and the Swiss Franc",
+     "date": "2016-06-20"
+    },
+    {
+     "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+     "title": "Monetary policy assessment of 10 December 2026",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250317/dq250317a-eng.htm",
+     "title": "The Daily — Canada's international transactions in securities, January 2025",
+     "date": "2025-03-17"
+    },
+    {
+     "url": "https://www.snb.ch/en/publications/communication/speeches/2009/ref_20090121_pmh",
+     "title": "The SNB’s ability to act in the crisis",
+     "date": "2009-01-21"
+    },
+    {
+     "url": "https://www.swissinfo.ch/eng/swiss-franc-is-standout-haven-bet-in-trumps-tariff-flareup/90801026",
+     "title": "Swiss Franc Is Standout Haven Bet in Trump’s Tariff Flareup - SWI swissinfo.ch",
+     "date": "2026-01-19"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "INRJPY|DN|2027-01-20": {
+   "verdict": "PARTIAL",
+   "mechanism": "Importers may buy dollars into month-end, but yen strength dominates",
+   "story": "The yen is the stronger explanation. USD/JPY fell sixteen times in twenty windows, while INR weakened versus USD only eight times. Indian refiners are returning to market for dollars. The February budget convention began in 2017, but both recent windows missing 1 February also worked. The 2027 date is still provisional and the RBI meets after exit.",
+   "holds_2027": "unclear — importer demand plausible, budget timing provisional",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://tietiy.in/budget-2027/",
+     "title": "Budget 2027 Date and Time (India): 1 Feb, 11 AM? Nifty on Past Budget Days",
+     "date": "2026-12-28"
+    },
+    {
+     "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=174959",
+     "title": "Year End Review 2017 : Ministry of Parliamentary Affairs",
+     "date": "2017-12-28"
+    },
+    {
+     "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160129a.pdf",
+     "title": "Introduction of \"Quantitative and Qualitative Monetary Easing with a Negative Interest Rate\"",
+     "date": "2016-01-29"
+    },
+    {
+     "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+     "title": "Monetary Policy Meetings : 日本銀行 Bank of Japan",
+     "date": "2027 calendar, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+     "title": "Bank of Japan, Change in the Guideline for Money Market Operations",
+     "date": "2026-12-18"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "KRWJPY|DN|2027-01-25": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: pension demand for dollars is real but lacks this timing",
+   "story": "The won underperformed the Singapore dollar in sixteen of twenty windows, so this is more than a yen move. Yet the won lost to the yen only three times in the preceding twenty-five years. A Korean bank estimates pension spot dollar purchases of $1.5 billion a month in 2027. Neither the allocation estimate nor the extended swap facility pins those trades to this week. The Korean lunar holiday falls on 7 February.",
+   "holds_2027": "unclear — Fed meeting inside but pension purchases undated and holiday later",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.bok.or.kr/eng/bbs/B0000548/view.do?menuNo=400523&nttId=10096088",
+     "title": "Why Is the KRW Weakening Despite Abundant U.S. Dollar Liquidity in the Foreign Currency Funding Market? | Blog(상세) | Blog | Research | Bank of Korea",
+     "date": "2026-01-19"
+    },
+    {
+     "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400069&menuNo=400069&nttId=11067086&oldMenuNo=400007&programType=newsDataEng&relate=Y",
+     "title": "★Monetary Policy Decision & Opening Remarks to the Press Conference(November 26, 2026) | (상세) | Bank of Korea",
+     "date": "2026-11-26"
+    },
+    {
+     "url": "https://astro.kasi.re.kr/life/pageView/5?search_month=02&search_year=2027",
+     "title": "Korea Astronomy and Space Science Institute, February conversion",
+     "date": "2027 calendar, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7693&mi=2225",
+     "title": "Korean National Tax Service VAT schedule",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://en.sedaily.com/finance/2026/02/12/won-strengthens-for-fourth-day-on-asian-currency-rally",
+     "title": "Won Strengthens for Fourth Day on Asian Currency Rally, Exporter Dollar Sales - Seoul Economic Daily",
+     "date": "2026-02-12"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "MIB|DN|2027-01-18": {
+   "verdict": "PARTIAL",
+   "mechanism": "Enel and Snam go ex-dividend, mechanically reducing the price index",
+   "story": "Enel and Snam explain part of the price drag. The accumulating tracker beat the index by a median 39 basis points across eight recent Enel crossings, with practically no gap in two other years. Yet the tracker also fell nine times, and Italy underperformed euro-converted world equities nine times. Dividends cannot explain that residual. Both issuers go ex on 18 January 2027, before the proposed close. Payment two days later supplies no second price deduction.",
+   "holds_2027": "no, both deductions already precede the entry close.",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.borsaitaliana.it/borsa/glossario/indice-ftse-mib.html",
+     "title": "Borsa Italiana, Indice FTSE MIB",
+     "date": "2026-12-31 (retrieved)"
+    },
+    {
+     "url": "https://www.enel.com/investors/investing/dividend-history",
+     "title": "Enel dividend history, first January entry",
+     "date": "2026-12-31 (retrieved)"
+    },
+    {
+     "url": "https://www.enel.com/content/dam/enel-common/press/it/2026-dicembre/Calendario%20eventi%20societari%202027.pdf",
+     "title": "Enel calendario degli eventi societari 2027",
+     "date": "2026-12-23"
+    },
+    {
+     "url": "https://www.enel.com/content/dam/enel-com/documenti/investitori/governance/avvisi-al-pubblico/2026/avviso-di-pagamento-acconto-dividendo-esercizio-2026.pdf",
+     "title": "Enel dividend notice",
+     "date": "2026-11-13"
+    },
+    {
+     "url": "https://www.borsaitaliana.it/borsa/quotazioni/azioni/elenco-completo-dividendi.html?from_search=true&isin=IT0003153415",
+     "title": "Borsa Italiana Snam dividend schedule",
+     "date": "2026-12-31 (retrieved)"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDSGD|DN|2027-01-18": {
+   "verdict": "PARTIAL",
+   "mechanism": "Exporters may sell USD for yuan. SGD benefits when the broad dollar also falls",
+   "story": "The best explanation is dollar weakness. USD/SGD fell in ten of ten matched down weeks for the Fed broad dollar and in only two of nine up weeks. Singapore cash demand barely helped. Counting back nineteen days from each Lunar New Year gave 25 wins in 46 years. Both recent MAS announcements inside this window saw SGD gains despite opposite policy moves. In 2027 the US holiday affects entry and Singapore CPI is due at exit.",
+   "holds_2027": "unclear — CPI at exit, later holiday and no fixed in-window MAS date",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions",
+     "title": "MAS, Past Monetary Policy Decisions, table since 2001",
+     "date": "2026-10-14"
+    },
+    {
+     "url": "https://www.mas.gov.sg/monetary-policy/advance-release-calendar",
+     "title": "MAS, Advance Release Calendar, MPS and Consumer Price Developments rows",
+     "date": "2026-10-13"
+    },
+    {
+     "url": "https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26",
+     "title": "MAS Monetary Policy Statement, October 2026",
+     "date": "2026-10-14"
+    },
+    {
+     "url": "https://www.uobgroup.com/assets/web-resources/research/pdf/QGO-1Q2027.pdf#page=48",
+     "title": "UOB, Quarterly Global Outlook 1Q 2027, USD/SGD, PDF date",
+     "date": "2026-12-04"
+    },
+    {
+     "url": "https://data.gov.sg/datasets/d_7ed3eccba609ac0bdfcf406d939bdb0b/view",
+     "title": "SingStat / MAS, Money Supply (End Of Period), Monthly",
+     "date": "2026-11-30"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "SGDHKD|UP|2027-01-19": {
+   "verdict": "PARTIAL",
+   "mechanism": "Regional exporters may sell USD, lifting SGD against dollar-linked HKD",
+   "story": "The linked Hong Kong dollar mostly transmits the USD trade. In the last decade the median USD/HKD contribution was just 0.006%, and SGD beat a six-currency basket only four times. Matching the distance to Lunar New Year gives a more interesting 30 wins in 46 years, although years with faster Singapore cash growth did worse. Both jurisdictions use more cash before the holiday. The 2027 exit coincides with Singapore CPI.",
+   "holds_2027": "unclear — link remains, local currency demand on both sides",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.hkma.gov.hk/eng/key-functions/money/linked-exchange-rate-system/",
+     "title": "HKMA, Linked Exchange Rate System, band description",
+     "date": "2024-06-27"
+    },
+    {
+     "url": "https://www.hkma.gov.hk/media/eng/publication-and-research/quarterly-bulletin/qb200406/fa2.pdf#page=2",
+     "title": "HKMA Quarterly Bulletin, Demand for Cash Around Chinese New Year",
+     "date": "2004-06"
+    },
+    {
+     "url": "https://api.db.nomics.world/v22/series/BIS/WS_EER/D.N.B.HK?observations=1",
+     "title": "BIS nominal broad effective index via DBnomics, HKD",
+     "date": "2025-07-10 vintage"
+    },
+    {
+     "url": "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions",
+     "title": "MAS, Past Monetary Policy Decisions, table since 2001",
+     "date": "2026-10-14"
+    },
+    {
+     "url": "https://www.mas.gov.sg/monetary-policy/advance-release-calendar",
+     "title": "MAS, Advance Release Calendar, MPS and Consumer Price Developments rows",
+     "date": "2026-10-13"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CADSGD|DN|2027-01-21": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: CAD weakness and SGD strength alternate without a common buyer",
+   "story": "CAD weakened against USD in six of ten years, and SGD strengthened in six. Larger Chinese net settlements coincided with better results, yet the cross often worked best with a stronger broad dollar and faster local cash growth did not help. The 2017 exception saw CAD rally as worries over NAFTA eased. In January 2027 Singapore CPI falls inside the trade and the Canadian rate decision comes a day later.",
+   "holds_2027": "unclear — no recurring buyer established",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.mas.gov.sg/monetary-policy/past-monetary-policy-decisions",
+     "title": "MAS, Past Monetary Policy Decisions, table since 2001",
+     "date": "2026-10-14"
+    },
+    {
+     "url": "https://www.mas.gov.sg/monetary-policy/advance-release-calendar",
+     "title": "MAS, Advance Release Calendar, MPS and Consumer Price Developments rows",
+     "date": "2026-10-13"
+    },
+    {
+     "url": "https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26",
+     "title": "MAS Monetary Policy Statement, October 2026",
+     "date": "2026-10-14"
+    },
+    {
+     "url": "https://www.uobgroup.com/assets/web-resources/research/pdf/QGO-1Q2027.pdf#page=48",
+     "title": "UOB, Quarterly Global Outlook 1Q 2027, USD/SGD, PDF date",
+     "date": "2026-12-04"
+    },
+    {
+     "url": "https://data.gov.sg/datasets/d_7ed3eccba609ac0bdfcf406d939bdb0b/view",
+     "title": "SingStat / MAS, Money Supply (End Of Period), Monthly",
+     "date": "2026-11-30"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPCAD|UP|2027-01-21": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dealers may buy GBP for Vodafone’s sterling payments and UK taxpayers",
+   "story": "Sterling supplies most of the move. Vodafone sets its sterling dividend rate across five days, and dealers could buy pounds for UK shareholders. Sterling beat the euro in nine of ten such periods. But the cross also rallied in both years with zero fixing days inside the holding period. Larger dividends and larger tax receipts do not predict larger gains. This January the fixing ends on the 27th, the Bank of Canada decision day.",
+   "holds_2027": "unclear — dated overlap, smaller gross payment and no confirmed FX order",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.vodafone.com/investors/shareholder-centre/dividends",
+     "title": "Vodafone: dividends",
+     "date": "2026-11-18"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPINR|UP|2027-01-21": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dividend hedgers could buy sterling before payment. Rupee selling is elusive",
+   "story": "The sterling bid fits better than Indian Budget hedging. Sterling rose against the dollar eight times and the rupee itself appreciated seven times. Half of the recent H.10 windows closed before February, and all five of those gained. The 2027 window covers the expected Budget, a Fed meeting and the entire sterling reversal risk after Vodafone finishes its benchmark. A later start also erases most of the record.",
+   "holds_2027": "unclear — UK timetable repeats, holding period straddles its reversal",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1514510&lang=2&reg=48",
+     "title": "PIB, Ministry of Parliamentary Affairs, Year End Review",
+     "date": "2017-12-28"
+    },
+    {
+     "url": "https://www.livemint.com/budget/news/fm-sitharaman-chairs-pre-budget-consultation-meeting-as-centre-prepares-for-union-budget-2027-28-details/amp-11797239652542.html",
+     "title": "FM Sitharaman chairs pre-Budget consultation meeting as Centre prepares for Union Budget 2027-28 | Details | Mint",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://api.db.nomics.world/v22/series/BIS/WS_EER/D.N.B.IN?observations=1",
+     "title": "BIS nominal broad effective index via DBnomics, INR",
+     "date": "2025-07-10 vintage"
+    },
+    {
+     "url": "https://www.vodafone.com/investors/shareholder-centre/dividends",
+     "title": "Dividends – Vodafone",
+     "date": "2026-11-10 announcement, historical table accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.investormeetcompany.com/companies/vodafone-group-plc/rns/4970182/view",
+     "title": "Vodafone H1 FY27, dividend currency conversion clause",
+     "date": "2026-11-10"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPAUD|DN|2027-01-28": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dealers may stop buying sterling after the dividend fixing. RBA dates matter",
+   "story": "The sterling reversal is broad. The pound lost against a five-currency basket in eight of ten windows and AUD/USD rose only half the time. But the seven-session result depends on the first Tuesday of February, usually an Australian policy day. Strip out that day and only four H.10 declines remain. The 2027 Australian rate decision falls after exit, while a heavily priced British hike lands inside. A break in broad sterling after the last fixing would warrant another look.",
+   "holds_2027": "unclear — sterling fixing ends, usual Australian rate catalyst misses",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.rba.gov.au/publications/smp/2018/feb/international-and-foreign-exchange-markets.html",
+     "title": "International and Foreign Exchange Markets | Statement on Monetary Policy – February 2018 | RBA",
+     "date": "2018-02"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2017/february-2017",
+     "title": "Bank of England, MPC summary and minutes",
+     "date": "02 February 2017"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2018/february-2018",
+     "title": "Bank of England, MPC summary and minutes",
+     "date": "08 February 2018"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2019/february-2019",
+     "title": "Bank of England, MPC summary and minutes",
+     "date": "07 February 2019"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2020/january-2020",
+     "title": "Bank of England, MPC summary and minutes",
+     "date": "30 January 2020"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GBPNZD|DN|2027-01-28": {
+   "verdict": "PARTIAL",
+   "mechanism": "Dealers may buy NZD on stronger dairy prices as UK dividend hedges end",
+   "story": "Sterling weakens broadly after its dividend benchmark. After the fact, the first February dairy index rose in exactly the nine winning years. But two of the previous three years contradict it, and Fonterra hedges over eighteen months. The kiwi beat AUD on just three of ten auction Tuesdays.",
+   "holds_2027": "unclear — sterling timetable and auction recur, price surprise unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://alliance.org.nz/ocr/dates/",
+     "title": "OCR announcement dates: next decision 10 February 2027 | NZ Business Alliance",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.anz.co.nz/content/dam/anzconz/documents/economics-and-market-research/2026/ANZ-RBNZ-MPS-Review-20261209.pdf#page=1",
+     "title": "ANZ RBNZ Monetary Policy Statement Review",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://www.thehugogroup.com/wp-content/uploads/2018/02/Hugovision-February-9-2018.pdf#page=7",
+     "title": "HUGOvision",
+     "date": "2018-02-09"
+    },
+    {
+     "url": "https://www.treasury.govt.nz/sites/default/files/2019-03/weu-feb19_1.pdf#page=1",
+     "title": "NZ Treasury Weekly Economic Update",
+     "date": "2019-02-08"
+    },
+    {
+     "url": "https://hoards.com/article-27173-mielke-market-weekly.html",
+     "title": "Hoard’s Dairyman, Mielke Market Weekly",
+     "date": "2020-02-07"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "AUDCAD|UP|2027-01-18": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: NZD also beats CAD and the commodity spread explains little",
+   "story": "A weak Canadian leg against other commodity currencies fits better than an Australian buying programme. NZD beat CAD nine times, but AUD beat NZD only three. Copper relative to oil did little to explain the cross. The desk’s nine wins fall to six at New York noon. Canada releases CPI on the US holiday and Australia reports employment on 21 January 2027. Both futures markets already carry large shorts against USD.",
+   "holds_2027": "unclear – two releases, no conversion clock",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm",
+     "title": "The Daily — Consumer Price Index, November 2026",
+     "date": "2026-12-14"
+    },
+    {
+     "url": "https://macrodates.com/jobs/au-unemployment-2026-12/",
+     "title": "Australia unemployment, December 2026: release date | Macro Dates",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.rba.gov.au/coming-up/",
+     "title": "Coming Up | RBA",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html",
+     "title": "Drivers of the Australian Dollar Exchange Rate | Explainer | Education | RBA",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://api.db.nomics.world/v22/series/BIS/WS_EER/D.N.B.AU?observations=1",
+     "title": "BIS nominal broad effective index via DBnomics, AUD",
+     "date": "2025-07-10 vintage"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "CHFSEK|UP|2027-01-21": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: Swedish reserve sales start in February and support SEK",
+   "story": "Swedish weakness and franc strength both contributed. Buying francs for protection could help on risk-off days, yet the cross also rose on five of six falling-VIX windows. Sweden’s old reserve purchases overlapped just one recent January. In 2027 the Riksbank plans to buy kronor from 1 February, which works against this trade if anticipated. Moving entry back a single session cuts the public score to five wins.",
+   "holds_2027": "no – the announced flow points the other way",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.riksgalden.se/en/press-and-publications/press-releases-and-news/press-releases/2026/debt-office-to-conduct-foreign-currency-borrowing-for-riksbank/",
+     "title": "Debt Office to conduct foreign currency borrowing for Riksbank - Riksgälden.se",
+     "date": "2026-12, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2022/self-financing-of-foreign-exchange-reserves-to-be-completed-earlier/",
+     "title": "Self-financing of foreign exchange reserves to be completed earlier | Sveriges Riksbank",
+     "date": "2022-02-03"
+    },
+    {
+     "url": "https://api.db.nomics.world/v22/series/BIS/WS_EER/D.N.B.CH?observations=1",
+     "title": "BIS nominal broad effective index via DBnomics, CHF",
+     "date": "2025-07-10 vintage"
+    },
+    {
+     "url": "https://api.db.nomics.world/v22/series/BIS/WS_EER/D.N.B.SE?observations=1",
+     "title": "BIS nominal broad effective index via DBnomics, SEK",
+     "date": "2025-07-10 vintage"
+    },
+    {
+     "url": "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-december-2026/",
+     "title": "Monetary policy decision | Sveriges Riksbank",
+     "date": "2026-12-16"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDBRL|DN|2027-01-21": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign funds may buy reais for local equities as December dollar demand subsides",
+   "story": "Brazil’s contracted FX balance usually swings from outflow in December to inflow in January. Larger reversals did little for late January spot. The better lead is foreign equity buying, but its ten-year correlation with real gains falls from 0.50 to 0.05 without 2020. In 2025 the real rallied despite net dollar outflows. Copom meets on 26–27 January 2027 after a December policy rate of 13.75%. Count this as the same risk as Ibovespa.",
+   "holds_2027": "unclear — carry remains positive but equity buying must return",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/12/2026&dataFinal=31/12/2026",
+     "title": "BCB SGS series 1 USD/BRL selling rate",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://b3.com.br/pt_br/produtos-e-servicos/negociacao/moedas/futuro-de-taxa-de-cambio-de-reais-por-dolar-comercial.htm",
+     "title": "B3 DOL contract specification",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros",
+     "title": "BCB Copom meeting history, decisions and effective dates",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.22930/dados?formato=json",
+     "title": "BCB SGS 22930 domestic equity portfolio net flows, USD mn",
+     "date": "2026-11, accessed 2026-12-31"
+    },
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.22942/dados?formato=json",
+     "title": "BCB SGS 22942 domestic debt portfolio liabilities, net, USD mn",
+     "date": "2026-11, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "EURBRL|DN|2027-01-21": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: euro gains can absorb even large foreign purchases of Brazilian shares",
+   "story": "The real usually does the work, but the euro sometimes supplies the whole win. In 2024 the real weakened against USD and the euro fell further. In 2026 nearly R$13bn of reported foreign equity buying during the window barely moved the cross because both currencies rallied together. Twenty years show little connection to equity flow size. The 27 January 2027 Copom decision is inside, while the first ECB decision comes in February. The short sample gives little reason to choose euro funding for this exact week.",
+   "holds_2027": "unclear — wide carry but no timed euro supply",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21619/dados?formato=json&dataInicial=01/12/2026&dataFinal=31/12/2026",
+     "title": "BCB SGS 21619 EUR/BRL selling rate",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://portalibre.fgv.br/sites/default/files/users/user1816/catalagostandard.pdf#page=56",
+     "title": "FGV historical series catalogue, p. 56",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://api.db.nomics.world/v22/series/BIS/WS_EER/D.N.B.XM?observations=1",
+     "title": "BIS nominal broad effective index via DBnomics, EUR",
+     "date": "2025-07-10 vintage"
+    },
+    {
+     "url": "https://b3.com.br/pt_br/produtos-e-servicos/negociacao/moedas/futuro-de-taxa-de-cambio-de-reais-por-dolar-comercial.htm",
+     "title": "B3 DOL contract specification",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros",
+     "title": "BCB Copom meeting history, decisions and effective dates",
+     "date": "2026-12-09"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "BOVESPA|UP|2027-01-22": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign funds buy Brazilian equities as they add local exposure in January",
+   "story": "Foreign buying accompanied the Ibovespa rally, but the best evidence arrived too late to trade. January equity investment tracked seven-session returns even after controlling for world equities. Four windows of B3 trading also show a positive link. Yet 2024 rose on selling and the monthly relationship reversed in the prior decade. Foreigners sold R$17.13bn in December through the 28th.",
+   "holds_2027": "unclear — December selling leaves scope for a reversal, with no mandate confirmed",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.moneytimes.com.br/saldo-negativo-de-investimento-estrangeiros-na-bolsa-em-janeiro-chega-a-r-10-bilhoes/",
+     "title": "Money Times, January 22 cumulative foreign purchases before restatement",
+     "date": "2020-01-24"
+    },
+    {
+     "url": "https://www.moneytimes.com.br/em-janeiro-investidores-estrangeiros-tiraram-r-1951-bilhoes-da-bolsa-brasileira/",
+     "title": "Money Times, January 31 balance before restatement. Gross numbers conflict with stated net.",
+     "date": "2020-02-04"
+    },
+    {
+     "url": "https://b3.com.br/pt_br/market-data-e-indices/indices/indices-amplos/ibovespa.htm",
+     "title": "B3 index specification",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.bcb.gov.br/api/servico/sitebcb/historicotaxasjuros",
+     "title": "BCB Copom meeting history, decisions and effective dates",
+     "date": "2026-12-09"
+    },
+    {
+     "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.22930/dados?formato=json",
+     "title": "BCB SGS 22930 domestic equity portfolio net flows, USD mn",
+     "date": "2026-11, accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "USDZAR|DN|2027-01-18": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign funds buy local bonds as global risk appetite improves, sometimes buying rand",
+   "story": "Foreign bond demand usually picks up in January, but the association with rand gains disappears after controlling for world equities. Precious metal and stone exports fell from December in eight of ten years. The rand still won in seven of those eight. Copper tracked the move better than gold or platinum. Only seven of nine recent wins survive New York noon marks. US settlement is disrupted on entry and SARB decides on 28 January 2027.",
+   "holds_2027": "unclear — January meeting confirmed, bond inflow and copper direction unknown",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.resbank.co.za/bin/sarb/solr/searchForPublication?operator=none&tagsListAuthored=SARB%3APublications%2Fstatements%2Fmonetary-policy-statements&childTagSelected=&parentTag=Publications&rows=150&start=0&year=&sort=publishDate_desc",
+     "title": "SARB official MPC statement archive, publication dates",
+     "date": "accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.resbank.co.za/content/dam/sarb/publications/statements/monetary-policy-statements/2026/november/november-statement.pdf#page=5",
+     "title": "SARB November statement, 2027 dates and QPM path in note 15",
+     "date": "2026-11-19"
+    },
+    {
+     "url": "https://www.resbank.co.za/bin/sarb/custom/downloadfacility?onlineDownload=sSRSData&sSRSDataTsCodes=KBP2051M&sSRSDataFrequencyDescription=Monthly&sSRSDataStartDate=2006/01&sSRSDataEndDate=2026/11",
+     "title": "SARB KBP2051M, R millions, monthly total bond transactions",
+     "date": "2026-11, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.resbank.co.za/bin/sarb/custom/downloadfacility?onlineDownload=sSRSData&sSRSDataTsCodes=KBP2050M&sSRSDataFrequencyDescription=Monthly&sSRSDataStartDate=2006/01&sSRSDataEndDate=2026/11",
+     "title": "SARB KBP2050M, R millions, monthly share transactions",
+     "date": "2026-11, accessed 2026-12-31"
+    },
+    {
+     "url": "https://sajbm.org/index.php/sajbm/article/download/784/715#page=8",
+     "title": "South African Journal of Business Management, commercial rand/dollar 1984–95, conclusions",
+     "date": "1997"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "NIFTY|UP|2027-01-28": {
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign buyers can amplify a post-Budget recovery as event uncertainty clears",
+   "story": "India merits attention after the Budget. The index rose on just four of ten February speeches, then gained into the corrected exit eight times. Nifty gained in all five post-speech periods with net foreign buying. Waiting for a confirmed buying report left almost no median upside. Domestic funds bought just as often at ordinary month ends. A 2018 tax surprise and the 2026 US trade deal show how easily headlines dominate.",
+   "holds_2027": "yes for the expected calendar, unclear for signed foreign demand",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://www.indiabudget.gov.in/budget_archive/ub2017-18/bs/bs.pdf#page=3",
+     "title": "Arun Jaitley, Budget 2017–2018",
+     "date": "2017-02-01"
+    },
+    {
+     "url": "https://economictimes.indiatimes.com/news/budget-faqs/union-budget-2027-28-date-and-time-when-will-the-finance-minister-present-the-budget-key-details-to-know/articleshow/136633052.cms",
+     "title": "Economic Times, expected Budget timing and 2017 calendar change",
+     "date": "2026-12-10"
+    },
+    {
+     "url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?fn=2752&prid=62422",
+     "title": "RBI, Meeting Schedule of the Monetary Policy Committee for 2026-2027",
+     "date": "2026-03-23"
+    },
+    {
+     "url": "https://www.livemint.com/money/personal-finance/will-budget-2027-bring-tax-relief-for-stock-market-investors-government-responds-on-ltcg-stcg-and-stt-11798606796901.html?openSearch=true",
+     "title": "Mint, Will Budget 2027 bring tax relief for stock market investors?",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.amfiindia.com/mutual-fund",
+     "title": "AMFI, Month-wise SIP contribution, publishedAt in page data",
+     "date": "2026-12-11"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "LME_COPPER|DN|2027-01-26": {
+   "verdict": "PARTIAL",
+   "mechanism": "Chinese fabricators slow cathode purchases as factories close for Lunar New Year",
+   "story": "Chinese wire mills do cut production for the holiday, but the copper price rarely follows a reliable holiday clock. Moving the start to eleven days before each Lunar New Year leaves only five recent declines. London warehouse stocks usually fell even as prices softened. Cash and three-month copper both fell nine times, so a futures switch cannot explain the desk result. The 2027 exit is on the eve of the festival.",
+   "holds_2027": "unclear – shutdown fits, futures may anticipate it",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
+     "title": "Copper 2026 daily series, exact field or heading",
+     "date": "Retrieved 2026-12-31"
+    },
+    {
+     "url": "https://chinesezodiacbyyear.com/en/chinese-new-year-dates/",
+     "title": "Gregorian dates transcribed from Hong Kong Observatory, checked by publisher",
+     "date": "2026-12-10"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "NATGAS|DN|2027-01-26": {
+   "verdict": "PARTIAL",
+   "mechanism": "Winter buyers pay for February cold. March can also fall when forecasts warm",
+   "story": "The contract switch inflates the apparent decline. March held throughout still fell in sixteen of twenty years, including nine of ten recently. In 2026 it lost 19.5% versus 53.85% on the stitched series. A larger February premium went with more March downside, but realised storage draws barely explained March. At December’s end March already priced close to April and speculative shorts were heavy.",
+   "holds_2027": "yes – expiry only, weather is conditional",
+   "confidence": "medium",
+   "sources": [
+    {
+     "url": "https://jkempenergy.com/2026/01/27/best-in-energy-27-january-2026/",
+     "title": "Best in Energy – 27 January 2026 – JKempEnergy.com",
+     "date": "2026-01-27"
+    },
+    {
+     "url": "https://ir.eia.gov/ngs/schedule.html?src=email",
+     "title": "Weekly Natural Gas Storage Report Schedule",
+     "date": "Accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "PLAT|UP|2027-01-18": {
+   "verdict": "PARTIAL",
+   "mechanism": "End users procure metal as South African refiners restart after year-end holidays",
+   "story": "The South African supply trough is real. Refined output dropped from the prior quarter in nine of ten first quarters. Yet the largest production drops coincided with smaller price gains in this window. Platinum beat gold in seven years and its physical fund also gained eight times. April should already be active. The 2027 deficit forecast supports tightness, but the US holiday shortens the execution week.",
+   "holds_2027": "unclear – seasonal supply dip, no four-day buyer",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://platinuminvestment.com/files/perspectives/WPIC_Platinum_Perspectives_November_2024%28PlatinumPriceSeasonality%29.pdf#page=1",
+     "title": "WPIC_Platinum_Perspectives_November_2024 (Platinum Price Seasonality)",
+     "date": "2024-11-28"
+    },
+    {
+     "url": "https://platinuminvestment.com/index.php/supply-and-demand/platinum-quarterly",
+     "title": "Platinum Quarterly - Supply & Demand - World Platinum Investment Council – WPIC®",
+     "date": "2026 Q3, accessed 2026-12-31"
+    },
+    {
+     "url": "https://www.uob.com.sg/web-resources/uobgroup/pdf/research/MO_200124.pdf#page=2",
+     "title": "UOB morning report, 24 January 2020",
+     "date": "2020-01-24"
+    },
+    {
+     "url": "https://www.federalreserve.gov/newsevents/2027-january.htm",
+     "title": "Federal Reserve Board - Calendar: January 2027",
+     "date": "Accessed 2026-12-31"
+    },
+    {
+     "url": "https://chinesezodiacbyyear.com/en/chinese-new-year-dates/",
+     "title": "Gregorian dates transcribed from Hong Kong Observatory, checked by publisher",
+     "date": "2026-12-10"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "RTY|UP|2027-01-27": {
+   "verdict": "NONE",
+   "mechanism": "No flow found: the small-cap tax rebound is early and index reviews are elsewhere",
+   "story": "The small-stock tax rebound belongs near the opening sessions of January. The late window captured a broader rally. Russell beat ACWI seven times but beat the S&P only five. Total returns leave the count intact. Removing the turn of the month still gives seven gains. No index reconstitution is due here. In 2027 the Fed decision lands on entry and payrolls intervene.",
+   "holds_2027": "no – neither reconstitution nor an early-January reset",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/ground-rules/russell-us-indexes-construction-and-methodology.pdf",
+     "title": "Russell US Equity Indexes ground rules",
+     "date": "2026-11"
+    },
+    {
+     "url": "https://www.ishares.com/us/products/239710/ishares-russell-2000-etf",
+     "title": "iShares IWM, structured key facts",
+     "date": "2026-12-30"
+    },
+    {
+     "url": "https://www.bis.org/publications/equity-market-turbulence-5-february-role-exchange-traded-volatility-products",
+     "title": "The equity market turbulence of 5 February - the role of exchange-traded volatility products",
+     "date": "2018-03"
+    },
+    {
+     "url": "https://www.ishares.com/us/products/239600/IEMG",
+     "title": "iShares MSCI ACWI ETF | ACWI",
+     "date": "Accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
+  },
+  "GOLD_FUT|UP|2027-01-18": {
+   "verdict": "PARTIAL",
+   "mechanism": "Chinese banks and jewellers replenish bullion before the Spring Festival",
+   "story": "Jewellers and banks restock ahead of Lunar New Year, and January is historically firm. Gold also rose on every recent falling-dollar observation. Yet shifting entry to the same holiday lead gave only four recent gains. The heaviest recent Shanghai withdrawals coincided with the smallest of three wins and US fund creations did little to explain prices. February is the likely active contract. With no US settlement on 18 January 2027, leave unless bullion premiums and a softer dollar confirm.",
+   "holds_2027": "unclear – usual restocking, unproven timing",
+   "confidence": "low",
+   "sources": [
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2023/12/you-asked-we-answered-is-there-a-january-effect-for-gold",
+     "title": "You asked, we answered: Is there a January effect for gold? | Post by Juan Carlos Artigas | Insights | World Gold Council",
+     "date": "2023-12"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2023/02/chinas-gold-market-january-gold-reserves-continued-rise",
+     "title": "China’s gold market in January: gold reserves continued to rise | Post by Ray Jia | Insights | World Gold Council",
+     "date": "2023-02"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2025/02/chinas-gold-market-update-central-bank-purchases-continue-january",
+     "title": "China's gold market update: Central bank purchases continue in January | Post by Ray Jia | Insights | World Gold Council",
+     "date": "2025-02"
+    },
+    {
+     "url": "https://www.gold.org/goldhub/gold-focus/2026/02/china-gold-market-update-strong-start-2026",
+     "title": "China gold market update: A strong start to 2026 | Post by Ray Jia | Insights | World Gold Council",
+     "date": "2026-02"
+    },
+    {
+     "url": "https://www.federalreserve.gov/newsevents/2027-january.htm",
+     "title": "Federal Reserve Board - Calendar: January 2027",
+     "date": "Accessed 2026-12-31"
+    }
+   ],
+   "verified_at": "2026-12-31"
   }
  }
 }
