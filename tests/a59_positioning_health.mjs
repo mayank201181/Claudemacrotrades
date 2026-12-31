@@ -39,6 +39,12 @@ test('daily lag honors closures and does not apply to publication frequencies', 
     null, '2026-12-26T00:30Z');
   assert.equal(holiday.el.innerHTML.includes('stale by'), false);
 });
+test('a monthly row names the month it covers, not the first day it is stored under', async () => {
+  const { el } = await page([{ rows: [item('2026-10-01', 'M'), { ...item('2026-10-02', 'W'), id: 'w' }] }]);
+  assert.match(el.innerHTML, /Oct 2026/);
+  assert.equal(el.innerHTML.includes('2026-10-01'), false);
+  assert.match(el.innerHTML, /2026-10-02/);
+});
 const first = '2026-12-04', last = '2026-12-11';
 const series = (d) => ({ pts: [['2026-11-27', 0], [first, 1], ...(d === last ? [[last, 0]] : [])] });
 test('Refresh replaces open charts and quarantines out-of-sync detail', async () => {
