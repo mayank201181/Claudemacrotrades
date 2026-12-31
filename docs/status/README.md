@@ -173,6 +173,7 @@
 | [160](160.md) | Trade ideas tab | live | Fable 5.2 max and Neon, two rounds a day from 31 Dec. |
 | [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube show Opus 5.6, Codex, Grok, Neon and open on Opus. |
 | [162](162.md) | Opus digests from Codex's notes | open | Second trial Fri 1 Jan 05:16, about 25 transcripts. Normal digests run unchanged. |
+| [163](163.md) | Night without the laptop | open | First whole night in the cloud done 31 Dec. Daily Codex study still starts from the laptop. |
 
 ## Sections
 
