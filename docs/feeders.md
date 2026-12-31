@@ -18,7 +18,7 @@ takes the newest copy by title.
 | closes | 06:04 daily | closes/closes.py (market pack section A + self-check + K; `docs/closes.md`); `marketpack/marketpack.py` is brought level with main first, because closes runs its code before the pack does | closes_latest | Gemini Marker, Gemini editions and digests, Pipeline Neon (owner's yes 14 Dec 2026) |
 | bundle | 06:46 daily | bundle/bundle.py (read list, dashboard tabs from the data branches, small Claude scans inline; needs deskpack/; `docs/bundle.md`) | input_bundle_latest | all five Takeaways (owner, 15 Dec 2026) |
 | scanner | 06:10 daily | scanner/scanner.py (extremes, seasonal windows, CFTC extremes, each with base rates; `docs/scanner.md`) | extremes_latest | rule R25 (proposed 19 Nov 2026) |
-| transcripts | 04:20 daily | transcribe/transcribe.py (its own runner: `run --upload`, see scripts/transcribe/README.md; 509 channels, 41 podcasts and an open search since 29 Dec) | podcast_transcripts_latest, youtube_transcripts_latest_pNN, transcripts_index_latest | the Opus Podcast and YouTube digests, first, with Podwise as the backup (owner's yes 15 Nov) |
+| transcripts | 04:20 daily | transcribe/transcribe.py (its own runner: `run --upload`, see scripts/transcribe/README.md; 517 channels, 50 podcasts and an open search since 31 Dec) | podcast_transcripts_latest, youtube_transcripts_latest_pNN, transcripts_index_latest | the Opus Podcast and YouTube digests, first, with Podwise as the backup (owner's yes 15 Nov) |
 
 `feeder.py` in this folder is the one runner (repo copy: scripts/feeders/feeder.py). Since 22 Dec
 2026 it brings each feed's scripts, and itself, level with `main` before a build, so a merge goes live by itself; the

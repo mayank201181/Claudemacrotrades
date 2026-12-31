@@ -7,15 +7,15 @@ first and send only what they lack to Podwise, which stays as the backup.
 
 - **Podcasts (live):** `shows.tsv` holds the 30 Apple show ids of the Podcast Digest's SHOW MAP, The Macro
   Trading Floor, and since 15 Nov nine shows the digests cited that the list lacked (the backtest found them), and since 29 Dec Stray
-  Reflections and Goldman's The Markets (41 in all). The iTunes lookup API gives each RSS feed; episodes of the last 74 hours that are not in
+  Reflections and Goldman's The Markets, and since 31 Dec nine from the source review (50 in all). The iTunes lookup API gives each RSS feed; episodes of the last 74 hours that are not in
   `state.json` are downloaded from the enclosure, cut into 10-minute parts and transcribed on DeepInfra's hosted
   NVIDIA Nemotron 3.5 Transcribe (US$0.002 an audio minute; env `deepinfra_api_key`, already in the Full access
   environment). Three episodes at once, six parts each. No speaker labels; numbers as spoken.
 - **YouTube (live from 16 Nov):** cloud addresses cannot fetch YouTube audio or captions (yt-dlp and caption
   fetches both get YouTube's bot check from the container, 15 Nov 2026; never work around it), so captions come
   through Supadata (env `SUPADATA_API_KEY`; the owner's Mega plan, 30,000 credits a month, one credit a video).
-  New uploads of all 509 channels in `youtube_channels.tsv` (400 of the YouTube digest's universe and, since
-  29 Dec, 109 that only that digest's searches had found) come through YouTube's public Atom feeds, no key; up to 950 a
+  New uploads of all 517 channels in `youtube_channels.tsv` (400 of the YouTube digest's universe and, since
+  29 Dec, 109 that only that digest's searches had found, and since 31 Dec eight from the source review) come through YouTube's public Atom feeds, no key; up to 950 a
   day are transcribed, A-tier first, then B, then firehose, then the open search, markets channels first within a tier (a Saturday had 336 new videos). Sixteen at a time; the
   `--cap-minutes` clock applies, and a rerun continues. A transcript under 150 words is marked SHORT CLIP.
   A feed lists 15 uploads, which at 04:20 SGT is about five hours of Bloomberg Television. So a channel whose 15 all
