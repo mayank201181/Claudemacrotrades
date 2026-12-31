@@ -583,7 +583,7 @@
     ['fread','Read','What the daily is doing against the weekly'],
     ['fdm','Daily|momentum','Side of daily momentum and sessions since it turned'],
     ['fdt','Daily|5/35','Side of the daily 5/35 trend and its days'],
-    ['fwm','Weekly|momentum','Side of weekly momentum with the running week included, and weeks since it turned. Amber = it differs from the last completed week, so it can still flip back before the week ends'],
+    ['fwm','Weekly|momentum','Side of weekly momentum with the running week included, and weeks since it turned. Amber = it turned in the latest week, and while that week runs it can still flip back'],
     ['fwt','Weekly|5/35','Side of the weekly 5/35 trend and its weeks'],
   ];
   const frameKey = {
@@ -591,17 +591,17 @@
     fdm:r=>framesOk(r)?-r.frames2.daily.mom_n:null, fdt:r=>framesOk(r)?-r.frames2.daily.trend_n:null,
     fwm:r=>framesOk(r)?-r.frames2.now.mom_n:null, fwt:r=>framesOk(r)?-r.frames2.now.trend_n:null,
   };
-  const FRAMES_LEGEND = 'Momentum turns when the close breaks the prior 5-bar high or low, or moves clearly to the other side of the 5-bar average. Same rule on daily and weekly bars. The weekly includes the running week. d = sessions, w = weeks since the turn, + = older than the history. Descriptive, not a signal.';
+  const FRAMES_LEGEND = 'Momentum turns when the close breaks the prior 5-bar high or low, or moves clearly to the other side of the 5-bar average. Same rule on daily and weekly bars. The weekly includes the running week. d = sessions, w = weeks since the turn, + = older than the history, ~ = a session is missing in the last five weeks. Descriptive, not a signal.';
   function framesRow(r, esc, live) {
     const f=r.frames2, side=x=>x>0?'pos':x<0?'neg':'';
     const cell=(v,n,turned,unit,amber,tip='')=>`<td class="num ${amber?'tg-amber':side(v)}"${tip?` title="${esc(tip)}"`:''}>${v>0?'↑':v<0?'↓':'—'} ${n==null?'':num(n)+(turned?'':'+')+unit}</td>`;
     const ok=framesOk(r);
     return `<tr class="tg-row${live?'':' tg-stale'}" data-desk-asset="${esc(r.asset)}" tabindex="0">
-      <td class="tg-c1"><b class="${ok?side(f.now.trend):''}">${esc(r.asset)}</b>${live?'':`<small class="warn">${esc(r.last_bar_date||'no bar')} · ${r.lag>0?num(r.lag)+' behind':esc(r.status)}</small>`}</td>
+      <td class="tg-c1"><b class="${ok?side(f.now.trend):''}">${esc(r.asset)}</b>${f?.missing?`<span class="warn" title="${num(f.missing)} sessions missing in the last five weeks">~</span>`:''}${live?'':`<small class="warn">${esc(r.last_bar_date||'no bar')} · ${r.lag>0?num(r.lag)+' behind':esc(r.status)}</small>`}</td>
       ${ok?`<td class="tf-read"><b class="${side(f.daily.mom)}">${READS[f.read][0]}</b></td>
       ${cell(f.daily.mom,f.daily.mom_n,f.daily.mom_turned,'d')}${cell(f.daily.trend,f.daily.trend_n,f.daily.trend_turned,'d')}
-      ${cell(f.now.mom,f.now.mom_n,f.now.mom_turned,'w',f.week_turning,f.week_turning?(f.now.complete?'Turned this week':'Turning in the running week, last completed week was '+(f.done.mom>0?'up':'down')):'')}
-      ${cell(f.now.trend,f.now.trend_n,f.now.trend_turned,'w')}`:'<td colspan="5" class="muted">No reading: a session is missing or the weekly history is short</td>'}</tr>`;
+      ${cell(f.now.mom,f.now.mom_n,f.now.mom_turned,'w',f.week_turning,f.week_turning?(f.now.complete?'Turned this week':'Turning in the running week, so it can still flip back'):'')}
+      ${cell(f.now.trend,f.now.trend_n,f.now.trend_turned,'w')}`:'<td colspan="5" class="muted">No reading: the weekly history is short</td>'}</tr>`;
   }
   function framesHtml(list, esc, active, counts) {
     const chips=Object.entries(FRAME_FILTERS).map(([k,v])=>`<button data-frames="${k}" aria-pressed="${ui.frames===k}"${READS[k]?` title="${esc(READS[k][1])}"`:''}>${v} <span class="muted">${num(counts[k])}</span></button>`).join('');

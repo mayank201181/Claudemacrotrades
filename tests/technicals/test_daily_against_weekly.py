@@ -30,16 +30,29 @@ def test_running_week_ends_as_the_completed_week():
     day = bars()
     full = weeks(day, "2026-12-18")
     before = weeks(day, "2026-12-11")
-    pd.testing.assert_frame_equal(c.with_running_week(day, before), full, check_freq=False)
-    assert c.with_running_week(day, full) is full
+    bars_, complete, missing = c.with_running_week(day, before)
+    pd.testing.assert_frame_equal(bars_, full, check_freq=False)
+    assert complete and missing == 0 and c.with_running_week(day, full)[0] is full
+    _, thursday, _ = c.with_running_week(cut(day, "2026-12-17"), before)
+    assert not thursday
 
 
-def test_a_missing_session_or_week_gives_nothing():
-    day, before = bars(), weeks(bars(), "2026-12-11")
-    gap = day.drop(pd.Timestamp("2026-12-16"))
+def test_a_missing_session_is_counted_and_keeps_its_week():
+    day = bars()
+    gap = day.drop([pd.Timestamp("2026-12-09"), pd.Timestamp("2026-12-16")])
     gap.attrs.update(day.attrs)
-    assert c.with_running_week(gap, before) is None
-    assert c.with_running_week(day, weeks(day, "2026-12-04")) is None
+    before = weeks(gap, "2026-12-11")
+    assert before.index[-1] == pd.Timestamp("2026-12-04")
+    out, complete, missing = c.with_running_week(gap, before)
+    assert list(out.index[-3:].strftime("%m-%d")) == ["12-04", "12-11", "12-18"] and complete and missing == 2
+
+
+def test_last_completed_week_is_the_published_one():
+    day, before = bars(), weeks(bars(), "2026-12-11")
+    _, tapes = indicators.evaluate(before, "W")
+    states = [tapes[s["id"]].state.iloc[-1] for s in indicators.CATALOG]
+    up, down = states.count(1), states.count(-1)
+    assert c.running_vote(cut(day, "2026-12-16"), before)["done"] == round(100 * (up - down) / (up + down), 1)
 
 
 def test_running_vote_ignores_later_days():

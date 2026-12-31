@@ -594,11 +594,9 @@
       const title = 'Market overview · Daily vs weekly';
       if (!validBuild()) return block('overview',title,frameBtns + '<p class="ti-lag">Future or invalid snapshot. Comparisons withheld.</p>');
       const rows = all.filter(a => status(a,'D') === 'fresh').flatMap(asset => {
-        const c = comparisons?.[asset.id], d = c?.D, w = c?.W?.now, last = index.confluence.W?.[asset.id];
-        if (!d?.side || !w?.side || !last || w.through !== asset.daily) return [];
-        const r = {asset, d, w, ds:index.confluence.D[asset.id].strength, done:last.strength};
-        // The running week can still flip back before Friday, so it is compared with the last completed week.
-        r.turning = w.complete ? w.side_age === 1 : last.strength !== 0 && Math.sign(last.strength) !== w.side;
+        const c = comparisons?.[asset.id], d = c?.D, w = c?.W?.now;
+        if (!d?.side || !w?.side || w.through !== asset.daily) return [];
+        const r = {asset, d, w, ds:index.confluence.D[asset.id].strength, done:w.done, turning:w.side_age === 1};
         r.read = dwRead(r);
         return [r];
       });
@@ -616,12 +614,12 @@
       const body = visible.map(r => `<tr data-row="${safe(r.asset.id)}"><th scope="row" class="ti-c1">${assetLabel(r.asset,'D')}<small class="ti-class">${safe(r.asset.group)}</small></th>
         <td class="ti-dwread ${cls(r.d.side)}">${DW[r.read][0]}</td>
         <td class="ti-num ${cls(r.ds)}">${signed(Math.round(r.ds))}</td><td class="ti-num">${ago(r.d,'d')}</td>
-        <td class="ti-num ${cls(r.w.strength)}">${signed(Math.round(r.w.strength))}</td><td class="ti-num${r.turning ? ' ti-lag' : ''}">${ago(r.w,'w')}${r.turning ? ' turning' : ''}</td>
+        <td class="ti-num ${cls(r.w.strength)}">${signed(Math.round(r.w.strength))}</td><td class="ti-num${r.turning ? ' ti-lag' : ''}">${ago(r.w,'w')}${r.turning ? ' turning' : ''}${r.w.missing ? '<b class="ti-lag" title="' + r.w.missing + ' session missing in the latest weeks"> ~</b>' : ''}</td>
         <td class="ti-num ${cls(r.done)}">${signed(Math.round(r.done))}</td></tr>`).join('');
       const cols = [['name','Market'],['read','Read'],['d','Daily<br>strength'],['dage','Daily side<br>since'],['w','Weekly<br>now'],['wage','Weekly side<br>since'],['done','Last full<br>week']];
       const head = `<thead><tr>${cols.map(([id,l],i) => `<th scope="col"${i ? '' : ' class="ti-c1"'}><button type="button" class="ti-sort" data-dwsort="${id}" aria-pressed="${dwSort === id}">${l}${dwSort === id ? (dwDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
       const chips = `<div class="ti-groups" role="group" aria-label="Daily against weekly">${filters.map(([id,l]) => `<button type="button" data-dwfilter="${id}" aria-pressed="${dwFilter === id}"${DW[id] ? ` title="${safe(DW[id][1])}"` : ''}>${l} ${rows.filter(r => match(r,id)).length}</button>`).join('')}</div>`;
-      const note = '<details class="ti-guide"><summary>How to read it</summary><p>Each frame has one vote: bullish minus bearish studies, shown as strength from −100 to +100. “Since” counts the bars since that vote changed side, 1 = the latest bar. “Weekly now” includes the running week and can still flip back before it ends. “Turning” means it differs from the last full week, or changed on the week just completed. Ties and markets with a missing session are left out. Descriptive only.</p></details>';
+      const note = '<details class="ti-guide"><summary>How to read it</summary><p>Each frame has one vote: bullish minus bearish studies, shown as strength from −100 to +100. “Since” counts the bars since that vote changed side, 1 = the latest bar. “Weekly now” includes the running week and can still flip back before it ends. “Turning” means the weekly vote changed side in the latest week. ~ marks a missing session in the latest weeks. Ties are left out. Descriptive only.</p></details>';
       const more = list.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + list.length}</button>` : '';
       return block('overview', `${title} · ${list.length} of ${rows.length} rows`, frameBtns + chips + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="DW" aria-label="Daily against weekly">${head}<tbody>${body || '<tr><td colspan="7">No market in this group.</td></tr>'}</tbody></table></div>` + more);

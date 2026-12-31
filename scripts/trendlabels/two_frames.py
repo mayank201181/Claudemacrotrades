@@ -21,6 +21,7 @@ from scripts import freshness
 from . import ta_metrics as m
 
 FRESH = 3
+RECENT = 5  # weeks, the momentum rule's own window
 
 
 def side(x):
@@ -38,18 +39,24 @@ def turn_age(values):
     return signs[-1], n, n < len(signs) and signs[-n - 1] == -signs[-1]
 
 
-def running_week(frame, cal):
-    """The week of the last daily bar as one bar, or None when a session is missing in it."""
-    last = frame.index[-1]
-    week = last.to_period("W-SUN")
-    days = pd.date_range(week.start_time, last)
-    due = days[[freshness.is_session(cal, d) for d in days.date]]
-    x = frame.loc[week.start_time:last, ["high", "low", "close"]]
-    if len(due) == 0 or not due.isin(x.index).all():
-        return None
-    whole = x.high.notna().all() and x.low.notna().all()
-    return pd.DataFrame(dict(high=x.high.max() if whole else float("nan"),
-                             low=x.low.min() if whole else float("nan"), close=x.close.iloc[-1]), index=[last])
+def weeks(frame, cal):
+    """Weekly bars from every observed session, the running week included, as a chart screen draws them.
+
+    Returns (bars dated by their last session, is the last week complete, sessions missing in the last RECENT weeks).
+    A missing session does not drop the week: skipping it would splice two distant weeks together. It is counted
+    instead, so the page can mark the row. A first week that starts late is dropped."""
+    key = frame.index.to_period("W-SUN")
+    start, last = key[0].start_time, frame.index[-1]
+    span = pd.date_range(start, key[-1].end_time.normalize())
+    due = span[[freshness.is_session(cal, d) for d in span.date]]
+    ranged = frame.high.notna() & frame.low.notna()
+    bars = frame.groupby(key).agg(high=("high", "max"), low=("low", "min"), close=("close", "last"))
+    bars.loc[~ranged.groupby(key).all(), ["high", "low"]] = float("nan")
+    bars.index = pd.DatetimeIndex(frame.index.to_series().groupby(key).last())
+    if (due[due <= key[0].end_time] < frame.index[0]).any():
+        bars = bars.iloc[1:]
+    recent = due[(due > key[-1].start_time - pd.Timedelta(weeks=RECENT - 1) - pd.Timedelta(days=1)) & (due <= last)]
+    return bars, not (due > last).any(), int((~recent.isin(frame.index)).sum())
 
 
 def _frame(hist):
@@ -74,24 +81,14 @@ def two_frames(asset, cls, frame, hist, *, calendar=None):
     if frame.empty or not hist:
         return None
     cal = calendar or ("FX" if cls in m.FX else m.calendar_for(asset))
-    bars, coverage = m._periods(frame, cal, "W-SUN")
-    if len(bars) < 36 or bars.index[-1].date().isoformat() != coverage["due"]:
+    bars, complete, missing = weeks(frame, cal)
+    if len(bars) < 37:
         return None
-    done_hist = m.states_for(asset, cls, bars)
-    if not done_hist:
+    states = m.states_for(asset, cls, bars)  # causal: the last completed week is the row before the running one
+    if len(states) < 2:
         return None
-    done = dict(_frame(done_hist), date=coverage["due"])
-    same_week = bars.index[-1].to_period("W-SUN") == frame.index[-1].to_period("W-SUN")
-    if same_week:
-        now = dict(done, complete=True)
-    else:
-        week = running_week(frame, cal)
-        if week is None:
-            return None
-        cols = ["high", "low", "close"]
-        now_hist = m.states_for(asset, cls, pd.concat([bars[cols], week[cols]]))
-        now = dict(_frame(now_hist), date=frame.index[-1].date().isoformat(), complete=False)
+    now = dict(_frame(states), date=frame.index[-1].date().isoformat(), complete=complete)
+    done = now if complete else dict(_frame(states[:-1]), date=bars.index[-2].date().isoformat(), complete=True)
     daily = _frame(hist)
-    return dict(daily=daily, done=done, now=now, basis=coverage["basis"], read=reading(daily, now),
-                week_turning=bool(now["mom"] and done["mom"] and now["mom"] != done["mom"]) or bool(
-                    now["complete"] and now["mom_turned"] and now["mom_n"] == 1))
+    turning = now["mom_turned"] and now["mom_n"] == 1
+    return dict(daily=daily, done=done, now=now, missing=missing, read=reading(daily, now), week_turning=bool(turning))

@@ -54,7 +54,7 @@ test('Technicals: reads, running week and a snapshot without the fields', async 
   const index = {schema:1, build_id:'b'.repeat(20), as_of:day, snapshot_utc:asOf, studies:[], assets,
     confluence:{D:Object.fromEntries(Object.entries(spec).map(([k, v]) => [k, vote(v[0])])), W:Object.fromEntries(Object.entries(spec).map(([k, v]) => [k, vote(v[3])]))}, leaders:{}};
   const rows = Object.fromEntries(Object.entries(spec).map(([k, [d, n, now, done]]) => [k, {as_of:asOf, last_bar_date:day, sessions_behind:0, status:'fresh', D:item({side:side(d), side_age:n}),
-    W:item({side:side(done), side_age:5, now:{side:side(now), side_age:now === done ? 6 : 1, strength:now, through:day, complete:false}})}]));
+    W:item({side:side(done), side_age:5, now:{side:side(now), side_age:now === done ? 6 : 1, strength:now, done, through:day, complete:false, missing:0}})}]));
   const extra = {schema:1, build_id:index.build_id, as_of:asOf, rows};
   const {w, el} = dom(t, {'indicators.json':index, 'ta_comparisons.json':extra});
   w.eval(readFileSync('site/technicals.js', 'utf8'));

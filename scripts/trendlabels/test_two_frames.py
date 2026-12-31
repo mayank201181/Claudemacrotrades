@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from scripts.trendlabels import ta_metrics as m
-from scripts.trendlabels.two_frames import _frame, reading, running_week, turn_age, two_frames
+from scripts.trendlabels.two_frames import _frame, reading, turn_age, two_frames, weeks
 
 
 def _daily(n=700, seed=3, end="2026-12-16"):
@@ -36,8 +36,9 @@ def test_running_week_becomes_the_completed_week_on_friday():
     friday, thursday = _two(f), _two(f.iloc[:-1])
     assert friday["now"]["complete"] and friday["now"]["date"] == friday["done"]["date"] == "2026-12-18"
     assert not thursday["now"]["complete"] and thursday["done"]["date"] == "2026-12-11"
-    week = running_week(f, "FX")
-    x = f.loc["2026-12-14":]
+    bars, complete, missing = weeks(f, "FX")
+    week, x = bars.iloc[-1:], f.loc["2026-12-14":]
+    assert complete and missing == 0
     assert (week.high.iloc[0], week.low.iloc[0], week.close.iloc[0]) == (x.high.max(), x.low.min(), x.close.iloc[-1])
 
 
@@ -59,9 +60,12 @@ def test_nothing_later_changes_an_earlier_reading():
     assert _two(cut) == _two(changed.iloc[:-7])
 
 
-def test_missing_session_this_week_withholds_the_reading():
+def test_a_missing_session_is_counted_and_never_drops_the_week():
     f = _daily()
-    assert _two(f.drop(f.index[-2])) is None
+    gap = f.drop([f.index[-2], pd.Timestamp("2026-12-11"), pd.Timestamp("2026-11-02")])
+    got = _two(gap)
+    assert got["missing"] == 2 and got["done"]["date"] == "2026-12-10"
+    assert len(weeks(gap, "FX")[0]) == len(weeks(f, "FX")[0])
 
 
 @pytest.mark.parametrize("d,n,turned,w,mo,want", [

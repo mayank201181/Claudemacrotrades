@@ -57,44 +57,43 @@ def vote_side(tapes, lookback=60):
 
 
 def with_running_week(day, week):
-    """Completed weeks plus the week in progress, as a chart screen shows it. None when a session is missing in it.
+    """Completed weeks plus the later sessions, as a chart screen draws them.
 
-    Returns the completed weeks alone once the last daily bar closes a week they already hold."""
+    Returns (bars, is the last week complete, scheduled sessions missing among the added ones). The published weekly
+    bars leave out a week with a missing session. Here it is kept and counted, else the reading would skip a week."""
     last, label = day.index[-1], week.index[-1]
     if last <= label:
-        return week
-    if last > label + pd.Timedelta(days=7):
-        return None
+        return week, True, 0
     asset = day.attrs.get("asset")
     fx = str(day.attrs.get("asset_class", "")).startswith("FX") and asset != "DXY"
     name = None if fx else "SDR:" + sdr_feed.currency(asset) if asset in sdr_feed.ASSETS else WEEK_CALENDARS.get(asset)
-    due = scheduled_dates(name, label.year, last.year)
-    due = due[(due > label) & (due <= last)]
-    part = day.loc[day.index > label]
-    if not len(due) or not due.isin(part.index).all():
-        return None
-    whole = not part[["open", "high", "low"]].isna().any().any()
-    bar = pd.DataFrame(dict(open=part.open.iloc[0] if whole else math.nan, high=part.high.max() if whole else math.nan,
-                            low=part.low.min() if whole else math.nan, close=part.close.iloc[-1]),
-                       index=[label + pd.Timedelta(days=7)])
-    out = pd.concat([week, bar])
+    friday = last + pd.Timedelta(days=(4 - last.weekday()) % 7)
+    due = scheduled_dates(name, label.year, friday.year)
+    due = due[(due > label) & (due <= friday)]
+    part = day.loc[day.index > label, ["open", "high", "low", "close"]]
+    bars = part.resample("W-FRI").agg(dict(open="first", high="max", low="min", close="last")).dropna(subset=["close"])
+    whole = part.notna().all(axis=1).resample("W-FRI").min().reindex(bars.index).astype(bool)
+    bars.loc[~whole, ["open", "high", "low"]] = math.nan
+    out = pd.concat([week[["open", "high", "low", "close"]], bars])
     out.attrs.update(week.attrs)
-    return out
+    return out, not (due > last).any(), int((~due[due <= last].isin(part.index)).sum())
 
 
 def running_vote(day, week):
-    """Side, age and strength of the weekly study vote with the running week included."""
+    """The weekly study vote with the running week included: side, age, strength, and the last completed week's strength."""
     if day is None or week is None or day.empty or week.empty:
         return None
-    bars = with_running_week(day, week)
-    if bars is None:
-        return None
+    bars, complete, missing = with_running_week(day, week)
     _, tapes = indicators.evaluate(bars, "W")
-    states = [tapes[s["id"]].state.iloc[-1] for s in indicators.CATALOG]
-    up, down = states.count(1), states.count(-1)
+
+    def strength(pos):
+        states = [t.state.iloc[pos] if len(t.state) >= -pos else 0 for t in (tapes[s["id"]] for s in indicators.CATALOG)]
+        up, down = states.count(1), states.count(-1)
+        return round(100 * (up - down) / (up + down), 1) if up + down else 0.0
+
     side, age = vote_side(tapes)
-    return dict(side=side, side_age=age, strength=round(100 * (up - down) / (up + down), 1) if up + down else 0.0,
-                through=day.index[-1].date().isoformat(), complete=len(bars) == len(week))
+    return dict(side=side, side_age=age, strength=strength(-1), done=strength(-1 if complete else -2),
+                through=day.index[-1].date().isoformat(), complete=complete, missing=missing)
 
 
 def band_order(frame, reading):

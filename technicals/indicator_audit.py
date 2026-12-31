@@ -71,13 +71,14 @@ def audit_side(item, tally, meta, tf, retained):
             "comparison side differs from the published votes")
     now = item.get("now")
     if tf == "W" and now is not None:
-        keys = {"side", "side_age", "strength", "through", "complete"}
+        keys = {"side", "side_age", "strength", "done", "through", "complete", "missing"}
         fields(now, keys, keys)
         aged(now)
         require(numeric(now["strength"]) and -100 <= now["strength"] <= 100 and type(now["complete"]) is bool
                 and now["side"] == (now["strength"] > 0) - (now["strength"] < 0)
                 and now["through"] == meta["daily"], "running week comparison")
-        require(not now["complete"] or all(now[k] == item[k] for k in ("side", "side_age")), "completed week comparison")
+        require(numeric(now["done"]) and -100 <= now["done"] <= 100 and integer(now["missing"]) and now["missing"] >= 0
+                and (not now["complete"] or now["done"] == now["strength"]), "completed week comparison")
 
 
 def audit_comparisons(path, idx, cells):
