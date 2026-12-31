@@ -56,6 +56,9 @@ def audit():
     # Independent slicing checks for every case, including neighbouring cutoffs.
     for (market, mode), subset in data.groupby(['market','mode']):
         base = common.daily(SYMS[market.split('_')[0]])
+        if market=='Dow' and mode=='C':
+            from dow_history import dow_close
+            base = dow_close(base)
         if market == 'SPX_reset':
             base = base.loc['1950':]
         c = base.close.to_numpy()

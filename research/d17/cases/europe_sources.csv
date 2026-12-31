@@ -1,0 +1,6 @@
+file,fetched,sha256,url
+h10.zip,2026-12-31T00:38:19+00:00,4aac6bb6fa327db5c142b8fec68247cdde07694809fd0691f9ba19d0f9e97844,https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&filetype=zip
+omxs30_history.xlsx,2026-12-31T00:57:59+00:00,fdf83b3e6e1992f8e2949561c7b76ad827f81beedebf72176bb38321f676e861,https://raw.githubusercontent.com/albhen/Various/80e2d9ad46de92d0b235ba9dedf78d529f0f2eb7/OMXS30data.xlsx
+omxs30_readme.txt,2026-12-31T00:58:00+00:00,f55b116ad734156313cf5968b8b3d844fbb3b033ad4d0f87eb198d2ebb310fae,https://raw.githubusercontent.com/albhen/Various/80e2d9ad46de92d0b235ba9dedf78d529f0f2eb7/README.md
+oxford_man.csv,2026-12-31T00:58:33+00:00,c6be6c68280e9100ce734721a4c05bd557ec9009053ad7526fda20b6bd62851e,https://raw.githubusercontent.com/mdsunivie/HARNet/3b2832f163ec52cab2435163e82f2e816ae348c9/data/MAN_data.csv
+qhs_USDSEK.qhs4,2026-12-31T00:58:51+00:00,05f8308f842b479bb09794c657f9fd8eff49bbb6086c6e2ed53f49b3612e65da,https://raw.githubusercontent.com/LimiNode/fxcm_history_quotes/b9664f7fa5ca3c2918efd5cb0fbc8edaf6e12f67/storage/USDSEK.qhs4

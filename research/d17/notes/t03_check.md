@@ -3,7 +3,7 @@
 | Item | Status | Evidence or limit |
 |---|---|---|
 | 3.01 · FINRA debits / M2 and unit check | done | [359 months](../cases/t03_inputs.csv), Jan 1997–Nov 2026. USD millions / (1,000 × USD billions), multiplied by 100 for percent. |
-| 3.02 · NYSE before 1997 | partial | [Fed Table 1.36](../cases/t03_legacy.csv) includes 1993–95 year-ends and Jan–Sep 1996. NYSE [below FINRA in all 69 overlapping months](../cases/credit_overlap.csv), Feb 2003–Oct 2008. No continuous 12-month early panel or valid splice. |
+| 3.02 · NYSE before 1997 | partial | [Fed Table 1.36](../cases/t03_legacy.csv) includes 1993–95 year-ends and Jan–Sep 1996. NYSE [below FINRA in all 69 overlapping months](../cases/credit_overlap.csv), Feb 2003–Oct 2008. No continuous 12-month early panel or valid splice. [Interpolated series rejected](../cases/credit_interpolation_check.csv). |
 | 3.03 · 2000, 2007 and current peak dates, latest value and direction | done | [Retrospective peaks and current observation](../notes/t03_method.md#levels-and-the-two-peaks). Two earlier peaks are two cases. |
 | 3.04 · Publication lag and timeliness | partial | [335 dated H.6 releases](../cases/t03_inputs.csv) and 12 M2 observations per release. FINRA timestamps and vintage file unavailable. Next month-end entry plus guarded 21-day sensitivity, with the 31 Dec close pending. |
 | 3.05 · S&P explanatory power in levels and 12-month moves | done | [OLS with intercept](../cases/t03_regressions.csv) for the full revised sample and the archive, with both eras. |

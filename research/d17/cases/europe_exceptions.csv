@@ -1,0 +1,42 @@
+symbol,date,check,abs_bp
+^OMX,2012-01-02,supplement gap fill,
+^OMX,2013-05-10,supplement gap fill,
+^OMX,2019-06-10,supplement gap fill,
+^OMX,2019-06-17,supplement gap fill,
+^OMX,2019-08-05,supplement gap fill,
+^OMX,2021-02-15,supplement gap fill,
+^OMX,2013-12-19,"overlap difference >50 bp, primary retained",59.153829
+^STOXX50E,2007-05-09,supplement gap fill,
+^STOXX50E,2008-03-20,supplement gap fill,
+^STOXX50E,2008-07-04,supplement gap fill,
+^STOXX50E,2008-10-27,supplement gap fill,
+^STOXX50E,2009-02-16,supplement gap fill,
+^STOXX50E,2009-09-07,supplement gap fill,
+^STOXX50E,2011-05-30,supplement gap fill,
+^STOXX50E,2011-05-31,supplement gap fill,
+^STOXX50E,2011-11-24,supplement gap fill,
+^STOXX50E,2012-02-20,supplement gap fill,
+^STOXX50E,2013-09-02,supplement gap fill,
+^STOXX50E,2014-02-17,supplement gap fill,
+^STOXX50E,2014-12-29,supplement gap fill,
+^STOXX50E,2015-01-06,supplement gap fill,
+^STOXX50E,2008-02-18,"overlap difference >50 bp, primary retained",99.544259
+^STOXX50E,2008-10-06,"overlap difference >50 bp, primary retained",57.093763
+^STOXX50E,2008-10-09,"overlap difference >50 bp, primary retained",92.391286
+^STOXX50E,2008-10-10,"overlap difference >50 bp, primary retained",143.856258
+^STOXX50E,2008-10-13,"overlap difference >50 bp, primary retained",132.424962
+^STOXX50E,2008-10-16,"overlap difference >50 bp, primary retained",57.801999
+^STOXX50E,2008-10-29,"overlap difference >50 bp, primary retained",76.334625
+^STOXX50E,2008-12-30,"overlap difference >50 bp, primary retained",82.766250
+^STOXX50E,2009-02-10,"overlap difference >50 bp, primary retained",79.404353
+^STOXX50E,2009-02-20,"overlap difference >50 bp, primary retained",70.488079
+^STOXX50E,2009-04-06,"overlap difference >50 bp, primary retained",50.969526
+^STOXX50E,2009-04-17,"overlap difference >50 bp, primary retained",62.148529
+^STOXX50E,2011-07-14,"overlap difference >50 bp, primary retained",255.245177
+^STOXX50E,2011-07-19,"overlap difference >50 bp, primary retained",92.401993
+^STOXX50E,2011-07-21,"overlap difference >50 bp, primary retained",503.879287
+^STOXX50E,2011-08-08,"overlap difference >50 bp, primary retained",50.374035
+^STOXX50E,2012-05-31,"overlap difference >50 bp, primary retained",51.393346
+^STOXX50E,2015-12-21,"overlap difference >50 bp, primary retained",52.038401
+^STOXX50E,2016-06-22,"overlap difference >50 bp, primary retained",68.528598
+^STOXX50E,2018-10-26,"overlap difference >50 bp, primary retained",51.357123

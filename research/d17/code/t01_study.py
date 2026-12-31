@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 import common
+from dow_history import dow_close
 from t01_engine import HORIZONS, RT_COST, SPECS, Controls, Series, tail
 
 OUT = common.D / 'cases'
@@ -197,7 +198,7 @@ def probabilities(done, info, family):
 def aggregate_clusters(events, grid):
     """Chronologically first representative per anchored 63-US-session cluster."""
     keep = events[(events.fall == 10) & (events.bounce_rule == 50) &
-                  events["mode"].isin(['C', 'HL']) & (events.market != 'SPX_reset')]
+                  events["mode"].isin(['C', 'HL']) & events.market.isin(SYMS)]
     rows = []
     for mode in ['C', 'HL']:
         for group in ['ex_SPX', 'with_SPX']:
@@ -239,8 +240,8 @@ def main():
     all_events, all_forms, all_tests, all_splits, all_forward = [], [], [], [], []
     today, structure, coverage, legs, matched_D = [], [], [], [], []
     grid = None
-    # 8 assets x 2 clocks x 6 rules, 12 SPX pre-1950 strata, 2 measurement sensitivities.
-    slots = (len(SYMS) + 1) * 2 * len(SPECS) + 2
+    # 8 assets x 2 clocks x 6 rules, 12 SPX pre-1950 strata, 2 SPX & 6 original Dow clock sensitivities.
+    slots = (len(SYMS) + 1) * 2 * len(SPECS) + 2 + len(SPECS)
     family = slots * len(METHODS) * 2  # observed count and >=8 of first nine
     for asset_no, (market, symbol) in enumerate(SYMS.items()):
         raw = common.daily(symbol).loc[:common.END].copy()
@@ -253,12 +254,17 @@ def main():
         if market == 'SPX':
             scopes += [('SPX_reset', 'C', raw.loc['1950':], SPECS[:1]),
                        ('SPX', 'HL_vendor', raw, SPECS[:1])]
+        if market == 'Dow':
+            # Retain the initial, shorter vintage as six sensitivities.
+            scopes = [('Dow','C',dow_close(raw),SPECS), ('Dow','HL',raw,SPECS),
+                      ('Dow_short','C',raw,SPECS)]
         for name, mode, data, specs in scopes:
             quotes = data.copy()
             if mode == 'HL':
                 quotes.loc[quotes.high <= quotes.low, ['high', 'low']] = np.nan
             s = Series(quotes, 'HL' if mode.startswith('HL') else 'C')
-            st = state.reindex(data.index)
+            st = (classification(common.states(data.close)) if name=='Dow' and mode=='C'
+                  else state.reindex(data.index))
             coverage.append({**stability(data, s, name), 'mode': mode, 'symbol': symbol})
             for fall, bounce in specs:
                 ep, record, trough, normal = s.episodes(fall, bounce)

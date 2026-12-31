@@ -18,6 +18,8 @@ Repeated starts in a long correction get large weight in D. In addition, D match
 
 The live closing race loses on a close **below 6,893.46** and wins on one **above 7,818.93**. Daily high/low data put the October high at 7,844.52 and the November low at 6,882.66. The 16 December low of 6,885.91 stayed 3.25 points above the November low. The high/low pattern did not fire.
 
+[Fixed 31 March barrier attribution, including unbreached paths](q1_barriers.md).
+
 **Forward clock.** From 24 December the scheduled 21-session endpoint is 27 January 2027 (4 sessions through 31 December, 17 after), and the 63-session endpoint is 30 March (4 + 59). From the 30 December close the stated 31 March endpoint is 1 + 60 sessions. The 63-session endpoint then falls on 2 April (1 + 62). [Clock](../cases/t01_prospective.csv) · [latest observations](../cases/t01_today.csv).
 
 ## Replication on closes
@@ -97,7 +99,7 @@ For a close S between its barriers set a = log(S/L2) and b = log(H/S). These com
 | D · known at entry | 5/9 | 3.71–7.71 | 0.0%–61.9% | 100.0% |
 | 21-session bootstrap | 9/9 | 8.02 | 74.8% | 100.0% |
 
-The family has **110 specification rows** (eight assets × two clocks × six settings, 12 earlier S&P strata and two measurement sensitivities). Nine nulls × two tail targets give a conservative cap of 1,980 including empty and duplicate cells. There were 873 observed-count tails and 108 first-nine tails, with no first-nine calculation on fewer than nine resolved races. [Tests](../cases/t01_tests.csv) · [specifications](../cases/t01_specs.csv). State splits, shorter fixed dates and cluster summaries are descriptive.
+The family has **116 specification rows** (eight assets × two clocks × six settings, 12 earlier S&P strata, two S&P measurement sensitivities and six short-history Dow checks). Nine nulls × two tail targets give a conservative cap of 2,088 including empty and duplicate cells. There were 927 observed-count tails and 135 first-nine tails, with no first-nine calculation on fewer than nine resolved races. [Tests](../cases/t01_tests.csv) · [specifications](../cases/t01_specs.csv). State splits, shorter fixed dates and cluster summaries are descriptive.
 
 Poisson-binomial tails assume independent events and fixed probabilities. Shared starts and estimated base rates weaken that assumption. Raw historical zeros and ones can arise from one correction with many observations. The empirical tails are plug-in diagnostics, especially when `empirical_zero_or_one` is positive. A fitted zero tail is no proof of impossibility. A/B and block comparisons carry more weight than small empirical cells.
 
@@ -170,32 +172,36 @@ For the neighbouring thresholds, vary only one setting. Compare the first strict
 
 ## Other markets
 
-One trigger per local record cycle, same 10% and 50% thresholds and strict race. Each cell shows records first / resolved, expected records from A and nominal chance of at least the observed count. All individual transfer samples are THIN. Each series ends on 30 December 2026. Start dates give the first vendor observation. Unknown sessions interrupt the setup and the race.
+One trigger per local record cycle, same 10% and 50% thresholds and strict race. Each cell shows records first / resolved, expected records from A and nominal chance of at least the observed count. All individual transfer samples are THIN. Each series ends on 30 December 2026. Start dates give the first closing observation used. The Dow high/low test begins on 2 January 1992. Unknown sessions interrupt the setup and the race.
 
 | Market | First date | Unknown closes | Close | High/low |
 | --- | ---: | ---: | ---: | ---: |
 | Nasdaq | 1971-02-05 | 0 | 6/7 vs 5.33 · 46.7% | 7/7 vs 5.69 · 21.9% |
-| Dow | 1992-01-02 | 0 | 4/5 vs 4.26 · 84.2% | 4/5 vs 4.25 · 85.4% |
+| Dow | 1927-12-30 | 0 | 8/9 vs 7.83 · 66.8% | 4/5 vs 4.25 · 85.4% |
 | DAX | 1987-12-30 | 55 | 4/4 vs 3.37 · 49.8% | 3/4 vs 3.17 · 81.8% |
 | Nikkei | 1965-01-05 | 80 | 2/2 vs 1.80 · 80.5% | 2/2 vs 1.53 · 57.5% |
 | FTSE | 1984-01-03 | 6 | 2/3 vs 2.50 · 93.3% | 2/3 vs 2.26 · 85.2% |
 | KOSPI | 1996-12-11 | 6 | 6/6 vs 5.00 · 32.1% | 7/7 vs 5.53 · 18.1% |
 | HSI | 1986-12-31 | 4 | 3/3 vs 2.63 · 66.2% | 3/3 vs 2.83 · 84.0% |
 
+**The longer Dow also has 8/9, versus 7.83 expected.** Its sole subsequent loss came on 21 May 2001. On 15 September 1958 the Dow had already set a new record at the signal close. That tenth formation is in the case ledger, outside the nine forward races. The first run using January 1992 onward had 4/5 vs 4.26 expected. These related US indices are not independent replications.
+
+For the Dow close, the [stevedata archive and documentation](../cases/dow_sources.csv) add Pinnacle Systems observations for 30 December 1927 through 31 December 1991, including 1,085 historical Saturdays. Its later data agree with the daily series within 0.00001 index points on all 8,033 overlapping dates from 2 January 1992 to 21 November 2023. Both later feeds depend on the same vendor. All S&P weekdays in that earlier interval are present. The processed Dow high/low series is unchanged. The six initial short closing runs remain under `Dow_short` in all tables and are excluded from pooled clusters. Both additional archived S&P files tested have 0 non-flat ranges in 3,013 observations each from January 1950 through December 1961. [Dating and overlap](../cases/dow_history.csv) · [source checks](../code/dow_history.py).
+
 In the [cluster ledger](../cases/t01_clusters.csv), a first signal anchors the following 63 US sessions. Retain the first signal, breaking same-day ties alphabetically. A missing or already-resolved race at the anchor does not promote another member. This limits double counting without asserting independence.
 
 | Pool | Clock | Clusters | Wins / resolved | A expected | C expected |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| ex_SPX | C | 28 | 24/27 | 22.35 | 23.61 |
+| ex_SPX | C | 33 | 28/31 | 25.92 | 27.24 |
 | ex_SPX | HL | 24 | 20/22 | 18.23 | 19.22 |
-| with_SPX | C | 35 | 29/33 | 27.46 | 29.04 |
+| with_SPX | C | 39 | 32/36 | 30.23 | 31.81 |
 | with_SPX | HL | 27 | 22/25 | 21.05 | 22.01 |
 
 ## Audit and reproduction
 
 - [Coverage](../cases/t01_coverage.csv) and [22–30 December audit](../cases/common_close_audit.csv) tie to [source receipts](../cases/common_sources.csv). Use each market’s local price series, including the published DAX performance index. Available history defines its record, which can miss a higher pre-sample peak. Weekday-only coverage of early back series and non-US historical gaps weaken vintage comparability. Missing closes stop all active windows. After a gap, a new observed record above the known high is required to restart the state machine. Known prior closes are lower bounds on missing highs.
 - The scan advances at most one formation stage per bar. A lower first low takes precedence over a simultaneous recovery. A breach below L1 takes precedence over a simultaneous rise above B. A record already passed at entry is flagged and excluded from the subsequent race. If a post-entry bar hits both boundaries, the winner is unknown. Timing flags and outcomes remain visible in the ledger.
-- The independent checker recomputes every pivot, adverse move, exit and fixed-horizon net return from source slices and reconciles all annual legs. Run `python code/t01_study.py`, `python code/t01_verify.py`, `python code/t01_chart.py` and `python code/t01_evidence.py` from the D17 folder after the common environment is prepared. The [freeze](../rules_frozen.md) precedes all measurements.
+- The independent checker recomputes every pivot, adverse move, exit and fixed-horizon net return from source slices and reconciles all annual legs. Run `python code/dow_history.py`, `python code/t01_study.py`, `python code/t01_verify.py`, `python code/t01_chart.py` and `python code/t01_evidence.py` from the D17 folder after the common environment is prepared. The [freeze](../rules_frozen.md) precedes all measurements.
 
 ### Sources wanted
 

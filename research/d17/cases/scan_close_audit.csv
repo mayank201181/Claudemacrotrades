@@ -1,0 +1,172 @@
+series,date,status,close,detail
+EURUSD,2026-12-22,observed,1.07032001,16:00–17:00 ET
+EURUSD,2026-12-23,observed,1.06803381,16:00–17:00 ET
+EURUSD,2026-12-24,observed,1.07054925,16:00–17:00 ET
+EURUSD,2026-12-25,closed / outside session grid,,
+EURUSD,2026-12-26,closed / outside session grid,,
+EURUSD,2026-12-27,closed / outside session grid,,
+EURUSD,2026-12-28,observed,1.06712198,16:00–17:00 ET
+EURUSD,2026-12-29,observed,1.06269932,16:00–17:00 ET
+EURUSD,2026-12-30,observed,1.06010807,16:00–17:00 ET
+USDJPY,2026-12-22,observed,161.65499878,16:00–17:00 ET
+USDJPY,2026-12-23,observed,161.79400635,16:00–17:00 ET
+USDJPY,2026-12-24,observed,161.95399475,16:00–17:00 ET
+USDJPY,2026-12-25,closed / outside session grid,,
+USDJPY,2026-12-26,closed / outside session grid,,
+USDJPY,2026-12-27,closed / outside session grid,,
+USDJPY,2026-12-28,observed,162.69000244,16:00–17:00 ET
+USDJPY,2026-12-29,observed,162.74800110,16:00–17:00 ET
+USDJPY,2026-12-30,observed,162.44799805,16:00–17:00 ET
+AUDUSD,2026-12-22,observed,0.65057576,16:00–17:00 ET
+AUDUSD,2026-12-23,observed,0.65078747,16:00–17:00 ET
+AUDUSD,2026-12-24,observed,0.65184796,16:00–17:00 ET
+AUDUSD,2026-12-25,closed / outside session grid,,
+AUDUSD,2026-12-26,closed / outside session grid,,
+AUDUSD,2026-12-27,closed / outside session grid,,
+AUDUSD,2026-12-28,observed,0.65133852,16:00–17:00 ET
+AUDUSD,2026-12-29,observed,0.64964598,16:00–17:00 ET
+AUDUSD,2026-12-30,observed,0.64733297,16:00–17:00 ET
+USDSEK,2026-12-22,observed,10.50798988,16:00–17:00 ET
+USDSEK,2026-12-23,observed,10.49442005,16:00–17:00 ET
+USDSEK,2026-12-24,observed,10.47797012,16:00–17:00 ET
+USDSEK,2026-12-25,closed / outside session grid,,
+USDSEK,2026-12-26,closed / outside session grid,,
+USDSEK,2026-12-27,closed / outside session grid,,
+USDSEK,2026-12-28,observed,10.50798035,16:00–17:00 ET
+USDSEK,2026-12-29,observed,10.55609035,16:00–17:00 ET
+USDSEK,2026-12-30,observed,10.58679962,16:00–17:00 ET
+AUDJPY,2026-12-22,observed,105.16882321,16:00–17:00 ET
+AUDJPY,2026-12-23,observed,105.29351249,16:00–17:00 ET
+AUDJPY,2026-12-24,observed,105.56938086,16:00–17:00 ET
+AUDJPY,2026-12-25,closed / outside session grid,,
+AUDJPY,2026-12-26,closed / outside session grid,,
+AUDJPY,2026-12-27,closed / outside session grid,,
+AUDJPY,2026-12-28,observed,105.96626503,16:00–17:00 ET
+AUDJPY,2026-12-29,observed,105.72858535,16:00–17:00 ET
+AUDJPY,2026-12-30,observed,105.15794445,16:00–17:00 ET
+^AEX,2026-12-22,observed,1125.93005371,
+^AEX,2026-12-23,observed,1133.22998047,
+^AEX,2026-12-24,observed,1137.76000977,
+^AEX,2026-12-25,closed / outside session grid,,
+^AEX,2026-12-26,closed / outside session grid,,
+^AEX,2026-12-27,closed / outside session grid,,
+^AEX,2026-12-28,observed,1144.50000000,
+^AEX,2026-12-29,observed,1145.75000000,
+^AEX,2026-12-30,observed,1146.93994141,"last hourly, Amsterdam"
+^OMX,2026-12-22,observed,3319.44995117,
+^OMX,2026-12-23,observed,3364.90991211,
+^OMX,2026-12-24,closed / outside session grid,,
+^OMX,2026-12-25,closed / outside session grid,,
+^OMX,2026-12-26,closed / outside session grid,,
+^OMX,2026-12-27,closed / outside session grid,,
+^OMX,2026-12-28,observed,3377.10009766,
+^OMX,2026-12-29,observed,3380.52001953,
+^OMX,2026-12-30,observed,3380.70530000,17:35 Stockholm regular-market mark (separate 1m response)
+^GDAXI,2026-12-22,observed,25939.92968750,
+^GDAXI,2026-12-23,observed,26305.61914062,
+^GDAXI,2026-12-24,closed / outside session grid,,
+^GDAXI,2026-12-25,closed / outside session grid,,
+^GDAXI,2026-12-26,closed / outside session grid,,
+^GDAXI,2026-12-27,closed / outside session grid,,
+^GDAXI,2026-12-28,observed,26454.58007812,
+^GDAXI,2026-12-29,observed,26493.64062500,
+^GDAXI,2026-12-30,observed,26585.06054688,
+^STOXX50E,2026-12-22,observed,6173.02978516,
+^STOXX50E,2026-12-23,observed,6241.50000000,
+^STOXX50E,2026-12-24,closed / outside session grid,,
+^STOXX50E,2026-12-25,closed / outside session grid,,
+^STOXX50E,2026-12-26,closed / outside session grid,,
+^STOXX50E,2026-12-27,closed / outside session grid,,
+^STOXX50E,2026-12-28,observed,6290.64013672,
+^STOXX50E,2026-12-29,observed,6296.87988281,
+^STOXX50E,2026-12-30,observed,6311.31982422,17:30 Zurich hourly mark
+^VIX3M,2026-12-22,observed,20.12999916,
+^VIX3M,2026-12-23,observed,19.15999985,
+^VIX3M,2026-12-24,observed,18.70999908,
+^VIX3M,2026-12-25,closed / outside session grid,,
+^VIX3M,2026-12-26,closed / outside session grid,,
+^VIX3M,2026-12-27,closed / outside session grid,,
+^VIX3M,2026-12-28,observed,18.25000000,
+^VIX3M,2026-12-29,observed,18.45000076,
+^VIX3M,2026-12-30,observed,19.12000084,
+^VVIX,2026-12-22,observed,87.34999847,
+^VVIX,2026-12-23,observed,81.52999878,
+^VVIX,2026-12-24,observed,79.12000275,
+^VVIX,2026-12-25,closed / outside session grid,,
+^VVIX,2026-12-26,closed / outside session grid,,
+^VVIX,2026-12-27,closed / outside session grid,,
+^VVIX,2026-12-28,observed,78.61000061,
+^VVIX,2026-12-29,observed,81.00000000,
+^VVIX,2026-12-30,observed,85.18000031,
+^GSPC,2026-12-22,observed,7318.06982422,
+^GSPC,2026-12-23,observed,7378.43994141,
+^GSPC,2026-12-24,observed,7430.93017578,
+^GSPC,2026-12-25,closed / outside session grid,,
+^GSPC,2026-12-26,closed / outside session grid,,
+^GSPC,2026-12-27,closed / outside session grid,,
+^GSPC,2026-12-28,observed,7418.97021484,
+^GSPC,2026-12-29,observed,7393.39990234,
+^GSPC,2026-12-30,observed,7331.43994141,
+^VIX,2026-12-22,observed,17.35000038,
+^VIX,2026-12-23,observed,15.68000031,
+^VIX,2026-12-24,observed,14.81999969,
+^VIX,2026-12-25,closed / outside session grid,,
+^VIX,2026-12-26,closed / outside session grid,,
+^VIX,2026-12-27,closed / outside session grid,,
+^VIX,2026-12-28,observed,15.43000031,
+^VIX,2026-12-29,observed,15.55000019,
+^VIX,2026-12-30,observed,16.81999969,
+DXY,2026-12-22,observed,106.12899780,16:00–17:00 ET
+DXY,2026-12-23,observed,106.33100128,16:00–17:00 ET
+DXY,2026-12-24,observed,106.06400299,13:00 ET stamp
+DXY,2026-12-25,closed / outside session grid,,
+DXY,2026-12-26,closed / outside session grid,,
+DXY,2026-12-27,closed / outside session grid,,
+DXY,2026-12-28,observed,106.43000031,16:00–17:00 ET
+DXY,2026-12-29,observed,106.79799652,16:00–17:00 ET
+DXY,2026-12-30,observed,106.98000336,16:00–17:00 ET
+HY,2026-12-22,observed,,"HY date only, see publication lag"
+HY,2026-12-23,observed,,"HY date only, see publication lag"
+HY,2026-12-24,observed,,"HY date only, see publication lag"
+HY,2026-12-25,closed / outside session grid,,"HY date only, see publication lag"
+HY,2026-12-26,closed / outside session grid,,"HY date only, see publication lag"
+HY,2026-12-27,closed / outside session grid,,"HY date only, see publication lag"
+HY,2026-12-28,observed,,"HY date only, see publication lag"
+HY,2026-12-29,observed,,"HY date only, see publication lag"
+HY,2026-12-30,unknown,,"HY date only, see publication lag"
+Y2,2026-12-22,observed,4.85000000,
+Y2,2026-12-23,observed,4.86000000,
+Y2,2026-12-24,observed,4.85000000,
+Y2,2026-12-25,closed / outside session grid,,
+Y2,2026-12-26,closed / outside session grid,,
+Y2,2026-12-27,closed / outside session grid,,
+Y2,2026-12-28,observed,4.85000000,
+Y2,2026-12-29,observed,4.85000000,
+Y2,2026-12-30,observed,4.83000000,
+Y10,2026-12-22,observed,5.02000000,
+Y10,2026-12-23,observed,5.03000000,
+Y10,2026-12-24,observed,5.04000000,
+Y10,2026-12-25,closed / outside session grid,,
+Y10,2026-12-26,closed / outside session grid,,
+Y10,2026-12-27,closed / outside session grid,,
+Y10,2026-12-28,observed,5.04000000,
+Y10,2026-12-29,observed,5.07000000,
+Y10,2026-12-30,observed,5.06000000,
+slope_bp,2026-12-22,observed,17.00000000,
+slope_bp,2026-12-23,observed,17.00000000,
+slope_bp,2026-12-24,observed,19.00000000,
+slope_bp,2026-12-25,closed / outside session grid,,
+slope_bp,2026-12-26,closed / outside session grid,,
+slope_bp,2026-12-27,closed / outside session grid,,
+slope_bp,2026-12-28,observed,19.00000000,
+slope_bp,2026-12-29,observed,22.00000000,
+slope_bp,2026-12-30,observed,23.00000000,
+VIX3M/VIX,2026-12-22,observed,1.16023047,
+VIX3M/VIX,2026-12-23,observed,1.22193874,
+VIX3M/VIX,2026-12-24,observed,1.26248310,
+VIX3M/VIX,2026-12-25,closed / outside session grid,,
+VIX3M/VIX,2026-12-26,closed / outside session grid,,
+VIX3M/VIX,2026-12-27,closed / outside session grid,,
+VIX3M/VIX,2026-12-28,observed,1.18276083,
+VIX3M/VIX,2026-12-29,observed,1.18649521,
+VIX3M/VIX,2026-12-30,observed,1.13674204,

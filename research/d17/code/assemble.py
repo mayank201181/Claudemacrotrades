@@ -9,24 +9,27 @@ NOTES = ROOT / "notes"
 TITLE = "# 31 December 2026 · What survives the comparison?"
 SUBHEAD = "## Claims at a glance"
 BULLETS = [
-    "**The S&P’s 8/9 is almost exactly the barrier arithmetic.** Breakout close to first record or lower low, 7.83 wins expected without drift, P(≥8) 67%. THIN, and the 24 Dec trigger had worse starting odds than all nine.",
+    "**The S&P’s 8/9 is almost exactly the barrier arithmetic.** Breakout close to record or lower low, 7.83 wins expected without drift, P(≥8) 67%. THIN. The 24 Dec trigger had worse starting odds than all nine.",
+    "**One close erased the January 10y narrower.** Last December close → fifth US bond close earned +2.07 vs −0.81 bp net (11 / 114). First January close → fifth earned −0.96 vs −0.95. Ten cases used LIBOR and payroll timing was retrospective.",
+    "**By 31 March the S&P race looks two-sided.** At 30 Dec distances, below both averages, upper/lower first over 61 closes ran 38.2%/37.7% vs 34.7%/24.5% on all ordinary starts (3,767 / 18,659). Overlapping windows.",
     "**The Nikkei premium is in the opening print.** A half-ATR up gap to the second subsequent close earned +34.3 vs −3.3 bp net (925 / 7,013). Starting at that day’s close left +1.6 vs −0.03 bp. The index open is hard to replicate.",
-    "**Margin debt warned about the path more than the exit.** First 10% drop from the ratio’s yearly high, next month-end close to +21 sessions, mean worst fall −6.17% vs −4.17% matched (10 / 231). Removing Feb 2020 leaves −4.16% vs −3.89% (9 / 230).",
-    "**Two S&P rules disagree at the 30 Dec close.** Below both averages, buying the first pullback earned −75 vs +6 bp (42 / 3,202) and shorting the NR7 break earned −30 vs −18 bp (200 / 3,103) to +5. Descriptive splits on separate samples.",
-    "**Upside NR7 breaks preceded smaller moves in all six indices.** Breakout close to +2 sessions, gross absolute move 130 vs 141 bp (3,110 / 50,192). Adjusted p=.099, with no premium comparison.",
+    "**One month drives the leverage warning.** First 10% decline in debt/M2 from its annual high, next month-end → +21 sessions, mean worst fall −6.17% vs −4.17% matched (10 / 231). Excluding February 2020 leaves −4.16% vs −3.89% (9 / 230).",
+    "**Upside NR7 breaks preceded smaller moves in all six indices.** Breakout close → +2 sessions, gross absolute move 130 vs 141 bp (3,110 / 50,192). Adjusted p=.099, without a premium comparison.",
 ]
 CLAIMS = """| Claim | What we found | Usable or not | Count |
 |---|---|---|---:|
 | 1 · S&P record before lower low | 8 wins vs 7.83 expected on closes. Net +63 sessions +2.22% vs +2.19% above both means. | D · No extra long signal | 9 / 10,555 ordinary dates |
 | 1 · Daily highs and lows | 8 records first vs 7.48 expected in different races. No December undercut. | D · No current trigger | 9 resolved |
-| 2a · First pullback or rally | Six indices, 20-session extreme then 2-day break, close → +5. Long +31 vs +16 bp, short −13 vs −22 bp. | Small long excess, adjusted p=1 | 2,304 longs, 1,718 shorts / 51,894 |
-| 2b · Strong closes | Top decile twice / three times, close → +1. Long −6.7 vs −0.5 / −15.6 vs −0.2 bp. | No sustained continuation | 1,727 / 53,510 and 282 / 54,684 |
-| 2b · Last hour aligned | Up day and up final hour, close → +1, long −25 vs −30 bp on cash indices. | Short intraday history | 100 / 149 |
+| 2a · First pullback or rally | Six indices, 20-session extreme then 2-day break, close → +5. Long +31 vs +16 bp, short −13 vs −22 bp. | C · Small long excess, adjusted p=1 | 2,304 longs, 1,718 shorts / 51,894 |
+| 2b · Strong closes | Top decile twice / three times, close → +1. Long −6.7 vs −0.5 / −15.6 vs −0.2 bp. | D · No sustained continuation | 1,727 / 53,510 and 282 / 54,684 |
+| 2b · Last hour aligned | Up day and up final hour, close → +1, long −25 vs −30 bp on cash indices. | D · Short intraday history | 100 / 149 |
 | 2c · Gaps | Nikkei half-ATR up gap, published open → +2 closes, +34 vs −3 bp. Starting at 10:00 Tokyo in CME futures → 15:00 on T+2, −3 vs +19 bp. | C · Opening measurement risk | 925 / 7,013 and 61 / 353 |
-| 2d · NR7 then an upside close | Breakout close → +2. Gross absolute move 130 vs 141 bp. Long earns +4.2 vs +3.4 bp net. | No evidence for buying expansion | 3,110 / 50,192 |
-| 2e · 20-day intraday high, weak close | Short from bottom-quartile close → +5 earned −31 vs −23 bp on other highs. | No reversal advantage | 1,618 / 8,830 |
+| 2d · NR7 then an upside close | Breakout close → +2. Gross absolute move 130 vs 141 bp. Long earns +4.2 vs +3.4 bp net. | C size, D direction · No case for buying expansion | 3,110 / 50,192 |
+| 2e · 20-day intraday high, weak close | Short from bottom-quartile close → +5 earned −31 vs −23 bp on other highs. | D · No reversal advantage | 1,618 / 8,830 |
 | 3 · Margin debt / M2 off its peak | First 10% breach, next month-end close → +63. S&P +2.70% vs +3.12% price-matched. | D · Weak timing, 9 non-overlapping | 10 / 231 |
-| 3 · Extreme leverage or slowing growth | Same +63 window. Top 5% +1.80% vs +2.58% matched. Growth spread below zero +1.72% vs +2.40%. | No stand-alone warning | 26 / 267 and 20 / 310 |"""
+| 3 · Extreme leverage or slowing growth | Same +63 window. Top 5% +1.80% vs +2.58% matched. Growth spread below zero +1.72% vs +2.40%. | No stand-alone warning | 26 / 267 and 20 / 310 |
+| 4 · 10y January spread, D16 screen | Last December close → fifth US bond close. Wider 1/11 vs 55/114 other months. The reported 56/125 includes January. Two flat. | D · Payroll filter retrospective, ten LIBOR | 11 / 114 |
+| 4 · Narrower after 0.50 bp friction | Unfiltered prior close → fifth bond close, +1.92 vs −0.52 bp. Same test on SOFR only, −1.09 vs −0.81 bp. | D · No consistent SOFR edge | 26 / 284 and 8 / 85 |"""
 CLOCK = """**Read the counts as events / comparisons.** Returns are simple price moves, net of assumed round-trip costs where indicated. Index pools give each market one vote. The quoted controls are trend-matched for chart rules and price-matched where stated for leverage. Cross-market counts include correlated days. THIN denotes fewer than ten independent observations or time blocks. Adjusted probabilities refer to the corresponding topic’s search.
 
 **Cutoff and calendar.** Latest completed close 30 Dec 2026. The window ahead runs from 31 Dec through 31 Mar 2027. There are 60 scheduled NYSE sessions from the 31 Dec close to 31 Mar. A 63-session exit from 31 Dec falls on 5 Apr. Year-crossing returns in the ledgers split at the last tradable close of December. [Dates and data checks](notes/common.md) · [Frozen rules](rules_frozen.md) · [Coverage and gaps](completeness.md) · [Machine-readable results](codex_research.json)"""
@@ -37,7 +40,9 @@ COMMON = """| G.01 · Task digest and branch | done | Main `817e782`, byte-verif
 | G.05 · FX day and publisher timing | done | [FX and regime clock](notes/common.md). Broker 17:00 New York session ends and separate intraday bars. Macro publication gaps are identified by topic. |
 | G.06 · Forward calendar and turn convention | done | [Reference dates](cases/forward_clock.csv), with the 31 Dec 2026 close pending. Event ledgers below link to annual legs. |
 | G.07 · Counts, controls and conditioning | done | Event and comparison denominators are in the topic tables and split CSVs, with missing statuses retained. Pooled index estimates use equal market weights. |
-| G.08 · Reproduction and verification | done | [Independent checks](code/verify_priority.py) and the topic-level scripts reprice outcomes, validate dates and reconcile year turns. |"""
+| G.08 · Reproduction and verification | done | [Independent checks](code/verify_priority.py) and the topic-level scripts reprice outcomes, validate dates and reconcile year turns. |
+| G.09 · Positioning context | done | [CFTC participant data](notes/positioning.md) released 30 Dec, [six contracts and daily publication status](cases/positions_audit.csv). This context never selects cases. |
+| G.10 · Additional market data and trading calendars | done | [Scan inputs](notes/scan_inputs.md), [19 series](cases/scan_coverage.csv), [all dates](cases/scan_close_audit.csv), [clock checks](cases/scan_fx_clocks.csv). HY through 29 Dec. |"""
 KEYS = {"topic", "headline", "n", "base_rate", "grade", "caveat", "assets", "as_of", "why_rejected"}
 
 

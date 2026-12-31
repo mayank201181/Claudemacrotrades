@@ -61,6 +61,8 @@ The 6 October 2026 record close was 7,818.93. The 20 November low at 6,910.39 ga
 
 The live closing race loses on a close **below 6,893.46** and wins on one **above 7,818.93**. Daily high/low data put the October high at 7,844.52 and the November low at 6,882.66. The 16 December low of 6,885.91 stayed 3.25 points above the November low. The high/low pattern did not fire.
 
+[Fixed 31 March barrier attribution, including unbreached paths](q1_barriers.md).
+
 **Forward clock.** From 24 December the scheduled 21-session endpoint is 27 January 2027 (4 sessions through 31 December, 17 after), and the 63-session endpoint is 30 March (4 + 59). From the 30 December close the stated 31 March endpoint is 1 + 60 sessions. The 63-session endpoint then falls on 2 April (1 + 62). [Clock](../cases/t01_prospective.csv) · [latest observations](../cases/t01_today.csv).
 
 ## Replication on closes
@@ -98,7 +100,7 @@ For a close S between its barriers set a = log(S/L2) and b = log(H/S). These com
     add(pipe(['Method','Matched races','Expected out of 9','P(≥8/9)','Bonferroni upper'],
              ([labels[key],f'{int(r.supported_n)}/9',span(r.expected_low,r.expected_high,'.2f'),
                span(r.p8of9_low,r.p8of9_high,'.1%'),pct(r.p8of9_adj_high)] for key,r in test.iterrows())))
-    add(f"""The family has **{len(specs)} specification rows** (eight assets × two clocks × six settings, 12 earlier S&P strata and two measurement sensitivities). Nine nulls × two tail targets give a conservative cap of 1,980 including empty and duplicate cells. There were {tests.chance_low.count():,} observed-count tails and {tests.p8of9_low.count()} first-nine tails, with no first-nine calculation on fewer than nine resolved races. [Tests](../cases/t01_tests.csv) · [specifications](../cases/t01_specs.csv). State splits, shorter fixed dates and cluster summaries are descriptive.
+    add(f"""The family has **{len(specs)} specification rows** (eight assets × two clocks × six settings, 12 earlier S&P strata, two S&P measurement sensitivities and six short-history Dow checks). Nine nulls × two tail targets give a conservative cap of {int(tests.family_cap.max()):,} including empty and duplicate cells. There were {tests.chance_low.count():,} observed-count tails and {tests.p8of9_low.count()} first-nine tails, with no first-nine calculation on fewer than nine resolved races. [Tests](../cases/t01_tests.csv) · [specifications](../cases/t01_specs.csv). State splits, shorter fixed dates and cluster summaries are descriptive.
 
 Poisson-binomial tails assume independent events and fixed probabilities. Shared starts and estimated base rates weaken that assumption. Raw historical zeros and ones can arise from one correction with many observations. The empirical tails are plug-in diagnostics, especially when `empirical_zero_or_one` is positive. A fitted zero tail is no proof of impossibility. A/B and block comparisons carry more weight than small empirical cells.
 
@@ -133,7 +135,7 @@ For the neighbouring thresholds, vary only one setting. Compare the first strict
                pct(r.chance_low),pct(r.adjusted_low)] for r in q.itertuples())))
     add("""## Other markets
 
-One trigger per local record cycle, same 10% and 50% thresholds and strict race. Each cell shows records first / resolved, expected records from A and nominal chance of at least the observed count. All individual transfer samples are THIN. Each series ends on 30 December 2026. Start dates give the first vendor observation. Unknown sessions interrupt the setup and the race.""")
+One trigger per local record cycle, same 10% and 50% thresholds and strict race. Each cell shows records first / resolved, expected records from A and nominal chance of at least the observed count. All individual transfer samples are THIN. Each series ends on 30 December 2026. Start dates give the first closing observation used. The Dow high/low test begins on 2 January 1992. Unknown sessions interrupt the setup and the race.""")
     rows = []
     for market in SYMS:
         if market == 'SPX':
@@ -151,13 +153,16 @@ One trigger per local record cycle, same 10% and 50% thresholds and strict race.
         d = f.dropna(subset=['high_first'])
         rows.append([pool,mode,len(f),f'{int(d.high_first.sum())}/{len(d)}',
                      f'{d.p_A.sum():.2f}',f'{d.p_C.sum():.2f}'])
+    add("""**The longer Dow also has 8/9, versus 7.83 expected.** Its sole subsequent loss came on 21 May 2001. On 15 September 1958 the Dow had already set a new record at the signal close. That tenth formation is in the case ledger, outside the nine forward races. The first run using January 1992 onward had 4/5 vs 4.26 expected. These related US indices are not independent replications.
+
+For the Dow close, the [stevedata archive and documentation](../cases/dow_sources.csv) add Pinnacle Systems observations for 30 December 1927 through 31 December 1991, including 1,085 historical Saturdays. Its later data agree with the daily series within 0.00001 index points on all 8,033 overlapping dates from 2 January 1992 to 21 November 2023. Both later feeds depend on the same vendor. All S&P weekdays in that earlier interval are present. The processed Dow high/low series is unchanged. The six initial short closing runs remain under `Dow_short` in all tables and are excluded from pooled clusters. Both additional archived S&P files tested have 0 non-flat ranges in 3,013 observations each from January 1950 through December 1961. [Dating and overlap](../cases/dow_history.csv) · [source checks](../code/dow_history.py).""")
     add("""In the [cluster ledger](../cases/t01_clusters.csv), a first signal anchors the following 63 US sessions. Retain the first signal, breaking same-day ties alphabetically. A missing or already-resolved race at the anchor does not promote another member. This limits double counting without asserting independence.""")
     add(pipe(['Pool','Clock','Clusters','Wins / resolved','A expected','C expected'],rows))
     add("""## Audit and reproduction
 
 - [Coverage](../cases/t01_coverage.csv) and [22–30 December audit](../cases/common_close_audit.csv) tie to [source receipts](../cases/common_sources.csv). Use each market’s local price series, including the published DAX performance index. Available history defines its record, which can miss a higher pre-sample peak. Weekday-only coverage of early back series and non-US historical gaps weaken vintage comparability. Missing closes stop all active windows. After a gap, a new observed record above the known high is required to restart the state machine. Known prior closes are lower bounds on missing highs.
 - The scan advances at most one formation stage per bar. A lower first low takes precedence over a simultaneous recovery. A breach below L1 takes precedence over a simultaneous rise above B. A record already passed at entry is flagged and excluded from the subsequent race. If a post-entry bar hits both boundaries, the winner is unknown. Timing flags and outcomes remain visible in the ledger.
-- The independent checker recomputes every pivot, adverse move, exit and fixed-horizon net return from source slices and reconciles all annual legs. Run `python code/t01_study.py`, `python code/t01_verify.py`, `python code/t01_chart.py` and `python code/t01_evidence.py` from the D17 folder after the common environment is prepared. The [freeze](../rules_frozen.md) precedes all measurements.
+- The independent checker recomputes every pivot, adverse move, exit and fixed-horizon net return from source slices and reconciles all annual legs. Run `python code/dow_history.py`, `python code/t01_study.py`, `python code/t01_verify.py`, `python code/t01_chart.py` and `python code/t01_evidence.py` from the D17 folder after the common environment is prepared. The [freeze](../rules_frozen.md) precedes all measurements.
 
 ### Sources wanted
 

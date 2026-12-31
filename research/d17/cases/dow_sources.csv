@@ -1,0 +1,5 @@
+file,fetched,sha256,url
+history_DJIA.csv,2026-12-31T00:51:13+00:00,3b9c0eea57ebb6a4443498798e5ec0b2fb49d2f406edd665ed973779ac15c526,https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/stevedata/DJIA.csv
+history_DJIA.html,2026-12-31T00:51:13+00:00,608563c7b99ed49968849b22ce5562947aaf861abf7a142b5548e05ca72f8385,https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/doc/stevedata/DJIA.html
+history_sp500.csv,2026-12-31T00:51:14+00:00,5acfcefea0055687a7ab03e32c552d7a32cc75c3517498304cea4c187a5ca373,https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/gt/sp500.csv
+history_sp500_1950_2018.csv,2026-12-31T00:51:14+00:00,378e23e7bf9be617187bef953595756829099a841f58b202eca56e650659f788,https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/openintro/sp500_1950_2018.csv

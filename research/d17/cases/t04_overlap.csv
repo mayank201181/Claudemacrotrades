@@ -1,0 +1,7 @@
+tenor,comparison,first,last,n,mean_abs_bp,p95_abs_bp
+10,LIBOR Fed vs workbook,2010-01-04,2016-10-28,1707,2.28526069,6.544
+10,"SOFR workbook vs DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)",2024-10-15,2026-09-03,458,0.69771179,1.7453
+5,LIBOR Fed vs workbook,2010-01-04,2016-10-28,1707,1.99792619,5.779
+5,"SOFR workbook vs DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)",2024-10-15,2026-09-03,458,43.8397555,83.4521
+30,LIBOR Fed vs workbook,2010-01-04,2016-10-28,1707,2.3633802,6.587
+30,"SOFR workbook vs DTCC Public Price Dissemination, CFTC cumulative rates reports (pddata.dtcc.com)",2024-10-15,2026-09-03,455,0.720435165,1.9979
