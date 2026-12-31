@@ -322,6 +322,11 @@ export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: num
 const nearest = (h: Bar[] | undefined, at: number) => { const b = h?.filter((x) => x.ts + HOUR <= at).at(-1); return b && at - b.ts < 4 * DAY ? b.c / 100 : null; };
 const YEAR = 365 * DAY;
 // Brings one idea up to `now`. Returns the new row, or a reason why nothing could be done (left as it was, never guessed).
+// An idea that waits for its entry already shows where its market stands: the last usable hour. Not a price of the idea, only for the eye.
+export function seen(row: Row, m: Market, h: Bar[], now: number): Row {
+  const b = row.status === 'waiting' ? usable(h, m.sym, now).at(-1) : undefined, at = b && b.ts + HOUR;
+  return b && at! > (row.s.last_at ?? 0) ? { ...row, s: { ...row.s, last: b.c, last_at: at } } : row;
+}
 export function advance(row: Row, m: Market, given: Prices, now: number): Row | string {
   const p = { ...given, h: usable(given.h, m.sym, now), vol: given.vol && usable(given.vol, m.vol!, now) }; // nothing below sees another hourly bar
   const i = row.body, s: State = { ...row.s }, until = s.until ?? i.until, dir = i.side === 'short' ? -1 : 1;
