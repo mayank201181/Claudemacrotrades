@@ -350,8 +350,8 @@
 
   const names = { all:'All', g10_fx:'G10 FX', asia_fx:'Asia FX', em_fx:'EM FX', rates:'Rates',
     equities:'Indices', commodities:'Commodities', ratio:'Ratios', volatility:'Vol', other:'Other' };
-  const views = { read:'Desk read', breadth:'Breadth', strength:'FX strength', divergence:'Divergence' };
-  const ui = { view:'read', group:'all', search:'', order:'score', desc:true, more:false };
+  const views = { read:'Desk read', frames:'Daily vs weekly', breadth:'Breadth', strength:'FX strength', divergence:'Divergence' };
+  const ui = { view:'read', group:'all', search:'', order:'score', desc:true, more:false, frames:'all' };
   const readFile = name => (window.MacroDeskRead || fetch)(TL_URL.replace('labels.json',name),{cache:'no-cache',credentials:'omit'})
     .then(r=>{ if (!r.ok) throw Error(name); return r.json(); });
   const signed = (x,d=1) => Number.isFinite(x) ? sgn(x,d) : '—';
@@ -564,6 +564,52 @@
     return `<div class="tg-wrap"><table class="grid tg"><thead><tr>${head}</tr></thead><tbody>${
       list.map(r=>gridRow(r,esc,active(r))).join('')||'<tr><td colspan="10">No matching markets in this view.</td></tr>'}</tbody></table></div>`;
   }
+  // Daily against weekly (owner's ask, 31 Dec 2026). The same TL1 rules on daily and weekly bars, from two_frames.py.
+  const READS = {
+    with:['Turned with weekly','Daily momentum turned in the last 3 sessions to the side of the weekly trend'],
+    against:['Turned against weekly','Daily momentum turned in the last 3 sessions away from the weekly trend'],
+    both:['Weekly fading too','Daily and weekly momentum are both against the weekly trend'],
+    pullback:['Pullback, weekly holds','Daily momentum is against the weekly trend, weekly momentum still with it'],
+    lagging:['Daily back, weekly not yet','Daily momentum is with the weekly trend, weekly momentum still against it'],
+    agree:['All agree','Daily momentum, weekly trend and weekly momentum are on one side'],
+  };
+  const FRAME_FILTERS = {all:'All', with:'Turned with weekly', against:'Turned against weekly', weekly:'Weekly turning this week',
+    both:'Weekly fading too', pullback:'Pullback, weekly holds', lagging:'Daily back, weekly not yet', agree:'All agree'};
+  const READ_ORDER = Object.keys(READS);
+  const framesOk = r => !!r.frames2?.read;
+  const frameMatch = (r,k) => k==='all' || framesOk(r) && (k==='weekly' ? r.frames2.week_turning : r.frames2.read===k);
+  const FRAME_COLS = [
+    ['asset','Market','Quote or yield. Rates are yields, so up = yield up'],
+    ['fread','Read','What the daily is doing against the weekly'],
+    ['fdm','Daily|momentum','Side of daily momentum and sessions since it turned'],
+    ['fdt','Daily|5/35','Side of the daily 5/35 trend and its days'],
+    ['fwm','Weekly|momentum','Side of weekly momentum with the running week included, and weeks since it turned. Amber = it turned in the latest week, and while that week runs it can still flip back'],
+    ['fwt','Weekly|5/35','Side of the weekly 5/35 trend and its weeks'],
+  ];
+  const frameKey = {
+    fread:r=>framesOk(r)?-READ_ORDER.indexOf(r.frames2.read)-(r.frames2.daily.mom_n||0)/1000:null,
+    fdm:r=>framesOk(r)?-r.frames2.daily.mom_n:null, fdt:r=>framesOk(r)?-r.frames2.daily.trend_n:null,
+    fwm:r=>framesOk(r)?-r.frames2.now.mom_n:null, fwt:r=>framesOk(r)?-r.frames2.now.trend_n:null,
+  };
+  const FRAMES_LEGEND = 'Momentum turns when the close breaks the prior 5-bar high or low, or moves clearly to the other side of the 5-bar average. Same rule on daily and weekly bars. With or against means the weekly 5/35 trend, not weekly momentum. The weekly includes the running week. d = sessions, w = weeks since the turn, + = older than the history, ~ = a session is missing in the last five weeks. Descriptive, not a signal.';
+  function framesRow(r, esc, live) {
+    const f=r.frames2, side=x=>x>0?'pos':x<0?'neg':'';
+    const cell=(v,n,turned,unit,amber,tip='')=>`<td class="num ${amber?'tg-amber':side(v)}"${tip?` title="${esc(tip)}"`:''}>${v>0?'↑':v<0?'↓':'—'} ${n==null?'':num(n)+(turned?'':'+')+unit}</td>`;
+    const ok=framesOk(r);
+    return `<tr class="tg-row${live?'':' tg-stale'}" data-desk-asset="${esc(r.asset)}" tabindex="0">
+      <td class="tg-c1"><b class="${ok?side(f.now.trend):''}">${esc(r.asset)}</b>${f?.missing?`<span class="warn" title="${num(f.missing)} sessions missing in the last five weeks">~</span>`:''}${live?'':`<small class="warn">${esc(r.last_bar_date||'no bar')} · ${r.lag>0?num(r.lag)+' behind':esc(r.status)}</small>`}</td>
+      ${ok?`<td class="tf-read"><b class="${side(f.daily.mom)}">${READS[f.read][0]}</b></td>
+      ${cell(f.daily.mom,f.daily.mom_n,f.daily.mom_turned,'d')}${cell(f.daily.trend,f.daily.trend_n,f.daily.trend_turned,'d')}
+      ${cell(f.now.mom,f.now.mom_n,f.now.mom_turned,'w',f.week_turning,f.week_turning?(f.now.complete?'Turned this week':'Turning in the running week, so it can still flip back'):'')}
+      ${cell(f.now.trend,f.now.trend_n,f.now.trend_turned,'w')}`:'<td colspan="5" class="muted">No reading: the weekly history is short</td>'}</tr>`;
+  }
+  function framesHtml(list, esc, active, counts) {
+    const chips=Object.entries(FRAME_FILTERS).map(([k,v])=>`<button data-frames="${k}" aria-pressed="${ui.frames===k}"${READS[k]?` title="${esc(READS[k][1])}"`:''}>${v} <span class="muted">${num(counts[k])}</span></button>`).join('');
+    const head=FRAME_COLS.map(([k,label,tip],i)=>`<th class="tl-th${i?'':' tg-c1'}${ui.order===k?' tl-on':''}" data-gk="${k}" title="${esc(tip)}">${label.split('|').join('<br>')}${ui.order===k?' '+(ui.desc?'↓':'↑'):''}</th>`).join('');
+    return `<div class="dr-groups tf-chips" role="group" aria-label="Daily against weekly">${chips}</div><p class="dr-guide">${FRAMES_LEGEND}</p>
+      <div class="tg-wrap"><table class="grid tg tf"><thead><tr>${head}</tr></thead><tbody>${
+      list.map(r=>framesRow(r,esc,active(r))).join('')||'<tr><td colspan="6">No matching markets in this view.</td></tr>'}</tbody></table></div>`;
+  }
   function gridStyle() {
     if (document.getElementById('tg-css')) return;
     const s=document.createElement('style'); s.id='tg-css';
@@ -584,6 +630,8 @@
       table.tg tr.tg-stale td { color:var(--muted); background:var(--panel-2, var(--panel)); }
       table.tg tr.tg-stale td b, table.tg tr.tg-stale td .tg-s { color:var(--muted); }
       table.tg tr.tg-open td { background:var(--accent-soft); }
+      table.tf td.tf-read { white-space:normal; min-width:120px; }
+      .tf-chips { flex-wrap:wrap; margin-top:6px; }
       table.tg td.tg-detail { white-space:normal; padding:8px 10px; background:var(--panel-2, var(--panel)); }
       table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }`;
     document.head.appendChild(s);
@@ -615,6 +663,7 @@
       net:['Net / 5',r=>r.confluence?.matched?r.confluence.net:null],
       residual:['Residual |z|',r=>greatest(['1d','5d'].map(w=>r.divergence?.[w]?.z),Math.max)],
       mtf:['Agreement',r=>r.agreement?.score],lag:['Sessions behind',r=>r.lag],
+      ...Object.fromEntries(FRAME_COLS.filter(([k])=>k!=='asset').map(([k,label])=>[k,['D/W '+label.replace('|',' '),frameKey[k]]])),
       ...Object.fromEntries(GRID_COLS.filter(([k])=>k!=='asset').map(([k,label])=>[k,[label.replace('|',' '),gridKey[k]]])),
     };
     gridStyle();
@@ -642,7 +691,7 @@
     search.value=ui.search;
     let context;
     function draw() {
-      const grouped=['read','divergence'].includes(ui.view);
+      const grouped=['read','frames','divergence'].includes(ui.view);
       box.querySelector('.dr-controls').hidden=!grouped;
       box.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===ui.view));
       box.querySelectorAll('[data-class]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.class===ui.group));
@@ -652,6 +701,8 @@
       }
       const list=rows.filter(r=>(ui.group==='all'||r.cls===ui.group)&&r.asset.includes(ui.search.trim().toUpperCase())&&
         (ui.view!=='divergence'||r.divergence));
+      const counts=Object.fromEntries(Object.keys(FRAME_FILTERS).map(k=>[k,list.filter(r=>active(r)&&frameMatch(r,k)).length]));
+      if (ui.view==='frames') list.splice(0,list.length,...list.filter(r=>frameMatch(r,ui.frames)));
       const key=orders[ui.order][1];
       list.sort((a,b)=>{
         const x=key(a),y=key(b);
@@ -663,8 +714,9 @@
       box.querySelector('.dr-tools span').textContent=list.length+' / '+rows.length;
       const legend=ui.view==='read'?'↑ = quote or yield up. Flips are price proxies. Actual CTA positions are unknown. ~ marks a bar note. Tap a row for details.':
         'Actual vs implied · signed residual in ATR. A flag requires more than 2σ vs prior residuals. The fit ends before the measured move.';
-      if (ui.view==='read') {
-        pane.innerHTML=`<p class="dr-guide">${GRID_LEGEND}</p>`+gridHtml(list,esc,active);
+      if (ui.view==='read' || ui.view==='frames') {
+        pane.innerHTML=ui.view==='frames'?framesHtml(list,esc,active,counts):`<p class="dr-guide">${GRID_LEGEND}</p>`+gridHtml(list,esc,active);
+        pane.querySelectorAll('[data-frames]').forEach(b=>b.onclick=()=>{ui.frames=b.dataset.frames;draw();});
         pane.querySelectorAll('th[data-gk]').forEach(th=>{ th.tabIndex=0; th.onclick=()=>{
           const k=th.dataset.gk;
           if (ui.order===k) ui.desc=!ui.desc; else { ui.order=k; ui.desc=k!=='asset'; }
@@ -765,6 +817,8 @@
     box.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
       ui.view=b.dataset.view;
       if(ui.view==='divergence'){ui.order='residual';ui.desc=true;}
+      if(ui.view==='frames'){ui.order='fread';ui.desc=true;}
+      if(ui.view==='read'&&frameKey[ui.order]){ui.order='score';ui.desc=true;}
       draw();
     });
     search.oninput=()=>{ui.search=search.value;draw();};

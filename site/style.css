@@ -1824,3 +1824,4 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 /* The day of a News page, above it; an earlier morning's page says so in the warning colour (30 Dec 2026). */
 .page-day { margin: 0 0 10px; font-size: 14px; }
 .page-day.past { color: var(--warn); }
+.ti .ti-overview .ti-dwread { white-space:normal; min-width:92px; font-family:var(--sans); font-weight:600; }

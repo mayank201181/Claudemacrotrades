@@ -18,6 +18,7 @@ from .ratio_rows import SPECS
 from .divergence import build_divergence
 from .changes import build_changes, changes_text
 from .trend_grid import grid_fields
+from .two_frames import two_frames
 from . import trend_stats
 
 LIMIT = 12_000
@@ -121,6 +122,16 @@ def grid_row(panel, symbol, cls, f, hist, label, spread):
         return dict(error=type(e).__name__)
 
 
+def frames2_row(symbol, cls, f, hist, ratio):
+    """Daily against weekly. Descriptive extra: never blocks the release."""
+    if symbol == "VIX":
+        return None
+    try:
+        return two_frames(symbol, cls, f, hist, calendar=ratio.calendar if ratio else None)
+    except Exception as e:  # noqa: BLE001
+        return dict(error=type(e).__name__)
+
+
 def row_for(panel, symbol, label):
     cls = panel.classes[symbol]
     ratio = SPECS[symbol] if cls == "ratio" else None
@@ -155,7 +166,7 @@ def row_for(panel, symbol, label):
                roll_sensitive=key in FUTURES or symbol in {"COPPER_GOLD", "GOLD_SILVER"}, bar_note=note,
                history_warning=bool(tech_meta.get("history_warning")),
                primary=None, short=None, momentum=None, mom_state=None, read=None, ages={},
-               flips=None, extension={}, rsi14=None, rv20=None, range52=None, agreement=None,
+               flips=None, extension={}, rsi14=None, rv20=None, range52=None, agreement=None, frames2=None,
                confluence=c, cftc=sources.positioning(symbol, panel.inputs.get("cftc", {}), panel.as_of),
                laggard=sources.laggard(symbol, panel.inputs.get("laggards", {}), last))
     if f is not None:
@@ -191,6 +202,7 @@ def row_for(panel, symbol, label):
                 ext["atr"] = None
         row["agreement"] = m.agreement(symbol, cls, f, hist[-1]["short"] if hist else None,
                                        calendar=ratio.calendar if ratio else None)
+        row["frames2"] = frames2_row(symbol, cls, f, hist, ratio)
         row["grid"] = grid_row(panel, symbol, cls, f, hist, label, spread)
     row["line"] = sentence(row)
     return row
