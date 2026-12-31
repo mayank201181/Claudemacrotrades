@@ -887,7 +887,7 @@
     // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates). The tab id `themes` is the News page.
     if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
-    if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
+    if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, rpc, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Studies (27 Dec 2026, was Research): every study by Codex, Gemini and Opus (studies.js, rpc dash_research). The tab id stays 'research' so a remembered tab still opens.
     if (state.tab === 'research') return window.MacroDeskStudies.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
@@ -895,7 +895,7 @@
     if (state.tab === 'maps') return window.MacroDeskMaps.render($('#scoresBody'), { esc, active: () => state.tab === 'maps' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
     if (state.tab === 'analogs' && canOpenAnalogs()) return window.MacroDeskAnalogs.render($('#scoresBody'), { esc, store, active: () => state.tab === 'analogs' && canOpenAnalogs() });
-    if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
+    if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, rpc, active: () => state.tab === 'hybrid' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
     if (state.tab === 'countries') {
       adminLine();

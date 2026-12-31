@@ -78,6 +78,9 @@
   const pctTxt = (p) => (p >= 0.995 ? '≈1' : p < 0.001 ? '<0.1%' : (p * 100).toFixed(p < 0.1 ? 1 : 0) + '%');
   const arrow = (sign) => (sign > 0 ? '<span class="pos">▲</span>' : sign < 0 ? '<span class="neg">▼</span>' : '');
   const hitCell = (x, strong) => (x ? `<b${strong ? '' : ' class="muted"'}>${Math.round(x.rate * 100)}%</b> <span class="small muted">${x.hit}/${x.n}</span> ${arrow(x.sign)}` : '<span class="muted">—</span>');
+  // Tested odds under a ten-year count (odds.js): how often the next year went the same way, and what is normal.
+  const nextTime = (hit, n) => { const o = window.MacroDeskOdds?.season(hit, n); return o ? `<div class="small muted" title="${o.title}">next time ${o.rate.toFixed(0)}%<br>normal ${o.base.toFixed(0)}%</div>` : ''; };
+  const oddsNote = (any = true) => (any && window.MacroDeskOdds?.season(9, 10) ? '<p class="note"><b>Next time</b>, under ten-year counts of 7 or more: how often the following year really went the same way in our test of past windows. <b>Normal</b>: how often any window of the same markets went that way. A small gap means the count says little.</p>' : '');
   // Rows whose own last close is older than the latest History close: say so on the row (AGENTS.md timeliness).
   const behindDays = (s, meta) => Math.round((Date.parse(meta.asof) - Date.parse(s.last)) / 86400000);
   const behind = (s, meta, esc) => {
@@ -409,10 +412,10 @@
       <th class="num" title="chance a coin gives at least this hit rate in either direction">Luck</th>
       <th class="num" title="last ${meta.bt_sessions} sessions: every close where this exact rule fired, traded ${st.h} sessions in its direction, non-overlapping, before costs; won/completed">1Y walk-fwd</th></tr></thead><tbody>
       ${rows.map((o, i) => `<tr><td class="muted">${i + 1}</td><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.name === o.s.id ? o.s.sub : o.s.name)}</span>${behind(o.s, meta, esc)}${compareButton(o.s,0,esc)}</td>
-        <td class="num">${o.agree}/4</td>${o.all.map((y, j) => `<td class="num">${hitCell(y, y && y.n >= meta.lookbacks[j])}</td>`).join('')}
+        <td class="num">${o.agree}/4</td>${o.all.map((y, j) => `<td class="num">${hitCell(y, y && y.n >= meta.lookbacks[j])}${y && meta.lookbacks[j] === 10 ? nextTime(y.hit, y.n) : ''}</td>`).join('')}
         <td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td>
         <td class="num small">${fmt(o.x.max, o.s)} / ${fmt(o.x.min, o.s)}</td><td class="num">${pctTxt(o.luck)}</td><td class="num">${btCell(meta, bt, o.s.id)}</td></tr>`).join('') || `<tr><td colspan="12" class="muted">Nothing passes this filter.</td></tr>`}
-      </tbody></table></div>
+      </tbody></table></div>${oddsNote()}
       <p class="note">Each year, enter at the close on or before ${esc(meta.asof.slice(5))} and exit ${st.h} sessions later in that market's own calendar. ${st.lb}Y requires all ${st.lb} prior years (${+meta.asof.slice(0, 4) - st.lb}-${+meta.asof.slice(0, 4) - 1}). Price moves use % for strictly positive histories and points otherwise. Yields and spreads use bp, vols use points and forwards use pips. Agree counts lookbacks with at least 80% of their years. Faded hit cells have partial history.</p>`;
   }
 
@@ -435,9 +438,9 @@
       ${breadthPanel(meta, ups, K, rows.length, esc)}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry (close)</th><th>Exit ≈</th><th class="num">Hit</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years</th><th class="num">Luck</th></tr></thead><tbody>
       ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span>${behind(o.s, meta, esc)}${compareButton(o.s,o.k,esc)}</td>
-        <td>${esc(meta.entries[o.k])}</td><td>${esc(addWeekdays(meta.entries[o.k], st.h))}</td><td class="num">${hitCell(o.x, true)}</td>
+        <td>${esc(meta.entries[o.k])}</td><td>${esc(addWeekdays(meta.entries[o.k], st.h))}</td><td class="num">${hitCell(o.x, true)}${st.lb === 10 ? nextTime(o.x.hit, o.x.n) : ''}</td>
         <td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td><td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num">${o.x.n}/${st.lb}</td><td class="num">${pctTxt(luck(o.x.hit, o.x.n))}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">Nothing passes this filter.</td></tr>'}
-      </tbody></table></div><p class="note">Entry dates are weekdays from the latest close; a market holiday moves that year's entry to the close before. Exit is ${st.h} sessions later.</p>`;
+      </tbody></table></div>${oddsNote(st.lb === 10)}<p class="note">Entry dates are weekdays from the latest close; a market holiday moves that year's entry to the close before. Exit is ${st.h} sessions later.</p>`;
   }
 
   // ---- Multi-table ---------------------------------------------------------------------------------------------
@@ -558,9 +561,9 @@
         <td class="${e.dir === 'UP' ? 'pos' : 'neg'}">${e.dir}</td>
         <td class="small">${mmdd(e.start)} → ${mmdd(e.end)} <b>${open ? 'open now' : 'opens in ' + toStart + 'd'}</b></td>
         <td class="small">${mmdd(b.entry)} · ${b.h}D · ${b.years}Y</td>
-        <td class="num">${b.hit}/${b.years}</td><td class="num">${num(b.med, e)}</td><td class="num">${Math.round(b.base * 100)}%</td>
+        <td class="num">${b.hit}/${b.years}${nextTime(b.hit, b.years)}</td><td class="num">${num(b.med, e)}</td><td class="num">${Math.round(b.base * 100)}%</td>
         <td class="num">${Math.round(e.false_share * 100)}%</td><td class="num">${e.combos.length}/${nVar}</td>
-        <td class="small">${k ? `<b>${esc(k.verdict)}</b> · ${esc(k.mechanism || '')}` : '<span class="muted">queued</span>'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>`;
+        <td class="small">${k ? `<b>${esc(k.verdict)}</b> · ${esc(k.mechanism || '')}` : '<span class="muted">queued</span>'}</td></tr>`; }).join('') || '<tr><td colspan="10" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>${oddsNote(rows.slice(0, 150).some((r) => r.e.best.years === 10))}`;
   }
   function storiesView(el, meta, sc, stories, esc) {
     const known = stories && stories.episodes ? stories.episodes : {};
@@ -578,12 +581,12 @@
       <div class="tablewrap"><table class="grid"><thead><tr><th class="num">#</th><th>Instrument</th><th>Way</th><th>Window</th><th>Best entry</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Base</th><th class="num">Luck share</th><th>Story</th></tr></thead><tbody>
       ${shown.map((e) => { const k = known[e.id]; const b = e.best; return `<tr><td class="num">${e.rank}</td><td><span class="ss-id" data-pick="${esc(e.id)}">${esc(e.series)}</span> <span class="small muted">${esc(e.group)} · through</span>${byId.get(e.series) ? behind(byId.get(e.series), meta, esc) : ' <span class="pill missed">not in this edition</span>'}</td>
         <td class="${e.dir === 'UP' ? 'pos' : 'neg'}">${e.dir}</td><td class="small">${mmdd(e.start)} → ${mmdd(e.end)}</td><td class="small">${mmdd(b.entry)} · ${b.h}D · ${b.years}Y</td>
-        <td class="num">${b.hit}/${b.years}</td><td class="num">${num(b.med, e)}</td><td class="num">${Math.round(b.base * 100)}%</td><td class="num">${Math.round(e.false_share * 100)}%</td>
+        <td class="num">${b.hit}/${b.years}${nextTime(b.hit, b.years)}</td><td class="num">${num(b.med, e)}</td><td class="num">${Math.round(b.base * 100)}%</td><td class="num">${Math.round(e.false_share * 100)}%</td>
         <td class="small">${k ? `<b>${esc(k.verdict)}</b> · ${esc(k.mechanism || '')}` : '<span class="muted">queued</span>'}</td></tr>
         ${pick && pick.id === e.id ? `<tr class="detail"><td colspan="10">${k ? `<p>${esc(k.story || '')}</p>${k.holds_2027 ? `<p class="small"><b>Still holds in 2027?</b> ${esc(k.holds_2027)}</p>` : ''}<p class="small">${(k.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>${s.date ? ' (' + esc(s.date) + ')' : ''}`).join(' · ')}</p><p class="small muted">Confidence ${esc(k.confidence || '—')} · checked ${esc(k.verified_at || '')}</p>` : '<p class="muted">Not researched yet.</p>'}
           <p class="small">Years ${b.last_year} back to ${b.first_year}: ${b.moves.map((v) => `<span class="${fin(v) && v > 0 ? 'pos' : 'neg'}">${num(v, e)}</span>`).join(' ')}</p>
           <p class="small muted">Passing combinations (forward D × years): ${e.combos.map((c) => c[0] + 'D×' + c[1] + 'Y').join(', ')} · p vs drift ${b.p_drift} · p vs coin ${b.p_coin}</p>
-          <span class="ss-id small" data-sid="${esc(e.series)}">Open the deep dive</span></td></tr>` : ''}`; }).join('') || '<tr><td colspan="10" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>`;
+          <span class="ss-id small" data-sid="${esc(e.series)}">Open the deep dive</span></td></tr>` : ''}`; }).join('') || '<tr><td colspan="10" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>${oddsNote(shown.some((e) => e.best.years === 10))}`;
   }
 
   function analogsView(el, meta, an, esc) {
@@ -652,7 +655,7 @@
         ${meta.sha256?.['deep/'+slug(s.id)+'.json'] ? `<div class="ss-month ss-lead">${monthEnd(d,s,meta,0,hi,w,20,esc)}</div>` : ''}
         <h3 style="margin:12px 0 4px">Enter at the ${esc(meta.asof)} close, hold ${st.dh} sessions</h3>
         <div class="tablewrap"><table class="grid"><thead><tr><th>Lookback</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Average</th><th class="num">Luck</th></tr></thead><tbody>
-        ${lbs.map((lb) => { const x = stats(w.slice(0, lb)); return x ? `<tr><td>${lb === 40 ? 'All (≤40Y)' : lb + 'Y'}${x.n < lb ? ' (' + x.n + ' usable)' : ''}</td><td class="num">${hitCell(x, x.n >= lb)}</td><td class="num ${tone(x.med)}">${fmt(x.med, s)}</td><td class="num ${tone(x.avg)}">${fmt(x.avg, s)}</td><td class="num">${x.sign ? pctTxt(luck(x.hit, x.n)) : '—'}</td></tr>` : ''; }).join('')}</tbody></table></div>
+        ${lbs.map((lb) => { const x = stats(w.slice(0, lb)); return x ? `<tr><td>${lb === 40 ? 'All (≤40Y)' : lb + 'Y'}${x.n < lb ? ' (' + x.n + ' usable)' : ''}</td><td class="num">${hitCell(x, x.n >= lb)}${lb === 10 ? nextTime(x.hit, x.n) : ''}</td><td class="num ${tone(x.med)}">${fmt(x.med, s)}</td><td class="num ${tone(x.avg)}">${fmt(x.avg, s)}</td><td class="num">${x.sign ? pctTxt(luck(x.hit, x.n)) : '—'}</td></tr>` : ''; }).join('')}</tbody></table></div>${oddsNote()}
         <div class="small" style="margin:6px 0;line-height:1.9">${w.map((v, j) => (fin(v) ? `<span style="display:inline-block;min-width:92px">${d.years[j]} <b class="${tone(v)}">${fmt(v, s)}</b></span>` : '')).join('')}</div>
         <h3 style="margin:12px 0 4px">Monthly moves by year</h3><div class="tablewrap"><table class="grid ss-heat"><thead><tr><th>Year</th>${MON.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>
         ${[3, 5, 10, 20].map((lb) => `<tr><td><b>≤${lb}Y med</b></td>${MON.map((_, c) => { const x = cellStats(d.months, c, lb); return x ? `<td style="${heat(x.med, s, 'med')}" title="${x.up}/${x.n} up"><b>${fmt(x.med, s, s.unit === 'bp' ? 0 : 2)}</b> <small>n=${x.n}</small></td>` : '<td></td>'; }).join('')}</tr>`).join('')}
@@ -675,7 +678,9 @@
     document.addEventListener('visibilitychange', recheck);
     stop = () => { clearInterval(timer); document.removeEventListener('visibilitychange', recheck); };
     el.innerHTML = '<div class="muted">Loading seasonality…</div>';
+    const odds = window.MacroDeskOdds?.load(deps.rpc);
     get('meta.json').then(async meta => {
+      await odds;
       if (!live()) return;
       const read = name => get(name, meta);
       const calP = g => read('calendar_' + slug(g) + '.json');
