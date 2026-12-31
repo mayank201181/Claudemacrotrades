@@ -1,5 +1,4 @@
 """Separately dated public NBS manufacturing PMI check. Never used by a backtest."""
-from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import argparse
@@ -20,6 +19,10 @@ PREVIEW = {
     'asqw77918/Perps-news': '7c2ccf94f7df934b27c4a3577a00c15b1da0140d'
 }
 FEEDS = {
+    '448776129/news-aggregator': [('data/2026-12-31/finance.json','wire',None)],
+    'linxyes/dyxw': [('cls_latest.json','cls',None),('cls_daily.json','cls_daily',None)],
+    'choastao/xauusd-truth': [('truth_bundle.json','wscn',None)],
+    'cyw0857-rgb/gyben.github.io': [('data/jin10_news.json','jin10',None)],
     'QuarkFX/forex-economic-calendar': [
         ('output/forexfactory_21days.json','Forex Factory','Manufacturing PMI'),
         ('output/myfxbook_21days.json','Myfxbook','NBS Manufacturing PMI (Dec)')],
@@ -66,6 +69,44 @@ def preview():
     pd.DataFrame(receipts).to_csv(C/'pmi_preview_sources.csv',index=False)
 
 
+def reported(src,doc):
+    """Normalise public observation times. All Chinese local labels in UTC+8."""
+    def east(t):
+        return pd.Timestamp(t,tz='Asia/Shanghai').tz_convert('UTC').isoformat()
+    if src in {'Myfxbook','TradingView','Forex Factory'}:
+        rule, = [entry for feeds in FEEDS.values() for entry in feeds if entry[1]==src]
+        r = parse_calendar(doc,src,rule[-1])
+        rows = [] if r['actual'] is None else [dict(id=str(r['item']),source=src,
+            time=r['feed_asof_utc'],title=r['title'],content=str(r['actual']))]
+        return r['feed_asof_utc'],rows
+    if src=='wire':
+        assert doc['date']=='2026-12-31' and doc['timezone']=='Asia/Shanghai'
+        rows = [dict(id=sha256(r['id'].encode()).hexdigest()[:24],time=r['published_at'],
+                     source=r['source'],title=r['title'] or '',content=r['summary'] or r['content'] or '')
+                for r in doc['items'] if r.get('published_at')]
+        return max(pd.Timestamp(r['time']).tz_convert('UTC') for r in rows).isoformat(),rows
+    if src=='news':
+        return max(pd.Timestamp(r['time']).tz_convert('UTC') for r in doc).isoformat(),doc
+    if src=='wscn':
+        cal = doc['items']['calendar']
+        hit = [r for r in cal['data']['items'] if r.get('ticker')=='CN151359'
+               and r.get('epoch')==int(RELEASE.timestamp()) and r['country']=='CNY']
+        if not hit:
+            return cal['fetchedAt'],[]
+        r, = hit
+        assert r['event']=='12月官方制造业PMI' and float(r['previous'])==49.4
+        rows = [] if r['actual'] in ('',None) else [dict(id=r['id'],source='wscn',
+                time=cal['fetchedAt'],title=r['event'],content=str(r['actual']))]
+        return cal['fetchedAt'],rows
+    if src in ['cls','cls_daily']:
+        return east(doc['updated']),[dict(id=str(r['id']),time=east(doc['updated'][:10]+' '+r['tm']),
+              source='cls',title=r['t'],content=r.get('b') or '') for r in doc['items']]
+    if src=='jin10':
+        return east(doc['updated']),[dict(id='row-'+str(i),time=east(r['time']),
+            source=src,title='',content=r['content']) for i,r in enumerate(doc['items'])]
+    raise ValueError(src)
+
+
 def inspect(repo,label):
     key = 'pmi_scan_'+label+'_'+repo.split('/')[1]+'.json'
     inv = fetch(key,'https://api.github.com/repos/'+repo+'/git/trees/HEAD?recursive=1')
@@ -74,13 +115,13 @@ def inspect(repo,label):
     for src,title,doc,meta in documents(repo,rev,label):
         stamp = pd.Timestamp(meta['fetched'])
         assert stamp>=RELEASE
-        if src=='news':
-            latest = max(r['time'] for r in doc)
-            matches = [r for r in doc if pd.Timestamp(r['time'])>=RELEASE and
+        if title is None:
+            latest,items = reported(src,doc)
+            matches = [r for r in items if pd.Timestamp(r['time'])>=RELEASE and
                        re.search('PMI|采购经理',r['title']+' '+r['content'],re.I)]
             print(src,rev,latest,'candidates',len(matches))
             for r in matches[:24]:
-                print(r['id'],r['time'],r['source'],r['title'][:115],r['content'][:145])
+                print(r['id'],r['time'],r['source'],r['title'][:98],r['content'][:112])
         else:
             r = parse_calendar(doc,src,title)
             latest = r['feed_asof_utc']
@@ -92,7 +133,7 @@ def inspect(repo,label):
 def check(label):
     assert re.fullmatch('[A-Za-z0-9_]+',label)
     assert pd.Timestamp.now('UTC')>=RELEASE
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(5) as ex:
         jobs = [ex.submit(inspect,repo,label) for repo in FEEDS]
         out = []
         for task in jobs:
@@ -106,7 +147,12 @@ def check(label):
 
 def collect():
     checks = pd.concat([pd.read_csv(p) for p in sorted(CACHE.glob('pmi_checks_*.csv'))],ignore_index=True)
-    checks.to_csv(C/'pmi_release_sources.csv',index=False)
+    # Preserve the first byte receipt for each revision and its last recheck.
+    same = checks.groupby(['feed','url','sha256'])['fetched']
+    checks['last_checked_utc'] = same.transform('max')
+    checks['retrievals'] = same.transform('size')
+    first = checks.sort_values('fetched').drop_duplicates(['feed','url','sha256'])
+    first.to_csv(C/'pmi_release_sources.csv',index=False)
     return checks
 
 
@@ -114,19 +160,24 @@ def releases(label,value,items):
     # Item IDs are selected after reading the source and checking the series.
     # The assertions guard dates, headline semantics and numeric transcription.
     all_rows = collect()
-    q = all_rows[(all_rows.check==label)&(all_rows.feed=='news')]
-    assert len(q)==1
-    d = q.iloc[0]
-    data = json.loads(fetch(d.file,d.url).read_bytes())
     found = []
-    for item in items:
-        r, = [r for r in data if r['id']==item]
-        stamp = pd.Timestamp(r['time'])
+    for spec in items:
+        src,item = spec.split(':',1)
+        q = all_rows[(all_rows.check==label)&(all_rows.feed==src)]
+        assert len(q)==1
+        d = q.iloc[0]
+        _,data = reported(src,json.loads(fetch(d.file,d.url).read_bytes()))
+        r, = [r for r in data if str(r['id'])==item]
+        stamp = pd.Timestamp(r['time']).tz_convert('UTC')
         assert RELEASE<=stamp<=pd.Timestamp(d.fetched)
         message = r['title']+' '+r['content']
-        assert ('制造业' in message and ('PMI' in message.upper() or '采购经理' in message))
-        assert f'{value:.1f}' in message
-        found.append(dict(series='NBS Manufacturing PMI',period='2026-12',published_utc=stamp.isoformat(),
+        if src in {'wscn','Myfxbook','TradingView','Forex Factory'}:
+            assert float(r['content'])==value
+        else:
+            assert re.search(r'(?<!非)制造业',message)
+            assert 'PMI' in message.upper() or '采购经理' in message
+            assert f'{value:.1f}' in message
+        found.append(dict(series='NBS Manufacturing PMI',period='2026-12',report_or_capture_utc=stamp.isoformat(),
                           source=r['source'],item=item,actual=value,previous=49.4,
                           change=round(value-49.4,1),bucket='below' if value<50 else 'above' if value>50 else 'at',
                           archive_sha256=d.sha256,archive_url=d.url,fetched=d.fetched))
@@ -147,10 +198,17 @@ def verify():
         for r in pd.read_csv(path).itertuples():
             q = pd.read_csv(C/'pmi_release_sources.csv')
             row = q[q.url==r.archive_url].iloc[0]
-            entry, = [e for e in json.loads((CACHE/row.file).read_bytes()) if e['id']==r.item]
-            assert entry['source']==r.source and pd.Timestamp(entry['time'])==pd.Timestamp(r.published_utc)
-            assert RELEASE<=pd.Timestamp(r.published_utc)<=pd.Timestamp(r.fetched)
-            assert f'{r.actual:.1f}' in entry['content']+entry['title']
+            assert row.sha256==r.archive_sha256
+            _,items = reported(row.feed,json.loads((CACHE/row.file).read_bytes()))
+            entry, = [e for e in items if str(e['id'])==str(r.item)]
+            assert entry['source']==r.source and pd.Timestamp(entry['time'])==pd.Timestamp(r.report_or_capture_utc)
+            assert RELEASE<=pd.Timestamp(r.report_or_capture_utc)<=pd.Timestamp(r.fetched)
+            if row.feed in {'wscn','Myfxbook','TradingView','Forex Factory'}:
+                assert float(entry['content'])==r.actual
+            else:
+                assert f'{r.actual:.1f}' in entry['content']+entry['title']
+            assert abs(r.actual-r.previous-r.change)<1e-7 and r.previous==49.4
+            assert r.bucket==('above' if r.actual>50 else 'below' if r.actual<50 else 'at')
     print('PMI snapshots checked')
 
 
