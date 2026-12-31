@@ -40,6 +40,20 @@ def _open(d, *venues):
             and all(d not in _closed(v, d.year) for v in venues))
 
 
+def mof_release(saturday):
+    """Day the finance ministry publishes the week ending `saturday`: the fourth business day of the following week,
+    normally Thursday. A week with fewer than four (New Year, Golden Week) has no release and joins the next one.
+    Matches every date in the ministry's schedule for January to July 2027 (tests/test_asiaflows.py)."""
+    if saturday.weekday() != 5:
+        raise ValueError("Expected a Saturday")
+    while True:
+        week = [saturday + dt.timedelta(days=n) for n in range(2, 7)]
+        opened = [d for d in week if _open(d, "XJPX")]
+        if len(opened) >= 4:
+            return opened[3]
+        saturday += dt.timedelta(weeks=1)
+
+
 def trade_day(report):
     """NSDL files confirmed trades "on and up to the previous trading day(s)" (its note on Latest.aspx), so a report's
     flow belongs to the NSE session before the date printed on it."""

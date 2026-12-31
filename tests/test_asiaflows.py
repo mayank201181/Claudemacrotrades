@@ -375,7 +375,8 @@ def test_naver_reported_zero_survives_null_and_missing_buckets():
     ("ksd", "2026-12-25T20:00", "2026-12-26T12:00"),     # Friday's, on Saturday; KSD settles on Christmas Day
     ("ksd", "2026-12-26T12:00", "2026-12-29T12:00"),
     ("mof", "2026-12-24T08:59", "2026-12-24T09:00"),
-    ("mof", "2026-12-24T09:00", "2026-12-31T09:00"),
+    ("mof", "2026-12-24T09:00", "2027-01-07T09:00"),     # no release in the New Year week
+    ("mof", "2027-01-07T09:00", "2027-01-15T09:00"),     # Monday holiday: Friday
 ])
 def test_next_print_is_always_ahead_of_the_build(src, now, due):
     stamp = lambda x: dt.datetime.fromisoformat(x).replace(tzinfo=B.SGT)  # noqa: E731
@@ -481,3 +482,25 @@ def test_ksd_line_is_usd_and_a_krw_outflow():
     assert B.bok_check({}) == ""
     assert "+5.71bn in 2026-10 after +1.10bn in 2026-09 (75th pct of months since 2026)" in B.bok_check(
         {"2026-09": {"hh": 1096.9}, "2026-10": {"hh": 5709.2}})
+
+
+def test_mof_weeks_follow_the_ministrys_own_schedule():
+    # www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm, read 31 Dec 2026:
+    # release day -> last Saturday covered.
+    schedule = {"2027-01-07": "2027-01-02", "2027-01-15": "2027-01-09", "2027-01-21": "2027-01-16",
+                "2027-01-28": "2027-01-23", "2027-02-04": "2027-01-30", "2027-02-12": "2027-02-06",
+                "2027-02-18": "2027-02-13", "2027-02-26": "2027-02-20", "2027-03-04": "2027-02-27",
+                "2027-03-11": "2027-03-06", "2027-03-18": "2027-03-13", "2027-03-26": "2027-03-20",
+                "2027-04-01": "2027-03-27", "2027-04-08": "2027-04-03", "2027-04-15": "2027-04-10",
+                "2027-04-22": "2027-04-17", "2027-04-30": "2027-04-24", "2027-05-13": "2027-05-08",
+                "2027-05-20": "2027-05-15", "2027-05-27": "2027-05-22", "2027-06-03": "2027-05-29",
+                "2027-06-10": "2027-06-05", "2027-06-17": "2027-06-12", "2027-06-24": "2027-06-19",
+                "2027-07-01": "2027-06-26", "2027-07-08": "2027-07-03"}
+    before = dt.date(2026, 12, 19)
+    assert B.expected_asof("mof", dt.datetime(2026, 12, 31, 9, 40, tzinfo=B.SGT), set()) == before
+    for day, last in schedule.items():
+        at = lambda h: dt.datetime.fromisoformat(f"{day}T{h}").replace(tzinfo=B.SGT)  # noqa: E731
+        assert B.expected_asof("mof", at("08:59"), set()) == before
+        before = dt.date.fromisoformat(last)
+        assert B.expected_asof("mof", at("09:00"), set()) == before
+        assert B.next_print("mof", at("08:59"), set()) == at("09:00").isoformat()

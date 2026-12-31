@@ -218,14 +218,7 @@ def published(src, day, report=None):
     if src == "ksd":
         return "2026-12-01" if day == "2026-11-26" else str(d + timedelta(days=1))
     if src == "mof":
-        if d.weekday() != 5:
-            raise ValueError("Expected a Saturday")
-        while True:
-            week = [d + timedelta(days=n) for n in range(2, 7)]
-            opened = [t for t in week if context._open(t, "XJPX")]
-            if len(opened) >= 4:
-                return str(opened[3])
-            d += timedelta(weeks=1)
+        return str(context.mof_release(d))
     return day
 
 
