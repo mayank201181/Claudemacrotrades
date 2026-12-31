@@ -1100,6 +1100,11 @@ def video_seconds(video_id, api_key):
     return int(json.loads(data).get("duration") or 0)
 
 
+# "Only available in Europe and India", say the descriptions: the Gemini app broke off at once at such a stream, twice on
+# 31 Dec 2026, and saved nothing. They go to the end of its list; their captions are asked for like all others.
+REGION_LOCKED = {"CNBC International Live"}
+
+
 def length_rank(secs):
     """Shows and speeches first, then clips under three minutes, then what is too long for one run, then unknown lengths."""
     return 3 if not secs else 1 if secs < 180 else 0 if secs <= 6600 else 2
@@ -1121,8 +1126,18 @@ def waiting_list(state, date):
                     e["secs"] = secs
                     path = os.path.join(WAITING, e["video_id"] + ".json")
                     save_json(path, {**load_json(path, {}), "secs": secs})
-    # Gemini goes through the list from the top and takes about two hours of video a run; one of three hours broke the run
-    rows.sort(key=lambda e: (length_rank(e.get("secs")),
+    # Gemini goes through the list from the top and takes about two hours of video a run; one of three hours broke the run.
+    # Two runs a day do not reach the end of the list, so the title decides first, as in the open search: a court hearing on
+    # a followed news channel stood above the market shows on 31 Dec 2026. Without the scores the channel decides as before.
+    llm_key = key("deepinfra_api_key", "DEEPINFRA_API_KEY")
+    scores = {}
+    if llm_key and rows:
+        scores = _safe(score_videos, [{**e, "minutes": round((e.get("secs") or 0) / 60), "about": ""} for e in rows],
+                       llm_key, time.time() + 60)
+        scores = scores if isinstance(scores, dict) else {}
+        log(f"waiting list: {len(scores)} of {len(rows)} titles scored")
+    rows.sort(key=lambda e: (e["show"] in REGION_LOCKED, length_rank(e.get("secs")),
+                             -scores.get(e["video_id"], 0),
                              CAT_RANK.get(meta.get(e["show"], {}).get("cat"), 3),
                              TIER_RANK.get(e.get("tier") or meta.get(e["show"], {}).get("tier"), 4),
                              -e["published"].timestamp()))
