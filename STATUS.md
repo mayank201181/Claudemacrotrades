@@ -108,7 +108,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [78](docs/status/78.md) · 27 Dec · Verify first Sunday brief by 18:30 — no result recorded.
 - [71](docs/status/71.md) · 27 Dec · Confirm first revised Gemini digest reads and independent Marker comparison — no result recorded.
 - [154](docs/status/154.md) · 27 Dec · Reassess Grok prompts on the 4.8 release.
-- [140](docs/status/140.md) · 28 Dec before 15:00 · Confirm restart of NY pulse, Asia close, London open and weekly retail crowding — no result recorded.
+- [140](docs/status/140.md) · Fri 1 and Sat 2 Jan · Antigravity's check of the 25 full items on Opus and Neon, in the cloud. 13.7% of its week left 31 Dec 08:31 SGT, refresh Sun 3 Jan 05:46; its 50 web searches move to Gemini's own schedule if good enough.
 - [32](docs/status/32.md) · 28 Dec · Refresh installed Access.gs to point code emails to Admin.
 - [133](docs/status/133.md) · 28 Dec · Align Asian equity and FX closes. Fill database event and consensus gaps separately from Watch.
 - [155](docs/status/155.md) · 28 Dec · Investigate four incomplete archived editions and three outstanding ingest tests.
