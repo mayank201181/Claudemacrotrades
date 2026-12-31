@@ -1,6 +1,6 @@
 # Seasonality tab
 
-Owner's ask 15 Dec 2026, from screenshots of a Bloomberg seasonality dashboard. One tab, six views.
+Owner's ask 15 Dec 2026, from screenshots of a Bloomberg seasonality dashboard.
 
 **Data path.** `seasonality/build.py` runs as the last step of the History workflow (the only identity the private
 History store accepts), reads every series read-only, and uploads derived statistics as the artifact `seasonality`.
@@ -65,3 +65,29 @@ year's calendar by a random 30-330 days, at or below its `p_drift`, divided by r
 coin 25%/37.5%/10.9%/1.2% of single 3Y/5Y/10Y/20Y tests clear the bars, so read by `p_drift` and `false_share`.
 Published as `screen.json` on seasonality-data. Gemini researches the reason behind each episode in rank order; the
 verified stories live on the separate branch `seasonality-stories` (the data branch is force-replaced each build).
+
+## Attention signals
+
+Select **Attention signals** beside Attention to scan the next ten local closes. **Following 10 sessions**
+loads entries 11–20 on demand. Each exit is 3–10 sessions after its entry, using the same market calendar.
+Joint calendars require every leg to be open. Approximate dates use weekdays excluding 1 January and
+25 December when the calendar is missing or unsupported. Historical windows start at the close on or
+before each anniversary, with 29 February falling back to 28 February. Missing years keep their slots.
+
+By default a lookback needs all 3, 5, 10 or 20 years, at least 90% moving with its median and a median
+magnitude of at least 0.3%, 4 bp, 1 vol point or 5 pips. A flat year counts against either direction.
+Three lookbacks must qualify in one direction. A qualifying vote the other way rules out the window.
+The best window has the most votes, then the highest 10Y and 20Y hit rates, then the largest absolute
+10Y median, earliest entry and shortest hold. **Nearby** checks adjacent entries and holds within the
+displayed ten-session grid for 8/10 or better in the same direction, including unselected holds.
+
+Open a row for individual years and research from the `signals` map in `stories.json`, keyed by
+`ID|UP|YYYY-MM-DD` or `ID|DN|YYYY-MM-DD`. Tested odds appear here when available. The scanner alone
+adds missing CHF, CAD, EUR, GBP and SGD crosses against CNH on common dates with USDCNH.
+Commodity histories in points solely because of one non-positive print use percentage moves here,
+omitting windows with a non-positive endpoint.
+
+`seasonality/signals.py` writes `signals_1.json`, `signals_2.json` and the two shortlists in
+`signals_summary.txt`. Each part compares its default count with the mean and range across 20 repeats
+that shift each historical year by 30–330 days using seed 19. Each repeat counts an instrument once
+if any window passes. Attention continues to screen the whole year with looser bars and rank by luck share.

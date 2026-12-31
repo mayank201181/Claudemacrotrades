@@ -50,6 +50,8 @@ def test_partial_series_is_absent_from_all_views_and_hashes(tmp_path, monkeypatc
         if name == "screen.json":
             screen = json.loads(blob)
             assert screen["n_series"] == 1 and {e["series"] for e in screen["episodes"]} == {"BBB"}
+        elif name in ("signals_1.json", "signals_2.json"):
+            assert [s["id"] for s in json.loads(blob)["series"]] == ["BBB"]
         elif not name.startswith("deep/"):
             assert list(json.loads(blob)) == ["BBB"]
     with pytest.raises(ValueError, match="No complete"):
