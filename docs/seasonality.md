@@ -68,10 +68,13 @@ verified stories live on the separate branch `seasonality-stories` (the data bra
 
 ## Attention signals
 
-**Attention signals** is the view the tab opens on (his ask 31 Dec 2026). It scans the next ten local closes. **Following 10 sessions**
-loads entries 11–20 on demand. Each exit is 3–10 sessions after its entry, using the same market calendar.
+**Attention signals** is the view the tab opens on (his ask 31 Dec 2026). It opens on the next ten local
+closes. Choose any of 25 ten-session blocks or combine the next 50, 100 or 250 sessions. Older editions
+without `meta.signal_blocks` offer the first two blocks only. Selector dates use weekdays excluding
+1 January and 25 December. Actual entries and exits use local sessions, with exits 3–10 sessions later.
 Joint calendars require every leg to be open. Approximate dates use weekdays excluding 1 January and
-25 December when the calendar is missing or unsupported. Historical windows start at the close on or
+25 December when the calendar is missing or unsupported. Only blocks with an approximate entry
+or exit carry the ≈ mark. Historical windows start at the close on or
 before each anniversary, with 29 February falling back to 28 February. Missing years keep their slots.
 
 By default a lookback needs all 3, 5, 10 or 20 years, at least 90% moving with its median and a median
@@ -79,16 +82,35 @@ magnitude of at least 0.3%, 4 bp, 1 vol point or 5 pips. A flat year counts agai
 Three lookbacks must qualify in one direction. A qualifying vote the other way rules out the window.
 The best window has the most votes, then the highest 10Y and 20Y hit rates, then the largest absolute
 10Y median, earliest entry and shortest hold. **Nearby** checks adjacent entries and holds within the
-displayed ten-session grid for 8/10 or better in the same direction, including unselected holds: 3/8 means three
+window’s own ten-session grid for 8/10 or better in the same direction, including unselected holds: 3/8 means three
 of the eight neighbouring windows also worked. A late or mismatched price source is marked under the ticker.
 
+Grouped views require at least 80% hits and three agreeing lookbacks. Switching to one raises
+lower settings to those limits. **Best per 10 sessions** keeps one winner per instrument in each
+block, preserving each block’s research keys. **All windows** keeps every passing window.
+Sort by strength or by entry date then strength. Results appear in batches of 300, with the full
+count above the table. In grouped results dates outside the year following the as-of date include
+a two-digit year.
+
 Open a row for individual years and research from the `signals` map in `stories.json`, keyed by
-`ID|UP|YYYY-MM-DD` or `ID|DN|YYYY-MM-DD`. Tested odds appear here when available. The scanner alone
+`ID|UP|YYYY-MM-DD` or `ID|DN|YYYY-MM-DD`. An exact story takes priority, followed by the nearest entry within
+three weekdays for the same instrument and direction. Both the table and detail identify the
+researched date in that case. **Research** filters the results including these nearby matches.
+Tested odds appear in the detail when available. The scanner alone
 adds missing CHF, CAD, EUR, GBP and SGD crosses against CNH on common dates with USDCNH.
 Commodity histories in points solely because of one non-positive print use percentage moves here,
 omitting windows with a non-positive endpoint.
 
-`seasonality/signals.py` writes `signals_1.json`, `signals_2.json` and the two shortlists in
-`signals_summary.txt`. Each part compares its default count with the mean and range across 20 repeats
-that shift each historical year by 30–330 days using seed 19. Each repeat counts an instrument once
-if any window passes. Attention continues to screen the whole year with looser bars and rank by luck share.
+`seasonality/signals.py` produces 25 grids (`signals_1.json` through `signals_25.json`) and
+one default shortlist per block in `signals_summary.txt`. Grouped views load only `signals_year.json`,
+which stores each market’s 260 dates and 25 calendar flags. Its rows use zero-based entry and hold
+indices, Nearby counts and annual moves. The 80% / three votes / zero minimum subset covers every
+stricter filter. An additional opposing vote would have to contradict an adjacent qualifying
+lookback, impossible at 80% with nested samples of 3, 5, 10 and 20 years. All signal files are hashed
+in `meta.json`.
+
+Each block compares the default count with 20 repeats that shift each historical year by 30–330 days
+using seed 19. A shifted target less than 20 days before the as-of date or later moves back 365 days.
+Actual dates never move. Each repeat counts an instrument once per block if any window passes.
+Grouped comparisons sum the selected blocks within each repeat before computing the mean and range.
+The separate Attention view continues to screen the year with looser bars and rank by luck share.
