@@ -22,6 +22,12 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 ## What the code does with them
 
 - **Entry**: the close of the first full hour of trading that starts after the idea was posted. A market that is shut enters at its next open.
+- **S&P 500 and Nasdaq 100 options outside New York hours** (his words 31 Dec 2026, 14:21 SGT: "So long as it is around there, I'm okay to accept it";
+  "why doesn't it put on the trade based on futures"): the index level is the future (`fut` in `MARKETS`: ESH27, NQH27) less the median gap between
+  the two at the last three cash closes (`overnight` in `ideas.ts`), so such an option enters, and is marked, at the next hourly close round the
+  clock. The premium uses the last quoted volatility of the strikes, moved with VIX or VXN. State keeps `entry_est`, `last_est`, `exit_est`, and the page says
+  "estimate". No estimate when the gap is missing, over 3%, or older than 5 days; none after the cash close of the expiry day. A cash idea on either
+  index should name the future. When ESH27 and NQH27 end (17 Mar 2027), `fut` must move to June. Other options (ETFs) wait for New York.
 - **Feed down**: an idea past its last day stays open and stale until prices for that day are in; flat requotes of a shut market are ignored.
 - **Exit**: target when touched, stop on an hourly close (the exit rule of 23 Oct 2026), both in one hour counts as the stop; last day, 22:00 UTC;
   or the first hourly close after the model asks to close. A stop may only be tightened. New levels count from the next hour.

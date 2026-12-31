@@ -6,7 +6,7 @@
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, type Prices, reviewDue, seen, spreadBars, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkIdea, type Idea, type Market, market, overnight, type Prices, reviewDue, seen, spreadBars, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -30,6 +30,7 @@ async function price(only?: string) {
     if (m.legs) { const [a, b] = await Promise.all(m.legs.map(async (l) => bars(await chart(l.sym, '60m', '3mo'), l.sym, false))); return { h: spreadBars(m, a, b), d: [] }; }
     const p: Prices = { h: bars(await chart(m.sym, '60m', '3mo'), m.sym, false), d: wait && !fx ? bars(await chart(m.sym, '1d', '6mo'), m.sym, true) : [] };
     if (r.body.option) {
+      if (m.fut) p.h = overnight(p.h, bars(await chart(m.fut, '60m', '3mo'), m.fut, false), r.body.until);
       p.vol = bars(await chart(m.vol!, '60m', '1mo'), m.vol!, false);
       if (wait) {
         const irx = bars(await chart('^IRX', '1d', '1mo'), '^IRX', true).at(-1);

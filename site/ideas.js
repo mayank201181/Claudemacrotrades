@@ -39,6 +39,8 @@
     const n = late(x.s.last_at);
     return n ? `<em class="warn">price of ${day(x.s.last_at)}, stale by ${n} day${n > 1 ? 's' : ''}</em>` : '';
   }
+  // Outside New York hours the level of the S&P 500 or Nasdaq 100 behind an option comes from the future and is an estimate.
+  const guess = (on) => (on ? '<br>estimate' : '');
   const id = (x) => `${x.model[0].toUpperCase()}${x.n}`;
   function legs(x) {
     const k = x.s.K, L = x.body.option.legs, at = (l, i) => (k ? px(x, k[i].k) : px(x, l.level));
@@ -57,13 +59,13 @@
     const s = x.s;
     if (s.last == null) return ['', 'no price yet'];
     const time = `${day(s.last_at)} ${sgt(s.last_at).slice(11, 16)}`;
-    return [brief(x, s.last), `${option(x) && s.val != null ? `premium ${s.val.toFixed(2)}<br>` : ''}${late(s.last_at) ? `<em class="warn">${time}</em>` : time}`];
+    return [brief(x, s.last), `${option(x) && s.val != null ? `premium ${s.val.toFixed(2)}<br>` : ''}${late(s.last_at) ? `<em class="warn">${time}</em>` : time}${guess(s.last_est)}`];
   }
   function cells(x, px = brief) {
     const s = x.s, wait = x.status === 'waiting', L = lv(x), first = s.lv?.[0];
     if (option(x)) {
       const width = s.K?.length > 1 ? Math.abs(s.K[0].k - s.K[1].k) : null;
-      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}`] : ['', ''], stop: [`−${size(x).toFixed(1)}R`, 'all the premium'],
+      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}${guess(s.entry_est)}`] : ['', wait ? 'next hour close' : ''], stop: [`−${size(x).toFixed(1)}R`, 'all the premium'],
         target: width && s.prem ? [`+${((width / s.prem - 1) * size(x)).toFixed(1)}R`, 'most it can make'] : ['None', 'held to expiry'] };
     }
     const far = (k) => (L ? [px(x, L[k]), atr(x, L[k]) + (L[k] !== first[k] ? ', moved' : '')] : x.body[k]?.level ? [px(x, x.body[k].level), ''] : ['', asked(x.body[k])]);
@@ -121,10 +123,11 @@
       ${h ? `<p class="muted small">Past = every session since ${esc(h.from.slice(0, 4))} with a stop ${h.stop_atr} and a target ${h.target_atr} ATR away, over ${h.days} sessions. Cases = those that do not overlap. Trend like now: ${esc(h.alike_is || 'not known')}.</p>` : ''}`;
   }
   function card(x, esc) {
-    const s = x.s, c = cells(x, px), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
+    const s = x.s, est = s.last_est || s.entry_est || s.exit_est, c = cells(x, px), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
     return `<p class="muted small">${id(x)}, ${WHO[x.model]}, ${esc(x.body.cls)}, posted ${when(x.posted)}</p><h2>${esc(title(x))}</h2><p>${state(x)}</p>
       <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${['open', 'waiting'].includes(x.status) && s.last != null ? box('Current', [px(x, s.last), current(x)[1]]) : ''}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), x.body.kind === 'curve' ? '' : `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
       ${x.body.note ? `<p class="small muted">${esc(x.body.note)} Stop and target both count on an hourly close.</p>` : ''}
+      ${est ? '<p class="small muted">Estimate: New York was shut at that hour, so the index level is its future less the gap between the two at the last three New York closes, and the premium uses the last quoted volatility of the strikes. It is not a traded option price.</p>' : ''}
       ${x.body.hedge ? `<h3>Why this hedge</h3><p><b>Covers:</b> ${esc(x.body.hedge.covers)}</p><p><b>Costs:</b> ${esc(x.body.hedge.cost)}</p><p><b>Saves:</b> ${esc(x.body.hedge.saves)}</p><p><b>Plan:</b> ${esc(x.body.hedge.plan)} Looked at again ${when(x.body.hedge.review)}.</p>` : ''}
       ${WHY.filter(([k]) => String(x.body.why?.[k] || '').trim()).map(([k, n]) => `<h3>${n}</h3>${paras(x.body.why[k], esc)}`).join('')}
       <h3>What would prove it wrong</h3>${paras(x.body.wrong, esc)}${odds(x, esc)}
@@ -194,7 +197,7 @@
     const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
         ${picks('who', [['fable', 'Fable'], ['neon', 'Neon'], ['', 'Both']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
-      <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
+      <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. For S&P 500 and Nasdaq 100 options outside New York hours the level is an estimate from the future, and says so. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
     if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
     el.innerHTML = html; el.dataset.ideas = html;
     el.querySelectorAll('button[data-set]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.set] = b.dataset.to; again(); }));

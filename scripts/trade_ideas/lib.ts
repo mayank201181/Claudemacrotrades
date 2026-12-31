@@ -1,6 +1,6 @@
 // Prices for the Trade ideas round, from the same rules as the live job. Node 22, no packages.
 import { execFile } from 'node:child_process';
-import { atr20, bars, type Market, sessions, spreadBars, unpriceable } from '../../supabase/functions/_shared/ideas.ts';
+import { atr20, bars, type Market, overnight, sessions, spreadBars, unpriceable } from '../../supabase/functions/_shared/ideas.ts';
 import { type Bar, barDate, completeDaily } from '../../supabase/functions/_shared/marks.ts';
 import { fetchYahooChart } from '../../supabase/functions/_shared/yahoo.ts';
 
@@ -29,9 +29,11 @@ export async function load(m: Market, past = true): Promise<Loaded> {
     return { m, last: h.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist, vol: null, no: unpriceable(m, h, [], Date.now()) };
   }
   const now = Date.now(), fx = /=X$/.test(m.sym);
-  const [h, d, H, v] = await Promise.all([fetchYahooChart(m.sym, '60m', '3mo'), fx ? null : fetchYahooChart(m.sym, '1d', '6mo'), past ? history(m.hist ?? m.sym) : [], m.vol ? fetchYahooChart(m.vol, '60m', '5d') : null]);
+  const [h, d, H, v, f] = await Promise.all([fetchYahooChart(m.sym, '60m', '3mo'), fx ? null : fetchYahooChart(m.sym, '1d', '6mo'), past ? history(m.hist ?? m.sym) : [], m.vol ? fetchYahooChart(m.vol, '60m', '5d') : null, m.fut ? fetchYahooChart(m.fut, '60m', '1mo') : null]);
   const hourly = bars(h.json, m.sym, false), daily = d ? bars(d.json, m.sym, true) : [], s = sessions(hourly, daily, m.sym, now);
-  return { m, last: hourly.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist: completeDaily(H as Bar[], now), vol: v ? bars(v.json, m.vol!, false).at(-1)?.c ?? null : null, no: unpriceable(m, hourly, daily, now) };
+  // Outside New York hours the S&P and Nasdaq level is the estimate from the future, the one an option is entered at.
+  const live = f ? overnight(hourly, bars(f.json, m.fut!, false), '2099-01-01') : hourly;
+  return { m, last: live.at(-1) ?? null, atr: atr20(s), session: s.at(-1)?.sd ?? '', hist: completeDaily(H as Bar[], now), vol: v ? bars(v.json, m.vol!, false).at(-1)?.c ?? null : null, no: unpriceable(m, hourly, daily, now) };
 }
 export async function many(list: Market[], past = true): Promise<Loaded[]> {
   const out: Loaded[] = [];
