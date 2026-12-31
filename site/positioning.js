@@ -103,6 +103,9 @@
     return s + body;
   };
   const fmtPx = (v) => { const x = num(v); if (x == null) return '—'; const a = Math.abs(x); return a >= 1000 ? x.toFixed(1) : a >= 10 ? x.toFixed(2) : x.toFixed(4); };
+  // A monthly row is stored under the first day of its month but holds the month-end (or full-month) figure: name the month.
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dayTxt = (r) => { const m = r.f === 'M' && /^(\d{4})-(\d{2})-\d{2}$/.exec(r.d || ''); return m ? `${MONTHS[Number(m[2]) - 1]} ${m[1]}` : r.d || ''; };
   const pctTxt = (p) => (num(p) == null ? '—' : String(Math.round(num(p) * 100)));
   const move = (r, v) => { const x = num(v); if (x == null) return '—'; return r.rates ? `${x > 0 ? '+' : ''}${x.toFixed(0)}bp` : `${x > 0 ? '+' : ''}${x.toFixed(1)}%`; };
   const notable = (r) => (num(r.ext) || 0) !== 0 || (num(r.div) || 0) !== 0 || (r.rec && r.kind !== 'oi' && r.kind !== 'official');
@@ -162,9 +165,9 @@
       ? `${move(r, r.move_win)}<span class="muted small"> ${p4}</span>${r.move_since != null ? ` · ${move(r, r.move_since)}<span class="muted small"> since</span>` : ''}`
       : '<span class="muted">—</span>';
     return `<tr class="click" data-id="${esc(id)}" data-series="${esc(r.id)}">
-      <td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.px_lbl || '')} · ${esc(r.d || '—')}</div>${r.stale ? `<div class="pill void">${esc(r.delay || 'STALE')}</div>` : ''}</td>
+      <td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.px_lbl || '')} · ${esc(dayTxt(r) || '—')}</div>${r.stale ? `<div class="pill void">${esc(r.delay || 'STALE')}</div>` : ''}</td>
       <td style="min-width:220px">${esc(r.label)}<div class="muted small"><span class="pill closed"${r.caveat ? ` title="${esc(r.caveat)}"` : ''}>${esc(KIND[r.kind] || r.kind)}${r.caveat ? ' ⓘ' : ''}</span>${r.kind === 'basis' ? ' not a view on yields' : ''}</div></td>
-      <td class="num">${latest}<div class="muted small">${esc(r.d || '')}${r.age != null ? ` · ${esc(String(r.age))}d` : ''}</div></td>
+      <td class="num">${latest}<div class="muted small">${esc(dayTxt(r))}${r.age != null ? ` · ${esc(String(r.age))}d` : ''}</div></td>
       <td class="num">${chg}<div class="muted small">${r.kind === 'flow' && r.basis !== 'change' ? '' : `${p1} · ${p4}`}</div></td>
       <td>${pctBar(r)}</td>
       <td class="num">${num(r.z) == null ? '—' : `${num(r.z) > 0 ? '+' : ''}${num(r.z).toFixed(1)}`}</td>
@@ -381,7 +384,7 @@
         <p class="note">Each series is ranked against its own last 3 years (percentile 0-100, the 3-year low to the high); "History" uses all available observations, with years shown per series. CFTC FX uses Legacy non-commercial net as % of OI. Rates and equity futures use TFF contracts, commodities use managed money. This board uses three calendar years of observations. The CFTC tab uses up to 156 weekly reports. Everything is in market terms: for USDJPY "long JPY", for bonds "long" means long the bond (yields lower). EXTREME = at or beyond the 90th or 10th percentile. DIVERGENCE = over the last 4 weeks (20 sessions, or 3 months for monthly data) the positioning moved at least half its usual amount one way while the price moved at least 0.5 sigma the other. Leveraged funds' Treasury futures are the cash-futures basis trade, shown but never read as a view on yields. Click a row for the 3-year chart.</p>
         ${stand.length ? `<h2 class="sec" style="margin-top:14px">What stands out</h2>
         <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Series</th><th>Read</th><th title="percentile in its own last 3 years">3y pct</th><th title="percentile in its full history">History pct</th><th>As of</th><th>Price since</th></tr></thead><tbody>
-          ${stand.map((r) => `<tr class="click" data-jump="${esc(r.id)}"><td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.d || "—")}</div></td><td>${esc(r.label)}</td><td>${esc(reading(r))} ${pills(r, esc)}</td><td class="num">${pctTxt(r.pct)}</td><td class="num">${pctTxt(r.pct_all)}</td><td class="mono" style="white-space:nowrap">${esc(r.d || '')}</td><td class="num">${r.move_since != null ? `${esc(r.px_lbl || '')} ${move(r, r.move_since)}` : '—'}</td></tr>`).join('')}
+          ${stand.map((r) => `<tr class="click" data-jump="${esc(r.id)}"><td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(dayTxt(r) || "—")}</div></td><td>${esc(r.label)}</td><td>${esc(reading(r))} ${pills(r, esc)}</td><td class="num">${pctTxt(r.pct)}</td><td class="num">${pctTxt(r.pct_all)}</td><td class="mono" style="white-space:nowrap">${esc(dayTxt(r))}</td><td class="num">${r.move_since != null ? `${esc(r.px_lbl || '')} ${move(r, r.move_since)}` : '—'}</td></tr>`).join('')}
         </tbody></table></div>` : ''}
         <div class="toolbar" style="margin-top:16px"><h2 class="sec" style="margin:0">All series</h2>
           <div class="seg filterseg" id="posGrp">${GROUPS.map((g) => `<button data-g="${g}" class="${g === grp ? 'active' : ''}">${g}</button>`).join('')}</div>
