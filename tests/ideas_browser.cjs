@@ -47,7 +47,7 @@ const DATA = { ideas: [
     assert.equal(await p.locator('.ti-table th').count(), 7);
     assert.ok(await p.evaluate(() => [...document.querySelectorAll('.ti-table td')].every((c) => c.scrollWidth <= c.clientWidth + 1)), 'no cell runs into the next');
     const ids = () => p.$$eval('.ti-table td:first-child', (x) => x.map((y) => y.textContent)), t = (i) => p.innerText(`.ti-table tbody tr:nth-child(${i})`);
-    assert.deepEqual(await ids(), ['F5', 'F4', 'N3', 'N2']);
+    assert.deepEqual(await ids(), ['F5', 'F4', 'N3', 'N2']); assert.deepEqual(await p.$$eval('[data-set="who"]', (x) => x.map((y) => y.textContent)), ['Fable', 'Neon', 'Both']);
     assert.match(await t(1), /next open[\s\S]*1\.5 ATR[\s\S]*3 ATR/); assert.match(await t(2), /Short OKA\/YEN[\s\S]*\+1\.4R[\s\S]*1\.0626[\s\S]*moved/); assert.match(await t(3), /59,315\s+1\.5 ATR\s+64,715\s+3\.0 ATR/); assert.match(await t(4), /call spread 40\.00 \/ 44\.00[\s\S]*premium 1\.20[\s\S]*\+2\.3R/);
     assert.match(await p.innerText('.ti-stats'), /6 entered, 1 profitable, 2 unprofitable, 3 still open, and 1 hedge/);
     await p.click('[data-why="F4"]'); await fits('why', '#tiSheet'); await shot('why');
@@ -55,7 +55,7 @@ const DATA = { ideas: [
     assert.equal(await p.locator('#tiSheet a[href^="javascript"]').count(), 0); await p.click('.ti-close');
     await p.click('[data-why="N2"]'); await fits('option', '#tiSheet'); assert.match(await p.innerText('#tiSheet'), /40\.00 at 31\.0%, 44\.00 at 28\.0%/); await p.click('.ti-close');
     await p.click('.ti-stats'); await fits('stats', '#tiSheet'); await shot('stats');
-    const s = await p.innerText('#tiSheet'); assert.match(s, /Entered\s+6\s+3\s+3/); assert.match(s, /Total\s+\+0\.5R\s+\+0\.8R\s+−0\.3R/); assert.match(s, /Only 3 closed/); assert.match(s, /Still free\s+–\s+49\.0R\s+47\.2R/); assert.match(s, /Long zebras\s+3\.0R\s+1\.0R\s+2\.0R/); assert.match(s, /Hedges\s+0 of 1 won, −0\.5R/); assert.match(s, /Over 1R\s+0 of 1 won, −0\.3R/); await p.click('.ti-close');
+    const s = await p.innerText('#tiSheet'); assert.match(s, /Fable\s+Neon\s+Both\s+Entered\s+3\s+3\s+6/); assert.match(s, /Total\s+\+0\.8R\s+−0\.3R\s+\+0\.5R/); assert.match(s, /Only 3 closed/); assert.match(s, /Budget for the year\s+50\.0R\s+50\.0R\s+100\.0R[\s\S]*Still free\s+49\.0R\s+47\.2R\s+–/); assert.match(s, /Long zebras\s+1\.0R\s+2\.0R\s+3\.0R/); assert.match(s, /Hedges\s+–\s+0 of 1 won, −0\.5R/); assert.match(s, /Over 1R\s+–\s+0 of 1 won, −0\.3R/); await p.click('.ti-close');
     await p.click('[data-set="view"][data-to="closed"]'); await fits('closed'); assert.deepEqual(await ids(), ['F3', 'N1', 'F2', 'N4', 'F1']); assert.match(await t(1), /Target .* at 64,715 \+2\.0R/); assert.match(await t(5), /Not entered/); await shot('closed');
     await p.selectOption('select[data-set="sort"]', 'worst'); assert.equal((await ids())[0], 'F2');
     await p.click('[data-set="who"][data-to="neon"]'); assert.deepEqual(await ids(), ['N4', 'N1']); await p.click('[data-why="N4"]'); await fits('hedge', '#tiSheet'); assert.match(await p.innerText('#tiSheet'), /Hedge: Long Zebra bonds[\s\S]*Covers: Idea N3[\s\S]*looked at again and kept/i); await p.click('.ti-close'); await p.selectOption('select[data-set="cls"]', 'Bonds'); assert.match(await p.innerText('.ti-empty'), /No closed idea/);

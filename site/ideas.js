@@ -141,18 +141,18 @@
   // As in the live job: an open or waiting idea can still lose the way to its present stop, or its premium.
   const risk = (x) => (!['open', 'waiting'].includes(x.status) ? 0 : !x.s.lv ? size(x) : size(x) * Math.max(0, ((x.body.side === 'short' ? -1 : 1) * (x.s.entry - lv(x).stop)) / Math.abs(x.s.entry - x.s.lv[0].stop)));
   function budget(cols, head) {
-    const both = cols.map(([, , r], i) => ({ i, net: Math.min(0, sum(r.filter((x) => x.status === 'closed').map(won))), risk: sum(r.map(risk)) }));
-    const line = (n, f) => `<tr><td>${n}</td>${both.map((s) => `<td>${f(s)}</td>`).join('')}</tr>`, live = cols[0][2].filter((x) => risk(x) > 0), bets = [...new Set(live.map((x) => x.body.bet || 'Not named'))];
+    const both = cols.map(([name, , r]) => ({ two: name === 'Both', net: Math.min(0, sum(r.filter((x) => x.status === 'closed').map(won))), risk: sum(r.map(risk)) }));
+    const line = (n, f) => `<tr><td>${n}</td>${both.map((s) => `<td>${f(s)}</td>`).join('')}</tr>`, live = cols[2][2].filter((x) => risk(x) > 0), bets = [...new Set(live.map((x) => x.body.bet || 'Not named'))];
     const of = (rows, b) => sum(rows.filter((x) => (x.body.bet || 'Not named') === b).map(risk)), abs = (v) => `${v.toFixed(1)}R`;
-    return `<h3>Risk budget for 2027</h3><table class="ti-mini">${head}${line('Budget for the year', (s) => abs(s.i ? 50 : 100))}${line('Lost so far, net', (s) => (s.i ? abs(-s.net) : '–'))}${line('At risk now', (s) => abs(s.risk))}${line('Still free', (s) => (s.i ? abs(50 + s.net - s.risk) : '–'))}</table>
+    return `<h3>Risk budget for 2027</h3><table class="ti-mini">${head}${line('Budget for the year', (s) => abs(s.two ? 100 : 50))}${line('Lost so far, net', (s) => (s.two ? '–' : abs(-s.net)))}${line('At risk now', (s) => abs(s.risk))}${line('Still free', (s) => (s.two ? '–' : abs(50 + s.net - s.risk)))}</table>
       ${bets.length ? `<h3>At risk now, by bet</h3><table class="ti-mini">${head}${bets.sort((a, b) => of(live, b) - of(live, a)).map((b) => `<tr><td>${live[0].esc(b)}</td>${cols.map(([, , r]) => `<td>${abs(of(r, b))}</td>`).join('')}</tr>`).join('')}</table>` : ''}`;
   }
   const mention = (rows) => { const s = stats(views(rows)), h = rows.filter((x) => x.body.hedge && x.s.entry_at).length; return `${s.entered} entered, ${s.win} profitable, ${s.loss} unprofitable, ${s.open} still open${h ? `, and ${h} hedge${h > 1 ? 's' : ''}` : ''}`; };
   function statCard(all) {
-    const cols = [['Both', all], ['Fable', all.filter((x) => x.model === 'fable')], ['Neon', all.filter((x) => x.model === 'neon')]].map(([n, r]) => [n, stats(views(r)), r]);
+    const cols = [['Fable', all.filter((x) => x.model === 'fable')], ['Neon', all.filter((x) => x.model === 'neon')], ['Both', all]].map(([n, r]) => [n, stats(views(r)), r]);
     const row = (n, f) => `<tr><td>${n}</td>${cols.map(([, s]) => `<td>${f(s) ?? '–'}</td>`).join('')}</tr>`, rr = (k) => (s) => (s[k] == null ? '–' : `<span class="${tone(s[k])}">${R(s[k])}</span>`), n = (k) => (s) => s[k];
-    const head = `<tr><th></th>${cols.map(([c]) => `<th>${c}</th>`).join('')}</tr>`, one = cols[0][1];
-    const split = (name, groups, hedges) => { const g = groups.map(([label, test]) => [label, cols.map(([, , r]) => stats((hedges ? r : views(r)).filter(test)))]).filter(([, s]) => s[0].entered);
+    const head = `<tr><th></th>${cols.map(([c]) => `<th>${c}</th>`).join('')}</tr>`, one = cols[2][1];
+    const split = (name, groups, hedges) => { const g = groups.map(([label, test]) => [label, cols.map(([, , r]) => stats((hedges ? r : views(r)).filter(test)))]).filter(([, s]) => s[2].entered);
       return g.length ? `<h3>${name}</h3><table class="ti-mini">${head}${g.map(([l, s]) => `<tr><td>${l}</td>${s.map((v) => `<td>${v.entered ? `${v.win} of ${v.done} won${v.done ? `, <span class="${tone(v.total)}">${R(v.total)}</span>` : ''}` : '–'}</td>`).join('')}</tr>`).join('')}</table>` : ''; };
     const span = (x) => (Date.parse(x.body.until) - Date.parse(x.d)) / 864e5;
     return `<h2>All stats</h2><p class="muted small">Each book has 50R for 2027, counted from the first idea on 31 Dec 2026. An idea risks 1R as a rule, 0.5R or 2R by conviction, from entry to its first stop, or the premium of an option. Price only: no carry, no costs.</p>
@@ -183,7 +183,7 @@
     const closed = rows.filter((x) => ['closed', 'void'].includes(x.status)).sort((a, b) => (b.s.exit_at ?? +new Date(b.posted)) - (a.s.exit_at ?? +new Date(a.posted))).sort(order), again = () => draw(el, deps);
     const seen = Math.max(0, ...open.map((x) => x.s.last_at || 0)), body = { open: () => table(open, esc, all.length ? 'No open idea in this selection.' : 'No idea yet. The first round is on Thursday 31 December, by 11:00 in Singapore.'), closed: () => table(closed, esc, 'No closed idea in this selection.'), changes: () => changes(rows, esc) }[ui.view]();
     const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
-        ${picks('who', [['', 'Both'], ['fable', 'Fable'], ['neon', 'Neon']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
+        ${picks('who', [['fable', 'Fable'], ['neon', 'Neon'], ['', 'Both']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
       <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
     if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
