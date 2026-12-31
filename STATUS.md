@@ -71,7 +71,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [154](docs/status/154.md) · 27 Dec · Confirm X call caps for both routines.
 - [134](docs/status/134.md) · 29 Dec · Review the eleven remaining Opus reading jobs. Keep them running pending approval.
 - [157](docs/status/157.md) · 29 Dec · Choose the permanent News writer after the shared-package comparison.
-- [139](docs/status/139.md) · 31 Dec · Grok sweeps: keep all three with two edits. "Missed" idle since 26 Dec, it looks for the old page name.
 
 ### Checks, builds and dates
 - [31](docs/status/31.md) · 27 Nov · Add the second source field to the Exa prompt on replacement — no result recorded.
@@ -128,7 +127,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [163](docs/status/163.md) · 1 Jan · Nights run in the cloud, laptop closed (first one 31 Dec). Move the daily Codex study off the laptop; keep branch `claude/project-thread-ld8k01`, the cloud machine loads its program from it.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.
-- [139](docs/status/139.md) · Around 31 Dec · Judge unique finds. At next approved edit split late news, search More and exclude deals from Asia Colour.
 - [78](docs/status/78.md) · 1 Jan · Score D10b through 31 Dec. Put available updates in the 3 Jan brief.
 - [62](docs/status/62.md) · 2 Jan · Confirm FX, Hybrid and Vol end on 31 Dec without false stale flags.
 - [146](docs/status/146.md) · 2 Jan · Deliver first Saturday look-back after catch-up from 28 Dec.
