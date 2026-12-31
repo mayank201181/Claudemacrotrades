@@ -172,7 +172,7 @@
 | [159](159.md) | Vol percentile maps (C60) | live | Gamma 1M on Analytics > Maps since 30 Dec. 5-day median vols first, latest day one tap away. Other maps off, reasons inside. |
 | [160](160.md) | Trade ideas tab | live | Fable 5.2 max and Neon, two rounds a day from 31 Dec. |
 | [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube show Opus 5.6, Codex, Grok, Neon and open on Opus. |
-| [162](162.md) | Opus digests from Codex's notes | open | Second trial Fri 1 Jan 05:16, about 25 transcripts. Normal digests run unchanged. |
+| [162](162.md) | Opus digests from Codex's notes | open | Second trial done 1 Jan: 29% of the cost, thinner. His choice open; normal digests run unchanged. |
 | [163](163.md) | Night without the laptop | open | First whole night in the cloud done 31 Dec. Daily Codex study still starts from the laptop. |
 | [164](164.md) | Daily against weekly on Trend and Technicals | done | Live 31 Dec. Study C62: a map, not a signal. |
 | [165](165.md) | Seasonality: Attention signals view | open | Built 31 Dec. Reasons column filled by the seasonals research. |
