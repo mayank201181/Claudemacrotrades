@@ -11,7 +11,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 | Piece | When | Current state |
 |---|---|---|
-| [News](docs/status/157.md) | Package closes when both source checks are in, about 07:50 to 08:00 | Opens on Neon. Buttons Neon and Opus 5.6 (Grok and Codex pages ended 30 Dec). 25 items a page, the rest in a closed list. Opus page written in its own thread from 31 Dec, no Duet. Code publishes from Drive. |
+| [News](docs/status/157.md) | Package closes when both source checks are in, about 07:50 to 08:00 | Opens on Neon. Buttons Neon and Opus 5.6 (Grok and Codex pages ended 30 Dec). 25 items a page, the rest in a closed list. AI funding split paragraph daily from 1 Jan. Opus page written in its own thread from 31 Dec, no Duet. Code publishes from Drive. |
 | Writers | 30–31 Dec, pages about 30 to 40 minutes after the package | From 31 Dec two: Opus 5.6 high in its own thread and Neon, from one shared package. The Opus mail carries the full page with charts. |
 | Readers | Overnight | From the night to 1 Jan Codex alone, twice; Grok's reading is paused (his words 31 Dec 08:43), but from 1 Jan it makes market notes for Fable's trade ideas ([151](docs/status/151.md)), Neon in the Gemini app is the backup. Neon in the Gemini app checks Codex's notes from tonight ([136](docs/status/136.md)); what it cannot finish goes to the writers marked unchecked (31 Dec 08:51). Codex and Grok have buttons beside the Opus 5.6 and Neon digests on YouTube and Podcast ([161](docs/status/161.md)); lists on Substack too. |
 | [Codex](docs/status/151.md) | Nightly 00:25 to about 07:35 | Reads all sources twice, checks no notes, on the cloud machine, Mac closed; worked on 31 Dec. |
