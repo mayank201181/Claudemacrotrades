@@ -64,6 +64,8 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
       assert.deepEqual(await p.$$eval('#stBy small', (x) => x.map((y) => y.textContent)), ['1', '1', '0']);
       await p.click('#stBy [data-by="gemini"]');
       assert.deepEqual(await p.$$eval('.st-links a', (x) => x.map((y) => y.href)), ['https://example.test/d']);
+      await p.fill('#stQ', 'two tests');
+      assert.equal(await p.getAttribute('#stBy [data-by="opus"]', 'aria-selected'), 'true', 'a search goes to the button that has the hit');
       await p.fill('#stQ', '');
       await p.click('#stBy [data-by="opus"]');
       assert.match(await p.innerText('.st-card'), /Takeaway: Weak\.[\s\S]*Giraffe line/);
