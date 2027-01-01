@@ -63,6 +63,9 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
 
   o.press('neon_writer');
   await until(() => /Made-up neon_writer 2026-12-26/.test(o.feedText()), 'Neon');
+  // Behind the plus sign: a second tap goes back to the one page.
+  o.press('neon_writer'); await until(() => /Made-up opus_writer 2026-12-26/.test(o.feedText()), 'Opus again'); o.press('neon_writer');
+  await until(() => /Made-up neon_writer 2026-12-26/.test(o.feedText()), 'Neon');
   assert.deepEqual(o.days('#feedDate'), ['2026-12-26', '2026-12-25'], 'only the days it has');
 
   // Opus alone, the other pages of 25 Dec, and Fable's, under Sources.

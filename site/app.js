@@ -820,7 +820,8 @@
     else { state.book = m; store('model', m); }
     state.date = null; state.open.clear(); syncChrome(); render();
   }
-  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model)));
+  // News is one page, Opus 5.6; Neon's own page stands behind a plus sign, and a second tap closes it (owner's ask, 1 Jan 2027, 16:16 SGT).
+  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model === 'neon_writer' && ownThemes() && state.page === 'neon_writer' && !$('#modelSeg [data-model="opus_writer"]').hidden ? 'opus_writer' : b.dataset.model)));
   document.querySelectorAll('.tt-about').forEach((b) => (b.onclick = () => { notesOpen = !notesOpen; syncChrome(); }));
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
