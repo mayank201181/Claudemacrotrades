@@ -3,6 +3,7 @@ import calendar,re
 from html.parser import HTMLParser
 from datetime import date
 from urllib.parse import urljoin
+from rbi_live import classic
 class Table(HTMLParser):
  def __init__(self):super().__init__();self.rows=[];self.row=[];self.cell=None;self.link=None;self.links=[]
  def handle_starttag(self,t,a):
@@ -21,7 +22,7 @@ def read(b):
 def discover(b,row):
  picked=[urljoin(row['url'],a) for a,n in read(b).links if n.strip().lower()=='external debt' and re.search(r'PressReleaseDisplay\.aspx\?prid=',a,re.I)]
  if len(set(picked))!=1:raise ValueError('Could not uniquely identify the RBI debt release')
- return picked[0]
+ return classic(picked[0])
 def end(m,y):
  mon=next(i for i in range(1,13) if calendar.month_name[i].lower().startswith(m.lower()[:3]));return date(y,mon,calendar.monthrange(y,mon)[1]).isoformat()
 def number(x):return float(x.rstrip('#* ').replace(',',''))
