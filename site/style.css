@@ -65,6 +65,7 @@ button.icon { padding: 4px 8px; }
 #feedBody[data-brief="ahead"] :is([data-brief-part]:not([data-brief-part="ahead"]), [data-brief-has]:not([data-brief-has~="ahead"]), .tt-group > h3),
 #feedBody:not([data-brief]) .brief-next { display: none; }
 #feedBody:is([data-brief="signals"], [data-brief="shows"], [data-brief="ahead"]) .brief-first { border-top: 0; padding-top: 0; }
+@media (max-width: 480px) { #briefSeg button { padding-inline: 7px; } } /* the four stay beside Sign out, one row less */
 .brief-next { margin: 14px 0 24px; color: var(--muted); }
 .item-ref { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .bar-tool { border: none; background: transparent; padding: 6px 8px; color: var(--muted); }
