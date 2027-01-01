@@ -72,7 +72,7 @@ function load(page) {
   assert.match($('.rest-note[data-about]').textContent, /Made again, mailed 15:40 SGT\. Show the page of 08:55 SGT/);
   $('#feedBody [data-mail="c1"]').click();
   await until(() => /carbon morning/.test(o.body()), 'the morning page');
-  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours 2', 'Second day 1', 'Also seen, one line each 1']);
+  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours', 'Second day', 'Also seen, one line each']);
   assert.equal($('.rest-note').hasAttribute('data-about'), false); assert.match($('.rest-note').textContent, /Earlier page of this day, mailed 08:55 SGT/);
   $('#latestPage').click();
   await until(() => /carbon again/.test(o.body()), 'back to the newest');
@@ -85,7 +85,7 @@ function load(page) {
   // The Opus page as data has the same form.
   $('#sourceTabs [data-tab="olderpages"]').click(); o.press('opus');
   await until(() => /Kappa/.test($('#themesBody').textContent), 'Opus page');
-  assert.deepEqual(o.heads('#themesBody'), ['New in the last 24 hours 1', 'Miscellaneous 1']);
+  assert.deepEqual(o.heads('#themesBody'), ['New in the last 24 hours', 'Miscellaneous']);
   assert.match($('#themesBody [data-about]').textContent, /Key line/); assert.match($('#themesBody .tt-days').textContent, /Kappa[\s\S]*Lambda[\s\S]*Left out/);
   assert.doesNotMatch($('#themesBody').textContent, LABELS);
   $('#mainTabs [data-tab="themes"]').click(); o.press('neon_writer');
