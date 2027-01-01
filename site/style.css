@@ -57,8 +57,9 @@ button.icon { padding: 4px 8px; }
 #modelSeg { flex-wrap: wrap; }
 #modelSeg button { line-height: 1.2; }
 #modelSeg small { display: block; }
-#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"] { font-size: 13px; font-weight: 400; box-shadow: none; }
-#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"] span::before { content: '+ '; }
+#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"] { min-width: 40px; }
+#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"]:not(.active) :is(span, small) { display: none; }
+#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"]:not(.active)::before { content: '+'; font-size: 17px; }
 #modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"].active span::before { content: '− '; }
 #modelSeg small:empty, #freshness:empty { display: none; }
 .bar-tool { border: none; background: transparent; padding: 6px 8px; color: var(--muted); }

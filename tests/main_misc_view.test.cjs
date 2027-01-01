@@ -27,7 +27,7 @@ function load(page) {
   const w = new JSDOM(shell, { url: 'https://desk.test/', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window;
   const RealDate = w.Date, at = Date.parse('2026-12-25T08:00:00Z');
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
-  w.sessionStorage.setItem('page', page);
+  w.sessionStorage.setItem('page', `${page} 2026-12-25`);
   w.matchMedia = () => ({ matches: false, addEventListener() {} }); w.scrollTo = () => {};
   w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
   w.DASH_CONFIG = { supabaseUrl: 'https://example.test', supabaseKey: 'test' };
