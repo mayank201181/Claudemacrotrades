@@ -21,6 +21,12 @@ const c = (k, n, s, m, g, x = {}) => ({ k, n, a: 'Zoo Weekly', d: g, g, s, r: []
 const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'utf8')) : { d: ago(0), built_at: 'x', first: ago(31), start: ago(5), rows: [
   c('zebra', 'Again', 'a', 'a', ago(0)), c('zebra', 'Newcomer', 'a', 'n', ago(0), { y: 'Saw <i>two</i>.' }), c('zebra', 'Reasoner', 'b', 'r', ago(0), { r: ['b1'], f: ['b1'] }), c('zebra', 'Turner', 'b', 'c', ago(0), { was: 'up', u: 'javascript:alert(1)' }),
   c('okapi', 'Yesterday', 'b', 'p', ago(1)), c('zebra', 'Older', 'a', '', ago(9)), ...'1234567'.split('').map((i) => c('okapi', `Week${i}`, 'a', 'n', ago(4)))],
+  few: [{ id: 'one', k: 'zebra', x: '', t: 'Zebras <i>fly</i>.', q: 'They <i>do</i> fly.', c: 'Look up.', p: 'Not checked.', r: ['zebra:a2'], o: 'none', ot: 'Nobody else.', ou: 'javascript:alert(1)', w: [{ n: 'Solo', a: 'Zoo', d: ago(2), u: 'https://example.test/s' }] },
+    { id: 'two', k: '', x: 'Gnus', t: 'Gnus wait.', c: 'Ask.', p: 'No.', o: 'open', ot: '', ou: '', w: [{ n: 'Duo', a: '', d: ago(1), u: '' }] },
+    { id: 'told', k: 'zebra', x: '', t: 'Old news.', c: 'Read.', p: 'Yes.', o: 'known', ot: 'In the press.', ou: 'https://example.test/p', w: [{ n: 'Late', a: '', d: ago(1), u: '' }] },
+    { id: 'three', k: 'okapi', x: '', t: 'Okapi run.', c: 'Count.', p: 'No.', o: 'none', ot: '', ou: '', w: ['P', 'Q', 'R'].map((n) => ({ n, a: '', d: ago(1), u: '' })) },
+    { id: 'gone', k: 'zebra', x: '', t: 'Long ago.', c: 'Dig.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Past', a: '', d: ago(60), u: '' }] }],
+  up: [{ k: 'zebra', c: 'a1', was: 2, on: ago(1), w: ['Ann', 'Bob', 'Cid'].map((n) => ({ n, a: '', d: ago(5), u: '' })) }],
   old: [{ k: 'zebra', n: 'Noter', a: '', d: ago(20), t: 'USD <b>short</b>', u: '', x: 'X' }] };
 
 (async () => {
@@ -83,6 +89,19 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       await p.selectOption('.db-only', '');
       await p.click('.db-sub [data-sub=""]'); await p.click('[data-theme-key="okapi"]'); await p.click('.db-to-recent'); assert.deepEqual([await parts(), (await who('okapi')).length], [['okapi'], 8], 'from a theme: that theme, one week, everyone');
       assert.equal((await p.evaluate(() => window.__calls)).filter((x) => x === 'dash_debates_recent').length, 1);
+    }
+    await p.click('[data-sub="rare"]'); await p.waitForSelector('[data-box="few"]');
+    await p.selectOption('.db-only', '');
+    await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = true; }); }); await fits('rare, all open');
+    if (shots) { await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = false; }); }); await p.screenshot({ path: path.join(shots, `debates_rare_${w}.png`), fullPage: true }); }
+    if (!real) {
+      const ids = (b) => p.$$eval(`[data-box="${b}"] .db-rare`, (x) => x.map((y) => y.dataset.rare)), box = async (b) => (await p.textContent(`[data-box="${b}"]`)).replace(/\s+/g, ' ');
+      assert.deepEqual([await ids('few'), await ids('known'), await ids('quiet')], [['one', 'two'], ['told'], ['gone']], 'searched first, known elsewhere apart, earlier shows last');
+      assert.match(await box('few'), /No theme yet: Gnus/); assert.match(await box('few'), /In their wordsThey <i>do<\/i> fly/);
+      assert.match(await box('up'), /Okapi run\. Okapi.*: 3 people.*Fewer zebras <b>now<\/b> Zebra prices: 3 people, 2 on \d+ \w+/);
+      assert.match(await box('lone'), /More zebras/); assert.doesNotMatch(await box('lone'), /Rain/, 'a reason already chosen stands once');
+      assert.equal(await p.locator('.debates-tab a[href^="javascript"], .db-rare i').count(), 0);
+      await p.selectOption('.db-only', 'okapi'); assert.match(await box('few'), /None on this theme now/); await p.selectOption('.db-only', '');
     }
     await p.click('.db-sub [data-sub=""]');
     if (!real) {
