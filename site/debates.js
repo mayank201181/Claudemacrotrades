@@ -3,11 +3,12 @@
    A theme opens in two readings of the same views: reason by reason (tap one to see who gives it), then speaker by speaker,
    the latest views first and after them the views held the longest. No headline, no lean, no "wrong if" level: his words.
    Data: rpc dash_debates (migration 062, the owner's sign-in and the whole-dashboard link, never a one-tab link and never in this public repo):
-     { d, built_at, since?, before?: { 'theme|reason': people then }, themes: [{ k, name, q,
+     { d, built_at, since?, before?: { 'theme|reason': people then }, themes: [{ k, name, q, track?: [{ t, v, d, u }],
        sides: [{ t, why: [[code, reason]] } x2], voices: [{ n, a, d, s: 'a'|'b', r: [codes], t, u, since, was, c: day of the change, y: why }] }] }
    y is the reason in the person's own case (his ask, 27 Dec 2026, 20:43); 'none' = the source was read and gives none, 'unread' = it could
    not be read in full, empty = nobody has looked. The "Why" line stands only where the person gave the reason (his words, 27 Dec 2026, 21:07: "don't
    make up any reason or don't put any generic reason"); for everyone else there is no line at all.
+   track is a line of figures followed daily, each with its own date and source (his yes, 1 Jan 2027, 18:12, for the Taiwan theme only).
    app.js calls MacroDeskDebates.render(el, deps). */
 (() => {
   const FEW = 6; // speakers shown on each side before "Show all"
@@ -61,12 +62,18 @@
       ${vs.length ? `<ul class="db-voices">${(all ? vs : vs.slice(0, FEW)).map((v) => voice(t, v, esc)).join('')}</ul>` : '<p class="muted small">Nobody on this side yet.</p>'}
       ${vs.length > FEW ? `<button type="button" class="linkbtn" data-more="${esc(key)}">${all ? 'Show fewer' : `Show all ${vs.length}`}</button>` : ''}</section>`;
   }
+  // Figures followed daily. Each keeps the date it was read: one the daily run could not refresh says so after two days.
+  function tracked(t, esc) {
+    if (!t.track?.length) return '';
+    const late = (d) => Math.floor((Date.now() - Date.parse(`${d}T00:00:00+08:00`)) / 864e5);
+    return `<p class="db-track"><b>Tracked daily:</b> ${t.track.map((x) => `<span>${esc(x.t)}: <b>${esc(x.v)}</b> (${safe(x.u) ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${day(x.d)}</a>` : day(x.d)}${late(x.d) > 2 ? `, <span class="db-stale">stale by ${late(x.d)} days</span>` : ''})</span>`).join(' · ')}</p>`;
+  }
   const two = (f) => `<div class="db-two">${f(0)}${f(1)}</div>`;
 
   function theme(t, esc) {
     const why = [reasons(t, 0), reasons(t, 1)], most = Math.max(1, ...why.flat().filter((r) => !r.none).map((r) => now(r.who).length));
     return `<button type="button" class="linkbtn db-back">‹ All themes</button>
-      <h2>${esc(t.name)}</h2><p class="muted">${esc(t.q)}</p>
+      <h2>${esc(t.name)}</h2><p class="muted">${esc(t.q)}</p>${tracked(t, esc)}
       <h3>Main reasons <small>tap one to see who gives it</small></h3>
       ${two((i) => `<section class="db-side-${'ab'[i]}"><h4>${esc(t.sides[i].t)} <small>${people(side(t, i))}</small></h4>${why[i].map((r) => reason(t, r, i, most, esc)).join('')}</section>`)}
       <h3>Latest views <small>a changed mind first, then the newest</small></h3>

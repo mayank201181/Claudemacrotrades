@@ -1700,6 +1700,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .debates-tab h4 { margin: 0 0 .4rem; padding-top: .4rem; font-size: .95rem; color: var(--db-a); border-top: 3px solid var(--db-a); }
 .debates-tab .db-side-b h4 { color: var(--db-b); border-color: var(--db-b); }
 .debates-tab h2 + p { margin: 0; }
+.db-track { margin: .6rem 0 0; font-size: .87rem; line-height: 1.45; }
 .debates-tab small { font-size: .78rem; font-weight: 400; color: var(--muted); }
 .debates-tab .linkbtn { margin-left: 0; }
 .db-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
