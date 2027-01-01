@@ -146,7 +146,7 @@
 | [133](133.md) | Desk audit | open | Timing and calendar gaps persist. |
 | [134](134.md) | News transition and trade freeze | open | Reading jobs and upload expiry. |
 | [135](135.md) | Movers | open | History gaps and 2027 holidays. |
-| [136](136.md) | Gemini workflow | open | Check Neon launch and decide automation. |
+| [136](136.md) | Gemini workflow | open | Second night of the notes check; web searches beside Antigravity from Sun 3 Jan. |
 | [137](137.md) | Attention range | open | Use the fresher AAA close. |
 | [138](138.md) | Permissions and costs | live | Standing limit since 31 Dec; log of paid jobs. |
 | [139](139.md) | Grok sweeps | done | Reviewed and edited 31 Dec. |
