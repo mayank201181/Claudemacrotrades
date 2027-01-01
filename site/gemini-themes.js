@@ -212,6 +212,9 @@
   // Everything in a card stands open (owner's ask, 1 Jan 2027, 16:43 SGT: "The card should not contain another sources card beneath it"):
   // first what happened after the earlier cases, then the line with the sources. A first cell that is one <em> gets a blue box: odds of
   // 60% or more one way, clearly above ordinary days; the writer decides, and the card opens with the odds.
+  // His ask, 1 Jan 2027, 17:54 SGT: "a tiny arrow just outside the blue box", up or down for what more often followed. It is read from the card's
+  // own first words (Odds: higher / Odds: lower), so it cannot disagree with them; any other opening gives no arrow.
+  const followed = (card) => (flat(card).match(/^Odds:\s*(higher|lower)\b/i) || [])[1]?.toLowerCase();
   function openFoot(small) {
     const src = document.createElement('p'), after = document.createElement('div'); let to = src;
     src.className = 'nt-src'; after.className = 'nt-after';
@@ -226,16 +229,17 @@
   }
   const inner = (cell) => { const d = document.createElement('div'); d.innerHTML = cell.innerHTML; return tidy(d); };
   function tableHtml(t, canGo) {
-    const market = (cell, opens) => {
+    const market = (cell, opens, next) => {
       const d = inner(cell), only = d.children.length === 1 && flat(d.firstChild) === flat(d) ? d.firstElementChild : null;
-      if (only?.nodeName === 'EM') { const s = document.createElement('span'); s.className = 'nt-box'; s.append(...only.childNodes); only.replaceWith(s); }
+      if (only?.nodeName === 'EM') { const s = document.createElement('span'); s.className = 'nt-box'; s.append(...only.childNodes); only.replaceWith(s);
+        if (next) { const w = document.createElement('span'), a = document.createElement('span'); w.className = 'nt-odds'; a.className = `nt-next ${next === 'higher' ? 'pos' : 'neg'}`; a.textContent = next === 'higher' ? '▲' : '▼'; a.title = `More often ${next} afterwards`; a.setAttribute('role', 'img'); a.setAttribute('aria-label', a.title); s.replaceWith(w); w.append(s, a); } }
       const b = d.querySelector('b,strong'), way = flat(b).match(/[▲▼]/)?.[0];
       if (b) { b.className = `nt-m${way ? (way === '▲' ? ' pos' : ' neg') : ''}`; if (opens) { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-expanded', 'false'); } }
       return d.innerHTML;
     };
     const card = (cell) => { const text = inner(cell), small = lastLine(text); return `<div class="tt-item nt-card"><div class="tt-text">${tidy(text).innerHTML}</div>${openFoot(tidy(small))}</div>`; };
     return `<table class="nt"><thead><tr>${t.head.map((c) => `<th scope="col">${inner(c).innerHTML}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) =>
-      `<tr${r.card ? ' class="nt-row"' : ''}>${r.cells.map((c, i) => `<td>${i ? inner(c).innerHTML : market(c, !!r.card)}</td>`).join('')}</tr>${
+      `<tr${r.card ? ' class="nt-row"' : ''}>${r.cells.map((c, i) => `<td>${i ? inner(c).innerHTML : market(c, !!r.card, r.card && followed(r.card))}</td>`).join('')}</tr>${
         r.card ? `<tr class="nt-more"><td colspan="${t.head.length}">${card(r.card)}</td></tr>` : ''}`).join('')}</tbody></table>`;
   }
   function openRow(row) {
