@@ -292,3 +292,33 @@ def test_a_shifted_trade_counts_once():
     same = np.array(["2025-12-12", "2025-12-14", "2024-12-13"], dtype="datetime64[D]")
     targets = np.stack([same, same])[:, None, :]
     assert signals._repeated(s, targets)[:, 0].tolist() == [[False]*3, [False, True, False]]
+
+
+def test_last_five_years_keeps_every_5_of_5_window_of_main_markets():
+    cut = date(2026, 12, 31)
+    days = np.arange("2016-01-04", "2027-01-01", dtype="datetime64[D]")
+    days = days[np.is_busday(days)]
+    rng = np.random.default_rng(3)
+    closes = np.exp(np.cumsum(rng.normal(0, 0.006, len(days))))
+    meta = dict(id="EURUSD", name="EUR/USD", unit="price", asset_class="FX", status="ok")
+    s = core.Series(meta, days, closes)
+    doc, text = signals.recent([(meta, s), (dict(meta, id="AUDHUF"), s)], cut)
+    row, = doc["series"]
+    assert doc["holds"] == list(range(1, 11)) and row["id"] == "EURUSD"
+    seen = {(i, j): (same, total, moves) for i, j, same, total, moves in row["rows"]}
+    way = {}
+    for i, day in enumerate(row["days"][:250]):
+        for j, h in enumerate(doc["holds"]):
+            moves = [s.q(s.window(core.shift_year(date.fromisoformat(day), y), h)) for y in range(1, 21)]
+            first = moves[:5]
+            way[i, j] = 0 if None in first else int(all(x > 0 for x in first)) - int(all(x < 0 for x in first))
+            assert bool(way[i, j]) == ((i, j) in seen)
+            if way[i, j]:
+                assert seen[i, j][2] == signals._trim([np.nan if x is None else x for x in moves])
+    for (i, j), (same, total, _) in seen.items():
+        near = [way[a, b] for a in range(i-1, i+2) for b in range(j-1, j+2)
+                if (a, b) != (i, j) and a//10 == i//10 and 0 <= a < 250 and 0 <= b < 10]
+        assert (same, total) == (near.count(way[i, j]), len(near))
+    lines = text.splitlines()[1:]
+    assert lines and all(line.startswith("EURUSD | ") and " | 5Y 5/5 " in line for line in lines)
+    assert all(abs(float(line.split(" | ")[7].split()[2].rstrip("%"))) >= 0.3 for line in lines)
