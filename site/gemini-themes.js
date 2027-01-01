@@ -187,9 +187,43 @@
     const line = d.firstChild, head = line.querySelector('b,strong');
     const title = head && firstText(line) && head.contains(firstText(line)) ? flat(head) : '';
     if (title) head.remove();
+    const small = lastLine(line);
+    return { n, title, text: tidy(line), small: tidy(small) };
+  }
+  function lastLine(line) {
     const brs = [...line.querySelectorAll('br')], br = brs[brs.length - 1], small = document.createElement('p');
     if (br) { const r = document.createRange(); r.setStartAfter(br); r.setEnd(line, line.childNodes.length); small.appendChild(r.extractContents()); br.remove(); }
-    return { n, title, text: tidy(line), small: tidy(small) };
+    return small;
+  }
+  // Highs and lows, positioning, seasonality and trend as tables (owner's ask, 1 Jan 2027, 16:16 SGT): a tap on a market opens its card.
+  // The page sends a plain table after the item: a row of headings, then for each market its row and a row of one cell, the card,
+  // written like an item (text, links to charts and research, the small line with the sources last). Another table is left as it is.
+  function tableOf(t) {
+    if (t.nodeName !== 'TABLE') return null;
+    const all = [...t.rows], head = all[0], rows = [];
+    if (!head?.querySelector('th')) return null;
+    for (const r of all.slice(1)) {
+      if (r.cells.length > 1) rows.push({ cells: [...r.cells] });
+      else if (r.cells.length && rows.length && !rows[rows.length - 1].card) rows[rows.length - 1].card = r.cells[0];
+      else return null;
+    }
+    return rows.some((r) => r.card) ? { head: [...head.cells], rows } : null;
+  }
+  const inner = (cell) => { const d = document.createElement('div'); d.innerHTML = cell.innerHTML; return tidy(d); };
+  function tableHtml(t, canGo) {
+    const market = (cell, opens) => {
+      const d = inner(cell), b = d.querySelector('b,strong'), way = flat(b).match(/[▲▼]/)?.[0];
+      if (b) { b.className = `nt-m${way ? (way === '▲' ? ' pos' : ' neg') : ''}`; if (opens) { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-expanded', 'false'); } }
+      return d.innerHTML;
+    };
+    const card = (cell) => { const text = inner(cell), small = lastLine(text); return `<div class="tt-item nt-card"><div class="tt-text">${tidy(text).innerHTML}</div>${foot(tidy(small), text, canGo)}</div>`; };
+    return `<table class="nt"><thead><tr>${t.head.map((c) => `<th scope="col">${inner(c).innerHTML}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) =>
+      `<tr${r.card ? ' class="nt-row"' : ''}>${r.cells.map((c, i) => `<td>${i ? inner(c).innerHTML : market(c, !!r.card)}</td>`).join('')}</tr>${
+        r.card ? `<tr class="nt-more"><td colspan="${t.head.length}">${card(r.card)}</td></tr>` : ''}`).join('')}</tbody></table>`;
+  }
+  function openRow(row) {
+    const on = row.classList.toggle('on');
+    row.querySelector('.nt-m')?.setAttribute('aria-expanded', String(on));
   }
   // Groups of numbered items, and the parts without numbers (calendar, data, moves, what was read); null for another layout.
   function pageOf(html) {
@@ -203,8 +237,10 @@
         if (blank(c)) continue;
         if (c.nodeName === 'H3') { cur = { label: MISC.test(flat(c)) ? flat(c) : flat(c).replace(/\s*\(\d+\)$/, ''), items: [], rest: document.createElement('div') }; groups.push(cur); continue; }
         if (c.nodeType === 1 && c.querySelector('h3')) { walk(c); continue; }
-        const it = cur && c.nodeType === 1 ? numbered(c) : null;
+        const it = cur && c.nodeType === 1 ? numbered(c) : null, last = cur?.items[cur.items.length - 1];
+        const table = last && !last.table && c.nodeType === 1 ? tableOf(c) : null;
         if (it) cur.items.push(it);
+        else if (table) last.table = table;
         else if (cur) cur.rest.appendChild(c.cloneNode(true));
         else if (!/^THEMES OF THE DAY\W*$/i.test(flat(c))) lead.appendChild(c.cloneNode(true));
       }
@@ -248,11 +284,12 @@
     }
     box.querySelector('.tt-btn').textContent = `Sources (${rich.querySelectorAll('a[href]').length})`;
   }
-  function pageItem(t, canGo) {
+  // What stands under a text: its small line and the Sources button.
+  function foot(small, text, canGo) {
     const body = document.createElement('div');
-    if (flat(t.small)) { t.small.className = 'gt-meta'; body.appendChild(t.small); }
+    if (flat(small)) { small.className = 'gt-meta'; body.appendChild(small); }
     foldSources(body);
-    linkSources(body, t.text);
+    linkSources(body, text);
     const line = body.querySelector('.gt-meta'), w = line && document.createTreeWalker(line, 4);
     for (let x = w?.nextNode(); x; x = w.nextNode()) {
       const m = x.nodeValue.match(/(^|·\s*)Attention\s*:\s*/);
@@ -261,8 +298,11 @@
       b.type = 'button'; b.className = 'pill tt-att'; b.dataset.gtGo = 'attention'; b.title = 'Open Attention, in the Watch tab'; b.textContent = 'Attention';
       rest.nodeValue = ` ${rest.nodeValue.slice(m[0].length - m[1].length)}`; rest.parentNode.insertBefore(b, rest); break;
     }
+    return body.childNodes.length ? `<div class="tt-text gt-body">${body.innerHTML}</div>` : '';
+  }
+  function pageItem(t, canGo) {
     return `<article class="tt-item gt-item"><p class="tt-text"><span class="tt-n">${esc(t.n)}</span> ${t.title ? `<b>${esc(t.title)}</b> ` : ''}${t.text.innerHTML}</p>${
-      body.childNodes.length ? `<div class="tt-text gt-body">${body.innerHTML}</div>` : ''}</article>`;
+      t.table ? tableHtml(t.table, canGo) : ''}${foot(t.small, t.text, canGo)}</article>`;
   }
   function pageHtml(p, r, rest, { many, uid, canGo }) {
     const key = `${String(r.source || 'g').replace(/[^a-z0-9_-]/gi, '')}-${uid}`, count = (gs) => gs.reduce((a, g) => a + g.items.length, 0);
@@ -318,7 +358,12 @@
       <div class="section-grid">${rest.filter((s) => !last(s)).concat(rest.filter(last)).map(card).join('')}</div>`;
   }
 
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.nt-m[role="button"]')) { e.preventDefault(); openRow(e.target.closest('.nt-row')); }
+  });
   document.addEventListener('click', (e) => {
+    const row = e.target.closest?.('.nt-row');
+    if (row && !e.target.closest('a,button')) openRow(row);
     const jump = e.target.closest?.('[data-gt-jump]'), go = e.target.closest?.('[data-gt-go]');
     // The app keeps its own address, so a jump scrolls instead of changing the page's hash; it stops below the top bar,
     // which stays on screen and is tall on a phone.
