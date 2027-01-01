@@ -1554,8 +1554,8 @@ button.mv-cell:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .tt-text, .tt-late, .tt-src .rich { max-width: 940px; }
 .tt-item p { margin: 0 0 6px; }
 .tt-text { line-height: 1.5; }
-/* The part of a News item that is enough on its own (owner's ask, 1 Jan 2027). Its colour is --read, at the top, and nowhere else. */
-.tt-text mark { background: var(--read); color: inherit; border-radius: 3px; padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* The part of a News item that is enough on its own (owner's ask, 1 Jan 2027). Its colour is --read, at the top, and nowhere else. The mail parser keeps <u>, not <mark>. */
+.tt-text mark, .tt-text u { text-decoration: none; background: var(--read); color: inherit; border-radius: 3px; padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .tt-n { display: inline-block; min-width: 1.6em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tt-new { color: var(--accent); border-color: var(--accent); }
 .tt-late { border-left: 3px solid var(--accent); padding-left: 10px; }
