@@ -19,7 +19,7 @@ async function call(body: unknown) {
   return JSON.parse(t);
 }
 const base = (x: Loaded, side: 'long' | 'short', s: number, t: number, until: string) => baseRate(x.hist, side, s, t, weekdays(today, until), x.m);
-const atrs = (i: Idea, x: Loaded) => [i.stop!, i.target!].map((l) => l.atr ?? Math.abs(l.level! - x.last!.c) / x.atr!);
+const atrs = (i: Idea, x: Loaded) => [i.stop!, i.target!].map((l) => l.atr ?? Math.abs(l.level! - (i.order?.level ?? x.last!.c)) / x.atr!);
 
 if (act === 'book') {
   const b = JSON.stringify(await call({ key: key(), act: 'book', model: o.model }), null, 1);
@@ -52,10 +52,11 @@ if (act === 'book') {
     if (x.no) { said.push(`REFUSED ${i.id}: ${x.no}`); continue; }
     if (i.option) { said.push(`ok ${i.id}: option`); continue; }
     if (!x.last || !x.atr) { said.push(`REFUSED ${i.id}: no price now`); continue; }
+    if (i.order && (i.order.when === 'above' ? x.last.c >= i.order.level : x.last.c <= i.order.level)) said.push(`NOTE ${i.id}: the market is already there (${x.last.c}), so it enters at once`);
     const [s, t] = atrs(i, x), b = base(x, i.side, s, t, i.until);
     if (b) i.base = { from: b.from, all: b.all, alike: b.alike, season: b.season, alike_is: b.alike_is, stop_atr: +s.toFixed(2), target_atr: +t.toFixed(2), days: weekdays(today, i.until) };
     const loss = lossOf(x.m, s), ev = EVof(t / s, i.odds!, loss), note = b ? `history: target first ${pc(b.all.target)}, stop first ${pc(b.all.stop)}${b.alike ? `; days like now ${pc(b.alike.target)}, ${pc(b.alike.stop)} (${b.alike.apart} apart)` : ''}` : 'no history to count';
-    said.push(`${ev > 0 || i.hedge ? 'ok' : 'REFUSED'} ${i.id}: ${i.market} ${i.side} at ${x.last.c}, stop ${s.toFixed(2)} ATR, target ${t.toFixed(2)} ATR, your odds ${pc(i.odds!.target)}, ${pc(i.odds!.stop)}, ${pc(i.odds!.time)}, a stop loses ${loss.toFixed(2)}R on average, EV ${ev.toFixed(2)}R; ${note}`);
+    said.push(`${ev > 0 || i.hedge ? 'ok' : 'REFUSED'} ${i.id}: ${i.market} ${i.side} at ${i.order ? `${i.order.level} once it trades ${i.order.when} (now ${x.last.c})` : x.last.c}, stop ${s.toFixed(2)} ATR, target ${t.toFixed(2)} ATR, your odds ${pc(i.odds!.target)}, ${pc(i.odds!.stop)}, ${pc(i.odds!.time)}, a stop loses ${loss.toFixed(2)}R on average, EV ${ev.toFixed(2)}R; ${note}`);
   }
   console.log(said.join('\n') || 'no new ideas');
   if (act === 'post') console.log(JSON.stringify(await call({ ...R, act: 'post', key: key() }), null, 1));
