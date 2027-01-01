@@ -263,6 +263,15 @@ test('a market that reopens: the close of its first minute, never a price from i
   assert.equal(f(e, 30000, 1000).status, 'waiting'); r = f(e, 70000, 1005); assert.deepEqual([r.s.entry, r.s.entry_at], [1005, sun + 70000]);
   const g = { ...w({ market: 'ESH27', order: { when: 'below', level: 980 } }), s: { q: { px: 1000, at: sat + 1 } } }, bar = { ...hour(0, 970), ts: sun, o: 965 };
   assert.match(f(g, 30000, 960, [bar]) as unknown as string, /its level/); assert.equal(f(g, 70000, 970, [bar]).s.entry, 970, 'the level never traded');
+  // after a weekend the Taiwan dollar waits for 09:00 and the rupee for 11:30 Singapore, the won for nothing; on a working night none of them waits
+  const k = Array.from({ length: 225 }, (_, i) => ({ ...min(0, 1000 + i), ts: T0 + i * M })), fxh = [...feed(0, 24).filter((b) => b.ts < T0 - 48 * HOUR), hour(0, 1000), hour(1, 1000), hour(2, 1000)].map((b) => ({ ...b, c: b.c }));
+  const cur = (code: string, upTo: number, x: Partial<Idea> = {}, hours = fxh) => { const c = market(code)!, now = T0 + upTo * M; return advance({ ...w({ market: code, ...x }), s: { q: { px: 1, at: T0 - 1 } }, posted: T0 - 30 * HOUR }, c, { h: hours.filter((b) => b.ts < now), d: [], m: k.slice(0, upTo), q: { px: 1000 + upTo, at: now - 1000 } }, now) as Row; };
+  assert.equal(cur('USDKRW', 5).s.entry_at, T0 + M); assert.match(cur('USDTWD', 55) as unknown as string, /first minute/); assert.equal(cur('USDTWD', 63).s.entry_at, T0 + 61 * M); assert.equal(cur('USDPHP', 63).s.entry_at, T0 + 61 * M);
+  assert.match(cur('USDINR', 200) as unknown as string, /first minute/); assert.equal(cur('USDINR', 213).s.entry_at, T0 + 211 * M);
+  assert.match(cur('USDTWD', 59, { order: { when: 'above', level: 1010 } }) as unknown as string, /its level/); assert.equal(cur('USDTWD', 64, { order: { when: 'above', level: 1010 } }).s.entry_at, T0 + 61 * M, 'an order waits for it too');
+  const inr = Array.from({ length: 4 }, (_, i) => ({ ...min(i, 90 + i), ts: T0 + (210 + i) * M })); // its first minute stands in the middle of the hour
+  assert.equal((advance({ ...w({ market: 'USDINR' }), s: {} }, market('USDINR')!, { h: [...feed(0, 24).filter((b) => b.ts < T0 - 48 * HOUR), hour(3, 90)], d: [], m: inr, q: null }, T0 + 215 * M) as Row).s.entry_at, T0 + 211 * M);
+  const night = [...fxh, ...feed(0, 24), { ...hour(0, 1000), ts: T0 - HOUR }]; assert.ok(cur('USDTWD', 30, {}, night).s.entry_at! < T0 + HOUR);
   // a request to close while it is shut
   const held = { ...go([hour(1, 1000)]), s: { ...go([hour(1, 1000)]).s, ask: T0 + 20 * HOUR } }, mon = Array.from({ length: 2 }, (_, i) => ({ ...min(i, 1010 + 10 * i), ts: T0 + 25.5 * HOUR + i * M }));
   r = advance(held, HSI, { h: [hour(1, 1000)], d: daily, q: { px: 1020, at: mon[1].ts + M }, m: mon }, mon[1].ts + 2 * M) as Row; assert.deepEqual([r.status, r.s.exit, r.s.exit_at], ['closed', 1010, mon[0].ts + M]);

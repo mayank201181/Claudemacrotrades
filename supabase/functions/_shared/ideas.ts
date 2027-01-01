@@ -313,23 +313,31 @@ export function minutes(j: any): Bar[] {
   res?.timestamp?.forEach((t: number, i: number) => { const c = q?.close?.[i]; if (c > 0 && t % 60 === 0) out.push({ ts: t * 1000, o: q.open?.[i] || c, h: q.high?.[i] || c, l: q.low?.[i] || c, c }); });
   return dropBadTicks(out);
 }
+// Asian currencies whose home market opens later than the feed begins on a Monday (08:00 Singapore): minutes after 08:00. His words 1 Jan 2027, 10:38 and 10:40 SGT:
+// "for IDR, peso, Taiwan, it opens only at 9", "India actually opens at 11:30"; everything else from the first price, 08:00. Only after a closure, not every night.
+const HOME: Record<string, number> = { USDTWD: 60, USDIDR: 60, USDPHP: 60, USDINR: 210 };
+const shutBefore = (all: Bar[], b: Bar) => !all.some((x) => isLive(x) && x.ts + HOUR <= b.ts && x.ts + HOUR > b.ts - HOUR); // the hour that holds the minute itself says nothing
+// The moment the home market opens on the day of these minutes, if the currency was shut before them; 0 = no such wait.
+const homeOpen = (m: Market, k: Bar[], all: Bar[]) => (HOME[m.code] && k.length && shutBefore(all, k[0]) ? Math.floor(k[0].ts / DAY) * DAY + HOME[m.code] * MIN : 0);
 // The first minute with a real trade after a pause, if the market opened after `from`: its close, null while that minute may still change, undefined = no opening.
 // A flat minute at the old price is a requote. A pause is 20 minutes without a price, or no hour with trades just before the first minute of the day's feed.
-function opening(k: Bar[], all: Bar[], from: number, now: number): Quote | null | undefined {
+function opening(m: Market, k: Bar[], all: Bar[], from: number, now: number): Quote | null | undefined {
   let wait = false;
+  const home = homeOpen(m, k, all);
   for (let i = 0; i < k.length; i++) {
     const b = k[i], p = k[i - 1];
-    if (p ? b.ts - p.ts > 20 * MIN : !all.some((x) => isLive(x) && x.ts < b.ts && x.ts + HOUR > b.ts - HOUR)) wait = true;
-    if (!wait || !(b.h > b.l || (p && b.c !== p.c))) continue;
+    if (p ? b.ts - p.ts > 20 * MIN : shutBefore(all, b)) wait = true;
+    if (!wait || b.ts < home || !(b.h > b.l || (p && b.c !== p.c))) continue;
     if (b.ts >= from) return i < k.length - 1 || now > b.ts + 21 * MIN ? { px: b.c, at: b.ts + MIN } : null;
     wait = false;
   }
+  if (wait && home) return null; // its home market has not opened yet
 }
 // The opening after `from` and the live price, each only if it may be used. Without minutes there is no telling whether an index, a fund or a currency has just opened: no live price then.
 function usableNow(s: State, m: Market, p: Prices, all: Bar[], from: number, now: number): { o: Quote | null | undefined; q: Quote | null } {
   const q = p.q, ok = moved(s, m, q, from);
   if (m.legs || dated(m) || q?.est) return { o: undefined, q: ok && (m.legs || !opensAt(m, q!.at)) ? q! : null };
-  const k = p.m ?? [], o = opening(k, all, from, now);
+  const k = p.m ?? [], o = opening(m, k, all, from, now);
   return { o, q: ok && o !== null && k.length && q!.at - k.at(-1)!.ts < 30 * MIN && (!o || q!.at > o.at) ? q! : null };
 }
 // The first hour after a pause.
@@ -357,9 +365,10 @@ function entryAt(row: Row, m: Market, all: Bar[], p: Prices, now: number): Quote
   // A fill must fall before the order runs out; that it is read later does not matter. A level touched somewhere inside an hour counts as the last minute of that
   // hour, so that the close of the same hour can already stop the trade.
   const end = endOf(o.until ?? s.until ?? row.body.until), fits = (x: Quote | null | undefined) => !!x && x.at <= end && hit(x.px) && !open(all, m, row.posted + HOUR - 1, x.at, now);
+  const home = p.m ? homeOpen(m, p.m, all) : 0;
   const live = fits(O) ? O! : fits(now1.q) ? now1.q! : null;
   for (const x of h) {
-    if (x.ts < row.posted || x.ts + HOUR > end) continue;
+    if (x.ts < row.posted || x.ts + HOUR > end || (home && x.ts >= p.m![0].ts && x.ts < home)) continue;
     const start = !m.legs && opens(all, x), b = start ? late(x) : x;
     if (!hit(m.legs ? b.c : up ? b.h : b.l)) continue;
     if (live && b.ts + HOUR >= live.at) break;

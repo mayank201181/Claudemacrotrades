@@ -29,7 +29,9 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
   **Market shut when the idea goes up** (his words 1 Jan 2027, 10:33 SGT: "the first price may be very wide in terms of bid offer ... maybe use the close of the first minute"): it enters
   at the close of the first minute after the open (`opening`, from Yahoo's 1-minute bars of the day; a flat minute at the old price is a requote, not an opening). A lunch break or a holiday counts as
   shut too. Yahoo has no minutes for dated futures: there nothing of 18:00 New York (grains 20:00 and 09:30) counts, and the first price after that minute is used (`opensAt`), read every two
-  minutes. The same for the legs of a spread. Currency prices of the feed begin on Monday at 08:00 SGT. Already past its stop or target at that price = not entered (void), and
+  minutes. The same for the legs of a spread. Currency prices of the feed begin on Monday at 08:00 SGT, and
+  he is fine with that for G7 (10:40 SGT); after a weekend or holiday USDTWD, USDPHP and USDIDR wait for 09:00 and USDINR for 11:30 SGT (`HOME`; his words 10:38 and 10:40. Taiwan, the peso and the rupee
+  agree with bank and market handbooks; the rupiah's hour is his alone, and no source was found for the baht and the ringgit, which enter at their first real minute). The won trades round the clock at home since July 2026. Already past its stop or target at that price = not entered (void), and
   for three days every `book` (`not_entered`) and `post` (`DECIDE`) asks the model to decide again (his words 10:34 SGT; `missed`). A request to close follows the same rule.
   Cron `dash-ideas-due` runs the job every two minutes, only while an idea waits or is asked to close.
 - **Order**: `"order": { "when": "below", "level": 83.5, "until": "2027-01-08" }` enters only when the market trades there. Buy below or sell above fills at the level, buy above or
