@@ -228,9 +228,10 @@ test('orders: a limit at its level, a stop order at its level or worse, void whe
   r = go2(go2(mk({ when: 'below', level: 980 }), 1000, 1), 860, 200, [hour(1, 860, 1005, 855)]); assert.deepEqual([r.status, r.s.exit, r.s.exit_why], ['closed', 860, 'stop'], 'the close of the hour that filled it counts'); near(r.s.r!, -1.2);
   const w0 = go2(mk({ when: 'below', level: 980 }), 1000, 1), q2 = { px: 870, at: T0 + 2 * HOUR + M }, at2 = (now: number) => advance(w0, ES, { h: [hour(1, 860, 1005, 855)], d: daily, q: q2 }, now);
   assert.match(at2(T0 + 2.2 * HOUR) as string, /its level/, 'the hour before is not known yet'); assert.equal((at2(T0 + 2.5 * HOUR) as Row).s.exit_why, 'stop');
-  const end = endOf('2027-01-05'), day = mk({ when: 'below', level: 980, until: '2027-01-05' }), q = (at: number) => advance(day, ES, { h: [], d: daily, q: { px: 975, at } }, end + 2 * HOUR) as Row;
+  const end = endOf('2027-01-05'), day = mk({ when: 'below', level: 980, until: '2027-01-05' }), q = (at: number) => advance(day, ES, { h: [{ ...hour(0, 1000), ts: end }], d: daily, q: { px: 975, at } }, end + 2 * HOUR) as Row;
   assert.equal(q(end + HOUR / 2).status, 'void', 'reached after the order ran out'); assert.equal(q(end - 1).status, 'open', 'reached before, read after');
-  assert.match((go2(mk({ when: 'below', level: 980, until: '2027-01-05' }), 1000, 1, [], endOf('2027-01-05') + 2 * HOUR)).s.void_why!, /not reached/);
+  assert.match((go2(mk({ when: 'below', level: 980, until: '2027-01-05' }), 1000, 1, [{ ...hour(0, 1000), ts: end }], end + 2 * HOUR)).s.void_why!, /not reached/);
+  assert.match(advance(day, ES, { h: [], d: daily, q: null }, end + 2 * HOUR) as string, /its level/, 'the feed is down: nothing is decided');
   assert.match(checkIdea(idea({ order: { when: 'below', level: 980, until: '2027-03-01' } }), '2027-01-04'), /order.until/);
   assert.match(checkIdea(idea({ order: { when: 'below', level: 980 }, stop: { level: 990 } }), '2027-01-04'), /between stop and target/);
   assert.equal(checkIdea(idea({ order: { when: 'below', level: 980 } }), '2027-01-04'), '');

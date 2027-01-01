@@ -421,7 +421,9 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
     if (s.ask) return gone('withdrawn by the model before it was entered');
     const b = entryAt(row, m, given.h, p.h, p.q, now), last = i.order?.until ?? until;
     if (!b) {
-      if (i.order && now > endOf(last) + HOUR) return gone(`the order level was not reached by ${last}`);
+      // Only when prices past its last moment are in (or never will be, 5 days on): with the feed down it may have been reached unseen.
+      const end = endOf(last);
+      if (i.order && now > end + HOUR && (now > end + 5 * DAY || p.h.some((x) => x.ts + HOUR > end))) return gone(`the order level was not reached by ${last}`);
       // also after its last day: no price at all may be a feed that is down
       return first(s, p.q, row.posted) ? { ...row, s: { ...s, q: p.q! } } : i.order ? 'waiting for its level' : 'waiting for the first live price';
     }
