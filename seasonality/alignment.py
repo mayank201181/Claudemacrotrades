@@ -68,7 +68,7 @@ def _month(calendar, year, month):
 
 
 def load_india_2027():
-    """Run once per live build. Failed or prior-year replies leave INR visibly unsupported."""
+    """Run once per live build. A failed or prior-year reply leaves the exchange's circular in force."""
     import requests
     try:
         response = requests.get(sessions_2027.NSE_URL, timeout=10, allow_redirects=False)
@@ -76,7 +76,7 @@ def load_india_2027():
             raise ValueError("NSE calendar not returned in full")
         sessions_2027.CLOSED["INR"] = sessions_2027.india_closures(response.json())
     except (requests.RequestException, KeyError, ValueError, TypeError):
-        sessions_2027.CLOSED.pop("INR", None)
+        sessions_2027.CLOSED["INR"] = sessions_2027.CLOSED["XNSE"]
     supported.cache_clear()
     _month.cache_clear()
 
