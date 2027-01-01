@@ -334,3 +334,19 @@ test('a holiday: the 1 January case of the won, and every market by its own cale
   // every market has a calendar that knows 2027: at least 7 weekdays shut for a stock market, and New Year except in India
   for (const m of MARKETS) { const n = Array.from({ length: 365 }, (_, i) => t('2027-01-01T12:00') + i * DAY).filter((z) => new Date(z).getUTCDay() % 6 && shutAt(m, z)).length; assert.ok(n >= (/=X$/.test(m.sym) && n < 7 ? 1 : 3) && n < 25, `${m.code}: ${n}`); }
 });
+
+test('past cases from daily closes alone come close to those from full days', () => {
+  let z = 12345, p = 1000;
+  const u = () => { z = (z + 0x6D2B79F5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const full: Bar[] = Array.from({ length: 12000 }, (_, i) => {
+    const o = p; let h = p, l = p;
+    for (let k = 0; k < 96; k++) { p += .1 * Math.sqrt(-2 * Math.log(u() || 1e-9)) * Math.cos(6.2832 * u()); h = Math.max(h, p); l = Math.min(l, p); }
+    return { ts: i * DAY, sd: new Date(i * DAY).toISOString().slice(0, 10), o, h, l, c: p };
+  });
+  const closes = full.map((b) => ({ ...b, o: b.c, h: b.c, l: b.c })), pct = (c: { target: number; stop: number }) => [c.target, c.stop];
+  for (const [s, t, d] of [[1, 1, 5], [1.5, 1.5, 20], [1, 2, 10], [2, 4, 63]]) {
+    const a = pct(baseRate(full, 'long', s, t, d, market('EURUSD')!)!.all), b = pct(baseRate(closes, 'long', s, t, d, market('USDCNH')!)!.all);
+    a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < .05, `${s}/${t}/${d}: ${x} and ${b[i]}`));
+  }
+  assert.deepEqual(MARKETS.filter((m) => m.desk).map((m) => m.code), ['USDCNH', 'CNHJPY']);
+});

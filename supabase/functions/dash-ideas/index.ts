@@ -4,6 +4,7 @@
 //   { key, act: 'post', model, round, ideas, changes, note, dry }   a model's round: checks everything, stores what passes,
 //                                   and says for each line what happened. Nothing is dropped in silence.
 //   { key, act: 'book', model }     that model's own ideas, for it to look through before a round.
+//   { key, act: 'history', market }  the desk's own daily closes of a market for which Yahoo has no long history (`desk` in MARKETS).
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
@@ -129,6 +130,14 @@ Deno.serve(async (req) => {
     }
     const [k] = await sql`select 1 from dash.trade_ideas_key where valid_till > now() and key_sha256 = encode(sha256(convert_to(${String(b.key ?? '')}, 'UTF8')), 'hex')`;
     if (!k) return json({ error: 'not authorised' }, 401);
+    if (b.act === 'history') {
+      const d = market(b.market)?.desk;
+      if (!d) return json({ error: 'no desk history for this market' }, 400);
+      const get = async (id: string) => (await sql<{ d: string; v: number }[]>`select distinct on (as_of) as_of::text d, value::float8 v from msd.observations
+        where series_id = ${id} and quality::text = 'OK' order by as_of, vintage_date desc, retrieved_at desc`).filter((x) => x.v > 0);
+      const a = await get(d[0]), q = d[1] ? new Map((await get(d[1])).map((x) => [x.d, x.v])) : null;
+      return json({ closes: a.filter((x) => !q || q.has(x.d)).map((x) => [x.d, q ? x.v / q.get(x.d)! : x.v]) });
+    }
     if (!['fable', 'neon', 'test'].includes(b.model)) return json({ error: 'model is fable or neon' }, 400);
     if (b.act === 'post') return await post(b);
     if (b.act === 'book') {

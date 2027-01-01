@@ -7,9 +7,8 @@
 // ROUND.json: docs/trade_ideas.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { baseRate, checkIdea, EVof, type Idea, lossOf, market, weekdays } from '../../supabase/functions/_shared/ideas.ts';
-import { args, load, type Loaded } from './lib.ts';
+import { args, load, type Loaded, URL_ } from './lib.ts';
 
-const URL_ = 'https://diiwqbxyhtgvozhncoef.supabase.co/functions/v1/dash-ideas';
 const [act, ...rest] = process.argv.slice(2), o = args(rest), pos = rest.filter((x) => !x.startsWith('--'));
 const today = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), pc = (x: number) => `${Math.round(100 * x)}%`;
 const key = () => readFileSync(o.key, 'utf8').trim();
