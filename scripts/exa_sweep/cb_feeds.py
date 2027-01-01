@@ -27,6 +27,7 @@ Standard library only.
 import argparse
 import datetime as dt
 import html
+import json
 import os
 import re
 import sys
@@ -49,6 +50,10 @@ def _tz(hours):
     return dt.timezone(dt.timedelta(hours=hours))
 
 
+# The Reserve Bank of India's own list, behind the site it opened on 1 Jan 2027. The feeds of its classic site answer 200 but
+# those for press releases and speeches stopped at 23 Nov 2026.
+RBI_LIST = 'https://services.rbi.org.in/content/api/v1/listing/items?page=1&per_page=40&sort=newest&lang=en&content_type='
+
 # id, bank, what, url, kind, the zone a time without one is in, True when the feed carries a date but no real time
 FEEDS = [
     ('fed_press',     'Fed',  'press releases',  'https://www.federalreserve.gov/feeds/press_all.xml',                    'xml', UTC,       False),
@@ -64,9 +69,9 @@ FEEDS = [
     ('snb_press',     'SNB',  'press releases',  'https://www.snb.ch/public/en/rss/pressrel',                             'xml', UTC,       False),
     ('snb_speeches',  'SNB',  'speeches',        'https://www.snb.ch/public/en/rss/speeches',                             'xml', UTC,       False),
     ('bok_press',     'BoK',  'press releases',  'https://www.bok.or.kr/eng/bbs/E0000634/news.rss?menuNo=400069',         'xml', _tz(9),    False),
-    ('rbi_press',     'RBI',  'press releases',  'https://web.rbi.org.in/pressreleases_rss.xml',                          'xml', _tz(5.5),  False),
-    ('rbi_speeches',  'RBI',  'speeches',        'https://web.rbi.org.in/speeches_rss.xml',                               'xml', _tz(5.5),  False),
-    ('rbi_notif',     'RBI',  'notifications',   'https://web.rbi.org.in/notifications_rss.xml',                          'xml', _tz(5.5),  False),
+    ('rbi_press',     'RBI',  'press releases',  RBI_LIST + 'press_releases', 'rbi_json', _tz(5.5),  False),
+    ('rbi_speeches',  'RBI',  'speeches',        RBI_LIST + 'speeches', 'rbi_json', _tz(5.5),  False),
+    ('rbi_notif',     'RBI',  'notifications',   RBI_LIST + 'notification', 'rbi_json', _tz(5.5),  False),
     ('bi_news',       'BI',   'news releases',   'https://www.bi.go.id/en/publikasi/ruang-media/news-release/default.aspx', 'bi_html', _tz(7), True),
 ]
 
@@ -199,7 +204,34 @@ def parse_bi_html(body, base_url, default_tz):
     return out
 
 
-PARSERS = {'xml': parse_xml, 'bi_html': parse_bi_html}
+def parse_rbi_json(body, base_url, default_tz):
+    """The RBI's list: India time without a zone. 11:00:00 and 00:00:00 are what it prints when only the day is known;
+    such an item gets a plain date instead of a time."""
+    try:
+        rows = json.loads(body.decode('utf-8', errors='replace'))['items']
+    except (ValueError, KeyError, TypeError):
+        raise FeedError('not the list (no items)')
+    out = []
+    for it in rows if isinstance(rows, list) else []:
+        if not isinstance(it, dict):
+            continue
+        # auction results are listed without a page of their own: they get the list's address
+        title, slug, when = it.get('title'), it.get('slug') or 'press-releases#%s' % it.get('nid'), parse_when(str(it.get('date_iso') or ''), default_tz)
+        if isinstance(title, str) and isinstance(slug, str) and title and slug and when:
+            if when.strftime('%H:%M:%S') in ('00:00:00', '11:00:00'):
+                when = when.date()
+            out.append((title, urljoin('https://www.rbi.org.in/', slug.lstrip('/')), when))
+    if not out:
+        raise FeedError('no dated item in the list')
+    return out
+
+
+PARSERS = {'xml': parse_xml, 'bi_html': parse_bi_html, 'rbi_json': parse_rbi_json}
+
+
+def live_url(feed, now):
+    """The RBI's servers can hand out a list that is hours old; the hour in the address gets a fresh one."""
+    return feed[3] + now.strftime('&t=%Y%m%d%H') if feed[4] == 'rbi_json' else feed[3]
 
 
 def http_get(url, timeout=TIMEOUT_S):
@@ -214,7 +246,7 @@ def http_get(url, timeout=TIMEOUT_S):
 
 
 def read_sample(directory, feed_id):
-    for ext in ('.xml', '.html'):
+    for ext in ('.xml', '.html', '.json'):
         p = os.path.join(directory, feed_id + ext)
         if os.path.exists(p):
             with open(p, 'rb') as f:
@@ -265,14 +297,15 @@ def build_block(results, now, hours=36, per_bank=8, max_items=45, feeds=None):
         for title, link, when in payload:
             if link.startswith('http://'):
                 link = 'https://' + link[len('http://'):]
-            # The RBI feed still prints its old host, which refuses these pages since 1 Jan 2027.
-            link = re.sub(r'^https://(?:www\.)?rbi\.org\.in/', 'https://web.rbi.org.in/', link, flags=re.I)
             link = re.sub(r'(?<!:)/{2,}', '/', link)                  # the ECB feed prints "europa.eu//press"
             title = clean_title(title)
             if not title or not _on_domain(link, bank) or re.search(r'[\s|<>"]', link) or link in seen:
                 continue
+            day_only = date_only or not isinstance(when, dt.datetime)
+            if not isinstance(when, dt.datetime):
+                when = dt.datetime(when.year, when.month, when.day, tzinfo=tz)
             w = when.astimezone(UTC)
-            if date_only:
+            if day_only:
                 # only the day is known: keep it while any part of that day (the bank's zone) is inside the window
                 day_start = when.replace(hour=0, minute=0, second=0, microsecond=0)
                 if day_start.astimezone(UTC) > now or (day_start + dt.timedelta(days=1)).astimezone(UTC) <= start:
@@ -321,7 +354,7 @@ def main(argv=None):
         ap.add_argument('--per-bank', type=int, default=8)
         ap.add_argument('--max-items', type=int, default=45)
         ap.add_argument('--now', help='ISO time to treat as now (tests)')
-        ap.add_argument('--from-dir', help='read saved samples <feed id>.xml / .html from this folder; no network')
+        ap.add_argument('--from-dir', help='read saved samples <feed id>.xml / .html / .json from this folder; no network')
         a = ap.parse_args(argv)
         now = parse_when(a.now, UTC) if a.now else dt.datetime.now(UTC)
         if now is None:
@@ -329,7 +362,7 @@ def main(argv=None):
         if a.from_dir:
             fetch = lambda feed: read_sample(a.from_dir, feed[0])
         else:
-            fetch = lambda feed: http_get(feed[3])
+            fetch = lambda feed: http_get(live_url(feed, now))
         block = build_block(gather(FEEDS, fetch), now, hours=max(1, a.hours), per_bank=max(1, a.per_bank), max_items=max(1, a.max_items))
     except SystemExit:
         raise

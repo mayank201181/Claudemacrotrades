@@ -1,0 +1,29 @@
+{
+ "total_results": 3,
+ "items": [
+  {
+   "nid": 1,
+   "type": "press_releases",
+   "title": "Sample Synthetic Press Release, time printed without a zone",
+   "slug": "press-releases/sample-1",
+   "date_iso": "2026-12-09T18:30:00",
+   "body": "BODY TEXT THAT MUST NEVER BE PRINTED"
+  },
+  {
+   "nid": 1,
+   "type": "press_releases",
+   "title": "Sample synthetic release, only the day is known",
+   "slug": "press-releases/sample-2",
+   "date_iso": "2026-12-08T11:00:00",
+   "body": "BODY TEXT THAT MUST NEVER BE PRINTED"
+  },
+  {
+   "nid": 1,
+   "type": "press_releases",
+   "title": "Sample synthetic release, too old",
+   "slug": "press-releases/sample-3",
+   "date_iso": "2026-12-07T11:00:00",
+   "body": "BODY TEXT THAT MUST NEVER BE PRINTED"
+  }
+ ]
+}
