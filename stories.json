@@ -23822,7 +23822,7 @@
   "AUDINR|UP|2027-07-01": {
    "verdict": "NONE",
    "mechanism": "No flow found: no RBA July meeting, no dated early-July AUD buyer in EOFY data",
-   "story": "After a strict check, Rule 5, we found no named AUD buyer with a dated early-July FX mandate. The Reserve Bank of Australia holds no July Monetary Policy Board meeting in 2026, 2027, or 2028; 2027 meetings fall on Jun 21–22 and Aug 9–10. We checked EOFY Jun 30 superannuation deadlines, iron ore shipment volumes, and Australian tax-loss selling reversals; historical July equity rebound research found no reliable modern rule and establishes no FX conversion flow. We also checked INR drivers and found none specific to Jul 1–13 (my inference).",
+   "story": "After a strict check, we found no named AUD buyer with a dated early-July FX mandate. The Reserve Bank of Australia holds no July Monetary Policy Board meeting in 2026, 2027, or 2028; 2027 meetings fall on Jun 21–22 and Aug 9–10. We checked EOFY Jun 30 superannuation deadlines, iron ore shipment volumes, and Australian tax-loss selling reversals; historical July equity rebound research found no reliable modern rule and establishes no FX conversion flow. We also checked INR drivers and found none specific to Jul 1–13 (my inference).",
    "holds_2027": "unclear, no verified flow found",
    "confidence": "low",
    "sources": [
@@ -23842,7 +23842,7 @@
   "EURAUD|DN|2027-07-01": {
    "verdict": "NONE",
    "mechanism": "No flow found: no RBA July meeting, no dated early-July AUD buyer in EOFY data",
-   "story": "After a strict check, Rule 5, we found no verified named buyer explaining AUD strength against EUR across Jul 1–14. The RBA does not meet in July in 2026, 2027, or 2028, meeting instead on Jun 21–22 and Aug 9–10 in 2027. We searched EOFY Jun 30 superannuation flows, mining dividend conversions (which occur in March and September for major miners), corporate hedging, and tax-loss selling reversals, finding no dated FX conversion mechanism. Historical equity July rebound studies do not establish a reliable modern rule or currency flow (my inference).",
+   "story": "After a strict check, we found no verified named buyer explaining AUD strength against EUR across Jul 1–14. The RBA does not meet in July in 2026, 2027, or 2028, meeting instead on Jun 21–22 and Aug 9–10 in 2027. We searched EOFY Jun 30 superannuation flows, mining dividend conversions (which occur in March and September for major miners), corporate hedging, and tax-loss selling reversals, finding no dated FX conversion mechanism. Historical equity July rebound studies do not establish a reliable modern rule or currency flow (my inference).",
    "holds_2027": "unclear, no verified flow found",
    "confidence": "low",
    "sources": [
@@ -23947,7 +23947,7 @@
   "AUDHKD|UP|2027-07-05": {
    "verdict": "NONE",
    "mechanism": "No flow found: no RBA July meeting, no dated early-July AUD buyer in EOFY data",
-   "story": "After a strict check, Rule 5, no named buyer or mandated FX flow explains AUDHKD rising 9/10 over five sessions from Jul 5. Because HKD tracks USD, this reflects the same unexplained early-July AUD strength seen in EURAUD and AUDINR (my inference). The RBA holds no July meeting in 2027 (meeting Jun 21–22 and Aug 9–10). We checked Australia EOFY Jun 30 super contribution rules, mining dividend schedules, and tax-loss selling reversals; none produce a verified dated FX buying mandate in the first week of July (my inference).",
+   "story": "After a strict check, no named buyer or mandated FX flow explains AUDHKD rising 9/10 over five sessions from Jul 5. Because HKD tracks USD, this reflects the same unexplained early-July AUD strength seen in EURAUD and AUDINR (my inference). The RBA holds no July meeting in 2027 (meeting Jun 21–22 and Aug 9–10). We checked Australia EOFY Jun 30 super contribution rules, mining dividend schedules, and tax-loss selling reversals; none produce a verified dated FX buying mandate in the first week of July (my inference).",
    "holds_2027": "unclear, no verified flow found",
    "confidence": "low",
    "sources": [
