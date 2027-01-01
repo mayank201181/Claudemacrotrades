@@ -29,6 +29,14 @@ function answer(fn, a = {}) {
   if (fn === 'dash_feed_of') return feeds.filter((x) => x.family === a.p_family && x.d === a.p_d && a.p_sources.includes(x.source));
   return undefined;
 }
+// What needs no reader: a study or show by its own number, a chart of the market it names, a market tab that stands on the first market named.
+function settled(r) {
+  if (r.verdict !== 'OK') return false;
+  const u = new URL(r.to), q = u.searchParams, plain = (x) => String(x || '').toUpperCase().replace(/^US?T?(\d+Y).*/, 'US$1').replace(/[^A-Z0-9]/g, '');
+  if (q.get('study') || q.get('show') || q.get('at') === 'UPCOMING') return true;
+  const want = plain(q.get('chart') || (q.get('at') || '').split('.')[0]);
+  return !!want && String(r.landed).split(/[\s|·]+/).slice(0, 12).some((w) => plain(w) === want);
+}
 // The place a link lands on is the element the site itself scrolls to (MacroDeskAttention.reveal).
 const WATCH = () => { let m; Object.defineProperty(window, 'MacroDeskAttention', { configurable: true, get: () => m, set: (v) => { m = v; const f = v?.reveal; if (f) v.reveal = (el, ...a) => { window.__landed = el; return f(el, ...a); }; } }); };
 const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:{access_token:'x',user:{email:'check@example.test'}}}}),getUser:async()=>({data:{user:{email:'check@example.test'}}}),
@@ -149,6 +157,7 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
   }
   await browser.close();
   fs.writeFileSync(path.join(out, 'taps.json'), JSON.stringify(rows, null, 1));
+  fs.writeFileSync(path.join(out, 'to_read.txt'), rows.filter((r) => !settled(r)).map((r) => `${r.verdict} | ${r.page.slice(0, 4)} ${r.n} | ${r.words.slice(0, 40)} | ${r.to.replace(HOME, '').split('#')[0].slice(0, 70)} | SAYS ${r.around.slice(-150)} | OPENS ${(r.landed || '').slice(0, 110)}`).join('\n') + '\n');
   const c = {}; rows.forEach((r) => { c[r.verdict] = (c[r.verdict] || 0) + 1; }); console.log(JSON.stringify(c));
   for (const r of rows.filter((x) => x.verdict !== 'OK')) console.log(`${r.verdict} | ${r.page} | ${r.item.slice(0, 60)} | "${r.words.slice(0, 50)}" | ${r.to.replace(HOME, '')} | ${r.why}${r.how ? ' | ' + r.how : ''}`);
   process.exitCode = rows.some((r) => r.verdict === 'BROKEN') ? 1 : 0;

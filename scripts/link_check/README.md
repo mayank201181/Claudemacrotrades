@@ -15,8 +15,9 @@ repo (public), and quote no page text in a pull request.
    never came.
 2. **Run both at once**, each about a minute:
    `node tap_links.cjs /tmp/lc/data.json /tmp/lc/live` and `python3 outside.py /tmp/lc/data.json /tmp/lc/outside`
-3. **Read `taps.json`**: for each landing that is not a study, does the place fit the sentence the link stands in? A program can only see that the
-   named entry is there. Open the pictures of every BROKEN and LOOK.
+3. **Read `to_read.txt` only** (about 20 lines; the whole `taps.json` is not needed). The program settles the clear cases itself: a study or show
+   opened by its number, a chart or row of the market that the link names. For the rest: does the place fit the sentence? Open the pictures of BROKEN and
+   LOOK only.
 4. **Repair.**
    - The site opens the wrong thing or nothing: fix `site/` for the whole class of link, test, Codex review, merge, run the tap again on the live site.
    - The link on the page is wrong or GONE: find the right address, open it, and send the page, the old link and the new one to the thread
