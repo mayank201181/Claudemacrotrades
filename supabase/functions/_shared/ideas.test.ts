@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, shutAt, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, missed, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
+import { advance, shutAt, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, missed, onceADay, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -348,5 +348,40 @@ test('past cases from daily closes alone come close to those from full days', ()
     const a = pct(baseRate(full, 'long', s, t, d, market('EURUSD')!)!.all), b = pct(baseRate(closes, 'long', s, t, d, market('USDCNH')!)!.all);
     a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < .05, `${s}/${t}/${d}: ${x} and ${b[i]}`));
   }
-  assert.deepEqual(MARKETS.filter((m) => m.desk).map((m) => m.code), ['USDCNH', 'CNHJPY']);
+  assert.deepEqual(MARKETS.filter((m) => m.desk).map((m) => m.code), ['USDCNH', 'USDIDR', 'CNHJPY']);
+});
+
+test('one price a day (USD/IDR): entry, stop and target at the price of 16:00 to 18:00 SGT, never an old price', () => {
+  const IDR = market('USDIDR')!, D0 = Date.parse('2026-11-16T00:00:00Z'), days: number[] = [];
+  for (let t = D0; days.length < 50; t += DAY) if (!shutAt(IDR, t + 5 * HOUR)) days.push(t);
+  // Every hour of a day shows the morning price; the last one is set apart. Flat rows, as in the feed.
+  const flat = (t: number, c: number, live = false): Bar => ({ ts: t, o: c, h: c, l: c, c, live }), dayBars = (d: number, noon: number, last: number) => [flat(d + 3 * HOUR, noon), flat(d + 5 * HOUR, noon), flat(d + 8 * HOUR, last), flat(d + 9 * HOUR, last), flat(d + 14 * HOUR, last + 400)];
+  const jan = days.findIndex((d) => d >= Date.parse('2027-01-11')), D = days[jan], past = days.slice(0, jan).flatMap((d, i) => dayBars(d, 18000 + (i % 2) * 10, 18000 + (i % 2) * 20));
+  const i = idea({ market: 'USDIDR', side: 'long', until: '2027-02-10', stop: { level: 17900 }, target: { level: 18200 } }), at = (r: Row, h: Bar[], now: number) => advance(r, IDR, { h: onceADay(IDR, [...past, ...h]), d: [] }, now);
+  const wait: Row = { status: 'waiting', body: i, posted: D + 3 * HOUR, s: {} }, d1 = dayBars(D, 18050, 18030), d2 = dayBars(days[jan + 1], 17800, 17950), d3 = dayBars(days[jan + 2], 18000, 17880), up = dayBars(days[jan + 2], 18250, 18230);
+  assert.match(String(at(wait, d1, D + 9.9 * HOUR)), /16:00 to 18:00/, 'the two hours are not over');
+  const r = at(wait, d1, D + 10.1 * HOUR) as Row;
+  assert.deepEqual([r.status, r.s.entry, r.s.entry_at], ['open', 18030, D + 10 * HOUR]); near(r.s.atr!, 42, 1e-6);
+  assert.match(String(at({ ...wait, posted: D + 8.5 * HOUR }, d1, D + 20 * HOUR)), /16:00 to 18:00/, 'posted at 16:30: not at a price of that day');
+  assert.equal((at({ ...wait, posted: D + 8.5 * HOUR }, [...d1, ...d2], D + 2 * DAY - HOUR) as Row).s.entry, 17950);
+  const two = at(r, [...d1, ...d2], days[jan + 1] + 11 * HOUR) as Row; // 17,800 at noon is beyond the stop, the afternoon is not
+  assert.deepEqual([two.status, two.s.last], ['open', 17950]);
+  const out = at(two, [...d1, ...d2, ...d3], days[jan + 2] + 11 * HOUR) as Row;
+  assert.deepEqual([out.status, out.s.exit_why, out.s.exit, out.s.exit_at], ['closed', 'stop', 17880, days[jan + 2] + 10 * HOUR]);
+  const won = at(two, [...d1, ...d2, ...up], days[jan + 2] + 11 * HOUR) as Row;
+  assert.deepEqual([won.s.exit_why, won.s.exit], ['target', 18230]);
+  // A wish to close at 15:00 takes that day's price, at 16:30 the next day's.
+  const asked = (h: number) => at({ ...r, s: { ...r.s, ask: days[jan + 1] + h * HOUR } }, [...d1, ...d2], days[jan + 1] + 11 * HOUR) as Row;
+  assert.deepEqual([asked(7).s.exit_why, asked(7).s.exit, asked(8.5).status], ['model', 17950, 'open']);
+  // An order fills at the afternoon price, not at a level seen at noon.
+  const o: Row = { ...wait, body: { ...i, order: { when: 'below', level: 18000 } } };
+  assert.equal(at(o, d1, D + 11 * HOUR), 'waiting for its level'); assert.equal((at(o, [...d1, ...d2], D + 2 * DAY - HOUR) as Row).s.entry, 17950);
+  // A feed that stands still gives no price; a holiday neither.
+  assert.equal(onceADay(IDR, [...past, ...[3, 5, 8, 9].map((x) => flat(D + x * HOUR, past.at(-1)!.c))]).at(-1)!.ts, days[jan - 1] + 9 * HOUR);
+  assert.equal(onceADay(IDR, dayBars(Date.parse('2027-01-05'), 1, 2)).length, 0);
+  // On its last day it ends at that day's price without waiting for the next one.
+  const end = days[jan + 1], last = at({ ...r, s: { ...r.s, until: new Date(end).toISOString().slice(0, 10) } }, [...d1, ...d2], end + 23 * HOUR) as Row;
+  assert.deepEqual([last.s.exit_why, last.s.exit], ['time', 17950]);
+  assert.equal(unpriceable(IDR, onceADay(IDR, [...past, ...d1]), [], D + 11 * HOUR), ''); assert.match(unpriceable(IDR, [], [], D), /full days/);
+  assert.match(checkIdea(idea({ market: 'USDIDR', option: { quoted_at: '2027-01-04T01:00:00Z', legs: [], ends: [] } }), '2027-01-04'), /options are priced only/);
 });

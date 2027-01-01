@@ -41,7 +41,7 @@ if (act === 'book') {
   console.log(`${m.name} ${side}, stop ${s} ATR, target ${t} ATR, ${weekdays(today, until)} sessions. Last ${x.last.c}, ATR ${x.atr.toPrecision(4)}. Since ${b.from}.`);
   line('All days', b.all); line(`Days like now (${b.alike_is})`, b.alike); line('Same time of year', b.season);
   const loss = lossOf(m, Number(s)), c = Number(s) * loss;
-  console.log(`A stop needs an hourly close and loses ${loss.toFixed(2)}R on average. A coin without an edge: target ${pc(c / (c + Number(t)))} of the times it ends at stop or target.${m.note ? `\n${m.note}` : ''}`);
+  console.log(`${m.once ? 'Booked once a day, at the price of 16:00 to 18:00 SGT: entry, stop and target. A stop' : 'A stop needs an hourly close and'} loses ${loss.toFixed(2)}R on average. A coin without an edge: target ${pc(c / (c + Number(t)))} of the times it ends at stop or target.${m.note ? `\n${m.note}` : ''}`);
 } else if (act === 'check' || act === 'post') {
   const R = JSON.parse(readFileSync(o.file, 'utf8')), said: string[] = [];
   for (const i of (R.ideas ?? []) as (Idea & { base?: unknown })[]) {

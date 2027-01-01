@@ -67,7 +67,12 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 - **One rule for prices** (30 Dec 2026): an hourly bar is used only if it was a real trade and its own hour is over (`usable`). `advance` filters once, so entry, mark, stop, target,
   close and volatility see nothing else. A currency that trades only part of the day (USDINR, USDMYR, USDBRL) gets daily sessions of its own usual length, so its ATR comes from its latest days.
 - **Refused before it is stored** (`unpriceable`, also left off the sheet): fewer than 21 full days, daily prices behind the hourly ones, or fewer than 3 hours with real trades a day.
-  On 30 Dec that is USDIDR, BUND and ZNM27, whose feeds have about one a day. An idea still waiting after more than 3 weekdays says "no price for N days" in its row.
+  On 30 Dec that was USDIDR (since 1 Jan 2027 booked once a day, next line), BUND and ZNM27. An idea still waiting after more than 3 weekdays says "no price for N days" in its row.
+- **USDIDR, one price a day** (`once`, `onceADay`; his yes 1 Jan 2027, 21:23 SGT: "Entry, stop and target all count at the late-afternoon price, 16:00 to 18:00 SGT. A stop crossed earlier in the day is booked
+  only at that price."). The market trades about 10:00 to 17:00 SGT; only Yahoo's feed is thin (the price moves in about 3 hours a day, old prices in between). Its last price of 16:00 to 18:00 was within 0.05% of the
+  desk's other source on 24 of 24 days. Each day is one flat bar ending 18:00; a day without any movement is no price. Posted, or asked to close, after 16:00: the next trading day. An order fills at the first afternoon
+  price at its level or beyond. ATR = 2.1 times the average daily change; a stop loses 0.5 ATR beyond its level on average (counted in the EV). Past cases from the desk's closes since June 2015 under the same rule.
+  The card says "Booked once a day". Ratios with USDIDR are still refused, options too.
 - **Ratios**: any two markets as `A/B`, equal money in each leg, both legs in their own currency; long = A over B. Not for Treasury futures (use a curve) and not for two
   markets whose hourly bars start at different minutes (a US index or share at half past, a future on the hour): such an idea is refused. For curves and ratios only hours in which both legs traded count, ATR is made from hourly closes, and the target needs an hourly close too.
 - **Budget**: results count as booked, also beyond 1R. Open risk counts the way to the stop. A new idea is refused when net loss plus open risk would pass 50R, or when it is over 2R (1R once 25R are lost). Open risk = to the present stop.

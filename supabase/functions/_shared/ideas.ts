@@ -15,9 +15,10 @@ import { normCdf } from './normal.ts';
 
 export const DAY = 24 * HOUR;
 export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string; fut?: string;
-  legs?: [Market, Market]; curve?: [string, string]; note?: string; desk?: [string, string?] };
+  legs?: [Market, Market]; curve?: [string, string]; note?: string; desk?: [string, string?]; once?: true };
 // Dated futures, never the rolling front: a roll in the middle of a trade would be booked as profit or loss.
 // `desk` = the desk's own daily closes (msd.observations; two of them: first over second), where Yahoo has no long history for the count of past cases.
+// `once` = booked on one price a day (`onceADay`).
 // `last` = the day by which an idea in it must end (before notice or expiry); `hist` = the series the count of past cases uses.
 const fx = (code: string, sym: string, dp = 4): Market => ({ code, name: `${code.slice(0, 3)}/${code.slice(3)}`, sym, cls: 'FX', dp });
 export const MARKETS: Market[] = [
@@ -75,7 +76,7 @@ export const MARKETS: Market[] = [
   { code: 'USO', name: 'Oil ETF (USO)', sym: 'USO', cls: 'Commodities', dp: 2, vol: '^OVX' },
   fx('EURUSD', 'EURUSD=X'), fx('GBPUSD', 'GBPUSD=X'), fx('AUDUSD', 'AUDUSD=X'), fx('NZDUSD', 'NZDUSD=X'), fx('USDJPY', 'JPY=X', 2), fx('USDCHF', 'CHF=X'),
   fx('USDCAD', 'CAD=X'), fx('USDSEK', 'SEK=X'), fx('USDNOK', 'NOK=X'), { ...fx('USDCNH', 'CNH=X'), desk: ['FX_USDCNH.CLOSE'] }, fx('USDINR', 'INR=X', 2), fx('USDKRW', 'KRW=X', 1), fx('USDTWD', 'TWD=X', 3),
-  fx('USDSGD', 'SGD=X'), fx('USDTHB', 'THB=X', 3), fx('USDIDR', 'IDR=X', 0), fx('USDPHP', 'PHP=X', 3), fx('USDMYR', 'MYR=X'), fx('USDMXN', 'MXN=X'), fx('USDBRL', 'BRL=X'),
+  fx('USDSGD', 'SGD=X'), fx('USDTHB', 'THB=X', 3), { ...fx('USDIDR', 'IDR=X', 0), desk: ['FX_USDIDR.CLOSE'], once: true }, fx('USDPHP', 'PHP=X', 3), fx('USDMYR', 'MYR=X'), fx('USDMXN', 'MXN=X'), fx('USDBRL', 'BRL=X'),
   fx('USDZAR', 'ZAR=X'), fx('USDPLN', 'PLN=X'), fx('USDHUF', 'HUF=X', 2), fx('EURJPY', 'EURJPY=X', 2), fx('EURGBP', 'EURGBP=X'), fx('EURCHF', 'EURCHF=X'), fx('EURSEK', 'EURSEK=X'),
   fx('EURNOK', 'EURNOK=X'), fx('AUDJPY', 'AUDJPY=X', 2), fx('GBPJPY', 'GBPJPY=X', 2), fx('AUDNZD', 'AUDNZD=X'), fx('CADJPY', 'CADJPY=X', 2), fx('CHFJPY', 'CHFJPY=X', 2),
   fx('NZDJPY', 'NZDJPY=X', 2), fx('SGDJPY', 'SGDJPY=X', 2), { ...fx('CNHJPY', 'CNHJPY=X', 3), desk: ['FX_USDJPY.CLOSE', 'FX_USDCNH.CLOSE'] }, fx('EURAUD', 'EURAUD=X'), fx('EURCAD', 'EURCAD=X'), fx('AUDCAD', 'AUDCAD=X'), fx('GBPAUD', 'GBPAUD=X'), fx('NOKSEK', 'NOKSEK=X'),
@@ -147,6 +148,7 @@ const spot = (sym: string) => sym.split('/').every((x) => /=X$/.test(x)); // cur
 // 30 Dec 2026: 0.11 to 0.15 where trading goes round the clock, 0.2 to 0.4 where a market shuts overnight.
 export function overrun(m: Market): number {
   const round = (x: Market) => !!x.last || spot(x.sym);
+  if (m.once) return .5; // the afternoon price beyond the stop: 0.42 to 0.66 since 2023, 0.5 to 0.87 since 2015, stops of 1 to 3 ATR, 2,800 closes of USD/IDR
   if (m.legs) return m.curve ? .2 : m.legs.every(round) ? .17 : .33;
   return /^(ZT|HG)/.test(m.code) ? .24 : round(m) ? .13 : .3;
 }
@@ -217,7 +219,7 @@ export function checkIdea(i: Idea, today: string): string {
   for (const [k, v] of [['stop', i.stop], ['target', i.target]] as const) if (!v || num(v.atr) === num(v.level) || (v.atr ?? 1) <= 0) return `${k} needs either atr (above 0) or level`;
   const bad = oddsBad(i.odds);
   if (bad) return bad;
-  if (!i.hedge && num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!, lossOf(m, i.stop!.atr!)) > 0)) return `EV is not positive at these odds (a stop loses ${lossOf(m, i.stop!.atr!).toFixed(2)}R on average, because it needs an hourly close)`;
+  if (!i.hedge && num(i.stop!.atr) && num(i.target!.atr) && !(EVof(i.target!.atr! / i.stop!.atr!, i.odds!, lossOf(m, i.stop!.atr!)) > 0)) return `EV is not positive at these odds (a stop loses ${lossOf(m, i.stop!.atr!).toFixed(2)}R on average, because it needs ${m.once ? 'the afternoon price' : 'an hourly close'})`;
   return '';
 }
 
@@ -268,6 +270,21 @@ export function bars(j: any, symbol: string, daily: boolean): Bar[] {
   for (const b of out) { const k = Math.floor(b.ts / 60000) % 60; minutes.set(k, (minutes.get(k) ?? 0) + 1); }
   out = out.filter((b) => b.ts % 60000 === 0 && minutes.get(Math.floor(b.ts / 60000) % 60)! >= 3);
   return markLive(dropBadTicks(out));
+}
+// A market booked on ONE price a day. His yes, 1 Jan 2027, 21:23 SGT, to "Take USD/IDR on the Trades page on one price a day?": "Entry, stop and target all count at the
+// late-afternoon price, 16:00 to 18:00 SGT. A stop crossed earlier in the day is booked only at that price." Yahoo shows the rupiah moving in about 3 hours a day and repeats old
+// prices in between, but its last price of those two hours was within 0.05% of the desk's other source on 24 of 24 days (25 Nov to 30 Dec 2026).
+// Each day becomes one flat bar that ends at 18:00. A day on which the price never moved since the day before is a dead feed, not a price: it is left out.
+export function onceADay(m: Market, h: Bar[]): Bar[] {
+  const days = new Map<number, Bar[]>(), out: Bar[] = [];
+  for (const b of h) if (!shutAt(m, b.ts)) { const d = Math.floor(b.ts / DAY); days.set(d, [...(days.get(d) ?? []), b]); }
+  let before = NaN;
+  for (const [d, k] of days) {
+    const late = k.filter((b) => b.ts >= d * DAY + 8 * HOUR && b.ts < d * DAY + 10 * HOUR).at(-1), seen = k.filter((b) => b.ts < d * DAY + 10 * HOUR);
+    if (late && seen.some((b) => b.h > b.l || (b.c !== before && !Number.isNaN(before)))) out.push({ ts: d * DAY + 9 * HOUR, o: late.c, h: late.c, l: late.c, c: late.c, live: true });
+    before = k.at(-1)!.c;
+  }
+  return out;
 }
 // The hourly bars of two legs as one series: only hours in which both traded. High and low inside the hour are unknown, so a spread is known by its
 // hourly closes alone, and its target needs an hourly close too.
@@ -393,7 +410,7 @@ function entryAt(row: Row, m: Market, all: Bar[], p: Prices, now: number): Quote
     if (O !== undefined) return O; // null: that minute is not over yet
     if (now1.q) return now1.q;
     const b = firstHour(h, Math.max(row.posted, p.m ? homeOpen(m, p.m, all) : 0));
-    return b && now - b.ts - HOUR > LATE ? { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) } : null;
+    return b && (m.once || now - b.ts - HOUR > LATE) ? { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) } : null;
   }
   const up = o.when === 'above', hit = (x: number) => (up ? x >= o.level : x <= o.level), worse = (x: number) => (up ? Math.max(o.level, x) : Math.min(o.level, x));
   // Buy below or sell above the market (a limit) fills at its level; buy above or sell below (a stop order) at its level or where the market already is.
@@ -457,9 +474,11 @@ export function unpriceable(m: Market, hourly: Bar[], daily: Bar[], now: number)
   if (d.length < 21) return `${m.code} has only ${d.length} full days of ${m.legs ? 'hours in which both legs have a price (their hours differ, or the feed is down)' : 'prices'}`;
   if (behind(d, h, now)) return `the daily prices of ${m.code} are behind its hourly ones`;
   const from = d.at(-20)!, a = Date.parse(barDate(from)), n = h.filter((b) => b.ts >= a).length / 20;
-  if (n < 3) return `${m.code} has only ${n.toFixed(1)} hours with real trades a day in the feed, too few to enter and stop an idea on hourly closes`;
+  if (n < 3 && !m.once) return `${m.code} has only ${n.toFixed(1)} hours with real trades a day in the feed, too few to enter and stop an idea on hourly closes`;
   return '';
 }
+const CLOSES = 2.1; // the average daily range as a multiple of the average daily change, where only closes are known
+export const atrOf = (m: Market, d: Bar[]) => { const a = atr20(d); return a && m.once ? a * CLOSES : a; };
 export function atr20(d: Bar[]): number | null {
   if (d.length < 21) return null;
   let s = 0;
@@ -484,7 +503,7 @@ export type Px = { px: number; at: number; est?: boolean };
 export type Exit = Px & { why: 'target' | 'stop' | 'time' | 'model' };
 export type Lv = { at: number; stop: number; target: number }; // levels in force for hours that start at or after `at`
 // Walk the usable hours since `from`. `ask` = when the model asked to close; `was` = the last price already seen.
-export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; until: string; ask: number | null; was: Px | null }, sym: string, now: number): { exit: Exit | null; last: Px | null } {
+export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; until: string; ask: number | null; was: Px | null; once?: boolean }, sym: string, now: number): { exit: Exit | null; last: Px | null } {
   const end = endOf(t.until);
   let last = t.was;
   for (const b of h) {
@@ -503,7 +522,7 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
   }
   // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.
   // A contract that no longer trades has no later one: five days on, a price from its last day will do. Until then it stays open and shows as stale.
-  const whole = last && (last.at >= end - 2 * HOUR || h.some((b) => b.ts + HOUR > end) || (now >= end + 5 * DAY && last.at >= end - DAY));
+  const whole = last && (last.at >= end - (t.once ? 12 : 2) * HOUR || h.some((b) => b.ts + HOUR > end) || (now >= end + 5 * DAY && last.at >= end - DAY));
   return { exit: last && whole && now >= end + 30 * 60000 ? { ...last, why: 'time' } : null, last };
 }
 
@@ -533,15 +552,16 @@ export function advance(row: Row, m: Market, raw: Prices, now: number): Row | st
   const gone = (why: string): Row => ({ ...row, status: 'void', s: { ...s, void_why: why } });
   if (status === 'waiting') {
     if (s.ask) return gone('withdrawn by the model before it was entered');
-    const b = entryAt(row, m, given.h, p, now), last = i.order?.until ?? until;
+    // One price a day stands for 16:00 to 18:00: an idea, or a wish to close, that came after 16:00 takes the next day's.
+    const b = entryAt(m.once ? { ...row, posted: row.posted + HOUR } : row, m, given.h, p, now), last = i.order?.until ?? until;
     if (!b) {
       // Only when prices past its last moment are in (or never will be, 5 days on): with the feed down it may have been reached unseen.
       const end = endOf(last);
       if (i.order && now > end + HOUR && (now > end + 5 * DAY || p.h.some((x) => x.ts + HOUR > end))) return gone(`the order level was not reached by ${last}`);
       // also after its last day: no price at all may be a feed that is down
-      return first(s, p.q, row.posted) ? { ...row, s: { ...s, q: p.q! } } : i.order ? 'waiting for its level' : 'waiting for a live price, or for the close of the first minute after the market opens';
+      return first(s, p.q, row.posted) ? { ...row, s: { ...s, q: p.q! } } : i.order ? 'waiting for its level' : m.once ? 'waiting for the price of 16:00 to 18:00 SGT' : 'waiting for a live price, or for the close of the first minute after the market opens';
     }
-    const at = b.at, days = sessions(given.h, p.d, m.sym, at), atr = atr20(days);
+    const at = b.at, days = sessions(given.h, p.d, m.sym, at), atr = atrOf(m, days);
     if (at > endOf(until)) return gone('the market did not trade before its last day');
     delete s.q; s.read_at = now;
     if (i.option) {
@@ -571,7 +591,7 @@ export function advance(row: Row, m: Market, raw: Prices, now: number): Row | st
   const out = c && c.at <= endOf(until) && !open(given.h, m, s.last_at!, c.at, now) ? c : null;
   if (s.ask != null && !out && first(s, p.q, s.ask)) s.q = p.q!;
   // The hourly close stands in only when there is no better price and no opening to wait for.
-  const w = walk(out ? p.h.filter((b) => b.ts + HOUR <= out.at) : p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: out || u?.o === null ? null : s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
+  const w = walk(out ? p.h.filter((b) => b.ts + HOUR <= out.at) : p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: out || u?.o === null || s.ask == null ? null : s.ask + (m.once ? HOUR : 0), once: m.once, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
   if (out && !w.exit && out.at > w.last!.at) { w.exit = { ...out, why: 'model' }; w.last = out; }
   if (w.last) { s.last = w.last.px; s.last_at = w.last.at; if (m.fut) s.last_est = !!w.last.est; }
   const px = w.exit?.px ?? s.last!, at = w.exit?.at ?? s.last_at!;
@@ -647,11 +667,11 @@ const dayOf = (b: Bar) => { const [, m, d] = barDate(b).split('-').map(Number); 
 // The live rule is a stop on an hourly close. Daily history cannot show hourly closes, so the stop is looked for `overrun` further out, which on two years
 // of hourly bars gives the same shares (docs/trade_ideas.md). A spread has daily closes only: its ATR is a multiple of the average daily change, and both
 // levels are looked for 0.3 ATR nearer, measured the same way on 12 pairs.
-// A currency counted from the desk's closes: its ATR is 2.1 times the average daily change (measured on ten currencies, Jun to Dec 2026: 1.9 to 2.5, CNH 2.1), and a level
+// One price a day (`once`) is what the history shows, so nothing is moved there. Another currency counted from the desk's closes: its ATR is 2.1 times the average daily change (measured on ten currencies, Jun to Dec 2026: 1.9 to 2.5, CNH 2.1), and a level
 // touched inside a day is looked for 0.35 ATR nearer, checked against made-up random prices with known highs and lows (ideas.test.ts).
 // `apart` = how many of the cases do not overlap, which is the honest size of the sample.
 export function baseRate(d: Bar[], side: 'long' | 'short', stopAtr: number, targetAtr: number, days: number, m: Market): Base | null {
-  const near = m.legs ? .3 : m.desk ? .35 : 0, far = m.legs ? -near : overrun(m) - near, wide = m.legs ? (m.curve || overrun(m) < .2 ? 1.7 : 1.35) : m.desk ? 2.1 : 1;
+  const near = m.legs ? .3 : m.once ? 0 : m.desk ? .35 : 0, far = m.once ? 0 : m.legs ? -near : overrun(m) - near, wide = m.legs ? (m.curve || overrun(m) < .2 ? 1.7 : 1.35) : m.desk ? CLOSES : 1;
   if (d.length < 300 || !(stopAtr > near) || !(targetAtr > near) || days < 1) return null;
   const dir = side === 'long' ? 1 : -1, zero = () => ({ n: 0, apart: 0, target: 0, stop: 0, time: 0 }), at = { all: -1e9, alike: -1e9, season: -1e9 };
   const all: Count = zero(), alike: Count = zero(), season: Count = zero(), st = states(d), now = st[d.length - 1], doy = dayOf(d[d.length - 1]);
