@@ -1554,6 +1554,19 @@ button.mv-cell:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .tt-text, .tt-late, .tt-src .rich { max-width: 940px; }
 .tt-item p { margin: 0 0 6px; }
 .tt-text { line-height: 1.5; }
+/* News tables (1 Jan 2027): a tap on a market opens its card in the row below. Nothing scrolls sideways on a phone. */
+.nt { width: 100%; max-width: 940px; border-collapse: collapse; margin: 4px 0 10px; font-size: 14px; line-height: 1.4; }
+.nt th { text-align: left; padding: 4px 8px 4px 0; color: var(--muted); font-weight: 600; font-size: 12px; }
+.nt td { padding: 9px 8px 9px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+.nt th:last-child, .nt td:last-child { padding-right: 0; }
+.nt td:first-child { width: 30%; min-width: 7em; }
+.nt-row { cursor: pointer; }
+.nt-m[role="button"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.nt-more { display: none; }
+.nt-row.on + .nt-more { display: table-row; }
+.nt .nt-more > td { width: auto; border-top: 0; padding: 0 0 12px; }
+.nt-card { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 15px; }
+@media (max-width: 600px) { .nt { font-size: 13.5px; } }
 /* The part of a News item that is enough on its own (owner's ask, 1 Jan 2027). Its colour is --read, at the top, and nowhere else. The mail parser keeps <u>, not <mark>. */
 .tt-text mark, .tt-text u { text-decoration: none; background: var(--read); color: inherit; border-radius: 3px; padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .tt-n { display: inline-block; min-width: 1.6em; color: var(--muted); font-variant-numeric: tabular-nums; }
