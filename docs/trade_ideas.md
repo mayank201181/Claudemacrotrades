@@ -25,10 +25,18 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 - **Entry** (`entryAt`): the first live price whose own trade time is not before the moment the idea was stored, which is when the page can show it. The price is Yahoo's
   last trade with its time (`quote`), and only inside the venue's session. Futures reach us 10 to 20 minutes late, so the entry shows up that much later, with its true
   time; the card gives the time of posting, of the price and the delay. Indices, funds and currencies are requoted while shut, so their price must have moved
-  since the first one read after the post. A shut market enters when it opens. With no usable price for 3 hours the first full hourly close is taken.
+  since the first one read after the post. With no usable price for 3 hours the first full hourly close is taken.
+  **Market shut when the idea goes up** (his words 1 Jan 2027, 10:33 SGT: "the first price may be very wide in terms of bid offer ... maybe use the close of the first minute"): it enters
+  at the close of the first minute after the open (`opening`, from Yahoo's 1-minute bars of the day; a flat minute at the old price is a requote, not an opening). A lunch break or a holiday counts as
+  shut too. Yahoo has no minutes for dated futures: there nothing of 18:00 New York (grains 20:00 and 09:30) counts, and the first price after that minute is used (`opensAt`), read every two
+  minutes. The same for the legs of a spread. Currency prices of the feed begin on Monday at 08:00 SGT, and
+  he is fine with that for G7 (10:40 SGT); after a weekend or holiday USDTWD, USDPHP and USDIDR wait for 09:00 and USDINR for 11:30 SGT (`HOME`; his words 10:38 and 10:40. Taiwan, the peso and the rupee
+  agree with bank and market handbooks; the rupiah's hour is his alone, and no source was found for the baht and the ringgit, which enter at their first real minute). The won trades round the clock at home since July 2026. Already past its stop or target at that price = not entered (void), and
+  for three days every `book` (`not_entered`) and `post` (`DECIDE`) asks the model to decide again (his words 10:34 SGT; `missed`). A request to close follows the same rule.
   Cron `dash-ideas-due` runs the job every two minutes, only while an idea waits or is asked to close.
 - **Order**: `"order": { "when": "below", "level": 83.5, "until": "2027-01-08" }` enters only when the market trades there. Buy below or sell above fills at the level, buy above or
-  sell below at the level or worse, an option at the market of that moment (`level` is the underlying's). Already there = at the market. Not reached by `until` (default: the last day) = void.
+  sell below at the level or worse, an option at the market of that moment (`level` is the underlying's). Already there = at the market. A market that reopens beyond the level
+  fills at the close of its first minute, because the level itself never traded; a level touched only inside that minute does not fill. Not reached by `until` (default: the last day) = void.
 - **First part hour**: in the hour of the entry only the close counts for stop and target, because its high and low may be older than the entry.
 - **Correction** (his words 1 Jan 2027, 09:34 SGT: "this is just a correction of a mistake"): `{ "n": 3, "do": "fix", "why": "what was wrong", "text": { "why": { "catalyst": "..." } } }` replaces words in `why`, `wrong`,
   `steps` or `links` in place. One small line on the card, nothing under Changes; the old text stays in `log`. A row with `s.by` was posted again under that number (only F2) and is not shown.

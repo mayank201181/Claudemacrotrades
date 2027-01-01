@@ -1,6 +1,6 @@
 /* Macro Desk — Trades tab (called Trade ideas on its first day; the id stays tradeideas) (owner's ask, 30 Dec 2026, 15:21 SGT). Cash and plain vanilla option ideas of two models, Fable 5.2 and Neon,
    2 days to 3 months. Three sub-tabs (Open, Closed, Changes), one table of seven columns; the last column opens a card with the reasons.
-   Entry is the first live price after the idea was posted, or the level of an order; target on touch, stop on an hourly close.
+   Entry is the live price after the idea was posted, the close of the first minute if its market was shut, or the level of an order; target on touch, stop on an hourly close.
    Data: rpc dash_ideas (migration 071), rules: supabase/functions/_shared/ideas.ts. app.js calls MacroDeskIdeas.render(el, deps). */
 (() => {
   const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WHO = { fable: 'Fable 5.2', neon: 'Neon' };
@@ -65,15 +65,17 @@
     const time = `${day(s.last_at)} ${sgt(s.last_at).slice(11, 16)}`;
     return [brief(x, s.last), `${option(x) && s.val != null ? `premium ${s.val.toFixed(2)}<br>` : ''}${late(s.last_at) ? `<em class="warn">${time}</em>` : time}${guess(s.last_est)}`];
   }
+  // An open market gives its price within 20 minutes or so; an idea that waits longer stands before a shut one.
+  const soon = (x) => (Date.now() - new Date(x.posted) > 40 * 60000 ? 'close of the first minute after the open' : 'live price');
   function cells(x, px = brief) {
     const s = x.s, wait = x.status === 'waiting', L = lv(x), first = s.lv?.[0];
     if (option(x)) {
       const width = s.K?.length > 1 ? Math.abs(s.K[0].k - s.K[1].k) : null;
-      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}${guess(s.entry_est)}`] : wait && x.body.order ? [px(x, x.body.order.level), 'order'] : ['', wait ? 'first live price' : ''], stop: [`−${size(x).toFixed(1)}R`, 'all the premium'],
+      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}${guess(s.entry_est)}`] : wait && x.body.order ? [px(x, x.body.order.level), 'order'] : ['', wait ? soon(x) : ''], stop: [`−${size(x).toFixed(1)}R`, 'all the premium'],
         target: width && s.prem ? [`+${((width / s.prem - 1) * size(x)).toFixed(1)}R`, 'most it can make'] : ['None', 'held to expiry'] };
     }
     const far = (k) => (L ? [px(x, L[k]), atr(x, L[k]) + (L[k] !== first[k] ? ', moved' : '')] : x.body[k]?.level ? [px(x, x.body[k].level), ''] : ['', asked(x.body[k])]);
-    return { entry: s.entry ? [px(x, s.entry), ''] : wait && x.body.order ? [px(x, x.body.order.level), 'order'] : ['', wait ? 'first live price' : ''], stop: far('stop'), target: far('target') };
+    return { entry: s.entry ? [px(x, s.entry), ''] : wait && x.body.order ? [px(x, x.body.order.level), 'order'] : ['', wait ? soon(x) : ''], stop: far('stop'), target: far('target') };
   }
   function state(x) {
     const s = x.s;
@@ -129,7 +131,7 @@
   function card(x, esc) {
     const s = x.s, est = s.last_est || s.entry_est || s.exit_est, c = cells(x, px), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
     const clock = (t) => `${day(t)}, ${sgt(t).slice(11, 19)}`, late = s.read_at ? Math.round((s.read_at - s.entry_at) / 6e4) : 0, fixes = (x.log || []).filter((l) => l.do === 'fix');
-    const proof = s.read_at ? `<p class="small muted">On this page since ${clock(x.posted)}. Entered at the price of ${clock(s.entry_at)}${late > 1 ? `, which our price feed showed ${late} minutes later` : ''}.</p>` : x.status === 'waiting' ? `<p class="small muted">On this page since ${clock(x.posted)}. ${x.body.order ? 'It enters when the market trades at its level.' : 'It enters at the first live price after that. Futures prices reach us 10 to 20 minutes late; a market that is shut enters when it opens.'}</p>` : '';
+    const proof = s.read_at ? `<p class="small muted">On this page since ${clock(x.posted)}. Entered at the price of ${clock(s.entry_at)}${late > 1 ? `, which our price feed showed ${late} minutes later` : ''}.</p>` : x.status === 'waiting' ? `<p class="small muted">On this page since ${clock(x.posted)}. ${x.body.order ? 'It enters when the market trades at its level; if the market opens beyond the level, at the close of the first minute.' : 'If its market is open it enters at the live price. If its market is shut it enters at the close of the first minute after the open, and not at all if that price is already past its stop or target. Futures prices reach us 10 to 20 minutes late and not for every minute, so a future enters at the first price we get after that minute.'}</p>` : '';
     return `<p class="muted small">${id(x)}, ${WHO[x.model]}, ${esc(x.body.cls)}, posted ${when(x.posted)}</p><h2>${esc(title(x))}</h2><p>${state(x)}</p>
       <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${['open', 'waiting'].includes(x.status) && s.last != null ? box('Current', [px(x, s.last), current(x)[1]]) : ''}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), x.body.kind === 'curve' ? '' : `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
       ${x.body.note ? `<p class="small muted">${esc(x.body.note)} Stop and target both count on an hourly close.</p>` : ''}
@@ -204,7 +206,7 @@
     const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
         ${picks('who', [['fable', 'Fable'], ['neon', 'Neon'], ['', 'Both']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
-      <p class="small muted">An idea enters at the first live price after it stands on this page, never an earlier one; an order enters when its level trades. Times are Singapore time. Futures prices reach us 10 to 20 minutes late, so an entry can show up that much later, with its true time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. For S&P 500 and Nasdaq 100 options outside New York hours the level is an estimate from the future, and says so. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
+      <p class="small muted">An idea enters at the live price after it stands on this page, never an earlier one. If its market is shut, it enters at the close of the first minute after the open (a future: the first price we get after that minute), and not at all if that price is already past its stop or target. An order enters when its level trades. Times are Singapore time. Futures prices reach us 10 to 20 minutes late, so an entry can show up that much later, with its true time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. For S&P 500 and Nasdaq 100 options outside New York hours the level is an estimate from the future, and says so. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
     if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
     el.innerHTML = html; el.dataset.ideas = html;
     el.querySelectorAll('button[data-set]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.set] = b.dataset.to; again(); }));

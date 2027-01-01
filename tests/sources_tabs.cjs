@@ -48,7 +48,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026;
   // the same night Asia flows then Search went after Watch, and Countries into Sources. The first six are his words of 30 Dec 2026.
-  assert.deepEqual(top, ['themes', 'grok', 'debates', 'tradeideas', 'youtube', 'podcast', 'deepdive', 'research', 'analytics', 'asiaflows', 'searchBtn', 'sources', 'health', 'admin']);
+  assert.deepEqual(top, ['themes', 'grok', 'tradeideas', 'debates', 'youtube', 'podcast', 'deepdive', 'research', 'analytics', 'asiaflows', 'searchBtn', 'sources', 'health', 'admin']);
   assert.deepEqual(visible(d, '#sourceTabs button').slice(0, 2), ['altdata', 'substack']);
   // Movers and Watch stand in Analytics since 31 Dec 2026, in his order.
   assert.deepEqual([...d.querySelectorAll('#analyticsTabs button')].map((b) => b.dataset.tab), ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades']);
