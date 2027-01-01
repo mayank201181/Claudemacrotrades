@@ -1,9 +1,9 @@
 // Brief (owner's ask, 1 Jan 2027, 18:07 SGT, a trial): the top tab News is called Brief, and the one page of Opus 5.6 shows in four sub-tabs,
-// News, Signals (highs and lows, positioning, seasonality, trend), Shows (YouTube, podcasts) and Days ahead (the fourth since his ask of 18:39 SGT).
+// News, Signals (highs and lows, positioning, seasonality, trend), Shows (YouTube, podcasts) and Ahead (the days ahead, the fourth since his ask of 18:39 SGT; the word is his, 18:40).
 // Only the display is split: the page stays one text, this file marks its items after it is drawn, and style.css hides the other parts.
 // Way back: take the #briefSeg row out of index.html and this file out with it; the page then stands whole again.
 (() => {
-  const PARTS = [['news', 'News'], ['signals', 'Signals'], ['shows', 'Shows'], ['ahead', 'Days ahead']];
+  const PARTS = [['news', 'News'], ['signals', 'Signals'], ['shows', 'Shows'], ['ahead', 'Ahead']];
   const SIGNALS = /^(?:highs(?:,| and| &) lows\b[^:.]{0,40}|positioning|seasonality|trends?(?:(?:,| and| &) [^:.]{0,40})?|momentum[^:.]{0,40}|technicals?)\s*:/i;
   const SHOWS = /^(?:worth (?:watching|hearing|listening)\b[^:.]{0,40}|youtube\b[^:.]{0,40}|podcasts?\b[^:.]{0,40})\s*:/i;
   const AHEAD = /^(?:the )?days ahead\b[^:.]{0,40}:/i;
