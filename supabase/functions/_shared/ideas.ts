@@ -293,7 +293,9 @@ const dated = (m: Market): boolean => (m.legs ? m.legs.every(dated) : !!m.last);
 const moved = (s: State, m: Market, q: Quote | null | undefined, from: number) => !!q && q.at >= from && (dated(m) || (!!s.q && s.q.at >= from && q.at > s.q.at && q.px !== s.q.px));
 const first = (s: State, q: Quote | null | undefined, from: number) => !!q && q.at >= from && !(s.q && s.q.at >= from);
 const LATE = 3 * HOUR; // without a usable live price for so long, the first full hourly close after the post is taken, as before 1 Jan 2027
-function entryAt(row: Row, m: Market, h: Bar[], q: Quote | null | undefined, now: number): Quote | null {
+// An hour that ended between two moments and whose bar may still change: a later price must wait for it, or it would hide what that hour did.
+const open = (all: Bar[], m: Market, from: number, to: number, now: number) => all.some((b) => isLive(b) && b.ts + HOUR > from && b.ts + HOUR <= to && !over(b, m.sym, now));
+function entryAt(row: Row, m: Market, all: Bar[], h: Bar[], q: Quote | null | undefined, now: number): Quote | null {
   const o = row.body.order, s = row.s, ok = moved(s, m, q, row.posted);
   if (!o) {
     if (ok) return q!;
@@ -306,7 +308,7 @@ function entryAt(row: Row, m: Market, h: Bar[], q: Quote | null | undefined, now
   // A fill must fall before the order runs out; that it is read later does not matter. A level touched somewhere inside an hour counts as the last minute of that
   // hour, so that the close of the same hour can already stop the trade.
   const end = endOf(o.until ?? s.until ?? row.body.until);
-  const b = h.find((x) => x.ts >= row.posted && x.ts + HOUR <= end && hit(m.legs ? x.c : up ? x.h : x.l)), live = ok && q!.at <= end && hit(q!.px) ? q! : null;
+  const b = h.find((x) => x.ts >= row.posted && x.ts + HOUR <= end && hit(m.legs ? x.c : up ? x.h : x.l)), live = ok && q!.at <= end && hit(q!.px) && !open(all, m, row.posted + HOUR - 1, q!.at, now) ? q! : null;
   if (b && (!live || b.ts + HOUR < live.at)) return { px: limit || row.body.option ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR - 60000, ...(b.est ? { est: true } : {}) };
   return live && { ...live, px: limit && s.q && !hit(s.q.px) ? o.level : live.px };
 }
@@ -417,7 +419,7 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
   const gone = (why: string): Row => ({ ...row, status: 'void', s: { ...s, void_why: why } });
   if (status === 'waiting') {
     if (s.ask) return gone('withdrawn by the model before it was entered');
-    const b = entryAt(row, m, p.h, p.q, now), last = i.order?.until ?? until;
+    const b = entryAt(row, m, given.h, p.h, p.q, now), last = i.order?.until ?? until;
     if (!b) {
       if (i.order && now > endOf(last) + HOUR) return gone(`the order level was not reached by ${last}`);
       // also after its last day: no price at all may be a feed that is down
@@ -449,7 +451,7 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
   }
   if (status !== 'open') return row;
   // Asked to close: at the first live price after that, once every hour before it is known. Without one, the next hourly close, as `walk` does.
-  const out = s.ask != null && moved(s, m, p.q, s.ask) && p.q!.at <= endOf(until) && !given.h.some((b) => isLive(b) && b.ts + HOUR > s.last_at! && b.ts + HOUR <= p.q!.at && !over(b, m.sym, now)) ? p.q! : null;
+  const out = s.ask != null && moved(s, m, p.q, s.ask) && p.q!.at <= endOf(until) && !open(given.h, m, s.last_at!, p.q!.at, now) ? p.q! : null;
   if (s.ask != null && !out && first(s, p.q, s.ask)) s.q = p.q!;
   const w = walk(out ? p.h.filter((b) => b.ts + HOUR <= out.at) : p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
   if (out && !w.exit && out.at > w.last!.at) { w.exit = { ...out, why: 'model' }; w.last = out; }
