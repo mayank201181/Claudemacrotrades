@@ -845,7 +845,7 @@
       ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(grouped ? Math.round(p.mean) : p.mean)} ${grouped ? 'market windows' : 'markets'} (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
       ${table(rows, 'long', 'Neighbouring windows, a day either side in entry or hold, that also worked in at least 8 of the last 10 years')}` : ''}
       ${showFive ? `<h3>Last 5 years: right in 5 of 5</h3>
-      <p class="note">${recent.series.length} main markets, holds from 1 day. Markets already listed above in the same 10 sessions and direction are left out. The 10Y and 20Y columns show whether the longer record agrees.</p>
+      <p class="note"><span title="${esc(recent.series.map(s => s.id).join(', '))}">${recent.series.length} main markets</span>, holds from 1 day. Markets already listed above in the same 10 sessions and direction are left out. The 10Y and 20Y columns show whether the longer record agrees.</p>
       ${table(five, 'five', 'Neighbouring windows, a day either side in entry or hold, that also went the same way in 5 of 5 years')}` : ''}
       <p class="note">Enter at the local close. In each prior year, use the close on or before that calendar day and hold for the chosen number of sessions.
       Shaded lookbacks meet both cutoffs. ${recent ? 'The long record tests holds of 3 to 10 days; its look-backs' : 'They'} must agree on direction. All years must be present and flat moves count against the hit rate.
