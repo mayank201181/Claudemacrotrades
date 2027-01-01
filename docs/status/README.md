@@ -6,7 +6,7 @@
 
 | Item | Subject | State | Remark |
 |---|---|---|---|
-| [0](0.md) | Freshness | live | Date every daily series and flag stale closes. RBI changed its website on 1 Jan, repair due 2 Jan. |
+| [0](0.md) | Freshness | live | Date every daily series and flag stale closes. RBI's new website: feeds repaired 2 Jan. |
 | [0b](0b.md) | Crowd evidence | off | R68 concerns trade payoffs. |
 | [0c](0c.md) | December review | open | Owner cleanup remains after the repairs. |
 | [1](1.md) | Workflow review | open | Connector cuts and optional cleanup remain. |

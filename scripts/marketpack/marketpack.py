@@ -2518,13 +2518,38 @@ ASIA_PRESS = [  # (market, Google News query, title must also name the market)
 OFFICIAL_FEEDS = [  # (label, url, title filter, hours)
     ("BOJ", "https://www.boj.or.jp/en/rss/whatsnew.xml",
      re.compile(r"JGB|bond|purchase|outright|operation|monetary policy|statement|minutes|opinions|outlook|governor|deputy", re.I), 48),
-    ("RBI", "https://web.rbi.org.in/pressreleases_rss.xml",
+    ("RBI", "https://services.rbi.org.in/content/api/v1/listing/items?page=1&per_page=40&sort=newest&lang=en&content_type=press_releases",
      re.compile(r"^(?!.*(full auction result|overnight variable rate repo)).*(auction|government stock|g-sec|treasury bill|omo|open market|liquidity|monetary policy|switch|buyback|state development)", re.I), 48),
 ]
 RESEARCH_FEEDS = [
     ("ING Think", "https://think.ing.com/rss/",
      re.compile(r"\b(asia\w*|japan|boj|korea\w*|china|pboc|india\w*|rbi|indonesia\w*|philippin\w*|malaysia\w*|thai\w*|taiwan\w*|singapore\w*|mas|yen|won|rupee|ringgit|baht|asean)\b", re.I), 48),
 ]
+
+
+def _rbi_rows(body):
+    """(title, time, link, day only) from the Reserve Bank of India's own list. India time without a zone; 11:00:00 and
+    00:00:00 stand for "only the day is known"."""
+    out = []
+    for it in json.loads(body)["items"]:
+        if not (it.get("title") and it.get("date_iso")):
+            continue
+        when = dt.datetime.fromisoformat(it["date_iso"]).replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+        out.append((it["title"].strip(), when, "https://www.rbi.org.in/" + (it.get("slug") or f"press-releases#{it.get('nid')}").lstrip("/"), f"{when:%H:%M:%S}" in ("00:00:00", "11:00:00")))
+    return out
+
+
+def _rss_rows(body):
+    """(title, time, link, day only) for every dated item of an RSS feed."""
+    out = []
+    for it in ET.fromstring(body).iter("item"):
+        try:
+            when = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "")
+        except Exception:  # noqa: BLE001
+            continue
+        out.append((html.unescape((it.findtext("title") or "").strip()), when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc),
+                    (it.findtext("link") or "").strip(), False))
+    return out
 
 
 def _asia_hist_load(path):
@@ -2956,23 +2981,16 @@ def section_j(outdir):
     ncom = 0
     for label, url, rx, hours in OFFICIAL_FEEDS + RESEARCH_FEEDS:
         try:
-            root = ET.fromstring(get(url, timeout=25, tries=2))
+            # the hour in the address: the RBI's servers can hand out a list that is hours old
+            rows = _rbi_rows(get(f"{url}&t={NOW:%Y%m%d%H}", timeout=25, tries=2)) if label == "RBI" else _rss_rows(get(url, timeout=25, tries=2))
         except Exception as e:  # noqa: BLE001
             failed.append(f"{label} RSS ({type(e).__name__})")
             continue
         since = NOW - dt.timedelta(hours=hours)
-        items = []
-        for it in root.iter("item"):
-            title = html.unescape((it.findtext("title") or "").strip())
-            try:
-                when = email.utils.parsedate_to_datetime(it.findtext("pubDate") or "")
-                when = when if when.tzinfo else when.replace(tzinfo=dt.timezone.utc)
-            except Exception:  # noqa: BLE001
-                continue
-            if since <= when <= NOW and rx.search(title):
-                items.append((when, title, (it.findtext("link") or "").strip()))
-        for when, title, link in sorted(items, reverse=True)[:4]:
-            L.append(f"- {when.astimezone(SGT):%d %b %H:%M} SGT · {label} · {title} · {link}")
+        items = [(when, title, link, day) for title, when, link, day in rows if since <= when <= NOW and rx.search(title)]
+        for when, title, link, day in sorted(items, reverse=True)[:4]:
+            stamp = f"{when:%d %b} (day only)" if day else f"{when.astimezone(SGT):%d %b %H:%M} SGT"
+            L.append(f"- {stamp} · {label} · {title} · {link}")
             ncom += 1
     seen = set()
 

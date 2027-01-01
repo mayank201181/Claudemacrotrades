@@ -64,11 +64,11 @@ class Samples(Base):
     def test_frame(self):
         self.assertTrue(self.lines[0].startswith("CENTRAL BANKS, PRIMARY (the banks' own feeds; items of the last 36 hours to 2026-12-09 13:30 UTC / 2026-12-09 21:30 SGT)"))
         self.assertEqual(self.lines[-1], 'END CENTRAL BANKS, PRIMARY')
-        self.assertIn('feeds: 11 of 17 answered; items: 13 shown', self.lines)
+        self.assertIn('feeds: 11 of 17 answered; items: 14 shown', self.lines)
         self.assertIn('no feed: BoC, PBoC (English), MAS, BoT, BSP, BNM', self.lines)
 
     def test_every_item_is_bank_utc_sgt_title_url(self):
-        self.assertEqual(len(self.items), 13)
+        self.assertEqual(len(self.items), 14)
         for l in self.items:
             bank, utc, sgt, title, url = l.split(' | ')
             self.assertIn(bank, cb.DOMAINS)
@@ -88,6 +88,21 @@ class Samples(Base):
 
     def test_time_without_zone_is_the_banks_own(self):
         self.assertTrue(any(l.startswith('RBI | 2026-12-09 13:00 UTC | 2026-12-09 21:00 SGT') for l in self.items))    # 18:30 IST
+
+    def test_rbi_list(self):
+        rbi = [l for l in self.items if l.startswith('RBI | ')]
+        self.assertEqual(rbi, [
+            'RBI | 2026-12-09 13:00 UTC | 2026-12-09 21:00 SGT | Sample Synthetic Press Release, time printed without a zone | https://www.rbi.org.in/press-releases/sample-1',
+            'RBI | 2026-12-08 (date only) | 2026-12-08 (date only) | Sample synthetic release, only the day is known | https://www.rbi.org.in/press-releases/sample-2'])
+        # an auction result has no page of its own
+        got = cb.parse_rbi_json(b'{"items": [{"nid": 7, "title": "t", "slug": null, "date_iso": "2026-12-09T12:00:00"}]}', '', cb._tz(5.5))
+        self.assertEqual(got[0][1], 'https://www.rbi.org.in/press-releases#7')
+        for body in (b'<html>Request Rejected</html>', b'{}', b'{"items": []}', b'{"items": [{"title": "t", "slug": "s", "date_iso": null}]}', b'[]'):
+            with self.assertRaises(cb.FeedError):
+                cb.parse_rbi_json(body, '', cb._tz(5.5))
+        by_id = {f[0]: f for f in cb.FEEDS}
+        self.assertTrue(cb.live_url(by_id['rbi_press'], NOW).endswith('&content_type=press_releases&t=2026120913'))
+        self.assertEqual(cb.live_url(by_id['fed_press'], NOW), by_id['fed_press'][3])
 
     def test_window_edge(self):
         self.assertIn('sample-edge-in.htm', self.block)

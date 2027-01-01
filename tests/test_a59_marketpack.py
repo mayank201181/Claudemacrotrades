@@ -85,3 +85,16 @@ def test_annual_archive_missing_at_roll():
         return f'Date,"2 Yr"\n{day},1\n'.encode()
     with patch.object(mp, "NOW", now), patch.object(mp, "get", side_effect=read):
         assert sorted(mp._ust2y()) == ["2026-12-31", "2027-01-04"]
+
+
+def test_official_rows_from_the_rbi_list_and_from_rss():
+    rows = mp._rbi_rows(b'{"items": [{"title": " Made-up auction ", "slug": "press-releases/a-1", "date_iso": "2027-01-04T18:06:00"},'
+                        b' {"title": "Made-up day", "slug": "press-releases/b-2", "date_iso": "2027-01-04T11:00:00"},'
+                        b' {"nid": 7, "title": "no page yet", "slug": null, "date_iso": "2027-01-04T12:00:00"}, {"title": "no date", "slug": "c", "date_iso": null}]}')
+    assert [(t, w.astimezone(dt.timezone.utc).strftime("%d %H:%M"), u, d) for t, w, u, d in rows] == [
+        ("Made-up auction", "04 12:36", "https://www.rbi.org.in/press-releases/a-1", False),
+        ("Made-up day", "04 05:30", "https://www.rbi.org.in/press-releases/b-2", True),
+        ("no page yet", "04 06:30", "https://www.rbi.org.in/press-releases#7", False)]
+    rss = (b"<rss><channel><item><title>Made-up JGB &amp;amp; purchase</title><link> https://x/1 </link><pubDate>Mon, 04 Jan 2027 09:00:00 +0900</pubDate></item>"
+           b"<item><title>no date</title></item></channel></rss>")
+    assert [(t, w.hour, u, d) for t, w, u, d in mp._rss_rows(rss)] == [("Made-up JGB & purchase", 9, "https://x/1", False)]
