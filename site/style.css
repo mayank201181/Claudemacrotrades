@@ -1738,6 +1738,22 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-because b { font-weight: 600; }
 .db-old { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; }
 .db-stale { color: var(--warn); font-weight: 600; }
+/* Recent comments (1 Jan 2027) */
+.db-sub { margin: 0 0 .8rem; }
+.db-sub button, .db-pick .seg button { min-height: 36px; }
+.db-sub button { min-width: 6rem; }
+.db-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.db-pick .seg { flex-wrap: wrap; }
+.db-pick label { font-size: .87rem; color: var(--muted); }
+.db-pick input, .db-pick select { min-height: 36px; padding: .2rem .5rem; font: inherit; font-size: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.debates-tab .db-part { margin: 0 0 12px; padding: 12px 14px; }
+.debates-tab .db-part h3 { margin: 0 0 .2rem; }
+.db-count { margin: 0 0 .5rem; font-size: .87rem; }
+.db-in-a { color: var(--db-a); } .db-in-b { color: var(--db-b); }
+.db-tags { font-size: .8rem; }
+.db-tag { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.db-turn { border-color: var(--warn); color: var(--warn); font-weight: 600; }
+@media (max-width: 480px) { .db-pick .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } }
 @media (max-width: 700px) { .db-two { grid-template-columns: 1fr; } }
 
 /* Watch · Money due */

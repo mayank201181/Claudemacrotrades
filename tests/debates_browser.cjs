@@ -17,6 +17,11 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
     { k: 'okapi', name: 'Okapi', q: 'Rare?', track: [{ t: 'Odds <i>', v: '9%', d: ago(1), u: 'https://example.test/o' }, { t: 'Herds', v: '4', d: ago(6), u: 'javascript:alert(1)' }], sides: [{ t: 'Yes', why: [] }, { t: 'No', why: [] }], voices: [v('Ida', 'a', [], ago(3)), v('Jo', 'b', [], ago(33))] },
   ],
 };
+const c = (k, n, s, m, g, x = {}) => ({ k, n, a: 'Zoo Weekly', d: g, g, s, r: [], t: `${n} speaks.`, y: '', u: 'https://example.test/c', x: 'YouTube', m, was: '', ...x });
+const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'utf8')) : { d: ago(0), built_at: 'x', first: ago(31), start: ago(5), rows: [
+  c('zebra', 'Again', 'a', 'a', ago(0)), c('zebra', 'Newcomer', 'a', 'n', ago(0), { y: 'Saw <i>two</i>.' }), c('zebra', 'Reasoner', 'b', 'r', ago(0), { r: ['b1'], f: ['b1'] }), c('zebra', 'Turner', 'b', 'c', ago(0), { was: 'up', u: 'javascript:alert(1)' }),
+  c('okapi', 'Yesterday', 'b', 'p', ago(1)), c('zebra', 'Older', 'a', '', ago(9)), ...'1234567'.split('').map((i) => c('okapi', `Week${i}`, 'a', 'n', ago(4)))],
+  old: [{ k: 'zebra', n: 'Noter', a: '', d: ago(20), t: 'USD <b>short</b>', u: '', x: 'X' }] };
 
 (async () => {
   const browser = await chromium.launch();
@@ -25,7 +30,7 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
     const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
     await p.addInitScript(() => { localStorage.setItem('tab', 'debates'); localStorage.setItem('visitorName', 'Ann'); localStorage.setItem('tradesDevice', 'd'.repeat(32)); });
     const stub = `window.__calls=[];window.supabase={createClient:()=>({auth:{getSession:async()=>({data:{session:${session ? "{user:{email:'o@example.test'}}" : 'null'}}}),onAuthStateChange(){},signOut:async()=>({})},
-      rpc:async(fn,a)=>{window.__calls.push(fn+(a&&a.p_fn?':'+a.p_fn:''));if(a&&a.p_fn)fn=a.p_fn;return {data:fn==='dash_debates'?${JSON.stringify(DATA).replace(/</g, '\\u003c')}:fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?{trades:[],book:{}}:/access$/.test(fn)?'approved':[],error:null}}})};`;
+      rpc:async(fn,a)=>{window.__calls.push(fn+(a&&a.p_fn?':'+a.p_fn:''));if(a&&a.p_fn)fn=a.p_fn;return {data:fn==='dash_debates_recent'?${JSON.stringify(RECENT).replace(/</g, '\\u003c')}:fn==='dash_debates'?${JSON.stringify(DATA).replace(/</g, '\\u003c')}:fn==='dash_index'?{digests:[],book:{}}:fn==='dash_trades'?{trades:[],book:{}}:/access$/.test(fn)?'approved':[],error:null}}})};`;
     await p.route('**/*', (route) => {
       const u = new URL(route.request().url());
       if (u.hostname !== 'desk.test') return /supabase/.test(u.pathname) ? route.fulfill({ contentType: 'text/javascript', body: stub }) : route.abort();
@@ -56,6 +61,30 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
       await p.waitForTimeout(20);
       await p.click('.db-back');
     }
+    await p.click('[data-sub="recent"]');
+    await p.waitForSelector('.db-part');
+    await fits('recent');
+    if (shots) await p.screenshot({ path: path.join(shots, `debates_recent_${w}.png`), fullPage: true });
+    if (!real) {
+      const who = (k) => p.$$eval(`[data-part="${k}"] > .db-voices b:first-child`, (x) => x.filter((y) => y.parentElement.matches('li > div:first-child')).map((y) => y.textContent));
+      const parts = () => p.$$eval('.db-part', (x) => x.map((y) => y.dataset.part));
+      assert.deepEqual([await parts(), await who('zebra')], [['zebra'], ['Turner', 'Reasoner', 'Newcomer']], 'one day: a changed mind, a new reason, a new voice; the same view stays closed');
+      assert.match((await p.innerText('[data-part="zebra"] .db-count')).replace(/\s+/g, ' '), /^2 Up · 2 Down 1 changed mind · 1 new reason · 1 new voice · 1 same view again$/);
+      assert.match(await p.innerText('.db-part'), /Points to: More zebras \(new here\)/);
+      assert.match(await p.innerText('.db-part'), /Was: up/);
+      assert.equal(await p.locator('.db-part a[href^="javascript"], .db-part i').count(), 0);
+      await p.click('[data-win="2"]'); assert.deepEqual(await parts(), ['zebra', 'okapi']);
+      assert.doesNotMatch(await p.innerText('.debates-tab'), /thinner before/);
+      await p.click('[data-win="7"]'); assert.equal((await who('okapi')).length, 6); await p.click('[data-more="okapi|recent"]'); assert.equal((await who('okapi')).length, 8);
+      await p.click('[data-win="31"]'); assert.match(await p.innerText('.debates-tab'), /thinner before/); assert.match(await p.innerText('.debates-tab'), /Earlier notes, not sorted by side 1/);
+      await fits('a month');
+      await p.fill('.db-date', ago(1)); await p.dispatchEvent('.db-date', 'change'); assert.deepEqual(await parts(), ['okapi']);
+      await p.selectOption('.db-only', 'quiet'); assert.match(await p.innerText('.debates-tab'), /No comment collected here/);
+      await p.selectOption('.db-only', '');
+      await p.click('.db-sub [data-sub=""]'); await p.click('[data-theme-key="okapi"]'); await p.click('.db-to-recent'); assert.deepEqual([await parts(), (await who('okapi')).length], [['okapi'], 8], 'from a theme: that theme, one week, everyone');
+      assert.equal((await p.evaluate(() => window.__calls)).filter((x) => x === 'dash_debates_recent').length, 1);
+    }
+    await p.click('.db-sub [data-sub=""]');
     if (!real) {
       const wide = (sel) => p.$$eval(sel, (x) => x.map((y) => Math.round(y.getBoundingClientRect().width)));
       const [up, down] = await wide('[data-theme-key="zebra"] .db-bar'), [okapi, none] = await wide('[data-theme-key="okapi"] .db-bar');
@@ -94,6 +123,7 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
   await p.waitForSelector('.db-theme');
   assert.equal(await p.isVisible('#mainTabs [data-tab="debates"].active'), true);
   assert.deepEqual((await p.evaluate(() => window.__calls)).filter((c) => /debates/.test(c)), ['dash_share_all:dash_debates']);
+  assert.equal(await p.locator('.db-sub').count(), 0, 'the Recent view is the owner\'s only');
   await browser.close();
   console.log('debates tab ok');
 })().catch((e) => { console.error(e); process.exit(1); });
