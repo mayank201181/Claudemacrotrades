@@ -7,14 +7,14 @@
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, book, type Change, change, checkIdea, fixText as fix, type Idea, indexQuote, type Market, market, overnight, type Prices, quote, reviewDue, seen, spreadBars, spreadQuote, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkIdea, fixText as fix, type Idea, indexQuote, legQuote, type Market, market, minutes, missed, overnight, type Prices, quote, reviewDue, seen, spreadBars, spreadQuote, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
 const json = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json' } });
 const plain = (h: string) => h.replace(/<a [^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs, (_, u, t) => (t.includes('http') ? u : `${t} ${u}`)).replace(/<(br|\/p|\/li|\/h\d|\/tr)[^>]*>/g, '\n').replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
-type Rec = { model: string; n: number; uid: string; status: Row['status']; body: Idea; posted_at: Date; s: Row['s']; log: unknown[] };
+type Rec = { model: string; n: number; uid: string; status: Row['status']; body: Idea; posted_at: Date; updated_at: Date; s: Row['s']; log: unknown[] };
 const row = (r: Rec): Row => ({ status: r.status, body: r.body, posted: r.posted_at.getTime(), s: r.s });
 
 async function price(only?: string, due = false) {
@@ -28,8 +28,9 @@ async function price(only?: string, due = false) {
   };
   const load = async (r: Rec, m: Market): Promise<Prices> => {
     const wait = r.status === 'waiting', fx = /=X$/.test(m.sym);
-    if (m.legs) { const [x, y] = await Promise.all(m.legs.map((l) => chart(l.sym, '60m', '3mo'))); return { h: spreadBars(m, bars(x, m.legs[0].sym, false), bars(y, m.legs[1].sym, false)), d: [], q: spreadQuote(m, quote(x), quote(y)) }; }
+    if (m.legs) { const [x, y] = await Promise.all(m.legs.map((l) => chart(l.sym, '60m', '3mo'))); return { h: spreadBars(m, bars(x, m.legs[0].sym, false), bars(y, m.legs[1].sym, false)), d: [], q: spreadQuote(m, legQuote(m.legs[0], x), legQuote(m.legs[1], y)) }; }
     const j = await chart(m.sym, '60m', '3mo'), p: Prices = { h: bars(j, m.sym, false), q: quote(j), d: wait && !fx ? bars(await chart(m.sym, '1d', '6mo'), m.sym, true) : [] };
+    if ((wait || r.s.ask != null) && !m.last) p.m = minutes(await chart(m.sym, '1m', '1d'));
     if (r.body.option) {
       if (m.fut) {
         const f = await chart(m.fut, '60m', '3mo'), hf = bars(f, m.fut, false);
@@ -114,6 +115,7 @@ async function post(b: any) {
   if (!b.dry) await sql`insert into dash.trade_rounds (model, d, round, note, fresh, changed) values (${model}, ${today}, ${b.round}, ${String(b.note ?? '').slice(0, 1500)}, ${fresh}, ${changed})
     on conflict (model, d, round) do update set at = now(), note = coalesce(nullif(excluded.note, ''), trade_rounds.note), fresh = trade_rounds.fresh + excluded.fresh, changed = trade_rounds.changed + excluded.changed`;
   for (const r of await sql<Rec[]>`select * from dash.trade_ideas where model = ${model}`) if (reviewDue({ ...row(r), log: r.log as { at: number }[] }, now)) said.push(`DECIDE: the review of hedge ${r.n} is due. Send a change for it: keep, close, stop, target or until, with why`);
+  for (const r of await sql<Rec[]>`select * from dash.trade_ideas where model = ${model} and status = 'void'`) if (missed(row(r), r.updated_at.getTime(), now)) said.push(`DECIDE: idea ${r.n} (${r.body.market}) did not enter: ${r.s.void_why}. Post it again with new levels under a new id, or leave it`);
   return json({ said, dry: !!b.dry, priced: b.dry ? null : await price(model) });
 }
 
@@ -130,9 +132,10 @@ Deno.serve(async (req) => {
     if (!['fable', 'neon', 'test'].includes(b.model)) return json({ error: 'model is fable or neon' }, 400);
     if (b.act === 'post') return await post(b);
     if (b.act === 'book') {
-      const rows = await sql`select n, uid, status, posted_at, body, s, log from dash.trade_ideas where model = ${b.model} and (status in ('waiting', 'open') or updated_at > now() - interval '7 days') order by n`;
+      const rows = await sql`select n, uid, status, posted_at, updated_at, body, s, log from dash.trade_ideas where model = ${b.model} and (status in ('waiting', 'open') or updated_at > now() - interval '7 days') order by n`;
       const all = (await sql<Rec[]>`select * from dash.trade_ideas where model = ${b.model}`).map(row);
-      return json({ model: b.model, budget: book(all), review_due: rows.filter((r) => reviewDue({ ...row(r as unknown as Rec), log: r.log }, Date.now())).map((r) => r.n), ideas: rows });
+      const not_entered = rows.filter((r) => missed(row(r as unknown as Rec), +new Date(r.updated_at), Date.now())).map((r) => ({ n: r.n, why: r.s.void_why, decide: 'post it again with new levels under a new id, or leave it' }));
+      return json({ model: b.model, budget: book(all), not_entered, review_due: rows.filter((r) => reviewDue({ ...row(r as unknown as Rec), log: r.log }, Date.now())).map((r) => r.n), ideas: rows });
     }
     if (b.act === 'news') {
       // Grok's live mails as they reached the dashboard since a moment, as plain text: what a night round reads instead of the whole package.
