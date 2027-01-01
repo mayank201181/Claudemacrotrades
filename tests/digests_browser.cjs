@@ -68,6 +68,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
       await page.waitForTimeout(700);
       const got = await page.evaluate(() => { const n = document.querySelector('.dl-note'), b = n.previousElementSibling; return { before: b?.textContent, y: b?.getBoundingClientRect().top, href: n.querySelector('a').href, src: document.querySelector('#sourceSeg .active').textContent, day: document.querySelector('[data-day]').textContent, open: !n.closest('details') || n.closest('details').open }; });
       assert.equal(got.src, source, key); assert.equal(got.href, href); assert(got.open, key); assert.match(got.day, /29 Dec/);
+      assert(await page.evaluate((t) => document.querySelector(`#sourceTabs [data-tab="${t}"]`).classList.contains('active') && !document.querySelector('#sourceTabs').hidden, tab), 'in its subtab of Sources');
       if (spot) { assert(got.before.startsWith(spot), `${key}: ${got.before.slice(0, 60)}`); assert(got.y >= 0 && got.y < 500, `${key} at ${got.y}`); }
       await fits(page, key); await shot(page, `show-${key}`); assert.deepEqual(errors, []);
       await ctx.close();
@@ -77,7 +78,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
   async function run(width) {
     // The book picked elsewhere is Gemini's; these tabs open on Opus all the same.
     const { page, errors, ctx } = await open(width, { model: 'gemini' });
-    await page.click('#mainTabs [data-tab="podcast"]');
+    await page.click('#mainTabs [data-group="sources"]'); await page.click('#sourceTabs [data-tab="podcast"]');
     await page.waitForSelector('#feedBody >> text=Made-up words under The take');
     assert.equal(await text(page, '#sourceSeg .active'), 'Opus 5.6');
     assert.doesNotMatch(await text(page, '#view-feed'), /Run stats|skim layer|last parse/);
@@ -85,7 +86,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     assert.equal(await text(page, '#freshness'), '', 'the date of the frozen trade book is not about this page');
     await fits(page, 'Podcast'); await shot(page, `podcast-${width}`);
 
-    await page.click('#mainTabs [data-tab="youtube"]');
+    await page.click('#sourceTabs [data-tab="youtube"]');
     await page.waitForSelector('#feedBody >> text=Made-up words under The take');
     assert.equal(await text(page, '#feedWarn'), "⚠ No hand-off exists for 28 December, so Sunday's videos are not covered here. Most of these tapes were made before the auction, which went badly.");
     assert.doesNotMatch(await text(page, '#feedBody'), /Reading key|400 channels/);
@@ -97,7 +98,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     assert.match(await text(page, '#feedMeta'), /Opus 5\.6 · accepted/);
     await fits(page, 'YouTube, notes open'); await shot(page, `youtube-notes-${width}`);
     // Open on one tab is not open on the next.
-    await page.click('#mainTabs [data-tab="podcast"]'); await page.click('#mainTabs [data-tab="youtube"]');
+    await page.click('#sourceTabs [data-tab="podcast"]'); await page.click('#sourceTabs [data-tab="youtube"]');
     assert.equal(await page.getAttribute(about, 'aria-expanded'), 'false');
 
     // Four buttons and no more (his words, 31 Dec 2026), each page with its day in sight. Grok's notes of today are not up: its button
@@ -134,7 +135,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
   // No Opus digest today: a digest of today all the same (Gemini's), and the page says that Opus is late.
   async function late() {
     const { page, ctx } = await open(390, {}, DAYS.slice(1));
-    await page.click('#mainTabs [data-tab="youtube"]');
+    await page.click('#mainTabs [data-group="sources"]'); await page.click('#sourceTabs [data-tab="youtube"]');
     await page.waitForFunction(() => /^Neon, today/.test(document.querySelector('[data-day]')?.innerText || ''));
     assert.deepEqual(await page.$$eval('#sourceSeg button', (b) => b.map((x) => x.textContent)), ['Codex', 'Grok', 'Neon']);
     await page.waitForFunction(() => document.querySelector('#feedWarn').textContent === "⚠ Today's digest by Opus 5.6 is late.");

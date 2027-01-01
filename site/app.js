@@ -103,13 +103,13 @@
   // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
-  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs. Since 31 Dec 2026
+  // the tab used last in it. Podcast and YouTube were main tabs from 30 Dec 2026 and stand first in Sources again since 1 Jan 2027 (his asks). Since 31 Dec 2026
   // (his asks) Deep dives and Studies are too, the Research group ended (Alt data stands in Sources), and Analytics is on the top row again
   // with Movers and Watch in it, in his order: Movers, Watch, Seasonality, Trend, CFTC, Technicals, then the others as they stood. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { row: 'analyticsTabs', tabs: ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades'] },
-    sources: { row: 'sourceTabs', tabs: ['altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
   // The digests he reads after News: what stands before their first words waits behind "Notes & data" (his ask, 30 Dec 2026).
