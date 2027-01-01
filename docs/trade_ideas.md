@@ -34,6 +34,12 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
   agree with bank and market handbooks; the rupiah's hour is his alone, and no source was found for the baht and the ringgit, which enter at their first real minute). The won trades round the clock at home since July 2026. Already past its stop or target at that price = not entered (void), and
   for three days every `book` (`not_entered`) and `post` (`DECIDE`) asks the model to decide again (his words 10:34 SGT; `missed`). A request to close follows the same rule.
   Cron `dash-ideas-due` runs the job every two minutes, only while an idea waits or is asked to close.
+- **Holidays** (his words 1 Jan 2027, 17:48 SGT: "Korea market isn't open today, so how did it enter it at 11:35? And it has to enter it when the market is trading, right?"): no price of a day on which
+  the market is shut counts for anything, no entry, order, stop, target, close or current price (`shutAt`, at the top of `advance`). Each market goes by its own calendar: `closures.ts`, and `SHUT27` for
+  what is missing there (London, Singapore, Jakarta, Sao Paulo, CME; Taiwan dollar, rupee, peso, baht, ringgit). S&P 500, Nasdaq 100 and US funds go by New York's calendar, options on them too, even when the
+  future trades. Currencies dealt all over the world go by 1 January and 25 December only; so does the won, because Seoul deals it round the clock since 6 July 2026, Korean holidays
+  included, except at weekends and on 1 January (Korea JoongAng Daily, 19 Jul 2026). The end of Ramadan and Eid al-Adha are expected dates for the peso. Extend `closures.ts` and `SHUT27` before 2028.
+  Second net, for a closure no calendar knows: an opening or a live price needs at least three different minute closes within 20 minutes (`alive`). On 1 Jan the won showed 1,331.4, then 1,326.8 for hours.
 - **Order**: `"order": { "when": "below", "level": 83.5, "until": "2027-01-08" }` enters only when the market trades there. Buy below or sell above fills at the level, buy above or
   sell below at the level or worse, an option at the market of that moment (`level` is the underlying's). Already there = at the market. A market that reopens beyond the level
   fills at the close of its first minute, because the level itself never traded; a level touched only inside that minute does not fill. Not reached by `until` (default: the last day) = void.

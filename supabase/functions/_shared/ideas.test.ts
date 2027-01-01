@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, missed, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
+import { advance, shutAt, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, missed, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -213,7 +213,7 @@ test('S&P overnight: the future less the gap at the cash close, marked as an est
 
 test('live entry: the first price after the post, never an earlier one, and no requote of a shut market', () => {
   const ES = market('ESH27')!, at = T0 + HOUR / 2, M = 60000, min = (ts: number, c: number, o = c - 1): Bar => ({ ts, o, h: Math.max(o, c), l: Math.min(o, c), c });
-  const open = Array.from({ length: 50 }, (_, i) => min(T0 + i * M, 1000)), run = (r: Row, m: typeof ES, q: { px: number; at: number } | null, now: number, h: Bar[] = []) => advance(r, m, { h, d: daily, q, m: open }, now);
+  const open = Array.from({ length: 50 }, (_, i) => min(T0 + i * M, 1000 + (i % 3))), run = (r: Row, m: typeof ES, q: { px: number; at: number } | null, now: number, h: Bar[] = []) => advance(r, m, { h, d: daily, q, m: open }, now);
   const w = row(idea({ market: 'ESH27' }));
   assert.match(run(w, ES, { px: 1000, at: at - 1 }, at + 5 * M) as string, /live price/, 'a late price from before the post');
   const r = run(w, ES, { px: 1000, at: at + M }, at + 15 * M) as Row;
@@ -248,8 +248,10 @@ test('orders: a limit at its level, a stop order at its level or worse, void whe
   assert.equal(checkIdea(idea({ order: { when: 'below', level: 980 } }), '2027-01-04'), '');
 });
 test('a market that reopens: the close of its first minute, never a price from inside it', () => {
+  // trading goes on after the minutes a case is about; one or two prices alone open no market
+  const on3 = (k: Bar[]) => (k.length > 1 ? [...k, ...[1, 2].map((i) => { const z = k.at(-1)!, c = z.c + i / 10; return { ts: z.ts + i * M, o: c, h: c, l: c, c }; })] : k);
   const M = 60000, sat = T0 - 40 * HOUR, min = (i: number, c: number, o = c - 1): Bar => ({ ts: T0 + 90 * M + i * M, o, h: Math.max(o, c), l: Math.min(o, c), c }), at = T0 + 90 * M, fri = { ...hour(0, 1000), ts: T0 - 64 * HOUR };
-  const w = (x: Partial<Idea> = {}): Row => ({ ...row(idea(x)), posted: sat }), run = (r: Row, k: Bar[], now: number, q: { px: number; at: number } | null = null, h: Bar[] = [fri]) => advance(r, HSI, { h, d: daily, q, m: k }, now) as Row;
+  const w = (x: Partial<Idea> = {}): Row => ({ ...row(idea(x)), posted: sat }), run = (r: Row, k: Bar[], now: number, q: { px: number; at: number } | null = null, h: Bar[] = [fri]) => advance(r, HSI, { h, d: daily, q, m: on3(k) }, now) as Row;
   assert.match(run({ ...w(), s: { q: { px: 999, at: at + 1 } } }, [min(0, 1010)], at + M / 2, { px: 1010, at: at + 20000 }) as unknown as string, /first minute/, 'not over yet');
   let r = run(w(), [min(0, 1010), min(1, 1030)], at + 3 * M, { px: 1030, at: at + 2 * M }); assert.deepEqual([r.status, r.s.entry, r.s.entry_at], ['open', 1010, at + M]);
   r = run(w(), [min(0, 1000, 1000), min(1, 1000, 1000), min(2, 1010), min(3, 1020)], at + 5 * M); assert.deepEqual([r.s.entry, r.s.entry_at], [1010, at + 3 * M], 'a flat requote is no opening');
@@ -284,14 +286,15 @@ test('a market that reopens: the close of its first minute, never a price from i
   const cross = [...inr, ...Array.from({ length: 24 }, (_, i) => ({ ...min(i, i === 6 ? 99 : 91), ts: T0 + (214 + i) * M }))], before = { ...hour(3, 91, 120, 85), o: 90 };
   const ord = (level: number) => advance({ ...w({ market: 'USDINR', order: { when: 'above', level } }), s: {} }, market('USDINR')!, { h: [...feed(0, 24).filter((b) => b.ts < T0 - 48 * HOUR), before], d: [], m: cross, q: null }, T0 + 250 * M) as Row;
   assert.equal(ord(98).s.entry, 98, 'crossed after the first minute and gone again: found in the minutes'); assert.match(ord(110) as unknown as string, /its level/, 'a level reached only before the home market opened');
-  const night = [...fxh, ...feed(0, 24), { ...hour(0, 1000), ts: T0 - HOUR }]; assert.ok(cur('USDTWD', 30, {}, night).s.entry_at! < T0 + HOUR);
+  const tue = k.slice(0, 30).map((b) => ({ ...b, ts: b.ts + DAY })), t1 = T0 + DAY + 30 * M; // a Tuesday: it traded through the night before
+  assert.ok((advance({ ...w({ market: 'USDTWD' }), s: { q: { px: 1, at: T0 + 20 * HOUR } }, posted: T0 + 20 * HOUR }, market('USDTWD')!, { h: [...feed(0, 24), ...Array.from({ length: 24 }, (_, i) => hour(i, 1000))], d: [], m: tue, q: { px: 1030, at: t1 - 1000 } }, t1) as Row).s.entry_at! < T0 + DAY + HOUR);
   // a request to close at the weekend waits for the home opening too, whatever the hours before it show
   const inrOpen: Row = { status: 'open', posted: T0 - 90 * HOUR, body: idea({ market: 'USDINR' }), s: { entry: 90, entry_at: T0 - 80 * HOUR, lv: [{ at: T0 - 80 * HOUR, stop: 80, target: 120 }], last: 90, last_at: T0 - 60 * HOUR, ask: T0 - 30 * HOUR } };
-  const shut = (n: number, mm: Bar[]) => advance(inrOpen, market('USDINR')!, { h: [hour(0, 91, 92, 90), hour(1, 91, 92, 90), hour(2, 91, 92, 90)].filter((b) => b.ts < T0 + n * M), d: [], m: mm, q: null }, T0 + n * M) as Row, early = [min(0, 91), min(1, 92)].map((b, i) => ({ ...b, ts: T0 + i * M }));
+  const shut = (n: number, mm: Bar[]) => advance(inrOpen, market('USDINR')!, { h: [hour(0, 91, 92, 90), hour(1, 91, 92, 90), hour(2, 91, 92, 90)].filter((b) => b.ts < T0 + n * M), d: [], m: on3(mm), q: null }, T0 + n * M) as Row, early = [min(0, 91), min(1, 92)].map((b, i) => ({ ...b, ts: T0 + i * M }));
   assert.equal(shut(190, early).status, 'open'); const done = shut(215, [...early, ...inr]); assert.deepEqual([done.status, done.s.exit, done.s.exit_at], ['closed', 90, T0 + 211 * M]);
   // a request to close while it is shut
   const held = { ...go([hour(1, 1000)]), s: { ...go([hour(1, 1000)]).s, ask: T0 + 20 * HOUR } }, mon = Array.from({ length: 2 }, (_, i) => ({ ...min(i, 1010 + 10 * i), ts: T0 + 25.5 * HOUR + i * M }));
-  r = advance(held, HSI, { h: [hour(1, 1000)], d: daily, q: { px: 1020, at: mon[1].ts + M }, m: mon }, mon[1].ts + 2 * M) as Row; assert.deepEqual([r.status, r.s.exit, r.s.exit_at], ['closed', 1010, mon[0].ts + M]);
+  r = advance(held, HSI, { h: [hour(1, 1000)], d: daily, q: { px: 1020, at: mon[1].ts + M }, m: on3(mon) }, mon[1].ts + 2 * M) as Row; assert.deepEqual([r.status, r.s.exit, r.s.exit_at], ['closed', 1010, mon[0].ts + M]);
 });
 test('a close is at the live price too, after every hour before it', () => {
   const ES = market('ESH27')!, r = go([hour(1, 1000), hour(2, 1050)]), ask = T0 + 3.2 * HOUR, c = { ...r, s: { ...r.s, ask } }, q = { px: 1040, at: T0 + 3.5 * HOUR }, h = [hour(1, 1000), hour(2, 1050)];
@@ -311,4 +314,23 @@ test('a correction changes words only and keeps the old ones', () => {
   const c = { n: 1, do: 'fix' as const, why: 'A date was wrong.' }, f = fixText(idea(), { ...c, text: { why: { catalyst: 'New.' } } }) as { text: Idea; was: Idea };
   assert.deepEqual(Object.keys(f.text.why), ['fundamental', 'catalyst']); assert.deepEqual(f.was.why, idea().why);
   assert.match(fixText(idea(), { ...c, text: { stop: { level: 1 } } as never }) as string, /nothing else/); assert.match(fixText(idea(), c) as string, /nothing else/);
+});
+
+test('a holiday: the 1 January case of the won, and every market by its own calendar', () => {
+  const t = (x: string) => Date.parse(x + ':00+08:00'), K = market('USDKRW')!, open = (code: string, x: string) => !shutAt(market(code)!, t(x));
+  // the feed of that day: two stray prices, then one price for hours
+  const jan1 = t('2027-01-01T08:36'), M = 60000, flat = (x: string, c: number): Bar => ({ ts: t(x), o: c, h: c, l: c, c }), stray = [flat('2027-01-01T11:33', 1331.4), ...Array.from({ length: 40 }, (_, i) => ({ ...flat('2027-01-01T11:35', 1326.8), ts: t('2027-01-01T11:35') + i * M }))];
+  const r: Row = { ...row(idea({ market: 'USDKRW', side: 'short' })), posted: jan1, s: { q: { px: 1331.4, at: t('2027-01-01T11:33') } } }, q = { px: 1326.8, at: t('2027-01-01T11:35') + 48000 }, h = feed(0, 24).filter((b) => b.ts < jan1);
+  for (const now of [t('2027-01-01T11:38'), t('2027-01-01T12:10'), t('2027-01-02T12:00')]) assert.match(advance(r, K, { h, d: [], q, m: stray }, now) as string, /waiting/);
+  // the same feed on a day no calendar knows: still no market
+  const D = 4 * DAY, tue = (b: Bar) => ({ ...b, ts: b.ts + D }), h2 = [...feed(0, 24).filter((b) => b.ts < T0 - 60 * HOUR), hour(0, 1330)], r2 = { ...r, posted: jan1 + D, s: { q: { px: 1331.4, at: r.s.q!.at + D } } };
+  assert.equal(shutAt(K, r2.posted), false); assert.match(advance(r2, K, { h: h2, d: [], q: { ...q, at: q.at + D }, m: stray.map(tue) }, t('2027-01-05T11:38')) as string, /waiting/);
+  // an open idea: no stop, target or current price from a holiday
+  const o: Row = { ...r, status: 'open', s: { entry: 1330, entry_at: t('2026-12-31T20:00'), lv: [{ at: 0, stop: 1340, target: 1327 }], last: 1330, last_at: t('2026-12-31T20:00') } }, bar = { ts: t('2027-01-01T11:00'), o: 1331, h: 1345, l: 1320, c: 1344, live: true };
+  const x = advance(o, K, { h: [bar], d: [] }, t('2027-01-01T13:00')) as Row; assert.deepEqual([x.status, x.s.last, x.s.last_at], ['open', 1330, o.s.last_at]);
+  assert.equal((advance(o, K, { h: [{ ...bar, ts: t('2027-01-04T11:00') }], d: [] }, t('2027-01-04T13:00')) as Row).s.exit_why, 'stop');
+  for (const [code, x] of [['USDKRW', '2027-01-04T08:00'], ['USDKRW', '2027-02-08T10:00'], ['USDKRW', '2026-12-31T23:00'], ['NIFTY', '2027-01-01T12:00'], ['USDJPY', '2027-01-11T10:00'], ['ESH27', '2027-01-18T10:00'], ['GCJ27', '2026-12-31T10:00'], ['BZJ27', '2027-01-04T07:05'], ['SPX', '2026-12-31T16:00'], ['SPX', '2027-01-01T01:30'], ['TLT', '2027-01-01T04:30'], ['USDTWD', '2027-02-03T10:00'], ['NIYH27', '2027-01-11T10:00']]) assert.ok(open(code, x), `${code} trades at ${x}`);
+  for (const [code, x] of [['USDKRW', '2027-01-01T11:35'], ['EURUSD', '2027-01-01T12:00'], ['KOSPI', '2027-01-01T10:00'], ['KOSPI', '2027-02-08T10:00'], ['N225', '2027-01-11T10:00'], ['ESH27', '2027-01-01T10:00'], ['ESH27', '2027-03-26T10:00'], ['SPX', '2027-01-18T10:00'], ['TLT', '2027-01-18T23:00'], ['ZCH27', '2027-01-18T23:00'], ['USDTWD', '2027-02-04T10:00'], ['TAIEX', '2027-02-03T10:00'], ['USDIDR', '2027-03-10T10:00'], ['FTSE', '2027-05-03T18:00'], ['EURUSD', '2027-01-02T12:00'], ['NIYH27/ESH27', '2027-01-01T10:00'], ['CSI300', '2027-02-10T10:00']]) assert.ok(!open(code, x), `${code} is shut at ${x}`);
+  // every market has a calendar that knows 2027: at least 7 weekdays shut for a stock market, and New Year except in India
+  for (const m of MARKETS) { const n = Array.from({ length: 365 }, (_, i) => t('2027-01-01T12:00') + i * DAY).filter((z) => new Date(z).getUTCDay() % 6 && shutAt(m, z)).length; assert.ok(n >= (/=X$/.test(m.sym) && n < 7 ? 1 : 3) && n < 25, `${m.code}: ${n}`); }
 });

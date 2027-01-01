@@ -10,6 +10,7 @@
 //   - the odds are the model's own judgment. The code only sets beside them what history gave for the same stop and target,
 //     and stop/(stop+target), which is what a coin without an edge gives.
 import { type Bar, barDate, completeDaily, dropBadTicks, fxNySessions, HOUR, isLive, markLive, median, stampDaily, tzOffset, zonedTime } from './marks.ts';
+import { venueOpen } from './closures.ts';
 import { normCdf } from './normal.ts';
 
 export const DAY = 24 * HOUR;
@@ -103,6 +104,42 @@ function ratio(a: string, b: string): Market | undefined {
 export function market(code: unknown): Market | undefined {
   const s = String(code ?? '').toUpperCase(), k = s.replace(/[^A-Z0-9]/g, ''), p = s.split('/').map((x) => x.replace(/[^A-Z0-9]/g, ''));
   return one(k) ?? CURVES.find((m) => m.code === k) ?? (p.length === 2 ? ratio(p[0], p[1]) : undefined);
+}
+// ---------- is the market open on that day? ----------
+// His words 1 Jan 2027, 17:48 SGT: "Korea market isn't open today, so how did it enter it at 11:35? And it has to enter it when the market is trading, right?"
+// The feed shows quotes on holidays too. Nothing of a day on which the market is shut counts: no entry, no stop or target, no close, no current price.
+// Shared calendars stand in closures.ts; these days of 2027 (MMDD, weekdays) are not in it, or not complete there. Extend both before 2028.
+const SHUT27: Record<string, string> = {
+  XLON: '0101 0326 0329 0503 0531 0830 1227 1228', XSES: '0101 0208 0310 0326 0517 0520 0809 1028', // as in the package holidays 0.110
+  XIDX: '0101 0105 0205 0308 0309 0310 0311 0312 0315 0325 0326 0506 0517 0518 0519 0520 0601 0817 1224 1231', // IDX, Peng-00169/BEI.POP/09-2026
+  BVMF: '0101 0208 0209 0326 0421 0527 0907 1012 1102 1115 1224 1231',
+  CME: '0101 0326 1224', // whole days only; on other US holidays the financial, metal and energy futures trade a short session
+  TWD: '0101 0204 0205 0208 0209 0210 0301 0405 0406 0430 0609 0915 0928 1011 1025 1224 1231', // the government calendar; the stock exchange also shuts 2 and 3 February
+  INR: '0126 0219 0310 0322 0326 0401 0407 0414 0415 0419 0517 0520 0616 1029', // Reserve Bank of India, Mumbai, list of 23 Dec 2026
+  PHP: '0101 0310 0325 0326 0409 0517 0830 1101 1102 1130 1208 1224 1230 1231', // Proclamation 1427; 10 March and 17 May (end of Ramadan, Eid al-Adha) expected, not yet proclaimed
+  THB: '0101 0222 0406 0413 0414 0415 0503 0504 0520 0603 0719 0728 0812 1013 1025 1206 1210 1231', // Bank of Thailand
+  MYR: '0101 0122 0201 0208 0224 0310 0311 0517 0520 0607 0816 0831 0916 1028 1227', // federal and Kuala Lumpur
+};
+// USD/KRW trades round the clock since 6 July 2026, Korean holidays included, shut only at weekends and on 1 January, so it goes by the world's currency days,
+// like every currency that is dealt outside its home. Market -> its calendar and the time zone of its date; currencies dealt at home go by the UTC date (08:00 to 08:00 Singapore).
+const HOMECAL: Record<string, [string, string]> = {
+  N225: ['XJPX', 'Asia/Tokyo'], HSI: ['XHKG', 'Asia/Hong_Kong'], HSCEI: ['XHKG', 'Asia/Hong_Kong'], CSI300: ['XSHG', 'Asia/Shanghai'], KOSPI: ['XKRX', 'Asia/Seoul'], TAIEX: ['XTAI', 'Asia/Taipei'],
+  NIFTY: ['XNSE', 'Asia/Kolkata'], ASX200: ['XASX', 'Australia/Sydney'], STI: ['XSES', 'Asia/Singapore'], JCI: ['XIDX', 'Asia/Jakarta'], SX5E: ['XECB', 'Europe/Berlin'], DAX: ['XETR', 'Europe/Berlin'],
+  BUND: ['XETR', 'Europe/Berlin'], FTSE: ['XLON', 'Europe/London'], GILT: ['XLON', 'Europe/London'], IBOV: ['BVMF', 'America/Sao_Paulo'],
+  USDTWD: ['TWD', 'UTC'], USDINR: ['INR', 'UTC'], USDIDR: ['XIDX', 'UTC'], USDPHP: ['PHP', 'UTC'], USDTHB: ['THB', 'UTC'], USDMYR: ['MYR', 'UTC'], USDBRL: ['BVMF', 'UTC'],
+};
+const DAYS = new Map<string, boolean>();
+// True if that moment lies in a weekend or a holiday of this market. Of a pair, if one leg is shut. Past the calendars only weekends are known; `alive` then still asks for real trading.
+export function shutAt(m: Market, ts: number): boolean {
+  if (m.legs) return m.legs.some((l) => shutAt(l, ts));
+  // Futures and US stocks count from 18:00 New York the evening before (the night before a holiday belongs to it), currencies from 17:00.
+  const fx = spot(m.sym), [cal, tz, on] = HOMECAL[m.code] ? [...HOMECAL[m.code], 0] as const : [fx ? 'FX' : m.last && !/^Z[CSW]/.test(m.code) ? 'CME' : 'XNYS', 'America/New_York', fx ? 7 : 6] as const;
+  const k = `${cal}|${tz}|${Math.floor(ts / (HOUR / 2))}`, had = DAYS.get(k);
+  if (had != null) return had;
+  const d = new Date(ts + (tz === 'UTC' ? 0 : tzOffset(ts, tz)) + on * HOUR), day = d.toISOString().slice(0, 10), wd = d.getUTCDay() % 6 === 0;
+  const own = SHUT27[cal], out = wd || (own ? day.startsWith('2027') && own.includes(day.slice(5).replace('-', '')) : venueOpen(day, cal) === false);
+  DAYS.set(k, out);
+  return out;
 }
 const spot = (sym: string) => sym.split('/').every((x) => /=X$/.test(x)); // currencies are quoted without delay
 // How far beyond the stop an hourly close is on average when it stops an idea, in ATR. Measured on two years of hourly bars of 22 markets and 12 pairs,
@@ -313,6 +350,9 @@ export function minutes(j: any): Bar[] {
   res?.timestamp?.forEach((t: number, i: number) => { const c = q?.close?.[i]; if (c > 0 && t % 60 === 0) out.push({ ts: t * 1000, o: q.open?.[i] || c, h: q.high?.[i] || c, l: q.low?.[i] || c, c }); });
   return dropBadTicks(out);
 }
+// Is it really trading? A shut market's feed can jump once and then stand still (USD/KRW on 1 Jan 2027: 1,331.4, then 1,326.8 for hours).
+// At least three different closes among the minutes of that stretch.
+const alive = (k: Bar[], from: number, to: number) => new Set(k.filter((b) => b.ts >= from && b.ts <= to).map((b) => b.c)).size >= 3;
 // Asian currencies whose home market opens later than the feed begins on a Monday (08:00 Singapore): minutes after 08:00. His words 1 Jan 2027, 10:38 and 10:40 SGT:
 // "for IDR, peso, Taiwan, it opens only at 9", "India actually opens at 11:30"; everything else from the first price, 08:00. Only after a closure, not every night.
 const HOME: Record<string, number> = { USDTWD: 60, USDIDR: 60, USDPHP: 60, USDINR: 210 };
@@ -328,17 +368,18 @@ function opening(m: Market, k: Bar[], all: Bar[], from: number, now: number): Qu
     const b = k[i], p = k[i - 1];
     if (p ? b.ts - p.ts > 20 * MIN : shutBefore(all, b)) wait = true;
     if (!wait || b.ts < home || !(b.h > b.l || (p && b.c !== p.c))) continue;
+    if (!alive(k, b.ts, b.ts + 20 * MIN)) { if (now > b.ts + 21 * MIN) continue; return null; } // one stray quote opens no market
     if (b.ts >= from) return i < k.length - 1 || now > b.ts + 21 * MIN ? { px: b.c, at: b.ts + MIN } : null;
     wait = false;
   }
-  if (wait && home) return null; // its home market has not opened yet
+  if (wait && home && now < home + LATE) return null; // its home market has not opened yet
 }
 // The opening after `from` and the live price, each only if it may be used. Without minutes there is no telling whether an index, a fund or a currency has just opened: no live price then.
 function usableNow(s: State, m: Market, p: Prices, all: Bar[], from: number, now: number): { o: Quote | null | undefined; q: Quote | null } {
   const q = p.q, ok = moved(s, m, q, from);
   if (m.legs || dated(m) || q?.est) return { o: undefined, q: ok && (m.legs || !opensAt(m, q!.at)) ? q! : null };
   const k = p.m ?? [], o = opening(m, k, all, from, now);
-  return { o, q: ok && o !== null && k.length && q!.at - k.at(-1)!.ts < 30 * MIN && (!o || q!.at > o.at) ? q! : null };
+  return { o, q: ok && o !== null && k.length && q!.at - k.at(-1)!.ts < 30 * MIN && alive(k, q!.at - 20 * MIN, q!.at) && (!o || q!.at > o.at) ? q! : null };
 }
 // The first hour after a pause.
 const opens = (all: Bar[], b: Bar) => !all.some((x) => isLive(x) && x.ts < b.ts && x.ts + HOUR >= b.ts);
@@ -350,7 +391,7 @@ function entryAt(row: Row, m: Market, all: Bar[], p: Prices, now: number): Quote
   if (!o) {
     if (O !== undefined) return O; // null: that minute is not over yet
     if (now1.q) return now1.q;
-    const b = firstHour(h, row.posted);
+    const b = firstHour(h, Math.max(row.posted, p.m ? homeOpen(m, p.m, all) : 0));
     return b && now - b.ts - HOUR > LATE ? { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) } : null;
   }
   const up = o.when === 'above', hit = (x: number) => (up ? x >= o.level : x <= o.level), worse = (x: number) => (up ? Math.max(o.level, x) : Math.min(o.level, x));
@@ -480,10 +521,11 @@ const YEAR = 365 * DAY;
 // Brings one idea up to `now`. Returns the new row, or a reason why nothing could be done (left as it was, never guessed).
 // An idea that waits for its entry already shows where its market stands: the last usable hour. Not a price of the idea, only for the eye.
 export function seen(row: Row, m: Market, h: Bar[], now: number): Row {
-  const b = row.status === 'waiting' ? usable(h, m.sym, now).at(-1) : undefined, at = b && b.ts + HOUR;
+  const b = row.status === 'waiting' ? usable(h, m.sym, now).filter((x) => !shutAt(m, x.ts)).at(-1) : undefined, at = b && b.ts + HOUR;
   return b && at! > (row.s.last_at ?? 0) ? { ...row, s: { ...row.s, last: b.c, last_at: at, ...(m.fut ? { last_est: !!b.est } : {}) } } : row;
 }
-export function advance(row: Row, m: Market, given: Prices, now: number): Row | string {
+export function advance(row: Row, m: Market, raw: Prices, now: number): Row | string {
+  const on = (b: Bar) => !shutAt(m, b.ts), given: Prices = { ...raw, h: raw.h.filter(on), m: raw.m?.filter(on), q: raw.q && !shutAt(m, raw.q.at) ? raw.q : null }; // nothing below sees a price of a holiday
   const p = { ...given, h: usable(given.h, m.sym, now), vol: given.vol && usable(given.vol, m.vol!, now) }; // nothing below sees another hourly bar
   const i = row.body, s: State = { ...row.s }, until = s.until ?? i.until, dir = i.side === 'short' ? -1 : 1;
   let status = row.status;
