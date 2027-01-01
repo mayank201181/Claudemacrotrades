@@ -1572,6 +1572,8 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .tt-src ul { margin: 0; padding-left: 18px; }
 .tt-src li { margin: 0 0 6px; }
 .tt-src a, .tt-text a { overflow-wrap: anywhere; }
+/* What happened after the earlier cases, inside Sources (owner's ask, 1 Jan 2027): one run of text in the mail, a new line here at each bold label. */
+.tt-src .rich b::before { content: '\A'; white-space: pre; }
 .tt-layout { margin-bottom: 10px; }
 .tt-days > .tt-group > h3 { margin: 0 0 8px; font-size: 20px; }
 .cmp-runs > * { margin-bottom: 12px; } .cmp-many td { vertical-align: top; } .cmp-many td:first-child { min-width: 150px; overflow-wrap: anywhere; }
