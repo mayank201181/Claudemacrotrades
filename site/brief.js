@@ -1,16 +1,17 @@
-// Brief (owner's ask, 1 Jan 2027, 18:07 SGT, a trial): the top tab News is called Brief, and the one page of Opus 5.6 shows in three sub-tabs,
-// News (the news items, then the days ahead), Signals (highs and lows, positioning, seasonality, trend) and Shows (YouTube, podcasts).
+// Brief (owner's ask, 1 Jan 2027, 18:07 SGT, a trial): the top tab News is called Brief, and the one page of Opus 5.6 shows in four sub-tabs,
+// News, Signals (highs and lows, positioning, seasonality, trend), Shows (YouTube, podcasts) and Days ahead (the fourth since his ask of 18:39 SGT).
 // Only the display is split: the page stays one text, this file marks its items after it is drawn, and style.css hides the other parts.
 // Way back: take the #briefSeg row out of index.html and this file out with it; the page then stands whole again.
 (() => {
-  const PARTS = [['news', 'News'], ['signals', 'Signals'], ['shows', 'Shows']];
+  const PARTS = [['news', 'News'], ['signals', 'Signals'], ['shows', 'Shows'], ['ahead', 'Days ahead']];
   const SIGNALS = /^(?:highs(?:,| and| &) lows\b[^:.]{0,40}|positioning|seasonality|trends?(?:(?:,| and| &) [^:.]{0,40})?|momentum[^:.]{0,40}|technicals?)\s*:/i;
   const SHOWS = /^(?:worth (?:watching|hearing|listening)\b[^:.]{0,40}|youtube\b[^:.]{0,40}|podcasts?\b[^:.]{0,40})\s*:/i;
+  const AHEAD = /^(?:the )?days ahead\b[^:.]{0,40}:/i;
   const flat = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
   const number = (a) => flat(a.querySelector('.tt-n'));
   function partOf(article) {
     const line = flat(article.querySelector('.tt-text')).slice(number(article).length).trim();
-    return article.querySelector('.nt') || SIGNALS.test(line) ? 'signals' : SHOWS.test(line) ? 'shows' : 'news';
+    return AHEAD.test(line) ? 'ahead' : article.querySelector('.nt') || SIGNALS.test(line) ? 'signals' : SHOWS.test(line) ? 'shows' : 'news';
   }
   let pick = null, part = 'news';
   const name = (p) => PARTS.find(([k]) => k === p)[1];
@@ -44,9 +45,10 @@
       g.dataset.briefHas = own.size ? [...own].join(' ') : 'news';
     }
     refs(body, items);
+    const after = (i) => PARTS.slice(i + 1).find(([p]) => has.has(p))?.[0]; // the next part that the page has
     body.append(...PARTS.flatMap(([p], i) => [
       ...(has.has(p) ? [] : [step(p, 'news', `This page has no ${name(p)} part of its own. What it says stands under`)]),
-      ...(has.has(p) && PARTS[i + 1] && has.has(PARTS[i + 1][0]) ? [step(p, PARTS[i + 1][0])] : [])]));
+      ...(has.has(p) && after(i) ? [step(p, after(i))] : [])]));
   }
   const top = () => (document.querySelector('.topbar')?.offsetHeight || 0) + 10;
   function toItem(n) {
