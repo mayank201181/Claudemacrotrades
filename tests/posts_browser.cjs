@@ -92,6 +92,20 @@ const card = `<div class="rich">
     assert.equal(asked.length, before, 'no request for a price chart');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
 
+    // The research behind an item: closed under its text, its words as plain text; one that can't be read stays a link.
+    const research = (v) => `<a href="https://macro-desk-lake.vercel.app/?tab=seasonality&amp;at=GOLD#card=${v}">Research card: Gold</a>`;
+    const says = encodeURIComponent(JSON.stringify({ t: 'Gold, 5 to 12 January', f: 'Up in 18 of 20 years', l: [['Reason', 'Index <i>funds</i> buy'], ['', 'More']], s: [['Reuters', 'https://example.com/a'], ['Bad', 'javascript:alert(1)']] }));
+    await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; MacroDeskPosts.items(m); MacroDeskPosts.items(m); },
+      `<article class="tt-item"><p class="tt-text">Gold rises.<br>${price('GOLD', good)}<br>${research(says)}</p></article><article class="tt-item"><p class="tt-text">Broken.<br>${research('%7Bx')}</p></article>`);
+    assert.deepEqual(await page.$$eval('.tt-item:first-child > *', (l) => l.map((e) => e.className)), ['tt-text', 'px-box px-market', 'px-card'], 'text, chart, card');
+    const cardBox = page.locator('.px-card');
+    assert.equal(await cardBox.count(), 1); assert.equal(await cardBox.evaluate((d) => d.open), false);
+    await cardBox.locator('summary').click();
+    assert.match(await cardBox.innerText(), /Gold, 5 to 12 January Up in 18 of 20 years[^]*Reason Index <i>funds<\/i> buy[^]*Sources: Reuters$/);
+    assert.equal(await cardBox.locator('a').count(), 1, 'only web addresses become links');
+    assert.doesNotMatch(await page.locator('.tt-item').first().locator('.tt-text').textContent(), /Research card/);
+    assert.match(await page.locator('.tt-item').last().textContent(), /Research card: Gold/);
+
     // X stays silent: a frame off the screen keeps waiting, one he can see gives way to a line of text.
     await page.unroute('**/*');
     await page.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: '' }));

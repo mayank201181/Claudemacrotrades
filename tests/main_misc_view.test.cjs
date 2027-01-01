@@ -50,7 +50,7 @@ function load(page) {
   await until(() => /carbon again/.test(o.body()), 'the newest Carbon page');
   assert.equal(/carbon morning/.test(o.body()), false, 'one page at a time');
   assert.equal($('#feedBody [data-part], #feedBody .tt-parts, #feedBody .tt-days [hidden]'), null);
-  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours 2', 'Second day 1', 'Other records, and highs and lows 1', 'Miscellaneous 2']);
+  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours', 'Second day', 'Other records, and highs and lows', 'Miscellaneous']);
   assert.match($('#feedBody .tt-days').textContent, /Alpha rose[\s\S]*Beta fell[\s\S]*Gamma held[\s\S]*Delta at a low[\s\S]*Epsilon line[\s\S]*Zeta line[\s\S]*Iota show/);
   assert.match($('#feedBody div[data-about]').textContent, /Made up, carbon again[\s\S]*Next 48 hours[\s\S]*Theta/);
   assert.doesNotMatch($('#feedBody .tt-days').textContent, /Theta/);
@@ -66,13 +66,13 @@ function load(page) {
   assert.equal(V.plain('A report traders must read · Move 2.1'), 'A report traders must read · Move 2.1');
   el.innerHTML = '<b>Must read</b> · the reason, <a>good to know if true</a>'; assert.equal(V.unlabel(el).textContent.trim(), 'the reason, good to know if true');
   const again = o.w.MacroDeskGeminiThemes.html(row('c3', 'neon_writer', '2026-12-25T08:00:00Z', mail('new heading', true, 'Misc (2)')));
-  assert.match(again, /<h3>Miscellaneous </); assert.doesNotMatch(again, LABELS);
+  assert.match(again, /<h3>Miscellaneous</); assert.doesNotMatch(again, LABELS);
 
   // The morning's page: one press from Notes & data, and one press back to the newest.
   assert.match($('.rest-note[data-about]').textContent, /Made again, mailed 15:40 SGT\. Show the page of 08:55 SGT/);
   $('#feedBody [data-mail="c1"]').click();
   await until(() => /carbon morning/.test(o.body()), 'the morning page');
-  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours 2', 'Second day 1', 'Also seen, one line each 1']);
+  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours', 'Second day', 'Also seen, one line each']);
   assert.equal($('.rest-note').hasAttribute('data-about'), false); assert.match($('.rest-note').textContent, /Earlier page of this day, mailed 08:55 SGT/);
   $('#latestPage').click();
   await until(() => /carbon again/.test(o.body()), 'back to the newest');

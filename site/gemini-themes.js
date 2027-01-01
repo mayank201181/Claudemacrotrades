@@ -220,7 +220,7 @@
     const has = new Set([...(box?.querySelectorAll('a[href]') || [])].map((a) => a.href));
     const more = [];
     for (const a of text.querySelectorAll('a[href]')) {
-      if (has.has(a.href) || /^\s*(?:Price )?Chart\s*:/i.test(a.textContent) || !/^https?:$/.test(a.protocol)) continue;
+      if (has.has(a.href) || /^\s*(?:(?:Price )?Chart|Research card)\s*:/i.test(a.textContent) || !/^https?:$/.test(a.protocol)) continue;
       has.add(a.href);
       const c = a.cloneNode(false), own = a.textContent.trim(), host = a.hostname.replace(/^www\./, '');
       // The name used in the text, or the address where the text only says "chart" or "a survey".
@@ -269,7 +269,7 @@
     const V = window.MacroDeskThemes, name = (l) => (V ? V.name(l) : l), short = (l) => SHORT.find(([re]) => re.test(l))?.[1] || name(l);
     const fold = (title, body) => `<details class="card tt-fold"><summary><b>${esc(title)}</b></summary><div class="rich small">${body}</div></details>`;
     const jump = (gs) => `<nav class="tt-jump" aria-label="Jump to a group">${gs.map((g) => `<button type="button" class="pill" data-gt-jump="gt-${key}-${p.groups.indexOf(g)}">${esc(short(g.label))} <b>${g.items.length}</b></button>`).join('')}<span class="muted small">${count(gs)} items</span></nav>`;
-    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="gt-${key}-${p.groups.indexOf(g)}"><h3>${esc(name(g.label))} <span class="muted small">${g.items.length}</span></h3>${
+    const cards = (gs) => gs.map((g) => `<section class="card tt-group" id="gt-${key}-${p.groups.indexOf(g)}"><h3>${esc(name(g.label))}</h3>${
       flat(g.rest) ? `<div class="muted small">${g.rest.innerHTML}</div>` : ''}${g.items.map((t) => pageItem(t, canGo)).join('')}</section>`).join('');
     const top = p.parts.filter((x) => FOLDS.test(x.label)).map((x) => fold(x.label, x.body.innerHTML)).join('');
     const tail = p.parts.filter((x) => !FOLDS.test(x.label) && !MISC.test(x.label)).map((x) => `<section class="card tt-group"><h3>${esc(x.label)}</h3><div class="tt-text small">${x.body.innerHTML}</div></section>`).join('');
@@ -300,7 +300,7 @@
     const item = (t) => `<article class="tt-item gt-item">
         <p class="tt-text"><span class="tt-n">${esc(t.n)}</span> <b>${esc(t.title)}</b></p>
         <div class="tt-text gt-body">${dress(t.body, canGo)}</div></article>`;
-    const group = (g, i) => `<section class="card tt-group" id="gt-${key}-${i}"><h3>${esc(g.label)} <span class="muted small">${g.items.length}</span></h3>${
+    const group = (g, i) => `<section class="card tt-group" id="gt-${key}-${i}"><h3>${esc(g.label)}</h3>${
       g.sub && flat(g.sub) ? `<div class="muted small">${g.sub.innerHTML}</div>` : ''}${g.items.map(item).join('')}</section>`;
     // The 60-second section is now one counting sentence, which the group counts already say. A longer one is kept, closed.
     const spent = (s) => /60\s*SECONDS/i.test(s.title || '') && String(s.html || '').replace(/<[^>]*>/g, '').trim().length < TITLE_MAX;
