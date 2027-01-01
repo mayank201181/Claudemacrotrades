@@ -176,6 +176,7 @@
 | [163](163.md) | Night without the laptop | open | Nights run in the cloud since 31 Dec; disk raised to 100 GB on 1 Jan. Keep the branch the machine loads from. |
 | [164](164.md) | Daily against weekly on Trend and Technicals | done | Live 31 Dec. Study C62: a map, not a signal. |
 | [165](165.md) | Seasonality: Attention signals view | open | Built 31 Dec. Reasons column filled by the seasonals research. |
+| [166](166.md) | How stretched a trend is | open | Study C77 done 1 Jan: information, no edge in direction. Waits for his verdict on two examples. |
 
 ## Sections
 
