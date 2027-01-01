@@ -79,7 +79,7 @@ YTD. The 20-session (4-week) line stays in `hist.mid`. A missing session breaks 
 and Shanghai both open), Vietnam after 17:00 SGT, the Philippines through the last session up to the latest Friday after 19:00 SGT (weekly
 posting), each on an exchange session (python-holidays calendars plus days the
 source shows closed); today's row is never taken before that time. NSDL after
-21:00 SGT on an XNSE session, MOF on Thursday 09:00 SGT for the week ending the Saturday before. A series behind that
+21:00 SGT on an XNSE session, MOF at 09:00 SGT on the fourth business day of the week after (normally Thursday; a New Year or Golden Week with fewer than four has no release and joins the next). A series behind that
 shows "BEHIND by n sessions" (no grace period); the file is stale when the job has not run for 12 hours.
 
 **Refresh:** every panel carries `next_print_at`, its publisher's next cutoff. Desk health (every 30 minutes) re-runs the

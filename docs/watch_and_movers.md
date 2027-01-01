@@ -91,7 +91,7 @@ Movers became a main tab on 25 Dec 2026. Earlier comments call it Moves under At
 puts `moves.json` on `seasonality-data`. The original estimate of about 350 markets varies by
 available inputs. The public file carries changes, dates and counts without outright market levels.
 
-For 1, 2, 5, 10 and 20 sessions, the scale uses the same market and horizon. Divide the move by
+For 1, 2, 3, 4, 5, 10 and 20 sessions, the scale uses the same market and horizon. Divide the move by
 √(π/2) times the mean absolute change over that horizon, measured through the starting close.
 The baseline uses 21, 63 or 126 sessions depending on horizon. The module's docstring and
 [Movers history](movers_history.md) give exact windows and treatment of gaps.

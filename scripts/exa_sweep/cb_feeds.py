@@ -64,9 +64,9 @@ FEEDS = [
     ('snb_press',     'SNB',  'press releases',  'https://www.snb.ch/public/en/rss/pressrel',                             'xml', UTC,       False),
     ('snb_speeches',  'SNB',  'speeches',        'https://www.snb.ch/public/en/rss/speeches',                             'xml', UTC,       False),
     ('bok_press',     'BoK',  'press releases',  'https://www.bok.or.kr/eng/bbs/E0000634/news.rss?menuNo=400069',         'xml', _tz(9),    False),
-    ('rbi_press',     'RBI',  'press releases',  'https://www.rbi.org.in/pressreleases_rss.xml',                          'xml', _tz(5.5),  False),
-    ('rbi_speeches',  'RBI',  'speeches',        'https://www.rbi.org.in/speeches_rss.xml',                               'xml', _tz(5.5),  False),
-    ('rbi_notif',     'RBI',  'notifications',   'https://www.rbi.org.in/notifications_rss.xml',                          'xml', _tz(5.5),  False),
+    ('rbi_press',     'RBI',  'press releases',  'https://web.rbi.org.in/pressreleases_rss.xml',                          'xml', _tz(5.5),  False),
+    ('rbi_speeches',  'RBI',  'speeches',        'https://web.rbi.org.in/speeches_rss.xml',                               'xml', _tz(5.5),  False),
+    ('rbi_notif',     'RBI',  'notifications',   'https://web.rbi.org.in/notifications_rss.xml',                          'xml', _tz(5.5),  False),
     ('bi_news',       'BI',   'news releases',   'https://www.bi.go.id/en/publikasi/ruang-media/news-release/default.aspx', 'bi_html', _tz(7), True),
 ]
 
@@ -265,6 +265,8 @@ def build_block(results, now, hours=36, per_bank=8, max_items=45, feeds=None):
         for title, link, when in payload:
             if link.startswith('http://'):
                 link = 'https://' + link[len('http://'):]
+            # The RBI feed still prints its old host, which refuses these pages since 1 Jan 2027.
+            link = re.sub(r'^https://(?:www\.)?rbi\.org\.in/', 'https://web.rbi.org.in/', link, flags=re.I)
             link = re.sub(r'(?<!:)/{2,}', '/', link)                  # the ECB feed prints "europa.eu//press"
             title = clean_title(title)
             if not title or not _on_domain(link, bank) or re.search(r'[\s|<>"]', link) or link in seen:

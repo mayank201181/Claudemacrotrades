@@ -1068,6 +1068,12 @@ def keep_waiting(v, why):
         log(f"{v['video_id']} not noted as waiting: {err}")
 
 
+# Gemini writes "##### VIDEO <id>" and "##### END <id>"; when Google Docs makes headings of them, the export has no signs left
+MARK = r"^[#* ]*"
+BLOCK = re.compile(MARK + r"VIDEO ([\w-]{11})[* ]*\n(.*?)" + MARK + r"END \1[* ]*$", re.M | re.S)
+BLOCK_START = re.compile(MARK + r"VIDEO [\w-]{11}[* ]*$", re.M)
+
+
 def read_listened():
     """{video id: text, or "" where Gemini found neither speech nor words on the screen}. A block that has no END line or
     whose answer is NOT AVAILABLE counts as not listened to."""
@@ -1077,7 +1083,7 @@ def read_listened():
             continue
         with open(path, encoding="utf-8-sig", errors="replace") as f:      # a Google Doc comes with a BOM
             body = f.read().replace("\r\n", "\n")
-        for m in re.finditer(r"^##### VIDEO ([\w-]{11}) *\n(.*?)^##### END \1 *$", body, re.M | re.S):
+        for m in BLOCK.finditer(body):
             status, _, text = m[2].strip().partition("\n")     # Google Docs may put blank lines round the marks
             status, text = status.strip().upper(), text.strip()
             if status == "SPEECH" and text or status == "NO SPEECH":
@@ -1092,6 +1098,11 @@ def video_seconds(video_id, api_key):
     data = http_get("https://api.supadata.ai/v1/youtube/video?" + urllib.parse.urlencode({"id": video_id}), timeout=20,
                     headers={"x-api-key": api_key})
     return int(json.loads(data).get("duration") or 0)
+
+
+# "Only available in Europe and India", say the descriptions: the Gemini app broke off at once at such a stream, twice on
+# 31 Dec 2026, and saved nothing. They go to the end of its list; their captions are asked for like all others.
+REGION_LOCKED = {"CNBC International Live"}
 
 
 def length_rank(secs):
@@ -1115,8 +1126,18 @@ def waiting_list(state, date):
                     e["secs"] = secs
                     path = os.path.join(WAITING, e["video_id"] + ".json")
                     save_json(path, {**load_json(path, {}), "secs": secs})
-    # Gemini goes through the list from the top and takes about two hours of video a run; one of three hours broke the run
-    rows.sort(key=lambda e: (length_rank(e.get("secs")),
+    # Gemini goes through the list from the top and takes about two hours of video a run; one of three hours broke the run.
+    # Two runs a day do not reach the end of the list, so the title decides first, as in the open search: a court hearing on
+    # a followed news channel stood above the market shows on 31 Dec 2026. Without the scores the channel decides as before.
+    llm_key = key("deepinfra_api_key", "DEEPINFRA_API_KEY")
+    scores = {}
+    if llm_key and rows:
+        scores = _safe(score_videos, [{**e, "minutes": round((e.get("secs") or 0) / 60), "about": ""} for e in rows],
+                       llm_key, time.time() + 60)
+        scores = scores if isinstance(scores, dict) else {}
+        log(f"waiting list: {len(scores)} of {len(rows)} titles scored")
+    rows.sort(key=lambda e: (e["show"] in REGION_LOCKED, length_rank(e.get("secs")),
+                             -scores.get(e["video_id"], 0),
                              CAT_RANK.get(meta.get(e["show"], {}).get("cat"), 3),
                              TIER_RANK.get(e.get("tier") or meta.get(e["show"], {}).get("tier"), 4),
                              -e["published"].timestamp()))
@@ -1393,9 +1414,9 @@ def cmd_take(a):
     with open(path, "wb") as f:
         f.write(raw)
     now = read_listened()
-    if not re.search(rb"(?m)^(\xef\xbb\xbf)?##### VIDEO ", raw):
+    if not BLOCK_START.search(raw.decode("utf-8-sig", "replace").replace("\r\n", "\n")):
         os.remove(path)
-        print("FAILED: no line '##### VIDEO' in this file, nothing kept")
+        print("FAILED: no line 'VIDEO <id>' in this file, nothing kept")
         return 1
     print(f"ok: {len(raw)} bytes kept, {len(now)} videos listened to in all, {len(set(now) - set(before))} of them new")
     return 0

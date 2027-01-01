@@ -1,7 +1,8 @@
 /* Macro Desk — reads only the email-gated dash_* RPCs. Everything shown is what the
    routines wrote at the time; live marks come from the hourly dash-mark job. */
 (function start(query) {
-  // Run first in the head. Keep the existing RPC argument only in this closure.
+  // Run first in the head. Keep the existing RPC argument only in this closure. A link that also asks for a code gets its key
+  // back in the address at the gate (keepKey), so a home screen icon, a bookmark or a reload opens it.
   const qs = query || new URLSearchParams(location.search);
   if (!query && qs.has('k')) {
     const clean = new URL(location.href);
@@ -99,18 +100,15 @@
   // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
-  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and Analytics and Research stand
-  // inside Sources (`in`): their buttons are in its row, and Sources reopens the tab used last in any of the three. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days); Deep dives and Alt data under Research. Trades sits last
+  // the tab used last in it. Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs. Since 31 Dec 2026
+  // (his asks) Deep dives and Studies are too, the Research group ended (Alt data stands in Sources), and Analytics is on the top row again
+  // with Movers and Watch in it, in his order: Movers, Watch, Seasonality, Trend, CFTC, Technicals, then the others as they stood. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
-    analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['positioning', 'cftc', 'history', 'trend', 'hybrid', 'vol', 'maps', 'analogs', 'technicals', 'drivers', 'seasonality', 'trades'] },
-    research: { in: 'sources', row: 'researchTabs', tabs: ['research', 'deepdive', 'altdata'] },
-    sources: { row: 'sourceTabs', tabs: ['substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
+    analytics: { row: 'analyticsTabs', tabs: ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades'] },
+    sources: { row: 'sourceTabs', tabs: ['altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
-  // The groups open for a tab: its own and the one that one stands in.
-  const groupsOf = (tab) => { const g = groupOf(tab); return g ? [g, GROUPS[g].in].filter(Boolean) : []; };
-  const inGroup = (g) => [g, ...Object.keys(GROUPS).filter((x) => GROUPS[x].in === g)].flatMap((x) => GROUPS[x].tabs);
   // The digests he reads after News: what stands before their first words waits behind "Notes & data" (his ask, 30 Dec 2026).
   const DIGESTS = ['podcast', 'youtube'], onDigest = () => !ONE && DIGESTS.includes(state.tab);
 
@@ -345,7 +343,16 @@
   }
   // Trades share link: name once, then an 8-character code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
+  // The home screen saves the address as it stands, and a home screen app cannot read what the browser stored. So the key of a
+  // link that also asks for a code goes back into the address (owner's ask, 31 Dec 2026). The key opens nothing without an
+  // approved device. The Themes and Grok links open with the key alone: theirs stays out.
+  function keepKey() {
+    const full = new URL(location.href);
+    full.searchParams.set('k', shareKey);
+    history.replaceState(history.state, '', full.href);
+  }
   async function tradesGate() {
+    keepKey();
     const ACC = ALL || ANALOGS ? 'dash_all_access' : SCAN ? 'dash_scan_access' : TH ? 'dash_th_access' : 'dash_trades_access', UNL = ALL || ANALOGS ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : TH ? 'dash_th_unlock' : 'dash_trades_unlock';
     tradesDevice = store('tradesDevice') || '';
     if (tradesDevice.length < 24) {
@@ -438,7 +445,7 @@
   async function bootShare() {
     if (['themes', 'grok', 'trades', 'all', 'scan', 'analogs'].includes(SHARE) && !shareKey) {
       $('#login').hidden = true; $('#app').hidden = true;
-      $('#codeForm').textContent = 'Reopen the original link to refresh this shared view.';
+      $('#codeForm').textContent = 'This saved page is missing its key. Open the original link again. If you saved this page, delete it and save it again from there.';
       $('#codeGate').hidden = false;
       return;
     }
@@ -735,13 +742,13 @@
       b.title = onDigest() ? 'When each digest came, what it covered, how to read it' : 'Next 48 hours, key data, the closes this page rests on, what was read';
     });
     // Grouped tabs sit under one button each with a sub-tab row (19 and 21 Dec 2026, his asks to shrink the top bar).
-    const grps = groupsOf(state.tab);
-    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = !grps.includes(g) || ONE; }
+    const grp = groupOf(state.tab);
+    for (const [g, x] of Object.entries(GROUPS)) { const row = $('#' + x.row); if (row) row.hidden = g !== grp || ONE; }
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (['history', 'admin'].includes(b.dataset.tab)) b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       if (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab)) b.hidden = ONE;
-      b.classList.toggle('active', b.dataset.group ? grps.includes(b.dataset.group) : b.dataset.tab === state.tab);
+      b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
@@ -767,14 +774,14 @@
       $('#freshness').textContent = '';
     }
   }
-  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves). Sources speaks for the
-  // rows inside it too. Written only when it changes: the buttons of Analytics and Research stand in a row that is watched.
+  // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves).
+  // Written only when it changes.
   function groupWarnings() {
     for (const g of Object.keys(GROUPS)) {
-      const gb = document.querySelector(`#mainTabs [data-group="${g}"], .subtabs [data-group="${g}"]`);
+      const gb = document.querySelector(`#mainTabs [data-group="${g}"]`);
       if (!gb) continue;
       if (gb.dataset.label == null) gb.dataset.label = gb.textContent;
-      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => inGroup(g).includes(c.dataset.tab) && !c.hidden && /⚠/.test(c.textContent));
+      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => GROUPS[g].tabs.includes(c.dataset.tab) && !c.hidden && /⚠/.test(c.textContent));
       const text = gb.dataset.label + (warn.length ? ' ⚠' : '');
       if (gb.textContent !== text) gb.textContent = text;
       gb.classList?.toggle('warn', warn.length > 0);
@@ -791,12 +798,13 @@
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group, from = state.tab;
     if (g) {
-      if (groupsOf(state.tab).includes(g)) return;
+      if (groupOf(state.tab) === g) return;
       const last = store(g === 'sources' ? 'sourceTab' : g + 'Tab');
       const open = (t) => { const x = tabButton(t); return x && !x.hidden; };
-      state.tab = inGroup(g).includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
+      state.tab = GROUPS[g].tabs.includes(last) && open(last) ? last : GROUPS[g].tabs.find(open) || GROUPS[g].tabs[0];
     } else { state.tab = b.dataset.tab; if (state.tab === 'grok') grokView = 'live'; }
-    for (const x of groupsOf(state.tab)) store(x === 'sources' ? 'sourceTab' : x + 'Tab', state.tab);
+    const own = groupOf(state.tab);
+    if (own) store(own === 'sources' ? 'sourceTab' : own + 'Tab', state.tab);
     if (state.tab !== from) notesOpen = false;
     if (!['history', 'admin'].includes(state.tab)) store('tab', state.tab);
     syncChrome(); render();
@@ -887,7 +895,7 @@
     // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates). The tab id `themes` is the News page.
     if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
-    if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
+    if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, rpc, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Studies (27 Dec 2026, was Research): every study by Codex, Gemini and Opus (studies.js, rpc dash_research). The tab id stays 'research' so a remembered tab still opens.
     if (state.tab === 'research') return window.MacroDeskStudies.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'research' });
     // Milton Berg is an independent project tab (miltonberg.js, milton-data branch); nothing else reads it.
@@ -895,7 +903,7 @@
     if (state.tab === 'maps') return window.MacroDeskMaps.render($('#scoresBody'), { esc, active: () => state.tab === 'maps' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
     if (state.tab === 'analogs' && canOpenAnalogs()) return window.MacroDeskAnalogs.render($('#scoresBody'), { esc, store, active: () => state.tab === 'analogs' && canOpenAnalogs() });
-    if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
+    if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, rpc, active: () => state.tab === 'hybrid' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
     if (state.tab === 'countries') {
       adminLine();
@@ -913,7 +921,7 @@
     substack: { name: 'Newsletters (from the Email Digest)', open: /market/i },
     // Not a tab: the Gemini Takeaways editions, shown on Themes and Questions when the Gemini button is on.
     takeaways: { name: 'Gemini Macro Takeaways', open: /top line|trade book|positions/i },
-    // The Mon/Thu deep dives (17 Dec 2026, his ask): every one on one page, newest first, call log on top.
+    // The Mon/Thu deep dives (17 Dec 2026, his ask): every one on one page, newest first.
     deepdive: { name: 'Deep dive', open: /answer|call log/i },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
@@ -1269,13 +1277,15 @@
     if (family === 'grok') window.MacroDeskPosts?.wire($('#feedBody'));
   }
 
-  // Deep dives tab (17 Dec 2026, his ask): no date picker; every edition newest first, the newest open. On top, the
-  // call log: the newest edition's CALL LOG section (every call so far with its score; prompt step 6 from 21 Dec),
+  // Deep dives tab (17 Dec 2026, his ask): no date picker; every edition newest first, the newest open. Since 31 Dec 2026
+  // (his ask) each opens with its IN SHORT section (prompt step 6a): the headline names it in the list, its bullets stand in
+  // plain sight, and the sections of the note follow closed. The call log waits closed in one line on top:
+  // the newest edition's CALL LOG section (every call so far with its score; prompt step 6 from 21 Dec),
   // or, for editions before it, each edition's own scored-past-calls section.
   async function renderDeepDives(ds, fs, active) {
     $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; $('#sourceSeg').hidden = true;
     $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = true;
-    $('#feedMeta').textContent = `${ds.length} deep dive${ds.length > 1 ? 's' : ''} · Mon and Thu 16:37 SGT · newest first`;
+    $('#feedMeta').textContent = `${ds.length} deep dive${ds.length > 1 ? 's' : ''} · Mon and Thu 16:37 SGT · newest first · tap a day to open it`;
     const need = ds.slice(0, 60).filter((d) => !fs.rows[d]);
     if (need.length) $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
     try {
@@ -1291,23 +1301,35 @@
     const isScored = (t) => /scor|past calls/i.test(t || '');
     const day = (r) => new Date(`${r.d}T00:00:00Z`).toUTCString().slice(0, 11);
     const title = (r) => esc(String(r.subject || '').replace(/^DEEP DIVE\s*[—–-]\s*/i, '').replace(/\s*\[[^\]]*\]\s*$/, ''));
+    const isShort = (t) => /^\s*in short\b/i.test(t || '');
     const logEd = eds.find((r) => (r.sections || []).some((s) => isLog(s.title)));
+    // The line says what the log is and how the calls stand, so it need not be opened to know.
+    const logCard = (about, html) => `<div class="card" style="margin-bottom:12px"><details><summary><b>Call log</b> <span class="muted small">${esc(about)}</span></summary><div class="rich">${html}</div></details></div>`;
     let top;
     if (logEd) {
-      const s = logEd.sections.find((x) => isLog(x.title));
-      top = `<div class="card" style="margin-bottom:12px"><details open><summary><b>Call log</b> <span class="muted small">as of ${esc(day(logEd))}</span></summary><div class="rich">${s.html}</div></details></div>`;
+      const s = logEd.sections.find((x) => isLog(x.title)), box = document.createElement('template');
+      box.innerHTML = s.html;
+      const record = [...box.content.querySelectorAll('td, p, li')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).find((x) => /^Record:/i.test(x) && x.length < 120);
+      top = logCard(`every call made in these notes and how it turned out${record ? ` · ${record.replace(/^Record:\s*/i, '')}` : ''} · as of ${day(logEd)}`, s.html);
     } else {
       const scored = eds.map((r) => ({ r, s: (r.sections || []).find((x) => isScored(x.title)) })).filter((x) => x.s);
-      top = `<div class="card" style="margin-bottom:12px"><details open><summary><b>Call log</b></summary><div class="rich">${
-        scored.length ? scored.map(({ r, s }) => `<p class="muted small">Scored in the ${esc(day(r))} deep dive</p>${s.html}`).join('')
-          : '<p class="muted">The full call log (every call with its score) starts with the next deep dive; until then each deep dive scores the earlier calls inside its own note below.</p>'}</div></details></div>`;
+      top = logCard('every call made in these notes and how it turned out', scored.length ? scored.map(({ r, s }) => `<p class="muted small">Scored in the ${esc(day(r))} deep dive</p>${s.html}`).join('')
+        : '<p class="muted">No call log yet; each deep dive scores the earlier calls inside its own note below.</p>');
     }
+    // The first line of IN SHORT is the headline; the rest is the summary.
+    const short = (r) => {
+      const s = (r.sections || []).find((x) => isShort(x.title)); if (!s) return null;
+      const box = document.createElement('template'); box.innerHTML = s.html;
+      const head = box.content.querySelector('p'), name = head?.textContent.replace(/\s+/g, ' ').trim();
+      if (!name) return { name: '', html: s.html };
+      head.remove(); return { name, html: box.innerHTML };
+    };
     $('#feedBody').innerHTML = top + eds.map((r, i) => {
-      const secs = (r.sections || []).filter((s) => !isLog(s.title));
-      const inner = `${r.intro ? `<div class="rich small" style="margin-bottom:8px">${r.intro}</div>` : ''}${secs.map((s) => s.title
-        ? `<details ${FEEDS.deepdive.open.test(s.title) ? 'open' : ''} style="margin:6px 0"><summary><b>${esc(s.title)}</b></summary><div class="rich">${s.html}</div></details>`
+      const secs = (r.sections || []).filter((s) => !isLog(s.title) && !isShort(s.title)), brief = short(r);
+      const inner = `${brief ? `<div class="rich" style="margin:8px 0 12px">${r.d < sgtToday() ? '<p class="muted small">As written that day. The call log says how it turned out.</p>' : ''}${brief.html}</div>` : ''}${r.intro ? `<div class="rich small" style="margin-bottom:8px">${r.intro}</div>` : ''}${secs.map((s) => s.title || brief
+        ? `<details ${!brief && FEEDS.deepdive.open.test(s.title) ? 'open' : ''} style="margin:6px 0"><summary><b>${esc(s.title || 'The full note')}</b></summary><div class="rich">${s.html}</div></details>`
         : `<div class="rich">${s.html}</div>`).join('')}`;
-      return `<div class="card" style="margin-bottom:10px"><details ${i === 0 ? 'open' : ''}><summary><b>${esc(day(r))}</b> · ${title(r)}</summary>${inner}</details></div>`;
+      return `<div class="card" style="margin-bottom:10px"><details ${i === 0 ? 'open' : ''}><summary><b>${esc(day(r))}</b> · ${brief?.name ? esc(brief.name) : title(r)}</summary>${inner}</details></div>`;
     }).join('') || '<div class="card empty">No deep dives ingested yet.</div>';
   }
 
@@ -2737,6 +2759,12 @@
   };
   const shiftDay = (day, n) => new Date(Date.parse(day) + n * 86400000).toISOString().slice(0, 10);
 
+  // Voices and Questions were filled by the old Takeaways, which stopped on 22 Dec 2026 (his card, 31 Dec: keep both, marked as
+  // paused). The day comes from the data, so the note goes by itself if entries return.
+  const pausedSince = (day) => (voiceAge(day) > 3 ? day : null);
+  const longDay = (day) => new Date(day + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const pausedNote = (day, what) => `<div class="card" role="status" style="margin-bottom:10px"><span class="pill missed">Paused</span> <b>Nothing new since ${longDay(day)}.</b> The old Takeaways process that filled this page stopped that day. ${what}</div>`;
+
   async function renderScores(tab, force = false) {
     const body = $('#scoresBody');
     if (!still()) body.innerHTML = '<div class="muted">Loading…</div>';
@@ -2828,12 +2856,15 @@
       : `The arrows called ${hit} of ${res.length}; always saying NO would have called ${noBase}. On arrows written at least two days before resolution: ${lh} hit, ${lm} miss of ${lead.length} with an early lean.`;
     const open = qs.filter((q) => q.status === 'open' || q.status === 'awaiting').sort((a, b) => String(a.resolves).localeCompare(String(b.resolves)));
     const done = qs.filter((q) => q.status !== 'open' && q.status !== 'awaiting').sort((a, b) => String(b.closed || '').localeCompare(String(a.closed || '')));
+    const paused = pausedSince(qs.flatMap((q) => [q.last_move, q.opened, q.closed]).filter(markDay).sort().at(-1));
+    const today = sgtToday(), over = (q) => paused && markDay(q.resolves) && q.resolves < today;
+    const past = open.filter(over).length;
     const qrow = (q, resolved) => {
       const id = `q-${q.model}-${q.qid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
         <td class="mono">${esc(q.qid)}</td>
         <td>${esc(q.question || '')}<div class="muted small">${esc(q.bucket || '')}${q.rule ? ' · rule: ' + esc(q.rule).slice(0, 160) : ''}</div></td>
-        <td class="num">${esc(q.resolves || '—')}</td>
+        <td class="num">${esc(q.resolves || '—')}${!resolved && over(q) ? '<div class="muted small">date passed, outcome not entered</div>' : ''}</td>
         <td class="num ${cls(q.net_total)}">${q.net_total == null ? '—' : (q.net_total > 0 ? '+' : '') + q.net_total}</td>
         ${resolved ? `<td>${q.status === 'resolved' ? `<b>${esc(q.outcome || '')}</b>` : `<span class="muted">${esc(q.status)}</span>`}</td><td>${verdictPill(q.verdict)}</td><td>${verdictPill(q.verdict_lead2)}</td>`
                    : `<td class="small">${esc(q.last_implied || 'n/a')}</td><td class="num">${esc(q.last_move || q.first_arrow || '—')}</td>`}
@@ -2841,6 +2872,7 @@
     };
     const ev = (d.evidence || []).filter((e) => e.n >= 2);
     $('#scoresBody').innerHTML = `
+      ${paused ? pausedNote(paused, `Odds and arrows below are as of then${past ? `, and ${past} of the ${open.length} open questions have passed their date without an outcome entered` : ''}.`) : ''}
       <div class="analytics">
         ${statBox('Resolved', res.length, `${hit} hit · ${miss} miss · ${flat} flat`)}
         ${statBox('Hit rate · all outcomes', pct(hit, res.length), `always-NO baseline ${pct(noBase, res.length)}`)}
@@ -2851,7 +2883,7 @@
       </div>
       <p class="note">${esc(read)} Every arrow is the routine's own, lifted from the digests and the brief-state file; nothing is re-judged here.</p>
       ${matchedQuestions(qs, state.model)}
-      <h2 class="sec" style="margin-top:16px">Open questions</h2>
+      <h2 class="sec" style="margin-top:16px">${paused ? `Open when the page stopped, ${longDay(paused)}` : 'Open questions'}</h2>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Q</th><th>Question</th><th>Resolves</th><th>Net</th><th>Last implied</th><th>Last arrow</th></tr></thead>
         <tbody>${open.map((q) => qrow(q, false)).join('') || '<tr><td colspan="6" class="muted">none</td></tr>'}</tbody></table></div>
       <h2 class="sec" style="margin-top:18px">Resolved and retired</h2>
@@ -3070,6 +3102,7 @@
       </tr>${isOpen ? `<tr class="detail"><td colspan="13" id="vd-${esc(v.voice)}"><span class="muted">Loading…</span></td></tr>` : ''}`;
     };
     const crowd = (d.crowd || []).filter((x) => x.voices30 > 0);
+    const paused = pausedSince(d.last_entry);
     const spark = (path) => {
       if (!path || !path.length) return '';
       const w = 90, h = 22, vals = path.map((p) => p[1] - p[2]), mx = Math.max(1, ...vals.map(Math.abs));
@@ -3089,6 +3122,7 @@
     const ids = (a) => a.map((s) => String(s).replace(/\.CLOSE$/, '')).join(', ');
     const feeds = [(c.stale || []).length ? `stale feed: ${ids(c.stale)}` : '', (c.short_hist || []).length ? `short price history: ${ids(c.short_hist)}` : ''].filter(Boolean).join(' · ');
     $('#scoresBody').innerHTML = `
+      ${paused ? pausedNote(paused, 'The counts below are the last real ones, not today\'s. Only the grades of earlier calls still move, with prices.') : ''}
       <div class="analytics">
         ${statBox('Views read', `${c.classified ?? 0}/${c.entries ?? 0}`, `${c.with_calls ?? 0} hold a market view`)}
         ${statBox('Market calls', c.episodes ?? 0, `from ${c.market ?? 0} priced market mentions · ${c.f_episodes ?? 0} forecasts kept apart${c.ungradable ? ` · ${c.ungradable} n/a: short price history` : ''}`)}
@@ -3105,7 +3139,7 @@
         <th>Voice</th><th title="market calls: a view counts again only on a change of direction or 15+ days after it was last counted">Calls</th><th title="graded at 2 weeks (independent clusters: distinct market group and week)">2w n</th><th>2w hit</th><th title="hit rate shrunk toward 50% by the independent clusters k: (hit rate × k + 5) / (k + 10)">2w shrunk</th><th title="average z at 2 weeks, in 10-session sigmas">2w avg z</th><th title="2-week grades with a non-flat trend. Expand a voice for matched comparisons.">Trend</th>
         <th title="graded at 2 months (independent clusters)">2m n</th><th>2m hit</th><th title="average z at 2 months, in 42-session sigmas">2m avg z</th><th title="calls against the prior trend: hits / graded">Contrarian</th><th title="conviction-1 forecasts graded at 2 weeks: right / graded (not ranked)">Forecasts</th><th title="2-week calls still inside their first 10 sessions: count · z so far">Live</th>
       </tr></thead><tbody>${rows.map(vrow).join('') || `<tr><td colspan="13" class="muted">No voice has ${minN} independent graded market calls yet. Grades accrue as views reach 10 and 42 sessions; the live ledger began on 16 Sep 2026.</td></tr>`}</tbody></table></div>
-      <h2 class="sec" style="margin-top:18px">Crowding — distinct voices per market, last 7 days</h2>
+      <h2 class="sec" style="margin-top:18px">Crowding — distinct voices per market, ${paused ? `7 days to ${longDay(paused)}` : 'last 7 days'}</h2>
       <p class="note">Market calls only, ${scope === 'live' ? 'from entries logged live' : 'from every entry'}. Each voice counts once per market, on its latest view inside the window; a latest day that holds both directions (two-sided, or a short-horizon and a long-horizon view that disagree) counts on neither side. Up/Down is the direction of the quoted number: for yields Up means higher yields (bond-bearish); for USDJPY Up means a stronger dollar. Majority share is the larger side's share of the voices: a crowd of 5+ voices with a majority share of 80%+ is ONE-SIDED, whatever its history. Share is this market's share of all voices active that week (it needs 20+ of them); EXTREME is a one-sided crowd whose share is in the top decile of this market's own trailing year, which needs 60 days with a share.</p>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Up</th><th>Down</th><th>Voices 7d</th><th>Voices 30d</th><th title="share of voices on the larger side">Majority share</th><th title="this market's share of all voices active this week (20+ needed)">Share</th><th title="percentile of the share against this market's own past year (needs 60 days with a share)">Participation pct</th><th>Net, 30d</th><th></th></tr></thead>
         <tbody>${crowd.map((x) => `<tr><td>${esc(x.name || x.series)}<div class="muted small mono">${esc(x.series)}</div></td><td class="num">${x.bulls} <span class="muted small">${esc(x.up_lbl || 'up')}</span></td><td class="num">${x.bears} <span class="muted small">${esc(x.dn_lbl || 'down')}</span></td><td class="num">${x.voices}</td><td class="num">${x.voices30}</td><td class="num">${x.one_sided == null ? '—' : Math.round(x.one_sided * 100) + '%'}</td><td class="num">${x.share == null ? '—' : Math.round(x.share * 100) + '%'}</td><td class="num">${pctCell(x)}</td><td>${spark(x.path)}</td><td>${x.extreme ? '<span class="pill missed">EXTREME</span>' : x.one_sided_flag ? '<span class="pill closed">ONE-SIDED</span>' : ''}</td></tr>`).join('') || '<tr><td colspan="10" class="muted">No market calls yet.</td></tr>'}</tbody></table></div>
@@ -3114,8 +3148,8 @@
       <div class="tablewrap"><table class="grid"><thead><tr><th>Day</th><th>Market</th><th>Crowd</th><th title="top-decile participation against the market's own history">Extreme</th><th title="next 10 sessions, in the crowd's direction, in 10-session sigmas">Next 10 sessions</th></tr></thead>
         <tbody>${flags.map((x) => `<tr><td class="mono">${esc(x.d)}</td><td>${esc(x.name || x.series)}</td><td>${side(x)}</td><td>${x.extreme ? '<span class="pill missed">yes</span>' : x.share == null ? '<span class="muted small" title="fewer than 20 voices active that week">n/a (&lt;20 voices)</span>' : x.pct == null ? '<span class="muted small">history &lt; 60d</span>' : 'no'}</td><td class="num ${cls(x.fwd10_z)}">${x.fwd10_z != null ? zf(x.fwd10_z) + (x.fwd10_z > 0 ? ' paid' : ' washed') : x.fwd_na ? '<span class="muted" title="too little price history to scale the move">n/a</span>' : 'pending'}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">none yet</td></tr>'}</tbody></table></div>
       <h2 class="sec" style="margin-top:18px">Attention — distinct voices per topic per week</h2>
-      <p class="note">Every entry, in both scopes. Weeks start on Monday (SGT); the last column is the week to date.</p>
-      ${attentionTable(d.attention || [])}`;
+      <p class="note">Every entry, in both scopes. Weeks start on Monday (SGT); ${paused ? `nothing was read after ${longDay(paused)}, so later weeks show a dash.` : 'the last column is the week to date.'}</p>
+      ${attentionTable(d.attention || [], paused)}`;
     document.querySelectorAll('#vminSeg button').forEach((b) => (b.onclick = () => { store('vmin', b.dataset.k); renderVoices(d); }));
     document.querySelectorAll('#vscopeSeg button').forEach((b) => (b.onclick = () => { store('vscope', b.dataset.s); state.open.clear(); renderScores('voices'); }));
     bindScoreRows(d);
@@ -3133,12 +3167,12 @@
   }
 
   // The SQL sends eight Monday weeks (SGT), oldest first, every topic in each; the current week is marked partial.
-  function attentionTable(rows) {
+  function attentionTable(rows, paused) {
     const wks = [...new Map(rows.map((r) => [r.wk, r])).values()], topics = [...new Set(rows.map((r) => r.topic))].sort();
     if (!wks.length || !topics.length) return '<div class="muted">No entries yet.</div>';
     const get = (w, t) => rows.find((r) => r.wk === w && r.topic === t)?.voices ?? 0;
-    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Topic</th>${wks.map((w) => `<th class="num${w.partial ? ' muted' : ''}"${w.partial ? ` title="week to date: ${w.days} of 7 days"` : ''}>${esc(String(w.wk).slice(5))}${w.partial ? ` <span class="small">(to date, ${w.days}d)</span>` : ''}</th>`).join('')}</tr></thead>
-      <tbody>${topics.map((t) => `<tr><td>${esc(t)}</td>${wks.map((w) => { const v = get(w.wk, t); return `<td class="num${v ? '' : ' muted'}">${v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Topic</th>${wks.map((w) => `<th class="num${w.partial ? ' muted' : ''}"${w.partial ? ` title="week to date: ${w.days} of 7 days"` : ''}>${esc(String(w.wk).slice(5))}${w.partial ? ` <span class="small">(to date, ${w.days}d)</span>` : paused && w.wk <= paused && shiftDay(w.wk, 6) > paused ? ` <span class="small">(to ${esc(paused.slice(5))})</span>` : ''}</th>`).join('')}</tr></thead>
+      <tbody>${topics.map((t) => `<tr><td>${esc(t)}</td>${wks.map((w) => { const v = get(w.wk, t); return `<td class="num${v ? '' : ' muted'}">${paused && w.wk > paused ? '—' : v}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
   }
 
   function voiceDetail(calls, scope) {

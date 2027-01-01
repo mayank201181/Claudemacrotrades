@@ -183,6 +183,7 @@
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let comparisons, issue, sort = '';
+    let dwFilter = 'all', dwSort = 'read', dwDir = 1;
     let ovSide = 'all', ovSort = 'abs', ovDir = -1, ovFlip = 0, ovTf = '', h4doc, h4err = '';
     const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
     let h4Ready;
@@ -306,10 +307,30 @@
         ${issue ? `<div class="ti-comparison-issue" role="status">${safe(issue)} ${index.assets.some(a => 'sessions_behind' in a) ? '<button type="button" data-refresh-comparisons>Retry</button>' : ''}</div>` : ''}`;
     }
 
+    // A currency week with 25 Dec or 1 Jan has four closes and is left out of the weekly studies (as in the tested history),
+    // so an older week can be current under the rule. Say so, with the closes since.
+    function leftOut(asset) {
+      if (!asset.group?.startsWith('FX') || asset.id === 'DXY') return null;
+      const from = Date.parse(asset.weekly), to = Date.parse(asset.daily);
+      let since = 0, short = false;
+      for (let t = from + DAY; t <= to; t += DAY) {
+        const weekday = new Date(t).getUTCDay();
+        if (weekday > 0 && weekday < 6 && !fxHoliday(t)) since++;
+        if (weekday === 5 && [0,1,2,3,4].some(i => fxHoliday(t - i * DAY))) short = true;
+      }
+      return short ? since : null;
+    }
+    function holidayNote(rows) {
+      const old = rows.filter(a => status(a,'W') === 'fresh' && leftOut(a));
+      if (!old.length) return '';
+      const to = old.map(a => a.weekly).sort().at(-1), since = Math.max(...old.map(leftOut));
+      return `<p class="ti-note"><b class="ti-lag">Currencies: week to ${safe(to)}, ${since} closes ago.</b> A week with 25 December or 1 January has four closes and is left out, as in the tested history. “Daily vs weekly” includes it and runs to the latest close.</p>`;
+    }
     function barStamp(asset, timeframe) {
       const s = status(asset, timeframe);
       const n = s === 'stale' && sessionLag(asset, timeframe);
-      const label = s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : s === 'stale' ? 'source stale' : 'unavailable';
+      const old = s === 'fresh' && timeframe === 'W' ? leftOut(asset) : null;
+      const label = old ? `holiday week left out, ${old} closes since` : s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : s === 'stale' ? 'source stale' : 'unavailable';
       return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${label ? ' · <b class="ti-lag">' + safe(label) + '</b>' : ''}</small>`;
     }
     // Older releases may omit the clock. Keep their original rows, but
@@ -581,11 +602,55 @@
         ${dates.map(d => `<p>${safe(when(d))} · ${d.n} markets / ${d.rows} rows · ${d.bull} positive, ${d.bear} negative, ${d.scored-d.bull-d.bear} tied, ${d.n-d.scored} unscored · ${d.fresh} flagged</p>`).join('')}</details>`;
       return {...first, caption, details, distinct:dates.reduce((n,d) => n+d.n, 0)};
     }
+    // Daily against weekly (owner's ask, 31 Dec 2026): the side of the study vote on both frames, and which one just turned.
+    const DW = {
+      with:['Turned with weekly','The daily vote changed side in the last 3 sessions and now matches the weekly vote'],
+      against:['Turned against weekly','The daily vote changed side in the last 3 sessions and now opposes the weekly vote'],
+      split:['Opposed','The daily vote has opposed the weekly vote for more than 3 sessions'],
+      agree:['Agree','Both votes on one side for more than 3 sessions'],
+      tie:['Vote tied','As many bullish as bearish studies on one of the frames'],
+    };
+    const dwRead = r => { if (!r.d.side || !r.w.side) return 'tie'; const fresh = r.d.side_age !== null && r.d.side_age <= 3; return r.d.side === r.w.side ? (fresh ? 'with' : 'agree') : fresh ? 'against' : 'split'; };
+    function dailyWeekly(all, frameBtns) {
+      const title = 'Market overview · Daily vs weekly';
+      if (!validBuild()) return block('overview',title,frameBtns + '<p class="ti-lag">Future or invalid snapshot. Comparisons withheld.</p>');
+      const rows = all.filter(a => status(a,'D') === 'fresh').flatMap(asset => {
+        const c = comparisons?.[asset.id], d = c?.D, w = c?.W?.now;
+        if (!Number.isInteger(d?.side) || !Number.isInteger(w?.side) || w.through !== asset.daily) return [];
+        const r = {asset, d, w, ds:index.confluence.D[asset.id].strength, done:w.done, turning:w.side_age === 1};
+        r.read = dwRead(r);
+        return [r];
+      });
+      if (!rows.length) return block('overview',title,frameBtns + '<p class="ti-empty" role="status">No daily against weekly comparison in this snapshot.</p>');
+      const match = (r,k) => k === 'all' || (k === 'weekly' ? r.turning : r.read === k);
+      const filters = [['all','All'],['with',DW.with[0]],['against',DW.against[0]],['weekly','Weekly turning this week'],['split',DW.split[0]],['agree',DW.agree[0]],['tie',DW.tie[0]]];
+      const age = x => x.side_age === null ? 999 : x.side_age, order = Object.keys(DW);
+      const keys = {name:r => r.asset.id, read:r => order.indexOf(r.read) * 1000 + age(r.d), d:r => r.ds, dage:r => age(r.d),
+        w:r => r.w.strength, wage:r => age(r.w), done:r => r.done};
+      const k = keys[dwSort] || keys.read, list = rows.filter(r => match(r,dwFilter));
+      list.sort((a,b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * dwDir || compareId(a.asset.id,b.asset.id); });
+      const show = expanded.has('overview'), visible = show ? list : list.slice(0,25);
+      const cls = x => x > 0 ? 'ti-up' : x < 0 ? 'ti-down' : '';
+      const ago = (x,unit) => x.side_age === null ? '60+' + unit : x.side_age + unit;
+      const body = visible.map(r => `<tr data-row="${safe(r.asset.id)}"><th scope="row" class="ti-c1">${assetLabel(r.asset,'D')}<small class="ti-class">${safe(r.asset.group)}</small></th>
+        <td class="ti-dwread ${cls(r.d.side)}">${DW[r.read][0]}</td>
+        <td class="ti-num ${cls(r.ds)}">${signed(Math.round(r.ds))}</td><td class="ti-num">${ago(r.d,'d')}</td>
+        <td class="ti-num ${cls(r.w.strength)}">${signed(Math.round(r.w.strength))}</td><td class="ti-num${r.turning ? ' ti-lag' : ''}">${ago(r.w,'w')}${r.turning ? ' turning' : ''}${r.w.missing ? '<b class="ti-lag" title="' + r.w.missing + ' session missing in the latest weeks"> ~</b>' : ''}</td>
+        <td class="ti-num ${cls(r.done)}">${signed(Math.round(r.done))}</td></tr>`).join('');
+      const cols = [['name','Market'],['read','Read'],['d','Daily<br>strength'],['dage','Daily side<br>since'],['w','Weekly<br>now'],['wage','Weekly side<br>since'],['done','Last full<br>week']];
+      const head = `<thead><tr>${cols.map(([id,l],i) => `<th scope="col"${i ? '' : ' class="ti-c1"'}><button type="button" class="ti-sort" data-dwsort="${id}" aria-pressed="${dwSort === id}">${l}${dwSort === id ? (dwDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
+      const chips = `<div class="ti-groups" role="group" aria-label="Daily against weekly">${filters.map(([id,l]) => `<button type="button" data-dwfilter="${id}" aria-pressed="${dwFilter === id}"${DW[id] ? ` title="${safe(DW[id][1])}"` : ''}>${l} ${rows.filter(r => match(r,id)).length}</button>`).join('')}</div>`;
+      const note = '<details class="ti-guide"><summary>How to read it</summary><p>Each frame has one vote: bullish minus bearish studies, shown as strength from −100 to +100. “Since” counts the bars since that vote changed side, 1 = the latest bar. “Weekly now” includes the running week and can still flip back before it ends. “Turning” means the weekly vote changed side in the latest week. ~ marks a missing session in the latest weeks. “Vote tied” means as many bullish as bearish studies on one frame, often the step before a turn. Tested on 53 markets since 2000 (study C62): a daily turn with the weekly vote was not reliably better than one against it. A map, not a signal.</p></details>';
+      const more = list.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + list.length}</button>` : '';
+      return block('overview', `${title} · ${list.length} of ${rows.length} rows`, frameBtns + chips + note +
+        `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="DW" aria-label="Daily against weekly">${head}<tbody>${body || '<tr><td colspan="7">No market in this group.</td></tr>'}</tbody></table></div>` + more);
+    }
     function overview() {
       const frame = ovTf || tf;
-      const frameBtns = `<div class="ti-groups" role="group" aria-label="Overview timeframe">${[['D','Daily'],['W','Weekly'],['H4','4-hour']].map(([id,l]) => `<button type="button" data-ovtf="${id}" aria-pressed="${frame === id}">${l}</button>`).join('')}</div>`;
+      const frameBtns = `<div class="ti-groups" role="group" aria-label="Overview timeframe">${[['D','Daily'],['W','Weekly'],['DW','Daily vs weekly'],['H4','4-hour']].map(([id,l]) => `<button type="button" data-ovtf="${id}" aria-pressed="${frame === id}">${l}</button>`).join('')}</div>`;
       const all = index.assets.filter(a => (group === 'All' || a.group === group) && (frame !== 'H4' || a.group !== 'Rates'));
       let live, gaps = '';
+      if (frame === 'DW') return dailyWeekly(all, frameBtns);
       if (frame === 'H4') {
         if (h4Expire(h4doc)?.expired) h4err = '4-hour data is stale. Last built ' + String(h4doc.generated_utc || '').slice(0, 16).replace('T', ' ') + ' UTC.';
         if (!h4doc || h4err) {
@@ -637,7 +702,7 @@
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. A tie is flat. Without directional votes there is no score. Drop one family recalculates both net raw votes and strength on the same bar, omitting cases with no votes left. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
       const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
-      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + filters + note +
+      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + (frame === 'W' ? holidayNote(rows.map(r => r.asset)) : '') + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" data-frame="${frame}" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
     function boards() {
@@ -911,12 +976,14 @@
         [...host.querySelectorAll('[data-' + k + ']')].find(b => b.dataset[k] === data[k])?.focus({preventScroll:true});
         return;
       }
-      if ('ovsort' in data || 'ovside' in data || 'ovflip' in data || 'ovtf' in data) {
+      if ('ovsort' in data || 'ovside' in data || 'ovflip' in data || 'ovtf' in data || 'dwfilter' in data || 'dwsort' in data) {
         if ('ovtf' in data) ovTf = data.ovtf;
         if ('ovsort' in data) { if (ovSort === data.ovsort) ovDir = -ovDir; else { ovSort = data.ovsort; ovDir = data.ovsort === 'name' ? 1 : -1; } }
+        if ('dwfilter' in data) dwFilter = data.dwfilter;
+        if ('dwsort' in data) { if (dwSort === data.dwsort) dwDir = -dwDir; else { dwSort = data.dwsort; dwDir = ['name','read','dage','wage'].includes(data.dwsort) ? 1 : -1; } }
         if ('ovside' in data) ovSide = data.ovside;
         if ('ovflip' in data) ovFlip = Number(data.ovflip) || 0;
-        const k = ['ovsort','ovside','ovflip','ovtf'].find(x => x in data);
+        const k = ['ovsort','ovside','ovflip','ovtf','dwfilter','dwsort'].find(x => x in data);
         await draw();
         [...host.querySelectorAll('[data-' + k + ']')].find(b => b.dataset[k] === data[k])?.focus({preventScroll:true});
         return;

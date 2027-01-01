@@ -145,6 +145,8 @@ def test_missed_history_reaches_health_output_without_leaking_details(monkeypatc
             return dict(built_at=NOW.isoformat(), asof=EXPECTED.isoformat(), rows=[{}])
         if url.endswith("/analogs-data/index.json"):
             return dict(cutoff=NOW.isoformat(), universe=[{"rev": "v1"}])
+        if url.endswith("/technicals-h4-data/moves_h4.json"):
+            return dict(built_at=NOW.isoformat(), bar_end=h.moves_grid_due(NOW).isoformat(), rows=[{}])
         if url.endswith("/technicals-h4-data/h4.json"):
             return dict(generated_utc=NOW.isoformat(), assets={"X": {}})
         return actions(url, token)

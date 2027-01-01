@@ -6,7 +6,7 @@
 
 | Item | Subject | State | Remark |
 |---|---|---|---|
-| [0](0.md) | Freshness | live | Date every daily series and flag stale closes. |
+| [0](0.md) | Freshness | live | Date every daily series and flag stale closes. RBI changed its website on 1 Jan, repair due 2 Jan. |
 | [0b](0b.md) | Crowd evidence | off | R68 concerns trade payoffs. |
 | [0c](0c.md) | December review | open | Owner cleanup remains after the repairs. |
 | [1](1.md) | Workflow review | open | Connector cuts and optional cleanup remain. |
@@ -146,10 +146,10 @@
 | [133](133.md) | Desk audit | open | Timing and calendar gaps persist. |
 | [134](134.md) | News transition and trade freeze | open | Reading jobs and upload expiry. |
 | [135](135.md) | Movers | open | History gaps and 2027 holidays. |
-| [136](136.md) | Gemini workflow | open | Check Neon launch and decide automation. |
+| [136](136.md) | Gemini workflow | open | Second night of the notes check; web searches beside Antigravity from Sun 3 Jan. |
 | [137](137.md) | Attention range | open | Use the fresher AAA close. |
-| [138](138.md) | Permissions and costs | open | Trial ends on 31 Dec. |
-| [139](139.md) | Grok sweeps | open | Edits and assessment due. |
+| [138](138.md) | Permissions and costs | live | Standing limit since 31 Dec; log of paid jobs. |
+| [139](139.md) | Grok sweeps | done | Reviewed and edited 31 Dec. |
 | [140](140.md) | Reading trials | open | Confirm temporary pauses ended. |
 | [141](141.md) | Rule review | closed | 56 rules withdrawn. Ordering revised in 153. |
 | [142](142.md) | Grok mail | live | Five-minute collection includes Trash. |
@@ -172,8 +172,10 @@
 | [159](159.md) | Vol percentile maps (C60) | live | Gamma 1M on Analytics > Maps since 30 Dec. 5-day median vols first, latest day one tap away. Other maps off, reasons inside. |
 | [160](160.md) | Trade ideas tab | live | Fable 5.2 max and Neon, two rounds a day from 31 Dec. |
 | [161](161.md) | Order of the main tabs | live | Analytics and Research inside Sources. Podcast and YouTube show Opus 5.6, Codex, Grok, Neon and open on Opus. |
-| [162](162.md) | Opus digests from Codex's notes | open | Second trial Fri 1 Jan 05:16, about 25 transcripts. Normal digests run unchanged. |
-| [163](163.md) | Night without the laptop | open | First whole night in the cloud done 31 Dec. Daily Codex study still starts from the laptop. |
+| [162](162.md) | Opus digests from Codex's notes | live | YouTube digest made from Codex's notes from Sat 2 Jan, old job as fallback; podcast unchanged. First run to be checked. |
+| [163](163.md) | Night without the laptop | open | Nights run in the cloud since 31 Dec; disk raised to 100 GB on 1 Jan. Keep the branch the machine loads from. |
+| [164](164.md) | Daily against weekly on Trend and Technicals | done | Live 31 Dec. Study C62: a map, not a signal. |
+| [165](165.md) | Seasonality: Attention signals view | open | Built 31 Dec. Reasons column filled by the seasonals research. |
 
 ## Sections
 

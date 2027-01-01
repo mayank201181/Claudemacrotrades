@@ -32,7 +32,8 @@ def anchors(body):
 
 def fetch(url):
     import pub35_aux
-    return pub35_aux.request('GET',url)
+    from rbi_live import classic  # RBI pages still link to the address that refuses them
+    return pub35_aux.request('GET',classic(url))
 
 def get_many(urls):
     urls=list(dict.fromkeys(urls))
@@ -108,13 +109,7 @@ def rbi_reserves(body,row):
     ranked=sorted(indexed,key=indexed.get,reverse=True)[:p['periods']]
     if len(ranked)<6:raise ValueError('Fewer than six RBI monthly IRFCL links')
     out={}
-    def month_table(url):
-        try:return url,fetch(url)
-        except Exception:
-            if not url.startswith('https://www.rbi.org.in/'):raise
-            return url,fetch(url.replace('://www.rbi.org.in/', '://rbi.org.in/', 1))
-    with ThreadPoolExecutor(max_workers=3) as pool:tables=list(pool.map(month_table,ranked))
-    for url,table in tables:
+    for url,table in get_many(ranked):
         cells=national_china.table_rows(table)
         metadata=next((r[0] for r in cells if len(r)==1 and 'official reserve assets and other foreign currency assets' in r[0].lower() and re.search(r'20\d{2}',r[0])),None)
         if not metadata:raise ValueError('RBI period missing at '+url)

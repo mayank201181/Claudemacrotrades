@@ -29,10 +29,12 @@ def snapshots(tmp_path, *examples, inputs=None):
     doc = dict(asof="2026-12-24", built_at="2026-12-24T23:00:00Z", rows=rows)
     inputs = inputs or {}
     lines = sources.prepare(rows, cap, inputs, moves.long_histories(inputs), seconds=0)
-    details, ranks = {}, {}
+    details, ranks, avg = {}, {}, {}
     for row in rows:
         key = row["id"]
-        details[key], ranks[key] = history.detail(row, lines[key], cap[id(row)])
+        avg[key] = {}
+        details[key], ranks[key] = history.detail(row, lines[key], cap[id(row)], averages=avg[key])
+    history.save_averages(tmp_path, doc, avg)
     (tmp_path / "moves_rank.json").write_bytes(history._json(dict(rows=ranks)))
     dates.publish(tmp_path, doc, lines, cap)
     return doc, details, read(tmp_path, doc)
@@ -162,15 +164,17 @@ def test_privacy_across_every_file_and_horizon(tmp_path, n):
         graph[j].add(i)
 
     for day, rows in files.items():
-        r = rows["Q"]
-        assert set(r) <= {"id", "move", "sigma", "p", "first", "private"}
-        for h, v, z, p in zip(moves.HORIZONS, r["move"], r["sigma"], r["p"]):
+        assert set(rows["Q"]) <= {"id", "move", "sigma", "p", "first", "private"}
+        r, = dates.unpack(json.loads((tmp_path / f"moves_dates/{day}.json").read_bytes()))
+        assert set(r) <= set(rows["Q"]) | {"m34", "s34", "p34", "avg", "long"}
+        for h, v, z, p in zip(moves.DAILY, r["move"] + r["m34"], r["sigma"] + r["s34"], r["p"] + r["p34"], strict=True):
             if v is not None:
                 link(pos[day]-h, pos[day])
             else:
                 assert z is None and p == [None] * 6
-    for h, col in zip(moves.HORIZONS, details["Q"]["h"]):
-        if doc["rows"][0]["move"][moves.HORIZONS.index(h)] is not None:
+    current = doc["rows"][0]
+    for h, col, value in zip(moves.DAILY, details["Q"]["h"], current["move"] + current["m34"], strict=True):
+        if value is not None:
             link(n-1-h, n-1)
         for end, start, _, v, _, one, two, five, *_ in col["events"]:
             if v is not None:

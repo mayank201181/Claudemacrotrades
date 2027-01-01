@@ -1,6 +1,6 @@
 /* Macro Desk — Trades tab (called Trade ideas on its first day; the id stays tradeideas) (owner's ask, 30 Dec 2026, 15:21 SGT). Cash and plain vanilla option ideas of two models, Fable 5.2 and Neon,
    2 days to 3 months. Three sub-tabs (Open, Closed, Changes), one table of seven columns; the last column opens a card with the reasons.
-   Entry is the close of the first full hour of trading after the idea was posted; target on touch, stop on an hourly close.
+   Entry is the first live price after the idea was posted, or the level of an order; target on touch, stop on an hourly close.
    Data: rpc dash_ideas (migration 071), rules: supabase/functions/_shared/ideas.ts. app.js calls MacroDeskIdeas.render(el, deps). */
 (() => {
   const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WHO = { fable: 'Fable 5.2', neon: 'Neon' };
@@ -15,9 +15,9 @@
   const sgt = (t) => new Date(new Date(t).getTime() + 8 * 36e5).toISOString();
   const day = (t) => { const s = typeof t === 'string' && t.length === 10 ? t : sgt(t); return `${Number(s.slice(8, 10))} ${MON[s.slice(5, 7) - 1]}`; };
   const when = (t) => `${day(t)}, ${sgt(t).slice(11, 16)}`;
-  const px = (x, v) => { // a ratio has no fixed number of decimals: five figures that count
+  const px = (x, v, most = 10) => { // a ratio has no fixed number of decimals: five figures that count
     if (v == null || !Number.isFinite(v)) return '';
-    const dp = x.body.kind === 'ratio' ? Math.min(10, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v) || 1)))) : x.body.dp ?? 2;
+    const dp = Math.min(most, x.body.kind === 'ratio' ? Math.min(10, Math.max(0, 4 - Math.floor(Math.log10(Math.abs(v) || 1)))) : x.body.dp ?? 2);
     return `${v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp })}${x.body.kind === 'curve' ? ' bp' : ''}`;
   };
   const R = (v) => (v == null || !Number.isFinite(v) ? '' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(Math.abs(v) < 9.95 ? 1 : 0)}R`);
@@ -39,6 +39,12 @@
     const n = late(x.s.last_at);
     return n ? `<em class="warn">price of ${day(x.s.last_at)}, stale by ${n} day${n > 1 ? 's' : ''}</em>` : '';
   }
+  // Outside New York hours the level of the S&P 500 or Nasdaq 100 behind an option comes from the future and is an estimate.
+  const guess = (on) => (on ? '<br>estimate' : '');
+  // An order enters only when the market trades at its level or beyond.
+  const ORDER = { longbelow: 'Buy at or below', longabove: 'Buy at or above', shortabove: 'Sell at or above', shortbelow: 'Sell at or below' };
+  const order = (x) => (option(x) ? `When ${x.body.name} trades ${x.body.order.when}` : ORDER[`${x.body.side}${x.body.order.when}`]);
+  const shown = (rows) => rows.filter((x) => !x.s.by); // a card posted again under a new number lives on there only
   const id = (x) => `${x.model[0].toUpperCase()}${x.n}`;
   function legs(x) {
     const k = x.s.K, L = x.body.option.legs, at = (l, i) => (k ? px(x, k[i].k) : px(x, l.level));
@@ -50,30 +56,39 @@
 
   // ---------- the table ----------
   const asked = (l) => (l?.atr ? `${l.atr} ATR` : '');
-  function cells(x) {
+  // In the table a large price drops decimals so that eight columns fit a phone; the card behind Why has them all.
+  const brief = (x, v) => px(x, v, Math.abs(v) >= 1e4 ? 0 : Math.abs(v) >= 1e3 ? 1 : 10);
+  // The last full hour of the same contract (of the underlying for an option), always with its own time.
+  function current(x) {
+    const s = x.s;
+    if (s.last == null) return ['', 'no price yet'];
+    const time = `${day(s.last_at)} ${sgt(s.last_at).slice(11, 16)}`;
+    return [brief(x, s.last), `${option(x) && s.val != null ? `premium ${s.val.toFixed(2)}<br>` : ''}${late(s.last_at) ? `<em class="warn">${time}</em>` : time}${guess(s.last_est)}`];
+  }
+  function cells(x, px = brief) {
     const s = x.s, wait = x.status === 'waiting', L = lv(x), first = s.lv?.[0];
     if (option(x)) {
       const width = s.K?.length > 1 ? Math.abs(s.K[0].k - s.K[1].k) : null;
-      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}`] : ['', ''], stop: [`−${size(x).toFixed(1)}R`, 'the premium, most it can lose'],
+      return { entry: s.entry ? [px(x, s.entry), `premium ${s.prem.toFixed(2)}${guess(s.entry_est)}`] : wait && x.body.order ? [px(x, x.body.order.level), 'order'] : ['', wait ? 'first live price' : ''], stop: [`−${size(x).toFixed(1)}R`, 'all the premium'],
         target: width && s.prem ? [`+${((width / s.prem - 1) * size(x)).toFixed(1)}R`, 'most it can make'] : ['None', 'held to expiry'] };
     }
     const far = (k) => (L ? [px(x, L[k]), atr(x, L[k]) + (L[k] !== first[k] ? ', moved' : '')] : x.body[k]?.level ? [px(x, x.body[k].level), ''] : ['', asked(x.body[k])]);
-    return { entry: s.entry ? [px(x, s.entry), ''] : ['', wait ? 'first hour close' : ''], stop: far('stop'), target: far('target') };
+    return { entry: s.entry ? [px(x, s.entry), ''] : wait && x.body.order ? [px(x, x.body.order.level), 'order'] : ['', wait ? 'first live price' : ''], stop: far('stop'), target: far('target') };
   }
   function state(x) {
     const s = x.s;
-    if (x.status === 'waiting') return `<small>to ${day(until(x))}, size ${size(x)}R${late(+new Date(x.posted)) > 3 ? `, <em class="warn">no price for ${late(+new Date(x.posted))} days</em>` : ''}</small>`;
+    if (x.status === 'waiting') return `<small>${x.body.order ? `${order(x)} ${px(x, x.body.order.level)}, order good to ${day(x.body.order.until || until(x))}. ` : ''}to ${day(until(x))}, size ${size(x)}R${late(+new Date(x.posted)) > 3 ? `, <em class="warn">no price for ${late(+new Date(x.posted))} days</em>` : ''}</small>`;
     if (x.status === 'void') return `<small>Not entered: ${x.esc(s.void_why || '')}</small>`;
     if (x.status === 'closed') return `<small>${ENDS[s.exit_why] || 'Closed'} ${day(s.exit_at)} at ${px(x, s.exit)} <b class="${tone(s.r)}">${R(won(x))}</b></small>`;
-    return `<small>to ${day(until(x))}, ${stale(x) || 'now'} ${px(x, s.last)} <b class="${tone(s.r)}">${R(won(x))}</b>${size(x) === 1 ? '' : ` on ${size(x)}R`}${s.ask ? ', closing' : ''}</small>`;
+    return `<small>to ${day(until(x))}, ${stale(x)}${stale(x) ? ' ' : ''}<b class="${tone(s.r)}">${R(won(x))}</b>${size(x) === 1 ? '' : ` on ${size(x)}R`}${s.ask ? ', closing' : ''}</small>`;
   }
   const two = (c) => `${c[0] ? `<span>${c[0]}</span>` : ''}${c[1] ? `<small>${c[1]}</small>` : ''}`;
-  function table(rows, esc, empty) {
+  function table(rows, esc, empty, live) {
     if (!rows.length) return `<p class="muted ti-empty">${empty}</p>`;
-    return `<table class="ti-table"><colgroup><col class="ti-c1"><col class="ti-c2"><col class="ti-c3"><col class="ti-c4"><col class="ti-c5"><col class="ti-c6"><col class="ti-c7"></colgroup>
-      <thead><tr><th>No.</th><th>Trade idea</th><th>Entry date</th><th>Entry</th><th>Stop</th><th>Take profit</th><th>Why</th></tr></thead><tbody>
-      ${rows.map((x) => { const c = cells(x); return `<tr><td class="ti-${x.model}" title="${WHO[x.model]}">${id(x)}</td><td><b>${esc(title(x))}</b>${state(x)}</td><td>${x.s.entry_at ? `<span>${day(x.s.entry_at)}</span><small>${sgt(x.s.entry_at).slice(11, 16)}</small>` : x.status === 'waiting' ? '<small>next open</small>' : ''}</td>
-        <td>${two(c.entry)}</td><td>${two(c.stop)}</td><td>${two(c.target)}</td><td><button type="button" class="ti-link" data-why="${id(x)}" aria-label="Why: ${esc(title(x))}">Why</button></td></tr>`; }).join('')}</tbody></table>`;
+    return `<table class="ti-table${live ? ' ti-live' : ''}"><colgroup><col class="ti-c1"><col class="ti-c2"><col class="ti-c3"><col class="ti-c4">${live ? '<col class="ti-c8">' : ''}<col class="ti-c5"><col class="ti-c6"><col class="ti-c7"></colgroup>
+      <thead><tr><th>No.</th><th>Trade idea</th><th>Entry date</th><th>Entry</th>${live ? '<th>Current</th>' : ''}<th>Stop</th><th>Take profit</th><th>Why</th></tr></thead><tbody>
+      ${rows.map((x) => { const c = cells(x); return `<tr><td class="ti-${x.model}" title="${WHO[x.model]}">${id(x)}</td><td><b>${esc(title(x))}</b>${state(x)}</td><td>${x.s.entry_at ? `<span>${day(x.s.entry_at)}</span><small>${sgt(x.s.entry_at).slice(11, 16)}</small>` : x.status === 'waiting' ? '<small>waiting</small>' : ''}</td>
+        <td>${two(c.entry)}</td>${live ? `<td>${two(current(x))}</td>` : ''}<td>${two(c.stop)}</td><td>${two(c.target)}</td><td><button type="button" class="ti-link" data-why="${id(x)}" aria-label="Why: ${esc(title(x))}">Why</button></td></tr>`; }).join('')}</tbody></table>`;
   }
 
   // ---------- what changed ----------
@@ -81,7 +96,7 @@
   function events(x) {
     const out = [{ at: +new Date(x.posted), t: 'New idea', y: '' }], s = x.s;
     if (s.entry_at) out.push({ at: s.entry_at, t: `Entered at ${px(x, s.entry)}`, y: '' });
-    for (const l of x.log) out.push({ at: l.at, t: `${WORD[l.do]}${['close', 'keep'].includes(l.do) ? '' : ` from ${l.do === 'until' ? day(l.was) : px(x, l.was)} to ${l.do === 'until' ? day(l.to) : px(x, l.to)}`}`, y: l.why });
+    for (const l of x.log) if (l.do !== 'fix') out.push({ at: l.at, t: `${WORD[l.do]}${['close', 'keep'].includes(l.do) ? '' : ` from ${l.do === 'until' ? day(l.was) : px(x, l.was)} to ${l.do === 'until' ? day(l.to) : px(x, l.to)}`}`, y: l.why });
     if (x.status === 'closed') out.push({ at: s.exit_at, t: `${ENDS[s.exit_why]} at ${px(x, s.exit)}, ${R(won(x))}`, y: '' });
     if (x.status === 'void') out.push({ at: +new Date(x.posted) + 1, t: `Not entered: ${s.void_why || ''}`, y: '' });
     return out;
@@ -112,10 +127,14 @@
       ${h ? `<p class="muted small">Past = every session since ${esc(h.from.slice(0, 4))} with a stop ${h.stop_atr} and a target ${h.target_atr} ATR away, over ${h.days} sessions. Cases = those that do not overlap. Trend like now: ${esc(h.alike_is || 'not known')}.</p>` : ''}`;
   }
   function card(x, esc) {
-    const s = x.s, c = cells(x), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
+    const s = x.s, est = s.last_est || s.entry_est || s.exit_est, c = cells(x, px), box = (n, v) => (v[0] || v[1] ? `<div><small>${n}</small>${two(v)}</div>` : ''), links = (x.body.links || []).filter((l) => safe(l.u));
+    const clock = (t) => `${day(t)}, ${sgt(t).slice(11, 19)}`, late = s.read_at ? Math.round((s.read_at - s.entry_at) / 6e4) : 0, fixes = (x.log || []).filter((l) => l.do === 'fix');
+    const proof = s.read_at ? `<p class="small muted">On this page since ${clock(x.posted)}. Entered at the price of ${clock(s.entry_at)}${late > 1 ? `, which our price feed showed ${late} minutes later` : ''}.</p>` : x.status === 'waiting' ? `<p class="small muted">On this page since ${clock(x.posted)}. ${x.body.order ? 'It enters when the market trades at its level.' : 'It enters at the first live price after that. Futures prices reach us 10 to 20 minutes late; a market that is shut enters when it opens.'}</p>` : '';
     return `<p class="muted small">${id(x)}, ${WHO[x.model]}, ${esc(x.body.cls)}, posted ${when(x.posted)}</p><h2>${esc(title(x))}</h2><p>${state(x)}</p>
-      <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), x.body.kind === 'curve' ? '' : `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
+      <div class="ti-boxes">${box('Entry', s.entry_at ? [c.entry[0], `${when(s.entry_at)}${c.entry[1] ? `, ${c.entry[1]}` : ''}`] : c.entry)}${['open', 'waiting'].includes(x.status) && s.last != null ? box('Current', [px(x, s.last), current(x)[1]]) : ''}${box('Stop', c.stop)}${box('Take profit', c.target)}${box('Size', [`${size(x)}R`, x.body.bet ? esc(x.body.bet) : ''])}${box('Last day', [day(until(x)), ''])}${s.atr ? box('ATR, 20 days', [px(x, s.atr), x.body.kind === 'curve' ? '' : `${((100 * s.atr) / s.entry).toFixed(1)}%`]) : ''}</div>
       ${x.body.note ? `<p class="small muted">${esc(x.body.note)} Stop and target both count on an hourly close.</p>` : ''}
+      ${proof}${fixes.map((l) => `<p class="small muted">Corrected ${when(l.at)}: ${esc(l.why)}</p>`).join('')}
+      ${est ? '<p class="small muted">Estimate: New York was shut at that hour, so the index level is its future less the gap between the two at the last three New York closes, and the premium uses the last quoted volatility of the strikes. It is not a traded option price.</p>' : ''}
       ${x.body.hedge ? `<h3>Why this hedge</h3><p><b>Covers:</b> ${esc(x.body.hedge.covers)}</p><p><b>Costs:</b> ${esc(x.body.hedge.cost)}</p><p><b>Saves:</b> ${esc(x.body.hedge.saves)}</p><p><b>Plan:</b> ${esc(x.body.hedge.plan)} Looked at again ${when(x.body.hedge.review)}.</p>` : ''}
       ${WHY.filter(([k]) => String(x.body.why?.[k] || '').trim()).map(([k, n]) => `<h3>${n}</h3>${paras(x.body.why[k], esc)}`).join('')}
       <h3>What would prove it wrong</h3>${paras(x.body.wrong, esc)}${odds(x, esc)}
@@ -141,18 +160,18 @@
   // As in the live job: an open or waiting idea can still lose the way to its present stop, or its premium.
   const risk = (x) => (!['open', 'waiting'].includes(x.status) ? 0 : !x.s.lv ? size(x) : size(x) * Math.max(0, ((x.body.side === 'short' ? -1 : 1) * (x.s.entry - lv(x).stop)) / Math.abs(x.s.entry - x.s.lv[0].stop)));
   function budget(cols, head) {
-    const both = cols.map(([, , r], i) => ({ i, net: Math.min(0, sum(r.filter((x) => x.status === 'closed').map(won))), risk: sum(r.map(risk)) }));
-    const line = (n, f) => `<tr><td>${n}</td>${both.map((s) => `<td>${f(s)}</td>`).join('')}</tr>`, live = cols[0][2].filter((x) => risk(x) > 0), bets = [...new Set(live.map((x) => x.body.bet || 'Not named'))];
+    const both = cols.map(([name, , r]) => ({ two: name === 'Both', net: Math.min(0, sum(r.filter((x) => x.status === 'closed').map(won))), risk: sum(r.map(risk)) }));
+    const line = (n, f) => `<tr><td>${n}</td>${both.map((s) => `<td>${f(s)}</td>`).join('')}</tr>`, live = cols[2][2].filter((x) => risk(x) > 0), bets = [...new Set(live.map((x) => x.body.bet || 'Not named'))];
     const of = (rows, b) => sum(rows.filter((x) => (x.body.bet || 'Not named') === b).map(risk)), abs = (v) => `${v.toFixed(1)}R`;
-    return `<h3>Risk budget for 2027</h3><table class="ti-mini">${head}${line('Budget for the year', (s) => abs(s.i ? 50 : 100))}${line('Lost so far, net', (s) => (s.i ? abs(-s.net) : '–'))}${line('At risk now', (s) => abs(s.risk))}${line('Still free', (s) => (s.i ? abs(50 + s.net - s.risk) : '–'))}</table>
+    return `<h3>Risk budget for 2027</h3><table class="ti-mini">${head}${line('Budget for the year', (s) => abs(s.two ? 100 : 50))}${line('Lost so far, net', (s) => (s.two ? '–' : abs(-s.net)))}${line('At risk now', (s) => abs(s.risk))}${line('Still free', (s) => (s.two ? '–' : abs(50 + s.net - s.risk)))}</table>
       ${bets.length ? `<h3>At risk now, by bet</h3><table class="ti-mini">${head}${bets.sort((a, b) => of(live, b) - of(live, a)).map((b) => `<tr><td>${live[0].esc(b)}</td>${cols.map(([, , r]) => `<td>${abs(of(r, b))}</td>`).join('')}</tr>`).join('')}</table>` : ''}`;
   }
   const mention = (rows) => { const s = stats(views(rows)), h = rows.filter((x) => x.body.hedge && x.s.entry_at).length; return `${s.entered} entered, ${s.win} profitable, ${s.loss} unprofitable, ${s.open} still open${h ? `, and ${h} hedge${h > 1 ? 's' : ''}` : ''}`; };
   function statCard(all) {
-    const cols = [['Both', all], ['Fable', all.filter((x) => x.model === 'fable')], ['Neon', all.filter((x) => x.model === 'neon')]].map(([n, r]) => [n, stats(views(r)), r]);
+    const cols = [['Fable', all.filter((x) => x.model === 'fable')], ['Neon', all.filter((x) => x.model === 'neon')], ['Both', all]].map(([n, r]) => [n, stats(views(r)), r]);
     const row = (n, f) => `<tr><td>${n}</td>${cols.map(([, s]) => `<td>${f(s) ?? '–'}</td>`).join('')}</tr>`, rr = (k) => (s) => (s[k] == null ? '–' : `<span class="${tone(s[k])}">${R(s[k])}</span>`), n = (k) => (s) => s[k];
-    const head = `<tr><th></th>${cols.map(([c]) => `<th>${c}</th>`).join('')}</tr>`, one = cols[0][1];
-    const split = (name, groups, hedges) => { const g = groups.map(([label, test]) => [label, cols.map(([, , r]) => stats((hedges ? r : views(r)).filter(test)))]).filter(([, s]) => s[0].entered);
+    const head = `<tr><th></th>${cols.map(([c]) => `<th>${c}</th>`).join('')}</tr>`, one = cols[2][1];
+    const split = (name, groups, hedges) => { const g = groups.map(([label, test]) => [label, cols.map(([, , r]) => stats((hedges ? r : views(r)).filter(test)))]).filter(([, s]) => s[2].entered);
       return g.length ? `<h3>${name}</h3><table class="ti-mini">${head}${g.map(([l, s]) => `<tr><td>${l}</td>${s.map((v) => `<td>${v.entered ? `${v.win} of ${v.done} won${v.done ? `, <span class="${tone(v.total)}">${R(v.total)}</span>` : ''}` : '–'}</td>`).join('')}</tr>`).join('')}</table>` : ''; };
     const span = (x) => (Date.parse(x.body.until) - Date.parse(x.d)) / 864e5;
     return `<h2>All stats</h2><p class="muted small">Each book has 50R for 2027, counted from the first idea on 31 Dec 2026. An idea risks 1R as a rule, 0.5R or 2R by conviction, from entry to its first stop, or the premium of an option. Price only: no carry, no costs.</p>
@@ -178,14 +197,14 @@
   const picks = (name, list, on) => `<div class="seg" role="group" aria-label="${name}">${list.map(([k, l]) => `<button type="button" data-set="${name}" data-to="${k}" aria-pressed="${on === k}" class="${on === k ? 'active' : ''}">${l}</button>`).join('')}</div>`;
   const menu = (name, label, list, on) => `<select data-set="${name}" aria-label="${label}">${list.map(([k, l]) => `<option value="${k}" ${on === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   function draw(el, deps) {
-    const { esc } = deps, all = data.ideas.map((x) => ({ ...x, esc })), rows = all.filter((x) => (!ui.who || x.model === ui.who) && (!ui.cls || x.body.cls === ui.cls));
+    const { esc } = deps, all = shown(data.ideas).map((x) => ({ ...x, esc })), rows = all.filter((x) => (!ui.who || x.model === ui.who) && (!ui.cls || x.body.cls === ui.cls));
     const order = (a, b) => (ui.sort === 'new' ? 0 : ((b.s.r ?? 0) - (a.s.r ?? 0)) * (ui.sort === 'best' ? 1 : -1)), open = rows.filter((x) => ['open', 'waiting'].includes(x.status)).sort(order);
     const closed = rows.filter((x) => ['closed', 'void'].includes(x.status)).sort((a, b) => (b.s.exit_at ?? +new Date(b.posted)) - (a.s.exit_at ?? +new Date(a.posted))).sort(order), again = () => draw(el, deps);
-    const seen = Math.max(0, ...open.map((x) => x.s.last_at || 0)), body = { open: () => table(open, esc, all.length ? 'No open idea in this selection.' : 'No idea yet. The first round is on Thursday 31 December, by 11:00 in Singapore.'), closed: () => table(closed, esc, 'No closed idea in this selection.'), changes: () => changes(rows, esc) }[ui.view]();
+    const seen = Math.max(0, ...open.map((x) => x.s.last_at || 0)), body = { open: () => table(open, esc, all.length ? 'No open idea in this selection.' : 'No idea yet. The first round is on Thursday 31 December, by 11:00 in Singapore.', true), closed: () => table(closed, esc, 'No closed idea in this selection.'), changes: () => changes(rows, esc) }[ui.view]();
     const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
-        ${picks('who', [['', 'Both'], ['fable', 'Fable'], ['neon', 'Neon']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
+        ${picks('who', [['fable', 'Fable'], ['neon', 'Neon'], ['', 'Both']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
-      <p class="small muted">Entry is the close of the first full hour of trading after an idea is posted, in Singapore time. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
+      <p class="small muted">An idea enters at the first live price after it stands on this page, never an earlier one; an order enters when its level trades. Times are Singapore time. Futures prices reach us 10 to 20 minutes late, so an entry can show up that much later, with its true time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. For S&P 500 and Nasdaq 100 options outside New York hours the level is an estimate from the future, and says so. Target counts when touched, stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
     if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
     el.innerHTML = html; el.dataset.ideas = html;
     el.querySelectorAll('button[data-set]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.set] = b.dataset.to; again(); }));
@@ -210,7 +229,7 @@
     }
     if (my === gen && deps.active()) draw(el, deps);
   }
-  const entries = async (rpc) => (await load(rpc)).ideas.map((x) => ({ k: id(x), d: x.d, name: title(x), who: WHO[x.model], text: [...Object.values(x.body.why || {}), x.body.wrong].join(' ') }));
+  const entries = async (rpc) => shown((await load(rpc)).ideas).map((x) => ({ k: id(x), d: x.d, name: title(x), who: WHO[x.model], text: [...Object.values(x.body.why || {}), x.body.wrong].join(' ') }));
   const aim = (k) => { ui.aim = k; };
   window.MacroDeskIdeas = { render, entries, aim, stats };
 })();

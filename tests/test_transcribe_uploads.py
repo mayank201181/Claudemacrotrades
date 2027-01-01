@@ -462,7 +462,8 @@ def late(tr, tmp_path, monkeypatch):
     monkeypatch.setattr(tr, "discover_youtube", lambda hours, state: (
         [dict(v) for v in tr.new if v["guid"] not in state["done"]], []))
 
-    tr.lengths, tr.measured = {}, []
+    tr.lengths, tr.measured, tr.scores = {}, [], {}
+    monkeypatch.setattr(tr, "score_videos", lambda vids, key, until, n=40: tr.scores)
 
     def get(url, timeout=60, headers=None):
         if "/youtube/video?" in url:
@@ -577,6 +578,23 @@ def test_the_list_starts_with_shows_and_ends_with_what_is_too_long(late, tmp_pat
     assert len(rows()) == 5 and late.measured == [ids[3]]            # a known length is not paid for twice
 
 
+def test_among_the_shows_the_title_decides_and_without_scores_nothing_breaks(late, tmp_path, monkeypatch):
+    ids = [f"aaaaaaaaaa{n}" for n in range(4)]
+    late.new, late.lengths = [video(v) for v in ids], {ids[0]: 3600, ids[1]: 3600, ids[2]: 30, ids[3]: 3600}
+    late.scores = {ids[0]: 2.0, ids[1]: 7.0, ids[2]: 9.0}
+    run(late, tmp_path)
+    def order():
+        text = pathlib.Path(late.waiting_list({"done": {}}, late.sgt_date())[1]).read_text(encoding="utf-8")
+        return [ln.split(" | ")[0] for ln in text.splitlines() if not ln.startswith("#")]
+    assert order() == [ids[1], ids[0], ids[3], ids[2]]          # clips stay behind the shows, no score counts as 0
+    late.keep_waiting({**video(ids[1]), "show": "CNBC International Live"}, "again")
+    assert order() == [ids[0], ids[3], ids[2], ids[1]]          # Gemini cannot open it, so it must not stand first
+    def broken(*args):
+        raise OSError("scorer down")
+    monkeypatch.setattr(late, "score_videos", broken)
+    assert set(order()) == set(ids) and order()[-2:] == [ids[2], ids[1]]
+
+
 def test_a_checkout_without_the_folders_notes_nothing(late, tmp_path, monkeypatch):
     monkeypatch.setattr(late, "WAITING", str(tmp_path / "none"))
     late.new = [video(V1)]
@@ -597,5 +615,10 @@ def test_take_keeps_a_drive_answer_and_refuses_another_file(late, tmp_path, caps
         f"##### VIDEO {V3}\r\n\r\n\r\nSPEECH\r\n\r\n\r\n[00:00] Oil is up.\r\n\r\n\r\n##### END {V3}\r\n", newline="")
     assert late.read_listened()[V3] == "[00:00] Oil is up."
     (tmp_path / "listened" / "blank_lines.txt").unlink()
+    # and when Docs turns the marks into headings, their signs are gone from the export (all five of 31 Dec)
+    got.write_bytes(b"\xef\xbb\xbf" + (f"VIDEO {V3}\r\nSPEECH\r\nVIDEO CAST 7. Oil is up.\r\n##### END {V3}\r\n"
+                                       f"VIDEO {V1[:-1]}x\r\nSPEECH\r\ncut off").encode())
+    assert late.main(["take", str(got)]) == 0 and "1 of them new" in capsys.readouterr().out
+    assert late.read_listened() == {V1: "Gold at 4,300.", V2: "Gold at 4,300.", V3: "VIDEO CAST 7. Oil is up."}
     got.write_text("nothing here")
-    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 2
+    assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 3

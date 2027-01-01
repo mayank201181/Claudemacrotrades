@@ -10,8 +10,9 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 - Two days to three months. Long or short cash with a stop and a take profit, or a bought call, put, call spread or put spread. No exotics.
 - Any ratio of stop to target is fine, but expected value must be positive.
 - The probability is a judgment. It is **never** worked out from the distances of stop and target.
-- Entry is the close of the first hour of trading. A model may change its mind any day; the card changes only then.
-- Two rounds a day, Asia (on the page by 11:00 SGT) and New York (by 11:00 New York time). No compulsion: a round with no idea is a good round.
+- Entry at the live market price when the idea goes up, or an order at a level (1 Jan 2027, 09:32 SGT: "just enter it wherever the market is. There is no condition of first hour
+  close"; "ideally the time should not be before one can see it on the dashboard"). Until then it was the close of the first hour. A model may change its mind any day; the card changes only then.
+- Two rounds a day, Asia (on the page by 11:00 SGT) and New York (by 11:00 New York time). Only for convenience (1 Jan 2027): an idea may go up at any time. No compulsion: a round with no idea is a good round.
 - Risk budget (30 Dec 2026, 15:40 SGT): each book has 50R for the year. 1R a trade as a rule, 0.5R for low and 2R for very high conviction; no number of
   trades to reach, none to stay under. Once a book has lost 25R net: 0.5R as a rule, 1R for high conviction, less than 0.5R for low.
 - Portfolio construction (30 Dec 2026, 15:42 SGT): a model may add a hedge, also one that is not its view, when its ideas lean one way or before a big number.
@@ -21,10 +22,25 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 
 ## What the code does with them
 
-- **Entry**: the close of the first full hour of trading that starts after the idea was posted. A market that is shut enters at its next open.
+- **Entry** (`entryAt`): the first live price whose own trade time is not before the moment the idea was stored, which is when the page can show it. The price is Yahoo's
+  last trade with its time (`quote`), and only inside the venue's session. Futures reach us 10 to 20 minutes late, so the entry shows up that much later, with its true
+  time; the card gives the time of posting, of the price and the delay. Indices, funds and currencies are requoted while shut, so their price must have moved
+  since the first one read after the post. A shut market enters when it opens. With no usable price for 3 hours the first full hourly close is taken.
+  Cron `dash-ideas-due` runs the job every two minutes, only while an idea waits or is asked to close.
+- **Order**: `"order": { "when": "below", "level": 83.5, "until": "2027-01-08" }` enters only when the market trades there. Buy below or sell above fills at the level, buy above or
+  sell below at the level or worse, an option at the market of that moment (`level` is the underlying's). Already there = at the market. Not reached by `until` (default: the last day) = void.
+- **First part hour**: in the hour of the entry only the close counts for stop and target, because its high and low may be older than the entry.
+- **Correction** (his words 1 Jan 2027, 09:34 SGT: "this is just a correction of a mistake"): `{ "n": 3, "do": "fix", "why": "what was wrong", "text": { "why": { "catalyst": "..." } } }` replaces words in `why`, `wrong`,
+  `steps` or `links` in place. One small line on the card, nothing under Changes; the old text stays in `log`. A row with `s.by` was posted again under that number (only F2) and is not shown.
+- **S&P 500 and Nasdaq 100 options outside New York hours** (his words 31 Dec 2026, 14:21 SGT: "So long as it is around there, I'm okay to accept it";
+  "why doesn't it put on the trade based on futures"): the index level is the future (`fut` in `MARKETS`: ESH27, NQH27) less the median gap between
+  the two at the last three cash closes (`overnight` in `ideas.ts`), so such an option enters at the live price, and is marked hourly, round the
+  clock. The premium uses the last quoted volatility of the strikes, moved with VIX or VXN. State keeps `entry_est`, `last_est`, `exit_est`, and the page says
+  "estimate". No estimate when the gap is missing, over 3%, or older than 5 days; none after the cash close of the expiry day. A cash idea on either
+  index should name the future. When ESH27 and NQH27 end (17 Mar 2027), `fut` must move to June. Other options (ETFs) wait for New York.
 - **Feed down**: an idea past its last day stays open and stale until prices for that day are in; flat requotes of a shut market are ignored.
 - **Exit**: target when touched, stop on an hourly close (the exit rule of 23 Oct 2026), both in one hour counts as the stop; last day, 22:00 UTC;
-  or the first hourly close after the model asks to close. A stop may only be tightened. New levels count from the next hour.
+  or the first live price after the model asks to close. A stop may only be tightened. New levels count from the next hour.
 - **R**: 1R = entry to the first stop, or the premium. Price only, no carry and no costs. A stop is booked at the actual hourly close, so it can lose more than 1R.
   Measured on two years of hourly bars, 30 Dec 2026: the close lies 0.13 ATR beyond the stop on average where trading goes round the clock, 0.3 ATR where a
   market shuts overnight (`overrun`). Expected value counts the stop at that loss (1.13R or 1.3R with a stop 1 ATR away), and so does "no edge" on the card.
@@ -56,8 +72,8 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 | Part | Where |
 |---|---|
 | Rules, list of markets, tests | `supabase/functions/_shared/ideas.ts`, `ideas.test.ts` |
-| Live job, :12 and :42, and the upload door | `supabase/functions/dash-ideas` |
-| Tables, read, schedule | `supabase/migrations/071_trade_ideas.sql` |
+| Live job, :12 and :42, every 2 minutes while something waits, and the upload door | `supabase/functions/dash-ideas` |
+| Tables, read, schedule | `supabase/migrations/071_trade_ideas.sql`, `075_ideas_live_entry.sql` |
 | Page | `site/ideas.js`, `tests/ideas_browser.cjs` |
 | A round's sheet, odds, check and post | `scripts/trade_ideas/sheet.ts`, `round.ts` |
 | Orders to the models, the key | project files `trade_ideas/` (private) |

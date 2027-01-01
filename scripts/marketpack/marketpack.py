@@ -2518,7 +2518,7 @@ ASIA_PRESS = [  # (market, Google News query, title must also name the market)
 OFFICIAL_FEEDS = [  # (label, url, title filter, hours)
     ("BOJ", "https://www.boj.or.jp/en/rss/whatsnew.xml",
      re.compile(r"JGB|bond|purchase|outright|operation|monetary policy|statement|minutes|opinions|outlook|governor|deputy", re.I), 48),
-    ("RBI", "https://www.rbi.org.in/pressreleases_rss.xml",
+    ("RBI", "https://web.rbi.org.in/pressreleases_rss.xml",
      re.compile(r"^(?!.*(full auction result|overnight variable rate repo)).*(auction|government stock|g-sec|treasury bill|omo|open market|liquidity|monetary policy|switch|buyback|state development)", re.I), 48),
 ]
 RESEARCH_FEEDS = [

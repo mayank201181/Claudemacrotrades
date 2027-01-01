@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?c76">
 <link rel="stylesheet" href="maps.css">
 <link rel="stylesheet" href="analogs.css">
 <link rel="stylesheet" href="flows.css">
@@ -61,13 +61,14 @@
     <span id="visitorTag" class="visitor-tag" hidden></span>
     <nav class="tabs" id="mainTabs">
       <button data-tab="themes" class="active">News</button>
-      <button data-tab="tradeideas">Trades</button>
       <button data-tab="grok">Grok</button>
-      <button data-tab="podcast">Podcast</button>
-      <button data-tab="youtube">YouTube</button>
       <button data-tab="debates">Themes</button>
-      <button data-tab="movers">Movers</button>
-      <button data-tab="attention">Watch</button>
+      <button data-tab="tradeideas">Trades</button>
+      <button data-tab="youtube">YouTube</button>
+      <button data-tab="podcast">Podcast</button>
+      <button data-tab="deepdive">Deep dives</button>
+      <button data-tab="research">Studies</button>
+      <button data-group="analytics">Analytics</button>
       <button data-tab="asiaflows">Asia flows</button>
       <button id="searchBtn" class="bar-tool" title="Search (press /)" aria-label="Search" aria-expanded="false" aria-controls="searchBox"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14.4 14.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search</span></button>
       <button data-group="sources">Sources</button>
@@ -91,11 +92,10 @@
     </div>
     <div class="spacer"></div>
     <span id="freshness" class="muted small"></span>
-    <!-- Grouped tabs: the Sources button opens its own row, and Analytics and Research stand in that row, each with a row of
-         its own under it (owner's asks, 19, 21 and 30 Dec 2026). -->
+    <!-- Grouped tabs: Sources and Analytics each open a row of their own (owner's asks, 19 and 21 Dec 2026). On 31 Dec 2026 (his asks)
+         Deep dives, Studies and Analytics came out of Sources, and Movers and Watch went into Analytics, in his order. -->
     <nav class="tabs subtabs" id="sourceTabs" aria-label="Sources" hidden>
-      <button data-group="analytics">Analytics</button>
-      <button data-group="research">Research</button>
+      <button data-tab="altdata">Alt data</button>
       <button data-tab="substack">Substack</button>
       <button data-tab="voices">Voices</button>
       <button data-tab="review">Review</button>
@@ -106,23 +106,20 @@
       <button data-tab="comparison" hidden>Comparison</button>
     </nav>
     <nav class="tabs subtabs" id="analyticsTabs" aria-label="Analytics" hidden>
-      <button data-tab="positioning">Positioning</button>
-      <button data-tab="cftc">CFTC</button>
-      <button data-tab="history" hidden>Historical data</button>
+      <button data-tab="movers">Movers</button>
+      <button data-tab="attention">Watch</button>
+      <button data-tab="seasonality">Seasonality</button>
       <button data-tab="trend">Trend</button>
+      <button data-tab="cftc">CFTC</button>
+      <button data-tab="technicals">Technicals</button>
+      <button data-tab="positioning">Positioning</button>
+      <button data-tab="history" hidden>Historical data</button>
       <button data-tab="hybrid">Hybrid</button>
       <button data-tab="vol">Vol</button>
       <button data-tab="maps">Maps</button>
       <button data-tab="analogs" hidden>Analogs</button>
-      <button data-tab="technicals">Technicals</button>
       <button data-tab="drivers">Drivers</button>
-      <button data-tab="seasonality">Seasonality</button>
       <button data-tab="trades">Old trades</button>
-    </nav>
-    <nav class="tabs subtabs" id="researchTabs" aria-label="Research" hidden>
-      <button data-tab="research">Studies</button>
-      <button data-tab="deepdive">Deep dives</button>
-      <button data-tab="altdata">Alt data</button>
     </nav>
   </header>
 
@@ -221,6 +218,7 @@
 <script src="drivers.js"></script>
 <script src="rmb.js"></script>
 <script src="countries.js"></script>
+<script src="odds.js"></script>
 <script src="hybrid.js"></script>
 <script src="vol.js"></script>
 <script src="maps.js"></script>
@@ -229,7 +227,7 @@
 <script src="analogs.js"></script>
 <script src="cftc.js"></script>
 <script src="altdata.js"></script>
-<script src="moves.js"></script>
+<script src="moves.js?c76b"></script>
 <script src="posts.js"></script>
 <script src="grok.js"></script>
 <script src="attention-words.js"></script>
@@ -245,7 +243,7 @@
 <script src="ideas.js"></script>
 <script src="close-health.js"></script>
 <script src="health.js"></script>
-<script src="chart-data.js"></script>
+<script src="chart-data.js?c76-close"></script>
 <script src="technical-chart-studies.js"></script>
 <script src="technical-charts.js"></script>
 <script src="technicals.js"></script>

@@ -1,5 +1,5 @@
-// Sources grouping (19 Dec 2026). Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and Analytics and Research stand
-// in the Sources row, each with a row of its own. Owner view: the row shows only while a source tab is open, Sources reopens the last one.
+// Sources grouping (19 Dec 2026). Since 30 Dec 2026 (his ask) Podcast and YouTube are main tabs, and since 31 Dec 2026 (his
+// asks) Deep dives and Studies are too, and Analytics is a main button of its own with Movers and Watch in it. Owner view: the row shows only while a source tab is open, Sources reopens the last one.
 // Grok share link: still one visible button, no Sources group button.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -45,58 +45,54 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   await until(() => !d.querySelector('#app').hidden, 'owner app');
   const top = visible(d, '#mainTabs button');
   for (const t of ['substack', 'voices', 'review', 'questions', 'miltonberg',
-    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'deepdive', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
+    'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026;
   // the same night Asia flows then Search went after Watch, and Countries into Sources. The first six are his words of 30 Dec 2026.
-  assert.deepEqual(top, ['themes', 'tradeideas', 'grok', 'podcast', 'youtube', 'debates', 'movers', 'attention', 'asiaflows', 'searchBtn', 'sources', 'health', 'admin']);
-  assert.deepEqual(visible(d, '#sourceTabs button').slice(0, 3), ['analytics', 'research', 'substack']);
-  // Its main button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
+  assert.deepEqual(top, ['themes', 'grok', 'debates', 'tradeideas', 'youtube', 'podcast', 'deepdive', 'research', 'analytics', 'asiaflows', 'searchBtn', 'sources', 'health', 'admin']);
+  assert.deepEqual(visible(d, '#sourceTabs button').slice(0, 2), ['altdata', 'substack']);
+  // Movers and Watch stand in Analytics since 31 Dec 2026, in his order.
+  assert.deepEqual([...d.querySelectorAll('#analyticsTabs button')].map((b) => b.dataset.tab), ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades']);
+  // Its button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
   // The daily page is News and the lasting debates are Themes since 27 Dec 2026 (his words); the News tab id stays `themes`.
   assert.equal(d.querySelector('#mainTabs [data-tab="themes"]').textContent, 'News');
   assert.equal(d.querySelector('#mainTabs [data-tab="debates"]').textContent, 'Themes');
-  assert.equal(d.querySelector('#mainTabs [data-tab="attention"]').textContent, 'Watch');
-  for (const r of ['#sourceTabs', '#analyticsTabs', '#researchTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
+  assert.equal(d.querySelector('#analyticsTabs [data-tab="attention"]').textContent, 'Watch');
+  for (const r of ['#sourceTabs', '#analyticsTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');
 
   let drawn = 0;
   o.w.MacroDeskMoves = { tab(el, deps) { drawn += 1; assert.equal(el.id, 'scoresBody'); assert.ok(deps.active()); } };
-  d.querySelector('#mainTabs [data-tab="movers"]').click();
+  d.querySelector('#analyticsTabs [data-tab="movers"]').click();
   assert.equal(drawn, 1);
   assert.equal(d.querySelector('#view-scores').hidden, false);
   assert.ok(d.querySelector('#modelSeg').hidden, 'no edition buttons on Movers');
 
   const press = (sel) => d.querySelector(sel).click(), on = (sel) => d.querySelector(sel).classList.contains('active');
   const rows = () => [...d.querySelectorAll('.subtabs')].filter((x) => !x.hidden).map((x) => x.id);
-  // Sources opens its own first tab the first time; Analytics and Research open under it.
+  // Each of the two buttons opens its own row and its first tab the first time, then the tab used last in it.
   press('#mainTabs [data-group="sources"]');
   assert.deepEqual(rows(), ['sourceTabs']);
-  assert.ok(on('#sourceTabs [data-tab="substack"]') && on('#mainTabs [data-group="sources"]'));
-  press('#sourceTabs [data-group="analytics"]');
-  assert.deepEqual(rows(), ['sourceTabs', 'analyticsTabs']);
-  assert.ok(on('#analyticsTabs [data-tab="positioning"]') && on('#sourceTabs [data-group="analytics"]') && on('#mainTabs [data-group="sources"]'));
+  assert.ok(on('#sourceTabs [data-tab="altdata"]') && on('#mainTabs [data-group="sources"]'));
+  press('#mainTabs [data-group="analytics"]');
+  assert.deepEqual(rows(), ['analyticsTabs']);
+  assert.ok(on('#analyticsTabs [data-tab="movers"]') && on('#mainTabs [data-group="analytics"]') && !on('#mainTabs [data-group="sources"]'));
   press('#analyticsTabs [data-tab="vol"]');
   assert.equal(o.w.localStorage.getItem('analyticsTab'), 'vol');
-  press('#mainTabs [data-group="sources"]');
-  assert.ok(on('#analyticsTabs [data-tab="vol"]'), 'Sources pressed inside Analytics leaves the tab');
-  press('#sourceTabs [data-group="research"]');
-  assert.deepEqual(rows(), ['sourceTabs', 'researchTabs']);
-  assert.ok(on('#researchTabs [data-tab="research"]') && !on('#sourceTabs [data-group="analytics"]'));
-  press('#researchTabs [data-tab="deepdive"]');
-  assert.ok(on('#researchTabs [data-tab="deepdive"]'));
-  press('#sourceTabs [data-group="analytics"]');
-  assert.ok(on('#analyticsTabs [data-tab="vol"]'), 'Analytics reopens the last tab');
-  // One press on Sources from elsewhere brings back the last tab of any of the three.
+  press('#mainTabs [data-group="analytics"]');
+  assert.ok(on('#analyticsTabs [data-tab="vol"]'), 'Analytics pressed inside itself leaves the tab');
   press('#mainTabs [data-tab="themes"]');
   assert.deepEqual(rows(), []);
   press('#mainTabs [data-group="sources"]');
-  assert.ok(on('#analyticsTabs [data-tab="vol"]'), 'Sources reopens Vol');
+  assert.ok(on('#sourceTabs [data-tab="altdata"]'), 'Sources keeps its own last tab');
+  press('#mainTabs [data-group="analytics"]');
+  assert.ok(on('#analyticsTabs [data-tab="vol"]'), 'Analytics reopens the last tab');
 
-  // A warning on a tab in a row shows on its group button and on Sources, by name, and the watcher settles.
-  const main = '#mainTabs [data-group="sources"]', inner = '#sourceTabs [data-group="analytics"]';
+  // A warning on a tab in a row shows on its own group button only, by name, and the watcher settles.
+  const main = '#mainTabs [data-group="sources"]', inner = '#mainTabs [data-group="analytics"]';
   d.querySelector('#analyticsTabs [data-tab="trend"]').textContent = 'Trend ⚠';
-  await until(() => /⚠/.test(d.querySelector(main).textContent), 'group warning');
+  await until(() => /⚠/.test(d.querySelector(inner).textContent), 'group warning');
   assert.equal(d.querySelector(inner).textContent, 'Analytics ⚠');
-  assert.equal(d.querySelector(main).title, 'Behind: Trend');
-  assert.equal(d.querySelector('#sourceTabs [data-group="research"]').textContent, 'Research');
+  assert.equal(d.querySelector(inner).title, 'Behind: Trend');
+  assert.equal(d.querySelector(main).textContent, 'Sources');
   let writes = 0; const seen = new o.w.MutationObserver((m) => { writes += m.length; });
   seen.observe(d.querySelector('.topbar'), { subtree: true, childList: true, characterData: true });
   await new Promise((res) => setTimeout(res, 60)); seen.disconnect();
@@ -104,12 +100,12 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   d.querySelector('#analyticsTabs [data-tab="trend"]').textContent = 'Trend';
   await until(() => !/⚠/.test(d.querySelector(main).textContent + d.querySelector(inner).textContent), 'group warning cleared');
 
-  // Podcast and YouTube are main tabs with no row under them; nothing of Sources is lit.
-  for (const t of ['podcast', 'youtube']) {
+  // Podcast, YouTube, and since 31 Dec 2026 Deep dives and Studies, are main tabs with no row under them; nothing of Sources is lit.
+  for (const t of ['podcast', 'youtube', 'deepdive', 'research']) {
     press(`#mainTabs [data-tab="${t}"]`);
     assert.deepEqual(rows(), []);
     assert.ok(on(`#mainTabs [data-tab="${t}"]`) && !on(main));
-    assert.equal(d.querySelector('#view-feed').hidden, false, 'feed view shown');
+    assert.equal(d.querySelector('#view-feed').hidden, t === 'research', 'feed view shown');
   }
   assert.equal(d.querySelector('[data-tab="next48"]'), null, 'Next 48h left Sources, 26 Dec 2026');
   press(main);
@@ -138,7 +134,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.ok(d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
   d.querySelector('#sourceTabs [data-tab="voices"]').click();
 
-  d.querySelector('#mainTabs [data-tab="movers"]').click();
+  d.querySelector('#analyticsTabs [data-tab="movers"]').click();
   assert.ok(d.querySelector('#sourceTabs').hidden, 'row hides on a main tab');
   assert.ok(!d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
 
@@ -152,12 +148,12 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.ok(r.d.querySelector('#sourceTabs').hidden);
   assert.ok(r.d.querySelector('#mainTabs [data-tab="youtube"]').classList.contains('active'));
   r.d.querySelector('#mainTabs [data-group="sources"]').click();
-  assert.ok(r.d.querySelector('#sourceTabs [data-tab="substack"]').classList.contains('active'));
+  assert.ok(r.d.querySelector('#sourceTabs [data-tab="altdata"]').classList.contains('active'));
 
-  // An old link to a tab that moved inside opens it with both rows.
+  // An old link to a tab that moved inside opens it with its row.
   const l = load('https://desk.test/?tab=vol', { user: { email: 'owner@example.test' } });
   await until(() => !l.d.querySelector('#app').hidden, 'link app');
-  assert.ok(l.d.querySelector('#analyticsTabs [data-tab="vol"]').classList.contains('active') && !l.d.querySelector('#sourceTabs').hidden && !l.d.querySelector('#analyticsTabs').hidden);
+  assert.ok(l.d.querySelector('#analyticsTabs [data-tab="vol"]').classList.contains('active') && l.d.querySelector('#sourceTabs').hidden && !l.d.querySelector('#analyticsTabs').hidden);
 
   // Grok share link: one visible button, the Grok one.
   const g = load('https://desk.test/?view=grok&k=abc', null);

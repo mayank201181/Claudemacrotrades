@@ -164,3 +164,12 @@ def test_singapore_receipts_level_and_growth_have_distinct_units_and_history(mon
         assert kept['value'] == -20 and kept['state'] == 'retained'
     non_sg = {('Canada', 'monthly_fiscal'): [('2025-10-31', 1.), ('2026-10-31', 2.)]}
     assert ('Canada', key) not in feeds.derive.derive(non_sg, ['Canada'], {})
+
+
+def test_rbi_links_to_the_old_host_go_to_the_classic_site():
+    from countries.mod import rbi_live
+    want = 'https://web.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=1'
+    for host in ('https://www.rbi.org.in', 'http://www.rbi.org.in', 'https://rbi.org.in', 'https://web.rbi.org.in'):
+        assert rbi_live.classic(host + '/scripts/BS_PressReleaseDisplay.aspx?prid=1') == want
+    for other in ('https://rbidocs.rbi.org.in/rdocs/a.xlsx', 'https://data.rbi.org.in/x'):
+        assert rbi_live.classic(other) == other

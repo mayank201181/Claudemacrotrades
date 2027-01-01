@@ -26,6 +26,12 @@ CLOSED = {
     "TWD": frozenset("0101 0202 0203 0204 0205 0208 0209 0210 0301 0405 0406 0430 0609 0915 "
                      "0928 1011 1025 1224 1231".split()),
 }
+# Shanghai keeps the CFETS weekday closures but never trades the makeup weekends.
+# https://english.sse.com.cn/news/newsrelease/c/c_20261231_10842936.shtml
+CLOSED["XSHG"] = CLOSED["CNY"]
+# NSE/CMTR/78111, 22 Dec 2026. 29 Oct has only the evening Muhurat session.
+# https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf
+CLOSED["XNSE"] = frozenset("0126 0310 0322 0326 0414 0415 0419 0517 0616 1029".split())
 IB_WEEKENDS = frozenset("0131 0214 0508 0926 1009".split())
 
 

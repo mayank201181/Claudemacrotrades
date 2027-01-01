@@ -10,7 +10,7 @@ def discover(body,row):
     text=text[text.index('"Date";'):]
     native={}
     for x in csv.DictReader(io.StringIO(text),delimiter=';'):
-        if (x['D0'],x['D1'])!=(p['d0'],p['d1']) or not x['Value']:continue
+        if (x['D0'],x.get('D1'))!=(p['d0'],p.get('d1')) or not x['Value']:continue
         native[x['Date']]=float(x['Value'])
     if not native:raise ValueError('SNB component missing')
     row['_franc_millions']=native

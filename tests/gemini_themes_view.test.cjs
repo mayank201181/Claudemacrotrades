@@ -171,7 +171,7 @@ async function until(fn, label) { for (let i = 0; i < 400; i++) { if (fn()) retu
   o.d.querySelector('#feedNext').click();
   await until(() => o.d.querySelector('#feedBody [data-gt-go]'), 'back on the new edition');
   o.d.querySelector('#feedBody [data-gt-go]').click();
-  assert.ok(o.d.querySelector('#mainTabs [data-tab="attention"]').classList.contains('active'), 'the tag opens Attention');
+  assert.ok(o.d.querySelector('#analyticsTabs [data-tab="attention"]').classList.contains('active'), 'the tag opens Attention');
   console.log('ok gemini themes by age');
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

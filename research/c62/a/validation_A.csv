@@ -1,0 +1,11 @@
+check,count,status
+code_pre.sha256,19,passed
+freeze.sha256,8,passed
+"panel bounds, dates, unique keys and snapshot reconciliation",361048,passed
+FX clock and high-low counts,27,passed
+prefix replay fields,152461280,passed
+"recomputed unsigned returns, dates and censoring",142353,passed
+recomputed adverse paths in both directions,95138,passed
+same-trend and earlier-session matching,47424,passed
+"equal-week arm estimates, costs and shift p-values",27,passed
+verdict line limit,101,passed

@@ -49,7 +49,7 @@ def parse(body,row):
         for r in rows:
             if any(r.get(k)!=v for k,v in p['keys'].items()):continue
             if r.get('OBS_STATUS') in ['L','M'] or not r.get('OBS_VALUE'):continue
-            d=period(r['TIME_PERIOD']);v=float(r['OBS_VALUE'])*(10**int(r.get('UNIT_MULT',0) or 0) if p.get('natural_unit') else 1)
+            d=period(r['TIME_PERIOD']);v=float(r['OBS_VALUE'])*(10**int(r.get('UNIT_MULT',0) or 0) if p.get('natural_unit') else p.get('scale',1))
             if d in out and v!=out[d]:raise ValueError('series dimension collision')
             if math.isfinite(v):out[d]=v
     if p.get('difference') or p.get('growth_months'):

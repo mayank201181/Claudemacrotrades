@@ -45,7 +45,8 @@
     if (version) { if (cache.size>=10) cache.delete(cache.keys().next().value); cache.set(url,task); }
     try {return await task;} catch(err) {cache.delete(url); throw err;}
   }
-  async function render(el,{esc,store,active}) {
+  async function render(el,{esc,store,active,rpc}) {
+    const odds=window.MacroDeskOdds?.load(rpc);
     const token=++visit;
     const alive=()=>token===visit && active();
     const text=x=>esc(String(x ?? ''));
@@ -135,6 +136,11 @@
       if(n>minimum) return rate(count,n);
       return state.method==='app' ? rate(r.j,r.n)+' '+meta('(full HR fallback)') : '—';
     }
+    // Tested odds beside the conditional hit rate (odds.js). The test used 10-session windows; the tenors here are longer.
+    const tested=(shown,hits)=>{
+      const o=window.MacroDeskOdds?.conditional(shown,hits);
+      return o?[['Came true in test','<strong title="'+text(o.title)+'">≈ '+fmt(o.rate,0)+'%</strong>']]:[];
+    };
     function summary(r,cand,rank,conditional) {
       const b=bases(r);
       const status=shard.candidate_status?.[r.ci], faded=assets.get(cand)?.stale || status?.stale;
@@ -142,7 +148,7 @@
         [['Past 1Y',subsetRate(r,'recent')],['Regime',subsetRate(r,'regime')]];
       return '<div class="hy-head"><span class="hy-rank">'+rank+'</span><span class="hy-name">'+text(cand)+' '+side(r.side)+'</span></div>'+
         metrics([['P(anchor)',fraction(b.a)],['P(partner)',fraction(b.b)],['Joint',fraction(b.joint)],['Independent',fraction(b.independent)],
-                 ['Lift','<strong>'+times(b.lift)+'</strong>'],['Conditional',fraction(b.conditional)],...extra,
+                 ['Lift','<strong>'+times(b.lift)+'</strong>'],['Conditional',fraction(b.conditional)],...(conditional?tested(b.conditional,r.a):[]),...extra,
                  [conditional?'Anchor hits / n_eff':'Windows / n_eff',fmt(conditional?r.a:r.n,0)+' / '+fmt(conditional?r.neffC:r.neffJ)],['95% CI',interval(r,conditional)]])+
         '<div class="hy-meta">Pair through '+day(r.last)+fixingLabel(day(r.last),state.anchor,cand)+(window.MacroDeskLagLabel?.(day(r.last),state.anchor,cand)?' · '+window.MacroDeskLagLabel(day(r.last),state.anchor,cand):'')+(faded?' · '+warn(status?.status==='carried_prior'?'carried statistics through '+text(status.statistics_as_of||'unavailable')+' · regime date '+text(status.regime_date||'unavailable'):'stale input'):'')+
         (conditional?' · '+fmt(r.n,0)+' matched windows · target '+fraction(r.target):' · gain '+points(100*(b.joint-b.independent)))+
@@ -175,6 +181,7 @@
         '<p class="hy-meta">'+(state.rank==='lift'?'Lift ranking requires n_eff ≥ 8 and joint HR ≥ 3%. ':'')+'Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+fixingLabel(s.observation_date || st?.last_date,state.anchor)+(window.MacroDeskLagLabel?.(s.observation_date || st?.last_date,state.anchor)?' · '+window.MacroDeskLagLabel(s.observation_date || st?.last_date,state.anchor):'')+
         (st?.stale||s.anchor_status?.stale?' · '+warn('stale'):'')+' · regime snapshot '+text(s.regime_date||'unavailable')+
         ((Date.parse(index.as_of)-Date.parse(s.regime_date))/86400000>7?' · '+warn('stale regime snapshot'):'')+'</p>'+
+        (cond&&rows.some(r=>tested(ratio(r.j,r.a),r.a).length)?'<p class="hy-meta"><b>Came true in test</b>: how often figures of this size and history really held in later windows. We tested moves over 10 sessions, so read it as a guide for 1M to 1Y. It applies only if the anchor makes its move in the same window.</p>':'')+
         (rows.length ? '<div class="hy-list">'+rows.slice(0,visible).map((r,i)=>{
           const cand=s.candidates[r.ci];
           return '<details class="hy-row" data-candidate="'+text(cand)+'"'+(expanded===cand?' open':'')+'><summary>'+summary(r,cand,i+1,cond)+'</summary><div class="hy-detail">'+(expanded===cand?details(r,s,cond):'')+'</div></details>';
@@ -736,6 +743,8 @@
           throw new SnapshotChanged('Data publication is in progress. Retry in a moment.');
         if(result.as_of!==index.as_of) throw new SnapshotChanged('Data publication is in progress. Retry in a moment.');
         if(!Array.isArray(result.rows))throw Error('Unsupported anchor format.');
+        await odds;
+        if(!current())return;
         shard=result;shardKey=id;scanBody(body);
       } catch(err){if(current())await recover(err,refreshAllowed,e=>scannerFallback(body,e));}
     }

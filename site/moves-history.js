@@ -18,7 +18,7 @@ function unpackColumns(bytes) {
   if (pos < 0) throw Error('Missing event columns');
   const d = JSON.parse(new TextDecoder().decode(bytes.subarray(0, pos++)));
   if (d.version !== 2 || !Number.isInteger(d.count) || d.count < 0 || d.count > bytes.length - pos ||
-      ![10,100,1000].includes(d.scale) || ![10,100].includes(d.zscale) || d.h?.length !== 5)
+      ![10,100,1000].includes(d.scale) || ![10,100].includes(d.zscale) || ![5, 7].includes(d.h?.length))
     throw Error('Invalid event header');
   function byte() {
     if (pos >= bytes.length) throw Error('Incomplete events');
@@ -45,13 +45,13 @@ function unpackColumns(bytes) {
   const events = [];
   for (const h of d.h) h.events = [];
   masks.forEach((mask, j) => {
-    if (mask >= 64 || !(mask & 31)) throw Error('Invalid horizons');
+    if (mask >> d.h.length > 1 || !(mask & ((1 << d.h.length) - 1))) throw Error('Invalid horizons');
     d.h.forEach((h, i) => {
       if (!(mask & (1 << i))) return;
       const code = byte();
       if (code >= 156) throw Error('Invalid bands');
       const e = [day(dates[j]), null, Math.floor(code / 12) - 1, null, null,
-        ...nextMoves.map(column => column[j]), mask >> 5, code % 12];
+        ...nextMoves.map(column => column[j]), mask >> d.h.length, code % 12];
       h.events.push(e);
       events.push([e, dates[j]]);
     });
@@ -105,6 +105,7 @@ function sizeLabels(step, unit) {
 
 export function open({button, row, i, asof, look, choose, ranks, card, selected}, helpers) {
   const {node, seg, get, move, sigma, date, iso, cutoff, percentile, lookbacks, HORIZONS, YEARS, expected} = helpers;
+  const tableBox = button.closest('.att-tab');
   const sheet = node('dialog', 'tc-sheet mv-sheet'), heading = node('header', 'tc-heading');
   const title = node('h2', '', row.name + ', ' + HORIZONS[i] + '-day moves');
   title.id = 'mv-title';
@@ -138,7 +139,10 @@ export function open({button, row, i, asof, look, choose, ranks, card, selected}
     if (document.querySelector('.history-chart[open]')) window.MacroDeskHistoryChart?.close();
     sheet.close();
     sheet.remove();
-    if (button.isConnected) button.focus({preventScroll: true});
+    // Changing lookback can re-sort the table while the sheet is open.
+    const trigger = button.isConnected ? button : [...tableBox.querySelectorAll('tr[data-name]')]
+      .find(tr => tr.dataset.name === row.name)?.querySelector('[data-slot="' + button.dataset.slot + '"]');
+    trigger?.focus({preventScroll:true});
     if (pop && history.state?.deskMove === token && !history.state?.deskHistoryChart) history.back();
   }
   sheet.addEventListener('cancel', e => { e.preventDefault(); close(); });
@@ -382,7 +386,7 @@ export function open({button, row, i, asof, look, choose, ranks, card, selected}
       return line;
     }
     const years = YEARS[look], start = cutoff(row.last, look);
-    const first = iso(rank.first) ? rank.first : detail.first;
+    const first = iso(rank?.first) ? rank.first : row.extra?.first || detail.first;
     const from = start > first ? start : first;
     const span = years && start >= first ? ' in the last ' + years + (years === 1 ? ' year' : ' years') : ' since ' + date(from);
     line.append(' is bigger than ', node('strong', '', p + '%'), ' of ' + h + '-day moves' + span + '.');
@@ -410,7 +414,8 @@ export function open({button, row, i, asof, look, choose, ranks, card, selected}
       controls.append(group);
     }
     select('Lookback', lookbacks, look, n => { look = n; expanded = ''; visible = PAGE; choose(n); });
-    select('Horizon', HORIZONS.map((h, k) => [k, h + 'd']), i, n => { i = n; expanded = ''; visible = PAGE; });
+    const available = HORIZONS.slice(0, Math.min(row.move.length, selected ? row.move.length : detail.h.length));
+    select('Horizon', available.map((h, k) => [k, h + 'd']).sort(([a], [b]) => HORIZONS[a] - HORIZONS[b]), i, n => { i = n; expanded = ''; visible = PAGE; });
     const restore = () => {
       if (focus) controls.querySelector('[aria-label="' + focus + '"] [aria-pressed=true]').focus({preventScroll:true});
     };
@@ -496,8 +501,8 @@ export function open({button, row, i, asof, look, choose, ranks, card, selected}
       }
       if (!iso(detail.first) || detail.first > detail.asof || !Array.isArray(detail.source) ||
           (detail.chartFirst && !iso(detail.chartFirst)) || (detail.chartLast && !iso(detail.chartLast)) ||
-          detail.h?.length !== HORIZONS.length ||
-          ![detail.move,detail.sigma,detail.band].every(a => a?.length === HORIZONS.length) ||
+          ![5, 7].includes(detail.h?.length) || i >= detail.h.length ||
+          ![detail.move,detail.sigma,detail.band].every(a => a?.length === detail.h.length) ||
           !detail.h.every(h => (!v2 || (finite(h.step) && h.step > 0 && (h.sizeBand === null || validBand(h.sizeBand)))) &&
             h.tables.length === YEARS.length && h.tables.every(validTable) &&
             h.events.every(e => iso(e[0]) && iso(e[1]) && e[1] < e[0] && e[0] < detail.asof &&

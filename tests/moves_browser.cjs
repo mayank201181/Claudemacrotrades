@@ -11,10 +11,10 @@ const out = process.argv[3];
 const cn = {id:'USDCNH', name:'USD/CNH', group:'FX', last:'2026-12-21', unit:'%',
   move:[.31,.614,-1.22,2.21,3.14], sigma:[2.1,2.3,-3.3,1.7,3]};
 const sample = {version:1, asof:cn.last, built_at:'2026-12-21T23:25:00+00:00', horizons:[1,2,5,10,20],
-  rows:[cn, ...Array.from({length:34}, (_,k) => ({
+  rows:[cn, ...Array.from({length:54}, (_,k) => ({
     id:'DEMO' + k, name:'Market ' + k, last:k === 1 ? '2026-12-18' : cn.last, behind:k === 1 ? 1 : 0,
     ...(k % 2 ? {group:'Commodities',unit:'%',contract:'CLZ27'} : {group:'Bonds',unit:'bp'}),
-    move:[-1.5,3.2,8.1,-25.31,-113.5],sigma:[-.1 * (34 - k),k*.12,-1.9,k*.3,-.01*k]}))]};
+    move:[-1.5,3.2,8.1,-25.31,-113.5],sigma:[-.1 * (54 - k),k*.12,-1.9,k*.3,-.01*k]}))]};
 const doc = process.argv[2] && process.argv[2] !== '-' ? JSON.parse(readFileSync(process.argv[2])) : sample;
 
 async function run(browser, width, dark) {
@@ -36,14 +36,14 @@ async function run(browser, width, dark) {
   };
   await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-22T01:00:00Z');
   await page.waitForSelector('.mv-table tbody tr');
-  const shown = i => page.$$eval('.mv-table tbody tr', (rows, i) => rows.map(r => Math.abs(parseFloat(r.cells[i + 1].querySelector('strong').textContent) || 0)), i);
+  const shown = i => page.$$eval('.mv-table tbody tr', (rows, i) => rows.map(r => Math.abs(parseFloat(r.cells[i + 2].querySelector('strong').textContent) || 0)), i);
   for (let i = 0; i < 5; i++) {
-    await page.click(`.mv-table thead th:nth-child(${i + 2}) button`);
+    await page.click(`.mv-table thead th:nth-child(${i + 3}) button`);
     const v = await shown(i);
-    assert.equal(v.length, 30);
+    assert.equal(v.length, 50);
     assert.deepEqual(v, [...v].sort((a, b) => b - a), `sorted by column ${i}`);
   }
-  await page.click('.mv-table thead th:nth-child(2) button');
+  await page.click('.mv-table thead th:nth-child(3) button');
   assert(!(await page.textContent('.att-tab .small')).includes('undefined'));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no sideways scroll at ' + width);
   const clipped = await page.$$eval('.mv-table td, .mv-table th', c => c.filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent));
@@ -52,7 +52,7 @@ async function run(browser, width, dark) {
   if (out) { mkdirSync(out, {recursive: true}); await page.screenshot({path: path.join(out, `moves_${width}.png`)}); }
   await page.click('.mv-filters button:text-matches("^Commodities")');
   assert.match(await page.textContent('.mv-table'), /[A-Z]{2,4}[FGHJKMNQUVXZ]\d\d/, 'a future names its contract');
-  await page.click('.mv-filters button:text-is("Down")');
+  await page.click('.mv-filters button:text-matches("^Down ")');
   assert((await page.$$eval('.mv-table td.mv-on strong', c => c.map(x => x.textContent))).every(t => t.startsWith('-') || parseFloat(t) === 0));
   // Two days later the same file must call itself stale.
   await start({...doc, built_at: '2026-12-21T23:25:00+00:00'}, '2026-12-24T01:05:00Z');
@@ -68,7 +68,7 @@ async function run(browser, width, dark) {
   }, [Date.parse(clock), data]);
   await wake('2026-12-23T01:05:00Z', null);
   await page.waitForFunction(() => document.querySelector('.toolbar').textContent.includes('STALE by 1d'));
-  assert.equal((await shown(0)).length, 30, 'table kept when a reload fails');
+  assert.equal((await shown(0)).length, 50, 'table kept when a reload fails');
   await wake('2026-12-23T01:10:00Z', {...doc, asof: '2026-12-22', built_at: '2026-12-22T23:25:00+00:00'});
   await page.waitForFunction(() => document.querySelector('.toolbar').textContent.includes('Tue 22 Dec'));
   assert(!(await page.textContent('.toolbar')).includes('STALE'));
@@ -431,7 +431,7 @@ async function historyCheck(browser, width, dark) {
   await cell.press('Enter');
   await sheet.locator('.mv-size').waitFor();
   await choose('Lookback','10Y');
-  assert.match(await page.textContent('.mv-notes'), /month \(1d and 2d\), three months \(5d and 10d\) or six months \(20d\).*rougher/);
+  assert.match(await page.textContent('.mv-notes'), /month \(1d and 2d\), three months \(3d, 4d, 5d and 10d\) or six months \(20d\).*rougher/);
   assert.match(await sheet.locator('.mv-summary').innerText(), /\+0.61% \(\+2.3σ\) is bigger than 97% of 2-day moves/);
   assert.deepEqual(await sheet.locator('h3').allTextContents(), ['By σ: against the usual move just before each date','By size of the move']);
   assert.equal(await sheet.locator('.mv-sigma + .mv-usual').textContent(),
@@ -628,7 +628,7 @@ async function scanCheck(browser, width, dark) {
   const started = page.waitForRequest(req => req.url().includes('/moves_scan.json'));
   await visit('');
   await started;
-  assert.equal(await page.locator('.mv-table tbody tr').count(),30,'waiting for the scan cannot hold up the table');
+  assert.equal(await page.locator('.mv-table tbody tr').count(),50,'waiting for the scan cannot hold up the table');
   release();
   hold = null;
   const panel = page.locator('.mv-scan'), empty = page.locator('.mv-scan-empty');
@@ -775,7 +775,7 @@ async function scanCheck(browser, width, dark) {
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await panel.waitFor({state:'detached'});
-  assert.equal(await page.locator('.mv-table tbody tr').count(),30);
+  assert.equal(await page.locator('.mv-table tbody tr').count(),50);
   offline = false;
   // A response requested before the next close was due may turn stale on the wire.
   await visit('', Date.parse('2026-12-23T00:50:00Z'));
@@ -786,7 +786,7 @@ async function scanCheck(browser, width, dark) {
   await onWire.fulfill({json:edition});
   await panel.waitFor({state:'detached'});
   await page.getByText(/STALE by 1d/).waitFor();
-  assert.equal(await page.locator('.mv-table tbody tr').count(),30);
+  assert.equal(await page.locator('.mv-table tbody tr').count(),50);
   if (width === 390 && !dark) {
     // Also read the actual Python builder's output for a generated series, including an empty first-day record.
     const [ed, scan] = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-B','-c',

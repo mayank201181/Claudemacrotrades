@@ -342,7 +342,11 @@ def request_body(key, raw=None):
             # Disable automatic cookie replay even if a redirect establishes one.
             target=url
             for hop in range(8):
-                resp=session.request(method,target,headers=headers if urlsplit(target).netloc in PLAIN_UA else {'User-Agent':'country-dashboard/2.0',**headers},json=payload if isinstance(payload,(dict,list)) else None,data=payload if isinstance(payload,str) else None,timeout=(8,30),allow_redirects=False)
+                for ask in range(6):
+                    resp=session.request(method,target,headers=headers if urlsplit(target).netloc in PLAIN_UA else {'User-Agent':'country-dashboard/2.0',**headers},json=payload if isinstance(payload,(dict,list)) else None,data=payload if isinstance(payload,str) else None,timeout=(8,30),allow_redirects=False)
+                    # India's statistics gateway refuses most valid requests at random (3 in 4 on 31 Dec 2026): ask it again.
+                    if resp.status_code!=400 or urlsplit(target).netloc!='api.mospi.gov.in' or ask==5:break
+                    sleep(1)
                 if resp.status_code not in (301,302,303,307,308) or not resp.headers.get('Location'):break
                 from urllib.parse import urljoin
                 target=urljoin(resp.url,resp.headers['Location'])
@@ -368,7 +372,7 @@ def request_body(key, raw=None):
             if not path.exists():path.write_bytes(body)
         if status!=200: info['error']='HTTP '+str(status)
         if status==400 and urlsplit(url).netloc=='api.mospi.gov.in':
-            # India's statistics gateway refuses about four valid requests in ten at random (30 Dec 2026).
+            # India's statistics gateway refuses valid requests at random (30 Dec 2026).
             info['retryable']=True
         if (urlsplit(url).netloc=='eng.stat.gov.tw' and urlsplit(url).path.lower()=='/point.aspx'
                 and urlsplit(response.url).path.lower()=='/default.aspx'):

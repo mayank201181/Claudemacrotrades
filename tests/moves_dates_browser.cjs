@@ -10,7 +10,7 @@ const horizons = [1, 2, 5, 10, 20];
 const file = day => 'moves_dates/' + day + '.json';
 
 // All moves are synthetic. Include a holiday, a stale close, an FX cross, a missing
-// sigma and enough markets to check the top-30 cutoff separately from coverage.
+// sigma and enough markets to check the top-50 cutoff separately from coverage.
 function fixture() {
   const stamp = {version:1, asof:thu, built_at:'2026-12-24T23:00:00Z'};
   const row = (id, name, group, sigma, last = thu) => ({
@@ -25,7 +25,7 @@ function fixture() {
     row('EURJPY','EUR/JPY','FX crosses',[4.9,2.7,1.6,.9,.3]),
     {...row('DE10','Germany 10Y','Bonds',[2.9,2.3,1.2,-.2,-.4],wed), behind:1},
     row('US10','US 10Y','Bonds',[2.1,.4,.1,-1.3,.2]),
-    ...Array.from({length:30}, (_,i) => row('EQ' + i,'Index ' + i,'Equities',[.6,i % 3 - .7,.9-i/20,-1.3,.7]))
+    ...Array.from({length:50}, (_,i) => row('EQ' + i,'Index ' + i,'Equities',[.6,i % 3 - .7,.9-i/20,-1.3,.7]))
   ];
   rows.at(-1).sigma[0] = null;
   const current = ({id, move, sigma}) => ({id, move, sigma, first:'2001-01-03',
@@ -146,11 +146,11 @@ async function check(browser, width, dark, out) {
   const yen = row('USD/JPY');
   const names = () => table.locator('tbody tr').evaluateAll(nodes => nodes.map(r => r.dataset.name));
   const groups = () => page.locator('.mv-filters [aria-label="Asset class"] button').allTextContents();
-  const filter = name => page.locator('.mv-filters').getByRole('button',{name,exact:true}).click();
+  const filter = name => page.locator(name.startsWith('All ') ? '[aria-label="Asset class"]' : '.mv-filters').getByRole('button',{name,exact:true}).click();
   const moved = async text => assert((await page.locator('.mv-count').textContent()).startsWith(text));
   const choose = async (day, total) => {
     await dates.selectOption(day);
-    await coverage.getByText(new RegExp(total + ' of 37 markets')).waitFor();
+    await coverage.getByText(new RegExp(total + ' of 57 markets')).waitFor();
     assert.equal(await dates.inputValue(),day);
   };
 
@@ -162,7 +162,7 @@ async function check(browser, width, dark, out) {
   files[file(fri)] = {...files[file(thu)], date:fri, rows:[{id:eur.id,move:eur.move,sigma:eur.sigma,first:'2001-01-03',p:horizons.map(() => Array(6).fill(50))}]};
   await visit();
   await selected.click();
-  await coverage.getByText(/35 of 37 markets/).waitFor();
+  await coverage.getByText(/55 of 57 markets/).waitFor();
   assert.equal(await dates.inputValue(),thu);
   await choose(fri,1);
   files = fixture();
@@ -175,22 +175,23 @@ async function check(browser, width, dark, out) {
   assert.match(await row('AUD/USD').innerText(), /market closed since/);
   assert.match(await row('Germany 10Y').innerText(), /stale by 1 session/);
   const today = await yen.innerText();
-  assert.match(today, /\+3\.2σ\s+\+1\.60%\s+93rd/);
+  assert.match(today, /\+3\.2σ\s+\(\+1\.60%\)\s+avg —\s+93rd/);
   await fits();
   await photo('latest');
   await selected.click();
   await coverage.waitFor();
   assert.equal(await dates.inputValue(),thu);
-  assert.deepEqual(await dates.locator('option').allTextContents(),['Thu 24 Dec, 35 markets','Wed 23 Dec, 36 markets']);
+  assert.deepEqual(await dates.locator('option').allTextContents(),['Thu 24 Dec, 55 markets','Wed 23 Dec, 56 markets']);
   assert.deepEqual(requests.filter(r => r.startsWith('moves_dates')),['moves_dates.json',file(thu)]);
   assert.equal(await page.locator('.mv-scan,.mv-scan-empty').count(),0);
   assert.match(await heading.innerText(), /Thu 24 Dec/);
-  assert.equal(await yen.innerText(),today);
+  // A holiday can change the row number without changing any readings.
+  assert.equal((await yen.innerText()).replace(/^\d+\t/, ''), today.replace(/^\d+\t/, ''));
   assert.match(await row('USD/CNH').innerText(), /from Tue 22 Dec/);
   assert.doesNotMatch(await table.innerText(), /stale|market closed since/);
-  assert.deepEqual(await groups(),['All 34','FX 3','FX crosses 1','Bonds 1','Equities 30']);
-  await moved('3 of 33 moved 2σ or more over 1 day');
-  assert.match(await coverage.innerText(),/35 of 37 markets have a close for Thu 24 Dec\.\s*2 left out/);
+  assert.deepEqual(await groups(),['All 54','FX 3','FX crosses 1','Bonds 1','Equities 50']);
+  await moved('3 of 53 moved 2σ or more over 1 day');
+  assert.match(await coverage.innerText(),/55 of 57 markets have a close for Thu 24 Dec\.\s*2 left out/);
   assert.equal(await coverage.getAttribute('open'),null);
   await fits();
   await photo('selected');
@@ -198,25 +199,25 @@ async function check(browser, width, dark, out) {
   assert.match(await coverage.innerText(), /FX.*AUD\/USD.*Bonds.*Germany 10Y/s);
   await fits();
   await coverage.locator('summary').click();
-  assert.equal((await names()).length,30);
-  await page.getByRole('button',{name:/Show all 34/}).click();
+  assert.equal((await names()).length,50);
+  await page.getByRole('button',{name:/Show all 54/}).click();
   const expected = files['moves.json'].rows.filter(r => r.last === thu && r.group !== 'FX crosses');
   assert.deepEqual((await names()).sort(), expected.map(r => r.name).sort());
   await filter('FX crosses 1');
   assert.deepEqual(await names(),['EUR/JPY']);
-  await filter('All 34');
-  await choose(wed,36);
+  await filter('All 54');
+  await choose(wed,56);
   assert.match(await heading.innerText(),/Wed 23 Dec/);
   assert.doesNotMatch(await table.innerText(), /stale|market closed since/);
-  assert.deepEqual(await groups(),['All 35','FX 3','FX crosses 1','Bonds 2','Equities 30']);
-  await moved('5 of 34 moved 2σ or more over 1 day');
+  assert.deepEqual(await groups(),['All 55','FX 3','FX crosses 1','Bonds 2','Equities 50']);
+  await moved('5 of 54 moved 2σ or more over 1 day');
   await coverage.locator('summary').click();
   assert.match(await coverage.innerText(), /1 left out.*FX.*USD\/CNH/s);
   assert.equal(await row('USD/CNH').count(),0);
   assert.match(await row('US 10Y').innerText(),/Before late settlement.*Some moves withheld/s);
   assert.equal(await row('US 10Y').locator('.mv-rank').last().textContent(),'—');
   assert.deepEqual(await yen.locator('.mv-cell strong').allTextContents(),['-3.9σ','-1.4σ','+2.8σ','-2.6σ','+1.3σ']);
-  assert.deepEqual(await yen.locator('.mv-cell small').allTextContents(),['-1.81%','-0.97%','+1.03%','-1.25%','+0.63%']);
+  assert.deepEqual(await yen.locator('.mv-cell small:first-of-type').allTextContents(),['(-1.81%)','(-0.97%)','(+1.03%)','(-1.25%)','(+0.63%)']);
   for (const [i, label] of ['1Y','2Y','5Y','10Y','20Y','Max'].entries()) {
     await filter(label);
     const ranks = (await yen.locator('.mv-rank').allTextContents()).map(s => parseInt(s,10));
@@ -238,31 +239,31 @@ async function check(browser, width, dark, out) {
   await sheet.waitFor({state:'detached'});
   assert(await yen.locator('.mv-cell').first().evaluate(el => document.activeElement === el));
   const search = await page.evaluate(() => MacroDeskMoves.list());
-  assert.equal(search.length,37);
+  assert.equal(search.length,57);
   assert.match(search.find(r => r.name === 'USD/JPY').text, /1d \+1\.60% \(\+3\.2σ\)/);
 
   await filter('FX 3');
   await table.getByRole('button',{name:'5d',exact:true}).click();
   assert.deepEqual(await names(),['EUR/USD','USD/JPY','AUD/USD']);
-  await filter('Up');
+  await filter('Up 1');
   assert.deepEqual(await names(),['USD/JPY']);
   await moved('1 of 1 moved 2σ or more over 5 days');
-  await filter('Down');
+  await filter('Down 2');
   assert.deepEqual(await names(),['EUR/USD','AUD/USD']);
   await moved('1 of 2 moved 2σ or more over 5 days');
   // A new build of the same edition must replace the selected data, preserving every choice.
   for (const doc of Object.values(files)) if (doc.built_at) doc.built_at = '2026-12-25T01:00:00Z';
   files[file(wed)].rows.find(r => r.id === 'EURUSD').move[2] = -2.43;
   await wake();
-  await row('EUR/USD').getByText('-2.43%').waitFor();
+  await row('EUR/USD').getByText('(-2.43%)').waitFor();
   assert.equal(await selected.getAttribute('aria-pressed'),'true');
   assert.equal(await dates.inputValue(),wed);
-  assert.deepEqual(await page.locator('.mv-filters [aria-pressed=true]').allTextContents(),['FX 3','Down','5Y']);
+  assert.deepEqual(await page.locator('.mv-filters [aria-pressed=true]').allTextContents(),['5Y','sigma','FX 3','Down 2']);
   assert.match(await table.locator('[aria-sort]').innerText(),/5d/);
   assert.deepEqual(await names(),['EUR/USD','AUD/USD']);
-  await choose(thu,35);
+  await choose(thu,55);
   assert.deepEqual((await names()).sort(),['EUR/USD','USD/CNH','USD/JPY']);
-  await choose(wed,36);
+  await choose(wed,56);
   files['moves_dates.json'].dates.pop();
   for (const doc of Object.values(files)) if (doc.built_at) doc.built_at = '2026-12-25T01:15:00Z';
   await wake();
@@ -275,7 +276,7 @@ async function check(browser, width, dark, out) {
   assert.match(await heading.innerText(),/Thu 24 Dec/);
   await latest.click();
   assert(!await dates.isVisible());
-  await filter('Absolute');
+  await page.locator('[aria-label="Counts"] button').first().click();
   assert.match(await row('AUD/USD').innerText(), /market closed since/);
 
   // An older response must not repaint a screen after the user went back to latest.
@@ -331,7 +332,7 @@ async function check(browser, width, dark, out) {
     const snapshots = [await page.evaluate(async () => (await MacroDeskMoves.list()).map(r => [r.name,r.words,r.d]))];
     for (const day of [null,thu,wed]) {
       if (day === thu) { await selected.click(); await coverage.waitFor(); }
-      if (day === wed) await choose(wed,36);
+      if (day === wed) await choose(wed,56);
       snapshots.push(await readings());
       if (marked) {
         assert.deepEqual(await labels('USD/CNY'),day === wed ? [] : ['price from 14:00 New York']);
@@ -349,7 +350,7 @@ async function check(browser, width, dark, out) {
       assert.deepEqual(await labels('EUR/INR'),marked ?
         [day === wed ? 'USD/INR price from 12:00 New York' : 'USD/INR 1d starts from a 12:00 price'] : []);
       await fits();
-      await filter(day === wed ? 'All 35' : day === thu ? 'All 34' : 'All 36');
+      await filter(day === wed ? 'All 55' : day === thu ? 'All 54' : 'All 56');
     }
     if (!marked) baseline.push(...snapshots);
     else assert.deepEqual(snapshots,baseline);

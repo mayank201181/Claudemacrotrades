@@ -24,7 +24,16 @@ and Pipeline Neon collect it with no change of code; Carbon and Neon get it thro
   folder too"). Since 27 Dec, 18:10 SGT every Gmail search in the bots uses `in:anywhere -in:spam`. Chief of Staff: seven
   routines, among them Grok missed, Grok Policy Posts, Grok Full Console and the handle audit. Positioning: the Sunday
   crowding check and its paused backfill. Data Desk and Viral FinTwit read no mail. Test search: 342 found, 9 in Trash.
-- **Review.** One week of real use, about Thu 31 Dec 2026: count what each sweep gave that no other input had.
+- **CHANGED 31 Dec 2026, 14:56 SGT** (owner's card yes, 14:23 SGT, after the one-week review in `docs/status/139.md`). These
+  three points replace the older text at the end of this page:
+  - *Missed* reads the ATTACHED page of the newest email of the day starting "SIX WRITERS [Opus]", else "SIX WRITERS [Neon]",
+    closed list included. Two headings: OUT BEFORE THE PAGE CLOSED (before 07:00 SGT, a true gap) and NEW SINCE THE PAGE
+    CLOSED; the subject counts only the first. **If the News email is renamed again, change this routine the same day.**
+  - *Bank calls*: only banks, brokers and fund houses of weight, rating agencies, IMF, OECD, IEA, EIA, OPEC, and the central
+    banks and finance ministries of the G10 and ten Asian economies, about those economies and markets or the dollar, oil, gas,
+    gold and copper.
+  - *Asia colour*: no deals or bond sales of single companies, unless the flow can move a currency or a money market.
+  - Done by a message to the bot at grok.com in his Chrome (Bots, Chief of Staff); no Allow tap.
 
 ## X Voices, for the Themes tab (from Sun 27 Dec 2026)
 
