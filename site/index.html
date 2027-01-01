@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?c86">
+<link rel="stylesheet" href="style.css?c87">
 <link rel="stylesheet" href="maps.css">
 <link rel="stylesheet" href="analogs.css">
 <link rel="stylesheet" href="flows.css">
@@ -64,9 +64,6 @@
       <button data-tab="grok">Grok</button>
       <button data-tab="tradeideas">Trades</button>
       <button data-tab="debates">Themes</button>
-      <button data-tab="deepdive">Deep dives</button>
-      <button data-tab="research">Studies</button>
-      <button data-group="analytics">Analytics</button>
       <button data-tab="asiaflows">Asia flows</button>
       <button id="searchBtn" class="bar-tool" title="Search (press /)" aria-label="Search" aria-expanded="false" aria-controls="searchBox"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 10.4 14.4 14.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Search</span></button>
       <button data-group="sources">Sources</button>
@@ -91,10 +88,13 @@
     </div>
     <div class="spacer"></div>
     <span id="freshness" class="muted small"></span>
-    <!-- Grouped tabs: Sources and Analytics each open a row of their own (owner's asks, 19 and 21 Dec 2026). On 31 Dec 2026 (his asks)
-         Deep dives, Studies and Analytics came out of Sources, and Movers and Watch went into Analytics, in his order.
-         YouTube and Podcast are back in Sources since 1 Jan 2027 (his ask); News links open a show in them by tab id, wherever the tab stands. -->
+    <!-- Grouped tabs: the Sources button opens its own row, and Analytics stands in that row with a row of its own under it
+         (owner's asks, 19 and 21 Dec 2026). YouTube, Podcast, then Deep dives, Studies and Analytics went back into Sources on 1 Jan 2027 (his asks);
+         Movers and Watch stand first in Analytics, in his order of 31 Dec 2026. News links open a show in them by tab id, wherever the tab stands. -->
     <nav class="tabs subtabs" id="sourceTabs" aria-label="Sources" hidden>
+      <button data-group="analytics">Analytics</button>
+      <button data-tab="deepdive">Deep dives</button>
+      <button data-tab="research">Studies</button>
       <button data-tab="youtube">YouTube</button>
       <button data-tab="podcast">Podcast</button>
       <button data-tab="altdata">Alt data</button>

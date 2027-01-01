@@ -31,7 +31,7 @@ const ROWS = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : [
       return route.fulfill({ contentType: /\.html$/.test(f) ? 'text/html' : /\.css$/.test(f) ? 'text/css' : 'text/javascript', body: fs.readFileSync(f) });
     });
     await p.goto('https://desk.test/');
-    await p.click('#mainTabs [data-tab="deepdive"]');
+    await p.click('#mainTabs [data-group="sources"]'); await p.click('#sourceTabs [data-tab="deepdive"]');
     await p.waitForSelector('#feedBody > .card');
     if (shots) await p.screenshot({ path: path.join(shots, `deepdives_${w}.png`) });
     const cards = await p.$$eval('#feedBody > .card > details', (x) => x.map((d) => ({ open: d.open, line: d.querySelector('summary').textContent, inner: [...d.querySelectorAll('details')].map((y) => [y.querySelector('summary').textContent, y.open]) })));

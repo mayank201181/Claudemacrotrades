@@ -127,7 +127,7 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
     assert.equal((await page.$$('#feedDate option')).length, DAYS.length);
 
     // Analytics at this width.
-    await page.click('#mainTabs [data-group="analytics"]');
+    await page.click('#sourceTabs [data-group="analytics"]');
     await fits(page, 'Analytics'); await shot(page, `analytics-${width}`);
     if (width < 600) assert(await page.evaluate(() => document.querySelector('.topbar').offsetHeight) < 300, 'the top bar leaves the page two thirds of a phone');
     assert.deepEqual(errors, []); await ctx.close();
