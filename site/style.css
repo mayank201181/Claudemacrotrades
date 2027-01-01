@@ -58,12 +58,14 @@ button.icon { padding: 4px 8px; }
 #modelSeg button { line-height: 1.2; }
 #modelSeg small { display: block; }
 #modelSeg small:empty, #freshness:empty { display: none; }
-/* Brief: one page in three sub-tabs (brief.js) */
+/* Brief: one page in four sub-tabs (brief.js) */
 #feedBody[data-brief="news"] :is([data-brief-part]:not([data-brief-part="news"]), [data-brief-has]:not([data-brief-has~="news"])),
 #feedBody[data-brief="signals"] :is([data-brief-part]:not([data-brief-part="signals"]), [data-brief-has]:not([data-brief-has~="signals"]), .tt-group > h3),
 #feedBody[data-brief="shows"] :is([data-brief-part]:not([data-brief-part="shows"]), [data-brief-has]:not([data-brief-has~="shows"]), .tt-group > h3),
+#feedBody[data-brief="ahead"] :is([data-brief-part]:not([data-brief-part="ahead"]), [data-brief-has]:not([data-brief-has~="ahead"]), .tt-group > h3),
 #feedBody:not([data-brief]) .brief-next { display: none; }
-#feedBody:is([data-brief="signals"], [data-brief="shows"]) .brief-first { border-top: 0; padding-top: 0; }
+#feedBody:is([data-brief="signals"], [data-brief="shows"], [data-brief="ahead"]) .brief-first { border-top: 0; padding-top: 0; }
+@media (max-width: 480px) { #briefSeg button { padding-inline: 7px; } } /* the four stay beside Sign out, one row less */
 .brief-next { margin: 14px 0 24px; color: var(--muted); }
 .item-ref { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .bar-tool { border: none; background: transparent; padding: 6px 8px; color: var(--muted); }
