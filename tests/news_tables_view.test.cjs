@@ -35,6 +35,9 @@ assert.ok(m.querySelector('.nt-m').classList.contains('neg'), 'the arrow inside 
 // The small box for the last 5 years: its own words in the card, inside the big box where there is one, and it may point the other way.
 m = draw(`<p><b>1. Five.</b> Lead.</p><table><tbody><tr><th>Market</th><th>Reason</th></tr>${ROW('<em><b>A ▼</b><br>low</em>', '<b>Odds: lower.</b> x<br><b>Last 5 years: higher.</b> y')}${ROW('<b>B ▲</b><br>high', 'No odds.<br><b>Last 5 years: lower.</b> y')}${ROW('<b>C ▲</b>', 'Last 5 years: higher, not in bold.')}</tbody></table>`);
 assert.deepEqual([...m.querySelectorAll('.nt-row')].map((r) => { const a = r.querySelector('.nt-five'); return a && `${a.textContent}|${a.className}|${!!a.closest('.nt-box')}|${r.querySelector('.nt-next')?.textContent}`; }), ['5y\u00a0▲|nt-five pos|true|▼', '5y\u00a0▼|nt-five neg|false|undefined', null]);
+// The long history stands bottom left, labelled by its length; 20 years is the big box itself and gets none.
+m = draw(`<p><b>1. Long.</b> Lead.</p><table><tbody><tr><th>Market</th><th>Reason</th></tr>${ROW('<em><b>A ▼</b><br>low</em>', '<b>Odds: lower.</b> x<br><b>Last 5 years: higher.</b> y<br><b>Last 34 years: lower.</b> z')}${ROW('<b>B ▲</b>', '<b>Last 20 years: lower.</b> y')}</tbody></table>`);
+assert.deepEqual([...m.querySelectorAll('.nt-row')].map((r) => [...r.querySelectorAll('.nt-long, .nt-five')].map((a) => `${a.textContent}|${a.className}`)), [['34y\u00a0▼|nt-long neg', '5y\u00a0▲|nt-five pos'], []]);
 // Another table stays above the items of its group, as before.
 m = draw('<p><b>1. One.</b> Text.</p><table><tbody><tr><td>a</td><td>b</td></tr></tbody></table>');
 assert.ok(!m.querySelector('.nt') && m.querySelector('.tt-group > div table'));
