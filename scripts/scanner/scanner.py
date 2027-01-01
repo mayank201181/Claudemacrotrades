@@ -976,7 +976,9 @@ def cftc_scan(cache, series, samples=None):
                     # A14 PY03 / A16 PY01: a position is published two to three days later at 15:30 New York (a business
                     # day later per federal holiday that week; unknown inside a delay window), so its forward move
                     # starts at the first close after the publication day.
-                    rel = cftc_release(dates[i])
+                    # A position from before the price history has no forward move here (px_index would pair it with the
+                    # first close, years later).
+                    rel = cftc_release(dates[i]) if dates[i] >= pdates[0] else None
                     if rel is None:
                         continue
                     j = px_index((rel + dt.timedelta(days=1)).isoformat())

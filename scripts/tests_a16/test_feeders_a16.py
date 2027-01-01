@@ -49,6 +49,24 @@ def cftc_holiday_week():
     want = sc.fwd("px", closes, j, 5)
     return b["n"] == 1 and abs(b["med"] - want) < 1e-12
 check("PY01 CFTC move starts after the holiday-delayed release (old: Monday, the publication day)", cftc_holiday_week)
+# A positioning extreme from before the price history has no forward move (old: paired with the first close, years later).
+def cftc_before_prices():
+    first = dt.date(2006, 1, 3)
+    net = [i % 50 for i in range(157)] + [0] * 20        # one high event, in week 156 (Jan 2009)
+    net[156] = 99
+    cache = {"t:F:g": {(first + dt.timedelta(weeks=i)).isoformat(): (x, 10) for i, x in enumerate(net)}}
+    event = first + dt.timedelta(weeks=156)
+    def n(start):
+        days = [d for d in (start + dt.timedelta(days=i) for i in range(60)) if d.weekday() < 5]
+        rows = [(d.isoformat(), c, c, c) for d, c in ((d, 100 + i) for i, d in enumerate(days))]
+        return sc.cftc_scan(cache, {"px": {"kind": "px", "rows": rows}})[0]["br"][1][5]["n"]
+    old = sc.CFTC
+    try:
+        sc.CFTC = [("fixture", "t", "F", "g", "px", 1)]
+        return n(dt.date(2011, 11, 28)) == 0 and n(event) == 1
+    finally:
+        sc.CFTC = old
+check("CFTC extreme before the first price is skipped", cftc_before_prices)
 check("PY01 release dates: plain week Fri, Thanksgiving week Mon, shutdown window unknown",
       lambda: sc.cftc_release("2026-11-17") == dt.date(2026, 11, 20) and sc.cftc_release("2026-11-24") == dt.date(2026, 11, 30)
       and sc.cftc_release("2025-10-07") is None)
