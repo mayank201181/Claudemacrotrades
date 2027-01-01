@@ -12,6 +12,11 @@
    RECENT (his ask, 1 Jan 2027, 22:41): the comments of the last month by day and theme, rpc dash_debates_recent (migration 076), loaded when opened:
      { d, first, start, rows: [{ k, n, a, d: said, g: counted on, s, r, t, y, u, x: source, m: what is new, f?: [new codes], was }], old: [{ k, n, a, d, t, u, x }] }
    rows are sorted by side; old is the shorter record from before `start`, which has no sides.
+   RARE VIEWS (his ask, 1 Jan 2027, 22:47: an argument "which only one or two people are giving as of now" is where "the variant perception comes
+   from"), from the same answer:
+     few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
+       (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u }] }],
+     up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that went from one or two people to three or more.
    app.js calls MacroDeskDebates.render(el, deps). */
 (() => {
   const FEW = 6; // speakers shown on each side before "Show all"
@@ -99,7 +104,7 @@
   const NEW = { c: 'Changed mind', r: 'New reason', p: 'Adds a reason', n: 'New voice' }, RANK = 'crpn';
   const back = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
-  const switcher = () => `<div class="seg db-sub" role="group" aria-label="Themes view"><button type="button" data-sub="" class="${ui.sub ? '' : 'active'}">Themes</button><button type="button" data-sub="recent" class="${ui.sub ? 'active' : ''}">Recent</button></div>`;
+  const switcher = () => `<div class="seg db-sub" role="group" aria-label="Themes view"><button type="button" data-sub="" class="${ui.sub ? '' : 'active'}">Themes</button><button type="button" data-sub="recent" class="${ui.sub === 'recent' ? 'active' : ''}">Recent</button><button type="button" data-sub="rare" class="${ui.sub === 'rare' ? 'active' : ''}">Rare views</button></div>`;
   const text = (t, v, c) => t.sides['ab'.indexOf(v.s)]?.why.find((w) => w[0] === c)?.[1];
   const said = (v, esc) => (safe(v.u) ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${day(v.d)}</a>` : day(v.d));
   function comment(t, v, esc) {
@@ -130,11 +135,42 @@
     const sum = (k) => parts.reduce((x, p) => x + p[k], 0), days = Math.floor((Date.now() - Date.parse(`${recent.d}T00:00:00+08:00`)) / 864e5);
     return `<div class="db-pick"><div class="seg" role="group" aria-label="Period">${WINS.map(([n, w]) => `<button type="button" data-win="${n}" class="${!ui.date && ui.win === n ? 'active' : ''}" aria-pressed="${!ui.date && ui.win === n}">${w}</button>`).join('')}</div>
       <label>One day <input type="date" class="db-date" min="${esc(recent.first)}" max="${esc(recent.d)}" value="${esc(ui.date)}"></label>
-      <label>Theme <select class="db-only"><option value="">All themes</option>${data.themes.map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label></div>
+      ${pickTheme(esc)}</div>
       ${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(recent.d)}.</p>` : ''}
       <p class="small muted">${from === to ? `Collected on ${day(to)}` : `Collected ${day(from)} to ${day(to)}`}: ${plural(sum('all'), 'comment', 'comments')}, ${sum('n')} with something new${sum('old') ? `, and ${plural(sum('old'), 'earlier note', 'earlier notes')}` : ''}. Updated ${day(recent.d)}, about 11:00 each morning; the day runs from one update to the next, and the date beside a name is the day it was said.</p>
       ${from < recent.start ? `<p class="small muted">The record is thinner before ${day(recent.start)}: what was new was not marked day by day, notes to 22 Dec are not sorted by side, and 23 to 26 Dec hold only each person's latest view.</p>` : ''}
       ${parts.map((p) => p.html).join('') || '<p class="muted">No comment collected here in this period. Try a longer one.</p>'}`;
+  }
+
+  // Rare views ----------------------------------------------------------------------------------------------------------------
+  const MANY = 10; // a reason this many people give is called crowded (our number)
+  const pickTheme = (esc) => `<label>Theme <select class="db-only"><option value="">All themes</option>${data.themes.map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>`;
+  const who = (w, esc) => w.map((v) => `<b>${esc(v.n)}</b>${v.a ? ` <span class="db-meta">${esc(v.a)}</span>` : ''} <span class="db-meta">${said(v, esc)}</span>`).join('; ');
+  function rareView(esc) {
+    const few = recent.few || [], name = (k) => data.themes.find((t) => t.k === k)?.name, mine = (k) => !ui.only || k === ui.only;
+    const last = (x) => x.w.reduce((m, v) => (v.d > m ? v.d : m), ''), byDate = (a, b) => last(b).localeCompare(last(a));
+    const cur = (x) => x.w.filter((v) => !old(v)).length, items = few.filter((x) => mine(x.k)).sort(byDate);
+    const card = (x) => `<li class="db-rare" data-rare="${esc(x.id)}"><div class="db-tags"><span class="db-tag">${esc(x.k ? name(x.k) : `No theme yet: ${x.x}`)}</span> ${x.o === 'none' ? '<span class="db-tag db-turn">Hardly found elsewhere</span>' : x.o === 'open' ? '<span class="db-tag">Not searched elsewhere yet</span>' : ''}</div>
+      <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>
+      <div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
+      ${x.ot ? `<div class="db-because"><b>Elsewhere:</b> ${esc(x.ot)}${safe(x.ou) ? ` <a href="${esc(x.ou)}" target="_blank" rel="noopener">Source</a>` : ''}</div>` : ''}</li>`;
+    const live = items.filter((x) => cur(x) > 0 && cur(x) <= 2), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => !cur(x));
+    const reasonsNow = data.themes.filter((t) => mine(t.k)).flatMap((t) => t.sides.flatMap((s, i) => s.why.map(([c, text]) => ({ t, i, c, text, w: now(side(t, i).filter((v) => v.r.includes(c))).sort(newest) }))));
+    const crowd = reasonsNow.filter((r) => r.w.length >= MANY).sort((a, b) => b.w.length - a.w.length), chosen = new Set(few.flatMap((x) => x.r || [])), lone = reasonsNow.filter((r) => r.w.length && r.w.length <= 2 && !chosen.has(`${r.t.k}:${r.c}`));
+    const up = [...items.filter((x) => cur(x) > 2).map((x) => ({ key: x.id, k: x.k, x: x.x, text: x.t, w: x.w, note: '' })),
+      ...(recent.up || []).filter((u) => mine(u.k)).sort((a, b) => b.on.localeCompare(a.on) || b.w.length - a.w.length).map((u) => ({ key: `${u.k}|${u.c}`, k: u.k, w: u.w, text: data.themes.find((t) => t.k === u.k)?.sides.flatMap((s) => s.why).find((r) => r[0] === u.c)?.[1], note: `, ${u.was} on ${day(u.on)}` }))].filter((u) => u.text);
+    const fold = (key, head, small, body) => `<details class="db-why" data-key="${esc(`rare|${key}`)}" ${open.has(`rare|${key}`) ? 'open' : ''}><summary>${head} <small>${small}</small></summary>${body}</details>`;
+    const cards = (xs) => `<ul class="db-voices">${xs.map(card).join('')}</ul>`, names = (w) => `<ul class="db-voices">${w.map((v) => `<li>${who([v], esc)}</li>`).join('')}</ul>`;
+    const box = (id, title, n, intro, body) => `<section class="card db-part" data-box="${id}"><h3>${title} <small>${n}</small></h3><p class="small muted">${intro}</p>${body}</section>`;
+    const days = Math.floor((Date.now() - Date.parse(`${recent.d}T00:00:00+08:00`)) / 864e5);
+    return `<div class="db-pick">${pickTheme(esc)}</div>${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(recent.d)}.</p>` : ''}
+      <p class="small muted">Arguments that only one or two of the people we follow give, chosen by reading. Rare here does not prove that the market does not know it, so we also look each one up once on the web. Updated ${day(recent.d)}.</p>
+      ${box('few', 'Few are saying', rare.length, 'One or two people, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? cards(rare) : '<p class="muted">None on this theme now.</p>')}
+      ${known.length ? box('known', 'Rare here, known elsewhere', known.length, 'One or two people here, but banks or the press already write about it, so it is less likely to be an edge.', fold('known', 'Show them', known.length, cards(known))) : ''}
+      ${up.length ? box('up', 'Catching on', up.length, 'From one or two people to three or more. Our daily counts start on 27 Dec, so in these first weeks part of the rise is our own record filling up.', up.map((u) => fold(u.key, `${esc(u.text)}`, `${esc(u.k ? name(u.k) : u.x)}: ${plural(u.w.length, 'person', 'people')}${u.note}`, names(u.w))).join('')) : ''}
+      ${crowd.length ? box('crowd', 'Crowded', crowd.length, `${MANY} people or more give the same reason, for contrast.`, `<ul class="db-voices">${crowd.map((r) => `<li>${esc(r.text)} <span class="db-meta">${esc(r.t.name)}, <span class="db-in-${'ab'[r.i]}">${esc(r.t.sides[r.i].t)}</span>: ${r.w.length} people</span></li>`).join('')}</ul>`) : ''}
+      ${lone.length ? box('lone', 'Every other reason with one or two people', lone.length, 'Straight from the themes, not chosen: many are ordinary points that few happened to mention.', data.themes.map((t) => [t, lone.filter((r) => r.t === t)]).filter((x) => x[1].length).map(([t, rs]) => fold(`lone|${t.k}`, esc(t.name), rs.length, `<ul class="db-voices">${rs.map((r) => `<li><span class="db-in-${'ab'[r.i]}">${esc(t.sides[r.i].t)}</span>: ${esc(r.text)}<div>${who(r.w, esc)}</div></li>`).join('')}</ul>`)).join('')) : ''}
+      ${quiet.length ? box('quiet', 'Not repeated for a month', quiet.length, `Nobody has said it in the last ${OLD} days.`, fold('quiet', 'Show them', quiet.length, cards(quiet))) : ''}`;
   }
 
   // Draws only when it has something new, so a refresh never moves the page under the reader.
@@ -153,9 +189,9 @@
   function draw(el, deps) {
     const t = data.themes.find((x) => x.k === ui.k), again = () => draw(el, deps);
     const days = Math.floor((Date.now() - Date.parse(`${data.d}T00:00:00+08:00`)) / 864e5);
-    el.innerHTML = `<div class="debates-tab">${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(data.d)}.</p>` : ''}${ui.k && t ? theme(t, deps.esc) : `${deps.recent ? switcher() : ''}${deps.recent && ui.sub ? (recent ? recentView(deps.esc) : `<p class="muted" ${recentErr ? 'role="alert"' : ''}>${recentErr ? 'Recent comments unavailable. Tap Recent again to retry.' : 'Loading comments…'}</p>`) : list(deps.esc)}`}</div>`;
+    el.innerHTML = `<div class="debates-tab">${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(data.d)}.</p>` : ''}${ui.k && t ? theme(t, deps.esc) : `${deps.recent ? switcher() : ''}${deps.recent && ui.sub ? (recent ? (ui.sub === 'rare' ? rareView : recentView)(deps.esc) : `<p class="muted" ${recentErr ? 'role="alert"' : ''}>${recentErr ? 'Comments unavailable. Tap the button again to retry.' : 'Loading comments…'}</p>`) : list(deps.esc)}`}</div>`;
     const openRecent = () => loadRecent(el, deps);
-    el.querySelectorAll('[data-sub]').forEach((b) => b.addEventListener('click', () => { ui.sub = b.dataset.sub; if (ui.sub) openRecent(); else again(); }));
+    el.querySelectorAll('[data-sub]').forEach((b) => b.addEventListener('click', () => { ui.sub = b.dataset.sub; if (!ui.sub || recent) again(); if (ui.sub) openRecent(); }));
     el.querySelectorAll('[data-win]').forEach((b) => b.addEventListener('click', () => { ui.win = Number(b.dataset.win); ui.date = ''; again(); }));
     el.querySelector('.db-date')?.addEventListener('change', (e) => { ui.date = e.target.value >= recent.first && e.target.value <= recent.d ? e.target.value : ''; again(); });
     el.querySelector('.db-only')?.addEventListener('change', (e) => { ui.only = e.target.value; again(); });
