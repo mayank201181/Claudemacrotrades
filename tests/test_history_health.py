@@ -126,7 +126,8 @@ def test_run_replaced_in_the_queue_is_no_failure(monkeypatch):
     newer = run(4, "pending", None, "22:58:37", "22:58:38")
     fake_actions(monkeypatch, "History 2026-12-14 total=20 stale=0 failed=0")
     receipt = h.get
-    monkeypatch.setattr(h, "WORKFLOW", {"history": "history.yml"})
+    monkeypatch.setattr(h, "WORKFLOW", {"history": "history.yml", "flows": "flows.yml"})
+    monkeypatch.setattr(h, "flows_enabled", lambda: False)
     monkeypatch.setattr(h, "get", lambda url, token: {"workflow_runs": rows} if "/runs?" in url
                         else receipt(url.replace("/runs/1/", "/runs/19/"), token))
     rows = [newer, gone, done]
