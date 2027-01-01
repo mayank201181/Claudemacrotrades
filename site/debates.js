@@ -9,6 +9,9 @@
    not be read in full, empty = nobody has looked. The "Why" line stands only where the person gave the reason (his words, 27 Dec 2026, 21:07: "don't
    make up any reason or don't put any generic reason"); for everyone else there is no line at all.
    track is a line of figures followed daily, each with its own date and source (his yes, 1 Jan 2027, 18:12, for the Taiwan theme only).
+   RECENT (his ask, 1 Jan 2027, 22:41): the comments of the last month by day and theme, rpc dash_debates_recent (migration 076), loaded when opened:
+     { d, first, start, rows: [{ k, n, a, d: said, g: counted on, s, r, t, y, u, x: source, m: what is new, f?: [new codes], was }], old: [{ k, n, a, d, t, u, x }] }
+   rows are sorted by side; old is the shorter record from before `start`, which has no sides.
    app.js calls MacroDeskDebates.render(el, deps). */
 (() => {
   const FEW = 6; // speakers shown on each side before "Show all"
@@ -17,7 +20,9 @@
   const OLD = 30, LIVELY = 14;
   const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   let data = null, dataAt = 0, gen = 0, listTop = 0;
-  const ui = { k: '' }, open = new Set(); // the theme on screen; reasons and long lists the reader opened
+  // ui: the theme on screen; Themes or Recent, and its period, day and theme
+  const ui = { k: '', sub: '', win: 1, date: '', only: '' }; let canRecent = false, recent = null, recentAt = 0, recentErr = false;
+  const open = new Set(); // reasons and long lists the reader opened
 
   const day = (d) => (/^\d{4}-\d\d-\d\d/.test(d || '') ? `${Number(d.slice(8, 10))} ${MON[d.slice(5, 7) - 1]}` : 'no date');
   const month = (d) => `${MON[d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
@@ -73,7 +78,7 @@
   function theme(t, esc) {
     const why = [reasons(t, 0), reasons(t, 1)], most = Math.max(1, ...why.flat().filter((r) => !r.none).map((r) => now(r.who).length));
     return `<button type="button" class="linkbtn db-back">‹ All themes</button>
-      <h2>${esc(t.name)}</h2><p class="muted">${esc(t.q)}</p>${tracked(t, esc)}
+      <h2>${esc(t.name)}</h2><p class="muted">${esc(t.q)}</p>${tracked(t, esc)}${canRecent ? '<p><button type="button" class="linkbtn db-to-recent">Recent comments on this theme ›</button></p>' : ''}
       <h3>Main reasons <small>tap one to see who gives it</small></h3>
       ${two((i) => `<section class="db-side-${'ab'[i]}"><h4>${esc(t.sides[i].t)} <small>${people(side(t, i))}</small></h4>${why[i].map((r) => reason(t, r, i, most, esc)).join('')}</section>`)}
       <h3>Latest views <small>a changed mind first, then the newest</small></h3>
@@ -89,10 +94,72 @@
         ${[0, 1].map((i) => { const top = reasons(t, i).find((r) => !r.none); return `<span><b>${now(side(t, i)).length}</b> ${esc(t.sides[i].t)}${bar(now(side(t, i)).length, most, i)}${top ? `<small>${esc(top.text)}</small>` : ''}</span>`; }).join('')}</button>`).join('')}</div>`;
   }
 
+  // Recent ------------------------------------------------------------------------------------------------------------------
+  const WINS = [[1, '1 day'], [2, '2 days'], [3, '3 days'], [7, '1 week'], [14, '2 weeks'], [31, '1 month']];
+  const NEW = { c: 'Changed mind', r: 'New reason', p: 'Adds a reason', n: 'New voice' }, RANK = 'crpn';
+  const back = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+  const switcher = () => `<div class="seg db-sub" role="group" aria-label="Themes view"><button type="button" data-sub="" class="${ui.sub ? '' : 'active'}">Themes</button><button type="button" data-sub="recent" class="${ui.sub ? 'active' : ''}">Recent</button></div>`;
+  const text = (t, v, c) => t.sides['ab'.indexOf(v.s)]?.why.find((w) => w[0] === c)?.[1];
+  const said = (v, esc) => (safe(v.u) ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${day(v.d)}</a>` : day(v.d));
+  function comment(t, v, esc) {
+    const sd = t.sides['ab'.indexOf(v.s)], points = v.r.map((c) => [text(t, v, c), v.f?.includes(c)]).filter((x) => x[0]);
+    return `<li><div><b>${esc(v.n)}</b> <span class="db-meta">${v.a ? `${esc(v.a)} · ` : ''}${esc(v.x)} · ${said(v, esc)}</span></div>
+      <div class="db-tags">${NEW[v.m] ? `<span class="db-tag${v.m === 'c' ? ' db-turn' : ''}">${NEW[v.m]}</span> ` : ''}${sd ? `<span class="db-in-${v.s === 'a' ? 'a' : 'b'}">${esc(sd.t)}</span>` : ''}</div>
+      <div>${esc(v.t)}</div>${own(v) ? `<div class="db-because"><b>Why:</b> ${esc(own(v))}</div>` : ''}${v.was ? `<div class="db-was">Was: ${esc(v.was)}</div>` : ''}${points.length ? `<div class="db-because"><b>Points to:</b> ${points.map(([x, n]) => `${esc(x)}${n ? ' <b>(new here)</b>' : ''}`).join('; ')}</div>` : ''}</li>`;
+  }
+  const note = (v, esc) => `<li><div><b>${esc(v.n)}</b> <span class="db-meta">${v.a ? `${esc(v.a)} · ` : ''}${esc(v.x)} · ${said(v, esc)}</span></div><div>${esc(v.t)}</div></li>`;
+  const span = () => (ui.date ? [ui.date, ui.date] : [back(recent.d, ui.win - 1), recent.d]);
+  function part(t, esc) {
+    const [from, to] = span(), inside = (d) => d >= from && d <= to, rank = (v) => (RANK.indexOf(v.m) + 1 || 9);
+    const all = recent.rows.filter((v) => v.k === t.k && inside(v.g)), again = all.filter((v) => v.m === 'a');
+    const fresh = all.filter((v) => v.m !== 'a' && t.sides['ab'.indexOf(v.s)]).sort((a, b) => rank(a) - rank(b) || newest(a, b));
+    const old = recent.old.filter((v) => v.k === t.k && inside(v.d)).sort(newest);
+    if (!all.length && !old.length) return null;
+    const n = (m) => fresh.filter((v) => v.m === m).length, key = `${t.k}|recent`, few = ui.only || open.has(key) ? fresh.length : FEW;
+    const more = [[n('c'), 'changed mind', 'changed minds'], [n('r'), 'new reason', 'new reasons'], [n('p'), 'adds a reason', 'add a reason'], [n('n'), 'new voice', 'new voices'], [again.length, 'same view again', 'same view again']].filter((x) => x[0]).map((x) => plural(...x));
+    const closed = (kind, title, rows, one) => (rows.length ? `<details class="db-why" data-key="${esc(`${t.k}|${kind}`)}" ${open.has(`${t.k}|${kind}`) ? 'open' : ''}><summary>${title} <small>${rows.length}</small></summary><ul class="db-voices">${rows.map((v) => one(v)).join('')}</ul></details>` : '');
+    return { n: fresh.length, all: all.length, old: old.length, html: `<section class="card db-part" data-part="${esc(t.k)}"><h3>${esc(t.name)}</h3>
+      ${all.length ? `<p class="db-count">${[0, 1].map((i) => `<span class="db-in-${'ab'[i]}"><b>${all.filter((v) => v.s === 'ab'[i]).length}</b> ${esc(t.sides[i].t)}</span>`).join(' · ')}${more.length ? `<br><small>${more.join(' · ')}</small>` : ''}</p>` : ''}
+      ${fresh.length ? `<ul class="db-voices">${fresh.slice(0, few).map((v) => comment(t, v, esc)).join('')}</ul>` : ''}
+      ${!ui.only && fresh.length > FEW ? `<button type="button" class="linkbtn" data-more="${esc(key)}">${open.has(key) ? 'Show fewer' : `Show all ${fresh.length}`}</button>` : ''}
+      ${closed('again', 'Same view again', again.sort(newest), (v) => comment(t, v, esc))}${closed('notes', 'Earlier notes, not sorted by side', old, (v) => note(v, esc))}</section>` };
+  }
+  function recentView(esc) {
+    const [from, to] = span(), parts = data.themes.filter((t) => !ui.only || t.k === ui.only).map((t) => part(t, esc)).filter(Boolean).sort((a, b) => b.n - a.n || b.old - a.old);
+    const sum = (k) => parts.reduce((x, p) => x + p[k], 0), days = Math.floor((Date.now() - Date.parse(`${recent.d}T00:00:00+08:00`)) / 864e5);
+    return `<div class="db-pick"><div class="seg" role="group" aria-label="Period">${WINS.map(([n, w]) => `<button type="button" data-win="${n}" class="${!ui.date && ui.win === n ? 'active' : ''}" aria-pressed="${!ui.date && ui.win === n}">${w}</button>`).join('')}</div>
+      <label>One day <input type="date" class="db-date" min="${esc(recent.first)}" max="${esc(recent.d)}" value="${esc(ui.date)}"></label>
+      <label>Theme <select class="db-only"><option value="">All themes</option>${data.themes.map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label></div>
+      ${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(recent.d)}.</p>` : ''}
+      <p class="small muted">${from === to ? `Collected on ${day(to)}` : `Collected ${day(from)} to ${day(to)}`}: ${plural(sum('all'), 'comment', 'comments')}, ${sum('n')} with something new${sum('old') ? `, and ${plural(sum('old'), 'earlier note', 'earlier notes')}` : ''}. Updated ${day(recent.d)}, about 11:00 each morning; the day runs from one update to the next, and the date beside a name is the day it was said.</p>
+      ${from < recent.start ? `<p class="small muted">The record is thinner before ${day(recent.start)}: what was new was not marked day by day, notes to 22 Dec are not sorted by side, and 23 to 26 Dec hold only each person's latest view.</p>` : ''}
+      ${parts.map((p) => p.html).join('') || '<p class="muted">No comment collected here in this period. Try a longer one.</p>'}`;
+  }
+
+  // Draws only when it has something new, so a refresh never moves the page under the reader.
+  async function loadRecent(el, deps) {
+    const was = recent;
+    if (!recent || Date.now() - recentAt > 10 * 60000) {
+      recentErr = false; if (!recent) draw(el, deps);
+      try {
+        const got = await deps.rpc('dash_debates_recent', {});
+        if (!Array.isArray(got?.rows) || !Array.isArray(got.old)) throw new Error('nothing stored yet');
+        recentAt = Date.now(); if (!recent || got.built_at !== recent.built_at) recent = got;
+      } catch (e) { recentErr = true; }
+    }
+    if (deps.active() && ui.sub && !ui.k && (recent !== was || !el.querySelector('.db-pick'))) draw(el, deps);
+  }
   function draw(el, deps) {
     const t = data.themes.find((x) => x.k === ui.k), again = () => draw(el, deps);
     const days = Math.floor((Date.now() - Date.parse(`${data.d}T00:00:00+08:00`)) / 864e5);
-    el.innerHTML = `<div class="debates-tab">${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(data.d)}.</p>` : ''}${t ? theme(t, deps.esc) : list(deps.esc)}</div>`;
+    el.innerHTML = `<div class="debates-tab">${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(data.d)}.</p>` : ''}${ui.k && t ? theme(t, deps.esc) : `${deps.recent ? switcher() : ''}${deps.recent && ui.sub ? (recent ? recentView(deps.esc) : `<p class="muted" ${recentErr ? 'role="alert"' : ''}>${recentErr ? 'Recent comments unavailable. Tap Recent again to retry.' : 'Loading comments…'}</p>`) : list(deps.esc)}`}</div>`;
+    const openRecent = () => loadRecent(el, deps);
+    el.querySelectorAll('[data-sub]').forEach((b) => b.addEventListener('click', () => { ui.sub = b.dataset.sub; if (ui.sub) openRecent(); else again(); }));
+    el.querySelectorAll('[data-win]').forEach((b) => b.addEventListener('click', () => { ui.win = Number(b.dataset.win); ui.date = ''; again(); }));
+    el.querySelector('.db-date')?.addEventListener('change', (e) => { ui.date = e.target.value >= recent.first && e.target.value <= recent.d ? e.target.value : ''; again(); });
+    el.querySelector('.db-only')?.addEventListener('change', (e) => { ui.only = e.target.value; again(); });
+    el.querySelector('.db-to-recent')?.addEventListener('click', () => { ui.only = ui.k; ui.k = ''; ui.sub = 'recent'; ui.date = ''; ui.win = Math.max(ui.win, 7); openRecent(); window.scrollTo(0, 0); });
     el.querySelectorAll('[data-theme-key]').forEach((b) => b.addEventListener('click', () => { listTop = window.scrollY; ui.k = b.dataset.themeKey; again(); window.scrollTo(0, 0); }));
     el.querySelector('.db-back')?.addEventListener('click', () => { ui.k = ''; again(); window.scrollTo(0, listTop); });
     el.querySelectorAll('details[data-key]').forEach((x) => x.addEventListener('toggle', () => { open[x.open ? 'add' : 'delete'](x.dataset.key); }));
@@ -109,17 +176,17 @@
     return (data = got);
   }
   async function render(el, deps) {
-    const my = ++gen;
+    const my = ++gen; canRecent = !!deps.recent;
     if (!data) el.innerHTML = '<div class="muted">Loading themes…</div>';
     try { await load(deps.rpc); } catch (e) {
       if (!data) { if (my === gen && deps.active()) el.innerHTML = `<div class="muted" role="alert">Themes unavailable. Select the tab again to retry.</div>`; return; }
     }
-    if (my === gen && deps.active()) draw(el, deps);
+    if (my === gen && deps.active()) { draw(el, deps); if (canRecent && ui.sub && !ui.k) loadRecent(el, deps); }
   }
 
   // For the search box: one line per speaker and theme. Every speaker stands under a reason, "Other reasons" or "No reason found", so the line is there.
   const entries = async (rpc) => (await load(rpc)).themes.flatMap((t) => t.voices.map((v) => ({ k: t.k, d: v.d, theme: t.name, side: t.sides['ab'.indexOf(v.s)].t, n: v.n, a: v.a, t: v.t,
     why: [...(own(v) ? [own(v)] : []), ...v.r.map((c) => t.sides.flatMap((s) => s.why).find((w) => w[0] === c)?.[1]).filter(Boolean)] })));
-  const aim = (k) => { ui.k = k; };
+  const aim = (k) => { ui.k = k; ui.sub = ''; };
   window.MacroDeskDebates = { render, entries, aim };
 })();

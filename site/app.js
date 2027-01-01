@@ -905,7 +905,7 @@
     // Trades (30 Dec 2026, ideas.js, rpc dash_ideas): the fresh page of Fable's and Neon's ideas. The old books stay under Analytics, Old trades.
     if (state.tab === 'tradeideas' && !ONE) return window.MacroDeskIdeas.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'tradeideas' });
     // Themes, the lasting debates (27 Dec 2026, debates.js, rpc dash_debates). The tab id `themes` is the News page.
-    if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, active: () => state.tab === 'debates' });
+    if (state.tab === 'debates' && !ONE) return window.MacroDeskDebates.render($('#scoresBody'), { esc, rpc, recent: !ALL, active: () => state.tab === 'debates' });
     // Seasonality lives in seasonality.js (derived statistics from the seasonality-data branch, no database call).
     if (state.tab === 'seasonality') return window.MacroDeskSeasonality.render($('#scoresBody'), { esc, store, rpc, active: () => state.tab === 'seasonality', commentary: seasonCommentary });
     // Studies (27 Dec 2026, was Research): every study by Codex, Gemini and Opus (studies.js, rpc dash_research). The tab id stays 'research' so a remembered tab still opens.
