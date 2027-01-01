@@ -123,11 +123,35 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
 
   // What opens inside the page itself: a tap on a market in a table must open its card, with words and a drawn price chart; and every price
   // chart of the page must draw.
+  // The Brief shows one page in sub-tabs: before a tap, the sub-tab that holds the element is opened by its own button.
+  const stand = async (news, el) => {
+    const part = await el.evaluate((e) => { const b = e.closest('#feedBody[data-brief]'), p = e.closest('[data-brief-part]')?.dataset.briefPart; return b && p && p !== b.dataset.brief ? p : ''; });
+    if (part) { await news.locator(`#briefSeg [data-part="${part}"]`).click({ timeout: 6000 }); await news.waitForTimeout(150); }
+  };
   const inside = async (news, page) => {
     const found = [], add = (words, verdict, why, x = {}) => found.push({ n: `in${found.length + 1}`, inside: true, page, words, item: x.item || '', around: '', to: HOME + '/', also: [], verdict, why, landed: x.text || '', note: '', unread: [] });
+    const parts = news.locator('#briefSeg button:visible');
+    for (let i = 0; i < await parts.count(); i++) {
+      const name = (await parts.nth(i).textContent()).trim();
+      await parts.nth(i).click({ timeout: 6000 }).catch(() => {}); await news.waitForTimeout(200);
+      const k = await news.locator('#feedBody article.gt-item:visible').count();
+      add(`Sub-tab ${name}`, k ? 'OK' : 'BROKEN', k ? '' : 'the sub-tab shows no item', { text: `${k} items` });
+    }
+    const refs = news.locator('#feedBody a.item-ref'), r = await refs.count();
+    for (let i = 0; i < r; i++) { // "item 18" in a text opens item 18, in whichever sub-tab it stands
+      const a = refs.nth(i), to = await a.getAttribute('data-item');
+      await stand(news, a);
+      await a.evaluate((e) => { const row = e.closest('.nt-more')?.previousElementSibling; if (row && !row.classList.contains('on')) row.querySelector('.nt-m').click(); e.scrollIntoView({ block: 'center' }); }); // its card opens first
+      await news.waitForTimeout(500); // the charts around it have drawn and nothing moves under the finger
+      const err = await a.tap({ timeout: 6000 }).then(() => '', (e) => String(e).split('\n')[0].slice(0, 100)); await news.waitForTimeout(200);
+      const ok = await news.evaluate((n) => { const e = [...document.querySelectorAll('#feedBody article.gt-item')].find((x) => x.querySelector('.tt-n')?.textContent.trim() === n), b = e?.getBoundingClientRect(); return !!b && b.height > 20 && b.top > 0 && b.top < innerHeight / 2; }, to);
+      add(`${await a.textContent()} in a text`, ok && !err ? 'OK' : 'BROKEN', err ? 'hard to tap: ' + err : ok ? '' : `item ${to} is not at the top of the screen`);
+    }
+    await news.evaluate(() => document.querySelectorAll('.nt-row.on .nt-m').forEach((m) => m.click()));
     const marks = news.locator('#feedBody .nt-row .nt-m'), n = await marks.count();
     for (let i = 0; i < n; i++) {
       const m = marks.nth(i), name = (await m.textContent()).trim();
+      await stand(news, m);
       const err = await m.tap({ timeout: 6000 }).then(() => '', (e) => String(e).split('\n')[0].slice(0, 100));
       const see = () => m.evaluate((el) => {
         const row = el.closest('.nt-row'), card = row.nextElementSibling?.matches('.nt-more') ? row.nextElementSibling : null, charts = [...(card?.querySelectorAll('.px-market') || [])];
@@ -146,18 +170,18 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
     for (let i = 0; i < all; i++) {
       const c = charts.nth(i);
       if (await c.evaluate((e) => !!e.closest('.nt-more'))) { drawn += await c.locator('svg path').count() ? 1 : 0; continue; } // judged with its card
+      await stand(news, c);
       await c.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
       const ok = await c.locator('svg path').first().waitFor({ state: 'attached', timeout: 4000 }).then(() => true, () => false);
       if (ok) drawn++; else add('Price chart: ' + await c.getAttribute('data-market'), 'BROKEN', 'the price chart did not draw');
     }
-    console.log(`${page}: ${n} markets in tables opened by tap, ${drawn} of ${all} price charts drawn`);
+    console.log(`${page}: ${await parts.count()} sub-tabs, ${r} "item N" links, ${n} markets in tables opened by tap, ${drawn} of ${all} price charts drawn`);
     return found;
   };
 
-  for (const [page, label] of [['opus_writer', 'Opus 5.6'], ['neon_writer', 'Neon']]) {
+  for (const [page, label, at] of [['opus_writer', 'Opus 5.6', '/'], ['neon_writer', 'Neon', '/?tab=neonnews']]) {
     const news = await ctx.newPage();
-    await news.goto(HOME + '/', { waitUntil: 'domcontentloaded' });
-    await news.locator(`#modelSeg [data-model="${page}"]`).click(); // by its id: the words on the button change
+    await news.goto(HOME + at, { waitUntil: 'domcontentloaded' });
     await news.waitForFunction((w) => document.querySelectorAll('#feedBody .tt-item').length > 3 && document.querySelector('#feedBody [data-day]')?.textContent.includes(w), label);
     await news.waitForTimeout(1500);
     if (!ONLY || ONLY === 'inside') rows.push(...await inside(news, page));
@@ -179,6 +203,7 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
       rows.push(row);
       while (work.length >= JOBS) await Promise.race(work);
       const a = news.locator(`[data-tap="${row.n}"]`), t0 = Date.now();
+      await stand(news, a);
       let p;
       if (row.button) { p = await ctx.newPage(); await p.goto(row.to, { waitUntil: 'domcontentloaded' }); row.how = 'address'; } // the button goes there inside the same page; the address lands the same way
       else {

@@ -13,7 +13,7 @@ repo (public), and quote no page text in a pull request.
    big to print, so they are saved to files. Then `python3 -I unpack.py /tmp/lc/data.json FILE1 FILE2`. Check that `day` is today in
    Singapore and that both writers are there. One is missing: check the one that is there, look again 30 minutes later, and name a page that
    never came.
-2. **Run both at once**, a minute or two each (give the first 300 seconds). The first also taps every market in a table of the page: its card must open with words and a
+2. **Run both at once**, a minute or two each (give the first 300 seconds). The first also presses the three sub-tabs of the Brief, taps every "item N" in a text, and taps every market in a table of the page: its card must open with words and a
    drawn price chart, and every price chart of the page must draw (`--only inside` does just that):
    `node tap_links.cjs /tmp/lc/data.json /tmp/lc/live` and `python3 outside.py /tmp/lc/data.json /tmp/lc/outside`
 3. **Read `to_read.txt` only** (about 20 lines; the whole `taps.json` is not needed). The program settles the clear cases itself: a study or show
