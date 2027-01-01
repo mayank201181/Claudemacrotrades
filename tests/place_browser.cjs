@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path');
 const site = path.join(__dirname, '..', 'site'), shots = process.argv[2];
 const sgt = (k = 0) => new Date(Date.now() + 8 * 36e5 - k * 864e5).toISOString().slice(0, 10);
-const TODAY = sgt(), YDAY = sgt(1), H = 'neon_writer';
+const TODAY = sgt(), YDAY = sgt(1), H = 'opus_writer';
 const words = (i) => `Synthetic sentence ${i} about nothing in particular. `.repeat(7);
 const edition = (d, tag) => ({ family: 'takeaways', source: H, d, gmail_id: `m-${d}-${tag}`, subject: 'Synthetic', sent_at: `${d}T01:00:00Z`, parsed_at: `${d}T01:05:00Z`, intro: '',
   sections: [{ title: '', html: `<p>THEMES OF THE DAY</p><h3>New (30)</h3>${Array.from({ length: 30 }, (_, i) => `<p>${i + 1}. <b>${tag} headline ${i + 1}.</b> ${words(i)}<br>Sources: none</p>`).join('')}<h3>Second day (12)</h3>${
@@ -41,7 +41,7 @@ function rig(browser) {
       return fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort();
     });
     await page.addInitScript((s) => {
-      if (!sessionStorage.seeded) { sessionStorage.seeded = 1; sessionStorage.setItem('page', 'neon_writer ' + new Date(Date.now() + 288e5).toISOString().slice(0, 10)); for (const k in s) localStorage.setItem(k, s[k]); }
+      if (!sessionStorage.seeded) { sessionStorage.seeded = 1; sessionStorage.setItem('page', 'opus_writer ' + new Date(Date.now() + 288e5).toISOString().slice(0, 10)); for (const k in s) localStorage.setItem(k, s[k]); }
       window.ahead = 0; const real = Date.now; Date.now = () => real() + window.ahead;
       let hidden = false; Object.defineProperty(document, 'hidden', { get: () => hidden });
       window.lock = () => { hidden = true; document.dispatchEvent(new Event('visibilitychange')); };
