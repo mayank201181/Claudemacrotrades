@@ -116,6 +116,27 @@ def test_history_failed_after_success_preserves_counts_and_alerts(monkeypatch):
     assert "failed" in tab["error"]
 
 
+def test_run_replaced_in_the_queue_is_no_failure(monkeypatch):
+    """1 Jan 2027: a push replaced the waiting History run and the tab turned red for more than an hour."""
+    def run(n, status, conclusion, created, updated):
+        return dict(id=n, status=status, conclusion=conclusion, head_branch="main", event="push", html_url="u",
+                    created_at=f"2026-12-14T{created}Z", updated_at=f"2026-12-14T{updated}Z")
+    done = run(1, "completed", "success", "20:10:00", "21:35:00")
+    gone = run(3, "completed", "cancelled", "22:38:22", "22:58:38")
+    newer = run(4, "pending", None, "22:58:37", "22:58:38")
+    fake_actions(monkeypatch, "History 2026-12-14 total=20 stale=0 failed=0")
+    receipt = h.get
+    monkeypatch.setattr(h, "WORKFLOW", {"history": "history.yml"})
+    monkeypatch.setattr(h, "get", lambda url, token: {"workflow_runs": rows} if "/runs?" in url
+                        else receipt(url.replace("/runs/1/", "/runs/19/"), token))
+    rows = [newer, gone, done]
+    assert h.history_tab("fixture", EXPECTED, NOW)["status"] == "ok" and h.failing_runs("fixture") == []
+    # Stopped with nothing in its place, or by its own failure: still red.
+    for rows in ([gone, done], [newer, dict(gone, conclusion="failure"), done],
+                 [dict(newer, created_at="2026-12-14T23:20:00Z"), gone, done]):
+        assert h.history_tab("fixture", EXPECTED, NOW)["status"] == "fail" and len(h.failing_runs("fixture")) == 1
+
+
 def test_missed_history_reaches_health_output_without_leaking_details(monkeypatch, tmp_path):
     fake_actions(monkeypatch, "History 2026-12-11 total=20 stale=2 failed=0")
     actions = h.get
