@@ -41,7 +41,7 @@ function rig(browser) {
       return fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort();
     });
     await page.addInitScript((s) => {
-      if (!sessionStorage.seeded) { sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, s[k]); }
+      if (!sessionStorage.seeded) { sessionStorage.seeded = 1; sessionStorage.setItem('page', 'neon_writer'); for (const k in s) localStorage.setItem(k, s[k]); }
       window.ahead = 0; const real = Date.now; Date.now = () => real() + window.ahead;
       let hidden = false; Object.defineProperty(document, 'hidden', { get: () => hidden });
       window.lock = () => { hidden = true; document.dispatchEvent(new Event('visibilitychange')); };

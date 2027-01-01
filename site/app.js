@@ -87,12 +87,12 @@
   // 28 Dec) left News on 28 Dec, 17:29 SGT; its pages stay under Sources, Older pages, with Opus alone, Fable and the others.
   // Trades and Questions keep Fable, Opus and Gemini, so the signed-in view keeps the choices apart. A link with one tab keeps
   // its one switch.
-  const HYBRID = 'antigravity_opus_writer', TRIAL = ['neon_writer', 'opus_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'antigravity_writer'];
+  const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'neon_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'antigravity_writer'];
   const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer', 'grok_writer', 'codex_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
   const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
-  // A new visit opens Neon, whose page is up first (his words, 30 Dec 2026: "keep the default open as neon page, and after that the Opus 5.6 page"); a reload of the same visit stays on the page he was reading.
+  // A new visit opens the first button, Opus 5.6 (his words, 1 Jan 2027: "put Opus 5.6 first and then Neon in the news page"; Neon came first from 30 Dec); a reload of the same visit stays on the page he was reading.
   const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
   if (!ONE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || ['debates', 'tradeideas'].includes(state.tab)) state.tab = 'themes';
