@@ -58,7 +58,6 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 ### Waiting for the owner
 
-- [166](docs/status/166.md) · 1 Jan · Verdict on the EURUSD and EURJPY stretch examples before the measure goes into News.
 - Sat 2 Jan · First YouTube digest made from Codex's notes (his choice 1 Jan, podcast unchanged): check email, hand-off, STANCES and cost; and that "All shows read" (live 1 Jan, under the digest) filled itself ([162](docs/status/162.md)).
 - [1](docs/status/1.md), [1a](docs/status/1a.md) · 10–13 Nov · Trim connectors on active digests and other tasks, tidy key-holder labels and decide on stray test copies.
 - [10](docs/status/10.md) · 10 Nov · Remove the temporary merge task, retired probe and four obsolete Drive copies when convenient.
