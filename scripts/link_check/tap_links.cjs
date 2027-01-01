@@ -1,6 +1,6 @@
 // Taps every link of the two News pages that leads into our own dashboard, as the owner does it: phone size, real browser, News
 // first, then the tap, and judges what stands on the screen of the tab that opens (his ask, 1 Jan 2027, 16:07 SGT).
-// node tap_links.cjs data.json OUT_DIR [--site DIR] [--only TEXT] [--jobs N]
+// node tap_links.cjs data.json OUT_DIR [--site DIR] [--only TEXT] [--jobs N]   (--only inside: just the tables and charts)
 //   data.json  what the signed-in reads would answer (README.md says how it is made). Never in this repo.
 //   --site     a local copy of site/ instead of the live one, to test a change or an old version
 // OUT_DIR/taps.json has one row a place, OUT_DIR/*.png a picture of each that is not OK.
@@ -12,7 +12,7 @@
 const { chromium } = require('playwright');
 const fs = require('node:fs'), path = require('node:path');
 const [file, out, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf(k); return i < 0 ? d : rest[i + 1]; };
-const D = JSON.parse(fs.readFileSync(file, 'utf8')), HOME = 'https://macro-desk-lake.vercel.app', SITE = opt('--site', ''), ONLY = opt('--only', ''), JOBS = Number(opt('--jobs', 6));
+const D = JSON.parse(fs.readFileSync(file, 'utf8')), HOME = 'https://macro-desk-lake.vercel.app', SITE = opt('--site', ''), ONLY = opt('--only', ''), JOBS = Number(opt('--jobs', 10));
 fs.mkdirSync(out, { recursive: true });
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
@@ -30,8 +30,10 @@ function answer(fn, a = {}) {
   return undefined;
 }
 // What needs no reader: a study or show by its own number, a chart of the market it names, a market tab that stands on the first market named.
+const half = (r) => r.verdict === 'OK' && (r.unread || []).includes('dash_trend') && /[?&]tab=trend\b/.test(r.to); // the tab opens, its marked row needs a read that we don't have
 function settled(r) {
   if (r.verdict !== 'OK') return false;
+  if (r.inside || half(r)) return true;
   const u = new URL(r.to), q = u.searchParams, plain = (x) => String(x || '').toUpperCase().replace(/^US?T?(\d+Y).*/, 'US$1').replace(/[^A-Z0-9]/g, '');
   if (q.get('study') || q.get('show') || q.get('at') === 'UPCOMING') return true;
   const want = plain(q.get('chart') || (q.get('at') || '').split('.')[0]);
@@ -119,12 +121,47 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
     await p.close().catch(() => {});
   };
 
+  // What opens inside the page itself: a tap on a market in a table must open its card, with words and a drawn price chart; and every price
+  // chart of the page must draw.
+  const inside = async (news, page) => {
+    const found = [], add = (words, verdict, why, x = {}) => found.push({ n: `in${found.length + 1}`, inside: true, page, words, item: x.item || '', around: '', to: HOME + '/', also: [], verdict, why, landed: x.text || '', note: '', unread: [] });
+    const marks = news.locator('#feedBody .nt-row .nt-m'), n = await marks.count();
+    for (let i = 0; i < n; i++) {
+      const m = marks.nth(i), name = (await m.textContent()).trim();
+      const err = await m.tap({ timeout: 6000 }).then(() => '', (e) => String(e).split('\n')[0].slice(0, 100));
+      const see = () => m.evaluate((el) => {
+        const row = el.closest('.nt-row'), card = row.nextElementSibling?.matches('.nt-more') ? row.nextElementSibling : null, charts = [...(card?.querySelectorAll('.px-market') || [])];
+        const box = charts.find((c) => !c.firstChild); if (box) box.scrollIntoView({ block: 'center' });
+        return { item: (row.closest('article,.tt-item')?.querySelector('b')?.textContent || '').slice(0, 130), open: !!card && card.getBoundingClientRect().height > 20, text: (card?.innerText || '').replace(/\s+/g, ' ').trim(),
+          charts: charts.length, drawn: charts.filter((c) => c.querySelector('svg path')).length, wide: document.documentElement.scrollWidth - innerWidth };
+      });
+      let x = await see();
+      for (let k = 0; k < 12 && (!x.open || x.drawn < x.charts); k++) { await news.waitForTimeout(250); x = await see(); }
+      const why = err ? 'hard to tap: ' + err : !x.open ? 'the tap opened no card' : x.text.length < 80 ? 'the card is empty' : x.drawn < x.charts ? `${x.charts - x.drawn} price chart(s) did not draw` : '';
+      const look = x.wide > 2 ? 'the open card is wider than the screen' : !x.charts && !/no (?:\w+ ){0,3}chart/i.test(x.text) ? 'the card has no price chart and does not say why' : '';
+      add(name, why ? 'BROKEN' : look ? 'LOOK' : 'OK', why || look, { item: x.item, text: x.text.slice(0, 260) });
+      if (why || look) await news.screenshot({ path: path.join(out, `${page}_in${found.length}.png`) }).catch(() => {});
+    }
+    const charts = news.locator('#feedBody .px-market'), all = await charts.count(); let drawn = 0;
+    for (let i = 0; i < all; i++) {
+      const c = charts.nth(i);
+      if (await c.evaluate((e) => !!e.closest('.nt-more'))) { drawn += await c.locator('svg path').count() ? 1 : 0; continue; } // judged with its card
+      await c.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+      const ok = await c.locator('svg path').first().waitFor({ state: 'attached', timeout: 4000 }).then(() => true, () => false);
+      if (ok) drawn++; else add('Price chart: ' + await c.getAttribute('data-market'), 'BROKEN', 'the price chart did not draw');
+    }
+    console.log(`${page}: ${n} markets in tables opened by tap, ${drawn} of ${all} price charts drawn`);
+    return found;
+  };
+
   for (const [page, label] of [['opus_writer', 'Opus 5.6'], ['neon_writer', 'Neon']]) {
     const news = await ctx.newPage();
     await news.goto(HOME + '/', { waitUntil: 'domcontentloaded' });
     await news.getByRole('button', { name: label, exact: true }).or(news.getByRole('tab', { name: label, exact: true })).first().click();
     await news.waitForFunction((w) => document.querySelectorAll('#feedBody .tt-item').length > 3 && document.querySelector('#feedBody [data-day]')?.textContent.includes(w), label);
     await news.waitForTimeout(1500);
+    if (!ONLY || ONLY === 'inside') rows.push(...await inside(news, page));
+    await news.evaluate(() => document.querySelectorAll('.nt-row:not(.on) .nt-m[role="button"]').forEach((m) => m.click())); // whatever a tap did not open, so that its links are still checked
     const links = await news.evaluate((home) => {
       document.querySelectorAll('#feedBody details').forEach((d) => { d.open = true; });
       let n = 0; const inside = (a) => { try { const u = new URL(a.href, location.href); return u.origin === home && (u.searchParams.has('tab') || u.searchParams.has('view')); } catch { return false; } };
@@ -159,6 +196,7 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
   fs.writeFileSync(path.join(out, 'taps.json'), JSON.stringify(rows, null, 1));
   fs.writeFileSync(path.join(out, 'to_read.txt'), rows.filter((r) => !settled(r)).map((r) => `${r.verdict} | ${r.page.slice(0, 4)} ${r.n} | ${r.words.slice(0, 40)} | ${r.to.replace(HOME, '').split('#')[0].slice(0, 70)} | SAYS ${r.around.slice(-150)} | OPENS ${(r.landed || '').slice(0, 110)}`).join('\n') + '\n');
   const c = {}; rows.forEach((r) => { c[r.verdict] = (c[r.verdict] || 0) + 1; }); console.log(JSON.stringify(c));
+  if (rows.some(half)) console.log(`${rows.filter(half).length} links to Trend: the tab opens; whether it stands on the right market is not tested`);
   for (const r of rows.filter((x) => x.verdict !== 'OK')) console.log(`${r.verdict} | ${r.page} | ${r.item.slice(0, 60)} | "${r.words.slice(0, 50)}" | ${r.to.replace(HOME, '')} | ${r.why}${r.how ? ' | ' + r.how : ''}`);
   process.exitCode = rows.some((r) => r.verdict === 'BROKEN') ? 1 : 0;
 })().catch((e) => { console.error(e); process.exit(2); });
