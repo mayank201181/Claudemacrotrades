@@ -584,11 +584,11 @@
 
   // ---- Attention signals: ten-session grids and their grouped shortlist ----------------------------------------
   const signalDefaults = { group: 'All', sid: '', hit: 90, agree: 3, med: { '%': 0.3, bp: 4, pts: 1, pips: 5 },
-    holds: [1,2,3,4,5,6,7,8,9,10], part: 1, next: 10, best: true, sort: 'strength', research: 'all', rule: 'both' };
+    holds: [3,4,5,6,7,8,9,10], part: 1, next: 10, best: true, sort: 'strength', research: 'all', rule: 'both' };
   const signalFilter = { ...signalDefaults, med: { ...signalDefaults.med } };
   // Each part has its own placebo for the same default thresholds and selection.
   const signalDefault = f => ['group','sid','hit','agree','best','research'].every(k => f[k] === signalDefaults[k]) &&
-    signalDefaults.holds.every(h => h < 3 || f.holds.includes(h)) && Object.entries(signalDefaults.med).every(([u, m]) => f.med[u] === m);
+    signalDefaults.holds.every(h => f.holds.includes(h)) && Object.entries(signalDefaults.med).every(([u, m]) => f.med[u] === m);
 
   function signalRule(values, s, filter = signalDefaults) {
     const cells = {};
@@ -761,7 +761,7 @@
       + `<label class="ss-f"><span>10 sessions</span><select data-part>
         ${f.next === 10 ? '' : '<option disabled selected value="">Choose a block</option>'}${options.join('')}</select></label>`;
   }
-  function signalControls(meta, doc, esc, recent, holds) {
+  function signalControls(meta, doc, esc, recent) {
     const f = signalFilter, groups = new Map();
     const grouped = !!doc.parts;
     for (const s of doc.series) groups.set(s.group, (groups.get(s.group) || 0) + 1);
@@ -774,7 +774,7 @@
     const medians = Object.entries(bars).filter(([u]) => units.has(u)).map(([u, vals]) =>
       `<label class="ss-f"><span>Min |median| ${u === 'pts' ? 'vol points' : u}</span><select data-unit="${u}">
       ${vals.map(v => `<option value="${v}" ${v === f.med[u] ? 'selected' : ''}>${v + unitTxt(u)}</option>`).join('')}</select></label>`);
-    const all = holds.every(h => f.holds.includes(h));
+    const all = doc.holds.every(h => f.holds.includes(h));
     return `<div class="ss-bar">
       ${signalEntry(meta, f, esc)}
       ${seg('group', [['All','All'], ...[...groups.keys()].sort().map(g => [esc(g), `${esc(g)} <small>${groups.get(g)}</small>`])], esc(f.group), 'Market')}
@@ -787,7 +787,7 @@
       ${seg('sort', [['strength','Strength'], ['date','Entry date']], f.sort, 'Sort')}
       ${seg('research', [['all','All'], ['yes','Researched'], ['no','Not yet']], f.research, 'Research')}
       <div class="ss-f"><span>Holding periods</span><div class="ss-holds">
-      ${[0,...holds].map(h => `<label><input type="checkbox" data-hold="${h}" ${(h ? f.holds.includes(h) : all) ? 'checked' : ''}>${h ? h+'D' : 'All'}</label>`).join('')}
+      ${[0,...doc.holds].map(h => `<label><input type="checkbox" data-hold="${h}" ${(h ? f.holds.includes(h) : all) ? 'checked' : ''}>${h ? h+'D' : 'All'}</label>`).join('')}
       </div></div></div>
       ${grouped ? '<div class="small muted">For 70% hits or fewer agreeing lookbacks, choose a 10-session block.</div>' : ''}`;
   }
@@ -807,8 +807,8 @@
   function signalsView(el, meta, doc, stories, esc, draw, retry, recent) {
     // A failed download is not an empty research list, so it cannot be filtered on.
     if (!stories) signalFilter.research = 'all';
-    const f = signalFilter, holds = recent ? recent.holds : doc.holds;
-    const controls = signalControls(meta, doc, esc, recent, holds);
+    const f = signalFilter, holds = doc.holds;
+    const controls = signalControls(meta, doc, esc, recent);
     const { rows, total, covered, markets } = signalRows(doc, f, stories);
     const five = recent ? signalRecent(recent, doc, f, stories) : [];
     const grouped = !!doc.parts, baseYear = grouped && Number(doc.asof.slice(0,4)) + 1;
@@ -845,10 +845,10 @@
       ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(grouped ? Math.round(p.mean) : p.mean)} ${grouped ? 'market windows' : 'markets'} (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
       ${table(rows, 'long', 'Neighbouring windows, a day either side in entry or hold, that also worked in at least 8 of the last 10 years')}` : ''}
       ${showFive ? `<h3>Last 5 years: right in 5 of 5</h3>
-      <p class="note"><span title="${esc(recent.series.map(s => s.id).join(', '))}">${recent.series.length} main markets</span>, holds from 1 day. Markets already listed above in the same 10 sessions and direction are left out. The 10Y and 20Y columns show whether the longer record agrees.</p>
+      <p class="note"><span title="${esc(recent.series.map(s => s.id).join(', '))}">${recent.series.length} main markets</span>. Markets already listed above in the same 10 sessions and direction are left out. The 10Y and 20Y columns show whether the longer record agrees.</p>
       ${table(five, 'five', 'Neighbouring windows, a day either side in entry or hold, that also went the same way in 5 of 5 years')}` : ''}
       <p class="note">Enter at the local close. In each prior year, use the close on or before that calendar day and hold for the chosen number of sessions.
-      Shaded lookbacks meet both cutoffs. ${recent ? 'The long record tests holds of 3 to 10 days; its look-backs' : 'They'} must agree on direction. All years must be present and flat moves count against the hit rate.
+      Shaded lookbacks meet both cutoffs. They must agree${recent ? ' on the long record' : ''} on direction. All years must be present and flat moves count against the hit rate.
       Nearby checks up to 8 windows in the same 10-session block (enter a day earlier or later, hold a day shorter or longer) and counts those that went the same way in at least 8 of the last 10 years${recent ? ' (5 of 5 in the last-5-years list)' : ''}. Low means the signal depends on the exact day. ≈ marks approximate dates.
       Attention screens the whole year with looser thresholds and ranks by luck share. Added CNH crosses use USDCNH and a second FX leg.</p>`;
     if (!stories) {

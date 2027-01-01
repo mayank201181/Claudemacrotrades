@@ -25,7 +25,7 @@ const grid = (...series) => ({version:1, part:1, asof:'2026-12-31', series, hold
 test('shared pass rule, exact medians and default filters', t => {
   const {signalRule,signalDefaults:f,signalDefault} = page(t).MacroDeskSeasonality._test;
   assert.deepEqual(JSON.parse(JSON.stringify(f)), {group:'All', sid:'', hit:90, agree:3,
-    med:{'%':0.3, bp:4, pts:1, pips:5}, holds:[1,2,...holds], part:1, best:true, next:10, sort:'strength', research:'all', rule:'both'});
+    med:{'%':0.3, bp:4, pts:1, pips:5}, holds, part:1, best:true, next:10, sort:'strength', research:'all', rule:'both'});
   for (const c of cases) {
     const s = {unit:c.unit, scale:c.unit === 'bp' ? 10 : 100};
     const x = signalRule(c.moves, s, {...f, hit:c.hit ?? f.hit, agree:c.need ?? f.agree,
@@ -371,9 +371,9 @@ test('a market right in each of the last five years is listed apart, once, by ei
   docs['meta.json'].signal_recent=3;
   const five=(v,rest=-v)=>[...Array(5).fill(v),...Array(5).fill(rest)];
   const s=(id,rows,unit='%')=>({...a, id, name:id, unit, scale:unit==='bp'?10:100, rows});
-  docs['signals_recent.json']={version:1, asof:year.asof, holds:[1,2,...holds], lookbacks, series:[
+  docs['signals_recent.json']={version:1, asof:year.asof, holds, lookbacks, series:[
     s('A',[[0,0,1,3,five(60)],[1,0,1,5,five(-60)],[25,1,2,5,five(60)]]),
-    s('B',[[0,0,0,3,five(31)],[3,4,8,8,[...five(-80).slice(0,5),-10,-10,-10,10,10,...full(-10,10)]],[240,0,0,3,five(50)]]),
+    s('B',[[0,0,0,3,five(31)],[3,2,8,8,[...five(-80).slice(0,5),-10,-10,-10,10,10,...full(-10,10)]],[240,0,0,3,five(50)]]),
     s('C',[[0,0,0,3,five(29)],[1,1,0,8,[50,50,50,50]]])
   ]};
   const {el,seen,set,click,selectPart}=await openSignals(t,docs);
@@ -382,12 +382,12 @@ test('a market right in each of the last five years is listed apart, once, by ei
   assert.ok(seen.includes('signals_recent.json'));
   assert.deepEqual(list('long'),['A 10D 4/4 ▲']);
   // A up is already on the long record. C misses the size filter, and has a window with only four years.
-  assert.deepEqual(list('five'),['B 5D 2/4 ▼','A 1D 2/4 ▼']);
+  assert.deepEqual(list('five'),['B 5D 2/4 ▼','A 3D 2/4 ▼']);
   assert.match(el.querySelector('[role=status]').textContent,/1 match on the long record \+ 2 more on the last 5 years/);
   assert.match(el.querySelector('[data-list=five] [data-signal] td:nth-child(10)').textContent,/8\/8/);
   await click('[data-list=five] [data-signal="1"] button');
-  assert.match(el.querySelector('[data-list=five] .ss-drawer').textContent,/A · .*1D/);
-  await click('[data-hold="1"]');
+  assert.match(el.querySelector('[data-list=five] .ss-drawer').textContent,/A · .*3D/);
+  await click('[data-hold="3"]');
   assert.deepEqual(list('five'),['B 5D 2/4 ▼']);
   await click('[data-hold="0"]');
   await selectPart(3);
@@ -401,5 +401,5 @@ test('a market right in each of the last five years is listed apart, once, by ei
   assert.ok(!el.querySelector('[data-list=five]'));
   await set('rule','both');
   await set('best',0);
-  assert.equal(list('five').length,6); // Only the exact window is left out now.
+  assert.equal(list('five').length,5); // Only the exact window is left out now.
 });
