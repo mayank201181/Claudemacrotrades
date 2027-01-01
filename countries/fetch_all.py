@@ -239,17 +239,18 @@ def follow_rate_changes(output, pts, cutoff):
         previous = str(lr.get('value') or '')
         # An accepted tail may confirm the same change again while BIS
         # still stops earlier. This also clears a retained BIS fallback.
-        confirmed = (c != 'India' and lr.get('state') == 'retained'
+        confirmed = (lr.get('state') == 'retained'
                      and base.get('splice_date') and moved[-1] >= base['splice_date'])
         if previous > moved[-1] or (previous == moved[-1] and not confirmed):
             continue
         lr.update(value=moved[-1], observation_date=moved[-1], state='ok',
                   observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(moved[-1])).days,
                   source_url=base.get('source_url'), publisher={'used': True, 'why': 'change date from the publisher policy rate'})
+        lr.pop('error', None)
+        if base.get('last_success_utc'):
+            lr['last_success_utc'] = base['last_success_utc']
         if base.get('source_agency'):
-            lr.update(source_agency=base['source_agency'], splice_date=moved[-1],
-                      last_success_utc=base['last_success_utc'])
-            lr.pop('error', None)
+            lr.update(source_agency=base['source_agency'], splice_date=moved[-1])
 def read_map(path=None):
     with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
