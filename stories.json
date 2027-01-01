@@ -9845,21 +9845,16 @@
    "verified_at": "2027-01-01"
   },
   "INDIAVIX|DN|2027-05-24": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: election hedges can expire, but the vote is not annual",
-   "story": "India VIX fell in 10/10 observations. Traders may shed Nifty option protection when uncertainty clears. Analysts anticipated a volatility drop around the June 4 election result in 2024, an occasional event. The new Tuesday monthly expiry falls within this May 2027 window. A roll need not lower implied volatility. No repeating seller or comparable 2027 premium was identified. A fall in the index alone does not establish a profit on options.",
-   "holds_2027": "unclear, no comparable 2027 premium established",
+   "verdict": "PARTIAL",
+   "mechanism": "Indian companies must publish yearly results by 30 May, after which less news is ahead",
+   "story": "Indian listed companies must publish their yearly results by 30 May. Once most results are out, option prices need to cover less news, and the volatility index can fall. In 2019 and 2024 the national election result also came in late May and early June and removed a large risk. But large companies mostly report in April and early May, and quarterly results end in the same way in August, November and February. We did not test those dates, so this is a weak reason.",
+   "holds_2027": "the results date repeats",
    "confidence": "low",
    "sources": [
     {
-     "url": "https://www.nseindia.com/static/products-services/indices-indiavix-index",
-     "title": "India VIX Index",
-     "date": "2023-05-18"
-    },
-    {
-     "url": "https://nsearchives.nseindia.com/content/circulars/FAOP68747.pdf#page=1",
-     "title": "Revision in Expiry Day of Index and Stock Derivatives Contracts - Update",
-     "date": "2025-06-25"
+     "url": "https://ca2013.com/wp-content/uploads/2025/11/FAQ-BSE-Circular-18.11.2025.pdf",
+     "title": "FAQs on submission of financial results as per Regulation 33 (BSE circular)",
+     "date": "2025-11-18"
     }
    ],
    "verified_at": "2027-01-01"
@@ -14995,26 +14990,16 @@
    "verified_at": "2027-01-01"
   },
   "GBPSEK|DN|2027-12-15": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: only events that fall near these dates",
-   "story": "No buyer or seller with a dated reason was found. Sweden's Pensionsmyndigheten deposits annual premium pension rights in early December (over SEK 57 billion on Friday 4 December 2026), with fund trading clearing by early the following week. Once that recurring early-month SEK-selling overhang lifts, SEK historically gains into year-end (my inference). Both central banks sit right inside the 8-session window: Riksbank announced its December 2026 decision on 16 December, and the Bank of England's 2027 December MPC is confirmed for Thursday 16 December. With GBP/USD usually firmer across December, SEK reversal and balance-sheet flows likely drive the cross.",
-   "holds_2027": "unclear, PPM date stays early Dec but flow size shrunk",
-   "confidence": "low",
+   "verdict": "PARTIAL",
+   "mechanism": "Swedish companies bring money home before the year ends, which lifts the krona in late December",
+   "story": "The krona usually gains in the second half of December. SEB, a large Swedish bank, counted that the euro fell against it in 12 of the 15 years to 2024, and names companies that bring money home for the year end. Against eight major currencies together our own count is weaker: over eight sessions from 15 December the krona gained in seven of the last ten years and five of the nine before, by 0.9% on average in the last decade. In December 2026 the dollar jumped against the krona in the last week, so the help is not reliable. No figures on the amounts brought home were found.",
+   "holds_2027": "year end repeats",
+   "confidence": "medium",
    "sources": [
     {
-     "url": "https://www.pensionsmyndigheten.se/nyheter-och-press/pressrum/drygt-57-miljarder-kronor-till-premiepension",
-     "title": "Drygt 57 miljarder kronor till premiepension | Pensionsmyndigheten",
-     "date": "2026-12-02"
-    },
-    {
-     "url": "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-december-2026/",
-     "title": "Monetary policy decision | Sveriges Riksbank",
-     "date": "2026-12-16"
-    },
-    {
-     "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-     "title": "Monetary Policy Committee dates for 2027 and 2028 | Bank of England",
-     "date": "2026-12-17"
+     "url": "https://research.sebgroup.com/macro-ficc/reports/68855",
+     "title": "SEK Insights: Is the PPM-effect back? The SEK is set for a slippery December - SEB Research",
+     "date": "2025-11-09"
     }
    ],
    "verified_at": "2027-01-01"
@@ -15420,31 +15405,16 @@
    "verified_at": "2027-01-01"
   },
   "NZDSEK|DN|2027-12-16": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: only events that fall near these dates",
-   "story": "No buyer or seller with a dated reason was found. By 16 December, Sweden's early-month PPM premium pension deposit (over SEK 57 billion on 4 Dec 2026) has cleared, easing the prior SEK-selling overhang just as the Riksbank concludes its final meeting of the year (16 Dec 2026). Simultaneously, New Zealand packs its heaviest mid-December calendar into this exact window: Q3 GDP (17 Dec 2026), Treasury HYEFU (16 Dec 2025), and the final GDT dairy auction (16 Dec 2026, down 3% after a 3.6% drop earlier in December). Both legs skew lower on NZD/SEK (my inference), though directional outcomes depend on data surprises.",
-   "holds_2027": "unclear, calendar clusters hold but data-dependent",
-   "confidence": "low",
+   "verdict": "PARTIAL",
+   "mechanism": "Swedish companies bring money home before the year ends, which lifts the krona in late December",
+   "story": "The krona usually gains in the second half of December. SEB, a large Swedish bank, counted that the euro fell against it in 12 of the 15 years to 2024, and names companies that bring money home for the year end. Against eight major currencies together our own count is weaker: over eight sessions from 15 December the krona gained in seven of the last ten years and five of the nine before, by 0.9% on average in the last decade. In December 2026 the dollar jumped against the krona in the last week, so the help is not reliable. No figures on the amounts brought home were found.",
+   "holds_2027": "year end repeats",
+   "confidence": "medium",
    "sources": [
     {
-     "url": "https://www.pensionsmyndigheten.se/nyheter-och-press/pressrum/drygt-57-miljarder-kronor-till-premiepension",
-     "title": "Drygt 57 miljarder kronor till premiepension | Pensionsmyndigheten",
-     "date": "2026-12-02"
-    },
-    {
-     "url": "https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/2026/monetary-policy-decision-december-2026/",
-     "title": "Monetary policy decision | Sveriges Riksbank",
-     "date": "2026-12-16"
-    },
-    {
-     "url": "https://www.ey.com/en_nz/technical/tax/tax-alerts/2026/ey-tax-monthly-news-update-edition-1-2026",
-     "title": "EY Tax Monthly News Update – Edition 1, 2026 | EY - New Zealand",
-     "date": "2026-02-11"
-    },
-    {
-     "url": "https://www.farmersweekly.co.nz/markets/dairy-markets/global-dairy-trade-prices-fall-in-final-auction-of-2026/",
-     "title": "Global Dairy Trade prices fall in final auction of 2026 - Farmers Weekly",
-     "date": "2026-12-16"
+     "url": "https://research.sebgroup.com/macro-ficc/reports/68855",
+     "title": "SEK Insights: Is the PPM-effect back? The SEK is set for a slippery December - SEB Research",
+     "date": "2025-11-09"
     }
    ],
    "verified_at": "2027-01-01"
@@ -18835,26 +18805,26 @@
    "verified_at": "2027-01-01"
   },
   "USDMXN|DN|2027-03-22": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: the index review comes first and the peso result depends on the fix",
-   "story": "USDMXN fell in 9/10 recent windows and 8/10 in the preceding sample. Company tax payments could bring peso purchases, but no conversion amount or mandatory day emerged. The peso gained only seven times at New York noon and six at the ECB fix. Removing Banxico decision reactions costs no wins. In 2027 policy is due on 18 March, before entry. Bank closures on 25 and 26 March complicate settlement.",
-   "holds_2027": "unclear, review precedes entry and tax conversions are unmeasured",
-   "confidence": "medium",
+   "verdict": "PARTIAL",
+   "mechanism": "Mexican companies need pesos for the yearly tax payment due on 31 March",
+   "story": "Mexican companies must file and pay their yearly income tax by 31 March, so some of them need pesos in the last days of March. The date was the same in all of the last ten years. We found no figures on how many dollars are sold for it, and peso liquidity at home may be enough for most companies. So this is a possible reason only.",
+   "holds_2027": "repeats each year",
+   "confidence": "low",
    "sources": [
     {
-     "url": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?accion=consultarCuadro&idCuadro=CF448&locale=en&sector=7",
-     "title": "Banco de México | Nonresident equity holdings and transactions, CF448",
-     "date": "2026-11 data"
+     "url": "https://www.klar.mx/empresarial/blog/declaracion-anual-personas-morales-guia-completa-para-empresas-en-mexico",
+     "title": "Declaración Anual Personas Morales 2026: Guía Completa | Klar Empresarial",
+     "date": "2026-03-20"
     },
     {
-     "url": "https://elpais.com/mexico/economia/2026-12-21/el-peso-mexicano-se-despide-de-su-temporada-de-fortaleza-y-encara-una-mayor-volatilidad.html",
-     "title": "El peso mexicano se despide de su temporada de fortaleza y encara una mayor volatilidad",
-     "date": "2026-12-21"
+     "url": "https://www.gob.mx/shcp/prensa/comunicado-no-34?ref=mundi.io",
+     "title": "Comunicado No. 34 Informes sobre la Situación Económica, las Finanzas Públicas y la Deuda Pública al Primer trimestre de 2026",
+     "date": "2026-04-30"
     },
     {
-     "url": "https://noizu.mx/fanzine/tasa-banxico-calendario-2027/",
-     "title": "Tasa de interés Banxico hoy: 6.25% (dic 2026) y fechas 2027",
-     "date": "2026-12"
+     "url": "https://grupocervel.com/blog/declaracion-anual-personas-morales",
+     "title": "Declaración anual de personas morales 2026 | Grupo CerVel",
+     "date": "2026-12-02"
     }
    ],
    "verified_at": "2027-01-01"
@@ -19055,16 +19025,21 @@
    "verified_at": "2027-01-01"
   },
   "CADCHF|UP|2027-03-23": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: stronger crude helps CAD in some crosses, with no dated buyer",
-   "story": "CADCHF rose in 10/10 recent windows and 7/10 in the preceding sample. CAD rose against USD seven times and CHF fell six times. The ECB fix gives ten gains, New York noon only eight. The cross gained less when oil rose, weakening the exporter story. Removing Swiss decisions costs no wins. The March 2027 Canadian policy decision precedes entry and no signed purchase amount is known.",
-   "holds_2027": "unclear, crude exposure remains but conversion dates are unknown",
-   "confidence": "medium",
+   "verdict": "PARTIAL",
+   "mechanism": "Foreign owners of Swiss shares change part of their spring dividends into other currencies",
+   "story": "Swiss companies pay most of their yearly dividends between March and May, close to 60 billion francs in 2025, and foreign owners change part of that into their own currency. That should weaken the franc. We tested it against eight major currencies: over eight sessions from 23 March the franc lost ground in seven of the last ten years and six of the ten before, by 0.4% on average in the last decade. From 10 April, when the largest payments fall, it lost in only six and five years. So the flow is real but explains little.",
+   "holds_2027": "repeats each year",
+   "confidence": "low",
    "sources": [
     {
-     "url": "https://www.globaldairytrade.info/en/gdt-events/calendar",
-     "title": "GDT Events Calendar",
-     "date": "n.d. • accessed 2027-01-01"
+     "url": "https://www.goldmansachs.com/insights/articles/european-stocks-are-forecast-to-rise-in-2027-even-as-earnings-growth-slows",
+     "title": "European Stocks Are Forecast to Rise in 2027 Even as Earnings Growth Slows | Goldman Sachs",
+     "date": "2026-11-24"
+    },
+    {
+     "url": "https://patrick-investiert.ch/leitfaeden-zum-investieren-anlegen/dividenden-schweiz",
+     "title": "Dividenden Schweiz: Der komplette Leitfaden (2026)",
+     "date": "2026-03-01"
     }
    ],
    "verified_at": "2027-01-01"
@@ -19676,35 +19651,15 @@
   },
   "AUDSEK|UP|2027-04-02": {
    "verdict": "NONE",
-   "mechanism": "No flow found: Swedish dividend recipients may reinvest or sell kronor",
-   "story": "The desk recorded 9/10 rises. Foreigners might sell kronor after dividends. Near Volvo cash, AUD/SEK rose 7/9 but USD/SEK only 4/9, with one estimated date. Larger payouts saw smaller desk gains. AUD gained against USD in seven holds. The April 7 meeting in 2027 gives no commitment to convert. Entering one session early gives 8/10 and one late gives 6/10.",
-   "holds_2027": "unclear, Volvo AGM scheduled but conversions unknown",
-   "confidence": "medium",
+   "mechanism": "No flow found: the Swedish dividend season was tested and does not weaken the krona",
+   "story": "Swedish banks alone pay about 125 billion kronor in dividends in late March and early April, and foreign owners may change some of it into other currencies. We tested whether that weakens the krona against eight major currencies. Over eight sessions from 2 April it lost ground in only five of the last ten years, with almost no average move, and in seven of the ten before. So the dividends do not explain why this pair rose in 18 of 20 years. No Australian buyer with a date was found either, so this may be chance.",
+   "holds_2027": "no",
+   "confidence": "low",
    "sources": [
     {
-     "url": "https://www.scb.se/contentassets/807eb2364292448a9e931f3ed5d32ba2/installda-aktieutdelningar-ger-ett-storre-overskott-i-bytesbalansen.pdf#page=3",
-     "title": "Inställda aktieutdelningar ger ett större överskott i bytesbalansen",
-     "date": "2020, Q2 discussion"
-    },
-    {
-     "url": "https://www.volvogroup.com/en/news-and-media/events/2026/apr/dividend-for-2025.html",
-     "title": "Dividend for 2025",
-     "date": "2026-04-15 payment"
-    },
-    {
-     "url": "https://www.volvogroup.com/en/investors/financial-calendar.html",
-     "title": "Financial calendar | Volvo Group",
-     "date": "Calendar read 2027-01-01"
-    },
-    {
-     "url": "https://www.rba.gov.au/education/resources/explainers/pdf/drivers-of-the-australian-dollar.pdf?v=2025-05-11-20-12-25#page=3",
-     "title": "Drivers of the Australian Dollar Exchange Rate",
-     "date": "Undated RBA explainer, read 2027-01-01"
-    },
-    {
-     "url": "https://www.volvogroup.com/en/news-and-media/events/2017/apr/annual-general-meeting-2017.html",
-     "title": "Volvo Annual General Meeting 2017",
-     "date": "2017-04-04"
+     "url": "https://global.morningstar.com/sv/aktier/stockholmsbrsen-storbolagen-som-hjt-utdelningen-mest-2026",
+     "title": "Stockholmsbörsen: Storbolagen som höjt utdelningen mest 2026 | Morningstar Sverige",
+     "date": "2026-04-01"
     }
    ],
    "verified_at": "2027-01-01"
@@ -20620,31 +20575,16 @@
    "verified_at": "2027-01-01"
   },
   "GBPJPY|UP|2027-04-07": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: foreign demand for Japan usually exceeded resident purchases abroad",
-   "story": "The desk recorded 10/10 rises. Japanese investors could sell yen to buy foreign securities in the new fiscal year. Resident net purchases of stocks and longer bonds exceeded foreign inflows in 2/10 using weekly midpoints. Hedges remain unknown. USD/JPY rose 5/10. The 2027 Bank of Japan decision follows exit. Entering one session early gives 8/10 and one late gives 8/10.",
-   "holds_2027": "unclear, BOJ decision follows all three windows",
+   "verdict": "PARTIAL",
+   "mechanism": "Sterling rises in April: London-listed companies bring dollar earnings home to pay dividends",
+   "story": "Sterling tends to be strong in April, against all currencies and not just this one. We tested it against eight major currencies: over eight sessions from 7 April it gained in nine of the last ten years and six of the ten before, by 0.6% on average in the last decade, and over five sessions from 23 April in nine and five. Bank of America calls April the best month for the pound over twenty years and gives a reason: large London-listed companies that earn dollars, such as HSBC, bring money home for their quarterly dividends. But the same companies pay in other quarters, and in late January, July and October we found no such gain. The bank itself warns that the pattern is widely known.",
+   "holds_2027": "dividends repeat; the pattern is well known",
    "confidence": "medium",
    "sources": [
     {
-     "url": "https://news.mynavi.jp/article/mizukami-231/",
-     "title": "円の行方、ドルの行方(231) 本邦機関投資家にとっての4月 | マイナビニュース",
-     "date": "2020-04-06"
-    },
-    {
-     "url": "https://www.mufgresearch.com/fx/fx-daily-snapshot-14-may-2025/",
-     "title": "FX Daily Snapshot - MUFG Research",
-     "date": "2025-05-14"
-    },
-    {
-     "url": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv",
-     "title": "International Transactions in Securities (Weekly; based on reports from designated major investors)",
-     "date": "2026-12-24"
-    },
-    {
-     "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-     "title": "Monetary Policy Meetings : 日本銀行 Bank of Japan",
-     "date": "2027 schedule, read 2027-01-01"
+     "url": "https://uk.investing.com/news/forex-news/bofa-how-to-trade-gbp-seasonality-in-april-2335550",
+     "title": "BofA: How to trade GBP seasonality in April By Investing.com",
+     "date": "2021-03-30"
     }
    ],
    "verified_at": "2027-01-01"
@@ -22615,36 +22555,16 @@
    "verified_at": "2027-01-01"
   },
   "GBPNZD|UP|2027-04-23": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: the two screens ask the kiwi to move in opposite directions",
-   "story": "The two screens require opposite kiwi moves. Replacing kiwi with Australian dollars keeps seven gains in ten either way at New York noon. Fonterra’s last five April interim dividend payments all precede entry. The UK decides rates on 29 April 2027 and New Zealand on 5 May, the proposed euro exit date. From 23 April, the rise occurred in 10/10 recent windows and 4/9 earlier ones.",
-   "holds_2027": "unclear, sterling risk and holiday liquidity overlap",
+   "verdict": "PARTIAL",
+   "mechanism": "Sterling rises in April: London-listed companies bring dollar earnings home to pay dividends",
+   "story": "Sterling tends to be strong in April, against all currencies and not just this one. We tested it against eight major currencies: over eight sessions from 7 April it gained in nine of the last ten years and six of the ten before, by 0.6% on average in the last decade, and over five sessions from 23 April in nine and five. Bank of America calls April the best month for the pound over twenty years and gives a reason: large London-listed companies that earn dollars, such as HSBC, bring money home for their quarterly dividends. But the same companies pay in other quarters, and in late January, July and October we found no such gain. The bank itself warns that the pattern is widely known.",
+   "holds_2027": "dividends repeat; the pattern is well known",
    "confidence": "medium",
    "sources": [
     {
-     "url": "https://www.poundsterlinglive.com/gbp-live-today/15219-month-end-volatility-pound-to-euro-and-dollar-exchange-rates",
-     "title": "Volatile Trade sees Pound Sterling Hit 13 Month High against Euro, Bulls Eye a Strong April",
+     "url": "https://uk.investing.com/news/forex-news/bofa-how-to-trade-gbp-seasonality-in-april-2335550",
+     "title": "BofA: How to trade GBP seasonality in April By Investing.com",
      "date": "2021-03-30"
-    },
-    {
-     "url": "https://www.fonterra.com/content/dam/fonterra-public-website/phase-2/new-zealand/pdfs-docs-infographics/pdfs-and-documents/milk-prices/pdf-fonterra-farmgate-milk-price-statement-2017.pdf#page=4",
-     "title": "Fonterra Farmgate Milk Price Statement 2017",
-     "date": "FY ended 2017-05-31"
-    },
-    {
-     "url": "https://www.nationaltribune.com.au/ocr-decision-dates-and-financial-stability-report-dates-to-february-2028-reserve-bank-of-new-zealand-te-putea-matua/",
-     "title": "Reserve Bank of New Zealand via The National Tribune, OCR decision dates and Financial Stability Report dates to February 2028",
-     "date": "2026-02-19"
-    },
-    {
-     "url": "https://www.fonterra.com/nz/en/our-stories/media/fonterra-completes-sale-of-mainland-group-to-lactalis.html?f_link_type=f_linkinlinenote&flow_extra=eyJpbmxpbmVfZGlzcGxheV9wb3NpdGlvbiI6MCwiZG9jX3Bvc2l0aW9uIjowLCJkb2NfaWQiOiIzMWEwYzQwMTE5Zjg0MzgxLWJjYzEyYmI5YzViN2RiZGUifQ%3D%3D",
-     "title": "Fonterra completes sale of Mainland Group to Lactalis",
-     "date": "2026-03-31"
-    },
-    {
-     "url": "https://stockanalysis.com/quote/nze/FCG/dividend/",
-     "title": "Fonterra Co-operative Group (NZE:FCG) Dividend History, Dates & Yield",
-     "date": "2026-09-30"
     }
    ],
    "verified_at": "2027-01-01"
@@ -38702,7 +38622,7 @@
   "USDMXN|UP|2027-09-13": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39627,7 +39547,7 @@
   "USDHUF|UP|2027-09-17": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39752,7 +39672,7 @@
   "EURHKD|DN|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39797,7 +39717,7 @@
   "EURUSD|DN|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39822,7 +39742,7 @@
   "GBPUSD|DN|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39847,7 +39767,7 @@
   "NZDUSD|DN|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39872,7 +39792,7 @@
   "SGDHKD|DN|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39897,7 +39817,7 @@
   "USDCAD|UP|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39922,7 +39842,7 @@
   "USDCHF|UP|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39947,7 +39867,7 @@
   "USDCZK|UP|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39972,7 +39892,7 @@
   "USDIDR|UP|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -39997,7 +39917,7 @@
   "USDJPY|UP|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40022,7 +39942,7 @@
   "USDSGD|UP|2027-09-20": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40187,7 +40107,7 @@
   "DXY|UP|2027-09-21": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40212,7 +40132,7 @@
   "USDDKK|UP|2027-09-21": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40237,7 +40157,7 @@
   "USDNOK|UP|2027-09-21": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40262,7 +40182,7 @@
   "USDTHB|UP|2027-09-21": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40527,7 +40447,7 @@
   "USDINR|UP|2027-09-22": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40552,7 +40472,7 @@
   "USDMYR|UP|2027-09-22": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40577,7 +40497,7 @@
   "USDPLN|UP|2027-09-22": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -40602,7 +40522,7 @@
   "USDSEK|UP|2027-09-22": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "medium",
    "sources": [
@@ -41225,21 +41145,26 @@
    "verified_at": "2027-01-01"
   },
   "AUDTWD|DN|2027-09-23": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: CBC Sep 23 two-way; no 10-yr dated exporter USD-selling flow",
-   "story": "Taiwan's Central Bank (CBC) scheduled its provisional 2027 monetary policy meeting on September 23, the entry date, which is a two-way event. Checked CBC FX smoothing and Taiwan life-insurer hedging structure: CFR documents that lifers hold roughly $500 billion in net foreign assets and recent hedge-ratio reductions actually generate a USD bid, opposing TWD strength. No ten-year public dataset verifies scheduled exporter USD selling specifically on September 23–28; AUD/TWD likely reflects AUD/USD weakness against a managed TWD (my inference).",
-   "holds_2027": "unclear CBC Sep 23 two-way, no flow",
-   "confidence": "low",
+   "verdict": "PARTIAL",
+   "mechanism": "Taiwanese exporters sell dollars before the end of September, once the summer dividend outflow is over",
+   "story": "The Taiwan dollar tends to be strong in late September against all currencies. We tested it against seven major ones: over nine sessions from 23 September it gained in eight of the last ten years and nine of the ten before, by about 0.6% on average. Taipei market reports name exporters who sell US dollars at the end of the quarter to pay their costs at home. That alone is not enough, because at the end of March, June and December we found no such gain. A second part fits: the large dividend payments to foreign owners in July and August are over by then. We found no figures on how much exporters sell in each year, and the central bank also meets on 23 September 2027.",
+   "holds_2027": "quarter end and dividend calendar repeat",
+   "confidence": "medium",
    "sources": [
     {
-     "url": "https://www.cbc.gov.tw/en/cp-448-197356-7c510-2.html",
-     "title": "Provisional Schedule of Monetary Policy Meetings for 2027 - Central Bank of the Republic of China (Taiwan)",
-     "date": "2026-12-17"
+     "url": "https://money.udn.com/money/story/5613/9860006",
+     "title": "央行喊話出口商「美元可以多賣一點」 外匯存底單月減43億美元 | 經濟日報",
+     "date": "2026-11-05"
     },
     {
-     "url": "https://www.cfr.org/articles/taiwans-backdoor-currency-manipulation",
-     "title": "Taiwan's Backdoor Currency Manipulation | Council on Foreign Relations",
-     "date": "2026-01-26"
+     "url": "https://finance.biggo.com.tw/news/2c96dcd4-dc00-4239-a2e7-6272b97310b3",
+     "title": "川習會前觀望氣氛濃新台幣量縮翻貶收31.716元— BigGo 財經",
+     "date": "2026-09-23"
+    },
+    {
+     "url": "https://www.barits.com.tw/cbc-meeting-schedule/",
+     "title": "央行理監事會12/17升息半碼｜重貼現率2.125%、房貸管制放寬、2027開會時間",
+     "date": "2026-12-28"
     }
    ],
    "verified_at": "2027-01-01"
@@ -41270,21 +41195,26 @@
    "verified_at": "2027-01-01"
   },
   "EURTWD|DN|2027-09-23": {
-   "verdict": "NONE",
-   "mechanism": "No flow found: CBC Sep 23 two-way; cross mirrors EUR/USD vs managed TWD",
-   "story": "EUR/TWD decomposes into EUR/USD times USD/TWD, with the CBC actively smoothing TWD volatility around key levels while Taiwan's provisional 2027 CBC policy meeting falls on September 23 (two-way event). CFR notes that Taiwan's life-insurer hedging unwinds create structural USD demand rather than forced late-September TWD buying. No ten-year public source confirms a dated institutional EUR-selling or TWD-buying flow across September 23–October 6; the 10/10 decline likely reflects EUR/USD weakness against a tightly managed TWD (my inference).",
-   "holds_2027": "unclear CBC Sep 23 two-way, EUR/USD proxy",
-   "confidence": "low",
+   "verdict": "PARTIAL",
+   "mechanism": "Taiwanese exporters sell dollars before the end of September, once the summer dividend outflow is over",
+   "story": "The Taiwan dollar tends to be strong in late September against all currencies. We tested it against seven major ones: over nine sessions from 23 September it gained in eight of the last ten years and nine of the ten before, by about 0.6% on average. Taipei market reports name exporters who sell US dollars at the end of the quarter to pay their costs at home. That alone is not enough, because at the end of March, June and December we found no such gain. A second part fits: the large dividend payments to foreign owners in July and August are over by then. We found no figures on how much exporters sell in each year, and the central bank also meets on 23 September 2027.",
+   "holds_2027": "quarter end and dividend calendar repeat",
+   "confidence": "medium",
    "sources": [
     {
-     "url": "https://www.cbc.gov.tw/en/cp-448-197356-7c510-2.html",
-     "title": "Provisional Schedule of Monetary Policy Meetings for 2027 - Central Bank of the Republic of China (Taiwan)",
-     "date": "2026-12-17"
+     "url": "https://money.udn.com/money/story/5613/9860006",
+     "title": "央行喊話出口商「美元可以多賣一點」 外匯存底單月減43億美元 | 經濟日報",
+     "date": "2026-11-05"
     },
     {
-     "url": "https://www.cfr.org/articles/taiwans-backdoor-currency-manipulation",
-     "title": "Taiwan's Backdoor Currency Manipulation | Council on Foreign Relations",
-     "date": "2026-01-26"
+     "url": "https://finance.biggo.com.tw/news/2c96dcd4-dc00-4239-a2e7-6272b97310b3",
+     "title": "川習會前觀望氣氛濃新台幣量縮翻貶收31.716元— BigGo 財經",
+     "date": "2026-09-23"
+    },
+    {
+     "url": "https://www.barits.com.tw/cbc-meeting-schedule/",
+     "title": "央行理監事會12/17升息半碼｜重貼現率2.125%、房貸管制放寬、2027開會時間",
+     "date": "2026-12-28"
     }
    ],
    "verified_at": "2027-01-01"
@@ -41317,7 +41247,7 @@
   "USDMYR|UP|2027-09-23": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "low",
    "sources": [
@@ -41757,7 +41687,7 @@
   "USDCHF|UP|2027-09-24": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "low",
    "sources": [
@@ -41782,7 +41712,7 @@
   "USDHUF|UP|2027-09-24": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "low",
    "sources": [
@@ -41807,7 +41737,7 @@
   "USDNOK|UP|2027-09-24": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "low",
    "sources": [
@@ -41832,7 +41762,7 @@
   "USDPLN|UP|2027-09-24": {
    "verdict": "PARTIAL",
    "mechanism": "The dollar rises in the last third of September: quarter-end dollar buying and rising US yields",
-   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields.",
+   "story": "The dollar tends to rise broadly in the last third of September, so this is a dollar move and not one of this pair alone. We tested it against eight major currencies: over eight sessions from 20 September it rose in all of the last ten years, by 1.2% on average, and in six of the ten before. Strategists name quarter-end dollar buying and caution before October. Quarter end alone is not enough: over the same days of March, June and December the dollar rose in only six, six and two of the last ten years. What is special to September is that US yields rise at the same time, in nine of the last ten years. From 24 September the move is already weaker, eight of ten years and about half a percent. In 2007 to 2016 both were mixed, so the pattern depends on a period of rising yields. A second, deeper search tested equity hedges, tax dates, the US fiscal year end and dollar funding, and found no buyer who acts only in September.",
    "holds_2027": "quarter end repeats; the effect is strong only since 2017",
    "confidence": "low",
    "sources": [
