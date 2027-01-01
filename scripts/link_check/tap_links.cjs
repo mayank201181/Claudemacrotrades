@@ -157,7 +157,7 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
   for (const [page, label] of [['opus_writer', 'Opus 5.6'], ['neon_writer', 'Neon']]) {
     const news = await ctx.newPage();
     await news.goto(HOME + '/', { waitUntil: 'domcontentloaded' });
-    await news.getByRole('button', { name: label, exact: true }).or(news.getByRole('tab', { name: label, exact: true })).first().click();
+    await news.locator(`#modelSeg [data-model="${page}"]`).click(); // by its id: the words on the button change
     await news.waitForFunction((w) => document.querySelectorAll('#feedBody .tt-item').length > 3 && document.querySelector('#feedBody [data-day]')?.textContent.includes(w), label);
     await news.waitForTimeout(1500);
     if (!ONLY || ONLY === 'inside') rows.push(...await inside(news, page));
@@ -169,7 +169,7 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
         a.dataset.tap = ++n; const it = a.closest('article,.tt-item,li,p'), b = a.closest('p,li,div');
         const all = (b?.textContent || '').replace(/\s+/g, ' '), i = all.indexOf(a.textContent.trim());
         return { n, to: a.dataset.gtGo ? `${home}/?tab=${a.dataset.gtGo}&at=${a.dataset.at || ''}` : new URL(a.href, home).href.split('#card=')[0], button: !!a.dataset.gtGo, words: a.textContent.trim().slice(0, 120),
-          item: (it?.querySelector('h3,h4,summary,b')?.textContent || it?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 130), around: all.slice(Math.max(0, i - 160), i + 60), sources: !!a.closest('.tt-src,small,details') };
+          item: (it?.querySelector('h3,h4,summary,b')?.textContent || it?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 130), around: all.slice(Math.max(0, i - 160), i + 60), sources: !!a.closest('.tt-src,.nt-src,.nt-after,small,details') };
       });
     }, HOME);
     const total = links.length, first = new Map();
