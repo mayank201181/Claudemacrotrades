@@ -357,10 +357,11 @@ function entryAt(row: Row, m: Market, all: Bar[], p: Prices, now: number): Quote
   // Buy below or sell above the market (a limit) fills at its level; buy above or sell below (a stop order) at its level or where the market already is.
   // Where a market reopens beyond the level, the level itself never traded: either kind then fills at the market, after the first minute.
   const limit = !row.body.option && up === (row.body.side === 'short');
-  // That hour without its first minute, where the minutes are known. Where they are not, only its close is surely a later price.
+  // That hour without its first minute, where the minutes are known. Where they are not, only its close is surely a later price
+  // (the live price, read every two minutes, sees what happens in between).
   const late = (b: Bar): Bar => {
     const rest = O ? p.m!.filter((x) => x.ts >= O.at && x.ts < b.ts + HOUR) : [];
-    return O && O.at > b.ts && O.at <= b.ts + HOUR ? { ...b, o: O.px, h: Math.max(O.px, b.c, ...rest.map((x) => x.h)), l: Math.min(O.px, b.c, ...rest.map((x) => x.l)) } : hit(b.o) ? { ...b, o: hit(b.c) ? b.c : o.level } : b;
+    return O && O.at > b.ts && O.at <= b.ts + HOUR ? { ...b, o: O.px, h: Math.max(O.px, b.c, ...rest.map((x) => x.h)), l: Math.min(O.px, b.c, ...rest.map((x) => x.l)) } : { ...b, o: b.c, h: b.c, l: b.c };
   };
   // A fill must fall before the order runs out; that it is read later does not matter. A level touched somewhere inside an hour counts as the last minute of that
   // hour, so that the close of the same hour can already stop the trade.
