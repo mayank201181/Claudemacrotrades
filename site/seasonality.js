@@ -584,11 +584,11 @@
 
   // ---- Attention signals: ten-session grids and their grouped shortlist ----------------------------------------
   const signalDefaults = { group: 'All', sid: '', hit: 90, agree: 3, med: { '%': 0.3, bp: 4, pts: 1, pips: 5 },
-    holds: [3,4,5,6,7,8,9,10], part: 1, next: 10, best: true, sort: 'strength', research: 'all' };
+    holds: [1,2,3,4,5,6,7,8,9,10], part: 1, next: 10, best: true, sort: 'strength', research: 'all', rule: 'both' };
   const signalFilter = { ...signalDefaults, med: { ...signalDefaults.med } };
   // Each part has its own placebo for the same default thresholds and selection.
   const signalDefault = f => ['group','sid','hit','agree','best','research'].every(k => f[k] === signalDefaults[k]) &&
-    signalDefaults.holds.every(h => f.holds.includes(h)) && Object.entries(signalDefaults.med).every(([u, m]) => f.med[u] === m);
+    signalDefaults.holds.every(h => h < 3 || f.holds.includes(h)) && Object.entries(signalDefaults.med).every(([u, m]) => f.med[u] === m);
 
   function signalRule(values, s, filter = signalDefaults) {
     const cells = {};
@@ -611,8 +611,22 @@
     || (b.cells[20]?.hit ?? -1) - (a.cells[20]?.hit ?? -1);
   const signalBest = (a, b) => signalRank(a, b) || Math.abs(b.cells[10]?.med ?? 0) - Math.abs(a.cells[10]?.med ?? 0)
     || a.entry.localeCompare(b.entry) || a.h - b.h;
-  function signalRows(doc, filter = signalDefaults, stories) {
-    const grouped = !!doc.parts;
+  // The other way onto the list: right in each of the last five years (main markets, his rule of 1 Jan 2027).
+  function signalFive(values, s, filter) {
+    const x = signalRule(values, s, filter), five = x.cells[5];
+    const pass = !!five && five.hit === 5 && Math.abs(five.med) >= (filter.med[s.unit] ?? 0.3) * s.scale;
+    return { ...x, pass, sign: five ? five.sign : 0 };
+  }
+  // What the long record already lists: a market once per block and direction, or the exact window.
+  const signalTaken = (r, part, best) => best ? [r.s.id, Math.floor(r.k / 10) + part - 1, r.sign].join('|') : [r.s.id, r.entry, r.h].join('|');
+  function signalRecent(recent, doc, filter, stories) {
+    const taken = new Set(signalRows(doc, { ...filter, best: false, research: 'all' }).rows
+      .map(r => signalTaken(r, doc.parts ? 1 : doc.part, filter.best)));
+    return signalRows(recent, filter, stories, taken).rows;
+  }
+  function signalRows(doc, filter = signalDefaults, stories, taken) {
+    const grouped = !!doc.parts || !!taken;
+    const from = taken && filter.next === 10 ? filter.part * 10 - 10 : 0, to = from + filter.next;
     const rows = [];
     let total = 0, covered = 0, markets = 0;
     for (const s of doc.series) {
@@ -626,19 +640,20 @@
         const h = doc.holds[hi];
         if (!filter.holds.includes(h)) return;
         total++;
-        const rule = signalRule(values, s, filter);
+        const rule = (taken ? signalFive : signalRule)(values, s, filter);
         if (rule.cells[10]) { covered++; history = true; }
         if (!rule.pass) return;
         const block = Math.floor(k / 10);
         const row = { ...rule, s, k, hi, h, values, nearby,
           entry: grouped ? s.days[k] : s.entries[k], exit: grouped ? s.days[k+h] : s.exits[k][hi],
           cal: grouped ? s.cal[block] : s.cal };
+        if (taken?.has(signalTaken(row, 1, filter.best))) return;
         if (!filter.best) append(row);
         else if (!best.has(block) || signalBest(row, best.get(block)) < 0) best.set(block, row);
       };
       if (grouped) {
         for (const [k, hi, same, count, values] of s.rows)
-          if (k < filter.next) consider(k, hi, values, same + '/' + count);
+          if (k >= from && k < to) consider(k, hi, values, same + '/' + count);
       } else s.moves.forEach((day, k) => day.forEach((values, hi) => consider(k, hi, values)));
       // Filter research after choosing winners so the two queues partition the shortlist.
       best.forEach(append);
@@ -664,8 +679,8 @@
   };
 
   function signalNearby({s, k, hi, sign, cells, nearby}) {
-    if (!cells[10]) return '—';
     if (nearby != null) return nearby;
+    if (!cells[10]) return '—';
     let same = 0, total = 0;
     for (let i = k-1; i <= k+1; i++) for (let j = hi-1; j <= hi+1; j++) {
       const values = s.moves[i]?.[j];
@@ -746,7 +761,7 @@
       + `<label class="ss-f"><span>10 sessions</span><select data-part>
         ${f.next === 10 ? '' : '<option disabled selected value="">Choose a block</option>'}${options.join('')}</select></label>`;
   }
-  function signalControls(meta, doc, esc) {
+  function signalControls(meta, doc, esc, recent, holds) {
     const f = signalFilter, groups = new Map();
     const grouped = !!doc.parts;
     for (const s of doc.series) groups.set(s.group, (groups.get(s.group) || 0) + 1);
@@ -759,7 +774,7 @@
     const medians = Object.entries(bars).filter(([u]) => units.has(u)).map(([u, vals]) =>
       `<label class="ss-f"><span>Min |median| ${u === 'pts' ? 'vol points' : u}</span><select data-unit="${u}">
       ${vals.map(v => `<option value="${v}" ${v === f.med[u] ? 'selected' : ''}>${v + unitTxt(u)}</option>`).join('')}</select></label>`);
-    const all = doc.holds.every(h => f.holds.includes(h));
+    const all = holds.every(h => f.holds.includes(h));
     return `<div class="ss-bar">
       ${signalEntry(meta, f, esc)}
       ${seg('group', [['All','All'], ...[...groups.keys()].sort().map(g => [esc(g), `${esc(g)} <small>${groups.get(g)}</small>`])], esc(f.group), 'Market')}
@@ -767,11 +782,12 @@
       ${seg('hit', (grouped ? [80,90,100] : [70,80,90,100]).map(v => [v, v+'%']), f.hit, 'Min hit')}
       ${medians.join('')}
       ${seg('agree', (grouped ? [3,4] : [1,2,3,4]).map(v => [v, v+' of 4']), f.agree, 'Min agreement')}
+      ${recent ? seg('rule', [['both','Either'], ['long','Long record'], ['five','Last 5 years']], f.rule, 'Listed by') : ''}
       ${seg('best', [[1,grouped ? 'Best per 10 sessions' : 'Best per instrument'], [0,'All windows']], +f.best, 'Windows')}
       ${seg('sort', [['strength','Strength'], ['date','Entry date']], f.sort, 'Sort')}
       ${seg('research', [['all','All'], ['yes','Researched'], ['no','Not yet']], f.research, 'Research')}
       <div class="ss-f"><span>Holding periods</span><div class="ss-holds">
-      ${[0,...doc.holds].map(h => `<label><input type="checkbox" data-hold="${h}" ${(h ? f.holds.includes(h) : all) ? 'checked' : ''}>${h ? h+'D' : 'All'}</label>`).join('')}
+      ${[0,...holds].map(h => `<label><input type="checkbox" data-hold="${h}" ${(h ? f.holds.includes(h) : all) ? 'checked' : ''}>${h ? h+'D' : 'All'}</label>`).join('')}
       </div></div></div>
       ${grouped ? '<div class="small muted">For 70% hits or fewer agreeing lookbacks, choose a 10-session block.</div>' : ''}`;
   }
@@ -788,11 +804,13 @@
     return {real, mean: counts.reduce((a,b) => a+b, 0) / counts.length, lo: Math.min(...counts), hi: Math.max(...counts)};
   }
 
-  function signalsView(el, meta, doc, stories, esc, draw, retry) {
+  function signalsView(el, meta, doc, stories, esc, draw, retry, recent) {
     // A failed download is not an empty research list, so it cannot be filtered on.
     if (!stories) signalFilter.research = 'all';
-    const f = signalFilter, controls = signalControls(meta, doc, esc);
+    const f = signalFilter, holds = recent ? recent.holds : doc.holds;
+    const controls = signalControls(meta, doc, esc, recent, holds);
     const { rows, total, covered, markets } = signalRows(doc, f, stories);
+    const five = recent ? signalRecent(recent, doc, f, stories) : [];
     const grouped = !!doc.parts, baseYear = grouped && Number(doc.asof.slice(0,4)) + 1;
     const p = grouped ? signalPlacebo(doc.parts, f.next) : doc.placebo;
     const cell = (x, s) => {
@@ -801,7 +819,7 @@
       return `<td class="num${x.qualifies ? ' ss-qualified' : ''}">${hitCell(x, x.qualifies)}<br><span class="${tone(x.med)}">${esc(fmt(x.med, s, digits))}</span></td>`;
     };
     const batch = 300;
-    const renderRows = start => rows.slice(start, start + batch).map((r, index) => {
+    const renderRows = (rows, start) => rows.slice(start, start + batch).map((r, index) => {
       const {s, entry, exit, h, agree, sign, cells, cal} = r;
       return `<tr class="click" data-signal="${start+index}"><td><button type="button" class="ss-id" aria-expanded="false">${esc(s.id)}</button>
           ${s.name.replace('/', '') !== s.id ? `<span class="small muted ss-name" title="${esc(s.name)}">${esc(s.name)}</span>` : ''}${signalNote(s, meta, esc)}</td>
@@ -811,18 +829,27 @@
     }).join('');
     const coverage = grouped ? `${markets} market${markets === 1 ? '' : 's'} with a match`
       : `${covered} of ${total} windows with 10 years of history | ${markets} markets with that history`;
+    const table = (rows, name, nearbyTitle) => `<div class="tablewrap"><table class="grid" data-list="${name}"><thead><tr><th>Instrument</th><th>Entry</th><th>Exit</th><th>Hold</th><th>Agree</th>
+      ${doc.lookbacks.map(n => `<th class="num">${n}Y</th>`).join('')}<th title="${nearbyTitle}">Nearby</th><th>Why</th></tr></thead><tbody>
+      ${renderRows(rows, 0) || '<tr><td colspan="11" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>
+      ${rows.length > batch ? `<button type="button" class="ghost" data-more="${name}">Show ${batch} more</button>` : ''}`;
+    const showLong = !recent || f.rule !== 'five', showFive = recent && f.rule !== 'long';
+    const allHolds = holds.every(h => f.holds.includes(h));
+    const count = (n, tail) => `<b>${n} ${n === 1 ? 'match' : 'matches'}</b>${tail}`;
     el.innerHTML = controls + `
-      <div class="ss-lead" role="status"><b>${rows.length} ${rows.length === 1 ? 'match' : 'matches'}</b> | Sessions ${grouped ? '1–' + f.next : signalRange(doc.part)} |
-        Holds ${f.holds.length === 8 ? '3–10D' : f.holds.map(h => h + 'D').join(', ') || 'none'} | ${coverage}</div>
-      ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(grouped ? Math.round(p.mean) : p.mean)} ${grouped ? 'market windows' : 'markets'} (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
+      <div class="ss-lead" role="status">${showLong ? count(rows.length, recent ? ' on the long record' : '') : ''}${showLong && showFive ? ' + ' : ''}${showFive ? showLong ? `<b>${five.length} more</b> on the last 5 years` : count(five.length, ' on the last 5 years') : ''}
+        | Sessions ${grouped ? '1–' + f.next : signalRange(doc.part)} |
+        Holds ${allHolds ? holds[0] + '–10D' : f.holds.filter(h => holds.includes(h)).map(h => h + 'D').join(', ') || 'none'}${showLong ? ' | ' + coverage : ''}</div>
       ${stories ? '' : '<p class="note warn">Research unavailable · <button type="button" data-retry>Try again</button></p>'}
-      <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry</th><th>Exit</th><th>Hold</th><th>Agree</th>
-      ${doc.lookbacks.map(n => `<th class="num">${n}Y</th>`).join('')}<th title="Neighbouring windows, a day either side in entry or hold, that also worked in at least 8 of the last 10 years">Nearby</th><th>Why</th></tr></thead><tbody>
-      ${renderRows(0) || '<tr><td colspan="11" class="muted">No windows at this filter.</td></tr>'}</tbody></table></div>
-      ${rows.length > batch ? `<button type="button" class="ghost" data-more>Show ${batch} more</button>` : ''}
+      ${showLong ? `${recent ? `<h3>Long record: at least ${f.hit}% in ${f.agree} of 4 look-backs</h3>` : ''}
+      ${p && signalDefault(f) ? `<p class="note">On random dates the same default filter finds about ${esc(grouped ? Math.round(p.mean) : p.mean)} ${grouped ? 'market windows' : 'markets'} (${esc(p.lo)} to ${esc(p.hi)}); on the real dates it finds ${esc(p.real)}.</p>` : ''}
+      ${table(rows, 'long', 'Neighbouring windows, a day either side in entry or hold, that also worked in at least 8 of the last 10 years')}` : ''}
+      ${showFive ? `<h3>Last 5 years: right in 5 of 5</h3>
+      <p class="note"><span title="${esc(recent.series.map(s => s.id).join(', '))}">${recent.series.length} main markets</span>, holds from 1 day. Markets already listed above in the same 10 sessions and direction are left out. The 10Y and 20Y columns show whether the longer record agrees.</p>
+      ${table(five, 'five', 'Neighbouring windows, a day either side in entry or hold, that also went the same way in 5 of 5 years')}` : ''}
       <p class="note">Enter at the local close. In each prior year, use the close on or before that calendar day and hold for the chosen number of sessions.
-      Shaded lookbacks meet both cutoffs. They must agree on direction. All years must be present and flat moves count against the hit rate.
-      Nearby checks up to 8 windows in the same 10-session block (enter a day earlier or later, hold a day shorter or longer) and counts those that went the same way in at least 8 of the last 10 years. Low means the signal depends on the exact day. ≈ marks approximate dates.
+      Shaded lookbacks meet both cutoffs. ${recent ? 'The long record tests holds of 3 to 10 days; its look-backs' : 'They'} must agree on direction. All years must be present and flat moves count against the hit rate.
+      Nearby checks up to 8 windows in the same 10-session block (enter a day earlier or later, hold a day shorter or longer) and counts those that went the same way in at least 8 of the last 10 years${recent ? ' (5 of 5 in the last-5-years list)' : ''}. Low means the signal depends on the exact day. ≈ marks approximate dates.
       Attention screens the whole year with looser thresholds and ranks by luck share. Added CNH crosses use USDCNH and a second FX leg.</p>`;
     if (!stories) {
       el.querySelectorAll('[data-k=research] button').forEach(b => { b.disabled = true; });
@@ -830,7 +857,7 @@
     }
     el.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
       const k = b.parentElement.dataset.k, v = b.dataset.v;
-      f[k] = ['group','sort','research'].includes(k) ? v : k === 'best' ? Boolean(+v) : +v;
+      f[k] = ['group','sort','research','rule'].includes(k) ? v : k === 'best' ? Boolean(+v) : +v;
       if (k === 'group') f.sid = '';
       if (k === 'next') {
         f.part = 1;
@@ -847,38 +874,41 @@
     el.querySelectorAll('[data-unit]').forEach(x => x.onchange = () => { f.med[x.dataset.unit] = +x.value; draw(); });
     el.querySelectorAll('[data-hold]').forEach(x => x.onchange = () => {
       const h = +x.dataset.hold;
-      f.holds = doc.holds.filter(v => (!h || h === v) ? x.checked : f.holds.includes(v));
+      f.holds = holds.filter(v => (!h || h === v) ? x.checked : f.holds.includes(v));
       draw();
     });
-    const tbody = el.querySelector('tbody'), more = el.querySelector('[data-more]');
-    let shown = batch;
-    if (more) more.onclick = () => {
-      tbody.insertAdjacentHTML('beforeend', renderRows(shown));
-      shown += batch;
-      if (shown >= rows.length) more.remove();
-    };
-    tbody.onclick = e => {
-      const tr = e.target.closest('tr[data-signal]');
-      if (!tr) return;
-      const button = tr.querySelector('button'), r = rows[tr.dataset.signal];
-      if (button.getAttribute('aria-expanded') === 'true') {
-        tr.nextElementSibling.remove();
-        button.setAttribute('aria-expanded', 'false');
-        return;
-      }
-      const detail = document.createElement('tr'), td = detail.insertCell();
-      td.colSpan = tr.cells.length;
-      td.innerHTML = signalDetail(r, stories, esc);
-      tr.after(detail);
-      button.setAttribute('aria-expanded', 'true');
-      const deepButton = td.querySelector('[data-signal-deep]');
-      if (deepButton) deepButton.onclick = () => {
-        st.sid = r.s.id;
-        st.dh = meta.horizons.includes(r.h) ? r.h : st.h;
-        st.view = 'deep';
-        draw();
+    el.querySelectorAll('[data-list]').forEach(grid => {
+      const list = grid.dataset.list, items = list === 'five' ? five : rows;
+      const tbody = grid.tBodies[0], more = el.querySelector(`[data-more=${list}]`);
+      let shown = batch;
+      if (more) more.onclick = () => {
+        tbody.insertAdjacentHTML('beforeend', renderRows(items, shown));
+        shown += batch;
+        if (shown >= items.length) more.remove();
       };
-    };
+      tbody.onclick = e => {
+        const tr = e.target.closest('tr[data-signal]');
+        if (!tr) return;
+        const button = tr.querySelector('button'), r = items[tr.dataset.signal];
+        if (button.getAttribute('aria-expanded') === 'true') {
+          tr.nextElementSibling.remove();
+          button.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        const detail = document.createElement('tr'), td = detail.insertCell();
+        td.colSpan = tr.cells.length;
+        td.innerHTML = signalDetail(r, stories, esc);
+        tr.after(detail);
+        button.setAttribute('aria-expanded', 'true');
+        const deepButton = td.querySelector('[data-signal-deep]');
+        if (deepButton) deepButton.onclick = () => {
+          st.sid = r.s.id;
+          st.dh = meta.horizons.includes(r.h) ? r.h : st.h;
+          st.view = 'deep';
+          draw();
+        };
+      };
+    });
   }
 
   function storiesView(el, meta, sc, stories, esc) {
@@ -1065,14 +1095,15 @@
           const {part, next} = signalFilter, grouped = next > 10;
           body.className = 'ss-signals';
           body.textContent = 'Loading attention signals…';
-          Promise.all([read(grouped ? 'signals_year.json' : 'signals_' + part + '.json'), readStories()]).then(([doc, stories]) => {
+          Promise.all([read(grouped ? 'signals_year.json' : 'signals_' + part + '.json'), readStories(),
+            meta.signal_recent ? read('signals_recent.json') : null]).then(([doc, stories, recent]) => {
             if (!live() || !body.isConnected) return;
             const matches = grouped ? doc.hit === 80 && doc.agree === 3 && Array.isArray(doc.parts)
               && doc.parts.length === meta.signal_blocks.length
               && doc.parts.every((p, i) => p.part === meta.signal_blocks[i].part) : doc.part === part;
-            if (doc.version !== 1 || doc.asof !== meta.asof || !matches)
+            if (doc.version !== 1 || doc.asof !== meta.asof || !matches || (recent && (recent.version !== 1 || recent.asof !== meta.asof)))
               throw new Error('Seasonality edition changed. Refresh to reload all views.');
-            signalsView(body, meta, doc, stories, esc, draw, () => { storiesRequest = null; draw(); });
+            signalsView(body, meta, doc, stories, esc, draw, () => { storiesRequest = null; draw(); }, recent);
           }).catch(e => {
             if (!live() || !body.isConnected) return;
             body.innerHTML = 'Signals unavailable · ' + esc(e.message) + ' <button type="button">Try again</button>'

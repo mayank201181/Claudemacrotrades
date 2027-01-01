@@ -11,6 +11,15 @@ from . import alignment
 from .core import LOOKBACKS, YEARS, Series, shift_year
 
 HOLDS = tuple(range(3, 11))
+# Where the last-five-years rule looks. His card of 1 Jan 2027: main markets only, holds from one session.
+MAIN = frozenset("""
+    EURUSD USDJPY GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDSEK USDNOK EURGBP EURCHF EURJPY AUDJPY DXY
+    USDCNH USDKRW USDSGD USDTWD USDINR USDIDR USDTHB USDMYR USDPHP USDMXN USDBRL USDZAR
+    SPX NDX RTY SX5E DAX FTSE N225 TOPIX HSI HSCEI CSI300 KOSPI TAIEX NIFTY STI ASX200 VIX
+    CRV_US_GOV_2Y CRV_US_GOV_10Y CRV_US_GOV_30Y US2Y10Y CRV_DE_GOV_10Y CRV_UK_GOV_10Y CRV_JP_GOV_10Y
+    XAUUSD XAGUSD COPPER BRENT WTI NATGAS
+""".split())
+RECENT_HOLDS = tuple(range(1, 11))
 BLOCK = 10
 PARTS = 25
 ENTRIES = BLOCK * PARTS
@@ -236,3 +245,45 @@ def run(items, asof: date, history_ids=()):
         lines.append(f"Part {doc['part']} | as of {asof} | {len(rows)} matches")
         lines.extend(line for _, line in sorted(rows))
     return docs, "\n".join(lines) + "\n", year
+
+
+def recent(items, asof: date):
+    """Windows of the main markets that went the same way in each of the last five years.
+
+    The other half of an either-or list (his words, 1 Jan 2027): a window belongs there
+    if it meets the 90% rule or this one. Every 5/5 window is kept. The page applies the
+    size filter and leaves out what the 90% rule already lists.
+    """
+    doc = dict(version=1, asof=str(asof), holds=list(RECENT_HOLDS), lookbacks=list(LOOKBACKS), series=[])
+    lines = [f"Right in each of the last 5 years | main markets | as of {asof} | best hold per entry, 5Y median past the size filter"]
+    found = []
+    for meta, original in _through(items, asof):
+        if meta["id"] not in MAIN:
+            continue
+        s = _commodity(original)
+        days, exact = sessions(meta.get("calendar"), asof)
+        targets = np.array([[shift_year(d, j) for j in range(1, YEARS+1)] for d in days[:ENTRIES]], dtype="datetime64[D]")
+        moves = np.stack([np.rint(s.windows(targets, h) * s.scale) for h in RECENT_HOLDS], axis=-2)
+        five = moves[..., :5]
+        way = (five > 0).all(axis=-1).astype(int) - (five < 0).all(axis=-1)
+        rows = []
+        for i, j in np.argwhere(way).tolist():
+            start = i // BLOCK * BLOCK
+            near = way[max(start, i-1):min(start+BLOCK, i+2), max(0, j-1):j+2]
+            rows.append([i, j, int((near == way[i, j]).sum()) - 1, near.size - 1, _trim(moves[i, j])])
+        name = meta.get("name") or meta["id"]
+        group = meta.get("group") or meta.get("asset_class") or "Other"
+        doc["series"].append(dict(id=meta["id"], name=name, group=group, unit=s.label, scale=s.scale, cal=exact,
+                                  last=str(s.d[-1]), status=meta.get("status") or "", stale=meta.get("stale") or 0,
+                                  days=list(map(str, days)), rows=rows))
+        score = evaluate(moves, s.label, s.scale)
+        med = score["med"][..., 1]
+        good = (way != 0) & (np.abs(med) >= MINIMUM.get(s.label, 0.3) * s.scale)
+        for i in np.flatnonzero(good.any(axis=1)).tolist():
+            j = min(np.flatnonzero(good[i]).tolist(), key=lambda h: (*_rank(score, (i, h)), -abs(med[i, h]), h))
+            fields = [meta["id"], group, "UP" if way[i, j] > 0 else "DN", str(days[i]), str(days[i+RECENT_HOLDS[j]]), f"{RECENT_HOLDS[j]}D"]
+            fields += [f"{n}Y {k}/{n} {m/s.scale:+g}{s.label}" if k >= 0 else f"{n}Y —"
+                       for n, k, m in zip(LOOKBACKS, score["hit"][i, j], score["med"][i, j])]
+            found.append((str(days[i]), meta["id"], " | ".join(fields)))
+    lines += [line for *_, line in sorted(found)]
+    return doc, "\n".join(lines) + "\n"

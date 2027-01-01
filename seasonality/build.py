@@ -201,6 +201,11 @@ def build(index, rows, out: Path):
         (out / "signals_summary.txt").write_text(lines)
         meta["signal_blocks"] = [{k: part[k] for k in ("part", "from", "to")} for part in year["parts"]]
         signal_files = [f"signals_{doc['part']}.json" for doc in docs] + ["signals_year.json", "signals_summary.txt"]
+        last_five, recent_lines = signals.recent(items, asof)
+        write(out / "signals_recent.json", last_five)
+        (out / "signals_recent_summary.txt").write_text(recent_lines)
+        signal_files += ["signals_recent.json", "signals_recent_summary.txt"]
+        meta["signal_recent"] = len(last_five["series"])
         print(f"signals: {len(docs[0]['series'])} series in {time.monotonic()-start:.2f} s", file=sys.stderr)
     except Exception as exc:  # noqa: BLE001 - this optional view must never fail the tab
         print(f"signals failed: {type(exc).__name__}", file=sys.stderr)
