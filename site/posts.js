@@ -116,7 +116,7 @@
     const c = JSON.parse(decodeURIComponent(a.href.match(CARD)[1])), d = document.createElement('details');
     if (!c.t || !Array.isArray(c.l)) throw new Error();
     const links = (c.s || []).filter((s) => /^https?:\/\//i.test(s[1])).map((s) => `<a href="${safe(s[1])}" target="_blank" rel="noopener noreferrer">${safe(s[0])}</a>`);
-    d.className = 'px-card';
+    d.className = 'px-card'; d.open = !!a.closest('.nt-card');
     d.innerHTML = `<summary><b>${safe(c.t)}</b>${c.f ? `<span class="muted"> ${safe(c.f)}</span>` : ''}</summary>${c.l.map(([k, w]) => `<p>${k ? `<b>${safe(k)}</b> ` : ''}${safe(w)}</p>`).join('')}${links.length ? `<p class="muted">Sources: ${links.join(', ')}</p>` : ''}`;
     return d;
   }

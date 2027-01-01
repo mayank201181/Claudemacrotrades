@@ -209,14 +209,31 @@
     }
     return rows.some((r) => r.card) ? { head: [...head.cells], rows } : null;
   }
+  // Everything in a card stands open (owner's ask, 1 Jan 2027, 16:43 SGT: "The card should not contain another sources card beneath it"):
+  // first what happened after the earlier cases, then the line with the sources. A first cell that is one <em> gets a blue box: odds of
+  // 60% or more one way, clearly above ordinary days; the writer decides, and the card opens with the odds.
+  function openFoot(small) {
+    const src = document.createElement('p'), after = document.createElement('div'); let to = src;
+    src.className = 'nt-src'; after.className = 'nt-after';
+    for (const c of [...small.childNodes]) {
+      if (/^(B|STRONG)$/.test(c.nodeName)) {
+        const first = /^What happened afterwards/i.test(flat(c));
+        if (first || to !== src) { to = document.createElement('p'); if (first) to.className = 'nt-h'; after.appendChild(to); }
+      }
+      to.appendChild(c);
+    }
+    return `${after.firstChild ? after.outerHTML : ''}${flat(src) ? src.outerHTML : ''}`;
+  }
   const inner = (cell) => { const d = document.createElement('div'); d.innerHTML = cell.innerHTML; return tidy(d); };
   function tableHtml(t, canGo) {
     const market = (cell, opens) => {
-      const d = inner(cell), b = d.querySelector('b,strong'), way = flat(b).match(/[▲▼]/)?.[0];
+      const d = inner(cell), only = d.children.length === 1 && flat(d.firstChild) === flat(d) ? d.firstElementChild : null;
+      if (only?.nodeName === 'EM') { const s = document.createElement('span'); s.className = 'nt-box'; s.append(...only.childNodes); only.replaceWith(s); }
+      const b = d.querySelector('b,strong'), way = flat(b).match(/[▲▼]/)?.[0];
       if (b) { b.className = `nt-m${way ? (way === '▲' ? ' pos' : ' neg') : ''}`; if (opens) { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-expanded', 'false'); } }
       return d.innerHTML;
     };
-    const card = (cell) => { const text = inner(cell), small = lastLine(text); return `<div class="tt-item nt-card"><div class="tt-text">${tidy(text).innerHTML}</div>${foot(tidy(small), text, canGo)}</div>`; };
+    const card = (cell) => { const text = inner(cell), small = lastLine(text); return `<div class="tt-item nt-card"><div class="tt-text">${tidy(text).innerHTML}</div>${openFoot(tidy(small))}</div>`; };
     return `<table class="nt"><thead><tr>${t.head.map((c) => `<th scope="col">${inner(c).innerHTML}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) =>
       `<tr${r.card ? ' class="nt-row"' : ''}>${r.cells.map((c, i) => `<td>${i ? inner(c).innerHTML : market(c, !!r.card)}</td>`).join('')}</tr>${
         r.card ? `<tr class="nt-more"><td colspan="${t.head.length}">${card(r.card)}</td></tr>` : ''}`).join('')}</tbody></table>`;
