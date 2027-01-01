@@ -31,7 +31,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     const p = await (await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: scale })).newPage();
     const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
     await p.clock.install({ time: new Date('2026-12-25T10:05:00Z') });
-    await p.addInitScript((t) => { localStorage.setItem('tab', t); sessionStorage.setItem('page', 'neon_writer'); localStorage.setItem('visitorName', 'Ann'); localStorage.setItem('tradesDevice', 'd'.repeat(32)); }, tab);
+    await p.addInitScript((t) => { localStorage.setItem('tab', t); sessionStorage.setItem('page', 'neon_writer ' + new Date(Date.now() + 288e5).toISOString().slice(0, 10)); localStorage.setItem('visitorName', 'Ann'); localStorage.setItem('tradesDevice', 'd'.repeat(32)); }, tab);
     const stub = `window.__calls=[];(()=>{const F=${JSON.stringify(FEEDS)},G=${JSON.stringify(GROK)},T=${JSON.stringify(TRADES)};
       const read=(fn,a)=>fn==='dash_grok_live'?G.filter(r=>!a.p_before||r.sent_at<a.p_before).slice(0,a.p_limit)
         :fn==='dash_feed_index'||fn==='dash_share_feed_index'?[...new Set(F.filter(r=>r.family===a.p_family).map(r=>r.d))].map(d=>({d,sources:F.filter(r=>r.family===a.p_family&&r.d===d).map(r=>r.source)}))

@@ -20,7 +20,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   const w = new JSDOM(html, { url, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() }).window;
   const RealDate = w.Date, at = Date.parse(now), calls = [];
   w.Date = class extends RealDate { constructor(...a) { if (a.length) super(...a); else super(at); } static now() { return at; } };
-  for (const [k, v] of Object.entries(storage)) (k === 'page' ? w.sessionStorage : w.localStorage).setItem(k, v);
+  for (const [k, v] of Object.entries(storage)) (k === 'page' ? w.sessionStorage : w.localStorage).setItem(k, k === 'page' && !v.includes(' ') ? `${v} ${new RealDate(at + 288e5).toISOString().slice(0, 10)}` : v);
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   w.scrollTo = () => {};
   w.fetch = async () => ({ ok: false, status: 404, json: async () => null, text: async () => '' });
@@ -84,6 +84,8 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   older('antigravity_opus_writer');
   await until(() => /Made-up antigravity_opus_writer 2026-12-25/.test(o.feedText()), 'old Hybrid page');
   assert.deepEqual(o.days('#feedDate'), ['2026-12-25']);
+  // The same day keeps the page he was reading; a tab left open from the day before starts on the one page again.
+  for (const [page, first] of [['neon_writer 2026-12-26', 'neon_writer'], ['neon_writer 2026-12-25', 'opus_writer']]) { const k = load('https://desk.test/', { storage: { page } }); await until(() => k.feedText().includes(`Made-up ${first} 2026-12-26`), page); }
   const kept = load('https://desk.test/', { storage: { page: 'antigravity_opus_writer' } });
   await until(() => /Made-up opus_writer 2026-12-26/.test(kept.feedText()), 'Opus 5.6, not Hybrid');
   for (const page of ['carbon', 'antigravity_writer']) {
@@ -103,7 +105,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   assert.equal($('#app').classList.contains('notes-shut'), false);
   assert.ok($('#modelSeg [data-model="fable"]').classList.contains('active'));
   o.press('opus');
-  assert.equal(o.w.localStorage.getItem('model'), 'opus'); assert.equal(o.w.sessionStorage.getItem('page'), 'opus_writer');
+  assert.equal(o.w.localStorage.getItem('model'), 'opus'); assert.equal(o.w.sessionStorage.getItem('page'), 'opus_writer 2026-12-26');
   $('#mainTabs [data-tab="themes"]').click();
   assert.ok($('#modelSeg [data-model="opus_writer"]').classList.contains('active'));
   await until(() => /Made-up opus_writer 2026-12-26/.test(o.feedText()), 'Opus 5.6 again');

@@ -93,8 +93,8 @@
   const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
   const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
-  // A new visit opens the first button, Opus 5.6 (his words, 1 Jan 2027: "put Opus 5.6 first and then Neon in the news page"; Neon came first from 30 Dec); a reload of the same visit stays on the page he was reading.
-  const visit = (v) => { try { return v ? sessionStorage.setItem('page', v) : sessionStorage.getItem('page'); } catch { return null; } };
+  // A new visit opens the first button, Opus 5.6 (his words, 1 Jan 2027: "put Opus 5.6 first and then Neon in the news page"; Neon came first from 30 Dec); a reload on the same day stays on the page he was reading, a tab left open from an earlier day starts on Opus 5.6.
+  const visit = (v) => { try { const day = new Date(Date.now() + 288e5).toISOString().slice(0, 10), [page, on] = (sessionStorage.getItem('page') || '').split(' '); return v ? sessionStorage.setItem('page', `${v} ${day}`) : on === day ? page : null; } catch { return null; } };
   if (!ONE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || ['debates', 'tradeideas'].includes(state.tab)) state.tab = 'themes';
   const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !ONE && onThemes();
@@ -820,7 +820,7 @@
     else { state.book = m; store('model', m); }
     state.date = null; state.open.clear(); syncChrome(); render();
   }
-  // News is one page, Opus 5.6; Neon's own page stands behind a plus sign, and a second tap closes it (owner's ask, 1 Jan 2027, 16:16 SGT).
+  // News is one page, Opus 5.6; Neon's own page stands behind a bare plus sign, its name shows only while it is open, and a second tap closes it (owner's asks, 1 Jan 2027, 16:16 and 17:33 SGT).
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model === 'neon_writer' && ownThemes() && state.page === 'neon_writer' && !$('#modelSeg [data-model="opus_writer"]').hidden ? 'opus_writer' : b.dataset.model)));
   document.querySelectorAll('.tt-about').forEach((b) => (b.onclick = () => { notesOpen = !notesOpen; syncChrome(); }));
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
@@ -1288,7 +1288,7 @@
     if (family === 'takeaways' && onThemes()) {
       // The day of the page in plain sight, and whether it is an earlier morning's (30 Dec 2026).
       const past = key < sgtToday(), newest = key === fs.index[0]?.d;
-      const day = DAILY.includes(state.model) && ownThemes() && state.tab !== 'olderpages' ? `<p data-day class="page-day${past ? ' past' : ''}"><b>${esc(SOURCE_NAME[src])}, ${past ? '' : 'today, '}${esc(dayLabel(key))}</b>${past ? newest ? ` · today's page is not up yet` : ' · an earlier page' : parts[0].sent_at ? ` · up since ${esc(mailTime(parts[0]))} SGT` : ''}</p>` : '';
+      const day = DAILY.includes(state.model) && ownThemes() && state.tab !== 'olderpages' ? `<p data-day class="page-day${past ? ' past' : ''}"><b>${esc(SOURCE_NAME[src])}, ${past ? '' : 'today, '}${esc(dayLabel(key))}</b>${past ? newest ? ` · today's page is not up yet` : ' · an earlier page' : parts[0].sent_at ? ` · up since ${esc(mailTime(parts[0]))}` : ''}</p>` : '';
       $('#feedBody').innerHTML = day + which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
       window.MacroDeskPosts?.items($('#feedBody'));
       window.MacroDeskLinks?.dress($('#feedBody'));
