@@ -85,7 +85,7 @@ function load(page) {
   // The Opus page as data has the same form.
   $('#sourceTabs [data-tab="olderpages"]').click(); o.press('opus');
   await until(() => /Kappa/.test($('#themesBody').textContent), 'Opus page');
-  assert.deepEqual(o.heads('#themesBody'), ['New in the last 24 hours', 'Miscellaneous']);
+  assert.deepEqual(o.heads('#themesBody'), ['New in the last 24 hours 1', 'Miscellaneous 1']);
   assert.match($('#themesBody [data-about]').textContent, /Key line/); assert.match($('#themesBody .tt-days').textContent, /Kappa[\s\S]*Lambda[\s\S]*Left out/);
   assert.doesNotMatch($('#themesBody').textContent, LABELS);
   $('#mainTabs [data-tab="themes"]').click(); o.press('neon_writer');
