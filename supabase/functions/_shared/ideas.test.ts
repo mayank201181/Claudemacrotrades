@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, type Idea, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
+import { advance, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -31,7 +31,7 @@ test('checks: his limits and nothing else', () => {
   assert.equal(checkIdea(idea({ target: { atr: .5 }, stop: { atr: 1 }, odds: { target: .75, stop: .2, time: .05 } }), '2027-01-04'), '', 'half to one is fine when the odds carry it');
   assert.match(checkIdea(idea({ stop: undefined }), '2027-01-04'), /stop needs/);
 });
-test('entry is the close of the first full hour that starts after the post', () => {
+test('without a live price for hours: the close of the first full hour that starts after the post', () => {
   const r = go([hour(0, 990), hour(1, 1000), hour(2, 1010)]);
   assert.equal(r.status, 'open'); assert.equal(r.s.entry, 1000); assert.equal(r.s.entry_at, T0 + 2 * HOUR);
   near(r.s.atr!, 100); assert.deepEqual([r.s.lv![0].stop, r.s.lv![0].target], [900, 1200]); near(r.s.r!, .1); near(r.s.loss!, 1.3); near(r.s.ev!, .38);
@@ -197,8 +197,55 @@ test('S&P overnight: the future less the gap at the cash close, marked as an est
   assert.equal(overnight(cash, fut.map((x) => ({ ...x, ts: x.ts + 7 * DAY })), until).length, cash.length, 'no estimate without the gap at the close');
   const SPX = market('SPX')!, posted = T0 + 72.5 * HOUR, vol = [b(T0 + 60 * HOUR, 17), b(T0 + 72 * HOUR, 17)];
   const o = idea({ market: 'SPX', until, stop: undefined, target: undefined, odds: undefined, option: { quoted_at: new Date(T0 + 69 * HOUR).toISOString(), legs: [{ cp: 'put', side: 'buy', level: 6900, iv: .16 }], ends: [{ p: .5, pct: 102 }, { p: .5, pct: 90 }] } });
-  const r = advance({ ...row(o), posted }, SPX, { h: all, d: daily, vol, rate: .04, div: .012 }, T0 + 74.5 * HOUR) as Row;
+  const r = advance({ ...row(o), posted, s: { q: { px: 7029, at: T0 + 73.9 * HOUR, est: true } } }, SPX, { h: all, d: daily, vol, rate: .04, div: .012, q: { px: 7030, at: T0 + 74 * HOUR, est: true } }, T0 + 74.5 * HOUR) as Row;
   assert.equal(r.status, 'open'); assert.equal(r.s.entry, 7030); assert.equal(r.s.entry_at, T0 + 74 * HOUR); assert.equal(r.s.entry_est, true);
   const c = advance(r, SPX, { h: [...all, b(T0 + 86.5 * HOUR, 7000)], d: daily, vol: [...vol, b(T0 + 86 * HOUR, 17)] }, T0 + 88 * HOUR) as Row;
   assert.equal(c.s.last, 7000); assert.equal(c.s.last_est, false, 'the cash price takes over'); assert.ok(c.s.r! > 0);
+});
+
+test('live entry: the first price after the post, never an earlier one, and no requote of a shut market', () => {
+  const ES = market('ESH27')!, at = T0 + HOUR / 2, M = 60000, run = (r: Row, m: typeof ES, q: { px: number; at: number } | null, now: number, h: Bar[] = []) => advance(r, m, { h, d: daily, q }, now);
+  const w = row(idea({ market: 'ESH27' }));
+  assert.match(run(w, ES, { px: 1000, at: at - 1 }, at + 5 * M) as string, /live price/, 'a late price from before the post');
+  const r = run(w, ES, { px: 1000, at: at + M }, at + 15 * M) as Row;
+  assert.deepEqual([r.status, r.s.entry, r.s.entry_at, r.s.read_at], ['open', 1000, at + M, at + 15 * M]); near(r.s.atr!, 100);
+  // the hour of the entry: its high may be older, so only its close counts; the next hour counts in full
+  let n = advance(r, ES, { h: [hour(0, 1010, 1300)], d: daily }, T0 + 2 * HOUR) as Row; assert.equal(n.status, 'open'); assert.equal(n.s.last, 1010);
+  n = advance(n, ES, { h: [hour(0, 1010, 1300), hour(1, 1010, 1300)], d: daily }, T0 + 3 * HOUR) as Row; assert.equal(n.s.exit_why, 'target');
+  // an index or a currency must have moved since the first price read
+  const a = run(row(), HSI, { px: 1000, at: at + M }, at + 2 * M) as Row; assert.deepEqual([a.status, a.s.q!.px], ['waiting', 1000]);
+  assert.match(run(a, HSI, { px: 1000, at: at + 9 * M }, at + 10 * M) as string, /live price/);
+  const b = run(a, HSI, { px: 1001, at: at + 11 * M }, at + 12 * M) as Row; assert.deepEqual([b.s.entry, b.s.entry_at, b.s.q], [1001, at + 11 * M, undefined]);
+});
+test('orders: a limit at its level, a stop order at its level or worse, void when never reached', () => {
+  const ES = market('ESH27')!, at = T0 + HOUR / 2, M = 60000, mk = (order: Idea['order'], x: Partial<Idea> = {}) => row(idea({ market: 'ESH27', order, ...x }));
+  const go2 = (r: Row, px: number, t: number, h: Bar[] = [], now = at + t * M + 60000) => advance(r, ES, { h, d: daily, q: { px, at: at + t * M } }, now) as Row;
+  let r = go2(mk({ when: 'below', level: 980 }), 1000, 1); assert.equal(r.status, 'waiting');
+  r = go2(r, 975, 5); assert.deepEqual([r.status, r.s.entry, r.s.entry_at], ['open', 980, at + 5 * M]);
+  assert.equal(go2(mk({ when: 'below', level: 980 }), 970, 1).s.entry, 970, 'already there: at the market');
+  r = go2(go2(mk({ when: 'above', level: 1020 }), 1000, 1), 1025, 5); assert.equal(r.s.entry, 1025);
+  r = go2(go2(mk({ when: 'below', level: 980 }), 1000, 1), 1000, 170, [hour(0, 1000, 1005, 900), hour(1, 1000, 1005, 978)]); assert.deepEqual([r.s.entry, r.s.entry_at], [980, T0 + 2 * HOUR], 'touched between two readings; the hour of the post does not count');
+  assert.match((go2(mk({ when: 'below', level: 980, until: '2027-01-05' }), 1000, 1, [], endOf('2027-01-05') + 2 * HOUR)).s.void_why!, /not reached/);
+  assert.match(checkIdea(idea({ order: { when: 'below', level: 980, until: '2027-03-01' } }), '2027-01-04'), /order.until/);
+  assert.match(checkIdea(idea({ order: { when: 'below', level: 980 }, stop: { level: 990 } }), '2027-01-04'), /between stop and target/);
+  assert.equal(checkIdea(idea({ order: { when: 'below', level: 980 } }), '2027-01-04'), '');
+});
+test('a close is at the live price too, after every hour before it', () => {
+  const ES = market('ESH27')!, r = go([hour(1, 1000), hour(2, 1050)]), ask = T0 + 3.2 * HOUR, c = { ...r, s: { ...r.s, ask } }, q = { px: 1040, at: T0 + 3.5 * HOUR }, h = [hour(1, 1000), hour(2, 1050)];
+  const x = advance(c, ES, { h, d: daily, q }, T0 + 3.6 * HOUR) as Row; assert.deepEqual([x.status, x.s.exit, x.s.exit_at, x.s.exit_why], ['closed', 1040, q.at, 'model']);
+  const late = { px: 1040, at: T0 + 4.1 * HOUR }, y = advance(c, ES, { h: [...h, hour(3, 890)], d: daily, q: late }, T0 + 4.2 * HOUR) as Row; assert.equal(y.status, 'open', 'the hour before is not known yet');
+  assert.equal((advance(y, ES, { h: [...h, hour(3, 890)], d: daily, q: late }, T0 + 4.4 * HOUR) as Row).s.exit_why, 'stop');
+});
+test('quotes: session only, index from its future, pairs', () => {
+  const j = (px: number, t: number) => ({ chart: { result: [{ meta: { regularMarketPrice: px, regularMarketTime: t, currentTradingPeriod: { regular: { start: 100, end: 200 } } } }] } });
+  assert.deepEqual(quote(j(5, 150)), { px: 5, at: 150000 }); assert.equal(quote(j(5, 230)), null); assert.equal(quote(null), null);
+  const b = (ts: number, c: number): Bar => ({ ts, o: c, h: c + 2, l: c - 2, c, live: true }), cash = Array.from({ length: 7 }, (_, k) => b(T0 + (14.5 + k) * HOUR, 7000)), fut = Array.from({ length: 22 }, (_, i) => b(T0 + i * HOUR, 7060)), f = { px: 7070, at: T0 + 21.5 * HOUR };
+  assert.deepEqual(indexQuote({ px: 7000, at: T0 + 21 * HOUR }, f, cash, fut, '2027-01-29'), { px: 7010, at: f.at, est: true });
+  assert.equal(indexQuote({ px: 7001, at: T0 + 20 * HOUR }, { px: 7070, at: T0 + 20.2 * HOUR }, cash, fut, '2027-01-29')!.px, 7001, 'in New York hours the index itself');
+  const p = market('GCJ27/SIH27')!; near(spreadQuote(p, { px: 3500, at: 10 }, { px: 50, at: 20 })!.px, 70); assert.equal(spreadQuote(p, { px: 3500, at: 10 }, { px: 50, at: HOUR }), null);
+});
+test('a correction changes words only and keeps the old ones', () => {
+  const c = { n: 1, do: 'fix' as const, why: 'A date was wrong.' }, f = fixText(idea(), { ...c, text: { why: { catalyst: 'New.' } } }) as { text: Idea; was: Idea };
+  assert.deepEqual(Object.keys(f.text.why), ['fundamental', 'catalyst']); assert.deepEqual(f.was.why, idea().why);
+  assert.match(fixText(idea(), { ...c, text: { stop: { level: 1 } } as never }) as string, /nothing else/); assert.match(fixText(idea(), c) as string, /nothing else/);
 });

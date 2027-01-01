@@ -2,7 +2,8 @@
 // function dash-ideas, by scripts/trade_ideas (the sheet the models read) and by the tests. No database and no network here.
 //   - a cash idea names a market of MARKETS, a side, a stop and a target (each as ATR or as a level), a last day, three odds
 //     (target first, stop first, time runs out) and its reasons; an option idea is a bought call, put or spread;
-//   - entry is the close of the first full hour of trading that starts after the idea was posted, whatever the market's hours;
+//   - entry is the first live price after the idea was posted, never an earlier one (his words 1 Jan 2027, 09:32 SGT: "enter it wherever the market is"),
+//     or, if the model posts an order, the moment its level trades;
 //   - target on touch, stop on an hourly close and booked at that close, both in one hour = the stop (his decision of 23 Oct 2026);
 //   - expected value counts a stop at what it loses on average under that rule (`lossOf`), not at 1R;
 //   - the odds are the model's own judgment. The code only sets beside them what history gave for the same stop and target,
@@ -122,9 +123,10 @@ export type Idea = {
   option?: { quoted_at: string; legs: Leg[]; ends: { p: number; pct: number }[] };
   why: Record<string, string>; steps?: string[]; wrong: string; links?: { t: string; u: string }[];
   hedge?: { covers: string; cost: string; saves: string; review: string; plan: string }; // his words 30 Dec 2026, 15:42 SGT
+  order?: { when: 'above' | 'below'; level: number; until?: string }; // enters only when the market trades there
   base?: unknown; name?: string; cls?: string; dp?: number; kind?: 'curve' | 'ratio'; note?: string;
 };
-export type Change = { n: number; do: 'close' | 'stop' | 'target' | 'until' | 'keep'; level?: number; until?: string; why: string; odds?: { target: number; stop: number; time: number; time_r?: number } };
+export type Change = { n: number; do: 'close' | 'stop' | 'target' | 'until' | 'keep' | 'fix'; text?: Partial<Pick<Idea, 'why' | 'wrong' | 'steps' | 'links'>>; level?: number; until?: string; why: string; odds?: { target: number; stop: number; time: number; time_r?: number } };
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isDay = (s: unknown) => typeof s === 'string' && /^20\d\d-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s));
@@ -153,6 +155,12 @@ export function checkIdea(i: Idea, today: string): string {
     if (gap.length) return `a hedge says what it covers, what it costs, what loss it saves and the plan; missing: ${gap.join(', ')}`;
     if (!(Date.parse(h.review) > 0) || !/T/.test(h.review) || Date.parse(h.review) > endOf(i.until)) return 'hedge.review is the time it will be looked at again, before its last day, such as 2027-01-13T14:00:00Z';
   }
+  if (i.order) {
+    const o = i.order, dir = i.side === 'short' ? -1 : 1;
+    if (!['above', 'below'].includes(o.when) || !num(o.level) || (!m.curve && o.level <= 0)) return 'order needs when (above or below) and level: it enters once the market trades at that level or beyond';
+    if (o.until != null && (!isDay(o.until) || o.until < today || o.until > i.until)) return 'order.until is a day from today to the last day of the idea';
+    if (!i.option && ((num(i.stop?.level) && dir * (o.level - i.stop!.level!) <= 0) || (num(i.target?.level) && dir * (i.target!.level! - o.level) <= 0))) return 'the order level must lie between stop and target';
+  }
   if (i.option) {
     if (!m.vol) return `options are priced only on ${MARKETS.filter((x) => x.vol).map((x) => x.code).join(', ')}`;
     const L = i.option.legs, E = i.option.ends;
@@ -175,7 +183,7 @@ export function checkIdea(i: Idea, today: string): string {
 }
 
 // A hedge whose review time has passed and about which nothing was decided since. The first round after the event must say keep, close or change.
-export const reviewDue = (r: Row & { log: { at: number }[] }, now: number) => ['waiting', 'open'].includes(r.status) && !!r.body.hedge && Date.parse(r.body.hedge.review) <= now && !r.log.some((l) => l.at >= Date.parse(r.body.hedge!.review));
+export const reviewDue = (r: Row & { log: { at: number; do?: string }[] }, now: number) => ['waiting', 'open'].includes(r.status) && !!r.body.hedge && Date.parse(r.body.hedge.review) <= now && !r.log.some((l) => l.do !== 'fix' && l.at >= Date.parse(r.body.hedge!.review));
 
 // ---------- risk budget ----------
 // His words, 30 Dec 2026, 15:40 SGT: 50R a year for each book; 1R a trade as a rule, 0.5R or 2R by conviction, no number of trades to reach;
@@ -234,7 +242,8 @@ export function spreadBars(m: Market, a: Bar[], b: Bar[]): Bar[] {
 // level is the future less the gap between the two at the cash close, the median of the last three closes. Such an hour is an estimate (`est`). Hours that
 // touch 09:30 to 16:00 New York never come from the future, nor does anything after the cash close of an option's last day, which settles there.
 export const OVERNIGHT_FROM = Date.parse('2026-12-31T07:00:00Z'); // no entry at an hour that was already known when the rule began
-export function overnight(cash: Bar[], fut: Bar[], until: string): Bar[] {
+// The gap in force at a moment outside New York hours, or null.
+function gapAt(cash: Bar[], fut: Bar[]): (ts: number) => number | null {
   const NY = 'America/New_York', f = new Map(fut.filter(isLive).map((x) => [x.ts, x.c])), days = new Map<string, Bar>(), local = (t: number) => new Date(t + tzOffset(t, NY));
   for (const b of cash) if (isLive(b)) days.set(local(b.ts).toISOString().slice(0, 10), b);
   const gaps: { at: number; v: number }[] = [];
@@ -242,14 +251,61 @@ export function overnight(cash: Bar[], fut: Bar[], until: string): Bar[] {
     const at = Math.floor((b.ts + HOUR) / HOUR) * HOUR, q = f.get(at - HOUR);
     if ([13, 16].includes(local(at).getUTCHours()) && q != null && Math.abs(q / b.c - 1) < .03) gaps.push({ at, v: q - b.c });
   }
-  const stop = zonedTime(until, 16, 0, NY), out = [...cash];
+  return (ts) => {
+    const a = local(ts), min = a.getUTCHours() * 60 + a.getUTCMinutes(), three = gaps.filter((g) => g.at <= ts).slice(-3), last = three.at(-1), seen = cash.findLast((b) => b.ts < ts);
+    return (min >= 570 && min < 960) || !last || ts - last.at > 5 * DAY || seen!.ts > last.at ? null : median(three.map((y) => y.v).sort((p, q) => p - q));
+  };
+}
+export function overnight(cash: Bar[], fut: Bar[], until: string): Bar[] {
+  const NY = 'America/New_York', stop = zonedTime(until, 16, 0, NY), out = [...cash], gap = gapAt(cash, fut);
   for (const x of fut) {
-    const a = local(x.ts), h = a.getUTCHours(), three = gaps.filter((g) => g.at <= x.ts).slice(-3), last = three.at(-1), seen = cash.findLast((b) => b.ts < x.ts);
-    if (!isLive(x) || x.ts < OVERNIGHT_FROM || x.ts >= stop || (h >= 9 && h < 16) || !last || x.ts - last.at > 5 * DAY || seen!.ts > last.at) continue;
-    const g = median(three.map((y) => y.v).sort((p, q) => p - q)), v = (p: number) => round(p - g, 2);
+    if (!isLive(x) || x.ts < OVERNIGHT_FROM || x.ts >= stop || new Date(x.ts + tzOffset(x.ts, NY)).getUTCHours() === 9) continue;
+    const g = gap(x.ts);
+    if (g == null) continue;
+    const v = (p: number) => round(p - g, 2);
     out.push({ ts: x.ts, o: v(x.o), h: v(x.h), l: v(x.l), c: v(x.c), live: true, est: true });
   }
   return out.sort((p, q) => p.ts - q.ts);
+}
+// ---------- the live price ----------
+// The last trade of Yahoo's answer with its own time, if it fell into the venue's session (not the official close printed afterwards). Futures come 10 to 20
+// minutes late, and some cash indices too. Nothing is entered at a price from before the idea stood on the page, so a late feed only delays the
+// moment at which the entry becomes visible, never the time and level of the entry itself.
+export type Quote = { px: number; at: number; est?: boolean };
+// deno-lint-ignore no-explicit-any
+export function quote(j: any): Quote | null {
+  const m = j?.chart?.result?.[0]?.meta, r = m?.currentTradingPeriod?.regular, px = m?.regularMarketPrice, at = m?.regularMarketTime;
+  return px > 0 && at > 0 && (!r || (at >= r.start && at <= r.end)) ? { px, at: at * 1000 } : null;
+}
+// An index whose cash market is shut, from its future.
+export function indexQuote(cash: Quote | null, fut: Quote | null, hc: Bar[], hf: Bar[], until: string): Quote | null {
+  const g = fut && (!cash || fut.at > cash.at) && fut.at < zonedTime(until, 16, 0, 'America/New_York') ? gapAt(hc, hf)(fut.at) : null;
+  return g == null ? cash : { px: round(fut!.px - g, 2), at: fut!.at, est: true };
+}
+export function spreadQuote(m: Market, a: Quote | null, b: Quote | null): Quote | null {
+  if (!a || !b || Math.abs(a.at - b.at) > 15 * 60000) return null;
+  const bar = (x: Quote): Bar => ({ ts: 0, o: x.px, h: x.px, l: x.px, c: x.px, live: true }), s = spreadBars(m, [bar(a)], [bar(b)])[0];
+  return { px: s.c, at: Math.min(a.at, b.at) };
+}
+const dated = (m: Market): boolean => (m.legs ? m.legs.every(dated) : !!m.last);
+// May this price be used for a decision taken at `from`? A future's last trade is a trade. Indices, funds and currencies are also requoted while they are
+// shut, so they must have moved since the first price read after `from`, which is kept in `s.q`.
+const moved = (s: State, m: Market, q: Quote | null | undefined, from: number) => !!q && q.at >= from && (dated(m) || (!!s.q && s.q.at >= from && q.at > s.q.at && q.px !== s.q.px));
+const first = (s: State, q: Quote | null | undefined, from: number) => !!q && q.at >= from && !(s.q && s.q.at >= from);
+const LATE = 3 * HOUR; // without a usable live price for so long, the first full hourly close after the post is taken, as before 1 Jan 2027
+function entryAt(row: Row, m: Market, h: Bar[], q: Quote | null | undefined, now: number): Quote | null {
+  const o = row.body.order, s = row.s, ok = moved(s, m, q, row.posted);
+  if (!o) {
+    if (ok) return q!;
+    const b = firstHour(h, row.posted);
+    return b && now - b.ts - HOUR > LATE ? { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) } : null;
+  }
+  const up = o.when === 'above', hit = (x: number) => (up ? x >= o.level : x <= o.level), worse = (x: number) => (up ? Math.max(o.level, x) : Math.min(o.level, x));
+  // Buy below or sell above the market (a limit) fills at its level; buy above or sell below (a stop order) at its level or where the market already is.
+  const limit = !row.body.option && up === (row.body.side === 'short');
+  const b = h.find((x) => x.ts >= row.posted && hit(m.legs ? x.c : up ? x.h : x.l)), live = ok && hit(q!.px) ? q! : null;
+  if (b && (!live || b.ts + HOUR < live.at)) return { px: limit || row.body.option ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR, ...(b.est ? { est: true } : {}) };
+  return live && { ...live, px: limit && s.q && !hit(s.q.px) ? o.level : live.px };
 }
 // Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday. A day with gaps, fewer than 60% of the usual number of common
 // hours, is no session: its range would be too small and its close too early.
@@ -318,12 +374,13 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
   const end = endOf(t.until);
   let last = t.was;
   for (const b of h) {
-    if (b.ts < t.from) continue;
+    if (b.ts + HOUR <= t.from) continue;
     if (b.ts + HOUR > end) break;
+    const part = b.ts < t.from; // the hour in which it was entered: its high and low may be older than the entry, so only its close counts
     last = { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) };
     const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
     if (L && t.dir * (b.c - L.stop) <= 0) return { exit: { ...last, why: 'stop' }, last };
-    if (L && t.dir * ((sym.includes('/') ? b.c : t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
+    if (L && t.dir * ((part || sym.includes('/') ? b.c : t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
     if (t.ask != null && b.ts >= t.ask) return { exit: { ...last, why: 'model' }, last };
   }
   // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.
@@ -336,10 +393,11 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
 export type State = {
   entry?: number; entry_at?: number; atr?: number; rr?: number; loss?: number; ev?: number; lv?: Lv[]; until?: string; ask?: number; last?: number; last_at?: number; r?: number;
   exit?: number; exit_at?: number; exit_why?: string; void_why?: string; K?: Strike[]; prem?: number; val?: number; vol?: number; rate?: number; div?: number; spot_exit?: number;
+  q?: Quote; read_at?: number; by?: number; // first price read after a decision; when the entry price could be read; the number under which a corrected idea goes on, this row is then not shown
   last_est?: boolean; entry_est?: boolean; exit_est?: boolean; // the index level came from the future
 };
 export type Row = { status: 'waiting' | 'open' | 'closed' | 'void'; body: Idea; posted: number; s: State };
-export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: number };
+export type Prices = { h: Bar[]; d: Bar[]; vol?: Bar[]; rate?: number; div?: number; q?: Quote | null };
 // The last volatility whose hour was over at that moment, never one from an hour still to come.
 const nearest = (h: Bar[] | undefined, at: number) => { const b = h?.filter((x) => x.ts + HOUR <= at).at(-1); return b && at - b.ts < 4 * DAY ? b.c / 100 : null; };
 const YEAR = 365 * DAY;
@@ -356,33 +414,42 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
   const gone = (why: string): Row => ({ ...row, status: 'void', s: { ...s, void_why: why } });
   if (status === 'waiting') {
     if (s.ask) return gone('withdrawn by the model before it was entered');
-    const b = firstHour(p.h, row.posted);
-    if (!b) return 'waiting for the first full hour of trading'; // also after its last day: no price at all may be a feed that is down
-    const at = b.ts + HOUR, days = sessions(given.h, p.d, m.sym, b.ts), atr = atr20(days);
+    const b = entryAt(row, m, p.h, p.q, now), last = i.order?.until ?? until;
+    if (!b) {
+      if (i.order && now > endOf(last) + HOUR) return gone(`the order level was not reached by ${last}`);
+      // also after its last day: no price at all may be a feed that is down
+      return first(s, p.q, row.posted) ? { ...row, s: { ...s, q: p.q! } } : i.order ? 'waiting for its level' : 'waiting for the first live price';
+    }
+    const at = b.at, days = sessions(given.h, p.d, m.sym, at), atr = atr20(days);
     if (at > endOf(until)) return gone('the market did not trade before its last day');
+    delete s.q; s.read_at = now;
     if (i.option) {
       const vol = nearest(p.vol, at);
       if (vol == null || p.rate == null || p.div == null) return 'no volatility, rate or dividend to price the option with';
       const then = nearest(p.vol, Date.parse(i.option.quoted_at));
       if (then == null) return 'no volatility index at the time of the quote';
-      const K = strikes(i.option.legs, then), prem = value(K, b.c, (endOf(until) - at) / YEAR, vol, p.rate, p.div);
+      const K = strikes(i.option.legs, then), prem = value(K, b.px, (endOf(until) - at) / YEAR, vol, p.rate, p.div);
       if (!(prem > 0)) return gone('the structure has no premium at the entry price');
-      const ev = optionEV(K, b.c, i.option.ends, prem);
+      const ev = optionEV(K, b.px, i.option.ends, prem);
       if (!i.hedge && !(ev > 0)) return gone(`at the entry price the option costs too much: EV ${ev.toFixed(2)} of the premium`);
-      Object.assign(s, { entry: b.c, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.c, last_at: at, ...(m.fut ? { last_est: !!b.est, entry_est: !!b.est } : {}), ...(atr ? { atr } : {}) });
+      Object.assign(s, { entry: b.px, entry_at: at, K, prem, val: prem, vol, rate: p.rate, div: p.div, ev, r: 0, last: b.px, last_at: at, ...(m.fut ? { last_est: !!b.est, entry_est: !!b.est } : {}), ...(atr ? { atr } : {}) });
     } else {
       if (atr == null) return 'fewer than 21 daily sessions for the ATR';
-      if (behind(days, p.h, b.ts)) return 'the daily prices are behind, so the ATR would be an old one';
-      const L = levels(i, b.c, atr, m);
+      if (behind(days, p.h, at)) return 'the daily prices are behind, so the ATR would be an old one';
+      const L = levels(i, b.px, atr, m);
       if (typeof L === 'string') return gone(L);
-      const loss = lossOf(m, Math.abs(b.c - L.stop) / atr), ev = EVof(L.rr, i.odds!, loss);
+      const loss = lossOf(m, Math.abs(b.px - L.stop) / atr), ev = EVof(L.rr, i.odds!, loss);
       if (!i.hedge && !(ev > 0)) return gone(`at the entry price the odds no longer pay: EV ${ev.toFixed(2)}R`);
-      Object.assign(s, { entry: b.c, entry_at: at, atr, rr: L.rr, loss, ev, lv: [{ at, stop: L.stop, target: L.target }], r: 0, last: b.c, last_at: at });
+      Object.assign(s, { entry: b.px, entry_at: at, atr, rr: L.rr, loss, ev, lv: [{ at, stop: L.stop, target: L.target }], r: 0, last: b.px, last_at: at });
     }
     status = 'open';
   }
   if (status !== 'open') return row;
-  const w = walk(p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
+  // Asked to close: at the first live price after that, once every hour before it is known. Without one, the next hourly close, as `walk` does.
+  const out = s.ask != null && moved(s, m, p.q, s.ask) && p.q!.at <= endOf(until) && !given.h.some((b) => isLive(b) && b.ts + HOUR > s.last_at! && b.ts + HOUR <= p.q!.at && !over(b, m.sym, now)) ? p.q! : null;
+  if (s.ask != null && !out && first(s, p.q, s.ask)) s.q = p.q!;
+  const w = walk(out ? p.h.filter((b) => b.ts + HOUR <= out.at) : p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
+  if (out && !w.exit && out.at > w.last!.at) { w.exit = { ...out, why: 'model' }; w.last = out; }
   if (w.last) { s.last = w.last.px; s.last_at = w.last.at; if (m.fut) s.last_est = !!w.last.est; }
   const px = w.exit?.px ?? s.last!, at = w.exit?.at ?? s.last_at!;
   if (i.option) {
@@ -421,6 +488,19 @@ export function change(row: Row, m: Market, c: Change, now: number): { s: State;
   if (c.do === 'target' && dir * (lv - s.last!) <= 0) return 'the price is already past that target; use close';
   if (c.do === 'target' && lv === L.target) return 'that is the present target';
   return { s: { ...s, lv: [...s.lv!, { at: now, stop: L.stop, target: L.target, [c.do]: lv }] }, was: L[c.do as 'stop' | 'target'], to: lv };
+}
+
+// A slip on the card, put right in place (his words 1 Jan 2027, 09:34 SGT: "this is just a correction of a mistake", not for the Changes tab). Words, figures
+// in the words and links only: whatever makes the trade (market, side, size, entry, stop, target, last day, odds) is a change of mind. The old text stays in the log.
+export function fixText(i: Idea, c: Change): { text: Partial<Idea>; was: Partial<Idea> } | string {
+  const t = c.text, keys = Object.keys(t ?? {}) as ('why' | 'wrong' | 'steps' | 'links')[];
+  if (!String(c.why ?? '').trim()) return 'why is empty: say in one line what was wrong';
+  if (!keys.length || keys.some((k) => !['why', 'wrong', 'steps', 'links'].includes(k))) return 'text holds the corrected why, wrong, steps or links, nothing else; the trade itself is changed with stop, target, until or close';
+  if (t!.why && (typeof t!.why !== 'object' || Object.entries(t!.why).some(([k, v]) => !WHY.includes(k) || typeof v !== 'string'))) return `the parts of why are ${WHY.join(', ')}, each a text`;
+  if (t!.wrong != null && !String(t!.wrong).trim()) return 'wrong is empty';
+  if ((t!.steps && !Array.isArray(t!.steps)) || (t!.links && !Array.isArray(t!.links))) return 'steps and links are lists';
+  if (JSON.stringify(t).length > 20000) return 'too long';
+  return { text: { ...t, ...(t!.why ? { why: { ...i.why, ...t!.why } } : {}) }, was: Object.fromEntries(keys.map((k) => [k, i[k] ?? null])) as Partial<Idea> };
 }
 
 // ---------- how often it happened ----------
