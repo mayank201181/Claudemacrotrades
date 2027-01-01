@@ -1,4 +1,4 @@
-// Sources grouping (19 Dec 2026). Since 1 Jan 2027 (his asks) YouTube, Podcast, Deep dives, Studies and Analytics stand in Sources, Analytics as a
+// Sources grouping (19 Dec 2026). Since 1 Jan 2027 (his asks) YouTube, Podcast, Deep dives, Studies, Asia flows and Analytics stand in Sources, Analytics as a
 // group with its own row and Movers and Watch first in it. Owner view: the row shows only while a source tab is open, Sources reopens the last one.
 // Grok share link: still one visible button, no Sources group button.
 const assert = require('node:assert/strict');
@@ -48,8 +48,8 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026;
   // the same night Asia flows then Search went after Watch, and Countries into Sources. The first six are his words of 30 Dec 2026.
-  assert.deepEqual(top, ['themes', 'grok', 'tradeideas', 'debates', 'asiaflows', 'searchBtn', 'sources', 'health', 'admin']);
-  assert.deepEqual(visible(d, '#sourceTabs button').slice(0, 7), ['analytics', 'deepdive', 'research', 'youtube', 'podcast', 'altdata', 'substack']);
+  assert.deepEqual(top, ['themes', 'grok', 'tradeideas', 'debates', 'searchBtn', 'sources', 'health', 'admin']);
+  assert.deepEqual(visible(d, '#sourceTabs button').slice(0, 8), ['analytics', 'deepdive', 'research', 'asiaflows', 'youtube', 'podcast', 'altdata', 'substack']);
   // Movers and Watch stand in Analytics since 31 Dec 2026, in his order.
   assert.deepEqual([...d.querySelectorAll('#analyticsTabs button')].map((b) => b.dataset.tab), ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades']);
   // Its button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
@@ -110,8 +110,8 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   d.querySelector('#analyticsTabs [data-tab="trend"]').textContent = 'Trend';
   await until(() => !/⚠/.test(d.querySelector(main).textContent + d.querySelector(inner).textContent), 'group warning cleared');
 
-  // Deep dives and Studies stand in the Sources row since 1 Jan 2027, and a warning on them shows on Sources.
-  for (const t of ['deepdive', 'research']) {
+  // Deep dives, Studies and Asia flows stand in the Sources row since 1 Jan 2027, and a warning on them shows on Sources.
+  for (const t of ['deepdive', 'research', 'asiaflows']) {
     press(`#sourceTabs [data-tab="${t}"]`);
     assert.deepEqual(rows(), ['sourceTabs']);
     assert.ok(on(`#sourceTabs [data-tab="${t}"]`) && on(main) && !on(inner));
@@ -119,7 +119,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     await until(() => d.querySelector(main).title === 'Behind: ' + was, 'warning from ' + t);
     assert.equal(d.querySelector(inner).textContent, 'Analytics');
     b.textContent = was; await until(() => d.querySelector(main).textContent === 'Sources', 'warning cleared');
-    assert.equal(d.querySelector('#view-feed').hidden, t === 'research', 'feed view shown');
+    assert.equal(d.querySelector('#view-feed').hidden, t !== 'deepdive', 'feed view shown');
   }
   // YouTube and Podcast stand in Sources again since 1 Jan 2027 (his ask).
   for (const t of ['youtube', 'podcast']) {
@@ -155,7 +155,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.ok(d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
   d.querySelector('#sourceTabs [data-tab="voices"]').click();
 
-  press('#mainTabs [data-tab="asiaflows"]');
+  press('#mainTabs [data-tab="themes"]');
   assert.ok(d.querySelector('#sourceTabs').hidden, 'row hides on a main tab');
   assert.ok(!d.querySelector('#mainTabs [data-group="sources"]').classList.contains('active'));
 

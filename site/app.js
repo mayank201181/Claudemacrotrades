@@ -103,16 +103,16 @@
   const pageModel = () => state.tab === 'neonnews' ? NEON : state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
   // Top-level tab buttons plus the sub-tab rows; every tab keeps its own data-tab and share link. Search stands among them
-  // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
+  // before Sources (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
-  // the tab used last in it. Since 1 Jan 2027 (his asks) everything he looks up rather than reads daily stands in Sources: Deep dives, Studies,
+  // the tab used last in it. Since 1 Jan 2027 (his asks) everything he looks up rather than reads daily stands in Sources: Deep dives, Studies, Asia flows,
   // YouTube, Podcast, and Analytics as a group inside it (`in`), with its own row in his order of 31 Dec 2026: Movers, Watch, Seasonality, Trend,
   // CFTC, Technicals, then the others as they stood. Sources reopens the tab used last in either row. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades'] },
-    sources: { row: 'sourceTabs', tabs: ['deepdive', 'research', 'youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'neonnews', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['deepdive', 'research', 'asiaflows', 'youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'neonnews', 'olderpages', 'comparison'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
   // The groups open for a tab: its own and the one that one stands in.
