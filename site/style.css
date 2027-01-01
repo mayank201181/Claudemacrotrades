@@ -1776,14 +1776,16 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .px-box img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
 .px-btn { margin-left: 6px; font-size: 12.5px; }
 .px-market svg { display: block; width: 100%; height: auto; }
-.px-market svg text { font-size: 11px; fill: var(--muted); }
+.px-market svg text { font-size: 14px; fill: var(--muted); }
+.px-market svg text.px-last { fill: var(--accent); font-weight: 700; }
+.px-market svg text.px-word { fill: var(--ink); font-size: 13px; }
+.px-mark { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; opacity: .7; }
+.px-dot { fill: var(--accent); }
 .px-market path { fill: none; stroke-linejoin: round; }
 .px-market path.px-line { stroke: var(--accent); stroke-width: 1.8; }
 .px-market path.px-mid { stroke: var(--warn); stroke-width: 1.2; }
 .px-market path.px-slow { stroke: var(--muted); stroke-width: 1.2; }
 .px-grid { stroke: var(--line); stroke-width: 1; }
-.px-zero { stroke: var(--muted); stroke-dasharray: 3 3; }
-.px-old { color: var(--warn); }
 .px-market p { margin: 4px 0 0; }
 .px-key { display: inline-block; width: 14px; height: 3px; margin: 0 2px 3px 8px; }
 .px-key.px-line { background: var(--accent); } .px-key.px-mid { background: var(--warn); } .px-key.px-slow { background: var(--muted); }

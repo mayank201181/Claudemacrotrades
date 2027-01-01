@@ -31,7 +31,6 @@ const card = `<div class="rich">
     });
     await page.goto('https://desk.invalid/');
     await page.addStyleTag({ path: path.join(site, 'style.css') });
-    await page.addScriptTag({ path: path.join(site, 'analogs.js') });
     await page.addScriptTag({ path: path.join(site, 'posts.js') });
     await page.evaluate((h) => {
       const m = document.querySelector('main'); m.innerHTML = h;
@@ -70,24 +69,27 @@ const card = `<div class="rich">
     await page.locator('.px-btn').click();
     await page.waitForFunction(() => document.querySelectorAll('iframe').length === 2);
 
-    // A market named by the writer: two years of closes drawn here, beside the post; an unknown one says so in a line.
-    const n = 900, gaps = Buffer.alloc(n >> 1, 0x11), hist = Buffer.alloc(n * 4);
-    for (let i = 0; i < n; i++) hist.writeInt32LE(Math.round(Math.log((100 + (n - 1 - i) / 30) / 100) * 1e8), i * 4);
-    const file = { data: { units: ['%'], legs: ['USDJPY'], dates: { start: '2024-06-01', count: n, gaps: gaps.toString('base64'), breaks: [] }, history: { codec: 'log', step: 1e-8, data: hist.toString('base64') } } };
-    await page.route('https://raw.githubusercontent.com/**', (r) => (r.request().url().endsWith('/index.json') ? r.fulfill({ json: list, headers: { 'access-control-allow-origin': '*' } }) : r.request().url().endsWith('/USDJPY.json') ? r.fulfill({ json: file, headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ status: 404, body: '' })));
-    const list = { cutoff: new Date().toISOString().slice(0, 10), clocks: { FX: [] }, universe: [{ symbol: 'USDJPY', clock: 'FX', expected: '2026-11-20', last: '2026-11-20' }] };
-    const price = (id) => `<a href="https://macro-desk-lake.vercel.app/?view=analogs&amp;chart=${id}">Price chart: ${id}</a>`;
+    // A market named by the writer: one year of its price, drawn from the closes that the link carries; nothing is asked of a server.
+    const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+    const pack = (v) => v.map((x, i) => { const d = x - (i ? v[i - 1] : 0); let n = d >= 0 ? 2 * d : -2 * d - 1, s = ''; do { s += ABC[(n & 31) | (n > 31 ? 32 : 0)]; n >>= 5; } while (n); return s; }).join('');
+    // 460 weekdays from Thu 27 Mar 2025 to Thu 31 Dec 2026, with one holiday (Mon 31 Mar) left out.
+    const prices = Array.from({ length: 460 }, (_, i) => 15000 + i * 2 + (i % 2 ? -7 : 7));
+    const price = (id, d = '') => `<a href="https://macro-desk-lake.vercel.app/?view=analogs&amp;chart=${id}${d && '#' + d.replace(/&/g, '&amp;')}">Price chart: ${id}</a>`;
+    const good = `n=USD%2FJPY&d=2&f=20250327&g=2.4&c=${pack(prices)}&m=50.200&w=12&l=155.5&ln=${encodeURIComponent('<b>high</b>')}&t=2026-10-01&tn=turned`;
+    const before = asked.length;
     await page.evaluate((h) => { const m = document.querySelector('main'); m.innerHTML = h; window.scrollTo(0, 0); MacroDeskPosts.items(m); },
-      `<article class="tt-item"><p class="tt-text">Yen. ${post(7000005, 'a post')}<br>${price('USDJPY')}</p></article><article class="tt-item"><p class="tt-text">Other. ${price('NOPE')}</p></article>`);
+      `<article class="tt-item"><p class="tt-text">Yen. ${post(7000005, 'a post')}<br>${price('USDJPY', good)}</p></article><article class="tt-item"><p class="tt-text">Broken. ${price('NOPE', 'c=*')}</p></article>
+       <article class="tt-item"><p class="tt-text">A page of an earlier day. ${price('OLD')}</p></article>`);
     await page.waitForFunction(() => document.querySelector('[data-market="USDJPY"] svg') && /could not/.test(document.querySelector('[data-market="NOPE"]').textContent));
-    await page.waitForFunction(() => document.querySelector('.px-old')?.textContent);
-    assert.match(await page.locator('[data-market="USDJPY"]').textContent(), /distance from the close of 17 Nov 2026 in %.* stale by 3 days$/, 'the last close drawn, not the one the index promises, sets the age');
-    await page.evaluate(() => { document.querySelector('[data-last]').dataset.last = Date.parse('2026-11-20'); document.dispatchEvent(new Event('visibilitychange')); });
-    await page.waitForFunction(() => !document.querySelector('.px-old').textContent);
-    await page.evaluate(() => { document.querySelector('[data-last]').dataset.last = Date.parse('2026-11-18'); document.dispatchEvent(new Event('visibilitychange')); });
-    await page.waitForFunction(() => document.querySelector('.px-old').textContent === ' stale by 2 days');
+    const drawn = await page.locator('[data-market="USDJPY"]').textContent();
+    assert.match(drawn, /USD\/JPY: 159\.11, 17:00 New York, 31 Dec 2026\. Daily closes, one year\./, 'the price itself, with its date');
+    assert.match(drawn, /155\.50 <b>high<\/b>/); assert.match(drawn, /1 Oct: turned/);
+    assert.match(drawn, /50-day average 158\.69 +200-day average 157\.19/);
+    assert.doesNotMatch(drawn, /distance|stale|NaN/);
     assert.equal(await page.locator('[data-market="USDJPY"] path').count(), 3);
+    assert.equal(await page.locator('.px-market').count(), 2, 'a page without closes keeps its link and has no chart');
     assert.equal(await page.locator('.px-btn').count(), 1, 'the words "Price chart" do not open the post');
+    assert.equal(asked.length, before, 'no request for a price chart');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll');
 
     // X stays silent: a frame off the screen keeps waiting, one he can see gives way to a line of text.
