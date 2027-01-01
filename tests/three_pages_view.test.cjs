@@ -101,7 +101,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
 
   // The Trades and Questions switch is a choice of its own; coming back opens the page he had.
   $('#mainTabs [data-tab="themes"]').click(); o.press('opus_writer');
-  $('#mainTabs [data-group="analytics"]').click(); $('#analyticsTabs [data-tab="trades"]').click();
+  $('#sourceTabs [data-group="analytics"]').click(); $('#analyticsTabs [data-tab="trades"]').click();
   assert.deepEqual(o.seg(), ['Fable 5.2', 'Opus 5.6', 'Gemini']);
   assert.equal($('#app').classList.contains('notes-shut'), false);
   assert.ok($('#modelSeg [data-model="fable"]').classList.contains('active'));

@@ -190,7 +190,7 @@ function load(url, { storage = {}, pages = [], editions = [], now = '2026-12-24T
 
   // Trades sits last under Analytics and still opens from there.
   d.querySelector('#mainTabs [data-group="sources"]').click();
-  const g = d.querySelector('#mainTabs [data-group="analytics"]'); g.click();
+  const g = d.querySelector('#sourceTabs [data-group="analytics"]'); g.click();
   assert.equal([...d.querySelectorAll('#analyticsTabs button')].at(-1).dataset.tab, 'trades');
   d.querySelector('#analyticsTabs [data-tab="trades"]').click();
   assert.equal(d.querySelector('#view-trades').hidden, false);

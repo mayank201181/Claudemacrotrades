@@ -1270,7 +1270,7 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 .ti .ti-side-neutral, .ti .ti-side-mixed { color:var(--muted); }
 .ti .ti-compare + .ti-more, .ti [data-block="sorted"] > .ti-note { font-size:.82rem; color:var(--muted); }
 
-/* Rows of the Sources and Analytics buttons (19 and 21 Dec 2026). */
+/* Sources row (19 Dec 2026). Since 1 Jan 2027 Analytics stands in it again, with a row of its own. */
 .subtabs { flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; border-top: 1px solid var(--line); }
 .subtabs[hidden] { display: none; }
 :is(#mainTabs, .subtabs) button[data-group]::after { content: ' ▾'; font-size: 10px; }
@@ -1321,6 +1321,9 @@ b:is(.att-low,.att-mid,.att-high) { font-weight: 600; }
 @media (max-width: 640px) {
   #mainTabs button, .subtabs button, .bar-tool { padding: 5px; font-size: 14px; }
   #mainTabs button { padding: 5px 4px; font-size: 13.5px; }
+  /* With Analytics open under it, the Sources row is one line that slides sideways, so the page keeps its room. */
+  #sourceTabs:has(~ .subtabs:not([hidden])) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  #sourceTabs:has(~ .subtabs:not([hidden])) button { flex: none; }
   /* The tabs, light/dark and Sign out flow on from the name, so none of them takes a row of its own. */
   #mainTabs { display: contents; }
   /* On a phone the name gives its place to the tabs, so Sign out stays in Health's row. */
