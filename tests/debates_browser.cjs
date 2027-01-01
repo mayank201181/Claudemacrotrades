@@ -107,9 +107,9 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       await p.click('.db-sub [data-sub=""]'); await p.click('[data-theme-key="okapi"]'); await p.click('.db-to-recent'); assert.deepEqual([await parts(), (await who('okapi')).length], [['okapi'], 8], 'from a theme: that theme, one week, everyone');
       assert.equal((await p.evaluate(() => window.__calls)).filter((x) => x === 'dash_debates_recent').length, 1);
     }
-    await p.click('[data-sub="rare"]'); await p.waitForSelector('[data-box="few"]');
+    assert.equal(await p.innerText('[data-sub="rare"]'), 'Unique views'); await p.click('[data-sub="rare"]'); await p.waitForSelector('[data-box="few"]');
     await p.selectOption('.db-only', '');
-    await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = true; }); }); await fits('rare, all open');
+    await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = true; }); }); await fits('rare, all open'); assert.doesNotMatch((await p.innerText('.debates-tab')).replace(/Rare\?/g, ''), real ? /Rare (here|views)/ : /\brare\b/i, 'the word is unique since 2 Jan 2027');
     if (shots) { await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = false; }); }); await p.screenshot({ path: path.join(shots, `debates_rare_${w}.png`), fullPage: true }); }
     if (!real) {
       const ids = (b) => p.$$eval(`[data-box="${b}"] .db-rare`, (x) => x.map((y) => y.dataset.rare)), box = async (b) => (await p.textContent(`[data-box="${b}"]`)).replace(/\s+/g, ' ');
