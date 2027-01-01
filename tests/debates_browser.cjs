@@ -17,6 +17,7 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
     { k: 'okapi', name: 'Okapi', q: 'Rare?', track: [{ t: 'Odds <i>', v: '9%', d: ago(1), u: 'https://example.test/o' }, { t: 'Herds', v: '4', d: ago(6), u: 'javascript:alert(1)' }], sides: [{ t: 'Yes', why: [] }, { t: 'No', why: [] }], voices: [v('Ida', 'a', [], ago(3)), v('Jo', 'b', [], ago(33))] },
   ],
 };
+if (!real) Object.assign(DATA, { local: [{ c: 'Borneo', q: 'trees', v: [{ n: 'Ora', a: 'Ape Daily', d: ago(1), t: 'Fewer <b>trees</b>.', u: 'javascript:alert(1)' }, { n: 'Ora', a: 'Ape Daily', d: ago(9), t: 'More trees.', u: '', e: 1 }] }], themes: [...DATA.themes, { k: 'lemur', g: 'local', name: 'Lemurs', q: 'Where?', sides: [{ t: 'Here', why: [['a1', 'Fruit']] }, { t: 'There', why: [] }], voices: [v('Lea', 'a', ['a1'], ago(2))] }] });
 const c = (k, n, s, m, g, x = {}) => ({ k, n, a: 'Zoo Weekly', d: g, g, s, r: [], t: `${n} speaks.`, y: '', u: 'https://example.test/c', x: 'YouTube', m, was: '', ...x });
 const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'utf8')) : { d: ago(0), built_at: 'x', first: ago(31), start: ago(5), rows: [
   c('zebra', 'Again', 'a', 'a', ago(0)), c('zebra', 'Newcomer', 'a', 'n', ago(0), { y: 'Saw <i>two</i>.' }), c('zebra', 'Reasoner', 'b', 'r', ago(0), { r: ['b1'], f: ['b1'] }), c('zebra', 'Turner', 'b', 'c', ago(0), { was: 'up', u: 'javascript:alert(1)' }),
@@ -25,6 +26,7 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
     { id: 'two', k: '', x: 'Gnus', t: 'Gnus wait.', c: 'Ask.', p: 'No.', o: 'open', ot: '', ou: '', w: [{ n: 'Duo', a: '', d: ago(1), u: '' }] },
     { id: 'told', k: 'zebra', x: '', t: 'Old news.', c: 'Read.', p: 'Yes.', o: 'known', ot: 'In the press.', ou: 'https://example.test/p', w: [{ n: 'Late', a: '', d: ago(1), u: '' }] },
     { id: 'three', k: 'okapi', x: '', t: 'Okapi run.', c: 'Count.', p: 'No.', o: 'none', ot: '', ou: '', w: ['P', 'Q', 'R'].map((n) => ({ n, a: '', d: ago(1), u: '' })) },
+    { id: 'isle', k: '', x: 'Borneo apes', t: 'Apes swim.', c: 'Look.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Swimmer', a: '', d: ago(1), u: '' }] },
     { id: 'gone', k: 'zebra', x: '', t: 'Long ago.', c: 'Dig.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Past', a: '', d: ago(60), u: '' }] }],
   up: [{ k: 'zebra', c: 'a1', was: 2, on: ago(1), w: ['Ann', 'Bob', 'Cid'].map((n) => ({ n, a: '', d: ago(5), u: '' })) }],
   old: [{ k: 'zebra', n: 'Noter', a: '', d: ago(20), t: 'USD <b>short</b>', u: '', x: 'X' }] };
@@ -57,6 +59,7 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
     await fits('list');
     if (shots) await p.screenshot({ path: path.join(shots, `debates_list_${w}.png`) });
     for (const t of DATA.themes) {
+      if (DATA.themes.some((x) => x.g === 'local')) await p.click(`[data-group="${t.g === 'local' ? 'local' : 'global'}"]`);
       await p.click(`[data-theme-key="${t.k}"]`);
       const n = await p.evaluate(() => new Set([...document.querySelectorAll('.db-why .db-voices li > div:first-child > b')].map((b) => b.textContent)).size);
       assert.equal(n, new Set(t.voices.map((x) => x.n)).size, `${t.k}: everyone stands under a reason, Other reasons or No reason found`);
@@ -66,6 +69,17 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = false; }); });
       await p.waitForTimeout(20);
       await p.click('.db-back');
+    }
+    if (DATA.local) {
+      await p.click('[data-group="local"]'); await fits('local');
+      if (shots) await p.screenshot({ path: path.join(shots, `debates_local_${w}.png`), fullPage: true });
+      if (!real) {
+        assert.deepEqual(await p.$$eval('.db-theme', (x) => x.map((y) => y.dataset.themeKey)), ['lemur'], 'local themes only');
+        assert.match((await p.textContent('[data-countries] summary')).replace(/\s+/g, ' '), /Borneo 2 views, trees\s?Ora, \d+ \w+: Fewer <b>trees<\/b>\./);
+        assert.match(await p.textContent('[data-countries] .db-voices'), /earlier view/);
+        assert.equal(await p.locator('[data-countries] a').count(), 0);
+      }
+      await p.click('[data-group="global"]'); assert.equal(await p.locator('[data-countries]').count(), 0);
     }
     await p.click('[data-sub="recent"]');
     await p.waitForSelector('.db-part');
@@ -85,6 +99,9 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       await p.click('[data-win="31"]'); assert.match(await p.innerText('.debates-tab'), /thinner before/); assert.match(await p.innerText('.debates-tab'), /Earlier notes, not sorted by side 1/);
       await fits('a month');
       await p.fill('.db-date', ago(1)); await p.dispatchEvent('.db-date', 'change'); assert.deepEqual(await parts(), ['okapi']);
+      await p.click('[data-group="local"]'); assert.deepEqual(await p.$$eval('[data-country]', (x) => x.map((y) => y.dataset.country)), ['Borneo'], 'a country said that day');
+      await p.selectOption('.db-only', '@Borneo'); assert.equal(await p.locator('[data-country]').count(), 1);
+      await p.click('[data-group="global"]'); assert.deepEqual(await parts(), ['okapi'], 'back to all global themes');
       await p.selectOption('.db-only', 'quiet'); assert.match(await p.innerText('.debates-tab'), /No comment collected here/);
       await p.selectOption('.db-only', '');
       await p.click('.db-sub [data-sub=""]'); await p.click('[data-theme-key="okapi"]'); await p.click('.db-to-recent'); assert.deepEqual([await parts(), (await who('okapi')).length], [['okapi'], 8], 'from a theme: that theme, one week, everyone');
@@ -101,7 +118,8 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       assert.match(await box('up'), /Okapi run\. Okapi.*: 3 people.*Fewer zebras <b>now<\/b> Zebra prices: 3 people, 2 on \d+ \w+/);
       assert.match(await box('lone'), /More zebras/); assert.doesNotMatch(await box('lone'), /Rain/, 'a reason already chosen stands once');
       assert.equal(await p.locator('.debates-tab a[href^="javascript"], .db-rare i').count(), 0);
-      await p.selectOption('.db-only', 'okapi'); assert.match(await box('few'), /None on this theme now/); await p.selectOption('.db-only', '');
+      await p.selectOption('.db-only', 'okapi'); assert.match(await box('few'), /None here now/); await p.selectOption('.db-only', '');
+      await p.click('[data-group="local"]'); assert.deepEqual(await ids('few'), ['isle'], 'a country without a theme is local'); assert.match(await box('lone'), /Fruit/); await p.click('[data-group="global"]');
     }
     await p.click('.db-sub [data-sub=""]');
     if (!real) {
@@ -142,7 +160,7 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
   await p.waitForSelector('.db-theme');
   assert.equal(await p.isVisible('#mainTabs [data-tab="debates"].active'), true);
   assert.deepEqual((await p.evaluate(() => window.__calls)).filter((c) => /debates/.test(c)), ['dash_share_all:dash_debates']);
-  assert.equal(await p.locator('.db-sub').count(), 0, 'the Recent view is the owner\'s only');
+  assert.equal(await p.locator('.debates-tab [data-sub]').count(), 0, 'the Recent view is the owner\'s only');
   await browser.close();
   console.log('debates tab ok');
 })().catch((e) => { console.error(e); process.exit(1); });
