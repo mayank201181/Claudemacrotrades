@@ -35,6 +35,7 @@ not run, never as passed.
    `fact_check.py gate` for the Opus edition. These cover the old Takeaways; the Themes page uses its own
    `themes_new/tools/mail.py` check (project files).
 6. **It arrived.** Open the sent email or the dashboard page and compare it with the file. Once, not twice.
+7. **Links of the News pages.** After both pages are up, every link is tapped in a phone-size browser: `scripts/link_check/README.md`.
 
 ## Every live change (code, page, workflow, prompt)
 

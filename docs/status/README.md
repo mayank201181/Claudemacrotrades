@@ -177,6 +177,7 @@
 | [164](164.md) | Daily against weekly on Trend and Technicals | done | Live 31 Dec. Study C62: a map, not a signal. |
 | [165](165.md) | Seasonality: Attention signals view | open | Built 31 Dec. Reasons column filled by the seasonals research. |
 | [166](166.md) | How stretched a trend is | open | In News from Sat 2 Jan where one of three measures is in its top or bottom 2%. Information, no edge in direction. |
+| [167](167.md) | Link check of the News pages | live | Every link tapped daily at 08:57 SGT after the pages are up. |
 
 ## Sections
 
