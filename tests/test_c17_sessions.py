@@ -56,28 +56,31 @@ class Reply:
 @pytest.mark.parametrize("bad", [[], nse_rows()[:3], nse_rows()+nse_rows()[:1],
                                  [dict(nse_rows()[0], tradingDate="26-Jan-2026")]+nse_rows()[1:],
                                  [dict(nse_rows()[0], weekDay="Friday")]+nse_rows()[1:], None])
-def test_india_only_when_exchange_publishes_valid_table(monkeypatch, bad):
+def test_india_uses_the_circular_until_the_website_has_a_valid_table(monkeypatch, bad):
     def feed(*args, **kwargs):
         if bad is None:
             raise requests.Timeout()
         return Reply(bad)
 
-    assert not sessions("INR")
+    monkeypatch.setitem(sessions_2027.CLOSED, "INR", sessions_2027.CLOSED["XNSE"])
+    circular = sessions("XNSE")
     monkeypatch.setattr(requests, "get", lambda *a, **kw: Reply(nse_rows()))
     alignment.load_india_2027()
     assert sessions("INR") and date(2027, 1, 26) not in sessions("INR")
     assert sessions("FX+INR") == sessions("INR") & sessions("FX")
     monkeypatch.setattr(requests, "get", feed)
     alignment.load_india_2027()
-    assert not sessions("INR") and not sessions("FX+INR")
+    assert sessions("INR") == circular and sessions("FX+INR") == circular & sessions("FX")
+    assert date(2027, 3, 10) not in circular and date(2027, 3, 1) in circular
     assert sessions("INR", 2026) and not sessions("INR", 2017)
 
 
 @pytest.mark.parametrize("status", [206, 302, 403])
-def test_partial_or_redirect_does_not_enable_calendar(monkeypatch, status):
+def test_partial_or_redirect_keeps_the_circular(monkeypatch, status):
+    monkeypatch.setitem(sessions_2027.CLOSED, "INR", frozenset())
     monkeypatch.setattr(requests, "get", lambda *a, **kw: Reply(nse_rows(), status))
     alignment.load_india_2027()
-    assert not sessions("INR")
+    assert sessions("INR") == sessions("XNSE")
 
 
 def test_upcoming_unsupported_year_visible_before_roll(tmp_path):

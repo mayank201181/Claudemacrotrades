@@ -32,6 +32,8 @@ CLOSED["XSHG"] = CLOSED["CNY"]
 # NSE/CMTR/78111, 22 Dec 2026. 29 Oct has only the evening Muhurat session.
 # https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf
 CLOSED["XNSE"] = frozenset("0126 0310 0322 0326 0414 0415 0419 0517 0616 1029".split())
+# The exchange's circular stands in when its website does not answer. It is the same capital-market calendar.
+CLOSED["INR"] = CLOSED["XNSE"]
 IB_WEEKENDS = frozenset("0131 0214 0508 0926 1009".split())
 
 
@@ -42,14 +44,14 @@ def is_open(market, day):
     return key not in CLOSED[market]
 
 
-# NSE cash segment (QuantLib India). The official master still returned 2026
-# on 19 Dec. Never use a bank holiday forecast or the prior year's dates.
+# NSE cash segment (QuantLib India). The website's table, when it is the 2027 one, replaces the circular above,
+# so a holiday added during the year arrives by itself. Never use a bank holiday forecast or the prior year's dates.
 # https://www.nseindia.com/resources/exchange-communication-holidays
 NSE_URL = "https://www.nseindia.com/api/holiday-master?type=trading"
 
 
 def india_closures(data):
-    """Validate the exchange's annual capital-market table before enabling INR."""
+    """Validate the exchange's annual capital-market table before it replaces the circular."""
     rows = data["CM"]
     dates = set()
     for serial, row in enumerate(rows, 1):

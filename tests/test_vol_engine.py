@@ -126,3 +126,17 @@ def test_local_official_close_has_separate_iv_clock_and_dtcc_provenance(tmp_path
     assert d["current"]["rv"] is not None and d["current"]["iv"]==15
     assert [d["iv_info"][k] for k in ("n_forward","n_ndo","pool_sessions")]==[2,1,3]
     assert fx["date"]=="2026-11-26" and fx["tenors"]["5"]["current"]["rv"] is None
+
+
+def test_local_close_in_a_new_month_passes_the_audit(tmp_path):
+    """India trades on 1 January while the page still stands at 31 December."""
+    from vol.audit import asset
+    f=frame();f.index=f.index-(f.index[-1]-pd.Timestamp("2026-10-01"));(tmp_path/"ohlc").mkdir()
+    f.rename_axis("date").to_csv(tmp_path/"ohlc/NIFTY.csv")
+    row=dict(symbol="NIFTY",asset_class="equities",latest_local_closed_date="2026-10-01",status="ok",unit="%")
+    engine.build(tmp_path,[row],[],"2026-09-30",tmp_path/"pub",workers=1,known_on="2026-10-01",now_utc="2026-10-01T13:00Z")
+    doc=json.loads((tmp_path/"pub/assets/NIFTY.json").read_text())
+    assert doc["as_of"]=="2026-09-30" and doc["statistics_as_of"]=="2026-10-01"
+    assert asset(doc)>0
+    with pytest.raises(ValueError,match="next day"):asset({**doc,"statistics_as_of":"2026-10-02"})
+    with pytest.raises(ValueError,match="strictly monthly"):asset({**doc,"statistics_as_of":"2026-09-30"})

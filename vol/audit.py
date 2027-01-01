@@ -169,7 +169,11 @@ def asset(doc):
         require(s['short'] in views.GROUPS[s['group']] and s['long'] in views.GROUPS[s['group']] and
                 s['short']<s['long'] and s['metric'] in ('iv','rv') and key not in seen,"invalid slope coordinate")
         seen.add(key)
-    return monthly(doc['chart'],doc['as_of'])
+    # An exchange that closed before the New York cut can be one day ahead of the page (India on 1 January 2027),
+    # so its last chart month follows its own date, never more than that one day.
+    local=doc.get('statistics_as_of') or doc['as_of'];valid_date(local)
+    require(date.fromisoformat(local)<=date.fromisoformat(doc['as_of'])+timedelta(days=1),"statistics date after the next day")
+    return monthly(doc['chart'],max(local,doc['as_of']))
 
 
 def check_mix(mix, tenor, stamp):

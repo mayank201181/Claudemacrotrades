@@ -717,7 +717,8 @@
     body.innerHTML = `<div class="card empty" role="alert">Could not load ${tab} at ${sgtTime(Date.now())}. <button id="retry-${tab}">Retry</button></div>`;
     $('#retry-'+tab).onclick = retry;
   }
-  const bookHeading = bk => bk ? `book ${bk.updated || ''}${bk.ingested_at ? ' · synced ' + ago(bk.ingested_at) : ''}` : '';
+  // The books take no new trades since 22 Dec 2026 (owner's decision): an old one reads as paused, not as late.
+  const bookHeading = bk => bk ? `book ${bk.updated || ''}${!bk.ingested_at ? '' : Date.now() - Date.parse(bk.ingested_at) > 3 * 864e5 ? ' · paused' : ' · synced ' + ago(bk.ingested_at)}` : '';
 
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : !ONE && !!state.index;
@@ -774,7 +775,7 @@
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'maps', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab) || state.tab === 'neonnews' || (onBrief() && document.querySelectorAll('#modelSeg button:not([hidden])').length < 2);
     window.MacroDeskBrief?.sync(onBrief());
-    if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own || onDigest() ? '' : bookHeading(state.index?.book?.[state.model]);
+    if (state.tab !== 'trades') $('#freshness').textContent = !SCORES[state.tab] || own || onDigest() ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
     // This view has its own approval and exchange-specific freshness checks.
