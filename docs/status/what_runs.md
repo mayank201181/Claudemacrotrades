@@ -26,7 +26,7 @@
 ### Scheduled Claude tasks (times SGT)
 
 `list_triggers` is the truth. Read 9 Dec 2026, about 20:00 SGT, every page of the whole account (the project-only
-list leaves out the Takeaways, the watchdogs, the scorer and the other account-level tasks). 48 desk tasks: 35 on, 13
+list leaves out the Takeaways, the watchdogs, the scorer and the other account-level tasks). 50 desk tasks: 36 on, 14
 off. "Model: not set" means the task carries no model of its own and runs on its thread's or the project's default.
 "thread" = bound to an existing thread's session; "fresh" = a new session each run. Tasks ordered by time of day,
 then weekly, monthly, one-shots, and switched-off tasks last.
@@ -35,7 +35,9 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 |---|---|---|---|---|---|---|
 | Slack Daily Digest [Claude] | `trig_01H1iRyyynLEybfv6E8JwVEZ` | 04:03 daily | claude-opus-5-6 | fresh | on | uploads Drive `slack_digest_latest` before emailing |
 | Feeder: podcast transcripts | `trig_011ybXd1mZjsDPYWFyu7VtX6` | 04:20 daily | not set | thread | on | transcripts the Podcast and YouTube digests read first |
-| Daily YouTube Digest | `trig_0194QEVwffX6ozu7t2WvhJmz` | 05:00 daily | claude-opus-5-6 | fresh | on | feed for the Takeaways |
+| YouTube digest from Codex's notes | `trig_01AQVxkpbuPoXUrc2WmCCAwi` | 05:12 daily | not set | fresh | on | since 2 Jan 2027, [162](162.md); feed for the Takeaways |
+| YouTube digest check | `trig_01Ue5wKZFwu7TQm94iZBkmSe` | 05:55 daily | not set | fresh | on | starts the old digest task below when no email came |
+| Daily YouTube Digest | `trig_0194QEVwffX6ozu7t2WvhJmz` | none (was 05:00) | claude-opus-5-6 | fresh | off | the fallback: started by the check above or by the schedule watchdog; do not delete |
 | Start desk data jobs 06:07 SGT | `trig_01Xuj5vDLRhpSABBTJZLtZUK` | 06:07 daily (replaces `trig_01WRhW7hhGuJtqCWk52udXST`, off 14 Dec: its prompt could not be edited; before that 05:15 `trig_01Er6ziLL2yyZurkzWGBJQNZ`, off 12 Dec: it ran before the NY close) | not set | fresh | on | created 14 Dec; since 14 Dec pushes a `trigger/last.txt` commit to its OWN `claude/...` working branch; `desk-jobs-marker.yml` dispatches `desk-jobs-trigger.yml` on main (hybrid, drivers, technicals, trend labels, history; Vol and desk health follow) and deletes the marker branch. The old push to branch `desk-jobs-trigger` was blocked by the safety check 13 and 14 Dec (a card each morning); never asks the owner (Open items 68) |
 | Start desk data jobs 05:15 SGT (second copy, direct dispatch, blocked 10 Dec) | `trig_01UCgWjy8KyZv85dkaQbJavC` | 05:15 daily | not set | fresh | off | switched off 11 Dec |
 | Start desk data jobs 05:15 SGT (first copy) | `trig_01ByuedrSN4CT95FvSN5AMJy` | 05:15 daily | not set | fresh | off | last ran 9 Dec 05:15 |

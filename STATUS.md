@@ -18,7 +18,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | [Gemini order files](docs/status/136.md) | 22:03, 01:20, 05:17, 06:54, 07:50, 22:40 | Nine daily Neon tasks do what an order file in Drive says (notes check, web searches, from 1 Jan Neon's trade ideas), steered from the cloud, Mac closed. Local and subject searches 23:00. |
 | Gemini inputs | 02:00–07:00 | GRES 02:00/03:00, makers 03:00/04:00, market searches 03:00/04:00/07:00, analogs and scenarios 04:00, AI 05:00, preview 06:05. |
 | Gemini updates | 06:10, 06:12, 06:40 | Marker checks closes independently. Maker checker follows. Pipeline still supplies correlation inputs. 23:00 sweep. Checks at 15:00 weekdays and 17:00 daily. |
-| Morning sources | 04:03–06:44 | Slack via Drive 04:03, transcripts 04:20 (expanded 30 Dec), freezes 04:33/06:44, Opus YouTube 05:00 and Podcast 06:00, inbox 06:02. |
+| Morning sources | 04:03–06:44 | Slack via Drive 04:03, transcripts 04:20 (expanded 30 Dec), freezes 04:33/06:44, Opus YouTube 05:12 (from Codex's notes since 2 Jan, old job as fallback 05:55) and Podcast 06:00, inbox 06:02. |
 | Searches | 05:40–06:13 | Weekday papers 05:40, media attention 05:45, Exa 05:51, Bloomberg 05:56, angles 06:11, Asia 06:13. |
 | Files | 06:04–06:46 | Closes 06:04, extremes 06:10, odds 06:20, Factor 06:24, MSD brief 06:30, study leads 06:31, pack 06:38, bundle 06:46. |
 | [Grok](docs/grok_x_sweeps.md) | 05:40 onward | Bank calls plus five updates, console 06:50, Missed 09:45, weekday Asia 10:15/13:15/16:45. Crowding Sun 17:00 only. |
@@ -58,7 +58,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 
 ### Waiting for the owner
 
-- 1 Jan · His choice after the second trial: YouTube digest from Codex's notes, both, or as they are ([162](docs/status/162.md)). The normal ones run until then.
+- Sat 2 Jan · First YouTube digest made from Codex's notes (his choice 1 Jan, podcast unchanged): check email, hand-off, STANCES and cost ([162](docs/status/162.md)).
 - [1](docs/status/1.md), [1a](docs/status/1a.md) · 10–13 Nov · Trim connectors on active digests and other tasks, tidy key-holder labels and decide on stray test copies.
 - [10](docs/status/10.md) · 10 Nov · Remove the temporary merge task, retired probe and four obsolete Drive copies when convenient.
 - [1b](docs/status/1b.md), [39](docs/status/39.md) · 15 Nov–9 Dec · Decide when to drop Podwise after a clean week, how to route misses and whether to clear old Drive copies.
