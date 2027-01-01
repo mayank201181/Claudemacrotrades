@@ -66,7 +66,7 @@ function load(page) {
   assert.equal(V.plain('A report traders must read · Move 2.1'), 'A report traders must read · Move 2.1');
   el.innerHTML = '<b>Must read</b> · the reason, <a>good to know if true</a>'; assert.equal(V.unlabel(el).textContent.trim(), 'the reason, good to know if true');
   const again = o.w.MacroDeskGeminiThemes.html(row('c3', 'neon_writer', '2026-12-25T08:00:00Z', mail('new heading', true, 'Misc (2)')));
-  assert.match(again, /<h3>Miscellaneous </); assert.doesNotMatch(again, LABELS);
+  assert.match(again, /<h3>Miscellaneous</); assert.doesNotMatch(again, LABELS);
 
   // The morning's page: one press from Notes & data, and one press back to the newest.
   assert.match($('.rest-note[data-about]').textContent, /Made again, mailed 15:40 SGT\. Show the page of 08:55 SGT/);
