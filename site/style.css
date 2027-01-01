@@ -1787,6 +1787,9 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .px-market path.px-slow { stroke: var(--muted); stroke-width: 1.2; }
 .px-grid { stroke: var(--line); stroke-width: 1; }
 .px-market p { margin: 4px 0 0; }
+.px-card { max-width: 550px; margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; overflow-wrap: anywhere; }
+.px-card > summary { margin: 0; font-size: 14px; }
+.px-card > p { margin: 8px 0 0; }
 .px-key { display: inline-block; width: 14px; height: 3px; margin: 0 2px 3px 8px; }
 .px-key.px-line { background: var(--accent); } .px-key.px-mid { background: var(--warn); } .px-key.px-slow { background: var(--muted); }
 

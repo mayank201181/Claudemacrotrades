@@ -50,7 +50,7 @@ function load(page) {
   await until(() => /carbon again/.test(o.body()), 'the newest Carbon page');
   assert.equal(/carbon morning/.test(o.body()), false, 'one page at a time');
   assert.equal($('#feedBody [data-part], #feedBody .tt-parts, #feedBody .tt-days [hidden]'), null);
-  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours 2', 'Second day 1', 'Other records, and highs and lows 1', 'Miscellaneous 2']);
+  assert.deepEqual(o.heads('#feedBody'), ['New in the last 24 hours', 'Second day', 'Other records, and highs and lows', 'Miscellaneous']);
   assert.match($('#feedBody .tt-days').textContent, /Alpha rose[\s\S]*Beta fell[\s\S]*Gamma held[\s\S]*Delta at a low[\s\S]*Epsilon line[\s\S]*Zeta line[\s\S]*Iota show/);
   assert.match($('#feedBody div[data-about]').textContent, /Made up, carbon again[\s\S]*Next 48 hours[\s\S]*Theta/);
   assert.doesNotMatch($('#feedBody .tt-days').textContent, /Theta/);

@@ -8,6 +8,8 @@
   const POST = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/(\d{5,25})(?:[/?#]|$)/i;
   const PIC = /^https:\/\/pbs\.twimg\.com\/media\/[\w-]+(?:\.(?:jpe?g|png|webp))?(?:\?[\w=&]*)?$/i;
   const MARKET = /^https:\/\/macro-desk-lake\.vercel\.app\/\?view=analogs&chart=([A-Z0-9_]{1,32})(?:#(.+))?$/;
+  // "Research card: ..." under an item: a link to the tab where the research stands, which carries the card's own words.
+  const CARD = /^https:\/\/macro-desk-lake\.vercel\.app\/\?(?:tab|view)=[a-z0-9]+(?:&[^#]*)?#card=(.+)$/;
   const X = 'https://platform.twitter.com';
   const WAIT = 15000;
 
@@ -108,6 +110,17 @@
     catch { box.textContent = 'This price chart could not be drawn.'; box.classList.add('muted', 'small'); }
   }
 
+  // The research behind an item (owner's ask, 1 Jan 2027, 09:59 SGT: "you can attach those particular cards to that particular
+  // item"): closed, with its title and finding in sight. card=JSON {t: title, f: finding, l: [[label, words]], s: [[name, address]]}.
+  function card(a) {
+    const c = JSON.parse(decodeURIComponent(a.href.match(CARD)[1])), d = document.createElement('details');
+    if (!c.t || !Array.isArray(c.l)) throw new Error();
+    const links = (c.s || []).filter((s) => /^https?:\/\//i.test(s[1])).map((s) => `<a href="${safe(s[1])}" target="_blank" rel="noopener noreferrer">${safe(s[0])}</a>`);
+    d.className = 'px-card';
+    d.innerHTML = `<summary><b>${safe(c.t)}</b>${c.f ? `<span class="muted"> ${safe(c.f)}</span>` : ''}</summary>${c.l.map(([k, w]) => `<p>${k ? `<b>${safe(k)}</b> ` : ''}${safe(w)}</p>`).join('')}${links.length ? `<p class="muted">Sources: ${links.join(', ')}</p>` : ''}`;
+    return d;
+  }
+
   // A browser holds back a frame that is off the screen, so the wait for X counts only while the frame can be seen.
   const seen = 'IntersectionObserver' in window ? new IntersectionObserver((list) => list.forEach(({ target: f, isIntersecting }) => {
     clearTimeout(f.wait);
@@ -170,8 +183,11 @@
       if (it.dataset.px) return;
       const text = it.querySelector('.tt-text'), all = [...(text?.querySelectorAll('a[href]') || [])], links = all.filter((a) => POST.test(a.href));
       const a = links.find((x) => /^\s*chart\b/i.test(x.textContent)) || links[0], m = all.find((x) => MARKET.test(x.href));
-      if (!a && !m) return;
+      const cards = all.filter((x) => CARD.test(x.href));
+      if (!a && !m && !cards.length) return;
       it.dataset.px = '1';
+      // Each link gives way to its card; one that can't be read stays a link to the tab.
+      for (const x of cards.reverse()) try { text.after(card(x)); if (x.previousSibling?.nodeName === 'BR') x.previousSibling.remove(); x.remove(); } catch { /* the link stays */ }
       if (m?.href.match(MARKET)[2]) {
         const box = document.createElement('div');
         box.className = 'px-box px-market'; [, box.dataset.market, box.dataset.closes] = m.href.match(MARKET);
