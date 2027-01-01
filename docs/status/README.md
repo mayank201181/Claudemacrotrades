@@ -161,7 +161,7 @@
 | [148](148.md) | Long stays | open | Pass plain text and refresh history. |
 | [149](149.md) | Upcoming events | open | Hand dates and source gaps. |
 | [150](150.md) | Lasting Themes | open | Week-one counts and usage due. |
-| [151](151.md) | Codex reader | open | Two more runs and draft retention. |
+| [151](151.md) | Codex reader | live | Codex alone reads every source twice each night, in the cloud. |
 | [152](152.md) | Night searches and Money due | live | Daily files verified. |
 | [153](153.md) | News layout and charts | open | Inspect full Wednesday mail. |
 | [154](154.md) | X Voices | open | Check account coverage and backfill. |
