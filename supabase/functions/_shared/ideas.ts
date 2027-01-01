@@ -375,7 +375,7 @@ function entryAt(row: Row, m: Market, all: Bar[], p: Prices, now: number): Quote
     return { px: limit && !(start && hit(b.o)) ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR - MIN, ...(b.est ? { est: true } : {}) };
   }
   if (!live) return null;
-  const at = all.find((b) => b.ts <= live.at && live.at < b.ts + HOUR), gap = live === O || (!m.legs && !!at && opens(all, at) && hit(at.o));
+  const at = all.find((b) => b.ts <= live.at && live.at < b.ts + HOUR), gap = live === O || (!m.legs && !!at && at.ts >= row.posted && opens(all, at) && hit(at.o));
   return { ...live, px: limit && !gap && s.q && !hit(s.q.px) ? o.level : live.px };
 }
 // Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday. A day with gaps, fewer than 60% of the usual number of common
