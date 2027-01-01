@@ -17,7 +17,7 @@ function board() {
     ]}};
 }
 async function run(callback) {
-  const {window:w} = new JSDOM('<nav id=mainTabs><button data-tab="health">Health</button></nav><main></main>',
+  const {window:w} = new JSDOM('<nav class=subtabs id=sourceTabs><button data-tab="health">Health</button></nav><main></main>',
                               {runScripts:'outside-only'});
   try {
     let now = start;

@@ -106,13 +106,13 @@
   // before Sources (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
   const TAB_BUTTONS = '#mainTabs button:not(#searchBtn), .subtabs button';
   // Groups (owner's asks 19 and 21 Dec 2026): each group button opens its own sub-tab row and reopens
-  // the tab used last in it. Since 1 Jan 2027 (his asks) everything he looks up rather than reads daily stands in Sources: Deep dives, Studies, Asia flows,
+  // the tab used last in it. Since 1 Jan 2027 (his asks) everything he looks up rather than reads daily stands in Sources: Deep dives, Studies, Asia flows, Health (last),
   // YouTube, Podcast, and Analytics as a group inside it (`in`), with its own row in his order of 31 Dec 2026: Movers, Watch, Seasonality, Trend,
   // CFTC, Technicals, then the others as they stood. Sources reopens the tab used last in either row. Next 48h left Sources on 26 Dec 2026 (his yes: Watch opens on Next 2 days). Trades sits last
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { in: 'sources', row: 'analyticsTabs', tabs: ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades'] },
-    sources: { row: 'sourceTabs', tabs: ['deepdive', 'research', 'asiaflows', 'youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'neonnews', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['deepdive', 'research', 'asiaflows', 'youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'neonnews', 'olderpages', 'comparison', 'health'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
   // The groups open for a tab: its own and the one that one stands in.
@@ -786,12 +786,13 @@
   }
   // A group button carries ⚠ when any tab in its row does (Desk health marks the tab buttons themselves). Sources speaks for
   // the Analytics row inside it too. Written only when it changes: the Analytics button stands in a row that is watched.
+  // Health's own ⚠ stays on the Health button (1 Jan 2027): he has nothing to do there, and the tabs it finds behind carry their own.
   function groupWarnings() {
     for (const g of Object.keys(GROUPS)) {
       const gb = document.querySelector(`#mainTabs [data-group="${g}"], .subtabs [data-group="${g}"]`);
       if (!gb) continue;
       if (gb.dataset.label == null) gb.dataset.label = gb.textContent;
-      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => inGroup(g).includes(c.dataset.tab) && !c.hidden && /⚠/.test(c.textContent));
+      const warn = [...document.querySelectorAll('.subtabs [data-tab]')].filter((c) => inGroup(g).includes(c.dataset.tab) && c.dataset.tab !== 'health' && !c.hidden && /⚠/.test(c.textContent));
       const text = gb.dataset.label + (warn.length ? ' ⚠' : '');
       if (gb.textContent !== text) gb.textContent = text;
       gb.classList?.toggle('warn', warn.length > 0);
