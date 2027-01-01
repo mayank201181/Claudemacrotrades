@@ -1,0 +1,195 @@
+market,status,start,source,comparison,calendar,calendar_from,calendar_missing,calendar_extra,publication_gap,expected_from,expected_end,expected_n,available_n,missing_n,missing,extra_n,extra,range_from,range_end,sessions_in_range_span,skipped_in_range,extras_in_range,on_dec24,note
+ACWI,use,2008-03-28,Yahoo ACWI,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+ARGT,use,2011-03-03,Yahoo ARGT,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+ASHR,use,2013-11-06,Yahoo ASHR,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+ASX200,use,2000-04-03,Yahoo ^AXJO,match,XASX,2025-12-31,,,,2025-12-31,2026-12-24,252,252,0,,0,,2025-12-31,2026-12-24,252,,,1,
+AU10Y,use,1995-01-03,RBA F2,review,AUD,2025-12-29,2026-12-17 2026-12-18 2026-12-21 2026-12-22 2026-12-23 2026-12-24,2026-08-03,2026-12-17 2026-12-18 2026-12-21 2026-12-22 2026-12-23 2026-12-24,2025-12-17,2026-12-16,252,253,0,,1,2026-08-03,2025-12-18,2026-12-16,251,,2026-08-03,0,RBA F2 weekly table. Aug 3 is a published observation despite AUD holiday.
+AUDCAD,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDCAD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDCHF,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDCHF + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDCNH,use,2014-04-22,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDCNH,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDNOK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDNOK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDNZD,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and NZDUSD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDSGD,use,1981-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via AUDUSD and USDSGD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+AUDUSD,use,1975-01-02,Dukascopy BID at NY 17:00 + Dukascopy NY 17:00 via confirmed triangles + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+BOVESPA,use,1993-04-27,Yahoo ^BVSP,match,BVMF,2025-12-17,,,,2025-12-17,2026-12-23,252,252,0,,0,,2025-12-17,2026-12-23,252,,,0,
+BRENT,use,2007-07-30,Yahoo BZ=F,match,CMES,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYMEX/COMEX. Globex trades on abbreviated holidays without a fresh Yahoo daily settlement. XNYS holiday filter. Oct 29 and 30 verified in NY.
+CAD5YCORRA,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+CADCHF,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCAD and USDCHF + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CADJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCAD and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CADNOK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCAD and USDNOK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CADSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCAD and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CHFJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCHF and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CHFNOK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCHF and USDNOK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CHFSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDCHF and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+CLP5YICP,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+COP5YIBR,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+COPPER,use,2000-08-30,Yahoo HG=F,match,CMES,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYMEX/COMEX. Globex trades on abbreviated holidays without a fresh Yahoo daily settlement. XNYS holiday filter. Oct 29 and 30 verified in NY.
+CPER,use,2011-11-15,Yahoo CPER,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+CSI300,excluded,,Yahoo 000300.SS,not tested,,,,,,,,,,,,,,,,,,,,Yahoo returns at most one snapshot. China Securities Index direct archive unavailable
+DAX,use,1987-12-30,Yahoo ^GDAXI,match,XETR,2025-12-30,,,,2025-12-30,2026-12-23,252,252,0,,0,,2025-12-30,2026-12-23,252,,,0,
+DE10Y,excluded,,German government benchmark,not tested,,,,,,,,,,,,,,,,,,,,Bundesbank unavailable in this environment. No matching daily ECB or Yahoo series
+DE2Y,excluded,,German government benchmark,not tested,,,,,,,,,,,,,,,,,,,,Bundesbank unavailable in this environment. No matching daily ECB or Yahoo series
+DFII10,use,2003-01-02,US Treasury real par curve,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+DXY,use,1975-01-02,Yahoo DX-Y.NYB,match,ICE,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYB underlying index. Yahoo has neither daily nor hourly prints on XNYS holidays.
+ECH,use,2007-11-20,Yahoo ECH,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EEM,use,2003-04-14,Yahoo EEM,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EFA,use,2001-08-27,Yahoo EFA,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EIS,use,2008-03-28,Yahoo EIS,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EPHE,use,2010-09-29,Yahoo EPHE,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EPOL,use,2010-05-26,Yahoo EPOL,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EU10Y,use,2004-09-06,ECB AAA spot curve,match,XECB,2026-01-02,2026-12-24,,2026-12-24,2025-12-31,2026-12-23,252,252,0,,0,,2025-12-31,2026-12-23,252,,,0,ECB AAA curve T+1 noon Brussels.
+EU2Y,use,2004-09-06,ECB AAA spot curve,match,XECB,2026-01-02,2026-12-24,,2026-12-24,2025-12-31,2026-12-23,252,252,0,,0,,2025-12-31,2026-12-23,252,,,0,ECB AAA curve T+1 noon Brussels.
+EUR5YESTR,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+EUR5YEURIBOR6M,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+EURAUD,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and AUDUSD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURBRL,use,1999-01-04,Yahoo hourly at NY 17:00 + Fed H.10 noon NY + ECB EXR,review,FX,2026-01-07,2026-01-30 2026-02-16 2026-09-07,,,2026-01-07,2026-12-24,252,249,3,2026-01-30 2026-02-16 2026-09-07,0,,2026-01-02,2026-12-24,255,2026-01-30 2026-02-16 2026-09-07,,1,Observed NY 17:00 hours only. Missing or zero-range final hour omitted.
+EURCAD,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDCAD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURCHF,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDCHF + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURCNH,use,2014-04-22,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDCNH,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURGBP,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and GBPUSD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURHUF,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDHUF + ECB EXR,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURINR,use,1999-01-04,Fed H.10 noon NY + ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+EURJPY,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURKRW,use,1999-01-04,Yahoo hourly at NY 17:00 + ECB EXR,review,FX,2026-01-07,2026-01-30,,,2026-01-07,2026-12-24,252,251,1,2026-01-30,0,,2026-01-06,2026-12-24,253,2026-01-30,,1,Observed NY 17:00 hours only. Missing or zero-range final hour omitted.
+EURMXN,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDMXN + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURNOK,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDNOK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURNZD,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and NZDUSD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURSEK,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURSGD,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDSGD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURUSD,use,1999-01-04,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EURZAR,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURUSD and USDZAR + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+EWH,use,1996-03-18,Yahoo EWH,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EWJ,use,1996-03-18,Yahoo EWJ,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EWT,use,2000-06-23,Yahoo EWT,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EWW,use,1996-03-18,Yahoo EWW,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EWY,use,2000-05-12,Yahoo EWY,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+EWZ,use,2000-07-14,Yahoo EWZ,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+FTSE,use,1984-01-03,Yahoo ^FTSE,match,XLON,2025-12-30,,,,2025-12-30,2026-12-24,252,252,0,,0,,2025-12-30,2026-12-24,252,,,1,
+FTXIN9,excluded,,Yahoo XIN9.FGI,not tested,,,,,,,,,,,,,,,,,,,,Yahoo returns at most one snapshot
+GBP5YSONIA,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+GBPAUD,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and AUDUSD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPCAD,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDCAD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPCHF,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDCHF + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPNOK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDNOK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPNZD,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and NZDUSD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPSGD,use,1981-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDSGD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPUSD,use,1975-01-02,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GBPZAR,use,1980-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via GBPUSD and USDZAR + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+GDX,use,2006-05-22,Yahoo GDX,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+GLD,use,2004-11-18,Yahoo GLD,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+GOLD_FUT,use,1975-01-02,LBMA fixing then Yahoo GC=F,match,CMES,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYMEX/COMEX. Globex trades on abbreviated holidays without a fresh Yahoo daily settlement. XNYS holiday filter. Oct 29 and 30 verified in NY.
+HSCEI,use,1993-07-15,Yahoo ^HSCE,match,XHKG,2025-12-17,,,,2025-12-17,2026-12-24,252,252,0,,0,,2025-12-17,2026-12-24,252,,,1,
+HSI,use,1986-12-31,Yahoo ^HSI,match,XHKG,2025-12-17,,,,2025-12-17,2026-12-24,252,252,0,,0,,2025-12-17,2026-12-24,252,,,1,
+HSTECH,excluded,,Yahoo HSTECH.HK,not tested,,,,,,,,,,,,,,,,,,,,"Yahoo returns at most one snapshot. Live since 2020, pre-launch backfill excluded"
+HUF5YIRS,excluded,,MNB BIRS,not tested,,,,,,,,,,,,,,,,,,,,MNB BIRS archive unavailable in this environment
+ICLN,use,2008-06-25,Yahoo ICLN,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+IGV,use,2001-07-17,Yahoo IGV,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+IHF,use,2006-05-05,Yahoo IHF,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+INDA,use,2012-02-03,Yahoo INDA,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+INR5YMIBOR,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+ITA,use,2006-05-05,Yahoo ITA,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+IWM,use,2000-05-26,Yahoo IWM,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+IYR,use,2000-06-19,Yahoo IYR,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+IYT,use,2004-01-02,Yahoo IYT,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+JP10Y,use,1986-07-07,Japan MoF,match,JPY,2025-12-11,,,,2025-12-11,2026-12-24,252,252,0,,0,,2025-12-11,2026-12-24,252,,,1,
+KBE,use,2005-11-15,Yahoo KBE,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+KOSPI,use,1996-12-11,Yahoo ^KS11,match,XKRX,2025-12-15,,,,2025-12-15,2026-12-24,252,252,0,,0,,2025-12-15,2026-12-24,252,,,1,
+KRE,use,2006-06-22,Yahoo KRE,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+KRW5YCD91D,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+KSA,use,2015-09-17,Yahoo KSA,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+MCHI,use,2011-03-31,Yahoo MCHI,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+MOVE,excluded,,Yahoo ^MOVE,not tested,,,,,,,,,,,,,,,,,,,,"Publisher names Northern Trust iBoxx, conflicts with ICE MOVE"
+MXN5YFTIIE,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+MYR5YKLIBOR3M,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+N225,use,1989-03-01,Yahoo ^N225,match,XJPX,2025-12-11,,,,2025-12-11,2026-12-24,252,252,0,,0,,2025-12-11,2026-12-24,252,,,1,
+NATGAS,use,1994-01-13,Yahoo NG=F and EIA NYMEX F1/F2,match,CMES,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYMEX/COMEX. Globex trades on abbreviated holidays without a fresh Yahoo daily settlement. XNYS holiday filter. Oct 29 and 30 verified in NY.
+NDX,use,1985-10-01,Yahoo ^NDX,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+NIFTY,use,2007-09-17,Yahoo ^NSEI,match,XNSE,2025-12-17,2026-01-15,,,2025-12-16,2026-12-24,252,252,0,,0,,2025-12-16,2026-12-24,252,,,1,Jan 15 closed per QuantLib India NSE and XBOM. No weekend specials on Yahoo.
+NOKJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDNOK and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NOKSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDNOK and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NZDCAD,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via NZDUSD and USDCAD + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NZDCHF,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via NZDUSD and USDCHF + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NZDJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via NZDUSD and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NZDNOK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via NZDUSD and USDNOK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NZDSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via NZDUSD and USDSEK + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+NZDUSD,use,1975-01-02,Dukascopy BID at NY 17:00 + Dukascopy NY 17:00 via confirmed triangles + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+OVX,use,2007-05-10,Yahoo ^OVX,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+PLN5YWIBOR6M,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+RSP,use,2003-05-01,Yahoo RSP,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+RTY,use,1987-09-10,Yahoo ^RUT,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+SEKJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDSEK and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+SET,excluded,,Yahoo ^SET.BK,not tested,,,,,,,,,,,,,,,,,,,,Yahoo returns at most one snapshot
+SGD5YSORA,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+SGDCNH,use,2014-04-22,Dukascopy BID at NY 17:00 + NY 17:00 via USDSGD and USDCNH,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+SGDJPY,use,1981-01-02,Dukascopy BID at NY 17:00 + NY 17:00 via USDSGD and USDJPY + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+SILVER_FUT,use,1975-01-02,LBMA fixing then Yahoo SI=F,match,CMES,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYMEX/COMEX. Globex trades on abbreviated holidays without a fresh Yahoo daily settlement. XNYS holiday filter. Oct 29 and 30 verified in NY.
+SMH,use,2011-12-21,Yahoo SMH,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+SOXX,use,2001-07-13,Yahoo SOXX,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+SPX,use,1975-01-02,Yahoo ^GSPC,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+STI,use,1987-12-28,Yahoo ^STI,match,XSES,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+SX5E,use,2007-03-30,Yahoo ^STOXX50E,review,XPAR,2026-01-02,2026-01-02 2026-05-14 2026-05-25,,,2026-01-02,2026-12-24,252,249,3,2026-01-02 2026-05-14 2026-05-25,0,,2025-12-23,2026-12-24,257,2025-12-24 2025-12-31 2026-01-02 2026-05-14 2026-05-25,,1,XPAR proxy for pan-European calculation. Yahoo Zurich route misses three Swiss holidays. Changed 18:00 CET Dec 24 daily retained without high/low. Unverified against STOXX.
+T10YIE,use,2003-01-02,US Treasury nominal and real par,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+TAIEX,use,1997-07-02,Yahoo ^TWII,match,XTAI,2025-12-12,2026-07-10 2026-10-23,,,2025-12-10,2026-12-24,252,252,0,,0,,2025-12-10,2026-12-24,252,,,1,TWSE FMTQIK cash trading records exclude Jul 10 and Oct 23.
+THB5YTHOR,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+THD,use,2008-04-01,Yahoo THD,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+TLT,use,2002-07-30,Yahoo TLT,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+TWD5YTAIBOR3M,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+UK10Y,use,1979-01-02,Bank of England nominal spot curve,match,GBP,2025-12-30,2026-12-18 2026-12-21 2026-12-22 2026-12-23 2026-12-24,,2026-12-18 2026-12-21 2026-12-22 2026-12-23 2026-12-24,2025-12-19,2026-12-17,252,252,0,,0,,2025-12-19,2026-12-17,252,,,0,"BoE Dec 18 release, Christmas pause until Jan 4."
+US10Y,use,1975-01-02,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+US2Y,use,1976-06-01,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+US2Y10Y,use,1976-06-01,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+US2Y30Y,use,1977-02-15,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+US30Y,use,1977-02-15,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+US5Y,use,1975-01-02,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+US5Y30Y,use,1977-02-15,Treasury par + Fed H.15 before 1990,match,XSIF,2025-12-23,,,,2025-12-23,2026-12-24,252,252,0,,0,,2025-12-23,2026-12-24,252,,,1,
+USD5YSOFR,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+USD5YSPREAD,excluded,,Technicals SDR,not tested,,,,,,,,,,,,,,,,,,,,DTCC continuous archive since 2024-12-03 is under eight years. No earlier identical series
+USDBRL,use,1995-01-02,Fed H.10 noon NY + ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+USDCAD,use,1975-01-02,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDCHF,use,1975-01-02,Dukascopy BID at NY 17:00 + Dukascopy NY 17:00 via confirmed triangles + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDCNH,use,2014-04-22,Dukascopy BID at NY 17:00 + Dukascopy NY 17:00 via confirmed triangles,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDCNY,use,2005-07-22,ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+USDHKD,use,1981-01-02,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDHUF,use,1999-01-04,Dukascopy BID at NY 17:00 + NY 17:00 via EURHUF and EURUSD + ECB EXR,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDIDR,use,1999-01-04,ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+USDINR,use,1994-02-18,Fed H.10 noon NY + ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+USDJPY,use,1975-01-02,Dukascopy BID at NY 17:00 + Dukascopy NY 17:00 via confirmed triangles + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDKRW,use,1981-04-13,Yahoo hourly at NY 17:00 + Fed H.10 noon NY + ECB EXR,review,FX,2026-01-07,2026-01-30 2026-03-03 2026-03-20 2026-04-02,,,2026-01-07,2026-12-24,252,248,4,2026-01-30 2026-03-03 2026-03-20 2026-04-02,0,,2025-12-31,2026-12-24,256,2026-01-30 2026-03-03 2026-03-20 2026-04-02,,1,Observed NY 17:00 hours only. Missing or zero-range final hour omitted.
+USDMXN,use,1993-11-08,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDMYR,use,2005-07-22,ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+USDNOK,use,1975-01-02,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDPHP,use,1999-01-04,ECB EXR,match,XECB,2026-01-02,,,,2026-01-02,2026-12-24,252,252,0,,0,,2026-01-02,2026-12-24,252,,,1,ECB publication days for reference fixings.
+USDSEK,use,1975-01-02,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDSGD,use,1981-01-02,Dukascopy BID at NY 17:00 + Dukascopy NY 17:00 via confirmed triangles + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USDTHB,use,1984-06-27,Yahoo hourly at NY 17:00 + Fed H.10 noon NY,review,FX,2026-01-07,2026-01-30 2026-03-20 2026-04-02 2026-04-03 2026-07-27 2026-11-27,,,2026-01-07,2026-12-24,252,246,6,2026-01-30 2026-03-20 2026-04-02 2026-04-03 2026-07-27 2026-11-27,0,,2025-12-29,2026-12-24,258,2026-01-30 2026-03-20 2026-04-02 2026-04-03 2026-07-27 2026-11-27,,1,Observed NY 17:00 hours only. Missing or zero-range final hour omitted.
+USDTWD,use,1991-03-15,Yahoo hourly at NY 17:00 + Fed H.10 noon NY,review,FX,2026-01-07,2026-01-30 2026-02-13 2026-02-20 2026-02-26 2026-03-03 2026-03-05 2026-03-20 2026-04-02 2026-09-16 2026-10-22,,,2026-01-07,2026-12-24,252,242,10,2026-01-30 2026-02-13 2026-02-20 2026-02-26 2026-03-03 2026-03-05 2026-03-20 2026-04-02 2026-09-16 2026-10-22,0,,2025-12-22,2026-12-24,262,2026-01-30 2026-02-13 2026-02-20 2026-02-26 2026-03-03 2026-03-05 2026-03-20 2026-04-02 2026-09-16 2026-10-22,,1,Observed NY 17:00 hours only. Missing or zero-range final hour omitted.
+USDZAR,use,1980-01-02,Dukascopy BID at NY 17:00 + Fed H.10 noon NY,match,FX,2026-01-07,,,,2026-01-07,2026-12-24,252,252,0,,0,,2026-01-07,2026-12-24,252,,,1,Global OTC weekdays except Jan 1 and Dec 25. 17:00 New York.
+USO,use,2006-04-10,Yahoo USO,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+VIX,use,1990-01-02,Yahoo ^VIX,match,XNYS,2025-12-24,,2026-05-25 2026-09-07 2026-11-26,,2025-12-30,2026-12-24,252,252,0,,0,,2025-12-30,2026-12-24,252,,,1,Cboe index prints during shortened global hours. Cross-checked intraday.
+VNQ,use,2004-09-29,Yahoo VNQ,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+VNQI,use,2010-11-01,Yahoo VNQI,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+VXN,use,2001-01-23,Yahoo ^VXN,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+WTI,use,1985-01-02,Yahoo CL=F and EIA NYMEX F1/F2,match,CMES,2026-01-06,2026-01-19 2026-02-16 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,NYMEX/COMEX. Globex trades on abbreviated holidays without a fresh Yahoo daily settlement. XNYS holiday filter. Oct 29 and 30 verified in NY.
+XAGUSD,use,2014-07-25,Dukascopy XAGUSD hourly BID,match,CMES,2026-01-06,,,,2026-01-06,2026-12-24,252,252,0,,0,,2026-01-06,2026-12-24,252,,,1,"Spot OTC. CMES electronic sessions used as proxy, including shortened days."
+XAUUSD,use,2003-05-05,Dukascopy XAUUSD hourly BID,match,CMES,2026-01-06,,,,2026-01-06,2026-12-24,252,252,0,,0,,2026-01-06,2026-12-24,252,,,1,"Spot OTC. CMES electronic sessions used as proxy, including shortened days."
+XBI,use,2006-02-06,Yahoo XBI,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XHB,use,2006-02-06,Yahoo XHB,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLB,use,1998-12-22,Yahoo XLB,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLC,use,2018-06-19,Yahoo XLC,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLE,use,1998-12-22,Yahoo XLE,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLF,use,1998-12-22,Yahoo XLF,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLI,use,1998-12-22,Yahoo XLI,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLK,use,1998-12-22,Yahoo XLK,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLP,use,1998-12-22,Yahoo XLP,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLRE,use,2015-10-08,Yahoo XLRE,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLU,use,1998-12-22,Yahoo XLU,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLV,use,1998-12-22,Yahoo XLV,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XLY,use,1998-12-22,Yahoo XLY,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XME,use,2006-06-22,Yahoo XME,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XOP,use,2006-06-22,Yahoo XOP,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XRT,use,2006-06-22,Yahoo XRT,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,
+XSW,use,2011-09-29,Yahoo XSW,match,XNYS,2025-12-24,,,,2025-12-24,2026-12-24,252,252,0,,0,,2025-12-24,2026-12-24,252,,,1,

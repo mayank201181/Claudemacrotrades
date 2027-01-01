@@ -1,0 +1,3 @@
+market,source,start,end,observed_nonblank,retained,identical,removed_flat_marks,repeat_closes,url,utc,sha256
+GOLD_FUT,Yahoo,2000-08-30,2026-12-24,6606,6599,6599,7,42,https://query2.finance.yahoo.com/v8/finance/chart/GC%3DF?period1=946684800&period2=1798156800&interval=1d,2026-12-26T10:45:52.139735+00:00,c92b6b0349dea61c574c98fa68425ddf5884f306f082876d9a4fe956477cce38
+SILVER_FUT,Yahoo,2000-08-30,2026-12-24,6607,6601,6601,6,18,https://query2.finance.yahoo.com/v8/finance/chart/SI%3DF?period1=946684800&period2=1798156800&interval=1d,2026-12-26T10:45:50.958110+00:00,df5e68f64cf02d0d175a6c600e27d2523109d8b8423e4df28a38e0751463e491

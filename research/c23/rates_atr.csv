@@ -1,0 +1,4 @@
+market,source,start,end,ratio,n,notes,overlap_n,median_gap_bp,p95_gap_bp,url
+US5Y,Yahoo ^FVX,2006-01-03,2026-12-24,1.71097867,4771,"Class calibration only, 14 valid ranges, same index mean absolute change",5239,0.7,2.6,https://query1.finance.yahoo.com/v8/finance/chart/%5EFVX
+US10Y,Yahoo ^TNX,2006-01-03,2026-12-24,1.68544633,4771,"Class calibration only, 14 valid ranges, same index mean absolute change",5239,0.7,3.1,https://query1.finance.yahoo.com/v8/finance/chart/%5ETNX
+US30Y,Yahoo ^TYX,2006-01-03,2026-12-24,1.72564947,4771,"Class calibration only, 14 valid ranges, same index mean absolute change",5213,0.5,1.8,https://query1.finance.yahoo.com/v8/finance/chart/%5ETYX
