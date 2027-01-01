@@ -3454,7 +3454,11 @@ def section_l():
 
 # ---------------------------------------------------------------- R. G7 + Asia government yield board (R99)
 G7_HIST = "g7_rates_history.csv"   # same layout as ASIA_HIST: date,kind,market,tenor,source,value (kind gov | gov_d1)
-BUNDESBANK = "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R{t:02d}XX.R.A.A._Z._Z.A?format=csv&lastNObservations={n}"
+# The current Federal bond of each tenor (Bundesbank BBSSY, Frankfurt midday), the level the market quotes and the one
+# hybrid/market_sources.py uses. Until 1 Jan 2027 this read BBSIS, the fitted zero-coupon curve, 8bp higher at 10Y.
+BUNDESBANK = "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.{key}.A?format=csv&lastNObservations={n}"
+BUND_KEYS = {"2Y": "A610.000000WT0202", "5Y": "A620.000000WT0505", "10Y": "A630.000000WT1010", "30Y": "A640.000000WT3030"}
+BUND_SRC = "Bundesbank bond"
 BOE_IADB = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom={f}"
             "&Dateto=now&SeriesCodes=IUDSNPY,IUDMNPY,IUDLNPY&CSVF=TN&UsingCodes=Y")
 RBA_F2 = "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv"
@@ -3486,22 +3490,34 @@ def _r_official(H, short):
         for _ in range(13 if short else 1):
             months.append((months[-1] - dt.timedelta(days=1)).replace(day=1))
         for m in months:
-            for day, row in _treasury_month("daily_treasury_yield_curve", f"{m:%Y%m}").items():
+            try:
+                curve = _treasury_month("daily_treasury_yield_curve", f"{m:%Y%m}")
+            except urllib.error.HTTPError as e:
+                if m == first and e.code == 404 and NOW.astimezone(NY).day <= 5:
+                    continue   # the new month's file appears with its first close; last month still has to be read
+                raise
+            for day, row in curve.items():
                 for ten, col in (("2Y", "2YR"), ("5Y", "5YR"), ("10Y", "10YR"), ("30Y", "30YR")):
                     if col in row:
                         _put(H, "gov", "US", ten, day.isoformat(), row[col], "US Treasury")
     except Exception as e:  # noqa: BLE001
         failed.append(f"US Treasury ({type(e).__name__})")
-    # Germany: Bundesbank daily yields of listed Federal securities (term structure, residual maturity)
-    for ten in (2, 5, 10, 30):
+    # Germany: yield of the current Federal bond of each tenor. Stored rows of another source (the zero-coupon curve
+    # read until 1 Jan 2027) are dropped once the bond's own history is in, so no change mixes two definitions.
+    for ten, key in BUND_KEYS.items():
         try:
-            raw = get(BUNDESBANK.format(t=ten, n=300 if short else 15), timeout=40).decode("utf-8", "replace")
-            for ln in raw.splitlines():
-                m = re.match(r"(\d{4}-\d{2}-\d{2});(-?\d+,\d+)", ln)
-                if m:
-                    _put(H, "gov", "DE", f"{ten}Y", m[1], float(m[2].replace(",", ".")), "Bundesbank")
+            held = H.get(("gov", "DE", ten), {})
+            full = sum(src == BUND_SRC for _v, src in held.values()) < 120
+            raw = get(BUNDESBANK.format(key=key, n=420 if full else 15), timeout=40).decode("utf-8", "replace")
+            rows = re.findall(r"^(\d{4}-\d{2}-\d{2});(-?\d+,\d+)", raw, re.M)
+            if not rows:
+                raise ValueError("no rows")
+            for d in [d for d, (_v, src) in held.items() if src != BUND_SRC]:
+                del held[d]
+            for d, v in rows:
+                _put(H, "gov", "DE", ten, d, float(v.replace(",", ".")), BUND_SRC)
         except Exception as e:  # noqa: BLE001
-            failed.append(f"DE {ten}Y Bundesbank ({type(e).__name__})")
+            failed.append(f"DE {ten} Bundesbank ({type(e).__name__})")
     # UK: Bank of England nominal par yields 5Y/10Y/20Y (published about two days late)
     try:
         f = (NOW - dt.timedelta(days=400 if short else 20)).strftime("%d/%b/%Y")
@@ -3625,7 +3641,7 @@ def section_r(outdir):
     """R: one board of government yields for the R99 universe and the YIELD MARKS that daily-close YLD:<code> cards
     are filled and marked on. US/DE/UK/AU/CA official; NZ and UK 2Y Trading Economics; Asia from section J's history."""
     L = ["## R. RATES BOARD G7 + ASIA AND YIELD MARKS (added 19 Dec 2026, rule R99; official closes: US Treasury par curve, "
-         "Bundesbank, Bank of England par yields (about two days late), RBA F2, Bank of Canada; NZ and UK 2Y Trading "
+         "Bundesbank current bonds, Bank of England par yields (about two days late), RBA F2, Bank of Canada; NZ and UK 2Y Trading "
          "Economics; Asia rows from section J (MOF, BOK ECOS, ChinaMoney, Trading Economics). Yield %, changes bp; "
          "evidence, never a gate)"]
     path = os.path.join(outdir, G7_HIST)
