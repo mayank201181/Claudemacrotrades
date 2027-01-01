@@ -272,6 +272,9 @@ test('a market that reopens: the close of its first minute, never a price from i
   assert.match(cur('USDTWD', 59, { order: { when: 'above', level: 1010 } }) as unknown as string, /its level/); assert.equal(cur('USDTWD', 64, { order: { when: 'above', level: 1010 } }).s.entry_at, T0 + 61 * M, 'an order waits for it too');
   const inr = Array.from({ length: 4 }, (_, i) => ({ ...min(i, 90 + i), ts: T0 + (210 + i) * M })); // its first minute stands in the middle of the hour
   assert.equal((advance({ ...w({ market: 'USDINR' }), s: {} }, market('USDINR')!, { h: [...feed(0, 24).filter((b) => b.ts < T0 - 48 * HOUR), hour(3, 90)], d: [], m: inr, q: null }, T0 + 215 * M) as Row).s.entry_at, T0 + 211 * M);
+  const cross = [...inr, ...Array.from({ length: 24 }, (_, i) => ({ ...min(i, i === 6 ? 99 : 91), ts: T0 + (214 + i) * M }))], before = { ...hour(3, 91, 120, 85), o: 90 };
+  const ord = (level: number) => advance({ ...w({ market: 'USDINR', order: { when: 'above', level } }), s: {} }, market('USDINR')!, { h: [...feed(0, 24).filter((b) => b.ts < T0 - 48 * HOUR), before], d: [], m: cross, q: null }, T0 + 250 * M) as Row;
+  assert.equal(ord(98).s.entry, 98, 'crossed after the first minute and gone again: found in the minutes'); assert.match(ord(110) as unknown as string, /its level/, 'a level reached only before the home market opened');
   const night = [...fxh, ...feed(0, 24), { ...hour(0, 1000), ts: T0 - HOUR }]; assert.ok(cur('USDTWD', 30, {}, night).s.entry_at! < T0 + HOUR);
   // a request to close while it is shut
   const held = { ...go([hour(1, 1000)]), s: { ...go([hour(1, 1000)]).s, ask: T0 + 20 * HOUR } }, mon = Array.from({ length: 2 }, (_, i) => ({ ...min(i, 1010 + 10 * i), ts: T0 + 25.5 * HOUR + i * M }));

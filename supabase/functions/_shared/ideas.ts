@@ -365,11 +365,11 @@ function entryAt(row: Row, m: Market, all: Bar[], p: Prices, now: number): Quote
   // A fill must fall before the order runs out; that it is read later does not matter. A level touched somewhere inside an hour counts as the last minute of that
   // hour, so that the close of the same hour can already stop the trade.
   const end = endOf(o.until ?? s.until ?? row.body.until), fits = (x: Quote | null | undefined) => !!x && x.at <= end && hit(x.px) && !open(all, m, row.posted + HOUR - 1, x.at, now);
-  const home = p.m ? homeOpen(m, p.m, all) : 0;
+  const home = p.m ? homeOpen(m, p.m, all) : 0, at1 = (x: Bar) => !!O && O.at > x.ts && O.at <= x.ts + HOUR; // the hour that holds the opening minute
   const live = fits(O) ? O! : fits(now1.q) ? now1.q! : null;
   for (const x of h) {
-    if (x.ts < row.posted || x.ts + HOUR > end || (home && x.ts >= p.m![0].ts && x.ts < home)) continue;
-    const start = !m.legs && opens(all, x), b = start ? late(x) : x;
+    if (x.ts < row.posted || x.ts + HOUR > end || (home && !at1(x) && x.ts >= p.m![0].ts - HOUR && x.ts <= home)) continue;
+    const start = !m.legs && (at1(x) || opens(all, x)), b = start ? late(x) : x;
     if (!hit(m.legs ? b.c : up ? b.h : b.l)) continue;
     if (live && b.ts + HOUR >= live.at) break;
     return { px: limit && !(start && hit(b.o)) ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR - MIN, ...(b.est ? { est: true } : {}) };
