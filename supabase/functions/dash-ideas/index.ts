@@ -8,7 +8,7 @@
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, book, type Change, change, checkIdea, fixText as fix, type Idea, indexQuote, legQuote, type Market, market, minutes, missed, overnight, type Prices, quote, reviewDue, seen, spreadBars, spreadQuote, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkIdea, fixText as fix, type Idea, indexQuote, legQuote, type Market, market, minutes, missed, onceADay, overnight, type Prices, quote, reviewDue, seen, spreadBars, spreadQuote, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -30,6 +30,7 @@ async function price(only?: string, due = false) {
   const load = async (r: Rec, m: Market): Promise<Prices> => {
     const wait = r.status === 'waiting', fx = /=X$/.test(m.sym);
     if (m.legs) { const [x, y] = await Promise.all(m.legs.map((l) => chart(l.sym, '60m', '3mo'))); return { h: spreadBars(m, bars(x, m.legs[0].sym, false), bars(y, m.legs[1].sym, false)), d: [], q: spreadQuote(m, legQuote(m.legs[0], x), legQuote(m.legs[1], y)) }; }
+    if (m.once) return { h: onceADay(m, bars(await chart(m.sym, '60m', '3mo'), m.sym, false)), d: [] };
     const j = await chart(m.sym, '60m', '3mo'), p: Prices = { h: bars(j, m.sym, false), q: quote(j), d: wait && !fx ? bars(await chart(m.sym, '1d', '6mo'), m.sym, true) : [] };
     if ((wait || r.s.ask != null) && !m.last) p.m = minutes(await chart(m.sym, '1m', '1d'));
     if (r.body.option) {
@@ -105,12 +106,12 @@ async function post(b: any) {
     // What can never be priced is refused here, not stored to wait for ever.
     const get = (s: string, iv: string, range: string) => fetchYahooChart(s, iv, range).then((r) => bars(r.json, s, iv === '1d')).catch(() => []);
     const [x, y] = await Promise.all(m.legs ? m.legs.map((l) => get(l.sym, '60m', '3mo')) : [get(m.sym, '60m', '3mo'), /=X$/.test(m.sym) ? [] : get(m.sym, '1d', '6mo')]);
-    const no = m.legs ? unpriceable(m, spreadBars(m, x, y), [], now) : unpriceable(m, x, y, now);
+    const no = m.legs ? unpriceable(m, spreadBars(m, x, y), [], now) : unpriceable(m, m.once ? onceADay(m, x) : x, y, now);
     if (no) { said.push(`REFUSED ${i.id}: ${no}`); continue; }
     rows.push({ status: 'waiting', body: i, posted: now, s: {} });
     if (b.dry) { fresh++; said.push(`ok ${i.id}`); continue; }
     const [r] = await sql`insert into dash.trade_ideas (model, n, uid, d, round, body)
-      select ${model}, coalesce(max(n), 0) + 1, ${i.id}, ${today}, ${b.round}, ${sql.json({ ...i, market: m.code, name: m.name, cls: m.cls, dp: m.dp, ...(m.legs ? { kind: m.curve ? 'curve' : 'ratio', note: m.note } : {}) } as never)} from dash.trade_ideas where model = ${model} returning n`;
+      select ${model}, coalesce(max(n), 0) + 1, ${i.id}, ${today}, ${b.round}, ${sql.json({ ...i, market: m.code, name: m.name, cls: m.cls, dp: m.dp, ...(m.legs ? { kind: m.curve ? 'curve' : 'ratio', note: m.note } : {}), ...(m.once ? { once: true } : {}) } as never)} from dash.trade_ideas where model = ${model} returning n`;
     fresh++; said.push(`ok ${i.id} is number ${r.n}`);
   }
   if (!b.dry) await sql`insert into dash.trade_rounds (model, d, round, note, fresh, changed) values (${model}, ${today}, ${b.round}, ${String(b.note ?? '').slice(0, 1500)}, ${fresh}, ${changed})
