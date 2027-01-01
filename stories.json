@@ -23822,7 +23822,7 @@
   "AUDINR|UP|2027-07-01": {
    "verdict": "NONE",
    "mechanism": "No flow found: no RBA July meeting, no dated early-July AUD buyer in EOFY data",
-   "story": "Under strict Rule 5, we found no named AUD buyer with a dated early-July FX mandate. The Reserve Bank of Australia holds no July Monetary Policy Board meeting in 2026, 2027, or 2028; 2027 meetings fall on Jun 21–22 and Aug 9–10. We checked EOFY Jun 30 superannuation deadlines, iron ore shipment volumes, and Australian tax-loss selling reversals; historical July equity rebound research found no reliable modern rule and establishes no FX conversion flow. We also checked INR drivers and found none specific to Jul 1–13 (my inference).",
+   "story": "After a strict check, Rule 5, we found no named AUD buyer with a dated early-July FX mandate. The Reserve Bank of Australia holds no July Monetary Policy Board meeting in 2026, 2027, or 2028; 2027 meetings fall on Jun 21–22 and Aug 9–10. We checked EOFY Jun 30 superannuation deadlines, iron ore shipment volumes, and Australian tax-loss selling reversals; historical July equity rebound research found no reliable modern rule and establishes no FX conversion flow. We also checked INR drivers and found none specific to Jul 1–13 (my inference).",
    "holds_2027": "unclear, no verified flow found",
    "confidence": "low",
    "sources": [
@@ -23842,7 +23842,7 @@
   "EURAUD|DN|2027-07-01": {
    "verdict": "NONE",
    "mechanism": "No flow found: no RBA July meeting, no dated early-July AUD buyer in EOFY data",
-   "story": "Under strict Rule 5, we found no verified named buyer explaining AUD strength against EUR across Jul 1–14. The RBA does not meet in July in 2026, 2027, or 2028, meeting instead on Jun 21–22 and Aug 9–10 in 2027. We searched EOFY Jun 30 superannuation flows, mining dividend conversions (which occur in March and September for major miners), corporate hedging, and tax-loss selling reversals, finding no dated FX conversion mechanism. Historical equity July rebound studies do not establish a reliable modern rule or currency flow (my inference).",
+   "story": "After a strict check, Rule 5, we found no verified named buyer explaining AUD strength against EUR across Jul 1–14. The RBA does not meet in July in 2026, 2027, or 2028, meeting instead on Jun 21–22 and Aug 9–10 in 2027. We searched EOFY Jun 30 superannuation flows, mining dividend conversions (which occur in March and September for major miners), corporate hedging, and tax-loss selling reversals, finding no dated FX conversion mechanism. Historical equity July rebound studies do not establish a reliable modern rule or currency flow (my inference).",
    "holds_2027": "unclear, no verified flow found",
    "confidence": "low",
    "sources": [
@@ -23947,7 +23947,7 @@
   "AUDHKD|UP|2027-07-05": {
    "verdict": "NONE",
    "mechanism": "No flow found: no RBA July meeting, no dated early-July AUD buyer in EOFY data",
-   "story": "Under strict Rule 5, no named buyer or mandated FX flow explains AUDHKD rising 9/10 over five sessions from Jul 5. Because HKD tracks USD, this reflects the same unexplained early-July AUD strength seen in EURAUD and AUDINR (my inference). The RBA holds no July meeting in 2027 (meeting Jun 21–22 and Aug 9–10). We checked Australia EOFY Jun 30 super contribution rules, mining dividend schedules, and tax-loss selling reversals; none produce a verified dated FX buying mandate in the first week of July (my inference).",
+   "story": "After a strict check, Rule 5, no named buyer or mandated FX flow explains AUDHKD rising 9/10 over five sessions from Jul 5. Because HKD tracks USD, this reflects the same unexplained early-July AUD strength seen in EURAUD and AUDINR (my inference). The RBA holds no July meeting in 2027 (meeting Jun 21–22 and Aug 9–10). We checked Australia EOFY Jun 30 super contribution rules, mining dividend schedules, and tax-loss selling reversals; none produce a verified dated FX buying mandate in the first week of July (my inference).",
    "holds_2027": "unclear, no verified flow found",
    "confidence": "low",
    "sources": [
@@ -33762,7 +33762,7 @@
   "CRV_UK_GOV_3Y|UP|2027-08-11": {
    "verdict": "NONE",
    "mechanism": "No flow found: Aug 11–18 hits two-way CPI/RPI; no unique forced 3Y seller",
-   "story": "Same 5-session window from Wed Aug 11 to Wed Aug 18, 2027 as 2Y spot. Checked BoE MPC (Thu Jul 29, 2027), ONS July CPI/RPI (Wed Aug 18), and DMO/APF supply. No named one-way seller or regulatory flow acts specifically on Aug 11–18 in 3Y gilts, and pre-2017 years were consistently negative (-17 to -21bp); strict Rule 5 verdict is NONE—my inference.",
+   "story": "Same 5-session window from Wed Aug 11 to Wed Aug 18, 2027 as 2Y spot. Checked BoE MPC (Thu Jul 29, 2027), ONS July CPI/RPI (Wed Aug 18), and DMO/APF supply. No named one-way seller or regulatory flow acts specifically on Aug 11–18 in 3Y gilts, and pre-2017 years were consistently negative (-17 to -21bp); the verdict is NONE—my inference.",
    "holds_2027": "unclear, ends on two-way Aug 18 CPI/RPI print",
    "confidence": "low",
    "sources": [
@@ -33787,7 +33787,7 @@
   "VXEEM|DN|2027-08-11": {
    "verdict": "NONE",
    "mechanism": "No flow found: no named EM vol seller; CPI exits day 1, Labor Day inside 30d",
-   "story": "I searched for emerging-market vol-selling programs, EEM option-overwriting flows, and August dividend or rebalance events during August 11–23 and found none. July CPI (August 11, 2027) releases and exits the 30-day window on day one, and Labor Day (September 6, 2027) is already inside the 30-day variance horizon, trimming implied calendar risk before late-August events arrive (my inference). Without a named institutional seller or dated EM-specific catalyst, the evidence does not meet Rule 5 for PARTIAL or STORY.",
+   "story": "I searched for emerging-market vol-selling programs, EEM option-overwriting flows, and August dividend or rebalance events during August 11–23 and found none. July CPI (August 11, 2027) releases and exits the 30-day window on day one, and Labor Day (September 6, 2027) is already inside the 30-day variance horizon, trimming implied calendar risk before late-August events arrive (my inference). Without a named institutional seller or dated EM-specific catalyst, the evidence is not enough for PARTIAL or STORY.",
    "holds_2027": "unclear; no EM-specific dated flow found",
    "confidence": "low",
    "sources": [
@@ -36687,7 +36687,7 @@
   "CRV_UK_GOV_10Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "DMO late-Aug/early-Sep conventional gilt syndication concession pushes yields up",
-   "story": "Rule 3 check (2017–2026): DMO ran early-Sep conventional syndications in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026; £4.0–14.0bn nominal), announced late August before pricing Sep 1–10. It ran the right way (yields UP) in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 fell -18.3bp despite syndication, and 2018/2021/2022 lacked early-Sep syndications (pushed late Sep/Oct) yet still rose. Dealer pre-syndication concession fits partially; QT started 2022 so cannot explain 2017–2021—my inference.",
+   "story": "The check (2017–2026): DMO ran early-Sep conventional syndications in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026; £4.0–14.0bn nominal), announced late August before pricing Sep 1–10. It ran the right way (yields UP) in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 fell -18.3bp despite syndication, and 2018/2021/2022 lacked early-Sep syndications (pushed late Sep/Oct) yet still rose. Dealer pre-syndication concession fits partially; QT started 2022 so cannot explain 2017–2021—my inference.",
    "holds_2027": "yes, DMO schedules Q2/early-Sep syndications annually",
    "confidence": "low",
    "sources": [
@@ -36712,7 +36712,7 @@
   "CRV_UK_GOV_15Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "DMO late-Aug/early-Sep conventional gilt syndication concession bids yields up",
-   "story": "Rule 3 check (2017–2026): DMO ran early-Sep conventional syndications in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), directly hitting 15Y in 2020 (0⅝% 2035, £8.0bn Sep 8) and 2024 (4⅜% 2040, £8.0bn Sep 3). Flow ran the right way (UP) in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026). 2019 dropped -21.2bp despite 1⅝% 2054 syndication; 2018/2021/2022 lacked early-Sep syndications (pushed to late Sep/Oct). Partial fit via pre-deal concession—my inference.",
+   "story": "The check (2017–2026): DMO ran early-Sep conventional syndications in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), directly hitting 15Y in 2020 (0⅝% 2035, £8.0bn Sep 8) and 2024 (4⅜% 2040, £8.0bn Sep 3). Flow ran the right way (UP) in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026). 2019 dropped -21.2bp despite 1⅝% 2054 syndication; 2018/2021/2022 lacked early-Sep syndications (pushed to late Sep/Oct). Partial fit via pre-deal concession—my inference.",
    "holds_2027": "yes, DMO Q2/early-Sep syndication window repeats",
    "confidence": "low",
    "sources": [
@@ -36737,7 +36737,7 @@
   "CRV_UK_GOV_20Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "DMO early-Sep conventional syndication supply concession lifts 20Y gilt yields",
-   "story": "Rule 3 check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), right after late-Aug syndicate announcements. Yields moved UP with the flow in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 fell -20.7bp despite 1⅝% 2054 syndication, while 2018/2021/2022 had late Sep/Oct syndications (plus £2bn 2046 auction Sep 1, 2022) and still rose. Partial fit—my inference.",
+   "story": "The check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), right after late-Aug syndicate announcements. Yields moved UP with the flow in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 fell -20.7bp despite 1⅝% 2054 syndication, while 2018/2021/2022 had late Sep/Oct syndications (plus £2bn 2046 auction Sep 1, 2022) and still rose. Partial fit—my inference.",
    "holds_2027": "yes, early-Sep DMO syndication cycle repeats",
    "confidence": "low",
    "sources": [
@@ -36752,7 +36752,7 @@
   "CRV_UK_GOV_25Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "DMO early-Sep conventional syndication supply concession lifts 25Y gilt yields",
-   "story": "Rule 3 check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), with late-Aug announcements landing inside this 6-session window (Aug 24–Sep 1, 2027, spanning Aug 30 bank holiday). Flow aligned with UP yields in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 fell -19.6bp despite syndication, and 2018/2021/2022 lacked early-Sep syndications yet rose. Partial fit—my inference.",
+   "story": "The check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), with late-Aug announcements landing inside this 6-session window (Aug 24–Sep 1, 2027, spanning Aug 30 bank holiday). Flow aligned with UP yields in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 fell -19.6bp despite syndication, and 2018/2021/2022 lacked early-Sep syndications yet rose. Partial fit—my inference.",
    "holds_2027": "yes, early-Sep DMO syndication cycle repeats",
    "confidence": "low",
    "sources": [
@@ -36772,7 +36772,7 @@
   "CRV_UK_GOV_30Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "DMO early-Sep long-gilt syndication concession pushes 30Y yields higher",
-   "story": "Rule 3 check (2017–2026): DMO ran early-Sep conventional syndications in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), including ultra-long 2056 (£4.25bn, Sep 8, 2026), 2063 (w/c Sep 4, 2023), 2054 (Sep 10, 2019), and 2065 (w/c Sep 4, 2017). Flow matched UP yields in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 dropped -19.3bp despite syndication, and 2018/2021/2022 lacked early-Sep deals. Partial fit—my inference.",
+   "story": "The check (2017–2026): DMO ran early-Sep conventional syndications in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), including ultra-long 2056 (£4.25bn, Sep 8, 2026), 2063 (w/c Sep 4, 2023), 2054 (Sep 10, 2019), and 2065 (w/c Sep 4, 2017). Flow matched UP yields in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 dropped -19.3bp despite syndication, and 2018/2021/2022 lacked early-Sep deals. Partial fit—my inference.",
    "holds_2027": "yes, early-Sep DMO syndication cycle repeats",
    "confidence": "low",
    "sources": [
@@ -36792,7 +36792,7 @@
   "CRV_UK_GOV_40Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "DMO early-Sep ultra-long gilt syndication concession pushes 40Y yields up",
-   "story": "Rule 3 check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), hitting 40Y+ in 2017 (2065), 2019 (2054), 2023 (2063), and 2026 (2056). Yields moved UP with the flow in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 dropped -20.6bp despite the 2054 deal, and 2018 (pushed to Oct 8), 2021, and 2022 lacked early-Sep deals. Partial fit—my inference.",
+   "story": "The check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), hitting 40Y+ in 2017 (2065), 2019 (2054), 2023 (2063), and 2026 (2056). Yields moved UP with the flow in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026); 2019 dropped -20.6bp despite the 2054 deal, and 2018 (pushed to Oct 8), 2021, and 2022 lacked early-Sep deals. Partial fit—my inference.",
    "holds_2027": "yes, early-Sep DMO long-end syndications repeat",
    "confidence": "low",
    "sources": [
@@ -36812,7 +36812,7 @@
   "CRV_UK_OIS_20Y|UP|2027-08-24": {
    "verdict": "PARTIAL",
    "mechanism": "Indirect hedging spillover from DMO early-Sep conventional gilt syndications",
-   "story": "Rule 3 check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), announced late August ahead of Sep 1–10 pricing. Swap-hedging of dealer duration risk spills into 20Y SONIA, matching UP moves in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026). However, 2019 dropped -16.0bp despite the deal, 2018/2021/2022 lacked early-Sep syndications, and OIS has no direct issuance; low-confidence PARTIAL—my inference.",
+   "story": "The check (2017–2026): Early-Sep DMO conventional syndications ran in 7/10 years (2017, 2019, 2020, 2023, 2024, 2025, 2026), announced late August ahead of Sep 1–10 pricing. Swap-hedging of dealer duration risk spills into 20Y SONIA, matching UP moves in 6/10 years (2017, 2020, 2023, 2024, 2025, 2026). However, 2019 dropped -16.0bp despite the deal, 2018/2021/2022 lacked early-Sep syndications, and OIS has no direct issuance; low-confidence PARTIAL—my inference.",
    "holds_2027": "yes, indirect spillover from DMO early-Sep deals",
    "confidence": "low",
    "sources": [
@@ -36947,7 +36947,7 @@
   "CRV_UK_REAL_20Y|UP|2027-08-25": {
    "verdict": "NONE",
    "mechanism": "No flow found: no recurring early-Sep DMO index-linked gilt syndication",
-   "story": "Rule 3 check (2017–2026): Checked DMO syndication calendars for index-linked gilts (ILGs) across late August/early September. Unlike conventional gilts, ILG syndications did NOT cluster in early September: verified deals fell in Jul 2018, Nov 2019, Jun 2025, and Jul/Nov 2026. Small ILG auctions occurred sporadically (e.g., £900m 0⅛% 2051 on Sep 5, 2023), and APF QT excludes ILGs and began only in 2022; no direct forced seller found—my inference.",
+   "story": "The check (2017–2026): Checked DMO syndication calendars for index-linked gilts (ILGs) across late August/early September. Unlike conventional gilts, ILG syndications did NOT cluster in early September: verified deals fell in Jul 2018, Nov 2019, Jun 2025, and Jul/Nov 2026. Small ILG auctions occurred sporadically (e.g., £900m 0⅛% 2051 on Sep 5, 2023), and APF QT excludes ILGs and began only in 2022; no direct forced seller found—my inference.",
    "holds_2027": "no, DMO Q2 2027 ILG syndication schedule not early-Sep",
    "confidence": "low",
    "sources": [
@@ -36962,7 +36962,7 @@
   "CRV_UK_REAL_25Y|UP|2027-08-25": {
    "verdict": "NONE",
    "mechanism": "No flow found: no recurring early-Sep DMO index-linked gilt syndication",
-   "story": "Rule 3 check (2017–2026): Same DMO check across index-linked gilt syndications and auctions. Early-September syndications were overwhelmingly conventional gilts (2017, 2019, 2020, 2023, 2024, 2025, 2026), while ILG syndications landed outside this window (Jul 2018, Nov 2019, Jun 2025, Jul/Nov 2026). Neither QT (started 2022, conventional only) nor sporadic ILG auctions explain 9/10 UP years including 2017–2021; verdict is NONE—my inference.",
+   "story": "The check (2017–2026): Same DMO check across index-linked gilt syndications and auctions. Early-September syndications were overwhelmingly conventional gilts (2017, 2019, 2020, 2023, 2024, 2025, 2026), while ILG syndications landed outside this window (Jul 2018, Nov 2019, Jun 2025, Jul/Nov 2026). Neither QT (started 2022, conventional only) nor sporadic ILG auctions explain 9/10 UP years including 2017–2021; verdict is NONE—my inference.",
    "holds_2027": "no, no recurring early-Sep ILG syndication",
    "confidence": "low",
    "sources": [
@@ -36977,7 +36977,7 @@
   "DE30Y|UP|2027-08-25": {
    "verdict": "NONE",
    "mechanism": "No flow found: 30Y Bund auctions Aug 18 & Sep 15 miss Aug 25-Sep 3 window",
-   "story": "Same German 30Y risk as CRV_DE_GOV_30Y, shifted one session later. German Finanzagentur 2027 calendar places 30Y Bund reopenings on Aug 18 and Sep 15 (€2.5bn each), outside Aug 25–Sep 3; only 15Y Bund Aug 25 (€2.5bn) and 10Y Bund Sep 1 (€5.5bn) sit inside. Eurex Buxl Sep 2027 roll (LTD Sep 8) and Eurostat Aug flash HICP (Sep 1) are nondirectional/two-way. Post-summer credit supply reopening is documented for 2025–2026 (ING Think), not verified across 2017–2026. \"my inference\": fails Rule 3/Rule 5 proof threshold.",
+   "story": "Same German 30Y risk as CRV_DE_GOV_30Y, shifted one session later. German Finanzagentur 2027 calendar places 30Y Bund reopenings on Aug 18 and Sep 15 (€2.5bn each), outside Aug 25–Sep 3; only 15Y Bund Aug 25 (€2.5bn) and 10Y Bund Sep 1 (€5.5bn) sit inside. Eurex Buxl Sep 2027 roll (LTD Sep 8) and Eurostat Aug flash HICP (Sep 1) are nondirectional/two-way. Post-summer credit supply reopening is documented for 2025–2026 (ING Think), not verified across 2017–2026. \"my inference\": not proven for every year.",
    "holds_2027": "no 30Y auction falls inside Aug 25-Sep 3",
    "confidence": "low",
    "sources": [
@@ -37682,7 +37682,7 @@
   "BRENT_SPOT|UP|2027-09-07": {
    "verdict": "NONE",
    "mechanism": "No flow found: 2017-26 gains tied to ad hoc shocks, not a dated buyer",
-   "story": "Spot Brent carries no futures roll, yet rose 10/10 years in 2017-2026 while falling 6/10 in 2007-2016. Rule 3 check across 2017-2026 finds independent shocks rather than one repeating buyer: Iran sanctions (2018), Hurricane Sally (2020), Ida/Nicholas (2021), Saudi-Russia 1.3 mb/d cut extension (Sep 5, 2023), Hurricane Francine (2024), and the US-Iran war pushing Dated to $113.48/bbl (Sep 9, 2026). NOAA's Sep 10 hurricane peak is weather risk, not a forced buyer. My inference: idiosyncratic shock cluster, no recurring flow.",
+   "story": "Spot Brent carries no futures roll, yet rose 10/10 years in 2017-2026 while falling 6/10 in 2007-2016. The check across 2017-2026 finds independent shocks rather than one repeating buyer: Iran sanctions (2018), Hurricane Sally (2020), Ida/Nicholas (2021), Saudi-Russia 1.3 mb/d cut extension (Sep 5, 2023), Hurricane Francine (2024), and the US-Iran war pushing Dated to $113.48/bbl (Sep 9, 2026). NOAA's Sep 10 hurricane peak is weather risk, not a forced buyer. My inference: idiosyncratic shock cluster, no recurring flow.",
    "holds_2027": "no; shocks not repeatable calendar flow",
    "confidence": "low",
    "sources": [
@@ -37772,7 +37772,7 @@
   "USDTRY|UP|2027-09-07": {
    "verdict": "NONE",
    "mechanism": "No flow found: structural TRY drift excluded; CBRT MPC mid-Sep two-way",
-   "story": "Checked CBRT MPC schedules, TurkStat inflation, energy import bills, and capital flows for Sep 7-21 across 2017-2026. Broad multi-year TRY depreciation (2021-2026) is structural drift rather than a September-specific dated buyer, which Rule 5 excludes. CBRT's September MPC decision (Sep 16 in 2027, Sep 10 in 2026) is a two-way policy event. While Turkey's 2026 current account stayed in surplus in September (USD 2.7B), capital outflows drove reserve losses that year without proving a 2017-2026 recurring Sep 7-21 USD buyer, my inference.",
+   "story": "Checked CBRT MPC schedules, TurkStat inflation, energy import bills, and capital flows for Sep 7-21 across 2017-2026. Broad multi-year TRY depreciation (2021-2026) is structural drift rather than a September-specific dated buyer. CBRT's September MPC decision (Sep 16 in 2027, Sep 10 in 2026) is a two-way policy event. While Turkey's 2026 current account stayed in surplus in September (USD 2.7B), capital outflows drove reserve losses that year without proving a 2017-2026 recurring Sep 7-21 USD buyer, my inference.",
    "holds_2027": "unclear no dated flow beyond structural TRY drift",
    "confidence": "low",
    "sources": [
@@ -37817,7 +37817,7 @@
   "BRENT|UP|2027-09-08": {
    "verdict": "NONE",
    "mechanism": "No flow found: Sep 8-16 predates expiry; 2017-26 driven by shocks",
-   "story": "Front Brent expires Sep 30, 2027, well after the 6-session Sep 8-16 exit, eliminating expiry roll. It rose 10/10 years in 2017-2026 yet fell 7/10 in 2007-2016, pointing against a persistent calendar flow. Browsed primary sources show distinct, non-recurring catalysts near Sep 10: Iran sanctions (2018), GOM storm shut-ins in Sally (2020), Ida/Nicholas (2021), and Francine (2024), Saudi-Russia cut extension (Sep 5, 2023), and the 2026 US-Iran war. My inference: no verified dated forced buyer and Rule 5.",
+   "story": "Front Brent expires Sep 30, 2027, well after the 6-session Sep 8-16 exit, eliminating expiry roll. It rose 10/10 years in 2017-2026 yet fell 7/10 in 2007-2016, pointing against a persistent calendar flow. Browsed primary sources show distinct, non-recurring catalysts near Sep 10: Iran sanctions (2018), GOM storm shut-ins in Sally (2020), Ida/Nicholas (2021), and Francine (2024), Saudi-Russia cut extension (Sep 5, 2023), and the 2026 US-Iran war. My inference: no verified dated forced buyer.",
    "holds_2027": "no; shocks not repeatable calendar flow",
    "confidence": "low",
    "sources": [
@@ -37872,7 +37872,7 @@
   "WTI|UP|2027-09-08": {
    "verdict": "NONE",
    "mechanism": "No flow found: CLV27 expires Sep 21; 2017-26 driven by supply shocks",
-   "story": "WTI front future (CLV27) expires Sep 21, 2027, after the 6-session Sep 8-16 exit, so no futures expiry roll applies. WTI rose 10/10 years in 2017-2026 while falling 7/10 in 2007-2016. Rule 3 check finds varied, non-mechanical events clustering near NOAA's Sep 10 hurricane peak: GOM shut-ins from Sally (2020), Ida/Nicholas (2021), and Francine (2024), plus Saudi-Russia cuts (Sep 5, 2023), Iran sanctions (2018), and 2026 Gulf disruptions. My inference: no recurring forced buyer explains the 2017-2026 run.",
+   "story": "WTI front future (CLV27) expires Sep 21, 2027, after the 6-session Sep 8-16 exit, so no futures expiry roll applies. WTI rose 10/10 years in 2017-2026 while falling 7/10 in 2007-2016. The check finds varied, non-mechanical events clustering near NOAA's Sep 10 hurricane peak: GOM shut-ins from Sally (2020), Ida/Nicholas (2021), and Francine (2024), plus Saudi-Russia cuts (Sep 5, 2023), Iran sanctions (2018), and 2026 Gulf disruptions. My inference: no recurring forced buyer explains the 2017-2026 run.",
    "holds_2027": "no; shocks not repeatable calendar flow",
    "confidence": "low",
    "sources": [
@@ -37901,7 +37901,7 @@
   },
   "WTI_SPOT|UP|2027-09-08": {
    "verdict": "NONE",
-   "mechanism": "No flow found: spot Cushing has no roll; shocks fail Rule 3 check",
+   "mechanism": "No flow found: spot Cushing has no roll; the shocks differ each year",
    "story": "Physical Cushing WTI spot carries no futures roll, yet rose 10/10 years in 2017-2026 while falling 6/10 in 2007-2016. Checking 2017-2026 shows distinct supply shocks rather than a repeating forced buyer: 2018 Iran sanctions, GOM storm outages in 2020 (Sally, 7.12% shut-in), 2021 (Ida, nearly 30% offline), and 2024 (Francine, >12% offline), Saudi-Russia 1.3 mb/d cut extension (Sep 5, 2023), and 2026 US-Iran war disruptions. My inference: weather and geopolitical shocks do not constitute a forced buyer.",
    "holds_2027": "no; shocks not repeatable calendar flow",
    "confidence": "low",
@@ -38752,7 +38752,7 @@
   "CRV_UK_REAL_3Y|DN|2027-09-13": {
    "verdict": "NONE",
    "mechanism": "No flow found: ONS Aug RPI and BoE MPC two-way; no Sep linker buyer",
-   "story": "Checked ONS August CPI/RPI, BoE September MPC, BoE real yield curve construction, and DMO linker operations for Sep 13-17 across 2017-2026. Mid-September inflation releases (Sep 15, 2027) and MPC decisions (Sep 16, 2027) are two-way events that Rule 5 excludes. BoE notes no GC-repo-equivalent instrument anchors the short real curve, adding spline noise without implying a one-sided buyer. Pre-2017 real yields moved opposite (mostly higher). No recurring dated 3Y linker buyer found across 2017-2026, my inference.",
+   "story": "Checked ONS August CPI/RPI, BoE September MPC, BoE real yield curve construction, and DMO linker operations for Sep 13-17 across 2017-2026. Mid-September inflation releases (Sep 15, 2027) and MPC decisions (Sep 16, 2027) are two-way events. BoE notes no GC-repo-equivalent instrument anchors the short real curve, adding spline noise without implying a one-sided buyer. Pre-2017 real yields moved opposite (mostly higher). No recurring dated 3Y linker buyer found across 2017-2026, my inference.",
    "holds_2027": "unclear no recurring one-sided Sep 13-17 flow identified",
    "confidence": "low",
    "sources": [
@@ -41732,7 +41732,7 @@
   "CHFCNH|DN|2027-09-24": {
    "verdict": "NONE",
    "mechanism": "No flow found: SNB decision Sep 24 two-way; Golden Week Oct 1-7 thins CNH",
-   "story": "Starting September 24 aligns with the SNB policy decision day in 2026 (two-way central bank event, with the Governing Board leaving the rate at 0%). Across October 1–7 in 2026 and 2027, China's National Day Golden Week shuts onshore yuan markets and Stock Connect, shifting price discovery to thinner offshore CNH. No ten-year dataset proves a repeating pre-Golden Week CNH HIBOR squeeze forcing directional CHF/CNH selling; Rule 5 classifies this as NONE (my inference).",
+   "story": "Starting September 24 aligns with the SNB policy decision day in 2026 (two-way central bank event, with the Governing Board leaving the rate at 0%). Across October 1–7 in 2026 and 2027, China's National Day Golden Week shuts onshore yuan markets and Stock Connect, shifting price discovery to thinner offshore CNH. No ten-year dataset proves a repeating pre-Golden Week CNH HIBOR squeeze forcing directional CHF/CNH selling (my inference).",
    "holds_2027": "unclear SNB two-way, no squeeze data",
    "confidence": "low",
    "sources": [
