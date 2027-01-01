@@ -309,7 +309,7 @@ function entryAt(row: Row, m: Market, all: Bar[], h: Bar[], q: Quote | null | un
   // hour, so that the close of the same hour can already stop the trade.
   const end = endOf(o.until ?? s.until ?? row.body.until);
   const b = h.find((x) => x.ts >= row.posted && x.ts + HOUR <= end && hit(m.legs ? x.c : up ? x.h : x.l)), live = ok && q!.at <= end && hit(q!.px) && !open(all, m, row.posted + HOUR - 1, q!.at, now) ? q! : null;
-  if (b && (!live || b.ts + HOUR < live.at)) return { px: limit || row.body.option ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR - 60000, ...(b.est ? { est: true } : {}) };
+  if (b && (!live || b.ts + HOUR < live.at)) return { px: limit ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR - 60000, ...(b.est ? { est: true } : {}) };
   return live && { ...live, px: limit && s.q && !hit(s.q.px) ? o.level : live.px };
 }
 // Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday. A day with gaps, fewer than 60% of the usual number of common
