@@ -2,13 +2,12 @@
 // frame, so no picture is copied, stored or served by us, and X's code never runs inside the dashboard. A post that is
 // there for its chart, or came in a viral mail, opens by itself as he scrolls to it; any other has a small button. When
 // Grok's mail carries the picture's own address (pbs.twimg.com/media/...), only the picture is shown.
-// A writer of a News page can also name a market (owner's ask, 28 Dec 2026, 10:47 SGT): its link "Price chart" becomes two
-// years of closes, drawn here from the public Analogs data (moves from the last close, no price level).
+// A writer of a News page can also name a market (owner's ask, 28 Dec 2026, 10:47 SGT): its link "Price chart" becomes
+// a chart of the price, drawn here from the closes that the link itself carries.
 (() => {
   const POST = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/(\d{5,25})(?:[/?#]|$)/i;
   const PIC = /^https:\/\/pbs\.twimg\.com\/media\/[\w-]+(?:\.(?:jpe?g|png|webp))?(?:\?[\w=&]*)?$/i;
-  const MARKET = /^https:\/\/macro-desk-lake\.vercel\.app\/\?view=analogs&chart=([A-Z0-9_]{1,32})$/;
-  const DATA = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/analogs-data/';
+  const MARKET = /^https:\/\/macro-desk-lake\.vercel\.app\/\?view=analogs&chart=([A-Z0-9_]{1,32})(?:#(.+))?$/;
   const X = 'https://platform.twitter.com';
   const WAIT = 15000;
 
@@ -44,69 +43,69 @@
   }
   function fail(box) { box.textContent = 'X did not show this post here. The link above opens it.'; box.classList.add('muted', 'small'); }
 
-  // Closes of the last two years as [day, move from the last close], in % or, for a yield, in bp. The file is the one the
-  // Analogs tab reads; a file of another form gives no chart rather than a wrong one.
-  function closes(file, id) {
-    const b = file.data, unit = b.units[0], h = b.history, bytes = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
-    if (b.legs.length !== 1 || b.legs[0] !== id || h.codec !== (unit === 'bp' ? 'bp' : 'log') || h.step !== (unit === 'bp' ? 1e-6 : 1e-8)) throw new Error();
-    const raw = new DataView(bytes(h.data).buffer), gaps = bytes(b.dates.gaps), n = b.dates.count, days = [Date.parse(b.dates.start)];
-    if (raw.byteLength !== n * 4 || raw.getInt32(n * 4 - 4, true) !== 0) throw new Error();
-    for (let k = 0, j = 0; k < n - 1; k++) {
-      const g = (gaps[k >> 1] >> (k % 2 ? 0 : 4)) & 15;
-      days.push(days[k] + (g === 15 ? b.dates.breaks[j++] : g) * 864e5);
+  // The price itself (owner's words, 1 Jan 2027, 09:40 SGT: "generally people always chart the very thing"): daily closes, one
+  // year with the 50- and 200-day averages, or six months with the pair that turned. The page's own link carries the closes,
+  // put in and checked against the market's latest session when the page was made, so no level stands on a public branch.
+  // A page of an earlier day without them keeps the link and has no chart.
+  const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', DAY = 864e5;
+  function closes(text) {
+    const p = new URLSearchParams(text), code = p.get('c') || '', f = (p.get('f') || '').match(/^(\d{4})(\d\d)(\d\d)$/), dec = Number(p.get('d'));
+    const gaps = new Map((p.get('g') || '').split('_').filter(Boolean).map((x) => x.split('.').map(Number)));
+    const pair = (p.get('m') || '').split('.').map(Number), months = Number(p.get('w'));
+    if (!f || !(dec >= 0 && dec <= 6) || pair.length !== 2 || !pair.every((w) => w > 1 && w <= 200) || !(months > 0)) throw new Error();
+    const all = [];
+    let day = Date.UTC(f[1], f[2] - 1, f[3]), v = 0, n = 0, shift = 0;
+    for (const ch of code) {
+      const k = ABC.indexOf(ch);
+      if (k < 0 || shift > 30) throw new Error();
+      n += (k & 31) * 2 ** shift; shift += 5;
+      if (k & 32) continue;
+      v += n % 2 ? -(n + 1) / 2 : n / 2;
+      if (all.length) day += (gaps.get(all.length) ?? (new Date(day).getUTCDay() === 5 ? 3 : 1)) * DAY;
+      all.push([day, v / 10 ** dec]); n = shift = 0;
     }
-    const all = days.map((d, i) => { const v = raw.getInt32(i * 4, true) * h.step; return [d, unit === 'bp' ? v : 100 * Math.exp(v)]; });
-    const mean = (i, w) => (i < w - 1 ? null : all.slice(i - w + 1, i + 1).reduce((t, x) => t + x[1], 0) / w);
-    const from = Math.max(0, all.findIndex((x) => x[0] >= days[n - 1] - 731 * 864e5)), base = unit === 'bp' ? 0 : 100;
-    return { unit, rows: all.slice(from).map(([d, v], k) => [d, v, mean(from + k, 50), mean(from + k, 200)].map((x, c) => (c && x !== null ? x - base : x))) };
+    if (shift || all.length < 20 || all.length > 700) throw new Error();
+    const mean = (i, w) => (i < w - 1 ? null : all.slice(i - w + 1, i + 1).reduce((s, x) => s + x[1], 0) / w);
+    const from = new Date(day); from.setUTCMonth(from.getUTCMonth() - months);
+    const at = Math.max(0, all.findIndex((x) => x[0] >= from.getTime()));
+    const level = Number(p.get('l')), when = Date.parse(p.get('t') || '');
+    return { name: p.get('n') || '', unit: p.get('u') || '', note: p.get('nt') || '', dec, pair, months, rows: all.slice(at).map(([d, c], k) => [d, c, mean(at + k, pair[0]), mean(at + k, pair[1])]),
+      level: level || null, levelName: p.get('ln') || '', when: Number.isFinite(when) ? when : null, whenName: p.get('tn') || '' };
   }
-  function draw({ unit, rows }, id) {
-    const W = 550, H = 240, L = 8, R = 52, T = 12, B = 22, vals = rows.flatMap((r) => r.slice(1).filter((v) => v !== null));
-    const lo = Math.min(...vals), hi = Math.max(...vals), a = rows[0][0], z = rows.at(-1)[0];
+  const safe = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  function draw(c, id) {
+    const { rows, unit, pair, level, when } = c, W = 550, H = 290, L = 8, R = 74, T = 20, B = 28;
+    const vals = rows.flatMap((r) => r.slice(1).filter((v) => v !== null)).concat(level ? [level] : []), top = Math.max(...vals), low = Math.min(...vals), pad = (top - low || 1) * 0.05;
+    const hi = top + pad, lo = low - pad, a = rows[0][0], last = rows.at(-1), z = last[0];
     const x = (d) => (L + (W - L - R) * (d - a) / (z - a)).toFixed(1), y = (v) => (T + (H - T - B) * (hi - v) / (hi - lo)).toFixed(1);
-    const line = (c, k) => `<path class="${c}" d="${rows.filter((r) => r[k] !== null).map((r, i) => (i ? 'L' : 'M') + x(r[0]) + ' ' + y(r[k])).join('')}"/>`;
-    const day = (d, o = {}) => new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC', ...o });
-    const say = (v) => (v > 0 ? '+' : '') + (step < 1 ? v.toFixed(1) : v.toFixed(0)) + (unit === 'bp' ? 'bp' : '%');
-    const step = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].find((s) => (hi - lo) / s <= 5) || 5000, ticks = [];
-    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
-    const mid = rows[rows.length >> 1][0];
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${id}, two years to ${day(z, { day: 'numeric' })}">${
-      ticks.map((v) => `<line class="px-grid${v ? '' : ' px-zero'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${W - R + 6}" y="${+y(v) + 4}">${v ? say(v) : '0'}</text>`).join('')
-    }${line('px-slow', 3)}${line('px-mid', 2)}${line('px-line', 1)}<text x="${L}" y="${H - 5}">${day(a)}</text><text x="${x(mid)}" y="${H - 5}" text-anchor="middle">${day(mid)}</text><text x="${W - R}" y="${H - 5}" text-anchor="end">${day(z)}</text></svg>
-      <p class="muted small"><b>${id}</b>, distance from the close of ${day(z, { day: 'numeric' })} in ${unit === 'bp' ? 'bp' : '%'}. <span class="px-key px-line"></span> close <span class="px-key px-mid"></span> 50-day <span class="px-key px-slow"></span> 200-day average</p>`;
+    const line = (k, i) => `<path class="${k}" d="${rows.filter((r) => r[i] !== null).map((r, j) => (j ? 'L' : 'M') + x(r[0]) + ' ' + y(r[i])).join('')}"/>`;
+    const day = (d, o) => new Date(d).toLocaleDateString('en-GB', { timeZone: 'UTC', ...o }), full = (d) => day(d, { day: 'numeric', month: 'short', year: 'numeric' });
+    const fx = /^[A-Z]{3}\/[A-Z]{3}$/.test(c.name), places = unit === '%' ? 2 : unit === 'bp' ? 0 : Math.min(c.dec, Math.abs(last[1]) >= 1000 ? 0 : Math.abs(last[1]) >= 20 ? 2 : fx ? 4 : 3);
+    const num = (v, p = places) => v.toLocaleString('en-US', { minimumFractionDigits: p, maximumFractionDigits: p }), say = (v, p) => num(v, p) + (unit === '%' ? '%' : unit === 'bp' ? ' bp' : '');
+    const raw = (hi - lo) / 5, ten = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((s) => s * ten).find((s) => s >= raw), ticks = [];
+    const tp = Math.max(0, Math.min(4, -Math.floor(Math.log10(step) + 1e-9) + (Math.abs(step / ten - 2.5) < 1e-9 ? 1 : 0)));
+    for (let k = Math.ceil(lo / step); k * step <= hi; k++) ticks.push(k * step);
+    const near = (v) => Math.abs(y(v) - y(last[1])) < 15;
+    const months = [], every = c.months > 6 ? 2 : 1;
+    for (let d = new Date(a), k = 0; ; k++) {
+      const m = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1 + k * every, 1);
+      if (m > z) break;
+      if (x(m) > 24 && x(m) < W - R - 14) months.push(m);
+    }
+    const mark = when && when >= a && when <= z, left = mark && x(when) > (W - R) / 2;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${safe(c.name || id)}, daily closes to ${full(z)}, last ${say(last[1])}">${
+      ticks.map((v) => `<line class="px-grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>${near(v) ? '' : `<text x="${W - R + 8}" y="${+y(v) + 5}">${num(v, tp)}</text>`}`).join('')
+    }${months.map((m) => `<text x="${x(m)}" y="${H - 7}" text-anchor="middle">${day(m, { month: 'short' })}${new Date(m).getUTCMonth() ? '' : ' ' + day(m, { year: '2-digit' })}</text>`).join('')
+    }${mark ? `<line class="px-mark" x1="${x(when)}" x2="${x(when)}" y1="${T}" y2="${H - B}"/><text class="px-word" x="${+x(when) + (left ? -5 : 5)}" y="${T - 6}" text-anchor="${left ? 'end' : 'start'}">${safe([day(when, { day: 'numeric', month: 'short' }), c.whenName].filter(Boolean).join(': '))}</text>` : ''
+    }${line('px-slow', 3)}${line('px-mid', 2)}${line('px-line', 1)}${
+      level ? `<line class="px-mark" x1="${L}" x2="${W - R}" y1="${y(level)}" y2="${y(level)}"/><text class="px-word" x="${L + 2}" y="${+y(level) - 5}">${say(level)}${c.levelName ? ' ' + safe(c.levelName) : ''}</text>` : ''
+    }<circle class="px-dot" cx="${x(z)}" cy="${y(last[1])}" r="3.5"/><text class="px-last" x="${W - R + 8}" y="${+y(last[1]) + 5}">${num(last[1])}</text></svg>
+      <p class="muted small"><b>${safe(c.name || id)}: ${say(last[1], Math.max(places, unit ? 0 : Math.min(c.dec, 2)))}</b>, ${fx ? '17:00 New York,' : 'close of'} ${full(z)}. Daily closes, ${c.months === 12 ? 'one year' : 'six months'}.${c.note ? ' ' + safe(c.note) + '.' : ''} <span class="px-key px-line"></span> close${
+      pair.map((w, i) => (last[i + 2] === null ? '' : ` <span class="px-key ${i ? 'px-slow' : 'px-mid'}"></span> ${w}-day average ${say(last[i + 2])}`)).join('')}</p>`;
   }
-  // How old the last close is, by the rule of the Analogs tab; without its index the chart says that the age is unknown.
-  let index;
-  const read = async (part) => {
-    const r = await fetch(`${DATA}${part}.json`, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (!r.ok) throw new Error();
-    return r.json();
-  };
-  async function stale(id, last) {
-    try {
-      const list = await (index ||= read('index')), meta = list.universe.find((x) => x.symbol === id);
-      return window.MacroDeskAnalogs.age(list, { ...meta, last: new Date(last).toISOString().slice(0, 10) }, Date.now());
-    } catch { index = null; return 'age of the last close not checked'; }
-  }
-  async function stamp(box) {
-    const old = await stale(box.dataset.market, +box.dataset.last), line = box.lastElementChild;
-    const tag = line.querySelector('.px-old') || line.appendChild(Object.assign(document.createElement('b'), { className: 'px-old' }));
-    tag.textContent = old && ' ' + old;
-  }
-  // A page left open past the next close: the age is worked out again every minute and when he comes back to it.
-  const restamp = () => { if (!document.hidden) document.querySelectorAll('.px-market[data-last]').forEach(stamp); };
-  setInterval(restamp, 60000);
-  document.addEventListener('visibilitychange', restamp);
-
-  async function market(box) {
-    const id = box.dataset.market;
-    box.textContent = 'Loading the chart…';
-    try {
-      const c = closes(await read('assets/' + id), id);
-      box.innerHTML = draw(c, id);
-      box.dataset.last = c.rows.at(-1)[0];
-      await stamp(box);
-    } catch { box.textContent = 'This price chart could not be loaded.'; box.classList.add('muted', 'small'); }
+  function market(box) {
+    try { box.innerHTML = draw(closes(box.dataset.closes), box.dataset.market); }
+    catch { box.textContent = 'This price chart could not be drawn.'; box.classList.add('muted', 'small'); }
   }
 
   // A browser holds back a frame that is off the screen, so the wait for X counts only while the frame can be seen.
@@ -173,9 +172,9 @@
       const a = links.find((x) => /^\s*chart\b/i.test(x.textContent)) || links[0], m = all.find((x) => MARKET.test(x.href));
       if (!a && !m) return;
       it.dataset.px = '1';
-      if (m) {
+      if (m?.href.match(MARKET)[2]) {
         const box = document.createElement('div');
-        box.className = 'px-box px-market'; box.dataset.market = m.href.match(MARKET)[1];
+        box.className = 'px-box px-market'; [, box.dataset.market, box.dataset.closes] = m.href.match(MARKET);
         text.after(box);
         if (near) near.observe(box); else open(box);
       }
