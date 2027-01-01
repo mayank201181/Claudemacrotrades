@@ -176,24 +176,28 @@
     };
     a.after(b); at.after(box);
   }
-  // The News pages (owner's ask, 27 Dec 2026, 16:56 SGT): one post for each item, under its text and never inside a sentence.
+  // The News pages (owner's ask, 27 Dec 2026, 16:56 SGT): the posts with charts, under the text of the item and never inside a sentence.
   // The mail's own line "Chart: @name on X" says that the post has a chart; its link is taken before any other of the item.
   function items(root) {
     root.querySelectorAll('.tt-item').forEach((it) => {
       if (it.dataset.px) return;
       const text = it.querySelector('.tt-text'), all = [...(text?.querySelectorAll('a[href]') || [])], links = all.filter((a) => POST.test(a.href));
-      const a = links.find((x) => /^\s*chart\b/i.test(x.textContent)) || links[0], m = all.find((x) => MARKET.test(x.href));
+      const named = links.filter((x) => /^\s*chart\b/i.test(x.textContent)), a = named[0] || links[0], markets = all.filter((x) => MARKET.test(x.href)), m = markets[0];
       const cards = all.filter((x) => CARD.test(x.href));
       if (!a && !m && !cards.length) return;
       it.dataset.px = '1';
       // Each link gives way to its card; one that can't be read stays a link to the tab.
       for (const x of cards.reverse()) try { text.after(card(x)); if (x.previousSibling?.nodeName === 'BR') x.previousSibling.remove(); x.remove(); } catch { /* the link stays */ }
-      if (m?.href.match(MARKET)[2]) {
+      // Merged items and "Highs and lows" name several markets (owner's ask for fewer, fuller items, 1 Jan 2027, 11:31 SGT): one chart each, in their order.
+      for (const x of markets.filter((x) => x.href.match(MARKET)[2]).reverse()) {
         const box = document.createElement('div');
-        box.className = 'px-box px-market'; [, box.dataset.market, box.dataset.closes] = m.href.match(MARKET);
+        box.className = 'px-box px-market'; [, box.dataset.market, box.dataset.closes] = x.href.match(MARKET);
         text.after(box);
         if (near) near.observe(box); else open(box);
       }
+      // A second post with a chart of its own stands below the first.
+      const posts = new Set([a?.href.match(POST)[1]]);
+      for (const x of named.slice(1).filter((x) => !posts.has(x.href.match(POST)[1]) && posts.add(x.href.match(POST)[1])).reverse()) attach(text, x, x.href.match(POST)[1], '', true);
       // The words "Price chart" of our own link say nothing about the post.
       // "Chart:" can stand right after a source's name with no space between ("NasdaqChart:"), so the link's own words count too.
       if (a) attach(text, a, a.href.match(POST)[1], '', /^\s*chart\b/i.test(a.textContent) || charted(text.textContent.replace(m?.textContent || '\0', '')));
