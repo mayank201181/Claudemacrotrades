@@ -14,7 +14,7 @@
    rows are sorted by side; old is the shorter record from before `start`, which has no sides.
    RARE VIEWS (his ask, 1 Jan 2027, 22:47: an argument "which only one or two people are giving as of now" is where "the variant perception comes
    from"), from the same answer:
-     few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
+     few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), q?: exact words, c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
        (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u }] }],
      up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that went from one or two people to three or more.
    app.js calls MacroDeskDebates.render(el, deps). */
@@ -144,6 +144,7 @@
 
   // Rare views ----------------------------------------------------------------------------------------------------------------
   const MANY = 10; // a reason this many people give is called crowded (our number)
+  const MOST = 20; // cards shown before "Show all"
   const pickTheme = (esc) => `<label>Theme <select class="db-only"><option value="">All themes</option>${data.themes.map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>`;
   const who = (w, esc) => w.map((v) => `<b>${esc(v.n)}</b>${v.a ? ` <span class="db-meta">${esc(v.a)}</span>` : ''} <span class="db-meta">${said(v, esc)}</span>`).join('; ');
   function rareView(esc) {
@@ -151,7 +152,7 @@
     const last = (x) => x.w.reduce((m, v) => (v.d > m ? v.d : m), ''), byDate = (a, b) => last(b).localeCompare(last(a));
     const cur = (x) => x.w.filter((v) => !old(v)).length, items = few.filter((x) => mine(x.k)).sort(byDate);
     const card = (x) => `<li class="db-rare" data-rare="${esc(x.id)}"><div class="db-tags"><span class="db-tag">${esc(x.k ? name(x.k) : `No theme yet: ${x.x}`)}</span> ${x.o === 'none' ? '<span class="db-tag db-turn">Hardly found elsewhere</span>' : x.o === 'open' ? '<span class="db-tag">Not searched elsewhere yet</span>' : ''}</div>
-      <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>
+      <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>${x.q ? `<details class="db-quote" data-key="${esc(`rare|q|${x.id}`)}" ${open.has(`rare|q|${x.id}`) ? 'open' : ''}><summary>In their words</summary>${esc(x.q)}</details>` : ''}
       <div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
       ${x.ot ? `<div class="db-because"><b>Elsewhere:</b> ${esc(x.ot)}${safe(x.ou) ? ` <a href="${esc(x.ou)}" target="_blank" rel="noopener">Source</a>` : ''}</div>` : ''}</li>`;
     const live = items.filter((x) => cur(x) > 0 && cur(x) <= 2), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => !cur(x));
@@ -165,12 +166,12 @@
     const days = Math.floor((Date.now() - Date.parse(`${recent.d}T00:00:00+08:00`)) / 864e5);
     return `<div class="db-pick">${pickTheme(esc)}</div>${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(recent.d)}.</p>` : ''}
       <p class="small muted">Arguments that only one or two of the people we follow give, chosen by reading. Rare here does not prove that the market does not know it, so we also look each one up once on the web. Updated ${day(recent.d)}.</p>
-      ${box('few', 'Few are saying', rare.length, 'One or two people, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? cards(rare) : '<p class="muted">None on this theme now.</p>')}
+      ${box('few', 'Few are saying', rare.length, 'One or two people, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? `${cards(open.has('rare|few') ? rare : rare.slice(0, MOST))}${rare.length > MOST ? `<button type="button" class="linkbtn" data-more="rare|few">${open.has('rare|few') ? 'Show fewer' : `Show all ${rare.length}`}</button>` : ''}` : '<p class="muted">None on this theme now.</p>')}
       ${known.length ? box('known', 'Rare here, known elsewhere', known.length, 'One or two people here, but banks or the press already write about it, so it is less likely to be an edge.', fold('known', 'Show them', known.length, cards(known))) : ''}
       ${up.length ? box('up', 'Catching on', up.length, 'From one or two people to three or more. Our daily counts start on 27 Dec, so in these first weeks part of the rise is our own record filling up.', up.map((u) => fold(u.key, `${esc(u.text)}`, `${esc(u.k ? name(u.k) : u.x)}: ${plural(u.w.length, 'person', 'people')}${u.note}`, names(u.w))).join('')) : ''}
       ${crowd.length ? box('crowd', 'Crowded', crowd.length, `${MANY} people or more give the same reason, for contrast.`, `<ul class="db-voices">${crowd.map((r) => `<li>${esc(r.text)} <span class="db-meta">${esc(r.t.name)}, <span class="db-in-${'ab'[r.i]}">${esc(r.t.sides[r.i].t)}</span>: ${r.w.length} people</span></li>`).join('')}</ul>`) : ''}
       ${lone.length ? box('lone', 'Every other reason with one or two people', lone.length, 'Straight from the themes, not chosen: many are ordinary points that few happened to mention.', data.themes.map((t) => [t, lone.filter((r) => r.t === t)]).filter((x) => x[1].length).map(([t, rs]) => fold(`lone|${t.k}`, esc(t.name), rs.length, `<ul class="db-voices">${rs.map((r) => `<li><span class="db-in-${'ab'[r.i]}">${esc(t.sides[r.i].t)}</span>: ${esc(r.text)}<div>${who(r.w, esc)}</div></li>`).join('')}</ul>`)).join('')) : ''}
-      ${quiet.length ? box('quiet', 'Not repeated for a month', quiet.length, `Nobody has said it in the last ${OLD} days.`, fold('quiet', 'Show them', quiet.length, cards(quiet))) : ''}`;
+      ${quiet.length ? box('quiet', 'From earlier shows', quiet.length, `Said more than ${OLD} days ago, and kept. Newest first within a theme.`, [...data.themes.map((t) => [t.k, t.name]), ['', 'No theme yet']].map(([k, n]) => [k, n, quiet.filter((x) => x.k === k)]).filter((x) => x[2].length).map(([k, n, xs]) => fold(`quiet|${k}`, esc(n), xs.length, cards(xs))).join('')) : ''}`;
   }
 
   // Draws only when it has something new, so a refresh never moves the page under the reader.

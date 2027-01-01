@@ -1743,6 +1743,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-sub button, .db-pick .seg button { min-height: 36px; }
 .db-sub button { min-width: 5.5rem; }
 .db-point { margin: .2rem 0; font-weight: 600; line-height: 1.4; }
+.db-quote { font-size: .85rem; } .db-quote summary { padding: .3rem 0; color: var(--muted); cursor: pointer; }
 .debates-tab .db-rare { padding: .7rem 0; }
 .db-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
 .db-pick .seg { flex-wrap: wrap; }

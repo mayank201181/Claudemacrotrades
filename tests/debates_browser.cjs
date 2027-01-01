@@ -21,7 +21,7 @@ const c = (k, n, s, m, g, x = {}) => ({ k, n, a: 'Zoo Weekly', d: g, g, s, r: []
 const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'utf8')) : { d: ago(0), built_at: 'x', first: ago(31), start: ago(5), rows: [
   c('zebra', 'Again', 'a', 'a', ago(0)), c('zebra', 'Newcomer', 'a', 'n', ago(0), { y: 'Saw <i>two</i>.' }), c('zebra', 'Reasoner', 'b', 'r', ago(0), { r: ['b1'], f: ['b1'] }), c('zebra', 'Turner', 'b', 'c', ago(0), { was: 'up', u: 'javascript:alert(1)' }),
   c('okapi', 'Yesterday', 'b', 'p', ago(1)), c('zebra', 'Older', 'a', '', ago(9)), ...'1234567'.split('').map((i) => c('okapi', `Week${i}`, 'a', 'n', ago(4)))],
-  few: [{ id: 'one', k: 'zebra', x: '', t: 'Zebras <i>fly</i>.', c: 'Look up.', p: 'Not checked.', r: ['zebra:a2'], o: 'none', ot: 'Nobody else.', ou: 'javascript:alert(1)', w: [{ n: 'Solo', a: 'Zoo', d: ago(2), u: 'https://example.test/s' }] },
+  few: [{ id: 'one', k: 'zebra', x: '', t: 'Zebras <i>fly</i>.', q: 'They <i>do</i> fly.', c: 'Look up.', p: 'Not checked.', r: ['zebra:a2'], o: 'none', ot: 'Nobody else.', ou: 'javascript:alert(1)', w: [{ n: 'Solo', a: 'Zoo', d: ago(2), u: 'https://example.test/s' }] },
     { id: 'two', k: '', x: 'Gnus', t: 'Gnus wait.', c: 'Ask.', p: 'No.', o: 'open', ot: '', ou: '', w: [{ n: 'Duo', a: '', d: ago(1), u: '' }] },
     { id: 'told', k: 'zebra', x: '', t: 'Old news.', c: 'Read.', p: 'Yes.', o: 'known', ot: 'In the press.', ou: 'https://example.test/p', w: [{ n: 'Late', a: '', d: ago(1), u: '' }] },
     { id: 'three', k: 'okapi', x: '', t: 'Okapi run.', c: 'Count.', p: 'No.', o: 'none', ot: '', ou: '', w: ['P', 'Q', 'R'].map((n) => ({ n, a: '', d: ago(1), u: '' })) },
@@ -96,8 +96,8 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
     if (shots) { await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = false; }); }); await p.screenshot({ path: path.join(shots, `debates_rare_${w}.png`), fullPage: true }); }
     if (!real) {
       const ids = (b) => p.$$eval(`[data-box="${b}"] .db-rare`, (x) => x.map((y) => y.dataset.rare)), box = async (b) => (await p.textContent(`[data-box="${b}"]`)).replace(/\s+/g, ' ');
-      assert.deepEqual([await ids('few'), await ids('known'), await ids('quiet')], [['one', 'two'], ['told'], ['gone']], 'searched first, known elsewhere apart, a month of silence last');
-      assert.match(await box('few'), /No theme yet: Gnus/);
+      assert.deepEqual([await ids('few'), await ids('known'), await ids('quiet')], [['one', 'two'], ['told'], ['gone']], 'searched first, known elsewhere apart, earlier shows last');
+      assert.match(await box('few'), /No theme yet: Gnus/); assert.match(await box('few'), /In their wordsThey <i>do<\/i> fly/);
       assert.match(await box('up'), /Okapi run\. Okapi.*: 3 people.*Fewer zebras <b>now<\/b> Zebra prices: 3 people, 2 on \d+ \w+/);
       assert.match(await box('lone'), /More zebras/); assert.doesNotMatch(await box('lone'), /Rain/, 'a reason already chosen stands once');
       assert.equal(await p.locator('.debates-tab a[href^="javascript"], .db-rare i').count(), 0);
