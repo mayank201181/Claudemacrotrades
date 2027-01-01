@@ -52,6 +52,8 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
   clock. The premium uses the last quoted volatility of the strikes, moved with VIX or VXN. State keeps `entry_est`, `last_est`, `exit_est`, and the page says
   "estimate". No estimate when the gap is missing, over 3%, or older than 5 days; none after the cash close of the expiry day. A cash idea on either
   index should name the future. When ESH27 and NQH27 end (17 Mar 2027), `fut` must move to June. Other options (ETFs) wait for New York.
+- **Past cases of USDCNH and CNHJPY**: Yahoo has no long history of the offshore yuan, so the count uses the desk's own daily closes since June 2015 (`desk` in `MARKETS`, function `act: history`, key file of
+  the rounds). Closes only: the ATR is 2.1 times the average daily change and levels are looked for 0.35 ATR nearer (`baseRate`). Price, ATR, entry and stop of a live idea are not affected.
 - **Feed down**: an idea past its last day stays open and stale until prices for that day are in; flat requotes of a shut market are ignored.
 - **Exit**: target when touched, stop on an hourly close (the exit rule of 23 Oct 2026), both in one hour counts as the stop; last day, 22:00 UTC;
   a target the market opens beyond is booked at the worse of that hour's open and close, never worse than the target (1 Jan 2027, as entry orders do; not for curves and ratios);

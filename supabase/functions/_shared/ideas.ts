@@ -15,8 +15,9 @@ import { normCdf } from './normal.ts';
 
 export const DAY = 24 * HOUR;
 export type Market = { code: string; name: string; sym: string; cls: 'Equities' | 'Bonds' | 'Rates' | 'Commodities' | 'FX'; dp: number; hist?: string; last?: string; vol?: string; divs?: string; fut?: string;
-  legs?: [Market, Market]; curve?: [string, string]; note?: string };
+  legs?: [Market, Market]; curve?: [string, string]; note?: string; desk?: [string, string?] };
 // Dated futures, never the rolling front: a roll in the middle of a trade would be booked as profit or loss.
+// `desk` = the desk's own daily closes (msd.observations; two of them: first over second), where Yahoo has no long history for the count of past cases.
 // `last` = the day by which an idea in it must end (before notice or expiry); `hist` = the series the count of past cases uses.
 const fx = (code: string, sym: string, dp = 4): Market => ({ code, name: `${code.slice(0, 3)}/${code.slice(3)}`, sym, cls: 'FX', dp });
 export const MARKETS: Market[] = [
@@ -73,11 +74,11 @@ export const MARKETS: Market[] = [
   { code: 'GLD', name: 'Gold ETF (GLD)', sym: 'GLD', cls: 'Commodities', dp: 2, vol: '^GVZ' },
   { code: 'USO', name: 'Oil ETF (USO)', sym: 'USO', cls: 'Commodities', dp: 2, vol: '^OVX' },
   fx('EURUSD', 'EURUSD=X'), fx('GBPUSD', 'GBPUSD=X'), fx('AUDUSD', 'AUDUSD=X'), fx('NZDUSD', 'NZDUSD=X'), fx('USDJPY', 'JPY=X', 2), fx('USDCHF', 'CHF=X'),
-  fx('USDCAD', 'CAD=X'), fx('USDSEK', 'SEK=X'), fx('USDNOK', 'NOK=X'), fx('USDCNH', 'CNH=X'), fx('USDINR', 'INR=X', 2), fx('USDKRW', 'KRW=X', 1), fx('USDTWD', 'TWD=X', 3),
+  fx('USDCAD', 'CAD=X'), fx('USDSEK', 'SEK=X'), fx('USDNOK', 'NOK=X'), { ...fx('USDCNH', 'CNH=X'), desk: ['FX_USDCNH.CLOSE'] }, fx('USDINR', 'INR=X', 2), fx('USDKRW', 'KRW=X', 1), fx('USDTWD', 'TWD=X', 3),
   fx('USDSGD', 'SGD=X'), fx('USDTHB', 'THB=X', 3), fx('USDIDR', 'IDR=X', 0), fx('USDPHP', 'PHP=X', 3), fx('USDMYR', 'MYR=X'), fx('USDMXN', 'MXN=X'), fx('USDBRL', 'BRL=X'),
   fx('USDZAR', 'ZAR=X'), fx('USDPLN', 'PLN=X'), fx('USDHUF', 'HUF=X', 2), fx('EURJPY', 'EURJPY=X', 2), fx('EURGBP', 'EURGBP=X'), fx('EURCHF', 'EURCHF=X'), fx('EURSEK', 'EURSEK=X'),
   fx('EURNOK', 'EURNOK=X'), fx('AUDJPY', 'AUDJPY=X', 2), fx('GBPJPY', 'GBPJPY=X', 2), fx('AUDNZD', 'AUDNZD=X'), fx('CADJPY', 'CADJPY=X', 2), fx('CHFJPY', 'CHFJPY=X', 2),
-  fx('NZDJPY', 'NZDJPY=X', 2), fx('SGDJPY', 'SGDJPY=X', 2), fx('CNHJPY', 'CNHJPY=X', 3), fx('EURAUD', 'EURAUD=X'), fx('EURCAD', 'EURCAD=X'), fx('AUDCAD', 'AUDCAD=X'), fx('GBPAUD', 'GBPAUD=X'), fx('NOKSEK', 'NOKSEK=X'),
+  fx('NZDJPY', 'NZDJPY=X', 2), fx('SGDJPY', 'SGDJPY=X', 2), { ...fx('CNHJPY', 'CNHJPY=X', 3), desk: ['FX_USDJPY.CLOSE', 'FX_USDCNH.CLOSE'] }, fx('EURAUD', 'EURAUD=X'), fx('EURCAD', 'EURCAD=X'), fx('AUDCAD', 'AUDCAD=X'), fx('GBPAUD', 'GBPAUD=X'), fx('NOKSEK', 'NOKSEK=X'),
 ];
 // ---------- two legs: curves and ratios (30 Dec 2026) ----------
 // A curve is two Treasury futures at equal DV01, quoted in basis points: each future's yield = its cash yield on the day of the calibration, moved by
@@ -646,9 +647,11 @@ const dayOf = (b: Bar) => { const [, m, d] = barDate(b).split('-').map(Number); 
 // The live rule is a stop on an hourly close. Daily history cannot show hourly closes, so the stop is looked for `overrun` further out, which on two years
 // of hourly bars gives the same shares (docs/trade_ideas.md). A spread has daily closes only: its ATR is a multiple of the average daily change, and both
 // levels are looked for 0.3 ATR nearer, measured the same way on 12 pairs.
+// A currency counted from the desk's closes: its ATR is 2.1 times the average daily change (measured on ten currencies, Jun to Dec 2026: 1.9 to 2.5, CNH 2.1), and a level
+// touched inside a day is looked for 0.35 ATR nearer, checked against made-up random prices with known highs and lows (ideas.test.ts).
 // `apart` = how many of the cases do not overlap, which is the honest size of the sample.
 export function baseRate(d: Bar[], side: 'long' | 'short', stopAtr: number, targetAtr: number, days: number, m: Market): Base | null {
-  const near = m.legs ? .3 : 0, far = m.legs ? -near : overrun(m), wide = m.legs ? (m.curve || overrun(m) < .2 ? 1.7 : 1.35) : 1;
+  const near = m.legs ? .3 : m.desk ? .35 : 0, far = m.legs ? -near : overrun(m) - near, wide = m.legs ? (m.curve || overrun(m) < .2 ? 1.7 : 1.35) : m.desk ? 2.1 : 1;
   if (d.length < 300 || !(stopAtr > near) || !(targetAtr > near) || days < 1) return null;
   const dir = side === 'long' ? 1 : -1, zero = () => ({ n: 0, apart: 0, target: 0, stop: 0, time: 0 }), at = { all: -1e9, alike: -1e9, season: -1e9 };
   const all: Count = zero(), alike: Count = zero(), season: Count = zero(), st = states(d), now = st[d.length - 1], doy = dayOf(d[d.length - 1]);
