@@ -14,7 +14,7 @@
   };
   const PR = 'https://github.com/mayank201181/Claudemacrotrades/pull/';
   let data = null, dataAt = 0, gen = 0;
-  const ui = { by: 'codex', q: '', tag: '' };
+  const ui = { by: 'codex', q: '', tag: '', link: null };
   const open = new Set(); // entries the reader opened, kept across a redraw
 
   const owns = (key, run) => run.id === key || (!run.id && String(run.title || '').startsWith(key));
@@ -44,9 +44,17 @@
     return [...out, ...left.values()].sort(newest);
   }
 
+  // The study a link names, whoever made it (owner's ask, 1 Jan 2027: "can't it wire to the study where the study is"). A link's maker only
+  // decides between two of one name. A run or a scan that has no entry of its own stands inside the study it belongs to.
+  function named(list, { id, by }) {
+    const k = id.trim().toLowerCase(), is = (x) => String(x || '').toLowerCase() === k;
+    const own = list.filter((e) => is(e.id)), hits = own.length ? own : list.filter((e) => (e.runs || []).some(is) || e.r.some((x) => is(x.id)) || e.c.some((x) => is(x.run)));
+    return hits.find((e) => e.by === by) || hits[0] || null;
+  }
+
   const sgt = (t) => (Date.parse(t) ? `${new Date(Date.parse(t) + 8 * 36e5).toISOString().slice(0, 16).replace('T', ' ')} SGT` : 'at an unknown time');
   const safe = (u) => (/^https:\/\//.test(u || '') ? u : '');
-  function card(e, esc) {
+  function card(e, esc, linked) {
     const prs = [...new Set([...(e.pr || []), ...e.r.flatMap((r) => r.pr || [])])].map((n) => `<a href="${PR}${Number(n)}" target="_blank" rel="noopener">files #${Number(n)}</a>`);
     const links = (e.links || []).filter((l) => safe(l.u)).map((l) => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t || 'open')}</a>`);
     const full = [
@@ -54,7 +62,7 @@
       ...e.r.flatMap((r) => [e.r.length > 1 || !e.take ? `<li class="st-head"><b>${esc(r.title)}</b></li>` : '', ...(r.items || []).map((t) => `<li>${esc(t)}</li>`)]),
       ...e.c.map((s) => `<li><b>${esc(s.topic || '')}</b>: ${esc(s.headline)}${s.n == null ? '' : ` <span class="muted">n ${esc(String(s.n))}</span>`}${(s.assets || []).length ? ` <span class="muted">${s.assets.map(esc).join(', ')}</span>` : ''}${s.caveat ? ` <span class="muted">Caveat: ${esc(s.caveat)}</span>` : ''}</li>`),
     ].join('');
-    return `<article class="card st-card" data-study="${esc(e.key)}">
+    return `<article class="card st-card" data-study="${esc(e.key)}"${linked ? ' data-linked' : ''}>
       <div class="st-meta"><time>${esc(e.d || 'no date')}</time> <span class="st-id">${esc(e.id)}</span>${e.tag ? ` <span class="st-tag">${esc(e.tag)}</span>` : ''}</div>
       <h3>${esc(e.title)}</h3>
       ${e.what ? `<p><b>Studied:</b> ${esc(e.what)}</p>` : ''}
@@ -65,26 +73,34 @@
   }
 
   function draw(el, deps) {
-    const { esc } = deps, q = ui.q.trim().toLowerCase();
-    const found = entries(data).filter((e) => !q || q.split(/\s+/).every((w) => e.words.includes(w)));
+    const { esc } = deps, all = entries(data), one = ui.link && named(all, ui.link);
+    if (one) { ui.by = one.by; open.add(one.key); }
+    const q = ui.q.trim().toLowerCase();
+    const found = all.filter((e) => !q || q.split(/\s+/).every((w) => e.words.includes(w)));
+    // A search goes to the button that has the hit; a button he presses himself stays.
+    const has = (by) => found.some((e) => e.by === by);
+    if (ui.seek && !has(ui.by)) ui.by = MAKERS.map(([k]) => k).find(has) || ui.by;
+    ui.seek = false;
     const mine = found.filter((e) => e.by === ui.by);
     const tags = [...new Set(mine.map((e) => e.tag).filter(Boolean))];
     if (ui.tag && !tags.includes(ui.tag)) ui.tag = '';
-    const rows = mine.filter((e) => !ui.tag || e.tag === ui.tag);
+    const rows = one ? [one] : mine.filter((e) => !ui.tag || e.tag === ui.tag);
     el.innerHTML = `<div class="studies-tab">
       <div class="toolbar">
         <div class="seg" id="stBy" role="tablist" aria-label="Who did the study">${MAKERS.map(([k, n]) => `<button role="tab" data-by="${k}" aria-selected="${ui.by === k}" class="${ui.by === k ? 'active' : ''}">${n} <small>${found.filter((e) => e.by === k).length}</small></button>`).join('')}</div>
         <input id="stQ" type="search" aria-label="Search studies" placeholder="Search studies" value="${esc(ui.q)}">
       </div>
-      ${tags.length > 1 ? `<div class="seg" id="stTags">${['', ...tags].map((t) => `<button data-tag="${esc(t)}" class="${ui.tag === t ? 'active' : ''}">${esc(t || 'All')}</button>`).join('')}</div>` : ''}
+      ${tags.length > 1 && !one ? `<div class="seg" id="stTags">${['', ...tags].map((t) => `<button data-tag="${esc(t)}" class="${ui.tag === t ? 'active' : ''}">${esc(t || 'All')}</button>`).join('')}</div>` : ''}
+      ${ui.link ? `<p class="note" id="stLink" role="status">${one ? `The study you came for, ${esc(one.id)}.` : `There is no study named ${esc(ui.link.id)} here yet.`} <button type="button" class="linkbtn" id="stAll">Show all studies</button></p>` : ''}
       <p class="small muted">${ABOUT[ui.by]} Newest first. Updated ${esc(sgt(data.generated_utc))}.</p>
-      ${rows.length ? rows.map((e) => card(e, esc)).join('') : `<p class="muted">${q ? 'Nothing matches here.' : 'No studies here yet.'}</p>`}
+      ${rows.length ? rows.map((e) => card(e, esc, e === one)).join('') : `<p class="muted">${q ? 'Nothing matches here.' : 'No studies here yet.'}</p>`}
     </div>`;
-    const on = (sel, fn) => el.querySelectorAll(sel).forEach((b) => b.addEventListener('click', () => { fn(b.dataset); draw(el, deps); }));
+    const on = (sel, fn) => el.querySelectorAll(sel).forEach((b) => b.addEventListener('click', () => { ui.link = null; fn(b.dataset); draw(el, deps); }));
+    on('#stAll', () => {});
     on('#stBy button', (x) => { ui.by = x.by; ui.tag = ''; });
     on('#stTags button', (x) => { ui.tag = x.tag; });
     el.querySelector('#stQ').addEventListener('input', (ev) => {
-      ui.q = ev.target.value; const pos = ev.target.selectionStart;
+      ui.q = ev.target.value; ui.link = null; ui.seek = true; const pos = ev.target.selectionStart;
       draw(el, deps);
       const box = el.querySelector('#stQ'); box.focus(); box.setSelectionRange(pos, pos);
     });
@@ -108,7 +124,8 @@
     draw(el, deps);
   }
 
-  // Search opens one study: its maker's tab, every filter off, so the line is there. A link (?tab=research&study=C28) also names the study.
-  const aim = (by, q = '') => { Object.assign(ui, { by, q, tag: '' }); };
+  // Search opens one study: its maker's tab, every filter off, so the line is there. A link (?tab=research&study=C28) names the study, and the
+  // page opens on that study alone, under the maker who has it.
+  const aim = (by, id = '') => { Object.assign(ui, { by, q: '', tag: '', link: id ? { id, by } : null }); };
   window.MacroDeskStudies = { render, aim, entries };
 })();

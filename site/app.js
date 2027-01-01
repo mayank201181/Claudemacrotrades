@@ -64,11 +64,12 @@
   let analogApproved = false;
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
-  // ?tab=<id> opens one tab for the signed-in reader, and &study=<id> one study, by Codex unless &by= says so (owner's ask, 28 Dec 2026: every source of a
+  // ?tab=<id> opens one tab for the signed-in reader, and &study=<id> one study, whoever made it (owner's ask, 28 Dec 2026: every source of a
   // News entry is a link, so a desk study or a desk figure links to its place here). It has no key and shares nothing.
   const askedTab = (ALL ? !['history', 'admin'].includes(qs.get('tab')) : !SHARE && !qs.has('view')) && /^[a-z0-9]{1,20}$/.test(qs.get('tab') || '') &&
     document.querySelector(`#mainTabs [data-tab="${qs.get('tab')}"], .subtabs [data-tab="${qs.get('tab')}"]`) ? qs.get('tab') : null;
-  if (askedTab === 'research' && /^[\w .-]{1,40}$/.test(qs.get('study') || '')) window.MacroDeskStudies.aim(['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex', qs.get('study'));
+  const askedStudy = askedTab === 'research' ? (qs.get('study') || '').trim().slice(0, 60) : '';
+  if (askedStudy) window.MacroDeskStudies.aim(['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex', askedStudy);
   // &at=SILVER names the market a News link speaks of; the tab opens at its row (desk-links.js, owner's ask, 30 Dec 2026).
   let askedRow = askedTab && askedTab !== 'research' ? window.MacroDeskLinks?.open(askedTab, qs.get('at')) : null;
   // ?tab=youtube&show=<id of the video, or Apple's number of the episode>&d=<day>: items 29 and 30 of News open that show's summary (owner's ask, 1 Jan 2027).
@@ -312,9 +313,9 @@
   }
   // Once, and not after a reload of the same visit: his own place counts then (place.js).
   function landAsked() {
-    const go = askedRow, study = askedTab === 'research' ? qs.get('study') : ''; askedRow = null;
+    const go = askedRow; askedRow = null;
     if (performance.getEntriesByType?.('navigation')[0]?.type === 'reload') return;
-    if (go) go(); else if (/^[\w .-]{1,40}$/.test(study || '')) window.MacroDeskLinks?.landOn('research', [`${['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex'}|${study}`]);
+    if (go) go(); else if (askedStudy) window.MacroDeskLinks?.landOn('research', ['LINK']);
   }
   // Countries share link: a visitor types a name once per device (no password); the name shows top left
   // and each open is logged for the owner (dash_country_visit). Not security, just who is looking.

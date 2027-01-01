@@ -260,7 +260,7 @@
     vol: { rows: 'tr[data-symbol]', of: attr('symbol') },
     asiaflows: { rows: 'tr.click[data-id]', of: (r) => [r.dataset.id] },
     deepdive: { rows: '#feedBody > .card > details', of: (r) => codesOf(r.querySelector('summary')?.textContent), log: (r) => /^\s*call log/i.test(r.querySelector('summary')?.textContent) },
-    research: { rows: 'article[data-study]', of: (r) => [r.dataset.study] },
+    research: { rows: 'article[data-linked]', of: () => ['LINK'] },
   };
   // The row of the first code that has one. A row about that market alone goes before a pair.
   function match(tab, codes, root = document) { return found(tab, codes, root)?.r || null; }
