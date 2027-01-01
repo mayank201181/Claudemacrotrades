@@ -356,7 +356,7 @@
       const d = no && a.closest('p,li').querySelector('a[href]') === a && a.href.includes('apple.com') && [...root.querySelectorAll('details')].find((x) => new RegExp(`^\\s*${no}\\.\\s`).test(x.querySelector('summary')?.textContent || ''));
       if (d) return { el: d, a };
     }
-    return { el: links[0].closest('p,li') || links[0], a: links[0] };
+    return { el: links[0].closest('.sl-item') || links[0].closest('p,li') || links[0], a: links[0] };
   }
   const openShow = (href) => { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Open the show itself'; return a; };
   function landShow(tab, key) {
@@ -367,7 +367,7 @@
     return keep(() => {
       const hit = showSpot(key); if (!hit) return null;
       if (!document.querySelector('.dl-note')) {
-        const p = say('The summary of the show you came for. ', openShow(hit.a.href));
+        const p = say(hit.el.closest('.sl-shows') ? "Codex's summary of the show you came for. Opus has not checked it. " : 'The summary of the show you came for. ', openShow(hit.a.href));
         (hit.el.nodeName === 'DETAILS' ? hit.el.querySelector('summary') : hit.el).after(p);
         if (hit.el.nodeName !== 'DETAILS') hit.el.classList.add('dl-mark');
       }

@@ -1606,6 +1606,8 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .sl-item p + p { margin-top: 3px; }
 .sl-more > summary { cursor: pointer; padding: 8px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .sl-item summary { cursor: pointer; }
+.sl-shows h3 { margin: 14px 0 2px; }
+.sl-find input { width: 100%; max-width: 420px; min-height: 40px; padding: 6px 10px; margin-right: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-size: 16px; }
 
 /* Grok tab (25 Dec 2026). */
 #gkList > div > .card { margin-bottom: 10px; }
