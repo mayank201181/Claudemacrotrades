@@ -473,6 +473,15 @@ def runs(workflow, token):
     return get(f"{API}/actions/workflows/{workflow}/runs?per_page=10{suffix}", token)["workflow_runs"]
 
 
+def replaced(run, rows):
+    """Cancelled while it waited, because a newer run of the same job on the same branch took its place in the queue."""
+    if run["conclusion"] != "cancelled" or not run.get("updated_at"):
+        return False
+    when = lambda value: datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return any(n is not run and n["head_branch"] == run["head_branch"] and n["created_at"] > run["created_at"]
+               and abs((when(run["updated_at"]) - when(n["created_at"])).total_seconds()) <= 60 for n in rows)
+
+
 def _history_issues(steps, total, stale, failed):
     """Optional second marker. Ignore malformed details without losing the base receipt."""
     prefix = "History issues="
@@ -504,9 +513,10 @@ def history_tab(token, expected, now, meta=None, *, witness=None):
     Delayed sources are amber and do not exhaust the dispatch allowance.
     """
     workflow = WORKFLOW["history"]
-    completed = [r for r in runs(workflow, token)
+    rows = runs(workflow, token)
+    completed = [r for r in rows
                  if r["head_branch"] == "main" and r["status"] == "completed"
-                 and r["event"] in ("push", "workflow_dispatch") and r["conclusion"] != "skipped"]
+                 and r["event"] in ("push", "workflow_dispatch") and r["conclusion"] != "skipped" and not replaced(r, rows)]
     success = next((r for r in completed if r["conclusion"] == "success"), None)
     tab = dict(tab=TAB["history"], branch="history", status="fail", as_of=None, expected=expected.isoformat(),
                rows=None, stale=None, failed=None, repair=workflow)
@@ -591,8 +601,9 @@ def failing_runs(token):
         if branch == "flows" and not flows_enabled():
             continue
         try:
-            last = next((r for r in runs(wf, token) if r["status"] == "completed" and r["head_branch"] == "main"
-                         and r["conclusion"] != "skipped"), None)
+            rows = runs(wf, token)
+            last = next((r for r in rows if r["status"] == "completed" and r["head_branch"] == "main"
+                         and r["conclusion"] != "skipped" and not replaced(r, rows)), None)
         except Exception as e:  # noqa: BLE001
             out.append(f"{wf}: run list unavailable ({type(e).__name__})")
             continue
