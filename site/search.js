@@ -95,7 +95,7 @@
         { d: day, from: d.sourceName(reader), go: () => d.goFeed(family, day, reader) }));
     }))).flat());
     const out = [];
-    if (!d.share) out.push({ tab: 'themes', name: 'News', says: `the last ${DAYS} days of News`, load: async () => {
+    if (!d.share) out.push({ tab: 'themes', name: 'Brief', says: `the last ${DAYS} days of the Brief and Neon news`, load: async () => {
       const pages = d.pages(), days = recent(pages.map((p) => p.d));
       return all(pages.filter((p) => days.includes(p.d)), async (p) => {
         const x = await d.pageHtml(p);
@@ -162,6 +162,7 @@
   function fillIn(el, value) { el.value = value; for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, { bubbles: true })); }
   const finder = () => screen().flatMap((s) => [...s.querySelectorAll('input[aria-label="Search history"]')]).find((x) => x.getClientRects().length); // History draws only the first rows of its list
   function show(el) {
+    window.MacroDeskBrief?.show(el); // a hit in another sub-tab of the Brief opens it
     for (let x = el; x && x !== document.body; x = x.parentElement) {
       if (x.nodeName === 'DETAILS') x.open = true;
       if (x.hasAttribute('data-about') && document.querySelector('#app.notes-shut')) [...document.querySelectorAll('.tt-about')].find((b) => b.offsetParent)?.click();
@@ -302,7 +303,7 @@
       const busy = names((x) => x.busy), failed = names((x) => x.failed);
       foot.textContent = (busy ? `Still loading: ${busy}. ` : '') + (failed ? `Could not load: ${failed}. ` : '')
         + (d.oneTab ? 'Searches this page.' : only ? (mine ? `Searches ${mine.says ? `${mine.says}, and the page as it is open now` : `all of ${mine.name}`}.${mine.says ? ' For an older day, open it first.' : ''}`
-          : `Searches ${d.tabName(d.tab())} as it is open now: its text, tables, lists and buttons, not the drawings. For another view or market, open it first.`) : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'News, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Themes, Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
+          : `Searches ${d.tabName(d.tab())} as it is open now: its text, tables, lists and buttons, not the drawings. For another view or market, open it first.`) : `Searches the open tab, and the last ${DAYS} editions of ${d.share ? '' : 'the Brief, '}Grok, YouTube, Podcast, Substack and Deep dives. Movers, Attention, Countries${d.share ? '' : ', Themes, Research'} and Trades are searched whole. For an older day, or any other tab, open it first.`);
     }
     function open() {
       here = screen().flatMap(lines).map((l) => ({ from: 'On screen', head: l.head, text: l.text, key: keyOf(l.text), go: () => {} }));

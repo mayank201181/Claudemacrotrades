@@ -12,7 +12,7 @@ const FEEDS = [
   feedRow('youtube', 'opus', '2026-12-25', `${filler}<ul><li>Zebra strategist sees gold higher.</li></ul>`), feedRow('youtube', 'opus', '2026-12-24', '<ul><li>Old zebra call on copper.</li></ul>'),
   feedRow('podcast', 'opus', '2026-12-25', '<p>USDJPY talk &lt;img src=x onerror=boom()&gt; zebra</p>'), feedRow('substack', 'claude', '2026-12-20', '<p>zebra from Substack</p>'),
   feedRow('deepdive', 'opus', '2026-12-24', '<p>Deep zebra dive</p>'), feedRow('grok', 'grokbot', '2026-12-25', '<p>Morning zebra report</p>'),
-  { ...feedRow('takeaways', 'neon_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
+  { ...feedRow('takeaways', 'opus_writer', '2026-12-25', page('giraffe')), sections: [{ title: '', html: page('giraffe') }] },
   { ...feedRow('takeaways', 'antigravity_opus_writer', '2026-12-24', ''), sections: [{ title: '', html: '<h2>Themes of the day</h2><h3>New (1)</h3><p><b>1. Okapi headline</b> from Hybrid<br>small line</p>' }] },
 ];
 const GROK = Array.from({ length: 60 }, (_, i) => ({ gmail_id: 'g' + i, family: 'groklive', source: 'finds', d: '2026-12-25', subject: `GROK FINDS · Fri 25 Dec · ${i} items`,
@@ -31,7 +31,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     const p = await (await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: scale })).newPage();
     const errors = []; p.on('pageerror', (e) => errors.push(String(e)));
     await p.clock.install({ time: new Date('2026-12-25T10:05:00Z') });
-    await p.addInitScript((t) => { localStorage.setItem('tab', t); sessionStorage.setItem('page', 'neon_writer ' + new Date(Date.now() + 288e5).toISOString().slice(0, 10)); localStorage.setItem('visitorName', 'Ann'); localStorage.setItem('tradesDevice', 'd'.repeat(32)); }, tab);
+    await p.addInitScript((t) => { localStorage.setItem('tab', t); sessionStorage.setItem('page', 'opus_writer ' + new Date(Date.now() + 288e5).toISOString().slice(0, 10)); localStorage.setItem('visitorName', 'Ann'); localStorage.setItem('tradesDevice', 'd'.repeat(32)); }, tab);
     const stub = `window.__calls=[];(()=>{const F=${JSON.stringify(FEEDS)},G=${JSON.stringify(GROK)},T=${JSON.stringify(TRADES)};
       const read=(fn,a)=>fn==='dash_grok_live'?G.filter(r=>!a.p_before||r.sent_at<a.p_before).slice(0,a.p_limit)
         :fn==='dash_feed_index'||fn==='dash_share_feed_index'?[...new Set(F.filter(r=>r.family===a.p_family).map(r=>r.d))].map(d=>({d,sources:F.filter(r=>r.family===a.p_family&&r.d===d).map(r=>r.source)}))
@@ -68,15 +68,15 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     assert.equal((await p.evaluate(() => window.__calls)).includes('dash_grok_live'), false, 'nothing loads before the box opens');
     await ask(p, 'zebra');
     let g = await groups(p);
-    assert.match(g[0][0], /^News this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
+    assert.match(g[0][0], /^Brief this tab/); assert.equal(g[0][1].length, 1, 'the line on screen and in the index is one hit');
     const by = Object.fromEntries(g.map(([k, v]) => [k.replace(/ .*$/, ''), v]));
-    assert.deepEqual(Object.keys(by), ['News', 'Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Old', 'Deep', 'Countries']);
+    assert.deepEqual(Object.keys(by), ['Brief', 'Themes', 'Movers', 'Grok', 'YouTube', 'Podcast', 'Substack', 'Old', 'Deep', 'Countries']);
     assert.match(by.Movers[0], /stale by 2 sessions.*STALE by 1d, Thu 24 Dec close is out/); assert.match(by.YouTube[0], /^Today/); assert.match(by.YouTube[1], /^Thu,? 24 Dec/); assert.match(by.Substack[0], /^Sun,? 20 Dec/);
     assert.equal(await p.locator('#searchOut img').count(), 0, 'page text is never markup');
     // A hit under another age tab of the same page.
     await tapped(p, 'intervention', 'zebra intervention'); assert.equal(await p.isVisible('#searchBox'), false);
     // USDJPY finds USD/JPY; part of a word does not count.
-    await ask(p, 'usdjpy'); g = await groups(p); assert.ok(g.some(([k, v]) => /News/.test(k) && /USD\/JPY/.test(v[0]))); assert.ok(g.some(([k]) => /Podcast/.test(k)));
+    await ask(p, 'usdjpy'); g = await groups(p); assert.ok(g.some(([k, v]) => /Brief/.test(k) && /USD\/JPY/.test(v[0]))); assert.ok(g.some(([k]) => /Podcast/.test(k)));
     await p.fill('#searchBox input', 'ebra'); await p.waitForTimeout(300); assert.match(await p.textContent('#searchOut'), /Nothing found/);
     await p.keyboard.press('Escape'); assert.equal(await p.isVisible('#searchBox'), false);
     for (const [hit, seen, tab] of [['Old zebra', 'Old zebra call', 'youtube'], ['gold higher', 'Zebra strategist', 'youtube'], ['zebra far down', 'Mail 40', 'grok'], ['Morning zebra', 'Morning zebra', 'grok'], ['ZEBRA/JPY', 'ZEBRA/JPY', 'movers'],
@@ -129,7 +129,7 @@ const TRADES = { trades: [{ model: 'opus', pid: 'P9', title: 'Long zebra', statu
     const asked = await a.p.evaluate(() => window.__calls);
     for (const c of ['grok_live', 'theme_pages', 'feed_of', 'debates', 'research']) assert.ok(asked.includes('all:dash_' + c), c);
     assert.deepEqual(asked.filter((c) => !/^all:|access$/.test(c)), []);
-    for (const k of [/^News/, /^Themes/, /^Grok/, /YouTube/]) assert.ok((await groups(a.p)).some(([g]) => k.test(g)), String(k)); assert.deepEqual(a.errors, []);
+    for (const k of [/^Brief/, /^Themes/, /^Grok/, /YouTube/]) assert.ok((await groups(a.p)).some(([g]) => k.test(g)), String(k)); assert.deepEqual(a.errors, []);
     // A one-tab link searches its page and reads nothing more.
     const s = await open('https://desk.test/?view=grok&k=' + 'k'.repeat(32), { session: false });
     await s.p.waitForFunction(() => /Morning zebra/.test(document.querySelector('#feedBody').textContent));

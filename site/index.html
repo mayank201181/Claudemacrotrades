@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?c84">
+<link rel="stylesheet" href="style.css?c85">
 <link rel="stylesheet" href="maps.css">
 <link rel="stylesheet" href="analogs.css">
 <link rel="stylesheet" href="flows.css">
@@ -60,7 +60,7 @@
     <div class="brand">Macro Desk</div>
     <span id="visitorTag" class="visitor-tag" hidden></span>
     <nav class="tabs" id="mainTabs">
-      <button data-tab="themes" class="active">News</button>
+      <button data-tab="themes" class="active">Brief</button>
       <button data-tab="grok">Grok</button>
       <button data-tab="tradeideas">Trades</button>
       <button data-tab="debates">Themes</button>
@@ -75,9 +75,10 @@
     </nav>
     <button id="themeToggle" class="bar-tool" title="Toggle light/dark" aria-label="Toggle light or dark">◐</button>
     <button id="signout" class="bar-tool">Sign out</button>
+    <div class="seg" id="briefSeg" aria-label="Brief" hidden><button data-part="news">News</button><button data-part="signals">Signals</button><button data-part="shows">Shows</button></div>
     <div class="seg" id="modelSeg">
       <button data-model="opus_writer" hidden><span>Opus 5.6</span> <small></small></button>
-      <button data-model="neon_writer" aria-label="Neon's page" hidden><span>Neon</span> <small></small></button>
+      <button data-model="neon_writer" hidden><span>Neon</span> <small></small></button>
       <button data-model="fable_writer" hidden><span>Fable 5.2 max</span> <small></small></button>
       <button data-model="antigravity_opus_writer" hidden><span>Hybrid</span> <small></small></button>
       <button data-model="carbon" hidden><span>Carbon</span> <small></small></button>
@@ -103,6 +104,7 @@
       <button data-tab="questions">Questions</button>
       <button data-tab="miltonberg">Milton Berg</button>
       <button data-tab="countries">Countries</button>
+      <button data-tab="neonnews" hidden>Neon news</button>
       <button data-tab="olderpages" hidden>Older pages</button>
       <button data-tab="comparison" hidden>Comparison</button>
     </nav>
@@ -208,7 +210,7 @@
 <script src="config.js"></script>
 <script src="place.js"></script>
 <script src="ytd.js"></script>
-<script src="trade-desk.js"></script><script src="themes-view.js"></script><script src="compare.js"></script><script src="theme-pages.js"></script><script src="gemini-themes.js"></script><script src="source-lists.js"></script>
+<script src="trade-desk.js"></script><script src="themes-view.js"></script><script src="compare.js"></script><script src="theme-pages.js"></script><script src="gemini-themes.js"></script><script src="brief.js"></script><script src="source-lists.js"></script>
 <script src="lag.js"></script>
 <script src="rate-context.js"></script>
 <script src="attention-strip.js"></script>

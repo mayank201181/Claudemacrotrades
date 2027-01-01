@@ -54,7 +54,7 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
   assert.deepEqual([...d.querySelectorAll('#analyticsTabs button')].map((b) => b.dataset.tab), ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades']);
   // Its button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
   // The daily page is News and the lasting debates are Themes since 27 Dec 2026 (his words); the News tab id stays `themes`.
-  assert.equal(d.querySelector('#mainTabs [data-tab="themes"]').textContent, 'News');
+  assert.equal(d.querySelector('#mainTabs [data-tab="themes"]').textContent, 'Brief');
   assert.equal(d.querySelector('#mainTabs [data-tab="debates"]').textContent, 'Themes');
   assert.equal(d.querySelector('#analyticsTabs [data-tab="attention"]').textContent, 'Watch');
   for (const r of ['#sourceTabs', '#analyticsTabs']) assert.ok(d.querySelector(r).hidden, r + ' hidden on Themes');

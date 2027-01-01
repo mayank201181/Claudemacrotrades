@@ -57,11 +57,15 @@ button.icon { padding: 4px 8px; }
 #modelSeg { flex-wrap: wrap; }
 #modelSeg button { line-height: 1.2; }
 #modelSeg small { display: block; }
-#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"] { min-width: 40px; }
-#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"]:not(.active) :is(span, small) { display: none; }
-#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"]:not(.active)::before { content: '+'; font-size: 17px; }
-#modelSeg [data-model="opus_writer"]:not([hidden]) ~ [data-model="neon_writer"].active span::before { content: '− '; }
 #modelSeg small:empty, #freshness:empty { display: none; }
+/* Brief: one page in three sub-tabs (brief.js) */
+#feedBody[data-brief="news"] :is([data-brief-part]:not([data-brief-part="news"]), [data-brief-has]:not([data-brief-has~="news"])),
+#feedBody[data-brief="signals"] :is([data-brief-part]:not([data-brief-part="signals"]), [data-brief-has]:not([data-brief-has~="signals"]), .tt-group > h3),
+#feedBody[data-brief="shows"] :is([data-brief-part]:not([data-brief-part="shows"]), [data-brief-has]:not([data-brief-has~="shows"]), .tt-group > h3),
+#feedBody:not([data-brief]) .brief-next { display: none; }
+#feedBody:is([data-brief="signals"], [data-brief="shows"]) .brief-first { border-top: 0; padding-top: 0; }
+.brief-next { margin: 14px 0 24px; color: var(--muted); }
+.item-ref { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .bar-tool { border: none; background: transparent; padding: 6px 8px; color: var(--muted); }
 /* Themes: what is not a theme (delivery times, the closes a page rests on, next 48 hours, key data) opens with one button. */
 .notes-shut :is([data-about], #digestMeta, #feedMeta) { display: none; }

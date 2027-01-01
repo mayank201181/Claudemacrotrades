@@ -91,14 +91,16 @@
   const HYBRID = 'antigravity_opus_writer', TRIAL = ['opus_writer', 'neon_writer', 'fable_writer', 'grok_writer', 'codex_writer', 'antigravity_writer'];
   const CARBON = 'carbon', HIDDEN = [CARBON, 'antigravity_writer', 'grok_writer', 'codex_writer'], DAILY = TRIAL.filter((m) => !HIDDEN.includes(m));
   const MAILED = [...DAILY, ...HIDDEN, HYBRID], OLDER = [HYBRID, 'fable', 'opus', 'gemini'], BOOKS = ['fable', 'opus', 'gemini'];
-  const PAGE_TABS = ['themes', 'olderpages', 'comparison'];
+  const NEON = 'neon_writer'; // its page stands under Sources, Neon news, since 1 Jan 2027, 18:07 SGT (his words: "we can hide that neon thing entirely. Maybe we can put it in the sources tab, neon news")
+  const PAGE_TABS = ['themes', 'neonnews', 'olderpages', 'comparison'], MAIN = DAILY.filter((m) => m !== NEON);
   const picked = (key, list, other) => list.includes(store(key)) ? store(key) : other;
-  // A new visit opens the first button, Opus 5.6 (his words, 1 Jan 2027: "put Opus 5.6 first and then Neon in the news page"; Neon came first from 30 Dec); a reload on the same day stays on the page he was reading, a tab left open from an earlier day starts on Opus 5.6.
+  // A new visit opens Opus 5.6; a reload on the same day stays on the page he was reading.
   const visit = (v) => { try { const day = new Date(Date.now() + 288e5).toISOString().slice(0, 10), [page, on] = (sessionStorage.getItem('page') || '').split(' '); return v ? sessionStorage.setItem('page', `${v} ${day}`) : on === day ? page : null; } catch { return null; } };
-  if (!ONE) { state.page = DAILY.includes(visit()) ? visit() : DAILY[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
+  if (!ONE) { state.page = MAIN.includes(visit()) ? visit() : MAIN[0]; state.old = picked('older', OLDER, 'fable'); state.book = picked('model', BOOKS, 'fable'); }
   else if (PAGE_TABS.includes(state.tab) || ['debates', 'tradeideas'].includes(state.tab)) state.tab = 'themes';
   const onThemes = () => PAGE_TABS.includes(state.tab), ownThemes = () => !ONE && onThemes();
-  const pageModel = () => state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
+  const onBrief = () => !ONE && state.tab === 'themes';
+  const pageModel = () => state.tab === 'neonnews' ? NEON : state.tab === 'olderpages' ? state.old : state.tab === 'comparison' ? 'compare' : state.page;
 
   // Top-level tab buttons plus the sub-tab rows; every tab keeps its own data-tab and share link. Search stands among them
   // after Asia flows (his ask, 26 Dec 2026), but it is no tab: search.js opens it over the page.
@@ -110,7 +112,7 @@
   // under Analytics since 22 Dec 2026 (his ask: no new trades for now, so the page is for looking up open ones).
   const GROUPS = {
     analytics: { row: 'analyticsTabs', tabs: ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades'] },
-    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'olderpages', 'comparison'] },
+    sources: { row: 'sourceTabs', tabs: ['youtube', 'podcast', 'altdata', 'substack', 'voices', 'review', 'questions', 'miltonberg', 'countries', 'neonnews', 'olderpages', 'comparison'] },
   };
   const groupOf = (tab) => Object.keys(GROUPS).find((g) => GROUPS[g].tabs.includes(tab)) || null;
   // The digests he reads after News: what stands before their first words waits behind "Notes & data" (his ask, 30 Dec 2026).
@@ -582,7 +584,7 @@
   // While he is part way down a page, a refresh never replaces it under him: an unchanged page is left alone, a new or
   // changed one is offered at the foot of the screen, and a failed read says so there. At the top it opens by itself.
   const Place = window.MacroDeskPlace;
-  const viewKey = () => [state.tab, state.model, state.tab === 'grok' ? grokView : '', state.tab === 'trades' ? `${state.tview}/${state.sub}` : ''].join('|');
+  const viewKey = () => [state.tab, state.model, onBrief() ? window.MacroDeskBrief?.part() : '', state.tab === 'grok' ? grokView : '', state.tab === 'trades' ? `${state.tview}/${state.sub}` : ''].join('|');
   let calm = null; // the view a background refresh is reading for, until he taps something
   const still = () => !!calm && calm === viewKey();
   document.addEventListener('click', () => { calm = null; }, true);
@@ -731,7 +733,7 @@
     document.querySelectorAll('#modelSeg button').forEach((b) => {
       const m = b.dataset.model;
       if (ONE) { if (MAILED.includes(m)) b.hidden = true; return; }
-      b.hidden = older ? !OLDER.includes(m) : own ? !DAILY.includes(m) || (TRIAL.includes(m) && !newestPage(m)) : MAILED.includes(m);
+      b.hidden = older ? !OLDER.includes(m) : own ? !MAIN.includes(m) || (TRIAL.includes(m) && !newestPage(m)) : MAILED.includes(m);
       const name = b.querySelector('span'), last = own && !older ? lastPage(m) : '';
       if (m === 'opus') name.textContent = own ? 'Opus 5.6 high' : 'Opus 5.6';
       if (m === 'gemini') name.textContent = older ? 'Others' : 'Gemini';
@@ -751,7 +753,7 @@
     document.querySelectorAll(TAB_BUTTONS).forEach((b) => {
       if (['history', 'admin'].includes(b.dataset.tab)) b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
-      if (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab)) b.hidden = ONE;
+      if (['neonnews', 'olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab)) b.hidden = ONE;
       b.classList.toggle('active', b.dataset.group ? b.dataset.group === grp : b.dataset.tab === state.tab);
     });
     groupWarnings();
@@ -767,7 +769,8 @@
     $('#grokBar').hidden = ONE || state.tab !== 'grok';
     $('#grokNote').hidden = !grokLive();
     document.querySelectorAll('#grokBar button').forEach((b) => b.classList.toggle('active', b.dataset.g === grokView));
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'maps', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['comparison', 'voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'maps', 'cftc', 'altdata', 'attention', 'movers', 'asiaflows', 'debates', 'tradeideas', 'seasonality', 'miltonberg', 'research', 'history', 'health', 'admin', 'technicals'].includes(state.tab) || state.tab === 'neonnews' || (onBrief() && document.querySelectorAll('#modelSeg button:not([hidden])').length < 2);
+    window.MacroDeskBrief?.sync(onBrief());
     if (state.tab !== 'trades') $('#freshness').textContent = ['health', 'admin'].includes(state.tab) || own || onDigest() ? '' : bookHeading(state.index?.book?.[state.model]);
     const al = ONE ? '' : digestAlert({ digests: editionList(), feeds: feedIndex }, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
@@ -798,7 +801,7 @@
   }
   document.querySelectorAll(TAB_BUTTONS).forEach((b) => (b.onclick = () => {
     if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
-    if ((['history', 'admin'].includes(b.dataset.tab) && SHARE) || (['olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab) && ONE)) return;
+    if ((['history', 'admin'].includes(b.dataset.tab) && SHARE) || (['neonnews', 'olderpages', 'comparison', 'debates', 'tradeideas'].includes(b.dataset.tab) && ONE)) return;
     // A group button opens the tab used last in that group (its first visible tab the first time).
     const g = b.dataset.group, from = state.tab;
     if (g) {
@@ -820,8 +823,8 @@
     else { state.book = m; store('model', m); }
     state.date = null; state.open.clear(); syncChrome(); render();
   }
-  // News is one page, Opus 5.6; Neon's own page stands behind a bare plus sign, its name shows only while it is open, and a second tap closes it (owner's asks, 1 Jan 2027, 16:16 and 17:33 SGT).
-  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model === 'neon_writer' && ownThemes() && state.page === 'neon_writer' && !$('#modelSeg [data-model="opus_writer"]').hidden ? 'opus_writer' : b.dataset.model)));
+  window.MacroDeskBrief?.start({ changed: syncChrome, asked: askedTab === 'themes' ? qs.get('part') : null });
+  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model)));
   document.querySelectorAll('.tt-about').forEach((b) => (b.onclick = () => { notesOpen = !notesOpen; syncChrome(); }));
   if (!DESK_OK()) document.querySelectorAll('#tradeSeg button').forEach((b) => { if (!['entered', 'tested'].includes(b.dataset.sub)) b.hidden = true; });
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
@@ -1292,6 +1295,7 @@
       $('#feedBody').innerHTML = day + which + (parts.map((r, i) => geminiThemes(r, parts.length > 1, i)).join('') || '<div class="card empty">Nothing for this date.</div>');
       window.MacroDeskPosts?.items($('#feedBody'));
       window.MacroDeskLinks?.dress($('#feedBody'));
+      if (onBrief()) { window.MacroDeskBrief?.forget(); window.MacroDeskBrief?.dress($('#feedBody')); }
       const latest = $('#latestPage'); if (latest) latest.onclick = () => { dayPages.shown = ''; renderFeed(family); };
       document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
@@ -3297,10 +3301,10 @@
       return { name: SOURCE_NAME[m], at: rows[0]?.sent_at, html: rows[0] ? geminiThemes(rows[0], false, 0) : '' };
     },
     goPage: ({ m, d }) => {
-      if (OLDER.includes(m)) { state.old = m; store('older', m); layout = 'new'; } else { state.page = m; visit(m); }
+      if (OLDER.includes(m)) { state.old = m; store('older', m); layout = 'new'; } else if (m !== NEON) { state.page = m; visit(m); }
       state.date = d; shownModel = m;
       if (m !== 'opus') { const fs = (feedState[`takeaways/${m}`] ||= { index: null, date: null, source: null, rows: {} }); fs.date = d; dayPages = { model: m, shown: '' }; }
-      goTab(OLDER.includes(m) ? 'olderpages' : 'themes');
+      goTab(OLDER.includes(m) ? 'olderpages' : m === NEON ? 'neonnews' : 'themes');
     },
     goFeed: (family, d, source) => {
       const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
