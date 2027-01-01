@@ -46,7 +46,7 @@ SOURCES = {  # type -> (file in --src, URL the file was fetched from)
     'MY_BNM': ('bnm.html', 'https://www.bnm.gov.my/-/monetary-policy-statement-05112026'),
     'TH_BOT': ('bot.html', 'https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html'),
     'KR_BOK': ('bok.pdf', 'https://www.bok.or.kr/fileSrc/eng/62fdd6164da24b79b80ac0579a767f4a/2/4940ab9c94de45a8948fe38c67923ae9.pdf'),
-    'IN_RBI': ('rbi.html', 'https://www.rbi.org.in/Scripts/FS_PressRelease.aspx?prid=62422'),
+    'IN_RBI': ('rbi.html', 'https://web.rbi.org.in/Scripts/FS_PressRelease.aspx?prid=62422'),
     'US_EIA_CRUDE': ('eia.json', 'https://www.eia.gov/petroleum/supply/weekly/includes/wpsr-calendar.json'),
     'US_PCE': ('bea.html', 'https://www.bea.gov/news/schedule/next-year'),
     'US_GDP_ADV': ('bea.html', 'https://www.bea.gov/news/schedule/next-year'),

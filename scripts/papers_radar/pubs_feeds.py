@@ -50,7 +50,7 @@ SOURCES = [
     ("DNB-AN", "Danmarks Nationalbank", "Analyses", "rss", "https://www.nationalbanken.dk/api/rssfeed?topic=Analysis&lang=en", None),
     ("BIS-PUB", "BIS", "Publications (Quarterly Review, Bulletins, Working Papers, FSI)", "rss", "https://www.bis.org/doclist/bis_fsi_publs.rss", None),
     ("BIS-WP", "BIS", "Working Papers", "rss", "https://www.bis.org/doclist/wppubls.rss", None),
-    ("RBI-PUB", "Reserve Bank of India", "Publications (Bulletin, surveys, reports)", "rss", "https://www.rbi.org.in/Publication_rss.xml", None),
+    ("RBI-PUB", "Reserve Bank of India", "Publications (Bulletin, surveys, reports)", "rss", "https://web.rbi.org.in/Publication_rss.xml", None),
     ("HKMA-INS", "HKMA", "inSight", "rss", "https://www.hkma.gov.hk/eng/other-information/rss/rss_insight.xml", None),
     ("HKMA-PR", "HKMA", "Press releases (research and reports only)", "rss", "https://www.hkma.gov.hk/eng/other-information/rss/rss_press-release.xml",
      r"(?i)research|report|stability|review|survey|outlook|study|paper"),

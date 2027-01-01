@@ -2,7 +2,8 @@
 
 A friend of the owner saw the Countries page show India's policy rate at 5.50 (BIS stopped at 19 Oct; the MPC raised
 the repo rate to 6.00 on 4 Dec), an "overnight" line that was OECD's monthly 3-month interbank average, and an INR
-fix that was the ECB cross, not the RBI/FBIL reference rate. Every line here is read from rbi.org.in:
+fix that was the ECB cross, not the RBI/FBIL reference rate. Every line here is read from web.rbi.org.in, the RBI's
+"Classic Website": on 1 Jan 2027 www.rbi.org.in became a new site that refuses every old page address:
 
 - kind `policy`: Policy Repo Rate from the "Current Rates" box of the RBI home page, dated today (IST). When the home
   page still links the latest MPC resolution, that resolution is read and its decision date is added with the same
@@ -28,9 +29,9 @@ import requests
 
 UA = {'User-Agent': 'Mozilla/5.0 (country-dashboard)'}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-BASE = 'https://www.rbi.org.in/'
-LIST = 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx'
-REFARCH = 'https://www.rbi.org.in/scripts/ReferenceRateArchive.aspx'
+BASE = 'https://web.rbi.org.in/'
+LIST = 'https://web.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx'
+REFARCH = 'https://web.rbi.org.in/scripts/ReferenceRateArchive.aspx'
 HIST = Path(__file__).with_name('rbi_mmo_history.json')
 MONTHS = {m: i for i, m in enumerate('January February March April May June July August September October November December'.split(), 1)}
 _cache = {}
@@ -48,6 +49,11 @@ def flat(s):
 def table(s):
     for row in re.findall(r'<tr\b.*?</tr>', s, re.S | re.I):
         yield [' '.join(html.unescape(re.sub('<[^>]+>', ' ', c)).split()) for c in re.findall(r'<t[dh]\b.*?</t[dh]>', row, re.S | re.I)]
+
+
+def classic(url):
+    """The classic site still prints links to its old host, which refuses them since 1 Jan 2027."""
+    return re.sub(r'^https?://(?:www\.)?rbi\.org\.in/', BASE, url, flags=re.I)
 
 
 def get(url, **kw):
@@ -76,7 +82,7 @@ def resolution(body):
         return None
     month = MONTHS[m[3] or m[2]]
     day = dt.date(int(m[5]), month, int(m[4]))
-    url = urljoin(BASE, m[1])
+    url = classic(urljoin(BASE, m[1]))
     text = flat(get(url))
     r = re.search(r'MPC (?:unanimously )?voted to (increase|reduce|cut|raise|keep)[^.]*?(?:by \d+ (?:bps|basis points) )?'
                   r'(?:to|at|unchanged at) ([\d.]+) per cent', text)

@@ -14,8 +14,8 @@ The script takes about 5 seconds, needs no key and writes nothing but that file:
 
 STEP 2. Listing pages: two web_fetch_exa calls, maxCharacters 1800 each.
 Call A urls:
-https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
-https://www.rbi.org.in/Scripts/NotificationUser.aspx
+https://web.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx
+https://web.rbi.org.in/Scripts/NotificationUser.aspx
 https://www.boj.or.jp/en/whatsnew/index.htm
 https://www.mof.go.jp/english/
 https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/index.html
