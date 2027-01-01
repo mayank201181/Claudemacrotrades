@@ -39,7 +39,7 @@ function load(url, storage = {}, fail = false) {
 (async () => {
   const o = load('https://desk.test/'), { d } = o;
   await until(() => !d.querySelector('#app').hidden, 'owner app');
-  const b = d.querySelector('#sourceTabs button:last-child');
+  const b = d.querySelector('#sourceTabs button:nth-last-child(2)');
   assert.equal(b.dataset.tab, 'comparison', 'last sub-tab of Sources');
   assert.equal(b.hidden, false);
   b.click();

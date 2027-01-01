@@ -101,7 +101,7 @@ async function daily(browser, width) {
   assert(await at(page, 'Fixed headline 1.') != null);
   // Another tab is his own move: it starts at the top.
   await goTo(page, 'Fixed headline 20.'); await page.waitForTimeout(300);
-  await page.click('#mainTabs [data-tab="health"]'); await page.waitForTimeout(800);
+  await page.click('#mainTabs [data-group="sources"]'); await page.click('#sourceTabs [data-tab="health"]'); await page.waitForTimeout(800);
   assert(await page.evaluate(() => scrollY) < 50, 'another tab starts at the top');
   assert.equal(await page.evaluate(() => document.querySelector('main').style.minHeight), '');
   assert.deepEqual(errors, []);

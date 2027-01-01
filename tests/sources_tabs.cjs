@@ -1,4 +1,4 @@
-// Sources grouping (19 Dec 2026). Since 1 Jan 2027 (his asks) YouTube, Podcast, Deep dives, Studies, Asia flows and Analytics stand in Sources, Analytics as a
+// Sources grouping (19 Dec 2026). Since 1 Jan 2027 (his asks) YouTube, Podcast, Deep dives, Studies, Asia flows, Health and Analytics stand in Sources, Analytics as a
 // group with its own row and Movers and Watch first in it. Owner view: the row shows only while a source tab is open, Sources reopens the last one.
 // Grok share link: still one visible button, no Sources group button.
 const assert = require('node:assert/strict');
@@ -48,8 +48,9 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     'positioning', 'cftc', 'trend', 'hybrid', 'vol', 'technicals', 'drivers', 'seasonality', 'trades', 'altdata', 'countries']) assert.ok(!top.includes(t), t + ' left the top bar');
   // His order of 25 Dec 2026, with Movers out of Attention as a tab of its own; Attention next to Movers since 26 Dec 2026;
   // the same night Asia flows then Search went after Watch, and Countries into Sources. The first six are his words of 30 Dec 2026.
-  assert.deepEqual(top, ['themes', 'grok', 'tradeideas', 'debates', 'searchBtn', 'sources', 'health', 'admin']);
+  assert.deepEqual(top, ['themes', 'grok', 'tradeideas', 'debates', 'searchBtn', 'sources', 'admin']);
   assert.deepEqual(visible(d, '#sourceTabs button').slice(0, 8), ['analytics', 'deepdive', 'research', 'asiaflows', 'youtube', 'podcast', 'altdata', 'substack']);
+  assert.equal(visible(d, '#sourceTabs button').at(-1), 'health', 'Health stands last in Sources');
   // Movers and Watch stand in Analytics since 31 Dec 2026, in his order.
   assert.deepEqual([...d.querySelectorAll('#analyticsTabs button')].map((b) => b.dataset.tab), ['movers', 'attention', 'seasonality', 'trend', 'cftc', 'technicals', 'positioning', 'history', 'hybrid', 'vol', 'maps', 'analogs', 'drivers', 'trades']);
   // Its button is Watch (his word, 26 Dec 2026); the tab id stays `attention`, so old links and tags keep working.
@@ -121,6 +122,14 @@ const visible = (d, sel) => [...d.querySelectorAll(sel)].filter((b) => !b.hidden
     b.textContent = was; await until(() => d.querySelector(main).textContent === 'Sources', 'warning cleared');
     assert.equal(d.querySelector('#view-feed').hidden, t !== 'deepdive', 'feed view shown');
   }
+  // Health's own warning stays on its button and never lights Sources (1 Jan 2027); another tab's still does.
+  const h = d.querySelector('#sourceTabs [data-tab="health"]'); h.textContent = 'Health ⚠';
+  d.querySelector('#sourceTabs [data-tab="altdata"]').textContent = 'Alt data ⚠';
+  await until(() => d.querySelector(main).textContent === 'Sources ⚠', 'warning beside Health');
+  assert.equal(d.querySelector(main).title, 'Behind: Alt data');
+  d.querySelector('#sourceTabs [data-tab="altdata"]').textContent = 'Alt data';
+  await until(() => d.querySelector(main).textContent === 'Sources', 'Health alone leaves Sources quiet');
+  assert.equal(h.textContent, 'Health ⚠'); h.textContent = 'Health';
   // YouTube and Podcast stand in Sources again since 1 Jan 2027 (his ask).
   for (const t of ['youtube', 'podcast']) {
     press(`#sourceTabs [data-tab="${t}"]`);

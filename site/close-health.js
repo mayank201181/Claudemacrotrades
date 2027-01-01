@@ -35,7 +35,7 @@
   }
   function draw() {
     const { when, issue, c } = summary();
-    const button = document.querySelector('#mainTabs button[data-tab="health"]');
+    const button = document.querySelector('#mainTabs button[data-tab="health"], .subtabs button[data-tab="health"]');
     if (button) {
       const warn = issue || c.status !== 'ok';
       button.textContent = warn ? 'Health ⚠' : 'Health';
