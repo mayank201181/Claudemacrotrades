@@ -523,7 +523,8 @@ export function advance(row: Row, m: Market, given: Prices, now: number): Row | 
   const u = s.ask != null ? usableNow(s, m, p, given.h, s.ask, now) : null, c = u && (u.o === undefined ? u.q : u.o);
   const out = c && c.at <= endOf(until) && !open(given.h, m, s.last_at!, c.at, now) ? c : null;
   if (s.ask != null && !out && first(s, p.q, s.ask)) s.q = p.q!;
-  const w = walk(out ? p.h.filter((b) => b.ts + HOUR <= out.at) : p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
+  // The hourly close stands in only when there is no better price and no opening to wait for.
+  const w = walk(out ? p.h.filter((b) => b.ts + HOUR <= out.at) : p.h, { dir, lv: i.option ? null : s.lv!, from: s.last_at!, until, ask: out || u?.o === null ? null : s.ask ?? null, was: { px: s.last!, at: s.last_at!, est: s.last_est } }, m.sym, now);
   if (out && !w.exit && out.at > w.last!.at) { w.exit = { ...out, why: 'model' }; w.last = out; }
   if (w.last) { s.last = w.last.px; s.last_at = w.last.at; if (m.fut) s.last_est = !!w.last.est; }
   const px = w.exit?.px ?? s.last!, at = w.exit?.at ?? s.last_at!;

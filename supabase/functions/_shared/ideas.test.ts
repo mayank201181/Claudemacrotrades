@@ -277,6 +277,10 @@ test('a market that reopens: the close of its first minute, never a price from i
   const ord = (level: number) => advance({ ...w({ market: 'USDINR', order: { when: 'above', level } }), s: {} }, market('USDINR')!, { h: [...feed(0, 24).filter((b) => b.ts < T0 - 48 * HOUR), before], d: [], m: cross, q: null }, T0 + 250 * M) as Row;
   assert.equal(ord(98).s.entry, 98, 'crossed after the first minute and gone again: found in the minutes'); assert.match(ord(110) as unknown as string, /its level/, 'a level reached only before the home market opened');
   const night = [...fxh, ...feed(0, 24), { ...hour(0, 1000), ts: T0 - HOUR }]; assert.ok(cur('USDTWD', 30, {}, night).s.entry_at! < T0 + HOUR);
+  // a request to close at the weekend waits for the home opening too, whatever the hours before it show
+  const inrOpen: Row = { status: 'open', posted: T0 - 90 * HOUR, body: idea({ market: 'USDINR' }), s: { entry: 90, entry_at: T0 - 80 * HOUR, lv: [{ at: T0 - 80 * HOUR, stop: 80, target: 120 }], last: 90, last_at: T0 - 60 * HOUR, ask: T0 - 30 * HOUR } };
+  const shut = (n: number, mm: Bar[]) => advance(inrOpen, market('USDINR')!, { h: [hour(0, 91, 92, 90), hour(1, 91, 92, 90), hour(2, 91, 92, 90)].filter((b) => b.ts < T0 + n * M), d: [], m: mm, q: null }, T0 + n * M) as Row, early = [min(0, 91), min(1, 92)].map((b, i) => ({ ...b, ts: T0 + i * M }));
+  assert.equal(shut(190, early).status, 'open'); const done = shut(215, [...early, ...inr]); assert.deepEqual([done.status, done.s.exit, done.s.exit_at], ['closed', 90, T0 + 211 * M]);
   // a request to close while it is shut
   const held = { ...go([hour(1, 1000)]), s: { ...go([hour(1, 1000)]).s, ask: T0 + 20 * HOUR } }, mon = Array.from({ length: 2 }, (_, i) => ({ ...min(i, 1010 + 10 * i), ts: T0 + 25.5 * HOUR + i * M }));
   r = advance(held, HSI, { h: [hour(1, 1000)], d: daily, q: { px: 1020, at: mon[1].ts + M }, m: mon }, mon[1].ts + 2 * M) as Row; assert.deepEqual([r.status, r.s.exit, r.s.exit_at], ['closed', 1010, mon[0].ts + M]);
