@@ -141,7 +141,7 @@ const STUB = `window.supabase={createClient:()=>({auth:{getSession:async()=>({da
     for (let i = 0; i < r; i++) { // "item 18" in a text opens item 18, in whichever sub-tab it stands
       const a = refs.nth(i), to = await a.getAttribute('data-item');
       await stand(news, a);
-      await a.evaluate((e) => { const row = e.closest('.nt-more')?.previousElementSibling; if (row && !row.classList.contains('on')) row.querySelector('.nt-m').click(); e.scrollIntoView({ block: 'center' }); }); // its card opens first
+      await a.evaluate((e) => { const row = e.closest('.nt-more')?.previousElementSibling; if (row && !row.classList.contains('on')) row.querySelector('.nt-m').click(); for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; e.scrollIntoView({ block: 'center' }); }); // its card and its closed Sources open first
       await news.waitForTimeout(500); // the charts around it have drawn and nothing moves under the finger
       const err = await a.tap({ timeout: 6000 }).then(() => '', (e) => String(e).split('\n')[0].slice(0, 100)); await news.waitForTimeout(200);
       const ok = await news.evaluate((n) => { const e = [...document.querySelectorAll('#feedBody article.gt-item')].find((x) => x.querySelector('.tt-n')?.textContent.trim() === n), b = e?.getBoundingClientRect(); return !!b && b.height > 20 && b.top > 0 && b.top < innerHeight / 2; }, to);
