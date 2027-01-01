@@ -15,16 +15,20 @@ const INTRO = {
     gemini: '<p>Podcast Digest · 5 episodes · <span>closes_latest stale (&gt;20h)</span></p>' },
 };
 const row = (family, source, d) => ({ family, source, d, gmail_id: `${family}-${source}-${d}`, subject: 'Made-up digest', sent_at: `${d}T00:10:00Z`, parsed_at: `${d}T00:15:00Z`,
-  intro: INTRO[family][source], sections: source === 'opus' ? [sec('The take'), sec('Stance shifts vs ledger'), sec('1. A show'), sec('2. Another show')] : [sec('Market Snapshot'), sec('Part 1')] });
+  intro: INTRO[family][source], sections: source === 'opus' ? [d === DAYS[1] ? TAKE : sec('The take'), sec('Stance shifts vs ledger'), ...(d === DAYS[1] && family === 'youtube' ? [PART] : []), sec('1. A show', 20), sec('2. Another show', 60)]
+    : [sec('Market Snapshot'), d === DAYS[1] ? { title: 'Neon show', html: `<p><a href="https://www.youtube.com/watch?v=neonshow-_1">Watch on YouTube</a></p>` + sec('x', 9).html } : sec('Part 1')] });
+// Yesterday's digest holds the shows that a News link may name.
+const TAKE = { title: 'The take', html: sec('The take', 30).html + '<p>1. <a href="https://podcasts.apple.com/us/podcast/x/id1?i=1000810273712">One</a></p><p>2. <a href="https://podcasts.apple.com/us/podcast/x/id1?i=1000810290604">Two</a></p><p>3. <a href="https://youtu.be/headshow_-1">Head</a></p><p>4. <a href="https://youtu.be/linesho_w-1?t=9">Line only</a></p>' };
+const PART = { title: 'PART 1', html: sec('Part', 20).html + '<h3>Rates: <a href="https://youtu.be/headshow_-1">Head</a>, with <a href="https://youtu.be/linesho_w-1">Line only</a></h3><p>Long words.</p>' + sec('the heading', 60).html };
 const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rates', items: [['A made-up takeaway.', [['A show', 'A title', D, '']]]] }], other: [], none: [] };
 
 (async () => {
   const browser = await chromium.launch();
-  await Promise.all([run(390), run(1280), late()]);
+  await Promise.all([run(390), run(1280), late(), shows()]);
   await browser.close();
   console.log('digests: Opus first, notes closed, warnings in sight OK');
 
-  async function open(width, store = {}, days = DAYS) {
+  async function open(width, store = {}, days = DAYS, at = '') {
     const answer = (fn, a) => {
       const x = { dash_index: { digests: [], book: { gemini: { updated: '2026-12-22' } } }, dash_theme_pages: [], dash_trades: { trades: [], tested: [], book: {} },
         dash_feed_index: INTRO[a?.p_family] ? DAYS.map((d) => ({ d, sources: days.includes(d) ? ['gemini', 'opus'] : ['gemini'] })) : [],
@@ -43,13 +47,32 @@ const LIST = { read: 3, note: 'Made-up note of the reader.', groups: [{ t: 'Rate
       return fs.existsSync(f) ? r.fulfill({ path: f }) : r.abort();
     });
     await page.addInitScript(({ s, now }) => { for (const k in s) localStorage.setItem(k, s[k]); const at = performance.now(); Date.now = () => now + performance.now() - at; }, { s: store, now: NOW });
-    await page.goto('https://desk.invalid/');
+    await page.goto('https://desk.invalid/' + at);
     await page.waitForSelector('#app:not([hidden])');
     return { page, errors, ctx };
   }
   function text(page, sel) { return page.evaluate((s) => document.querySelector(s)?.innerText || '', sel); }
   async function fits(page, what) { assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what}: no sideways scroll`); }
   async function shot(page, name) { if (shots) await page.screenshot({ path: path.join(shots, name + '.png') }); }
+
+  // A link of News to one show: the day, the digest and the place on the page (his ask, 1 Jan 2027).
+  async function shows() {
+    for (const [tab, key, source, spot, href] of [
+      ['youtube', 'headshow_-1', 'Opus 5.6', 'Rates: Head', 'https://youtu.be/headshow_-1'],
+      ['youtube', 'linesho_w-1', 'Opus 5.6', '4. Line only', 'https://youtu.be/linesho_w-1?t=9'],
+      ['youtube', 'neonshow-_1', 'Neon', 'Neon show', 'https://www.youtube.com/watch?v=neonshow-_1'],
+      ['podcast', '1000810290604', 'Opus 5.6', '2. Another show', 'https://podcasts.apple.com/us/podcast/x/id1?i=1000810290604'],
+      ['youtube', 'nowhere_-11', 'Opus 5.6', '', 'https://youtu.be/nowhere_-11']]) {
+      const { page, errors, ctx } = await open(390, {}, DAYS, `?tab=${tab}&show=${key}&d=${DAYS[1]}`);
+      await page.waitForSelector('.dl-note a');
+      await page.waitForTimeout(700);
+      const got = await page.evaluate(() => { const n = document.querySelector('.dl-note'), b = n.previousElementSibling; return { before: b?.textContent, y: b?.getBoundingClientRect().top, href: n.querySelector('a').href, src: document.querySelector('#sourceSeg .active').textContent, day: document.querySelector('[data-day]').textContent, open: !n.closest('details') || n.closest('details').open }; });
+      assert.equal(got.src, source, key); assert.equal(got.href, href); assert(got.open, key); assert.match(got.day, /29 Dec/);
+      if (spot) { assert(got.before.startsWith(spot), `${key}: ${got.before.slice(0, 60)}`); assert(got.y >= 0 && got.y < 500, `${key} at ${got.y}`); }
+      await fits(page, key); await shot(page, `show-${key}`); assert.deepEqual(errors, []);
+      await ctx.close();
+    }
+  }
 
   async function run(width) {
     // The book picked elsewhere is Gemini's; these tabs open on Opus all the same.

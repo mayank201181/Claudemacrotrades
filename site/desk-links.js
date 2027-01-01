@@ -316,7 +316,7 @@
     });
   }
   // Wait for the row, then hold it in place while the page above it still grows. His own touch ends the hold.
-  async function keep(find, here, none, gone) {
+  async function keep(find, here, none, gone, high = false) {
     let el = null;
     for (let i = 0; i < 200 && !el; i++) {
       if (!here()) return;
@@ -325,9 +325,10 @@
       await new Promise((r) => setTimeout(r, 150));
     }
     if (!el) return;
-    const point = () => { for (let x = el; x; x = x.parentElement) if (x.nodeName === 'DETAILS') x.open = true; window.MacroDeskAttention?.reveal?.(el.nodeName === 'DETAILS' ? el.querySelector('summary') : el); };
-    point();
+    const point = () => { for (let x = el; x; x = x.parentElement) if (x.nodeName === 'DETAILS') x.open = true; window.MacroDeskAttention?.reveal?.(el.nodeName === 'DETAILS' ? el.querySelector('summary') : el);
+      if (high) window.scrollBy?.({ top: top() - (document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0) - 12, behavior: 'instant' }); }; // a long summary reads from its first line
     const top = () => (el.nodeName === 'DETAILS' ? el.querySelector('summary') : el).getBoundingClientRect().top;
+    point();
     let want = top();
     const align = () => {
       if (!here()) return letGo();
@@ -339,6 +340,42 @@
     const end = setTimeout(letGo, 6000);
     EV.forEach((k) => window.addEventListener(k, letGo, { capture: true, passive: true }));
   }
+  // A show in the YouTube or Podcast digest (owner's ask, 1 Jan 2027: "it can go into that YouTube or podcast tab. Where the bigger digest ...
+  // can be seen. And there ... I can click and open the main show itself"). The key is the video's id on YouTube or the episode's number at Apple.
+  const SHOW = /^(?:[\w-]{11}|\d{9,14})$/;
+  const keyOf = (a) => { try { const u = new URL(a.href); return /(^|\.)youtu\.be$/.test(u.hostname) ? u.pathname.slice(1, 12) : /(^|\.)youtube\.com$/.test(u.hostname) ? u.searchParams.get('v') || '' : /(^|\.)apple\.com$/.test(u.hostname) ? u.searchParams.get('i') || '' : ''; } catch { return ''; } };
+  // Its fullest summary on the page: a section headed by it, a section that opens with it, the numbered section of its line in the take, or that line.
+  function showSpot(key, root = document.querySelector('#feedBody')) {
+    const links = [...(root?.querySelectorAll('a[href]') || [])].filter((a) => keyOf(a) === key);
+    if (!links.length) return null;
+    const first = (box) => [...box.querySelectorAll('a[href]')].find(keyOf);
+    for (const a of links) { const h = a.closest('h2,h3,h4'); if (h && first(h) === a) return { el: h, a }; }
+    for (const a of links) { const d = a.closest('details'); if (d && [...d.querySelectorAll('a[href]')].every((x) => !keyOf(x) || keyOf(x) === key)) return { el: d, a }; }
+    for (const a of links) {
+      const no = /^\s*(\d+)\.\s/.exec(a.closest('p,li')?.textContent || '')?.[1];
+      const d = no && a.closest('p,li').querySelector('a[href]') === a && a.href.includes('apple.com') && [...root.querySelectorAll('details')].find((x) => new RegExp(`^\\s*${no}\\.\\s`).test(x.querySelector('summary')?.textContent || ''));
+      if (d) return { el: d, a };
+    }
+    return { el: links[0].closest('p,li') || links[0], a: links[0] };
+  }
+  const openShow = (href) => { const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Open the show itself'; return a; };
+  function landShow(tab, key) {
+    if (!SHOW.test(key || '')) return;
+    const my = ++trip, here = () => my === trip && desk.tab() === tab, body = () => document.querySelector('#feedBody');
+    let seen = 0;
+    const say = (...x) => { document.querySelector('.dl-note')?.remove(); const p = document.createElement('p'); p.className = 'dl-note note'; p.setAttribute('role', 'status'); p.append(...x); return p; };
+    return keep(() => {
+      const hit = showSpot(key); if (!hit) return null;
+      if (!document.querySelector('.dl-note')) {
+        const p = say('The summary of the show you came for. ', openShow(hit.a.href));
+        (hit.el.nodeName === 'DETAILS' ? hit.el.querySelector('summary') : hit.el).after(p);
+        if (hit.el.nodeName !== 'DETAILS') hit.el.classList.add('dl-mark');
+      }
+      return hit.el;
+    }, here, () => { const p = say('This show is not in the summaries of this page. '); if (key.length === 11 && !/^\d+$/.test(key)) p.append(openShow(`https://youtu.be/${key}`)); body()?.before(p); },
+    () => !!body()?.querySelector('details,.empty,.sl') && ++seen > 6, true);
+  }
+
   // The market of the link has no row but another one of the same entry has: say which one this is.
   const kin = (a, b) => a === b || (/^[A-Z]{2}\d+Y/.test(a) && a.slice(0, 2) === b.slice(0, 2) && /^[A-Z]{2}\d+Y/.test(b)); // yield and swap of one country
   function other(tab, codes, c) {
@@ -374,5 +411,5 @@
   // Another tab ends the search for the row and takes the note away.
   document.addEventListener('click', (e) => { if (e.target.closest?.('[data-tab]')) { trip++; document.querySelector('.dl-note')?.remove(); } });
 
-  window.MacroDeskLinks = { dress, start, go, open, landOn: (tab, codes) => land(tab, codes, desk), _test: { find, codesOf, codeOf, choose, flowsOf, match, nameOf, parse, moverOf } };
+  window.MacroDeskLinks = { dress, start, go, open, landOn: (tab, codes) => land(tab, codes, desk), landShow, isShow: (k) => SHOW.test(k || ''), showIn: (html, k) => { const d = new DOMParser().parseFromString(html || '', 'text/html'); return !!showSpot(k, d.body); }, _test: { showSpot, keyOf, find, codesOf, codeOf, choose, flowsOf, match, nameOf, parse, moverOf } };
 })();

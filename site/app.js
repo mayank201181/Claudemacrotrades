@@ -71,6 +71,9 @@
   if (askedTab === 'research' && /^[\w .-]{1,40}$/.test(qs.get('study') || '')) window.MacroDeskStudies.aim(['gemini', 'opus'].includes(qs.get('by')) ? qs.get('by') : 'codex', qs.get('study'));
   // &at=SILVER names the market a News link speaks of; the tab opens at its row (desk-links.js, owner's ask, 30 Dec 2026).
   let askedRow = askedTab && askedTab !== 'research' ? window.MacroDeskLinks?.open(askedTab, qs.get('at')) : null;
+  // ?tab=youtube&show=<id of the video, or Apple's number of the episode>&d=<day>: items 29 and 30 of News open that show's summary (owner's ask, 1 Jan 2027).
+  let askedShow = ['youtube', 'podcast'].includes(askedTab) && window.MacroDeskLinks?.isShow(qs.get('show')) ? { tab: askedTab, key: qs.get('show'), d: /^\d{4}-\d\d-\d\d$/.test(qs.get('d') || '') ? qs.get('d') : null } : null;
+  if (askedShow) { const { tab, key } = askedShow; askedRow = () => window.MacroDeskLinks.landShow(tab, key); }
   // &chart=US10Y ("Price chart" under a News entry) opens that market's chart in Analogs, not the last one looked at.
   if (analogLink && /^[A-Z0-9_]{1,32}$/.test(qs.get('chart') || '')) window.MacroDeskAttention?.aim('analogs', { id: qs.get('chart'), x: {} });
   const initialTab = askedTab ? askedTab : analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history'
@@ -1153,7 +1156,8 @@
     clearOffer();
     const my = ++seq;
     const view = feedView(family), mine = inView(family);
-    const fs = (feedState[view] ||= { index: null, date: null, source: null, rows: {} });
+    const fs = (feedState[view] ||= { index: null, date: null, source: null, rows: {}, ...(askedShow?.tab === family ? { date: askedShow.d, show: askedShow.key } : {}) });
+    if (askedShow?.tab === family) askedShow = null;
     const active = () => my === seq && feedTab() === family && feedView(family) === view;
     fs.warn = []; fs.shown = ''; $('#feedWarn').hidden = true;
     if (family !== 'deepdive') $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = false;
@@ -1212,6 +1216,8 @@
       return;
     }
     const sources = [...new Set(rows.map((r) => r.source))];
+    // A link to one show opens the digest that holds it, the Opus one first.
+    if (fs.show) { const key = fs.show; fs.show = null; fs.source = ['opus', 'gemini'].find((s) => rows.some((r) => r.source === s && (r.sections || []).some((x) => window.MacroDeskLinks.showIn(x.html, key)))) || null; }
     if (DIGESTS.includes(family)) sources.sort((a, b) => DIGEST_ORDER.indexOf(a) - DIGEST_ORDER.indexOf(b));
     // Podcast and YouTube open on the Opus digest, the one he likes (30 Dec 2026), whatever book is picked elsewhere.
     const pref = [fs.source, DIGESTS.includes(family) ? 'opus' : state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
