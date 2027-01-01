@@ -303,8 +303,11 @@ function entryAt(row: Row, m: Market, h: Bar[], q: Quote | null | undefined, now
   const up = o.when === 'above', hit = (x: number) => (up ? x >= o.level : x <= o.level), worse = (x: number) => (up ? Math.max(o.level, x) : Math.min(o.level, x));
   // Buy below or sell above the market (a limit) fills at its level; buy above or sell below (a stop order) at its level or where the market already is.
   const limit = !row.body.option && up === (row.body.side === 'short');
-  const b = h.find((x) => x.ts >= row.posted && hit(m.legs ? x.c : up ? x.h : x.l)), live = ok && hit(q!.px) ? q! : null;
-  if (b && (!live || b.ts + HOUR < live.at)) return { px: limit || row.body.option ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR, ...(b.est ? { est: true } : {}) };
+  // A fill must fall before the order runs out; that it is read later does not matter. A level touched somewhere inside an hour counts as the last minute of that
+  // hour, so that the close of the same hour can already stop the trade.
+  const end = endOf(o.until ?? s.until ?? row.body.until);
+  const b = h.find((x) => x.ts >= row.posted && x.ts + HOUR <= end && hit(m.legs ? x.c : up ? x.h : x.l)), live = ok && q!.at <= end && hit(q!.px) ? q! : null;
+  if (b && (!live || b.ts + HOUR < live.at)) return { px: limit || row.body.option ? o.level : worse(m.legs ? b.c : b.o), at: b.ts + HOUR - 60000, ...(b.est ? { est: true } : {}) };
   return live && { ...live, px: limit && s.q && !hit(s.q.px) ? o.level : live.px };
 }
 // Days that end at 17:00 New York, as for FX; what trades on a weekend belongs to Monday. A day with gaps, fewer than 60% of the usual number of common

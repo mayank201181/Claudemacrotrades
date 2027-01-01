@@ -224,7 +224,10 @@ test('orders: a limit at its level, a stop order at its level or worse, void whe
   r = go2(r, 975, 5); assert.deepEqual([r.status, r.s.entry, r.s.entry_at], ['open', 980, at + 5 * M]);
   assert.equal(go2(mk({ when: 'below', level: 980 }), 970, 1).s.entry, 970, 'already there: at the market');
   r = go2(go2(mk({ when: 'above', level: 1020 }), 1000, 1), 1025, 5); assert.equal(r.s.entry, 1025);
-  r = go2(go2(mk({ when: 'below', level: 980 }), 1000, 1), 1000, 170, [hour(0, 1000, 1005, 900), hour(1, 1000, 1005, 978)]); assert.deepEqual([r.s.entry, r.s.entry_at], [980, T0 + 2 * HOUR], 'touched between two readings; the hour of the post does not count');
+  r = go2(go2(mk({ when: 'below', level: 980 }), 1000, 1), 1000, 170, [hour(0, 1000, 1005, 900), hour(1, 1000, 1005, 978)]); assert.deepEqual([r.s.entry, r.s.entry_at], [980, T0 + 2 * HOUR - M], 'touched between two readings; the hour of the post does not count');
+  r = go2(go2(mk({ when: 'below', level: 980 }), 1000, 1), 860, 200, [hour(1, 860, 1005, 855)]); assert.deepEqual([r.status, r.s.exit, r.s.exit_why], ['closed', 860, 'stop'], 'the close of the hour that filled it counts'); near(r.s.r!, -1.2);
+  const end = endOf('2027-01-05'), day = mk({ when: 'below', level: 980, until: '2027-01-05' }), q = (at: number) => advance(day, ES, { h: [], d: daily, q: { px: 975, at } }, end + 2 * HOUR) as Row;
+  assert.equal(q(end + HOUR / 2).status, 'void', 'reached after the order ran out'); assert.equal(q(end - 1).status, 'open', 'reached before, read after');
   assert.match((go2(mk({ when: 'below', level: 980, until: '2027-01-05' }), 1000, 1, [], endOf('2027-01-05') + 2 * HOUR)).s.void_why!, /not reached/);
   assert.match(checkIdea(idea({ order: { when: 'below', level: 980, until: '2027-03-01' } }), '2027-01-04'), /order.until/);
   assert.match(checkIdea(idea({ order: { when: 'below', level: 980 }, stop: { level: 990 } }), '2027-01-04'), /between stop and target/);
