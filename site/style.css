@@ -1739,7 +1739,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-old { font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; }
 .db-stale { color: var(--warn); font-weight: 600; }
 /* Recent comments (1 Jan 2027) */
-.db-sub { margin: 0 0 .8rem; }
+.db-sub { margin: 0 .6rem .8rem 0; }
 .db-sub button, .db-pick .seg button { min-height: 36px; }
 .db-sub button { min-width: 5.5rem; }
 .db-point { margin: .2rem 0; font-weight: 600; line-height: 1.4; }
@@ -1753,6 +1753,8 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .debates-tab .db-part h3 { margin: 0 0 .2rem; }
 .db-count { margin: 0 0 .5rem; font-size: .87rem; }
 .db-in-a { color: var(--db-a); } .db-in-b { color: var(--db-b); }
+.debates-tab [data-countries] { margin-top: 12px; } [data-countries] summary small { white-space: normal; }
+.db-newest { display: block; font-size: .85rem; color: var(--muted); } .db-why[open] .db-newest { display: none; }
 .db-tags { font-size: .8rem; }
 .db-tag { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .db-turn { border-color: var(--warn); color: var(--warn); font-weight: 600; }
