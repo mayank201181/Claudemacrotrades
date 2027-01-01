@@ -21,7 +21,34 @@
   const short = (t) => String(t || '').split(/, | and /)[0];
   const count = (items) => arr(items).reduce((a, x) => a + arr(x[1]).length, 0);
   const fold = (title, n, body) => `<details class="card tt-fold"><summary><b>${esc(title)}</b> <span class="muted small">${n}</span></summary><div class="tt-text">${body}</div></details>`;
+  // Every show Codex read for the day (owner's yes, 1 Jan 2027, 14:01 SGT): each once, with its own summary and link.
+  // Payload: { shows: [[name, title, when, url, [summary of each part, ...], 1 if about markets, topics], ...], groups: [] }
+  const FIRST = 40, PARTS = 2; // shows before "more shows", parts of a long show before "more of this show"
+  const NOTE = "Codex's own summaries, one for every show it read. Opus has not checked them against the transcripts.";
+  const entry = ([who, title, when, url, text, , topics]) => `<div class="sl-item" data-t="${esc(topics)}"><p class="small">${show([who, title, when, url])}</p>${arr(text).slice(0, PARTS).map((t) => `<p>${esc(t)}</p>`).join('')
+    || '<p class="muted small">No summary.</p>'}${arr(text).length > PARTS ? `<details class="small"><summary>More of this show</summary>${arr(text).slice(PARTS).map((t) => `<p>${esc(t)}</p>`).join('')}</details>` : ''}</div>`;
+  function shows(p) {
+    const part = (name, list) => (list.length ? `<section data-part><h3>${name} <span class="muted small">${list.length}</span></h3>${list.slice(0, FIRST).map(entry).join('')}${
+      list.length > FIRST ? `<details class="sl-more"><summary>${list.length - FIRST} more shows</summary>${list.slice(FIRST).map(entry).join('')}</details>` : ''}</section>` : '');
+    return `<div class="sl sl-shows tt-text"><p class="note">${esc(NOTE)}</p><p class="sl-find"><input type="search" aria-label="Search all shows" placeholder="Search ${p.shows.length} shows: guest, channel, topic" autocomplete="off" spellcheck="false"><span class="muted small" role="status"></span></p>
+      ${part('About markets', p.shows.filter((x) => x[5]))}${part('Not about markets', p.shows.filter((x) => !x[5]))}</div>`;
+  }
+  // The search box: every word must start a word of the show's name, title, summary or topics.
+  function wire(root) {
+    const box = root?.querySelector('.sl-shows'), input = box?.querySelector('input'); if (!input) return;
+    const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/(?<=[a-z])[/’'](?=[a-z])/g, '').replace(/[^\p{L}\p{N}%&$.]+/gu, ' ');
+    const rows = [...box.querySelectorAll('.sl-item')].map((el) => [el, ` ${plain(`${el.textContent} ${el.dataset.t}`)}`]), more = [...box.querySelectorAll('.sl-more')];
+    input.oninput = () => {
+      const words = plain(input.value).trim().split(' ').filter(Boolean); let n = 0;
+      for (const [el, t] of rows) { const hit = words.every((w) => t.includes(` ${w}`)); el.hidden = !hit; if (hit) n++; }
+      for (const d of more) { d.open = !!words.length; d.querySelector(':scope > summary').hidden = !!words.length; }
+      for (const d of box.querySelectorAll('.sl-item details')) d.open = !!words.length; // the words may stand in a later part
+      for (const s of box.querySelectorAll('[data-part]')) { const k = s.querySelectorAll('.sl-item:not([hidden])').length; s.hidden = !k; s.querySelector('h3 span').textContent = k; }
+      box.querySelector('[role=status]').textContent = words.length ? n ? `${n} show${n > 1 ? 's' : ''}` : 'No show found' : '';
+    };
+  }
   function html(p, uid = 'sl') {
+    if (arr(p?.shows).length) return shows(p);
     const groups = arr(p?.groups).filter((g) => arr(g.items).length), other = arr(p?.other), none = arr(p?.none);
     if (!groups.length && !other.length && !none.length) return '<div class="card empty">This list is empty.</div>';
     const card = (g, i) => `<section class="card tt-group" id="${esc(uid)}-${i}"><h3>${esc(g.t)} <span class="muted small">${count(g.items)}</span></h3><div class="tt-text">${
@@ -32,5 +59,5 @@
       ${other.length ? fold('Not about markets', count(other), other.map(line).join('')) : ''}
       ${none.length ? fold('Read, no summary: title only', none.length, none.map((x) => `<p class="small">${show(x)}</p>`).join('')) : ''}</div>`;
   }
-  window.MacroDeskSourceLists = { html };
+  window.MacroDeskSourceLists = { html, wire };
 })();

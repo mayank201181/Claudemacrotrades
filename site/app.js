@@ -1151,6 +1151,25 @@
   const listsOn = (family, key) => (!DIGESTS.includes(family) ? listsFor(family).filter((x) => x.list.d === key) : readersOf(family).flatMap((r) =>
     listsFor(family).filter((x) => x.reader === r && x.list.d <= key).sort((a, b) => (a.list.d < b.list.d ? 1 : -1)).slice(0, 1)));
 
+  // Under the digest of a day, closed: every show Codex read for it, each with Codex's summary (his yes, 1 Jan 2027). Read when it is
+  // opened, or when a link of News names a show that the digests do not have. Lists of earlier days have another form: button only.
+  const SHOWS_SINCE = '2027-01-01';
+  const allShows = (family, d) => (DIGESTS.includes(family) && d >= SHOWS_SINCE ? listsFor(family).find((x) => x.reader === 'codex' && x.list.d === d)?.list : null);
+  const readList = async (list) => list.payload || (list.payload = await rpc('dash_source_list', { p_family: list.family, p_d: list.d }));
+  function wireShows(list, family, active) {
+    const box = $('#allShows'); if (!box) return;
+    const body = box.querySelector('[data-list]');
+    const fill = async () => {
+      if (body.dataset.list === 'up') return;
+      body.dataset.list = 'up'; body.textContent = 'Loading…';
+      try { const p = await readList(list); if (!active()) return; body.innerHTML = window.MacroDeskSourceLists.html(p, `all-${family}`); window.MacroDeskSourceLists.wire(body); }
+      catch { if (active()) { body.dataset.list = ''; body.textContent = 'This list could not be read. Close it and open it again.'; } }
+    };
+    box.ontoggle = () => { if (box.open) fill(); };
+    $('#toAllShows').onclick = () => { box.open = true; fill(); box.scrollIntoView({ block: 'start' }); window.MacroDeskAttention?.reveal?.(box.querySelector('summary')); };
+    if (list.payload) fill();
+  }
+
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
     clearOffer();
@@ -1217,7 +1236,8 @@
     }
     const sources = [...new Set(rows.map((r) => r.source))];
     // A link to one show opens the digest that holds it, the Opus one first.
-    if (fs.show) { const key = fs.show; fs.show = null; fs.source = ['opus', 'gemini'].find((s) => rows.some((r) => r.source === s && (r.sections || []).some((x) => window.MacroDeskLinks.showIn(x.html, key)))) || null; }
+    const every = allShows(family, key); let lost = false;
+    if (fs.show) { const key = fs.show; fs.show = null; fs.source = ['opus', 'gemini'].find((s) => rows.some((r) => r.source === s && (r.sections || []).some((x) => window.MacroDeskLinks.showIn(x.html, key)))) || null; lost = !fs.source; }
     if (DIGESTS.includes(family)) sources.sort((a, b) => DIGEST_ORDER.indexOf(a) - DIGEST_ORDER.indexOf(b));
     // Podcast and YouTube open on the Opus digest, the one he likes (30 Dec 2026), whatever book is picked elsewhere.
     const pref = [fs.source, DIGESTS.includes(family) ? 'opus' : state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
@@ -1249,9 +1269,10 @@
       past ? key === ds[0] ? " · today's notes are not up yet" : on < key ? ` · none for ${esc(dayLabel(key))}` : ' · an earlier day' : up ? ` · up since ${sgtTime(up).slice(11)}` : ''}</p>` : '';
     if (list) {
       try {
-        const kept = list.payload || (list.payload = await rpc('dash_source_list', { p_family: list.family, p_d: list.d }));
+        const kept = await readList(list);
         if (!active()) return;
         $('#feedBody').innerHTML = day + window.MacroDeskSourceLists.html(kept, `sl-${family}`);
+        window.MacroDeskSourceLists.wire($('#feedBody'));
       } catch { if (active()) failedRead('feed', () => renderFeed(family, true)); }
       return;
     }
@@ -1273,13 +1294,16 @@
       document.querySelectorAll('#feedBody [data-mail]').forEach((b) => (b.onclick = () => { dayPages.shown = b.dataset.mail; renderFeed(family); }));
       return;
     }
-    $('#feedBody').innerHTML = day + (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r, k) => `
+    if (every && lost) { try { await readList(every); } catch { /* the page says that the show is not on it */ } if (!active()) return; }
+    const showsBox = every ? `<details class="card tt-fold" id="allShows"><summary><b>All shows read</b> <span class="muted small">by Codex, not checked by Opus</span></summary><div data-list></div></details>` : '';
+    $('#feedBody').innerHTML = (every ? day.replace('</p>', ' <button type="button" class="linkbtn" id="toAllShows">All shows read</button></p>') : day) + (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r, k) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${intros ? (intros[k].notes ? `<div class="card rich small" data-about>${intros[k].notes}</div>` : '') + (intros[k].lead ? `<div class="card rich small" style="margin-bottom:12px">${intros[k].lead}</div>` : '')
         : r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
       ${(r.sections || []).filter(included).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
         <summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
     `).join('') || '<div class="card empty">Nothing for this date.</div>';
+    if (every) { $('#feedBody').insertAdjacentHTML('beforeend', showsBox); wireShows(every, family, active); }
     if (family === 'grok') window.MacroDeskPosts?.wire($('#feedBody'));
   }
 
