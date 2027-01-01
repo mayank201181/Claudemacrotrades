@@ -452,7 +452,11 @@ export function walk(h: Bar[], t: { dir: number; lv: Lv[] | null; from: number; 
     last = { px: b.c, at: b.ts + HOUR, ...(b.est ? { est: true } : {}) };
     const L = t.lv?.filter((x) => x.at <= b.ts).at(-1) ?? t.lv?.[0];
     if (L && t.dir * (b.c - L.stop) <= 0) return { exit: { ...last, why: 'stop' }, last };
-    if (L && t.dir * ((part || sym.includes('/') ? b.c : t.dir > 0 ? b.h : b.l) - L.target) >= 0) return { exit: { px: L.target, at: last.at, why: 'target' }, last };
+    if (L && t.dir * ((part || sym.includes('/') ? b.c : t.dir > 0 ? b.h : b.l) - L.target) >= 0) {
+      // Opened beyond the target: an order resting there gets the price after the open. The first price can be far off, so the worse of open and close, never worse than the target.
+      const far = part || sym.includes('/') ? 0 : Math.max(0, Math.min(t.dir * (b.o - L.target), t.dir * (b.c - L.target)));
+      return { exit: { px: far ? L.target + t.dir * far : L.target, at: last.at, why: 'target' }, last };
+    }
     if (t.ask != null && b.ts >= t.ask) return { exit: { ...last, why: 'model' }, last };
   }
   // It ends at that price only when nothing can be missing: prices reach the last two hours, or the feed already shows a later trade.

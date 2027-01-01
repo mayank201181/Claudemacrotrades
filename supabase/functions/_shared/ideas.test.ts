@@ -49,6 +49,14 @@ test('target on touch, stop on the hourly close, both in one hour = the stop', (
   r = go([hour(1, 1000), hour(2, 890, 1210)]); assert.equal(r.s.exit_why, 'stop');
   r = go([hour(1, 1000), hour(2, 1100)], row(idea({ side: 'short' }))); assert.deepEqual([r.s.exit_why, r.s.r], ['stop', -1]);
 });
+test('a target the market opens beyond is booked at the price after the open, never better than both open and close, never worse than the target', () => {
+  const at = (o: number, c: number, side: 'long' | 'short' = 'long') => {
+    const s = side === 'long' ? 1 : -1, b = { ts: T0 + 20 * HOUR, o, c, h: Math.max(o, c) + 5, l: Math.min(o, c) - 5 };
+    const x = go([hour(1, 1000), b], row(idea(s > 0 ? {} : { side: 'short' })), T0 + 90 * HOUR); return [x.s.exit_why, x.s.exit];
+  };
+  assert.deepEqual(at(1230, 1260), ['target', 1230]); assert.deepEqual(at(1230, 1215), ['target', 1215]); assert.deepEqual(at(1230, 1150), ['target', 1200]);
+  assert.deepEqual(at(1150, 1260), ['target', 1200], 'reached in trading: the target itself'); assert.deepEqual(at(770, 760, 'short'), ['target', 770]);
+});
 test('the last day closes it at the last price, and a dead idea is void with a reason', () => {
   const end = endOf('2027-02-01'), late = { ...hour(0, 1050), ts: end - HOUR }, after = { ...hour(0, 1300, 1400), ts: end };
   let r = go([hour(1, 1000), late, after], row(), end + HOUR);

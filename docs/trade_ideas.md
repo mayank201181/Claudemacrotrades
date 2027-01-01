@@ -48,6 +48,7 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
   index should name the future. When ESH27 and NQH27 end (17 Mar 2027), `fut` must move to June. Other options (ETFs) wait for New York.
 - **Feed down**: an idea past its last day stays open and stale until prices for that day are in; flat requotes of a shut market are ignored.
 - **Exit**: target when touched, stop on an hourly close (the exit rule of 23 Oct 2026), both in one hour counts as the stop; last day, 22:00 UTC;
+  a target the market opens beyond is booked at the worse of that hour's open and close, never worse than the target (1 Jan 2027, as entry orders do; not for curves and ratios);
   or the first live price after the model asks to close. A stop may only be tightened. New levels count from the next hour.
 - **R**: 1R = entry to the first stop, or the premium. Price only, no carry and no costs. A stop is booked at the actual hourly close, so it can lose more than 1R.
   Measured on two years of hourly bars, 30 Dec 2026: the close lies 0.13 ATR beyond the stop on average where trading goes round the clock, 0.3 ATR where a
