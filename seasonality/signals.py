@@ -11,7 +11,7 @@ from . import alignment
 from .core import LOOKBACKS, YEARS, Series, shift_year
 
 HOLDS = tuple(range(3, 11))
-# Where the last-five-years rule looks. His card of 1 Jan 2027: main markets only, holds from one session.
+# Where the last-five-years rule looks. His card of 1 Jan 2027: main markets only.
 MAIN = frozenset("""
     EURUSD USDJPY GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDSEK USDNOK EURGBP EURCHF EURJPY AUDJPY DXY
     USDCNH USDKRW USDSGD USDTWD USDINR USDIDR USDTHB USDMYR USDPHP USDMXN USDBRL USDZAR
@@ -19,7 +19,6 @@ MAIN = frozenset("""
     CRV_US_GOV_2Y CRV_US_GOV_10Y CRV_US_GOV_30Y US2Y10Y CRV_DE_GOV_10Y CRV_UK_GOV_10Y CRV_JP_GOV_10Y
     XAUUSD XAGUSD COPPER BRENT WTI NATGAS
 """.split())
-RECENT_HOLDS = tuple(range(1, 11))
 BLOCK = 10
 PARTS = 25
 ENTRIES = BLOCK * PARTS
@@ -254,7 +253,7 @@ def recent(items, asof: date):
     if it meets the 90% rule or this one. Every 5/5 window is kept. The page applies the
     size filter and leaves out what the 90% rule already lists.
     """
-    doc = dict(version=1, asof=str(asof), holds=list(RECENT_HOLDS), lookbacks=list(LOOKBACKS), series=[])
+    doc = dict(version=1, asof=str(asof), holds=list(HOLDS), lookbacks=list(LOOKBACKS), series=[])
     lines = [f"Right in each of the last 5 years | main markets | as of {asof} | best hold per entry, 5Y median past the size filter"]
     found = []
     for meta, original in _through(items, asof):
@@ -263,7 +262,7 @@ def recent(items, asof: date):
         s = _commodity(original)
         days, exact = sessions(meta.get("calendar"), asof)
         targets = np.array([[shift_year(d, j) for j in range(1, YEARS+1)] for d in days[:ENTRIES]], dtype="datetime64[D]")
-        moves = np.stack([np.rint(s.windows(targets, h) * s.scale) for h in RECENT_HOLDS], axis=-2)
+        moves = np.stack([np.rint(s.windows(targets, h) * s.scale) for h in HOLDS], axis=-2)
         five = moves[..., :5]
         way = (five > 0).all(axis=-1).astype(int) - (five < 0).all(axis=-1)
         rows = []
@@ -281,7 +280,7 @@ def recent(items, asof: date):
         good = (way != 0) & (np.abs(med) >= MINIMUM.get(s.label, 0.3) * s.scale)
         for i in np.flatnonzero(good.any(axis=1)).tolist():
             j = min(np.flatnonzero(good[i]).tolist(), key=lambda h: (*_rank(score, (i, h)), -abs(med[i, h]), h))
-            fields = [meta["id"], group, "UP" if way[i, j] > 0 else "DN", str(days[i]), str(days[i+RECENT_HOLDS[j]]), f"{RECENT_HOLDS[j]}D"]
+            fields = [meta["id"], group, "UP" if way[i, j] > 0 else "DN", str(days[i]), str(days[i+HOLDS[j]]), f"{HOLDS[j]}D"]
             fields += [f"{n}Y {k}/{n} {m/s.scale:+g}{s.label}" if k >= 0 else f"{n}Y —"
                        for n, k, m in zip(LOOKBACKS, score["hit"][i, j], score["med"][i, j])]
             found.append((str(days[i]), meta["id"], " | ".join(fields)))

@@ -304,7 +304,7 @@ def test_last_five_years_keeps_every_5_of_5_window_of_main_markets():
     s = core.Series(meta, days, closes)
     doc, text = signals.recent([(meta, s), (dict(meta, id="AUDHUF"), s)], cut)
     row, = doc["series"]
-    assert doc["holds"] == list(range(1, 11)) and row["id"] == "EURUSD"
+    assert doc["holds"] == list(signals.HOLDS) and row["id"] == "EURUSD"
     seen = {(i, j): (same, total, moves) for i, j, same, total, moves in row["rows"]}
     way = {}
     for i, day in enumerate(row["days"][:250]):
@@ -317,7 +317,7 @@ def test_last_five_years_keeps_every_5_of_5_window_of_main_markets():
                 assert seen[i, j][2] == signals._trim([np.nan if x is None else x for x in moves])
     for (i, j), (same, total, _) in seen.items():
         near = [way[a, b] for a in range(i-1, i+2) for b in range(j-1, j+2)
-                if (a, b) != (i, j) and a//10 == i//10 and 0 <= a < 250 and 0 <= b < 10]
+                if (a, b) != (i, j) and a//10 == i//10 and 0 <= a < 250 and 0 <= b < 8]
         assert (same, total) == (near.count(way[i, j]), len(near))
     lines = text.splitlines()[1:]
     assert lines and all(line.startswith("EURUSD | ") and " | 5Y 5/5 " in line for line in lines)

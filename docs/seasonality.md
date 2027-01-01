@@ -93,12 +93,11 @@ count above the table. In grouped results dates outside the year following the a
 a two-digit year.
 
 **Last 5 years** is the second way onto the list (his rule, 1 Jan 2027: the 90% rule or 5 out of 5). It lists the main markets
-in `signals.MAIN` that went the same way in each of the last five years, holds of 1 to 10 sessions, with the five-year
+in `signals.MAIN` that went the same way in each of the last five years, with the same holds of 3 to 10 sessions and the five-year
 median past the same size filter. It stands in its own table under the 90% rows. A market already listed there in the same
 ten sessions and direction is left out, or only the exact window under **All windows**. Min hit and Min agreement do not apply
 to it, and Nearby counts neighbours that are also 5 of 5. **Listed by** shows either table alone. `signals_recent.json` holds
-every 5 of 5 window of the year before the size filter, with zero-based entry and hold indices as in the grouped file (its holds
-start at 1). `signals_recent_summary.txt` holds the best hold per entry after the size filter, including windows the 90% rule also lists.
+every 5 of 5 window of the year before the size filter, with zero-based entry and hold indices as in the grouped file. `signals_recent_summary.txt` holds the best hold per entry after the size filter, including windows the 90% rule also lists.
 
 Open a row for individual years and research from the `signals` map in `stories.json`, keyed by
 `ID|UP|YYYY-MM-DD` or `ID|DN|YYYY-MM-DD`. An exact story takes priority, followed by the nearest entry within
