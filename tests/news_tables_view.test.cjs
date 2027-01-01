@@ -32,6 +32,9 @@ const ROW = (cell, card) => `<tr><td>${cell}</td><td>x</td></tr><tr><td colspan=
 m = draw(`<p><b>1. Boxes.</b> Lead.</p><table><tbody><tr><th>Market</th><th>Reason</th></tr>${ROW('<em><b>A ▼</b><br>low</em>', '<b>Odds: higher, the opposite.</b> Was lower.')}${ROW('<em><b>B ▲</b></em>', '<b>Odds: lower.</b> x')}${ROW('<em><b>C ▲</b></em>', 'No odds, higher.')}${ROW('<b>D ▲</b>', '<b>Odds: lower.</b> x')}</tbody></table>`);
 assert.deepEqual([...m.querySelectorAll('.nt-row')].map((r) => { const a = r.querySelector('.nt-next'); return a && `${a.textContent}${a.className}${!!a.closest('.nt-box')}`; }), ['▲nt-next posfalse', '▼nt-next negfalse', null, null]);
 assert.ok(m.querySelector('.nt-m').classList.contains('neg'), 'the arrow inside the box stays what has happened');
+// The small box for the last 5 years: its own words in the card, inside the big box where there is one, and it may point the other way.
+m = draw(`<p><b>1. Five.</b> Lead.</p><table><tbody><tr><th>Market</th><th>Reason</th></tr>${ROW('<em><b>A ▼</b><br>low</em>', '<b>Odds: lower.</b> x<br><b>Last 5 years: higher.</b> y')}${ROW('<b>B ▲</b><br>high', 'No odds.<br><b>Last 5 years: lower.</b> y')}${ROW('<b>C ▲</b>', 'Last 5 years: higher, not in bold.')}</tbody></table>`);
+assert.deepEqual([...m.querySelectorAll('.nt-row')].map((r) => { const a = r.querySelector('.nt-five'); return a && `${a.textContent}|${a.className}|${!!a.closest('.nt-box')}|${r.querySelector('.nt-next')?.textContent}`; }), ['5y\u00a0▲|nt-five pos|true|▼', '5y\u00a0▼|nt-five neg|false|undefined', null]);
 // Another table stays above the items of its group, as before.
 m = draw('<p><b>1. One.</b> Text.</p><table><tbody><tr><td>a</td><td>b</td></tr></tbody></table>');
 assert.ok(!m.querySelector('.nt') && m.querySelector('.tt-group > div table'));

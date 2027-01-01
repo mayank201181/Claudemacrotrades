@@ -215,6 +215,10 @@
   // His ask, 1 Jan 2027, 17:54 SGT: "a tiny arrow just outside the blue box", up or down for what more often followed. It is read from the card's
   // own first words (Odds: higher / Odds: lower), so it cannot disagree with them; any other opening gives no arrow.
   const followed = (card) => (flat(card).match(/^Odds:\s*(higher|lower)\b/i) || [])[1]?.toLowerCase();
+  // His ask, 1 Jan 2027, 21:18 SGT: "a small box on the bottom right corner, which can show for the recent 5 year ... with that arrow". Read the same way
+  // from a bold "Last 5 years: higher" or "lower" in the card; the big box stays on the long history, and either may stand without the other.
+  const lately = (card) => [...card.querySelectorAll('b,strong')].map((b) => flat(b).match(/^Last 5 years:\s*(higher|lower)\b/i)?.[1].toLowerCase()).find(Boolean);
+  const arrow = (cls, way, title) => { const a = document.createElement('span'); a.className = `${cls} ${way === 'higher' ? 'pos' : 'neg'}`; a.textContent = way === 'higher' ? '▲' : '▼'; a.title = title; a.setAttribute('role', 'img'); a.setAttribute('aria-label', title); return a; };
   function openFoot(small) {
     const src = document.createElement('p'), after = document.createElement('div'); let to = src;
     src.className = 'nt-src'; after.className = 'nt-after';
@@ -229,17 +233,18 @@
   }
   const inner = (cell) => { const d = document.createElement('div'); d.innerHTML = cell.innerHTML; return tidy(d); };
   function tableHtml(t, canGo) {
-    const market = (cell, opens, next) => {
+    const market = (cell, opens, next, five) => {
       const d = inner(cell), only = d.children.length === 1 && flat(d.firstChild) === flat(d) ? d.firstElementChild : null;
       if (only?.nodeName === 'EM') { const s = document.createElement('span'); s.className = 'nt-box'; s.append(...only.childNodes); only.replaceWith(s);
-        if (next) { const w = document.createElement('span'), a = document.createElement('span'); w.className = 'nt-odds'; a.className = `nt-next ${next === 'higher' ? 'pos' : 'neg'}`; a.textContent = next === 'higher' ? '▲' : '▼'; a.title = `More often ${next} afterwards`; a.setAttribute('role', 'img'); a.setAttribute('aria-label', a.title); s.replaceWith(w); w.append(s, a); } }
+        if (next) { const w = document.createElement('span'); w.className = 'nt-odds'; s.replaceWith(w); w.append(s, arrow('nt-next', next, `More often ${next} afterwards`)); } }
+      if (five) { const q = arrow('nt-five', five, `In the last 5 years more often ${five} afterwards`); q.prepend('5y\u00a0'); (d.querySelector('.nt-box') || d).append(q); }
       const b = d.querySelector('b,strong'), way = flat(b).match(/[▲▼]/)?.[0];
       if (b) { b.className = `nt-m${way ? (way === '▲' ? ' pos' : ' neg') : ''}`; if (opens) { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-expanded', 'false'); } }
       return d.innerHTML;
     };
     const card = (cell) => { const text = inner(cell), small = lastLine(text); return `<div class="tt-item nt-card"><div class="tt-text">${tidy(text).innerHTML}</div>${openFoot(tidy(small))}</div>`; };
     return `<table class="nt"><thead><tr>${t.head.map((c) => `<th scope="col">${inner(c).innerHTML}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) =>
-      `<tr${r.card ? ' class="nt-row"' : ''}>${r.cells.map((c, i) => `<td>${i ? inner(c).innerHTML : market(c, !!r.card, r.card && followed(r.card))}</td>`).join('')}</tr>${
+      `<tr${r.card ? ' class="nt-row"' : ''}>${r.cells.map((c, i) => `<td>${i ? inner(c).innerHTML : market(c, !!r.card, r.card && followed(r.card), r.card && lately(r.card))}</td>`).join('')}</tr>${
         r.card ? `<tr class="nt-more"><td colspan="${t.head.length}">${card(r.card)}</td></tr>` : ''}`).join('')}</tbody></table>`;
   }
   function openRow(row) {
