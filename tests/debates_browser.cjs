@@ -145,6 +145,13 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       assert.match(await box('lone'), /More zebras/); assert.doesNotMatch(await box('lone'), /Rain/, 'a reason already chosen stands once');
       assert.equal(await p.locator('.debates-tab a[href^="javascript"], .db-rare i').count(), 0);
       assert.deepEqual(await p.$$eval('.db-rare .db-person', (x) => x.map((y) => [y.closest('.db-rare').dataset.rare, y.textContent])), [['one', '(Always <i>against</i> zebras)']], 'a note on the person only where there is one');
+      // the days: quick buttons, one day, a range in either order, and everything again
+      const all = async () => (await Promise.all(['few', 'known', 'up', 'crowd', 'quiet'].map((b) => ids(b).catch(() => [])))).flat().sort(), everything = await all();
+      await p.click('[data-span="1"]'); assert.deepEqual(await all(), ['two'], 'a name counts on the day its show came out'); assert.match(await p.innerText('.db-days'), /: 1 of \d+ chosen reasons/); await fits('unique, 1 day');
+      await p.click('[data-span="3"]'); assert.deepEqual(await all(), ['one', 'told', 'three', 'two'].sort()); assert.equal(await p.locator('[data-box="quiet"]').count(), 0);
+      await p.fill('.db-from', ago(3)); await p.dispatchEvent('.db-from', 'change'); assert.deepEqual(await all(), ['most', 'share'], 'one day, and the boxes still go by 30 days'); assert.equal(await p.locator('[data-span].active').count(), 0);
+      await p.fill('.db-to', ago(60)); await p.dispatchEvent('.db-to', 'change'); assert.deepEqual(await all(), ['gone', 'most', 'share', 'stale'], 'the first and the last day in any order');
+      await p.click('[data-span="0"]'); assert.deepEqual(await all(), everything); assert.equal(await p.inputValue('.db-from'), '');
       await p.selectOption('.db-only', 'okapi'); assert.match(await box('few'), /None here now/); await p.selectOption('.db-only', '');
       await p.click('[data-group="local"]'); assert.deepEqual(await ids('few'), ['isle'], 'a country without a theme is local'); assert.match(await box('lone'), /Fruit/); await p.click('[data-group="global"]');
     }
