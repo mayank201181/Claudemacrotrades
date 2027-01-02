@@ -59,6 +59,17 @@ def test_repair_guards(monkeypatch):
     assert got["vol.yml"] == "dispatched" and len(posted) == 1
 
 
+def test_vol_is_not_rerun_for_a_holiday_row_in_hybrid(monkeypatch):
+    monkeypatch.setattr(h, "runs", lambda wf, token: [])
+    monkeypatch.setattr(h, "post", lambda *a: 204)
+    now = datetime(2027, 1, 2, 9, 30, tzinfo=UTC)
+    tabs = [dict(branch="hybrid", repair=None, as_of="2027-01-01", expected="2026-12-31"),
+            dict(branch="vol", repair=None, as_of="2026-12-31", expected="2026-12-31")]
+    assert h.repair(tabs, now, "t", None) == [] and tabs[1]["repair"] is None
+    tabs[1]["as_of"] = "2026-12-30"
+    assert [x["result"] for x in h.repair(tabs, now, "t", None)] == ["dispatched"]
+
+
 def test_repair_survives_a_failed_fetch(monkeypatch):
     monkeypatch.setattr(h, "runs", lambda wf, token: [])
     monkeypatch.setattr(h, "post", lambda *a: 204)
