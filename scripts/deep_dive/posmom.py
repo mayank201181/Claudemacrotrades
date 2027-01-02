@@ -19,10 +19,10 @@ Composite scores are plain averages. Read lines flag the useful mismatches:
   fast money and real money on opposite sides (|lev - am| >= 10) -> who capitulates decides the squeeze
 
 Usage: python3 -I posmom.py <cftc_hist.json> <cftc.json> [out.txt]
-Standard library only. Yahoo daily FX bars are not 17:00 New York closes; this board uses them only for
-percentiles, never for levels.
+Standard library only. Currency closes are 17:00 New York, built by scripts/desk_study/fetch.py (Yahoo's own daily FX
+close is a day late, 2 Jan 2027). Percentiles only, never levels.
 """
-import json, math, sys, time, urllib.parse, urllib.request
+import importlib.util, json, math, os, sys, time, urllib.parse, urllib.request
 
 CCY = [  # key, yahoo symbol, invert (USD-base pair)
     ("USD", "DX-Y.NYB", False), ("EUR", "EURUSD=X", False), ("JPY", "JPY=X", True), ("GBP", "GBPUSD=X", False),
@@ -31,7 +31,18 @@ CCY = [  # key, yahoo symbol, invert (USD-base pair)
 CFTC_KEY = {"USD": "DXY"}
 
 
+def fx_closes(sym, years):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "desk_study", "fetch.py")
+    spec = importlib.util.spec_from_file_location("desk_fetch", path)
+    F = importlib.util.module_from_spec(spec); spec.loader.exec_module(F)
+    rows = F.fx_rows(F.bars(F.pull(sym)), F.bars(F.pull(sym, "730d", "60m")), time.time())
+    first = time.strftime("%Y-%m-%d", time.gmtime(time.time() - years * 366 * 86400))
+    return [r for r in rows if r[0] >= first]
+
+
 def yahoo(sym, years=4):
+    if sym.endswith("=X"):
+        return fx_closes(sym, years)
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/" + urllib.parse.quote(sym)
            + f"?period1={int(time.time()) - years * 366 * 86400}&period2={int(time.time())}&interval=1d")
     err = None
