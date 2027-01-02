@@ -555,8 +555,10 @@ def repair(tabs, now, token, previous):
     hyb = next((t for t in tabs if t["branch"] == "hybrid"), None)
     vol = next((t for t in tabs if t["branch"] == "vol"), None)
     # A dispatched Hybrid run does not start Vol (events made with GITHUB_TOKEN start no workflow_run), so Vol is
-    # re-run whenever it is older than Hybrid.
-    if hyb and vol and hyb.get("as_of") and vol.get("as_of") and vol["as_of"] < hyb["as_of"]:
+    # re-run whenever it is older than Hybrid. Only up to the session due: on 2 Jan 2027 Hybrid's
+    # gold and silver carried 1 January, a day without an FX session, and Vol was re-run to its daily cap for nothing.
+    if (hyb and vol and hyb.get("as_of") and vol.get("as_of")
+            and vol["as_of"] < min(hyb["as_of"], hyb.get("expected") or hyb["as_of"])):
         wanted.add("vol.yml")
         vol["repair"] = "vol.yml"
     sgt = now.astimezone(SGT)
