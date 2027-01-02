@@ -18,6 +18,7 @@ machine overwrites, because it cannot own Drive files) and `job_ID.json`:
 | `prompt` | the order. Inputs lie in `in/`, results go to `out/` |
 | `files` | names of input files in the same folder |
 | `chat` | a name; jobs with the same name continue one conversation, one at a time |
+| `credits` | `true`: an Antigravity run may spend bought AI credits once its free limit is empty. Each use needs the owner's yes; without the field no credits are spent |
 | `timeout_min`, `wait_min` | longest run (up to 240) and how long to wait for a late input |
 
 While a job runs, its status file shows every two minutes how many files it has written, the newest names and the free
