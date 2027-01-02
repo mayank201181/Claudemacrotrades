@@ -6,6 +6,7 @@
   const GROUPS = ['All', 'FX', 'Rates', 'Equities', 'Commodities', 'Vol'];
   const KIND = { spec: 'futures positioning', retail: 'retail', flow: 'flow', sentiment: 'sentiment', skew: 'skew', leverage: 'leverage',
     basis: 'basis trade', vol: 'implied vol', oi: 'open interest', official: 'official', pricing: 'pricing' };
+  const kindOf = (r) => /_OPT$/.test(r.id) && r.kind === 'spec' ? 'futures and options' : KIND[r.kind] || r.kind;
   const DIRECTIONAL = new Set(['spec', 'retail', 'flow', 'sentiment', 'skew', 'leverage', 'pricing']);
   let board = null, boardAt = 0, gen = 0, hist = Object.create(null), problem = '';
   const open = new Set(), mixedHistory = new Set();
@@ -170,7 +171,7 @@
       : '<span class="muted">—</span>';
     return `<tr class="click" data-id="${esc(id)}" data-series="${esc(r.id)}">
       <td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.px_lbl || '')} · ${esc(dayTxt(r) || '—')}</div>${r.stale ? `<div class="pill void">${esc(r.delay || 'STALE')}</div>` : ''}</td>
-      <td style="min-width:220px">${esc(r.label)}<div class="muted small"><span class="pill closed"${r.caveat ? ` title="${esc(r.caveat)}"` : ''}>${esc(KIND[r.kind] || r.kind)}${r.caveat ? ' ⓘ' : ''}</span>${r.kind === 'basis' ? ' not a view on yields' : ''}</div></td>
+      <td style="min-width:220px">${esc(r.label)}<div class="muted small"><span class="pill closed"${r.caveat ? ` title="${esc(r.caveat)}"` : ''}>${esc(kindOf(r))}${r.caveat ? ' ⓘ' : ''}</span>${r.kind === 'basis' ? ' not a view on yields' : ''}</div></td>
       <td class="num">${latest}<div class="muted small">${esc(dayTxt(r))}${r.age != null ? ` · ${esc(String(r.age))}d` : ''}</div>${futOnly(r) ? `<div class="muted small" title="futures only, without options${r.fut.d !== r.d ? ', as of ' + esc(r.fut.d) : ''}">futures only ${fmt(r.fut.v)}</div>` : ''}</td>
       <td class="num">${chg}<div class="muted small">${r.kind === 'flow' && r.basis !== 'change' ? '' : `${p1} · ${p4}`}</div></td>
       <td>${pctBar(r)}${num(futOnly(r)?.pct) != null ? `<div class="muted small" title="futures only, against its own last 3 years">futures only ${pctTxt(r.fut.pct)}</div>` : ''}</td>
@@ -383,7 +384,7 @@
           ${stat('Divergences', showSignals ? div.length : '—', 'positioning moving against price over the window')}
           ${stat('Implied vol extremes', showSignals ? vol.length : '—', 'top or bottom decile of 3 years')}
           ${stat('CFTC as of', esc(cftc || '—'), cotWarning ? esc(cotWarning) : 'Mon and Wed positions, out Wed and Fri 15:30 ET (Tue/Fri until 8 Dec 2026)')}
-          ${stat('Stale', showSignals ? stale.length : '—', stale.length ? esc(stale.map((r) => r.asset + ' ' + (KIND[r.kind] || r.kind)).slice(0, 3).join(', ')) : showSignals ? 'no flags among returned rows' : 'snapshot unavailable or expired')}
+          ${stat('Stale', showSignals ? stale.length : '—', stale.length ? esc(stale.map((r) => r.asset + ' ' + kindOf(r)).slice(0, 3).join(', ')) : showSignals ? 'no flags among returned rows' : 'snapshot unavailable or expired')}
         </div>
         <p class="note">Each series is ranked against its own last 3 years (percentile 0-100, the 3-year low to the high); "History" uses all available observations, with years shown per series. CFTC and ICE Brent rows count futures and options together, options by their delta; futures only stands beside them in grey with its own percentile, and SIDES DIFFER marks a market long on one count and short on the other. CFTC ranks use one report a week. CFTC FX uses Legacy non-commercial net as % of OI. Rates and equities use TFF contracts, commodities use managed money. This board uses three calendar years of observations. The CFTC tab uses up to 156 weekly reports. Everything is in market terms: for USDJPY "long JPY", for bonds "long" means long the bond (yields lower). EXTREME = at or beyond the 90th or 10th percentile. DIVERGENCE = over the last 4 weeks (20 sessions, or 3 months for monthly data) the positioning moved at least half its usual amount one way while the price moved at least 0.5 sigma the other. Leveraged funds' Treasury futures are the cash-futures basis trade, shown but never read as a view on yields. Click a row for the 3-year chart.</p>
         ${stand.length ? `<h2 class="sec" style="margin-top:14px">What stands out</h2>
