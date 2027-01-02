@@ -119,6 +119,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [62](docs/status/62.md) · Fri 8 Jan · AAII: has its spreadsheet caught up? The last two weeks were entered by hand.
 - Voices and Questions stay visible, marked paused since 22 Dec (his card 31 Dec, [62](docs/status/62.md)).
 - [136](docs/status/136.md) · Sun 3 Jan · Compare Gemini's web searches with Antigravity's; first daily double reading for unique views by Neon, after the 07:50 chat.
+- [169](docs/status/169.md) · Sun 3 Jan · Library of past shows back to January 2026 is complete (20,484); Antigravity reads it until 05:46, Neon to Wed 6 Jan.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
 - [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
