@@ -109,11 +109,11 @@ def discover_second(body,row):
     paragraphs=[flat(v) for v in re.findall(r'<p\b[^>]*>(.*?)</p>',body.decode('utf-8','replace'),re.I|re.S)]
     p=next(x for x in paragraphs if 'M2' in x and re.search(r'%\s*\(yoy\)',x,re.I))
     monthpattern='('+'|'.join(calendar.month_name[1:])+')';number=r'([-+]?\d+(?:\.\d+)?)%\s*\(yoy\)'
-    ref=re.search(r'M2\s+(?:growth\s+)?in\s+'+monthpattern+r' (20\d\d)\s+(.+?)'+number,p,re.I)
+    ref=re.search(r'M2\s+(?:growth\s+|position\s+)?in\s+'+monthpattern+r' (20\d\d)\s+(.+?)'+number,p,re.I)
     if not ref:raise ValueError('Unrecognized BI M2 first-print statement')
     current=eom(int(ref[2]),list(calendar.month_name).index(ref[1].title()));code=row['params']['code'];points={}
     if code=='M2':
-        points[current]=float(ref[4]);prev=re.search(r'\bfrom\s+'+number+r'\s+in\s+'+monthpattern+r' (20\d\d)',p[ref.end():],re.I)
+        points[current]=float(ref[4]);prev=re.search(r'\b(?:from|following\s+a\s+growth\s+of)\s+'+number+r'\s+in\s+'+monthpattern+r' (20\d\d)',p[ref.end():],re.I)
         if prev:points[eom(int(prev[3]),list(calendar.month_name).index(prev[2].title()))]=float(prev[1])
     elif code=='M1':
         narrow=re.search(r'narrow money\s*\(M1\)\s+(?:at|of|grew by|growing by)\s+'+number,p,re.I)

@@ -19,8 +19,23 @@ class Table(HTMLParser):
   if self.link:self.link[1].append(s)
 def read(b):
  p=Table();p.feed(b.decode('utf-8',errors='replace'));return p
+def summary(b):
+ """The debt block of RBI's summary page: {row label: (quarter end, latest, previous)}, in US dollars."""
+ out={};on=False
+ for r in read(b).rows:
+  if r and r[0]=='External Debt':on=True;continue
+  if not on or len(r)!=6:continue
+  m=re.fullmatch(r'([A-Z][a-z]{2})-(\d{2})',r[2])
+  if not m:
+   if out and r[0]:break
+   continue
+  if r[1]!='US $ million':raise ValueError('RBI debt summary unit changed')
+  out[re.sub(r'^\d+\.\s*','',r[0])]=(end(m[1],2000+int(m[2])),number(r[3])*1e6,number(r[4])*1e6)
+ return out
 def discover(b,row):
  picked=[urljoin(row['url'],a) for a,n in read(b).links if n.strip().lower()=='external debt' and re.search(r'PressReleaseDisplay\.aspx\?prid=',a,re.I)]
+ # India's finance ministry, not the RBI, releases the September and December quarters; RBI's summary page carries them.
+ if not picked and summary(b):return row['url']
  if len(set(picked))!=1:raise ValueError('Could not uniquely identify the RBI debt release')
  return classic(picked[0])
 def end(m,y):
@@ -28,6 +43,10 @@ def end(m,y):
 def number(x):return float(x.rstrip('#* ').replace(',',''))
 def parse(b,row):
  rr=read(b).rows;kind=row['params']['kind']
+ if not any('Table 1:' in x for r in rr for x in r):
+  d,latest,before=summary(b)['Grand Total (8+9)' if kind=='gross' else 'Short Term Debt']
+  # "Previous data" is the same quarter a year earlier; the splice checks it against the World Bank's figure.
+  return [(end(calendar.month_name[int(d[5:7])],int(d[:4])-1),before),(d,latest)]
  t1=next(i for i,r in enumerate(rr) if any('Table 1:' in x for x in r))
  t5=next(i for i,r in enumerate(rr) if any('Key External Debt Indicators' in x for x in r))
  if not any('US$ billion' in str(r) for r in rr[t1:t1+4]):raise ValueError('Missing US-dollar unit')
