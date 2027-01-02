@@ -82,7 +82,7 @@ def read(spec, res):
         change = f"{L['chg']:+.1f} pts" if L["chg"] is not None else "n/a"
         return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {change} over {L['chg_days']} days; "
                 f"level at the {ordinal_pct(L['pct'])} since Feb 2020 (pandemic excluded)")
-    unit = "pp" if spec.get("unit", "").startswith("%") else spec.get("unit", "units")  # a rate changes in points
+    unit = "pp" if spec.get("id") == "wei" or spec.get("unit", "").startswith("%") else spec.get("unit", "units")  # a rate changes in points
     change = f"{L['chg']:+.2f} {unit}" if L["chg"] is not None else "n/a"
     if spec.get("id") in TRADE_VALUES:
         base = f" vs {L['yoy_date']}" if L.get("yoy_date") else ""

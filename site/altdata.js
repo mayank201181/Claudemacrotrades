@@ -97,7 +97,7 @@
     if (p.kind === 'weekly') return [vcell(L.yoy4, b), pcell(L.pct_yoy4), vcell(L.wk_yoy, b), vcell(L.yoy13, b), pcell(L.pct_yoy13),
       `<td class="small">${p.level ? `4w level pct ${pctl(p.level.latest.pct)} since ${p.level.latest.pct_start.slice(0, 4)}` : !fin(L.seasonal_rank) ? '4w rank unavailable' : `rank ${L.seasonal_rank}/${(L.seasonal_years || []).length} this week of year`}</td>`];
     const isIdx = fin(L.vs_base);
-    const unit = isIdx ? 'pts' : String(p.unit || '').startsWith('%') ? 'pp' : esc(p.unit || 'units');
+    const unit = isIdx ? 'pts' : p.id === 'wei' || String(p.unit || '').startsWith('%') ? 'pp' : esc(p.unit || 'units');
     return [isIdx || tradeValues.has(p.id) ? vcell(L.yoy, b) : vcell(L.yoy_diff, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(2)} ${unit}` : '—')), pcell(L.pct),
       vcell(L.chg, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(isIdx ? 1 : 2)} ${unit}` : '—')), '<td class="num">—</td>', '<td class="num">—</td>',
       `<td class="small">${isIdx ? `vs Feb 2020 ${pc(L.vs_base)}` : `${fin(L.value) ? L.value.toFixed(2) : '—'} now`}</td>`];
