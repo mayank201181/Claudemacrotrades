@@ -107,7 +107,9 @@ def audit(path):
         if group is None:
             require(any(s.startswith('CFTC:') for s in doc['failures']), 'silent CFTC omission')
             continue
-        fields(group, 'as_of usd_bn chg_1w chg_4w pct_3y spark', ('as_of', 'usd_bn', 'spark'), ('spark',))
+        fields(group, 'as_of usd_bn chg_1w chg_4w pct_3y spark fut', ('as_of', 'usd_bn', 'spark'), ('spark', 'fut'))
+        if group.get('fut') is not None:
+            fields(group['fut'], 'usd_bn pct_3y', ('usd_bn', 'pct_3y'))
         spark(group['spark'])
     fields(dollar['regime'], 'tag bits', ('bits',), ('bits',))
     labels(dollar['regime']['bits'], 12)

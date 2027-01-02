@@ -14,7 +14,7 @@ reference. The Takeaways reads it under rule R25 (proposed 19 Nov, applies Sun 2
 Data: Yahoo Finance daily bars for the market pack's price universe plus four crosses and two curve spreads (56 series: G10 and Asian FX, UST yields and the
 10-year future, energy, metals, US, European and APAC equity indices, VIX and MOVE), 15 years, cached under
 `scanner/history/` and topped up with a 3-month pull each day; FRED `DGS2` for the 2-year yield; CFTC Traders in
-Financial Futures and Disaggregated reports from the public Socrata API (`gpe5-46if`, `72hh-3qpy`), weekly since 2006,
+Financial Futures and Disaggregated reports from the public Socrata API (`yw9f-hn96`, `kh3c-gbw2`, futures and options combined since 2 Jan 2027; futures only, `gpe5-46if` and `72hh-3qpy`, in the last column and in `cftc_net_fut.json`), weekly since 2006,
 23 contract/group pairs, cached in `scanner/history/cftc_net.json`. Yahoo answers 429 to any User-Agent fuller than
 `Mozilla/5.0`, and `range=max` serves sparse bars for some indices, so the first pull uses `range=15y`.
 

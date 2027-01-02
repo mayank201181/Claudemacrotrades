@@ -2208,14 +2208,20 @@ def _rr25(dlines):
     return out
 
 
-def _cftc_usd():
+_CFTC_SPOT = {}  # daily spot per currency, read once for both counts
+
+
+def _cftc_usd(dataset="yw9f-hn96"):
+    """Net USD from the TFF report: futures and options combined (owner's words, 2 Jan 2027); "gpe5-46if" = futures only."""
     since = (NOW - dt.timedelta(days=3 * 365 + 60)).strftime("%Y-%m-%d")
     codes = ",".join(f"'{c}'" for _, c, _, _, _ in CFTC_FX)
     cols = "cftc_contract_market_code,report_date_as_yyyy_mm_dd,lev_money_positions_long,lev_money_positions_short,asset_mgr_positions_long,asset_mgr_positions_short"
     where = urllib.parse.quote(f"cftc_contract_market_code in({codes}) and report_date_as_yyyy_mm_dd>'{since}'")
-    data = json.loads(get(f"https://publicreporting.cftc.gov/resource/gpe5-46if.json?$select={cols}&$where={where}&$limit=20000", timeout=90, tries=2))
-    spot = {}
+    data = json.loads(get(f"https://publicreporting.cftc.gov/resource/{dataset}.json?$select={cols}&$where={where}&$limit=20000", timeout=90, tries=2))
+    spot = _CFTC_SPOT
     for ccy, _, _, sym, _ in CFTC_FX:
+        if ccy in spot:
+            continue
         _, rows = yahoo_chart(sym, rng="5y", interval="1d")
         spot[ccy] = [(dt.datetime.fromtimestamp(r[0], dt.timezone.utc).strftime("%Y-%m-%d"), r[4]) for r in rows]
     meta = {c: (ccy, size, xxxusd) for ccy, c, size, _, xxxusd in CFTC_FX}
@@ -2422,11 +2428,23 @@ def section_i(outdir, dlines):
                     if abs((dt.date.fromisoformat(x) - t).days) <= 3]
             return min(near, key=lambda z: (z[0], z[1]))[2] if near else None
         b1, b4 = _back(7), _back(28)
+        try:  # the comparison beside it, against its own history; it can never block the main count
+            alone = {}
+            for dd, v in _cftc_usd("gpe5-46if"):
+                alone[dt.date.fromisoformat(dd).isocalendar()[:2]] = (dd, v)
+            alone = list(alone.values())
+            alone = alone if alone[-1][0] == d else None
+        except Exception:  # noqa: BLE001
+            alone = None
         for k, nm in (("lev", "leveraged funds"), ("am", "asset managers")):
             xs = [v[k] for _, v in wk][-157:]
             w1 = last[k] - b1[k] if b1 else None
             w4 = last[k] - b4[k] if b4 else None
-            L.append(f"CFTC net USD vs 7 G10 futures, {nm}: {last[k]:+.1f}bn ({d}) · 1w {fmt(w1, 1)} · 4w {fmt(w4, 1)}bn · 3y pct {_pct(xs, last[k]):.0f}")
+            beside = ""
+            if alone:
+                f = [v[k] for _, v in alone][-157:]
+                beside = f" · futures only {f[-1]:+.1f}bn (3y pct {_pct(f, f[-1]):.0f})" + (" SIDES DIFFER" if f[-1] * last[k] < 0 else "")
+            L.append(f"CFTC net USD vs 7 G10 currencies, futures and options, {nm}: {last[k]:+.1f}bn ({d}) · 1w {fmt(w1, 1)} · 4w {fmt(w4, 1)}bn · 3y pct {_pct(xs, last[k]):.0f}{beside}")
             row[f"cftc_{k}"] = f"{last[k]:.1f}"
             row[f"cftc_{k}_pct"] = f"{_pct(xs, last[k]):.0f}"
         p = _pct([v["lev"] for _, v in wk][-157:], last["lev"])

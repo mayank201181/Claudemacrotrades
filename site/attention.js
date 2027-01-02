@@ -81,7 +81,7 @@
     const omitted = uncrowded(sources);
     const gaps = omitted.length ? ' Stale or unavailable at publication · ' + omitted.map(k => SOURCE[k]).join(', ') + '.' : '';
     box.append(node('p','small muted',
-      'Crowding · CFTC futures net vs 3y (|z| ≥ 1.8, p ≥ 90 or p ≤ 10) with an opposing TL1 momentum turn or CTA proxy flip after release. ' +
+      'Crowding · CFTC futures and options net vs 3y (|z| ≥ 1.8, p ≥ 90 or p ≤ 10) with an opposing TL1 momentum turn or CTA proxy flip after release. ' +
       'Matched markets only. A relative tail differs from the net side.' + gaps));
   }
 

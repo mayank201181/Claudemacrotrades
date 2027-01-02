@@ -1,6 +1,6 @@
 # CFTC exposure measures
 
-The CFTC tab opens with Treasury risk and aggregate USD for the selected participant. The options wedge expands across all five groups for each displayed market. Futures-only contracts, charts and past fields remain available below. These are exposures. Basis hedges, valuation moves and changes in trader classification can materially affect them.
+The CFTC tab opens with Treasury risk and aggregate USD for the selected participant. The options wedge expands across all five groups for each displayed market. Since 2 January 2027 `usd` and `ust`, like the table and chart, count futures and options combined (futures-only net plus the verified wedge, options by their delta). `usd_fut` and `ust_fut` hold futures only for comparison. A contract without a verified options leg is missing from the main figure, never counted as futures only. These are exposures. Basis hedges, valuation moves and changes in trader classification can materially affect them.
 
 ## Dates and coverage
 

@@ -8,10 +8,15 @@ and the newest report (a Monday one too) is always the last point. "chg" compare
 first Mon/Wed vs the old Tuesday retained as raw transition context only. "chg_last" is since the previous
 report. Neither a transition nor an adjacent Mon/Wed change enters a weekly score.
 
-Source: CFTC Public Reporting API (Socrata, public domain), futures-only reports:
-  TFF   gpe5-46if  financial futures: dealers, asset managers, leveraged funds
-  Legacy 6dca-aqww every market: non-commercial (speculative) and commercial
-  Disagg 72hh-3qpy physical commodities: managed money, producer/merchant, swap dealers
+Source: CFTC Public Reporting API (Socrata, public domain), futures AND OPTIONS COMBINED reports (options in
+delta-equivalent contracts). Owner's words, 2 Jan 2027: "include options always for other products too.. wherever
+available.. so that we are not considering only partial positioning data for our signals". Every main figure, rank
+and signal uses them:
+  TFF   yw9f-hn96  financial futures: dealers, asset managers, leveraged funds
+  Legacy jun7-fc8e every market: non-commercial (speculative) and commercial
+  Disagg kh3c-gbw2 physical commodities: managed money, producer/merchant, swap dealers
+The futures-only reports (gpe5-46if, 6dca-aqww, 72hh-3qpy) give the comparison beside it, g[group].fut, each count
+ranked against its own history. g[group].split marks a group long on one count and short on the other.
 Market codes follow the CFTC Positioning Monitor (repo mayank201181/Cftcclaude, cftc/config.py).
 
 For each market and trader group: net (long - short), weekly change, net as % of open
@@ -40,7 +45,8 @@ from cftc_live import legs
 from cftc_live.schedule import RELEASE_SHIFT, SEMIWEEKLY_FROM, WIN, expected_report, release_utc, week  # noqa: F401
 
 BASE = "https://publicreporting.cftc.gov/resource/"
-DS = {"tff": "gpe5-46if", "legacy": "6dca-aqww", "disagg": "72hh-3qpy"}
+DS = {"tff": "yw9f-hn96", "legacy": "jun7-fc8e", "disagg": "kh3c-gbw2"}       # futures and options combined
+DS_FUT = {"tff": "gpe5-46if", "legacy": "6dca-aqww", "disagg": "72hh-3qpy"}   # futures only, the comparison
 DATE, CODE = "report_date_as_yyyy_mm_dd", "cftc_contract_market_code"
 SINCE = "2019-06-01"
 # schedule constants and release helpers live in cftc_live/schedule.py (stdlib only, used by the health watchdog)
@@ -122,7 +128,7 @@ def get_csv(ds, params, tries=6):
     raise RuntimeError(f"CFTC API failed for {ds}")
 
 
-def fetch(report, codes):
+def fetch(report, codes, sets=None):
     cols = {DATE, CODE, "open_interest_all"}
     for k, g in GROUPS.items():
         if g[0] == report:
@@ -132,7 +138,7 @@ def fetch(report, codes):
     where = f"{CODE} in({','.join(repr(c) for c in sorted(codes))}) AND {DATE} >= '{SINCE}T00:00:00.000'"
     frames, off = [], 0
     while True:
-        df = get_csv(DS[report], {"$select": ",".join(sorted(cols)), "$where": where,
+        df = get_csv((sets or DS)[report], {"$select": ",".join(sorted(cols)), "$where": where,
                                   "$order": f"{DATE},{CODE}", "$limit": 50000, "$offset": off})
         frames.append(df)
         if len(df) < 50000:
@@ -345,6 +351,27 @@ def compare_markets(rows, history, report_date):
     return pair
 
 
+def futures_only(frame, rep_keys, dates, wi, wa):
+    """The same statistics from the futures-only report on the same dates. Never fills a gap in the main count."""
+    lc, sc = rep_keys
+    if frame is None or frame.empty:
+        return None, None
+    df = frame.reindex(dates)
+    net_all = df[lc].astype(float) - df[sc].astype(float)
+    nl = net_all.iloc[-1]
+    oi = df["open_interest_all"]
+    net = net_all.iloc[wi]
+    weekly = [None if pd.isna(v) else int(v) for v in net.iloc[-260:]]
+    if pd.isna(nl):
+        return None, weekly
+    prior = net_all.iloc[wa] if wa is not None else None
+    g = {"net": int(nl), "chg": int(nl - prior) if prior is not None and pd.notna(prior) else None,
+         "poi": round(100 * float(nl) / float(oi.iloc[-1]), 1) if pd.notna(oi.iloc[-1]) and oi.iloc[-1] else None}
+    ranks = stats([float(v) for v in net.dropna()])
+    g.update({k: ranks[k] for k in ("p1y", "p3y", "p5y", "z3y")})
+    return g, weekly
+
+
 def build(out_dir):
     now = dt.datetime.now(dt.timezone.utc)
     by_report = {"tff": set(), "legacy": set(), "disagg": set()}
@@ -352,6 +379,12 @@ def build(out_dir):
         by_report[m[5]].add(m[2])
         by_report["legacy"].add(m[2])
     data = {r: checked(fetch(r, codes)) for r, codes in by_report.items()}
+    fut_data = {}
+    for r, codes in by_report.items():
+        try:  # the comparison can never block the main count
+            fut_data[r] = checked(fetch(r, codes, DS_FUT))
+        except (RuntimeError, ValueError) as exc:
+            print(f"futures-only {r} unavailable ({type(exc).__name__})", file=sys.stderr)
 
     rows, hist, latest_all, history = [], {}, [], {}
     for key, name, code, asset, grp, report, note in MARKETS:
@@ -359,6 +392,7 @@ def build(out_dir):
         for r in ("legacy", report):
             df = data[r][data[r][CODE] == code].set_index(DATE).sort_index()
             frames[r] = df
+        fut_frames = {r: d[d[CODE] == code].set_index(DATE).sort_index() for r, d in fut_data.items()}
         base = frames[report]
         if base.empty:
             print(f"WARNING {key} {code}: no rows", file=sys.stderr)
@@ -450,6 +484,12 @@ def build(out_dir):
             if gk in ("lev", "am", "nc"):
                 matched[gk] = {dates[i]: (ls[i] - ss[i]) / clean[i] for i in wi
                                if clean[i] and ls[i] is not None and ss[i] is not None}
+            fut, fut_week = futures_only(fut_frames.get(rep), (lc, sc), dates, wi, wa)
+            if fut:
+                g["fut"] = fut
+                g["split"] = g["net"] is not None and g["net"] * fut["net"] < 0
+            if fut_week:
+                h.setdefault("fut", {})[gk] = fut_week
             groups[gk] = g
             h[gk] = [None if pd.isna(v) else int(v) for v in net.iloc[-260:]]
         rows.append({
@@ -481,7 +521,9 @@ def build(out_dir):
         "lagging": sorted(r["key"] for r in rows if r["d"] < report_date),
         "missing": sorted({m[0] for m in MARKETS} - set(hist)),
         "groups": {k: v[3] for k, v in GROUPS.items()},
-        "source": "CFTC Public Reporting API, futures only (TFF gpe5-46if, Legacy 6dca-aqww, Disaggregated 72hh-3qpy)",
+        "source": "CFTC Public Reporting API, futures and options combined (TFF yw9f-hn96, Legacy jun7-fc8e, "
+                  "Disaggregated kh3c-gbw2); futures only beside it (gpe5-46if, 6dca-aqww, 72hh-3qpy)",
+        "basis": "combined", "fut_missing": sorted(set(DS_FUT) - set(fut_data)),
         "windows": WIN,
         "cadence": "semiweekly" if report_date >= SEMIWEEKLY_FROM.isoformat() else "weekly",
         "schedule": ("Monday positions released Wednesday, Wednesday positions released Friday, 15:30 New York "
@@ -502,10 +544,10 @@ def build(out_dir):
             for g in row["g"].values():
                 g["attribution"] = {}
     elif report_date == exp and release and release <= now and next_release and now < next_release:
-        # A supplemental source can never block the futures-only publication.
+        # A supplemental source can never block the publication.
         try:
             from .exposures import exposures
-            extra = exposures(data, rows, GROUPS, SPREAD, report_date, now)
+            extra = exposures(fut_data, rows, GROUPS, SPREAD, report_date, now, data)
             if extra:
                 meta["exposures"] = extra
         except Exception as exc:

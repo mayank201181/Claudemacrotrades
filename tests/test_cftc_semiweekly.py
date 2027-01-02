@@ -58,7 +58,7 @@ def test_build_semiweekly(tmp_path, monkeypatch):
     tues = pd.date_range("2021-01-05", "2026-12-08", freq="7D").strftime("%Y-%m-%d").tolist()
     dates = tues + ["2026-12-14"]
     data = _synthetic(dates)
-    monkeypatch.setattr(B, "fetch", lambda report, codes: data[report])
+    monkeypatch.setattr(B, "fetch", lambda report, codes, sets=None: data[report])
     B.build(str(tmp_path))
     doc = json.load(open(tmp_path / "cftc.json"))
     hist = json.load(open(tmp_path / "hist.json"))
@@ -69,7 +69,7 @@ def test_build_semiweekly(tmp_path, monkeypatch):
     assert hist["EUR"]["d"][-1] == "2026-12-14" and len(hist["EUR"]["d"]) == 260
     # Wednesday report arrives: the Monday one leaves the weekly series, one-week change spans Tue 8 -> Wed 16 Dec
     data = _synthetic(dates + ["2026-12-16"])
-    monkeypatch.setattr(B, "fetch", lambda report, codes: data[report])
+    monkeypatch.setattr(B, "fetch", lambda report, codes, sets=None: data[report])
     B.build(str(tmp_path))
     doc = json.load(open(tmp_path / "cftc.json"))
     hist = json.load(open(tmp_path / "hist.json"))

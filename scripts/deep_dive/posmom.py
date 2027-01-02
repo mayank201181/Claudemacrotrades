@@ -4,7 +4,7 @@ Every currency is scored against the USD (EUR = long euro, JPY = long yen), USD 
 CFTC, DX-Y.NYB for price). Each component is turned into a -10..+10 score from its own 3-year percentile
 (score = (percentile - 50) / 5), so +10 means the most stretched long of the last three years.
 
-Positioning (CFTC futures, one report per week: Tuesday until 8 Dec 2026, then the last of the twice-weekly Monday/Wednesday reports, the newest report always last):
+Positioning (CFTC futures and options combined, one report per week: Tuesday until 8 Dec 2026, then the last of the twice-weekly Monday/Wednesday reports, the newest report always last):
   lev   leveraged funds net as % of open interest           (fast money)
   am    asset managers net as % of open interest            (real money)
   nc    legacy non-commercial net as % of open interest     (long history spec)
@@ -155,7 +155,7 @@ def main(hist_path, cftc_path, out_path=None):
         agg[c + "_raw"] = dxy_p.get(c + "_raw")
     agg_date = min((t[5] for t in others if t[5]), default=None)
     table[0] = ("USD", avg([agg[c] for c in ("lev", "am", "nc", "chg4")]), usd[2], agg, usd[4], agg_date, usd[6])
-    lines.append("USD positioning = minus the average of the seven currencies' scores; DXY futures alone: "
+    lines.append("USD positioning = minus the average of the seven currencies' scores; DXY futures and options alone: "
                  + (", ".join(f"{c} {dxy_p.get(c):+d}" for c in ("lev", "am", "nc", "chg4") if dxy_p.get(c) is not None)
                     or "missing"))
     fmt = lambda v: "  ." if v is None else f"{v:+4.0f}" if isinstance(v, int) else f"{v:+5.1f}"

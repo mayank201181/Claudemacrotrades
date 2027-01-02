@@ -8,7 +8,7 @@ M={'ES':('13874A','ES=F','tff'),'NQ':('209742','NQ=F','tff'),'UST10':('043602','
 allc={20:[],40:[]};allu={20:[],40:[]}
 for k,(code,sym,kind) in M.items():
     px=yahoo(sym); ds=sorted(px)
-    dsid='gpe5-46if' if kind=='tff' else '72hh-3qpy'
+    dsid='yw9f-hn96' if kind=='tff' else 'kh3c-gbw2'  # futures and options combined
     rows=get(f"https://publicreporting.cftc.gov/resource/{dsid}.json?$limit=5000&$where=cftc_contract_market_code='{code}'&$order=report_date_as_yyyy_mm_dd".replace(' ','%20'))
     ser=[]
     for r in rows:

@@ -32,7 +32,7 @@ def edition(tmp_path, monkeypatch, weekday, *, weeks=9, skip=None):
         def now(cls, tz=None):
             return until.astimezone(tz)
 
-    def fetch(report, codes):
+    def fetch(report, codes, sets=None):
         rows = []
         for d, net in tape.items():
             row = {writer.DATE: str(d), writer.CODE: market[2], "open_interest_all": 5000}
