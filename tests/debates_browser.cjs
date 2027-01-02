@@ -28,7 +28,10 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
     { id: 'told', k: 'zebra', x: '', t: 'Old news.', c: 'Read.', p: 'Yes.', o: 'known', ot: 'In the press.', ou: 'https://example.test/p', w: [{ n: 'Late', a: '', d: ago(1), u: '' }] },
     { id: 'three', k: 'okapi', x: '', t: 'Okapi run.', c: 'Count.', p: 'No.', o: 'none', ot: '', ou: '', w: ['P', 'Q', 'R'].map((n) => ({ n, a: '', d: ago(1), u: '' })) },
     { id: 'isle', k: '', x: 'Borneo apes', t: 'Apes swim.', c: 'Look.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Swimmer', a: '', d: ago(1), u: '' }] },
-    { id: 'gone', k: 'zebra', x: '', t: 'Long ago.', c: 'Dig.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Past', a: '', d: ago(60), u: '' }] }],
+    { id: 'gone', k: 'zebra', x: '', t: 'Long ago.', c: 'Dig.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Past', a: '', d: ago(60), u: '' }] },
+    { id: 'share', k: '', x: 'Emus', t: 'Emus hop.', c: 'Look.', p: 'No.', o: 'none', ot: '', ou: '', m: { n: 4, of: 90, t: '4 of 90 people, <i>up</i> from 1 in November', d: ago(0) }, w: ['E1', 'E2', 'E3', 'E4'].map((n) => ({ n, a: '', d: ago(3), u: '' })) },
+    { id: 'most', k: '', x: 'Emus', t: 'Emus eat.', c: 'Look.', p: 'No.', o: 'none', ot: '', ou: '', m: { n: 30, of: 90, t: '30 of 90 people', d: ago(0) }, w: [{ n: 'E5', a: '', d: ago(3), u: '' }] },
+    { id: 'stale', k: '', x: 'Emus', t: 'Emus slept.', c: 'Look.', p: 'No.', o: 'none', ot: '', ou: '', m: { n: 30, of: 90, t: '30 of 90 then', d: ago(50) }, w: [{ n: 'E6', a: '', d: ago(55), u: '' }] }],
   up: [{ k: 'zebra', c: 'a1', was: 2, on: ago(1), w: ['Ann', 'Bob', 'Cid'].map((n) => ({ n, a: '', d: ago(5), u: '' })) }],
   old: [{ k: 'zebra', n: 'Noter', a: '', d: ago(20), t: 'USD <b>short</b>', u: '', x: 'X' }] };
 
@@ -135,9 +138,10 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
     if (shots) { await p.evaluate(() => { document.querySelectorAll('.db-why').forEach((d) => { d.open = false; }); }); await p.screenshot({ path: path.join(shots, `debates_rare_${w}.png`), fullPage: true }); }
     if (!real) {
       const ids = (b) => p.$$eval(`[data-box="${b}"] .db-rare`, (x) => x.map((y) => y.dataset.rare)), box = async (b) => (await p.textContent(`[data-box="${b}"]`)).replace(/\s+/g, ' ');
-      assert.deepEqual([await ids('few'), await ids('known'), await ids('quiet')], [['one', 'two'], ['told'], ['gone']], 'searched first, known elsewhere apart, earlier shows last');
+      assert.deepEqual([await ids('few'), await ids('known'), await ids('quiet')], [['one', 'share', 'two'], ['told'], ['gone', 'stale']], 'four of 90 are few; searched first, known elsewhere apart, earlier shows last');
       assert.match(await box('few'), /No theme yet: Gnus.*Changed mind.*Changed\. Was: gnus <i>run<\/i>/); assert.match(await box('few'), /In their wordsThey <i>do<\/i> fly/);
-      assert.match(await box('up'), /Okapi run\. Okapi.*: 3 people.*Fewer zebras <b>now<\/b> Zebra prices: 3 people, 2 on \d+ \w+/);
+      assert.match(await box('up'), /Okapi run\. Okapi.*: 3 people of \d+ on this theme.*Fewer zebras <b>now<\/b> Zebra prices: 3 people of \d+, 2 on \d+ \w+/);
+      assert.match(await box('few'), /How many say it: 4 of 90 people, <i>up<\/i> from 1 in November counted \d+ \w+/); assert.match(await box('quiet'), /30 of 90 then counted \d+ \w+, not counted again for 50 days/, 'an old count says so and decides nothing'); assert.deepEqual([await ids('up'), await ids('crowd')], [['three'], ['most']], 'the share decides, and nothing is left out');
       assert.match(await box('lone'), /More zebras/); assert.doesNotMatch(await box('lone'), /Rain/, 'a reason already chosen stands once');
       assert.equal(await p.locator('.debates-tab a[href^="javascript"], .db-rare i').count(), 0);
       assert.deepEqual(await p.$$eval('.db-rare .db-person', (x) => x.map((y) => [y.closest('.db-rare').dataset.rare, y.textContent])), [['one', '(Always <i>against</i> zebras)']], 'a note on the person only where there is one');

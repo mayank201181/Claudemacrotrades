@@ -17,7 +17,8 @@
      few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), q?: exact words, c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
        (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u, was?: what this person
        thought before, when he says he changed his mind }] }],
-     up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that went from one or two people to three or more.
+     m?: { n: people giving the reason, of: people on the subject, t: the same in words, d: counted on } on a `few` entry, where somebody counted it over all shows.
+     up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that few people gave on that day and more give now.
    GLOBAL MACRO AND LOCAL (his ask, 1 Jan 2027, 23:01: "we need all the above on both global macro and also local macro or micro things"): a theme
    carries g: 'global' | 'local', and one switch holds for all three views. Countries without a theme come with the themes:
      local: [{ c: country, q: what it covers, t: [themes about it], v: [{ n, a, d, t, u, e?: 1 = the person said something newer since }] }]
@@ -181,7 +182,10 @@
   }
 
   // Unique views ----------------------------------------------------------------------------------------------------------------
-  const MANY = 10; // a reason this many people give is called crowded (our number)
+  // UNIQUE IS A SHARE (his idea, 2 Jan 2027, 19:19, agreed 19:30: "if for a global macro there are 100 different voices ... even if 5 people are raising a particular
+  // point, that might qualify as unique"), and it is the reason that is unique, not the view. Of the people who spoke on the subject in the last 30 days: one or two people, or up to
+  // about 5% = unique ('u'); up to about 15% = spreading ('s'); more = widely held ('w', from five people, so 3 of 17 is not called that). Our numbers, a guide: every argument stays on the page.
+  const level = (n, of) => (n <= 2 || (of && n / of <= 0.05) ? 'u' : !of || n < 5 || n / of <= 0.15 ? 's' : 'w');
   const MOST = 20; // cards shown before "Show all"
   const pickTheme = (esc) => (ui.g === 'local' && countries().length ? '' : `<label>Theme <select class="db-only"><option value="">All themes</option>${themesIn().map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>`);
   // A short note on the person, beside the name (his words, 2 Jan 2027, 11:00: bring out that somebody is always a contrarian). Only shown: it never filters, sorts or lowers a view.
@@ -193,30 +197,38 @@
     const mine = (k, x) => (k ? themesIn().some((t) => t.k === k) && wanted(k) : country() ? land(x) === country().c : !ui.only && (!split() || (land(x) ? 'local' : 'global') === ui.g));
     const last = (x) => x.w.reduce((m, v) => (v.d > m ? v.d : m), ''), byDate = (a, b) => last(b).localeCompare(last(a));
     const cur = (x) => x.w.filter((v) => !old(v)).length, items = few.filter((x) => mine(x.k, x.x)).sort(byDate);
+    const size = Object.fromEntries(data.themes.map((t) => [t.k, new Set(now(t.voices).map((v) => v.n)).size]));
+    // A count made over all shows (x.m) goes before the names on this page; without either share, the number of people decides alone.
+    // A count older than a week says so, and one older than OLD days no longer decides anything.
+    const count = (x) => (x.m && !old(x.m) ? x.m : null);
+    const stage = (x) => { const m = count(x), g = m && level(m.n, m.of); return m && (cur(x) || g !== 'u') ? g : cur(x) ? level(cur(x), size[x.k]) : 'old'; };
+    const many = (x) => count(x)?.t || `${plural(cur(x), 'person', 'people')}${size[x.k] ? ` of ${size[x.k]} on this theme` : ''}`;
     const card = (x) => `<li class="db-rare" data-rare="${esc(x.id)}"><div class="db-tags"><span class="db-tag">${esc(x.k ? name(x.k) : land(x.x) || `No theme yet: ${x.x}`)}</span> ${x.o === 'none' ? '<span class="db-tag db-turn">Hardly found elsewhere</span>' : x.o === 'open' ? '<span class="db-tag">Not searched elsewhere yet</span>' : ''}${x.w.some((v) => v.was) ? ' <span class="db-tag db-turn">Changed mind</span>' : ''}</div>
       <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>${x.w.filter((v) => v.was).map((v) => `<div class="db-was">Changed${x.w.length > 1 ? `, ${esc(v.n)}` : ''}. Was: ${esc(v.was)}</div>`).join('')}${x.q ? `<details class="db-quote" data-key="${esc(`rare|q|${x.id}`)}" ${open.has(`rare|q|${x.id}`) ? 'open' : ''}><summary>In their words</summary>${esc(x.q)}</details>` : ''}
-      <div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
+      ${x.m ? `<div class="db-because"><b>How many say it:</b> ${esc(x.m.t)} <span class="db-meta">counted ${day(x.m.d)}${age(x.m.d) > 7 ? `, not counted again for ${age(x.m.d)} days` : ''}</span></div>` : ''}<div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
       ${x.ot ? `<div class="db-because"><b>Elsewhere:</b> ${esc(x.ot)}${safe(x.ou) ? ` <a href="${esc(x.ou)}" target="_blank" rel="noopener">Source</a>` : ''}</div>` : ''}</li>`;
-    const live = items.filter((x) => cur(x) > 0 && cur(x) <= 2), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => !cur(x));
+    const live = items.filter((x) => stage(x) === 'u'), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => stage(x) === 'old');
     const reasonsNow = data.themes.filter((t) => mine(t.k)).flatMap((t) => t.sides.flatMap((s, i) => s.why.map(([c, text]) => ({ t, i, c, text, w: now(side(t, i).filter((v) => v.r.includes(c))).sort(newest) }))));
-    const crowd = reasonsNow.filter((r) => r.w.length >= MANY).sort((a, b) => b.w.length - a.w.length), chosen = new Set(few.flatMap((x) => x.r || [])), lone = reasonsNow.filter((r) => r.w.length && r.w.length <= 2 && !chosen.has(`${r.t.k}:${r.c}`));
-    const up = [...items.filter((x) => cur(x) > 2).map((x) => ({ key: x.id, k: x.k, x: x.x, text: x.t, w: x.w, note: '' })),
-      ...(recent.up || []).filter((u) => mine(u.k)).sort((a, b) => b.on.localeCompare(a.on) || b.w.length - a.w.length).map((u) => ({ key: `${u.k}|${u.c}`, k: u.k, w: u.w, text: data.themes.find((t) => t.k === u.k)?.sides.flatMap((s) => s.why).find((r) => r[0] === u.c)?.[1], note: `, ${u.was} on ${day(u.on)}` }))].filter((u) => u.text);
+    const crowd = reasonsNow.filter((r) => level(r.w.length, size[r.t.k]) === 'w').sort((a, b) => b.w.length - a.w.length), chosen = new Set(few.flatMap((x) => x.r || [])), lone = reasonsNow.filter((r) => r.w.length && level(r.w.length, size[r.t.k]) === 'u' && !chosen.has(`${r.t.k}:${r.c}`));
+    const up = (recent.up || []).filter((u) => mine(u.k) && level(u.w.length, size[u.k]) === 's').sort((a, b) => b.on.localeCompare(a.on) || b.w.length - a.w.length).map((u) => ({ ...u, text: data.themes.find((t) => t.k === u.k)?.sides.flatMap((s) => s.why).find((r) => r[0] === u.c)?.[1] })).filter((u) => u.text);
     const fold = (key, head, small, body) => `<details class="db-why" data-key="${esc(`rare|${key}`)}" ${open.has(`rare|${key}`) ? 'open' : ''}><summary>${head} <small>${small}</small></summary>${body}</details>`;
     const cards = (xs) => `<ul class="db-voices">${xs.map(card).join('')}</ul>`, names = (w) => `<ul class="db-voices">${w.map((v) => `<li>${who([v], esc)}</li>`).join('')}</ul>`;
     const box = (id, title, n, intro, body) => `<section class="card db-part" data-box="${id}"><h3>${title} <small>${n}</small></h3><p class="small muted">${intro}</p>${body}</section>`;
+    const grown = (g) => items.filter((x) => stage(x) === g), folds = (xs) => xs.map((x) => fold(x.id, esc(x.t), `${esc(x.k ? name(x.k) : x.x)}: ${esc(many(x))}`, cards([x]))).join('');
+    const spread = (us) => { const xs = grown('s'), n = xs.length + us.length; return n ? box('up', 'Spreading', n, 'More than a few people give the reason now, up to about 15% of those on the subject. Our daily counts start on 27 Dec, so in these first weeks part of the rise is our own record filling up.', folds(xs) + us.map((u) => fold(`${u.k}|${u.c}`, esc(u.text), `${esc(name(u.k))}: ${plural(u.w.length, 'person', 'people')} of ${size[u.k]}, ${u.was} on ${day(u.on)}`, names(u.w))).join('')) : ''; };
+    const wide = (rs) => { const xs = grown('w'), n = xs.length + rs.length; return n ? box('crowd', 'Widely held', n, 'More than about 15% of the people on the subject give the same reason, for contrast.', folds(xs) + (rs.length ? `<ul class="db-voices">${rs.map((r) => `<li>${esc(r.text)} <span class="db-meta">${esc(r.t.name)}, <span class="db-in-${'ab'[r.i]}">${esc(r.t.sides[r.i].t)}</span>: ${r.w.length} of ${size[r.t.k]} people</span></li>`).join('')}</ul>` : '')) : ''; };
     const days = Math.floor((Date.now() - Date.parse(`${recent.d}T00:00:00+08:00`)) / 864e5);
-    const first = box('few', here ? 'Unique views' : 'Few are saying', rare.length, 'One or two people, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? `${cards(open.has('rare|few') ? rare : rare.slice(0, MOST))}${rare.length > MOST ? `<button type="button" class="linkbtn" data-more="rare|few">${open.has('rare|few') ? 'Show fewer' : `Show all ${rare.length}`}</button>` : ''}` : `<p class="muted">${here ? `None found yet for ${esc(here.c)}.` : 'None here now.'}</p>`);
-    const told = known.length ? box('known', 'Few say it here, known elsewhere', known.length, 'One or two people here, but banks or the press already write about it, so it is less likely to be an edge.', fold('known', 'Show them', known.length, cards(known))) : '';
+    const first = box('few', here ? 'Unique views' : 'Few are saying', rare.length, 'One or two people, or up to about 5% of those on the subject, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? `${cards(open.has('rare|few') ? rare : rare.slice(0, MOST))}${rare.length > MOST ? `<button type="button" class="linkbtn" data-more="rare|few">${open.has('rare|few') ? 'Show fewer' : `Show all ${rare.length}`}</button>` : ''}` : `<p class="muted">${here ? `None found yet for ${esc(here.c)}.` : 'None here now.'}</p>`);
+    const told = known.length ? box('known', 'Few say it here, known elsewhere', known.length, 'Few people here, but banks or the press already write about it, so it is less likely to be an edge.', fold('known', 'Show them', known.length, cards(known))) : '';
     const past = quiet.length ? box('quiet', 'From earlier shows', quiet.length, `Said more than ${OLD} days ago, and kept. Newest first${here ? '' : ' within a theme'}.`, here ? fold('quiet|here', 'Show them', quiet.length, cards(quiet)) : [...data.themes.map((t) => [t.k, t.name]), ['', ui.g === 'local' ? 'Countries without a theme' : 'No theme yet']].map(([k, n]) => [k, n, quiet.filter((x) => x.k === k)]).filter((x) => x[2].length).map(([k, n, xs]) => fold(`quiet|${k}`, esc(n), xs.length, cards(xs))).join('')) : '';
     const late = days > 2 ? `<p class="db-stale">${here ? 'Unique views not' : 'Not'} updated for ${days} days, since ${day(recent.d)}.</p>` : '';
-    if (here) return late + first + told + past;
+    if (here) return late + first + told + spread([]) + wide([]) + past;
     return `<div class="db-pick">${pickTheme(esc)}</div>${late}
-      <p class="small muted">Arguments that only one or two of the people we follow give, chosen by reading. Few saying it here does not prove that the market does not know it, so we also look each one up once on the web. Updated ${day(recent.d)}.</p>
+      <p class="small muted">Reasons that few of the people we follow give, chosen by reading: one or two people, or up to about 5% of those who spoke on the subject in the last 30 days. It is the reason that is unique; the view itself can be a common one. Few saying it here does not prove that the market does not know it, so we also look each one up once on the web. Updated ${day(recent.d)}.</p>
       ${first}${told}
-      ${up.length ? box('up', 'Catching on', up.length, 'From one or two people to three or more. Our daily counts start on 27 Dec, so in these first weeks part of the rise is our own record filling up.', up.map((u) => fold(u.key, `${esc(u.text)}`, `${esc(u.k ? name(u.k) : u.x)}: ${plural(u.w.length, 'person', 'people')}${u.note}`, names(u.w))).join('')) : ''}
-      ${crowd.length ? box('crowd', 'Crowded', crowd.length, `${MANY} people or more give the same reason, for contrast.`, `<ul class="db-voices">${crowd.map((r) => `<li>${esc(r.text)} <span class="db-meta">${esc(r.t.name)}, <span class="db-in-${'ab'[r.i]}">${esc(r.t.sides[r.i].t)}</span>: ${r.w.length} people</span></li>`).join('')}</ul>`) : ''}
-      ${lone.length ? box('lone', 'Every other reason with one or two people', lone.length, 'Straight from the themes, not chosen: many are ordinary points that few happened to mention.', data.themes.map((t) => [t, lone.filter((r) => r.t === t)]).filter((x) => x[1].length).map(([t, rs]) => fold(`lone|${t.k}`, esc(t.name), rs.length, `<ul class="db-voices">${rs.map((r) => `<li><span class="db-in-${'ab'[r.i]}">${esc(t.sides[r.i].t)}</span>: ${esc(r.text)}<div>${who(r.w, esc)}</div></li>`).join('')}</ul>`)).join('')) : ''}
+      ${spread(up)}
+      ${wide(crowd)}
+      ${lone.length ? box('lone', 'Every other reason that few people give', lone.length, 'Straight from the themes, not chosen: many are ordinary points that few happened to mention.', data.themes.map((t) => [t, lone.filter((r) => r.t === t)]).filter((x) => x[1].length).map(([t, rs]) => fold(`lone|${t.k}`, esc(t.name), rs.length, `<ul class="db-voices">${rs.map((r) => `<li><span class="db-in-${'ab'[r.i]}">${esc(t.sides[r.i].t)}</span>: ${esc(r.text)}<div>${who(r.w, esc)}</div></li>`).join('')}</ul>`)).join('')) : ''}
       ${past}`;
   }
 
