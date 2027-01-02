@@ -4,11 +4,12 @@
 //   { key, act: 'post', model, round, ideas, changes, note, dry }   a model's round: checks everything, stores what passes,
 //                                   and says for each line what happened. Nothing is dropped in silence.
 //   { key, act: 'book', model }     that model's own ideas, for it to look through before a round.
+//   { key, act: 'comment', model, comment, dry }   the model's comment of the day (or a study of the desk, model 'desk'); again on the same day replaces it.
 //   { key, act: 'history', market }  the desk's own daily closes of a market for which Yahoo has no long history (`desk` in MARKETS).
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
 import postgres from 'npm:postgres@3.4.4';
-import { advance, bars, book, type Change, change, checkIdea, fixText as fix, type Idea, indexQuote, legQuote, type Market, market, minutes, missed, onceADay, overnight, type Prices, quote, reviewDue, seen, spreadBars, spreadQuote, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
+import { advance, bars, book, type Change, change, checkComment, checkIdea, fixText as fix, type Idea, indexQuote, legQuote, type Market, market, minutes, missed, onceADay, overnight, type Prices, quote, reviewDue, seen, spreadBars, spreadQuote, type Row, sizeBad, unpriceable } from '../_shared/ideas.ts';
 import { fetchYahooChart, newBreaker } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -139,13 +140,24 @@ Deno.serve(async (req) => {
       const a = await get(d[0]), q = d[1] ? new Map((await get(d[1])).map((x) => [x.d, x.v])) : null;
       return json({ closes: a.filter((x) => !q || q.has(x.d)).map((x) => [x.d, q ? x.v / q.get(x.d)! : x.v]) });
     }
+    if (b.act === 'comment') {
+      if (!['fable', 'neon', 'desk', 'test'].includes(b.model)) return json({ error: 'model is fable, neon or desk' }, 400);
+      const own = await sql<{ n: number; status: string; hidden: boolean }[]>`select n, status, s ? 'by' as hidden from dash.trade_ideas where model = ${b.model} order by n`;
+      const c = checkComment(b.comment, own.map((x) => x.n), b.model === 'desk'), d = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+      if (typeof c === 'string') return json({ said: [`REFUSED comment: ${c}`], dry: !!b.dry });
+      const named = (c.positions ?? []).flatMap((x) => x.n), left = own.filter((x) => ['open', 'waiting'].includes(x.status) && !x.hidden && !named.includes(x.n)).map((x) => x.n);
+      if (!b.dry) await sql`insert into dash.trade_comments (model, d, body) values (${b.model}, ${d}, ${sql.json(c as never)}) on conflict (model, d) do update set body = excluded.body, at = now()`;
+      return json({ said: [`ok comment of ${d}`, ...(left.length ? [`NOTE: open or waiting and not in the comment: ${left.join(', ')}`] : [])], dry: !!b.dry });
+    }
     if (!['fable', 'neon', 'test'].includes(b.model)) return json({ error: 'model is fable or neon' }, 400);
     if (b.act === 'post') return await post(b);
     if (b.act === 'book') {
       const rows = await sql`select n, uid, status, posted_at, updated_at, body, s, log from dash.trade_ideas where model = ${b.model} and (status in ('waiting', 'open') or updated_at > now() - interval '7 days') order by n`;
       const all = (await sql<Rec[]>`select * from dash.trade_ideas where model = ${b.model}`).map(row);
       const not_entered = rows.filter((r) => missed(row(r as unknown as Rec), +new Date(r.updated_at), Date.now())).map((r) => ({ n: r.n, why: r.s.void_why, decide: 'post it again with new levels under a new id, or leave it' }));
-      return json({ model: b.model, budget: book(all), not_entered, review_due: rows.filter((r) => reviewDue({ ...row(r as unknown as Rec), log: r.log }, Date.now())).map((r) => r.n), ideas: rows });
+      // Its own comments only: the two models never see each other's.
+      const comments = await sql`select d::text, at, body from dash.trade_comments where model = ${b.model} order by d desc limit 3`;
+      return json({ model: b.model, comments, budget: book(all), not_entered, review_due: rows.filter((r) => reviewDue({ ...row(r as unknown as Rec), log: r.log }, Date.now())).map((r) => r.n), ideas: rows });
     }
     if (b.act === 'news') {
       // Grok's live mails as they reached the dashboard since a moment, as plain text: what a night round reads instead of the whole package.
@@ -154,6 +166,6 @@ Deno.serve(async (req) => {
       const rows = await sql`select subject, sent_at, sections from dash.feeds where family = 'groklive' and sent_at > ${since} order by sent_at`;
       return json({ news: rows.map((r) => ({ at: r.sent_at, subject: r.subject, text: (r.sections ?? []).map((x: { html?: string }) => plain(x.html ?? '')).join('\n') })) });
     }
-    return json({ error: 'act is post, book or news' }, 400);
+    return json({ error: 'act is post, comment, book or news' }, 400);
   } catch (e) { return json({ error: String((e as Error)?.message ?? e).slice(0, 300) }, 500); }
 });

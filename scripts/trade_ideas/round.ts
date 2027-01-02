@@ -4,7 +4,8 @@
 //   node scripts/trade_ideas/round.ts odds  MARKET long|short STOP_ATR TARGET_ATR UNTIL   how often it happened, for any stop, target and day
 //   node scripts/trade_ideas/round.ts check --file=ROUND.json                          says what would be refused; stores nothing
 //   node scripts/trade_ideas/round.ts post  --file=ROUND.json --key=FILE               adds the count of past cases to each idea and stores the round
-// ROUND.json: docs/trade_ideas.md.
+//   node scripts/trade_ideas/round.ts comment --file=COMMENT.json --key=FILE [--dry=1]   the model's comment of the day; the same day again replaces it
+// ROUND.json and COMMENT.json: docs/trade_ideas.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { baseRate, checkIdea, EVof, type Idea, lossOf, market, weekdays } from '../../supabase/functions/_shared/ideas.ts';
 import { args, load, type Loaded, URL_ } from './lib.ts';
@@ -59,4 +60,6 @@ if (act === 'book') {
   }
   console.log(said.join('\n') || 'no new ideas');
   if (act === 'post') console.log(JSON.stringify(await call({ ...R, act: 'post', key: key() }), null, 1));
-} else throw new Error('book, night, odds, check or post');
+} else if (act === 'comment') {
+  console.log(JSON.stringify(await call({ ...JSON.parse(readFileSync(o.file, 'utf8')), act: 'comment', key: key(), ...(o.dry ? { dry: true } : {}) }), null, 1));
+} else throw new Error('book, night, odds, check, post or comment');

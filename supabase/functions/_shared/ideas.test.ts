@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
-import { advance, shutAt, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, missed, onceADay, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
+import { advance, shutAt, atRisk, bars, baseRate, book, bs, CAL, change, CURVES, checkComment, checkIdea, DAY, endOf, fixText, type Idea, indexQuote, missed, onceADay, quote, spreadQuote, market, MARKETS, overnight, reviewDue, seen, sessions, spreadBars, type Row, sizeBad, unpriceable, usable, weekdays } from './ideas.ts';
 
 const T0 = Date.parse('2027-01-04T00:00:00Z');
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
@@ -384,4 +384,13 @@ test('one price a day (USD/IDR): entry, stop and target at the price of 16:00 to
   assert.deepEqual([last.s.exit_why, last.s.exit], ['time', 17950]);
   assert.equal(unpriceable(IDR, onceADay(IDR, [...past, ...d1]), [], D + 11 * HOUR), ''); assert.match(unpriceable(IDR, [], [], D), /full days/);
   assert.match(checkIdea(idea({ market: 'USDIDR', option: { quoted_at: '2027-01-04T01:00:00Z', legs: [], ends: [] } }), '2027-01-04'), /options are priced only/);
+});
+
+test('a comment of the day: short is enough, parts are checked, nothing is cut', () => {
+  assert.deepEqual(checkComment({ short: ' Quiet. ', news: '', positions: [] }, [1]), { short: 'Quiet.' });
+  assert.deepEqual((checkComment({ short: 'x', positions: [{ n: 1, say: 'holds' }, { n: [2, 3], say: 'no change' }] }, [1, 2, 3]) as { positions: unknown }).positions, [{ n: [1], say: 'holds' }, { n: [2, 3], say: 'no change' }]);
+  const bad = (c: unknown, say: RegExp, desk = false) => assert.match(String(checkComment(c, [1], desk)), say);
+  bad(null, /object/); bad({}, /short is empty/); bad({ short: 'x', view: 'y' }, /comment has view/); bad({ short: 'x', news: 3 }, /news is a text/); bad({ short: 'x', watch: 'y' }, /watch is a list/);
+  bad({ short: 'x', positions: [{ n: 9, say: 'y' }] }, /name 9/); bad({ short: 'x', positions: [{ say: 'y' }] }, /needs n/); bad({ short: 'x', positions: [null] }, /needs n/); bad({ short: 'x', positions: [{ n: 1, say: 'y' }] }, /desk has no/, true);
+  bad({ short: 'x', watch: [{ what: 'y' }] }, /then/); bad({ short: 'x', links: [{ u: 'javascript:1' }] }, /https/); bad({ short: 'x', table: { head: ['a', 'b'], rows: [['1']] } }, /as long as head/); bad({ short: 'x'.repeat(50000) }, /too long/);
 });
