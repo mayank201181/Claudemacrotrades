@@ -68,9 +68,6 @@ def survey_quarter(today):
 
 def discover(body,row):
     p=row['params'];kind=p['kind']
-    if kind=='mospi':
-        row['_archived_base']=india_accounts(body,p,p['oldbase'])
-        return p['current_url']
     if kind in ('rbi_ob','rbi_ios','rbi_cc'):
         matches=[urljoin(row['url'],u) for u,t in release_links(body) if re.search('PublicationsView.aspx',u,re.I) and re.search(p['title_re'],t,re.I)]
         if not matches:raise ValueError('RBI survey index lacks a current report')
@@ -133,7 +130,8 @@ def parse(body,row):
     p=row['params'];k=p['kind']
     if k=='bi_gdp':out=indonesia_accounts(body,p)
     elif k=='mospi':
-        out=dict(p.get('history_2004',{})); out.update(row['_archived_base']); newer=india_accounts(body,p,p['newbase'])
+        # Both older bases are closed and stand in the map; the ministry emptied 2011-12 on 31 Dec 2026 ("No Data Found").
+        out={**p['history_2004'],**p['history_2011']}; newer=india_accounts(body,p,p['newbase'])
         if not newer:raise ValueError('Empty current base')
         out={d:v for d,v in out.items() if d<min(newer)}
         out.update(newer)

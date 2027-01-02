@@ -129,12 +129,12 @@ def parse(body,row):
    vintages[base][d]=v
   for base in sorted(vintages):pts.update(vintages[base])
  elif typ=='in_gdp':
-  old=p.pop('_old_accounts',None)
-  if old is None:raise ValueError('MoSPI legacy national accounts missing')
-  for vintage in (old,_india_gdp(body,p['series'],p['base_new'])):
-   for d,v in vintage.items():
-    comparator=vintage.get(offset(d,-12))
-    if comparator:pts[d]=(v/comparator-1)*100
+  # The ministry emptied its closed 2011-12 base on 31 Dec 2026 (HTTP 200, "No Data Found"): its growth rates, as last
+  # published, stand in the map and give way wherever the current base has a rate.
+  pts.update(p['closed_base_growth']);vintage=_india_gdp(body,p['series'],p['base_new'])
+  for d,v in vintage.items():
+   comparator=vintage.get(offset(d,-12))
+   if comparator:pts[d]=(v/comparator-1)*100
  elif typ=='in_cpi_full':
   back=p.pop('_legacy_back',None);archive=p.pop('_legacy_current',None)
   if archive is None or back is None:raise ValueError('Discontinued CPI history has not been loaded')
@@ -183,9 +183,6 @@ def discover(body,row):
   number=parse_qs(urlsplit(matches[0]).query)['PRID'][0]
   if not number.isdigit():raise ValueError('Unexpected PIB release ID')
   return 'https://www.pib.gov.in/PressReleasepage.aspx?PRID='+number+'&lang=1&reg=3'
- if p['kind']=='in_gdp':
-  p['_old_accounts']=_india_gdp(body,p['series'],p['base_old'])
-  return p['live_url']
  if p['kind']=='in_cpi_full':
   p['_legacy_back']=_india_records(body,'2012')
   return p['archive_current']
