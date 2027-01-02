@@ -119,7 +119,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [62](docs/status/62.md) · Fri 8 Jan · AAII: has its spreadsheet caught up? The last two weeks were entered by hand.
 - Voices and Questions stay visible, marked paused since 22 Dec (his card 31 Dec, [62](docs/status/62.md)).
 - [136](docs/status/136.md) · Sun 3 Jan · Compare Gemini's web searches with Antigravity's; first daily double reading for unique views by Neon, after the 07:50 chat.
-- [169](docs/status/169.md) · Sun 3 Jan · Library of past shows back to January 2026 is complete (20,484); Antigravity reads it until 05:46, Neon to Wed 6 Jan.
+- [170](docs/status/170.md) · Sun 3 Jan · Library of past shows back to January 2026 is complete (20,484); Antigravity reads it until 05:46, Neon to Wed 6 Jan.
 - [153](docs/status/153.md) · 30 Dec · First full Opus email with post charts checked; waiting for his verdict on the News pages.
 - [157](docs/status/157.md) · 30 Dec · 31 Dec: two readers, two writers, 25 items a page, only those checked, aim 5 minutes.
 - [134](docs/status/134.md), [140](docs/status/140.md) · 30 Dec after 22:00 · Reconcile the proposed high/max test and scoring with Hybrid’s retirement before any build.
@@ -130,6 +130,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [165](docs/status/165.md) · 31 Dec · Seasonality > Attention signals: any 10 sessions of the year, or next 50, 100, 250, at his 90% filter, or 5 of 5 in the last 5 years. Open: reasons for its "Why" column.
 - [167](docs/status/167.md) · 1 Jan · Every link of both News pages is tapped daily at 08:57 SGT from Sat 2 Jan, after they are up; faults are repaired, he hears only of what cannot be.
 - [168](docs/status/168.md) · 1 Jan · Closes behind the Brief are fetched and checked Tue to Sat 06:08 SGT, Interactive Brokers where the official source is late; first run done 2 Jan.
+- [169](docs/status/169.md) · 2 Jan · Alt data that speakers on shows name: five free series on the Alt data tab, and a daily search for the second speaker on the same number. Open: first read of the 15 January US tax payments, Fri 22 Jan.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.
 - [78](docs/status/78.md) · 1 Jan · Score D10b through 31 Dec. Put available updates in the 3 Jan brief.

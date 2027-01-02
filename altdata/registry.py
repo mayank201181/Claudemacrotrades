@@ -260,3 +260,57 @@ SERIES.append(dict(
     why="Monthly USD orders received by Taiwan firms, released around the 20th of the next month. "
         "Look for changes versus a year ago. Offshore production, pricing, holiday timing and cancellations "
         "can separate orders from domestic shipments. Nominal levels trend, so level alerts are off."))
+
+
+# --- Numbers that speakers on the shows we read say they watch (2 Jan 2027, owner's ask), where a free source exists ---
+
+def _bn(s):
+    return s / 1000.0
+
+
+def _yoy(s):
+    """Monthly index to % YoY, dated at month end."""
+    import pandas as pd
+    m = s.copy()
+    m.index = pd.to_datetime(m.index) + pd.offsets.MonthEnd(0)
+    g = (100 * (m / m.shift(12) - 1))[m.index.to_series().diff(12).dt.days.between(360, 370)].dropna()
+    return pd.Series(g.values, index=g.index.date)
+
+
+_DTS = dict(country="US", group="US income and taxes", kind="level", better="up", max_lag=20,
+            source="US Treasury Daily Treasury Statement (FiscalData API)",
+            url="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/",
+            touches="UST bill supply and the quarterly refunding, UST 10y, USD, SPX")
+SERIES += [
+    dict(_DTS, id="dts_nonwithheld", name="US income tax not withheld from pay, last four months", unit="% YoY",
+         fetch=lambda: dts.nonwithheld_growth(1), params=dict(pct_start=dt.date(2007, 1, 1), window_days=490, stride=7),
+         why="Estimated payments and balances due: capital gains, bonuses, business income, so the quickest cash read of "
+             "the wealth effect and of the deficit. Base trap: Los Angeles wildfire relief moved 2025 payments to 15 "
+             "October 2025, which lifts late 2025 and depresses the comparison for late 2026. Read it beside the two-year "
+             "line. Held from the 10th to the 23rd around each instalment."),
+    dict(_DTS, id="dts_nonwithheld_2y", name="US income tax not withheld from pay, yearly pace over two years",
+         unit="% a year", fetch=lambda: dts.nonwithheld_growth(2),
+         params=dict(pct_start=dt.date(2008, 1, 1), window_days=855, stride=7),
+         why="The same four-month sum against two years earlier, as a yearly pace: looks through one-off shifts in last "
+             "year's due dates. A fall here as well as in the one-year line is the real warning."),
+    dict(id="indeed_us_new", name="Indeed new job postings, US", group="Labour demand", country="US", kind="level",
+         fetch=lambda: indeed.fetch("US", "new postings"), unit="index, 1 Feb 2020 = 100 (SA)", better="up", max_lag=16,
+         params=dict(yoy_lag_days=364, pct_start=dt.date(2020, 2, 1), base=100.0, change_days=91, stride=7, window_days=7),
+         source="Indeed Hiring Lab (CC BY 4.0)", url="https://github.com/hiring-lab/job_postings_tracker",
+         touches="UST 2y, Fed path, USD",
+         why="Postings on Indeed for seven days or less. Total postings can rise because old adverts stay up; new ones "
+             "falling while the total rises means slower hiring, not more demand."),
+    dict(id="ppi_bankruptcy", name="US producer price: bankruptcy and other commercial lawyers", group="US credit stress",
+         country="US", kind="level", fetch=lambda: _yoy(fred.fetch("PCU541110541110903")), unit="% YoY", better="down",
+         max_lag=54, params=dict(pct_start=dt.date(2015, 12, 1)),
+         source="US Bureau of Labor Statistics via FRED (PCU541110541110903)",
+         url="https://fred.stlouisfed.org/series/PCU541110541110903", touches="HY and CCC spreads, Russell 2000, UST 2y",
+         why="What lawyers charge for bankruptcy and other business work: demand for restructurings. The index also covers "
+             "other commercial work and law-firm fee inflation, so only an acceleration says something."),
+    dict(id="fed_custody", name="Treasuries held at the New York Fed for foreign central banks", group="Dollar funding",
+         country="US", kind="level", fetch=lambda: _bn(fred.fetch("WMTSECL1")), unit="$bn", better="up", max_lag=12,
+         params=dict(pct_start=dt.date(2010, 1, 1)), source="Federal Reserve H.4.1 via FRED (WMTSECL1)",
+         url="https://fred.stlouisfed.org/series/WMTSECL1", touches="USD/Asia, JPY, CNH, UST 5-10y, cross-currency basis",
+         why="Wednesday level, face value. A falling level often goes with a rising dollar, when foreign central banks sell "
+             "Treasuries to support their currencies. Moves to other custodians look the same."),
+]

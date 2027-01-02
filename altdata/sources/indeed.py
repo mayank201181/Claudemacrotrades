@@ -10,9 +10,9 @@ from .http import get
 RAW = "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/{c}/aggregate_job_postings_{c}.csv"
 
 
-def fetch(country):
+def fetch(country, variable="total postings"):
     df = pd.read_csv(io.StringIO(get(RAW.format(c=country)).text))
-    df = df[df["variable"] == "total postings"]
+    df = df[df["variable"] == variable]
     s = pd.Series(pd.to_numeric(df["indeed_job_postings_index_SA"], errors="coerce").values,
                   index=[dt.date.fromisoformat(x) for x in df["date"]]).dropna()
     if len(s) < 500:

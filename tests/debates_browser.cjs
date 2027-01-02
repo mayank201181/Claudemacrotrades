@@ -12,7 +12,7 @@ const DATA = real ? JSON.parse(fs.readFileSync(real, 'utf8')) : {
   themes: [
     { k: 'quiet', name: 'Quiet', q: 'Still here?', sides: [{ t: 'Yes', why: [] }, { t: 'No', why: [] }], voices: [v('Kim', 'a', [], ago(90))] },
     { k: 'zebra', name: 'Zebra prices', q: 'Up or down?', sides: [{ t: 'Up', why: [['a2', 'Rain'], ['a1', 'Fewer zebras <b>now</b>'], ['a3', 'Nobody says this']] }, { t: 'Down', why: [['b1', 'More zebras']] }],
-      voices: [v('Ann', 'a', ['a1', 'a2'], ago(7)), v('Bob', 'a', ['a1'], ago(5), { since: '2025-03-04', y: 'Saw <i>none</i> at the zoo.' }), v('Cid', 'a', ['a1'], ago(17), { was: 'down on rain', c: ago(3) }),
+      voices: [v('Ann', 'a', ['a1', 'a2'], ago(7)), v('Bob', 'a', ['a1'], ago(5), { since: '2025-03-04', y: 'Saw <i>none</i> at the zoo.' }), v('Cid', 'a', ['a1'], ago(17), { was: 'down on rain', c: ago(17), o: ago(3) }),
         ...'DEFG'.split('').map((n, i) => v(n + 'x', 'a', [], ago(26 - i), { u: 'javascript:alert(1)', y: ['', 'none', 'unread', 'Price.'][i] })), v('Zed', 'a', ['a2'], ago(40), { was: 'down' }), v('Hal', 'b', ['b1'], ago(6), { since: '2024-01-02' })] },
     { k: 'okapi', name: 'Okapi', q: 'Rare?', track: [{ t: 'Odds <i>', v: '9%', d: ago(1), u: 'https://example.test/o' }, { t: 'Herds', v: '4', d: ago(6), u: 'javascript:alert(1)' }], sides: [{ t: 'Yes', why: [] }, { t: 'No', why: [] }], voices: [v('Ida', 'a', [], ago(3)), v('Jo', 'b', [], ago(33))] },
   ],
@@ -23,7 +23,7 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
   c('zebra', 'Again', 'a', 'a', ago(0)), c('zebra', 'Newcomer', 'a', 'n', ago(0), { y: 'Saw <i>two</i>.' }), c('zebra', 'Reasoner', 'b', 'r', ago(0), { r: ['b1'], f: ['b1'] }), c('zebra', 'Turner', 'b', 'c', ago(0), { was: 'up', u: 'javascript:alert(1)' }),
   c('okapi', 'Yesterday', 'b', 'p', ago(1)), c('zebra', 'Older', 'a', '', ago(9)), ...'1234567'.split('').map((i) => c('okapi', `Week${i}`, 'a', 'n', ago(4)))],
   few: [{ id: 'one', k: 'zebra', x: '', t: 'Zebras <i>fly</i>.', q: 'They <i>do</i> fly.', c: 'Look up.', p: 'Not checked.', r: ['zebra:a2'], o: 'none', ot: 'Nobody else.', ou: 'javascript:alert(1)', w: [{ n: 'Solo', a: 'Zoo', d: ago(2), u: 'https://example.test/s' }] },
-    { id: 'two', k: '', x: 'Gnus', t: 'Gnus wait.', c: 'Ask.', p: 'No.', o: 'open', ot: '', ou: '', w: [{ n: 'Duo', a: '', d: ago(1), u: '', was: 'gnus <i>run</i>' }] },
+    { id: 'two', k: '', x: 'Gnus', t: 'Gnus wait.', c: 'Ask.', p: 'No.', o: 'open', ot: '', ou: '', w: [{ n: 'Duo', a: '', d: ago(1), u: '', o: ago(0), was: 'gnus <i>run</i>' }] },
     { id: 'told', k: 'zebra', x: '', t: 'Old news.', c: 'Read.', p: 'Yes.', o: 'known', ot: 'In the press.', ou: 'https://example.test/p', w: [{ n: 'Late', a: '', d: ago(1), u: '' }] },
     { id: 'three', k: 'okapi', x: '', t: 'Okapi run.', c: 'Count.', p: 'No.', o: 'none', ot: '', ou: '', w: ['P', 'Q', 'R'].map((n) => ({ n, a: '', d: ago(1), u: '' })) },
     { id: 'isle', k: '', x: 'Borneo apes', t: 'Apes swim.', c: 'Look.', p: 'No.', o: 'none', ot: '', ou: '', w: [{ n: 'Swimmer', a: '', d: ago(1), u: '' }] },
@@ -164,6 +164,7 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       assert.deepEqual(await p.$$eval('.db-why[open] li > div:first-child > b', (x) => x.map((y) => y.textContent)), ['Bob', 'Ann', 'Cid']);
       const names = (i) => p.$$eval('.db-two', (x, i) => [...x[i].querySelectorAll('section:first-child li > div:first-child > b')].map((y) => y.textContent), i);
       assert.deepEqual(await names(1), ['Cid', 'Bob', 'Ann', 'Gx', 'Fx', 'Ex'], 'a changed mind first, then the newest, six at a time');
+      assert.equal(await p.$$eval('.db-meta', (x) => x.filter((y) => /show out \d/.test(y.textContent)).every((y) => /Zoo Weekly · \d+ \w{3}, show out \d+ \w{3}/.test(y.textContent)) && x.some((y) => /show out/.test(y.textContent))), true, 'a show that came out later names both days');
       await p.click('[data-more="zebra|new0"]');
       assert.deepEqual((await names(1)).slice(-2), ['Dx', 'Zed'], 'an old view last, a changed mind or not');
       assert.equal(await p.locator('.db-two >> nth=1').locator('.db-old').count(), 1);

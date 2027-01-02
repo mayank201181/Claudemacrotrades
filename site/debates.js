@@ -54,7 +54,7 @@
   const talked = (t) => t.voices.filter((v) => age(v.d) <= LIVELY).length;
   const side = (t, i) => t.voices.filter((v) => v.s === 'ab'[i]);
   // A mind changed in the last two weeks first, then by date; old views last.
-  const turned = (v) => !!v.was && age(v.c || v.d) <= LIVELY;
+  const turned = (v) => !!v.was && age((!v.c || v.c === v.d) && v.o ? v.o : v.c || v.d) <= LIVELY;
   const latest = (vs) => [...vs].sort((a, b) => old(a) - old(b) || turned(b) - turned(a) || newest(a, b));
   const longest = (vs) => vs.filter((v) => v.since).sort((a, b) => a.since.localeCompare(b.since) || newest(a, b));
   function reasons(t, i) {
@@ -67,7 +67,7 @@
   const own = (v) => (v.y && v.y !== 'none' && v.y !== 'unread' ? v.y : '');
 
   function voice(t, v, esc) {
-    const date = safe(v.u) ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${day(v.d)}</a>` : day(v.d);
+    const date = said(v, esc);
     const held = v.since ? ` · same view since ${month(v.since)}` : '';
     return `<li><div><b>${esc(v.n)}</b> <span class="db-meta">${v.a ? `${esc(v.a)} · ` : ''}${date}${held}</span>${old(v) ? ' <span class="db-old">old view</span>' : ''}</div>
       <div>${esc(v.t)}</div>${own(v) ? `<div class="db-because"><b>Why:</b> ${esc(own(v))}</div>` : ''}${v.was ? `<div class="db-was">Changed. Was: ${esc(v.was)}</div>` : ''}</li>`;
@@ -142,7 +142,8 @@
   const switcher = () => `<div class="seg db-sub" role="group" aria-label="Themes view"><button type="button" data-sub="" class="${ui.sub ? '' : 'active'}">Themes</button><button type="button" data-sub="recent" class="${ui.sub === 'recent' ? 'active' : ''}">Recent</button><button type="button" data-sub="rare" class="${ui.sub === 'rare' ? 'active' : ''}">Unique views</button></div>`;
   const groups = () => (split() ? `<div class="seg db-sub" role="group" aria-label="Global macro or local">${[['global', 'Global macro'], ['local', 'Local']].map(([g, w]) => `<button type="button" data-group="${g}" class="${ui.g === g ? 'active' : ''}" aria-pressed="${ui.g === g}">${w}</button>`).join('')}</div>` : '');
   const text = (t, v, c) => t.sides['ab'.indexOf(v.s)]?.why.find((w) => w[0] === c)?.[1];
-  const said = (v, esc) => (safe(v.u) ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${day(v.d)}</a>` : day(v.d));
+  // d = the day it was said; o = the day the show came out, when that was later (his words, 2 Jan 2027, 09:16: dates on every view).
+  const said = (v, esc) => { const w = `${day(v.d)}${v.o ? `, show out ${day(v.o)}` : ''}`; return safe(v.u) ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">${w}</a>` : w; };
   function comment(t, v, esc) {
     const sd = t.sides['ab'.indexOf(v.s)], points = v.r.map((c) => [text(t, v, c), v.f?.includes(c)]).filter((x) => x[0]);
     return `<li><div><b>${esc(v.n)}</b> <span class="db-meta">${v.a ? `${esc(v.a)} · ` : ''}${esc(v.x)} · ${said(v, esc)}</span></div>

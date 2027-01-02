@@ -46,6 +46,16 @@ input bundle carries it inside 2g (Gemini Carbon, Neon, Pipeline Neon). Desk hea
   - **US withheld income and payroll taxes** (Daily Treasury Statement, FiscalData API; Federal Tax Deposits table to
     13 Feb 2023 spliced with the redesigned statement from 14 Feb 2023; weeks ending Friday).
   - Indeed postings for Ireland, Italy, Spain, Netherlands.
+- 2 Jan 2027 (owner's ask: track the alt data that speakers on shows watch). A number enters when a speaker names it as
+  evidence and a free source with history exists:
+  - **Income tax not withheld from pay** (Daily Treasury Statement): four-month sum against a year earlier, and the yearly
+    pace over two years. The pair matters: the IRS moved Los Angeles wildfire payments of 2025 to
+    [15 October 2025](https://www.irs.gov/newsroom/irs-california-wildfire-victims-qualify-for-tax-relief-various-deadlines-postponed-to-oct-15),
+    so the one-year line for late 2026 falls on a high base. Readings are held from the 10th to the 23rd around an instalment.
+  - **Indeed new postings, US** beside the total; **producer price of bankruptcy and other commercial lawyers** (% YoY);
+    **Treasuries in custody at the New York Fed for foreign central banks**.
+  - Named but not added, no free history: token prices and GPU rental (Silicon Data, Bloomberg), Bloomberg's bankruptcy
+    count, Epiq Chapter 11 filings.
 - Each registry entry carries `touches` (the markets it bears on). The summary starts with **ALERTS**: daily series
   with the 28-day YoY at the 95th/5th percentile of its own history and the 91-day on the same side (80th/20th), or a
   28-day YoY sign change in the last 14 days that leaves it at least 2% from zero; weekly series at the 90th/10th on
