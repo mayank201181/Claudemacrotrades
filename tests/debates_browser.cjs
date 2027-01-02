@@ -23,6 +23,9 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
   c('zebra', 'Again', 'a', 'a', ago(0)), c('zebra', 'Newcomer', 'a', 'n', ago(0), { y: 'Saw <i>two</i>.' }), c('zebra', 'Reasoner', 'b', 'r', ago(0), { r: ['b1'], f: ['b1'] }), c('zebra', 'Turner', 'b', 'c', ago(0), { was: 'up', u: 'javascript:alert(1)' }),
   c('okapi', 'Yesterday', 'b', 'p', ago(1)), c('zebra', 'Older', 'a', '', ago(9)), ...'1234567'.split('').map((i) => c('okapi', `Week${i}`, 'a', 'n', ago(4)))],
   who: { solo: 'Always <i>against</i> zebras' },
+  radar: { d: ago(0), read: 'Read so far: all.', moves: [{ id: 'old', t: 'Gnus run', from: ago(90), to: ago(80), what: '1 to 2', why: 'Rain.', src: [], views: [] },
+    { id: 'fall', t: 'Zebras <i>fall</i>', from: ago(40), to: ago(30), what: '99 to 96', why: 'Lions.', src: [{ t: 'Zoo', u: 'https://example.test/z' }, { t: 'Bad', u: 'javascript:alert(1)' }], crowd: 'Up.',
+      views: [{ n: 'Solo', a: 'Zoo', d: ago(41), u: 'https://example.test/s', t: 'They <i>fall</i>.', y: 'Lions wake.', q: 'Down <i>they</i> go.', s: 'with', f: { mk: 'Zebra index', from: ago(40), lvl: '99', ch: ['−3.0%', null, null], bad: '+0.5%', badd: ago(38) } }, { n: 'Wrong', a: '', d: ago(42), u: '', t: 'They rise.', y: '', s: 'against' }] }] },
   few: [{ id: 'one', k: 'zebra', x: '', t: 'Zebras <i>fly</i>.', q: 'They <i>do</i> fly.', c: 'Look up.', p: 'Not checked.', r: ['zebra:a2'], o: 'none', ot: 'Nobody else.', ou: 'javascript:alert(1)', w: [{ n: 'Solo', a: 'Zoo', d: ago(2), u: 'https://example.test/s' }] },
     { id: 'two', k: '', x: 'Gnus', t: 'Gnus wait.', c: 'Ask.', p: 'No.', o: 'open', ot: '', ou: '', w: [{ n: 'Duo', a: '', d: ago(1), u: '', o: ago(0), was: 'gnus <i>run</i>' }] },
     { id: 'told', k: 'zebra', x: '', t: 'Old news.', c: 'Read.', p: 'Yes.', o: 'known', ot: 'In the press.', ou: 'https://example.test/p', w: [{ n: 'Late', a: '', d: ago(1), u: '' }] },
@@ -143,6 +146,16 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
       assert.deepEqual(await p.$$eval('.db-rare .db-person', (x) => x.map((y) => [y.closest('.db-rare').dataset.rare, y.textContent])), [['one', '(Always <i>against</i> zebras)']], 'a note on the person only where there is one');
       await p.selectOption('.db-only', 'okapi'); assert.match(await box('few'), /None here now/); await p.selectOption('.db-only', '');
       await p.click('[data-group="local"]'); assert.deepEqual(await ids('few'), ['isle'], 'a country without a theme is local'); assert.match(await box('lone'), /Fruit/); await p.click('[data-group="global"]');
+    }
+    await p.click('[data-sub="radar"]'); assert.equal(await p.locator('.debates-tab [data-group]').count(), 0, 'no Global and Local switch here');
+    await p.evaluate(() => { document.querySelectorAll('.db-part details').forEach((d) => { d.open = true; }); }); await fits('2026 check');
+    if (shots) await p.screenshot({ path: path.join(shots, `debates_radar_${w}.png`), fullPage: true });
+    if (!real) {
+      const text = (await p.innerText('.debates-tab')).replace(/\s+/g, ' ');
+      assert.deepEqual(await p.$$eval('[data-move]', (x) => x.map((y) => y.dataset.move)), ['fall', 'old'], 'newest move first');
+      assert.match(text, /2 views from before it, 1 pointing to it/); assert.match(text, /Solo Zoo \d+ \w+ \(note as of today: Always <i>against<\/i> zebras\) Why: Lions wake\./); assert.match(text, /They rise\./, 'a wrong view stays');
+      assert.match(text, /Zebra index 99 on \d+ \w+\. After 1 month: −3\.0% · 2 months: not over yet · 3 months: not over yet\. Furthest against the view on the way: \+0\.5% on/); assert.match(text, /No single market to follow/);
+      assert.equal(await p.locator('.debates-tab a[href^="javascript"], .db-part i').count(), 0);
     }
     await p.click('.db-sub [data-sub=""]');
     if (!real) {
