@@ -139,7 +139,7 @@
   const NEW = { c: 'Changed mind', r: 'New reason', p: 'Adds a reason', n: 'New voice' }, RANK = 'crpn';
   const back = (d, n) => new Date(Date.parse(d) - n * 864e5).toISOString().slice(0, 10);
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
-  const switcher = () => `<div class="seg db-sub" role="group" aria-label="Themes view"><button type="button" data-sub="" class="${ui.sub ? '' : 'active'}">Themes</button><button type="button" data-sub="recent" class="${ui.sub === 'recent' ? 'active' : ''}">Recent</button><button type="button" data-sub="rare" class="${ui.sub === 'rare' ? 'active' : ''}">Unique views</button></div>`;
+  const switcher = () => `<div class="seg db-sub" role="group" aria-label="Themes view"><button type="button" data-sub="" class="${ui.sub ? '' : 'active'}">Themes</button><button type="button" data-sub="recent" class="${ui.sub === 'recent' ? 'active' : ''}">Recent</button><button type="button" data-sub="rare" class="${ui.sub === 'rare' ? 'active' : ''}">Unique views</button><button type="button" data-sub="radar" class="${ui.sub === 'radar' ? 'active' : ''}">2026 check</button></div>`;
   const groups = () => (split() ? `<div class="seg db-sub" role="group" aria-label="Global macro or local">${[['global', 'Global macro'], ['local', 'Local']].map(([g, w]) => `<button type="button" data-group="${g}" class="${ui.g === g ? 'active' : ''}" aria-pressed="${ui.g === g}">${w}</button>`).join('')}</div>` : '');
   const text = (t, v, c) => t.sides['ab'.indexOf(v.s)]?.why.find((w) => w[0] === c)?.[1];
   // d = the day it was said; o = the day the show came out, when that was later (his words, 2 Jan 2027, 09:16: dates on every view).
@@ -220,6 +220,9 @@
       ${past}`;
   }
 
+  // The big moves of 2026 and the unique views before them: debates-radar.js, data in recent.radar. The Global and Local switch does not apply.
+  const radarView = (esc) => window.MacroDeskRadar.view(recent.radar, { esc, day, said, plural, aside, open });
+
   // Draws only when it has something new, so a refresh never moves the page under the reader.
   async function loadRecent(el, deps) {
     const was = recent;
@@ -237,7 +240,7 @@
     const t = data.themes.find((x) => x.k === ui.k), again = () => draw(el, deps);
     if (t && split() && !country()?.t?.includes(t.k)) ui.g = group(t);
     const days = Math.floor((Date.now() - Date.parse(`${data.d}T00:00:00+08:00`)) / 864e5);
-    el.innerHTML = `<div class="debates-tab">${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(data.d)}.</p>` : ''}${ui.k && t ? theme(t, deps.esc) : `${deps.recent ? switcher() : ''}${groups()}${lands(deps.esc)}${deps.recent && ui.sub ? (recent ? (ui.sub === 'rare' ? rareView : recentView)(deps.esc) : `<p class="muted" ${recentErr ? 'role="alert"' : ''}>${recentErr ? 'Comments unavailable. Tap the button again to retry.' : 'Loading comments…'}</p>`) : country() ? countryPage(country(), deps.esc, deps) : list(deps.esc)}`}</div>`;
+    el.innerHTML = `<div class="debates-tab">${days > 2 ? `<p class="db-stale">Not updated for ${days} days, since ${day(data.d)}.</p>` : ''}${ui.k && t ? theme(t, deps.esc) : `${deps.recent ? switcher() : ''}${ui.sub === 'radar' ? '' : groups() + lands(deps.esc)}${deps.recent && ui.sub ? (recent ? (ui.sub === 'radar' ? radarView : ui.sub === 'rare' ? rareView : recentView)(deps.esc) : `<p class="muted" ${recentErr ? 'role="alert"' : ''}>${recentErr ? 'Comments unavailable. Tap the button again to retry.' : 'Loading comments…'}</p>`) : country() ? countryPage(country(), deps.esc, deps) : list(deps.esc)}`}</div>`;
     const openRecent = () => loadRecent(el, deps);
     el.querySelectorAll('[data-sub]').forEach((b) => b.addEventListener('click', () => { ui.sub = b.dataset.sub; if (!ui.sub || recent) again(); if (ui.sub) openRecent(); }));
     el.querySelectorAll('[data-group]').forEach((b) => b.addEventListener('click', () => { ui.g = b.dataset.group; ui.only = ''; again(); if (ui.g === 'local' && deps.recent && !recent) loadRecent(el, deps); }));

@@ -1759,6 +1759,7 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-lands button.active { background: var(--ink); border-color: var(--ink); color: var(--panel); font-weight: 600; } .db-lands button small { color: inherit; opacity: .7; } .db-list + [data-views] { margin-top: 12px; }
 .db-newest { display: block; font-size: .85rem; color: var(--muted); } .db-why[open] .db-newest { display: none; }
 .db-tags { font-size: .8rem; }
+.db-after { margin-top: .25rem; font-size: .87rem; }
 .db-tag { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .db-turn { border-color: var(--warn); color: var(--warn); font-weight: 600; }
 @media (max-width: 480px) { .db-pick .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } }
