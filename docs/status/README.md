@@ -179,6 +179,7 @@
 | [166](166.md) | How stretched a trend is | open | In News from Sat 2 Jan where one of three measures is in its top or bottom 2%; moves of 3 sigma over 1 to 5 days too. Information, no edge in direction. |
 | [167](167.md) | Link check of the News pages | live | Every link tapped daily at 08:57 SGT after the pages are up. |
 | [168](168.md) | Latest closes for the morning Brief | open | Interactive Brokers, Tue to Sat 06:08 SGT; futures roll in March. |
+| [169](169.md) | Alt data speakers watch | live | Five series added 2 Jan. First read of the 15 January tax payments on 22 Jan. |
 
 ## Sections
 

@@ -82,14 +82,15 @@ def read(spec, res):
         change = f"{L['chg']:+.1f} pts" if L["chg"] is not None else "n/a"
         return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {change} over {L['chg_days']} days; "
                 f"level at the {ordinal_pct(L['pct'])} since Feb 2020 (pandemic excluded)")
-    unit = "pp" if spec.get("id") == "wei" else spec.get("unit", "units")
+    unit = "pp" if spec.get("id") == "wei" or spec.get("unit", "").startswith("%") else spec.get("unit", "units")  # a rate changes in points
     change = f"{L['chg']:+.2f} {unit}" if L["chg"] is not None else "n/a"
     if spec.get("id") in TRADE_VALUES:
         base = f" vs {L['yoy_date']}" if L.get("yoy_date") else ""
         return (f"YoY {pc(L['yoy'])}{base} · {change} over {L['chg_days']} days · "
                 f"level at the {ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
     prior = f"{L['value'] - L['yoy_diff']:.2f}" if L["yoy_diff"] is not None else "n/a"
-    return (f"{L['value']:.2f} vs {prior} a year ago; {change} over {L['chg_days']} days; "
+    mark = "%" if unit == "pp" else ""
+    return (f"{L['value']:.2f}{mark} vs {prior}{mark if prior != 'n/a' else ''} a year ago; {change} over {L['chg_days']} days; "
             f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
 
 
