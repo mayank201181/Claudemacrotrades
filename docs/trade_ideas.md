@@ -127,13 +127,15 @@ Futures are dated contracts with a last day in `MARKETS`. **By mid February 2027
 expects at expiry, in % of the entry price. A hedge adds `"hedge": { "covers": "", "cost": "", "saves": "", "review": "2027-01-13T14:00:00Z", "plan": "" }`. Leave out parts of `why` that say nothing. `id` is yours and never used twice. `size` is the risk in R. `bet`
 names in a few words what the idea is really a bet on; the same words for the same bet, so that the stats can add them up.
 
-## Comments in the Brief (trial, 2 to 9 Jan 2027)
+## Comments in the Brief (since 2 Jan 2027)
 
 Owner's idea, 2 Jan 2027, 18:01 SGT, and where it stands, 18:08 SGT: a part of the Brief, before Signals, in which Fable 5.2 Max and Neon say every day what the past 24 hours mean for the macro markets and for their
 own thinking. "If it impacts their trade, they may mention, they may not mention." "If it is just an excess of verbiage and of no use, then maybe we can stop it after 1 week". One sub-tab a model, newest first, days before the
 newest closed. It does not come from the Opus page and shows also when no page is up.
 
-- Written in the Asia round on weekdays: `round.ts comment --file=COMMENT.json --key=FILE` (`--dry=1` only checks). `book` gives a model its own last three comments, never the other's.
+- Twice a day on weekdays since 2 Jan 2027, 18:40 SGT (his words: "very useful ... morning 11, evening 11"): `daily` by 11:00 SGT, `evening` about 10:00 New York time, or by 10:30 when a figure comes at 10:00. When, what is read first and what it says: project file `trade_ideas/ORDER.md`.
+- `round.ts night` also writes `dashboard.txt`, the tabs that move during the day (Asia flows, 4-hour technicals, attention).
+- Posted with `round.ts comment --file=COMMENT.json --key=FILE` (`--dry=1` only checks). `book` gives a model its own last three comments, never the other's.
 - COMMENT.json: `{ "model": "fable", "slot": "daily", "comment": { "short": "", "changed": "", "news": "", "macro": "", "watch": [ { "what": "level or event", "then": "what I would do" } ], "positions": [ { "n": [1, 3], "say": "" } ], "links": [ { "t": "", "u": "https://" } ] } }`.
   Only `short` is required; leave out every part that has nothing to say. `slot` may be left out for the comment of the day; the same slot on the same day replaces it.
 - A second comment on a day with a big event: a slot of its own, such as `"evening"`.

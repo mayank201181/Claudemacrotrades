@@ -1,10 +1,10 @@
 // A round of the Trade ideas page. Node 22, no packages. The key is read from a private file and never printed.
 //   node scripts/trade_ideas/round.ts book  --model=fable --key=FILE [--out=FILE]     your own ideas: waiting, open, ended in the last 7 days
-//   node scripts/trade_ideas/round.ts night --model=fable --key=FILE --out=DIR [--since=TIME]   the New York round's reading: your book, the news since, the calendar
+//   node scripts/trade_ideas/round.ts night --model=fable --key=FILE --out=DIR [--since=TIME]   the New York round's reading: your book, the news since, the calendar, the tabs that move during the day
 //   node scripts/trade_ideas/round.ts odds  MARKET long|short STOP_ATR TARGET_ATR UNTIL   how often it happened, for any stop, target and day
 //   node scripts/trade_ideas/round.ts check --file=ROUND.json                          says what would be refused; stores nothing
 //   node scripts/trade_ideas/round.ts post  --file=ROUND.json --key=FILE               adds the count of past cases to each idea and stores the round
-//   node scripts/trade_ideas/round.ts comment --file=COMMENT.json --key=FILE [--dry=1]   the model's comment of the day; the same day again replaces it
+//   node scripts/trade_ideas/round.ts comment --file=COMMENT.json --key=FILE [--dry=1]   the model's comment; the same slot on the same day replaces it
 // ROUND.json and COMMENT.json: docs/trade_ideas.md.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { baseRate, checkIdea, EVof, type Idea, lossOf, market, weekdays } from '../../supabase/functions/_shared/ideas.ts';
@@ -27,10 +27,13 @@ if (act === 'book') {
 } else if (act === 'night') {
   // Since 08:00 in Singapore of the present Singapore trading day, when the morning package closed, unless told otherwise.
   const start = new Date(Date.now() - 4 * 3600000 + 8 * 3600000).toISOString().slice(0, 10), since = o.since || `${start}T08:00:00+08:00`;
-  const [book, news, next] = await Promise.all([call({ key: key(), act: 'book', model: o.model }), call({ key: key(), act: 'news', model: o.model, since }),
-    fetch('https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/events-data/next48h.txt').then((r) => (r.ok ? r.text() : 'CALENDAR NOT AVAILABLE'))]);
+  const raw = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades', tabs = [['ASIA FLOWS', 'asiaflows-data/asiaflows_summary.txt'], ['TECHNICALS, 4 HOURS', 'technicals-h4-data/h4_digest.txt'], ['ATTENTION', 'attention-data/desk_attention.txt']];
+  const text = (f: string, no: string) => fetch(`${raw}/${f}`, { signal: AbortSignal.timeout(30000) }).then((r) => (r.ok ? r.text() : no)).catch(() => no);
+  const [book, news, next, ...tab] = await Promise.all([call({ key: key(), act: 'book', model: o.model }), call({ key: key(), act: 'news', model: o.model, since }),
+    text('events-data/next48h.txt', 'CALENDAR NOT AVAILABLE'), ...tabs.map(([, f]) => text(f, 'NOT AVAILABLE'))]);
   mkdirSync(o.out, { recursive: true });
   writeFileSync(`${o.out}/book.json`, JSON.stringify(book, null, 1)); writeFileSync(`${o.out}/calendar.txt`, next);
+  writeFileSync(`${o.out}/dashboard.txt`, tabs.map(([n], i) => `=== ${n} (its first lines say when it was made)\n${tab[i].trim()}`).join('\n\n') + '\n');
   writeFileSync(`${o.out}/news.txt`, news.news.map((n: { at: string; subject: string; text: string }) => `=== ${n.subject} (${n.at})\n${n.text}`).join('\n\n'));
   console.log(`${book.ideas.length} ideas in the book, ${news.news.length} mails since ${since}, calendar ${next.split('\n')[1] ?? ''}`);
 } else if (act === 'odds') {
