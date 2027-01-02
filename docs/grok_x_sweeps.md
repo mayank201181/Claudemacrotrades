@@ -43,7 +43,7 @@ news; only the daily Themes update (10:37 SGT) reads them.
 
 | Routine | When (SGT) | Subject starts | X calls |
 |---|---|---|---|
-| X Voices daily | daily about 09:37, in by 10:10 | X VOICES — daily | up to 80 from 2 Jan 2027, for 154 accounts (60 from 30 Dec, 40 on 29 Dec, 12 until 28 Dec, for 115) |
+| X Voices daily | daily about 09:37, in by 10:10 | X VOICES — daily | up to 80 from 2 Jan 2027, for 172 accounts (60 from 30 Dec, 40 on 29 Dec, 12 until 28 Dec, for 115) |
 | X Voices, the rest of the three months | daily about 06:30 (11:15 until 27 Dec), until all 96 accounts are read | X VOICES — add | up to 250 a day from 31 Dec 2026, stops at 150 left (80 until 30 Dec) |
 
 - WHY 06:30 (moved 27 Dec 2026, 18:00 SGT, the coordinator's choice, not the owner's words): what is left at that hour
