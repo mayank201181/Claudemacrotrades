@@ -17,6 +17,7 @@
      few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), q?: exact words, c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
        (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u, was?: what this person
        thought before, when he says he changed his mind }] }],
+     l?: 1 = left out of the Brief's Unique tab; g on each name = the day it counts on.
      m?: { n: people giving the reason, of: people on the subject, t: the same in words, d: counted on } on a `few` entry, where somebody counted it over all shows.
      up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that few people gave on that day and more give now.
    GLOBAL MACRO AND LOCAL (his ask, 1 Jan 2027, 23:01: "we need all the above on both global macro and also local macro or micro things"): a theme
@@ -206,7 +207,9 @@
     const mine = (k, x) => (k ? themesIn().some((t) => t.k === k) && wanted(k) : country() ? land(x) === country().c : !ui.only && (!split() || (land(x) ? 'local' : 'global') === ui.g));
     const last = (x) => x.w.reduce((m, v) => (v.d > m ? v.d : m), ''), byDate = (a, b) => last(b).localeCompare(last(a));
     const cur = (x) => x.w.filter((v) => !old(v)).length, days2 = here ? null : chosenDays(), inside = (d) => !days2 || (d >= days2[0] && d <= days2[1]);
-    const every = few.filter((x) => mine(x.k, x.x)).sort(byDate), items = every.filter((x) => x.w.some((v) => inside(counts(v))));
+    const every = few.filter((x) => mine(x.k, x.x)).sort(byDate), held = every.filter((x) => x.w.some((v) => inside(counts(v))));
+    // With days chosen the list matches the Brief's Unique tab; what that tab leaves out (x.l) stands in a box of its own, so nothing is hidden.
+    const items = held.filter((x) => !(days2 && x.l)), apart = held.filter((x) => days2 && x.l);
     // A reason on a theme's page belongs to a period when somebody in it gave the reason then, by the day the comment was collected.
     const got = new Map((recent.rows || []).map((v) => [`${v.k}|${v.n}|${v.d}`, v.g])), lately = (k, w) => !days2 || w.some((v) => inside(got.get(`${k}|${v.n}|${v.d}`) || v.o || v.d));
     const size = Object.fromEntries(data.themes.map((t) => [t.k, new Set(now(t.voices).map((v) => v.n)).size]));
@@ -236,9 +239,9 @@
     const late = days > 2 ? `<p class="db-stale">${here ? 'Unique views not' : 'Not'} updated for ${days} days, since ${day(recent.d)}.</p>` : '';
     if (here) return late + first + told + spread([]) + wide([]) + past;
     return `<div class="db-pick">${pickDays(esc)}${pickTheme(esc)}</div>${late}
-      ${days2 ? `<p class="small db-days"><b>${days2[0] === days2[1] ? day(days2[0]) : `${day(days2[0])} to ${day(days2[1])}`}:</b> ${items.length} of ${every.length} chosen reasons. A reason counts on the day it came in, or on the day it was said when that was more than a week earlier.</p>` : ''}
+      ${days2 ? `<p class="small db-days"><b>${days2[0] === days2[1] ? day(days2[0]) : `${day(days2[0])} to ${day(days2[1])}`}:</b> ${held.length} of ${every.length} chosen reasons. A reason counts on the day it came in, or on the day it was said when that was more than a week earlier.</p>` : ''}
       <p class="small muted">Reasons that few of the people we follow give, chosen by reading: one or two people, or up to about 5% of those who spoke on the subject in the last 30 days. It is the reason that is unique; the view itself can be a common one. Few saying it here does not prove that the market does not know it, so we also look each one up once on the web. Updated ${day(recent.d)}.</p>
-      ${first}${told}
+      ${first}${told}${apart.length ? box('apart', 'Not in the Brief', apart.length, 'Ordinary points, or written about widely by banks and the press.', fold('apart', 'Show them', apart.length, cards(apart))) : ''}
       ${spread(up)}
       ${wide(crowd)}
       ${lone.length ? box('lone', 'Every other reason that few people give', lone.length, 'Straight from the themes, not chosen: many are ordinary points that few happened to mention.', data.themes.map((t) => [t, lone.filter((r) => r.t === t)]).filter((x) => x[1].length).map(([t, rs]) => fold(`lone|${t.k}`, esc(t.name), rs.length, `<ul class="db-voices">${rs.map((r) => `<li><span class="db-in-${'ab'[r.i]}">${esc(t.sides[r.i].t)}</span>: ${esc(r.text)}<div>${who(r.w, esc)}</div></li>`).join('')}</ul>`)).join('')) : ''}
