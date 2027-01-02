@@ -15,7 +15,8 @@
    UNIQUE VIEWS (named Rare views until 2 Jan 2027, his words; the code keeps `rare`; his ask, 1 Jan 2027, 22:47: an argument "which only one or two people are giving as of now" is where "the variant perception comes
    from"), from the same answer:
      few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), q?: exact words, c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
-       (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u }] }],
+       (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u, was?: what this person
+       thought before, when he says he changed his mind }] }],
      up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that went from one or two people to three or more.
    GLOBAL MACRO AND LOCAL (his ask, 1 Jan 2027, 23:01: "we need all the above on both global macro and also local macro or micro things"): a theme
    carries g: 'global' | 'local', and one switch holds for all three views. Countries without a theme come with the themes:
@@ -189,8 +190,8 @@
     const mine = (k, x) => (k ? themesIn().some((t) => t.k === k) && wanted(k) : country() ? land(x) === country().c : !ui.only && (!split() || (land(x) ? 'local' : 'global') === ui.g));
     const last = (x) => x.w.reduce((m, v) => (v.d > m ? v.d : m), ''), byDate = (a, b) => last(b).localeCompare(last(a));
     const cur = (x) => x.w.filter((v) => !old(v)).length, items = few.filter((x) => mine(x.k, x.x)).sort(byDate);
-    const card = (x) => `<li class="db-rare" data-rare="${esc(x.id)}"><div class="db-tags"><span class="db-tag">${esc(x.k ? name(x.k) : land(x.x) || `No theme yet: ${x.x}`)}</span> ${x.o === 'none' ? '<span class="db-tag db-turn">Hardly found elsewhere</span>' : x.o === 'open' ? '<span class="db-tag">Not searched elsewhere yet</span>' : ''}</div>
-      <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>${x.q ? `<details class="db-quote" data-key="${esc(`rare|q|${x.id}`)}" ${open.has(`rare|q|${x.id}`) ? 'open' : ''}><summary>In their words</summary>${esc(x.q)}</details>` : ''}
+    const card = (x) => `<li class="db-rare" data-rare="${esc(x.id)}"><div class="db-tags"><span class="db-tag">${esc(x.k ? name(x.k) : land(x.x) || `No theme yet: ${x.x}`)}</span> ${x.o === 'none' ? '<span class="db-tag db-turn">Hardly found elsewhere</span>' : x.o === 'open' ? '<span class="db-tag">Not searched elsewhere yet</span>' : ''}${x.w.some((v) => v.was) ? ' <span class="db-tag db-turn">Changed mind</span>' : ''}</div>
+      <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>${x.w.filter((v) => v.was).map((v) => `<div class="db-was">Changed${x.w.length > 1 ? `, ${esc(v.n)}` : ''}. Was: ${esc(v.was)}</div>`).join('')}${x.q ? `<details class="db-quote" data-key="${esc(`rare|q|${x.id}`)}" ${open.has(`rare|q|${x.id}`) ? 'open' : ''}><summary>In their words</summary>${esc(x.q)}</details>` : ''}
       <div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
       ${x.ot ? `<div class="db-because"><b>Elsewhere:</b> ${esc(x.ot)}${safe(x.ou) ? ` <a href="${esc(x.ou)}" target="_blank" rel="noopener">Source</a>` : ''}</div>` : ''}</li>`;
     const live = items.filter((x) => cur(x) > 0 && cur(x) <= 2), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => !cur(x));
