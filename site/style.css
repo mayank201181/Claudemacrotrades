@@ -1782,7 +1782,9 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-tags { font-size: .8rem; }
 .db-tag { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .db-turn { border-color: var(--warn); color: var(--warn); font-weight: 600; }
-@media (max-width: 480px) { .db-pick .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } }
+@media (max-width: 480px) { .db-pick .seg { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; } .db-pick .db-spans { grid-template-columns: repeat(5, 1fr); } .db-spans button { padding-left: .2rem; padding-right: .2rem; } }
+.db-range { display: flex; flex-wrap: wrap; gap: .4rem .8rem; }
+@media (max-width: 480px) { .db-range { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .db-range label { min-width: 0; } .db-range input { display: block; box-sizing: border-box; width: 100%; min-width: 0; } }
 @media (max-width: 700px) { .db-two { grid-template-columns: 1fr; } }
 
 /* Watch · Money due */

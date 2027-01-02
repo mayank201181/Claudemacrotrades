@@ -17,6 +17,7 @@
      few: [{ id, k: theme or '', x: subject when no theme fits, t: argument, r: reasons on the page that say the same ('spx:b7'), q?: exact words, c: how to check it, p: is it priced, o: 'known' | 'none' | 'open'
        (one web search outside our sources: known there, not found, not searched yet), ot: what it found, ou: its link, w: [{ n, a, d, u, was?: what this person
        thought before, when he says he changed his mind }] }],
+     l?: 1 = left out of the Brief's Unique tab; g on each name = the day it counts on.
      m?: { n: people giving the reason, of: people on the subject, t: the same in words, d: counted on } on a `few` entry, where somebody counted it over all shows.
      up: [{ k, c: reason, was: people on the day `on`, w }]   reasons that few people gave on that day and more give now.
    GLOBAL MACRO AND LOCAL (his ask, 1 Jan 2027, 23:01: "we need all the above on both global macro and also local macro or micro things"): a theme
@@ -34,7 +35,7 @@
   const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
   let data = null, dataAt = 0, gen = 0, listTop = 0;
   // ui: the theme on screen; Themes or Recent, and its period, day and theme
-  const ui = { k: '', sub: '', g: 'global', win: 1, date: '', only: '' }; // only: a theme, or '@' and a country
+  const ui = { k: '', sub: '', g: 'global', win: 1, date: '', only: '', span: 0, from: '', to: '' }; // only: a theme, or '@' and a country; span, from, to: the days chosen in Unique views, 0 = all
   let canRecent = false, recent = null, recentAt = 0, recentErr = false;
   const open = new Set(); // reasons and long lists the reader opened
 
@@ -186,6 +187,15 @@
   // point, that might qualify as unique"), and it is the reason that is unique, not the view. Of the people who spoke on the subject in the last 30 days: one or two people, or up to
   // about 5% = unique ('u'); up to about 15% = spreading ('s'); more = widely held ('w', from five people, so 3 of 17 is not called that). Our numbers, a guide: every argument stays on the page.
   const level = (n, of) => (n <= 2 || (of && n / of <= 0.05) ? 'u' : !of || n < 5 || n / of <= 0.15 ? 's' : 'w');
+  // THE DAYS (his ask, 2 Jan 2027, 19:41: "the reader can actually select the dates ... he can also select 2, 3, 4, 5 days"): quick buttons, one day, or a first and a last day. A name counts on
+  // its day `g` (few_days.py in the project files: the day it was added, or said when that was more than a week earlier), the same day the Brief's Unique tab uses. Which box an argument stands
+  // in is always judged over the last 30 days, never within the chosen days.
+  const SPANS = [[1, '1 day'], [3, '3 days'], [5, '5 days'], [7, '7 days'], [0, 'All']];
+  const counts = (v) => v.g || v.o || v.d;
+  const lastDay = () => (recent.few || []).flatMap((x) => x.w.map(counts)).reduce((m, d) => (d > m ? d : m), recent.d);
+  const chosenDays = () => { const a = ui.from, b = ui.to || ui.from; return a ? (a <= b ? [a, b] : [b, a]) : ui.span ? [back(lastDay(), ui.span - 1), lastDay()] : null; };
+  const pickDays = (esc) => `<div class="seg db-spans" role="group" aria-label="Days">${SPANS.map(([n, w]) => `<button type="button" data-span="${n}" class="${!ui.from && ui.span === n ? 'active' : ''}" aria-pressed="${!ui.from && ui.span === n}">${w}</button>`).join('')}</div>
+      <div class="db-range"><label>Day <input type="date" class="db-from" max="${esc(lastDay())}" value="${esc(ui.from)}"></label> <label>to (optional) <input type="date" class="db-to" max="${esc(lastDay())}" value="${esc(ui.to)}" ${ui.from ? '' : 'disabled'}></label></div>`;
   const MOST = 20; // cards shown before "Show all"
   const pickTheme = (esc) => (ui.g === 'local' && countries().length ? '' : `<label>Theme <select class="db-only"><option value="">All themes</option>${themesIn().map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>`);
   // A short note on the person, beside the name (his words, 2 Jan 2027, 11:00: bring out that somebody is always a contrarian). Only shown: it never filters, sorts or lowers a view.
@@ -196,7 +206,12 @@
     const few = recent.few || [], name = (k) => data.themes.find((t) => t.k === k)?.name, land = (x) => countries().find((c) => x && x.startsWith(c.c))?.c;
     const mine = (k, x) => (k ? themesIn().some((t) => t.k === k) && wanted(k) : country() ? land(x) === country().c : !ui.only && (!split() || (land(x) ? 'local' : 'global') === ui.g));
     const last = (x) => x.w.reduce((m, v) => (v.d > m ? v.d : m), ''), byDate = (a, b) => last(b).localeCompare(last(a));
-    const cur = (x) => x.w.filter((v) => !old(v)).length, items = few.filter((x) => mine(x.k, x.x)).sort(byDate);
+    const cur = (x) => x.w.filter((v) => !old(v)).length, days2 = here ? null : chosenDays(), inside = (d) => !days2 || (d >= days2[0] && d <= days2[1]);
+    const every = few.filter((x) => mine(x.k, x.x)).sort(byDate), held = every.filter((x) => x.w.some((v) => inside(counts(v))));
+    // With days chosen the list matches the Brief's Unique tab; what that tab leaves out (x.l) stands in a box of its own, so nothing is hidden.
+    const items = held.filter((x) => !(days2 && x.l)), apart = held.filter((x) => days2 && x.l);
+    // A reason on a theme's page belongs to a period when somebody in it gave the reason then, by the day the comment was collected.
+    const got = new Map((recent.rows || []).map((v) => [`${v.k}|${v.n}|${v.d}`, v.g])), lately = (k, w) => !days2 || w.some((v) => inside(got.get(`${k}|${v.n}|${v.d}`) || v.o || v.d));
     const size = Object.fromEntries(data.themes.map((t) => [t.k, new Set(now(t.voices).map((v) => v.n)).size]));
     // A count made over all shows (x.m) goes before the names on this page; without either share, the number of people decides alone.
     // A count older than a week says so, and one older than OLD days no longer decides anything.
@@ -208,9 +223,9 @@
       ${x.m ? `<div class="db-because"><b>How many say it:</b> ${esc(x.m.t)} <span class="db-meta">counted ${day(x.m.d)}${age(x.m.d) > 7 ? `, not counted again for ${age(x.m.d)} days` : ''}</span></div>` : ''}<div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
       ${x.ot ? `<div class="db-because"><b>Elsewhere:</b> ${esc(x.ot)}${safe(x.ou) ? ` <a href="${esc(x.ou)}" target="_blank" rel="noopener">Source</a>` : ''}</div>` : ''}</li>`;
     const live = items.filter((x) => stage(x) === 'u'), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => stage(x) === 'old');
-    const reasonsNow = data.themes.filter((t) => mine(t.k)).flatMap((t) => t.sides.flatMap((s, i) => s.why.map(([c, text]) => ({ t, i, c, text, w: now(side(t, i).filter((v) => v.r.includes(c))).sort(newest) }))));
+    const reasonsNow = data.themes.filter((t) => mine(t.k)).flatMap((t) => t.sides.flatMap((s, i) => s.why.map(([c, text]) => ({ t, i, c, text, w: now(side(t, i).filter((v) => v.r.includes(c))).sort(newest) })))).filter((r) => lately(r.t.k, r.w));
     const crowd = reasonsNow.filter((r) => level(r.w.length, size[r.t.k]) === 'w').sort((a, b) => b.w.length - a.w.length), chosen = new Set(few.flatMap((x) => x.r || [])), lone = reasonsNow.filter((r) => r.w.length && level(r.w.length, size[r.t.k]) === 'u' && !chosen.has(`${r.t.k}:${r.c}`));
-    const up = (recent.up || []).filter((u) => mine(u.k) && level(u.w.length, size[u.k]) === 's').sort((a, b) => b.on.localeCompare(a.on) || b.w.length - a.w.length).map((u) => ({ ...u, text: data.themes.find((t) => t.k === u.k)?.sides.flatMap((s) => s.why).find((r) => r[0] === u.c)?.[1] })).filter((u) => u.text);
+    const up = (recent.up || []).filter((u) => mine(u.k) && level(u.w.length, size[u.k]) === 's' && lately(u.k, u.w)).sort((a, b) => b.on.localeCompare(a.on) || b.w.length - a.w.length).map((u) => ({ ...u, text: data.themes.find((t) => t.k === u.k)?.sides.flatMap((s) => s.why).find((r) => r[0] === u.c)?.[1] })).filter((u) => u.text);
     const fold = (key, head, small, body) => `<details class="db-why" data-key="${esc(`rare|${key}`)}" ${open.has(`rare|${key}`) ? 'open' : ''}><summary>${head} <small>${small}</small></summary>${body}</details>`;
     const cards = (xs) => `<ul class="db-voices">${xs.map(card).join('')}</ul>`, names = (w) => `<ul class="db-voices">${w.map((v) => `<li>${who([v], esc)}</li>`).join('')}</ul>`;
     const box = (id, title, n, intro, body) => `<section class="card db-part" data-box="${id}"><h3>${title} <small>${n}</small></h3><p class="small muted">${intro}</p>${body}</section>`;
@@ -218,14 +233,15 @@
     const spread = (us) => { const xs = grown('s'), n = xs.length + us.length; return n ? box('up', 'Spreading', n, 'More than a few people give the reason now, up to about 15% of those on the subject. Our daily counts start on 27 Dec, so in these first weeks part of the rise is our own record filling up.', folds(xs) + us.map((u) => fold(`${u.k}|${u.c}`, esc(u.text), `${esc(name(u.k))}: ${plural(u.w.length, 'person', 'people')} of ${size[u.k]}, ${u.was} on ${day(u.on)}`, names(u.w))).join('')) : ''; };
     const wide = (rs) => { const xs = grown('w'), n = xs.length + rs.length; return n ? box('crowd', 'Widely held', n, 'More than about 15% of the people on the subject give the same reason, for contrast.', folds(xs) + (rs.length ? `<ul class="db-voices">${rs.map((r) => `<li>${esc(r.text)} <span class="db-meta">${esc(r.t.name)}, <span class="db-in-${'ab'[r.i]}">${esc(r.t.sides[r.i].t)}</span>: ${r.w.length} of ${size[r.t.k]} people</span></li>`).join('')}</ul>` : '')) : ''; };
     const days = Math.floor((Date.now() - Date.parse(`${recent.d}T00:00:00+08:00`)) / 864e5);
-    const first = box('few', here ? 'Unique views' : 'Few are saying', rare.length, 'One or two people, or up to about 5% of those on the subject, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? `${cards(open.has('rare|few') ? rare : rare.slice(0, MOST))}${rare.length > MOST ? `<button type="button" class="linkbtn" data-more="rare|few">${open.has('rare|few') ? 'Show fewer' : `Show all ${rare.length}`}</button>` : ''}` : `<p class="muted">${here ? `None found yet for ${esc(here.c)}.` : 'None here now.'}</p>`);
+    const first = box('few', here ? 'Unique views' : 'Few are saying', rare.length, 'One or two people, or up to about 5% of those on the subject, and hardly found elsewhere or not searched yet. Newest first.', rare.length ? `${cards(open.has('rare|few') ? rare : rare.slice(0, MOST))}${rare.length > MOST ? `<button type="button" class="linkbtn" data-more="rare|few">${open.has('rare|few') ? 'Show fewer' : `Show all ${rare.length}`}</button>` : ''}` : `<p class="muted">${here ? `None found yet for ${esc(here.c)}.` : days2 ? 'None in these days. Try more days, or All.' : 'None here now.'}</p>`);
     const told = known.length ? box('known', 'Few say it here, known elsewhere', known.length, 'Few people here, but banks or the press already write about it, so it is less likely to be an edge.', fold('known', 'Show them', known.length, cards(known))) : '';
     const past = quiet.length ? box('quiet', 'From earlier shows', quiet.length, `Said more than ${OLD} days ago, and kept. Newest first${here ? '' : ' within a theme'}.`, here ? fold('quiet|here', 'Show them', quiet.length, cards(quiet)) : [...data.themes.map((t) => [t.k, t.name]), ['', ui.g === 'local' ? 'Countries without a theme' : 'No theme yet']].map(([k, n]) => [k, n, quiet.filter((x) => x.k === k)]).filter((x) => x[2].length).map(([k, n, xs]) => fold(`quiet|${k}`, esc(n), xs.length, cards(xs))).join('')) : '';
     const late = days > 2 ? `<p class="db-stale">${here ? 'Unique views not' : 'Not'} updated for ${days} days, since ${day(recent.d)}.</p>` : '';
     if (here) return late + first + told + spread([]) + wide([]) + past;
-    return `<div class="db-pick">${pickTheme(esc)}</div>${late}
+    return `<div class="db-pick">${pickDays(esc)}${pickTheme(esc)}</div>${late}
+      ${days2 ? `<p class="small db-days"><b>${days2[0] === days2[1] ? day(days2[0]) : `${day(days2[0])} to ${day(days2[1])}`}:</b> ${held.length} of ${every.length} chosen reasons. A reason counts on the day it came in, or on the day it was said when that was more than a week earlier.</p>` : ''}
       <p class="small muted">Reasons that few of the people we follow give, chosen by reading: one or two people, or up to about 5% of those who spoke on the subject in the last 30 days. It is the reason that is unique; the view itself can be a common one. Few saying it here does not prove that the market does not know it, so we also look each one up once on the web. Updated ${day(recent.d)}.</p>
-      ${first}${told}
+      ${first}${told}${apart.length ? box('apart', 'Not in the Brief', apart.length, 'Ordinary points, or written about widely by banks and the press.', fold('apart', 'Show them', apart.length, cards(apart))) : ''}
       ${spread(up)}
       ${wide(crowd)}
       ${lone.length ? box('lone', 'Every other reason that few people give', lone.length, 'Straight from the themes, not chosen: many are ordinary points that few happened to mention.', data.themes.map((t) => [t, lone.filter((r) => r.t === t)]).filter((x) => x[1].length).map(([t, rs]) => fold(`lone|${t.k}`, esc(t.name), rs.length, `<ul class="db-voices">${rs.map((r) => `<li><span class="db-in-${'ab'[r.i]}">${esc(t.sides[r.i].t)}</span>: ${esc(r.text)}<div>${who(r.w, esc)}</div></li>`).join('')}</ul>`)).join('')) : ''}
@@ -256,6 +272,9 @@
     el.querySelectorAll('[data-land]').forEach((b) => b.addEventListener('click', () => { ui.only = b.dataset.land; again(); if (deps.recent && (ui.sub || ui.only)) openRecent(); }));
     el.querySelectorAll('[data-win]').forEach((b) => b.addEventListener('click', () => { ui.win = Number(b.dataset.win); ui.date = ''; again(); }));
     el.querySelector('.db-date')?.addEventListener('change', (e) => { ui.date = e.target.value >= recent.first && e.target.value <= recent.d ? e.target.value : ''; again(); });
+    el.querySelectorAll('[data-span]').forEach((b) => b.addEventListener('click', () => { ui.span = Number(b.dataset.span); ui.from = ui.to = ''; again(); }));
+    el.querySelector('.db-from')?.addEventListener('change', (e) => { ui.from = e.target.value; if (!ui.from) ui.to = ''; again(); });
+    el.querySelector('.db-to')?.addEventListener('change', (e) => { ui.to = e.target.value; again(); });
     el.querySelector('.db-only')?.addEventListener('change', (e) => { ui.only = e.target.value; again(); });
     el.querySelector('.db-to-recent')?.addEventListener('click', () => { ui.only = country() ? ui.only : ui.g === 'local' && home(ui.k) ? `@${home(ui.k).c}` : ui.k; ui.k = ''; ui.sub = 'recent'; ui.date = ''; ui.win = Math.max(ui.win, 7); openRecent(); window.scrollTo(0, 0); });
     el.querySelectorAll('[data-theme-key]').forEach((b) => b.addEventListener('click', () => { listTop = window.scrollY; ui.k = b.dataset.themeKey; again(); window.scrollTo(0, 0); }));
