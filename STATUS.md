@@ -129,6 +129,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 - [165](docs/status/165.md) · 31 Dec · Seasonality > Attention signals: any 10 sessions of the year, or next 50, 100, 250, at his 90% filter, or 5 of 5 in the last 5 years. Open: reasons for its "Why" column.
 - [167](docs/status/167.md) · 1 Jan · Every link of both News pages is tapped daily at 08:57 SGT from Sat 2 Jan, after they are up; faults are repaired, he hears only of what cannot be.
 - [168](docs/status/168.md) · 1 Jan · Closes behind the Brief are fetched and checked Tue to Sat 06:08 SGT, Interactive Brokers where the official source is late; first run done 2 Jan.
+- [169](docs/status/169.md) · 2 Jan · Alt data that speakers on shows name: five free series on the Alt data tab, and a daily search for the second speaker on the same number. Open: first read of the 15 January US tax payments, Fri 22 Jan.
 - [78](docs/status/78.md) · 30 Dec–6 Jan · Update C45/C58 on Spain and Chicago, claims 31 Dec, Germany/ISM/JOLTS 5 Jan and ADP 6 Jan. Update C21 and C22 as releases and consensus arrive.
 - [149](docs/status/149.md) · After 30 Dec · Add Fed minutes, BSP dates when published and missing seasonal coverage. Refill manual dates by May.
 - [78](docs/status/78.md) · 1 Jan · Score D10b through 31 Dec. Put available updates in the 3 Jan brief.
