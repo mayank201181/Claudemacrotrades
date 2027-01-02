@@ -1754,6 +1754,9 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
 .db-count { margin: 0 0 .5rem; font-size: .87rem; }
 .db-in-a { color: var(--db-a); } .db-in-b { color: var(--db-b); }
 .debates-tab [data-countries] { margin-top: 12px; } [data-countries] summary small { white-space: normal; }
+.db-lands { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1rem; }
+.db-lands button { min-height: 36px; padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: .9rem; }
+.db-lands button.active { background: var(--ink); border-color: var(--ink); color: var(--panel); font-weight: 600; } .db-lands button small { color: inherit; opacity: .7; } .db-list + [data-views] { margin-top: 12px; }
 .db-newest { display: block; font-size: .85rem; color: var(--muted); } .db-why[open] .db-newest { display: none; }
 .db-tags { font-size: .8rem; }
 .db-tag { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
