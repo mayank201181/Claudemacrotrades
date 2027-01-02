@@ -61,6 +61,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -376,6 +377,9 @@ def bundle(date, items, problems, skipped_note):
     """The day's Drive files: podcast transcripts in one file, YouTube transcripts in parts of at most PART_BYTES,
     and a small index the digests read first. Returns [(drive title, local path)], index last."""
     day = rpath("transcripts")
+    if os.path.exists(os.path.join(day, date + ".zip")):
+        raise RuntimeError(f"the single texts of {date} are packed in transcripts/{date}.zip; unpack them first, or the day's "
+                           "files would be written over without them")
     os.makedirs(day, exist_ok=True)
     built = dt.datetime.now(SGT).strftime("%Y-%m-%d %H:%M SGT")
     meta = {ch["name"]: ch for ch in read_channels()}
@@ -1358,7 +1362,60 @@ def cmd_run(a):
         elif todo_gemini:
             log(f"no list of waiting videos: {todo_gemini}")
         print_uploads(files, upload_dir)
+        # Last, once a night, and only with time to spare: the 04:20 run is one command of at most ten minutes
+        if dt.datetime.now(SGT).hour == PACK_HOUR and time.time() - t0 < 420:
+            sys.stdout.flush()
+            log(f"packing: {_safe(pack_old, date, time.time() + 75)}")
     return 0
+
+
+PACK_HOUR = 4      # SGT: of the night's four runs only the one of 04:20 packs
+PACK_AFTER = 4     # days whose single texts stay loose
+
+
+def pack_old(date, until):
+    """The single texts of each day older than PACK_AFTER days go into transcripts/<date>.zip (names inside: <date>/<file>),
+    because the shared folder holds 50,000 files at most. A loose text is removed only after it was read back, equal,
+    from the archive. May stop anywhere; the next night goes on. Returns a line for the log."""
+    top, done = rpath("transcripts"), []
+    last = (dt.date.fromisoformat(date) - dt.timedelta(days=PACK_AFTER)).isoformat()
+    days = sorted(d for d in os.listdir(top) if re.fullmatch(r"\d{4}-\d\d-\d\d", d) and d < last and os.path.isdir(os.path.join(top, d)))
+    with cf.ThreadPoolExecutor(max_workers=32) as ex:
+        for d in days:
+            folder, z = os.path.join(top, d), os.path.join(top, d + ".zip")
+            names = sorted(os.listdir(folder))
+            if time.time() > until:
+                break
+            if not os.path.exists(z):
+                with zipfile.ZipFile(z + ".part", "w", zipfile.ZIP_DEFLATED) as zf:
+                    for n, body in zip(names, ex.map(_bytes, [os.path.join(folder, n) for n in names])):
+                        zf.writestr(f"{d}/{n}", body)
+                os.replace(z + ".part", z)
+                time.sleep(PACK_WAIT)      # a network folder: read it back only once it is stored
+            with zipfile.ZipFile(z) as zf:
+                kept = set(zf.namelist())
+                same = [n for n, body in zip(names, ex.map(_bytes, [os.path.join(folder, n) for n in names]))
+                        if f"{d}/{n}" in kept and zf.read(f"{d}/{n}") == body]
+            gone = sum(ex.map(lambda n: _remove_until(os.path.join(folder, n), until), same))
+            if gone == len(names):
+                os.rmdir(folder)
+            done.append(f"{d} {gone} of {len(names)}")
+    return ", ".join(done) or "nothing to do"
+
+
+PACK_WAIT = 10
+
+
+def _bytes(path):
+    with open(path, "rb") as f:
+        return f.read()
+
+
+def _remove_until(path, until):
+    if time.time() > until:
+        return False
+    os.remove(path)
+    return True
 
 
 def print_uploads(files, upload_dir):
