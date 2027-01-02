@@ -1,0 +1,1 @@
+{"v":1,"as_of":"2027-01-01","columns":["symbol","metric","full","recent","delta","change_pct","lo","hi","sig","n","neff","end","unit","reading"],"codec":"gzip+base64+json","data":"H4sIAAAAAAAAA4uOBQApu0wNAgAAAA==","tenor":126,"cohort":"1Y","build_id":"fa82ec56271966be934d"}
