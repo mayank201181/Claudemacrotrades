@@ -4,7 +4,7 @@
 //   { key, act: 'post', model, round, ideas, changes, note, dry }   a model's round: checks everything, stores what passes,
 //                                   and says for each line what happened. Nothing is dropped in silence.
 //   { key, act: 'book', model }     that model's own ideas, for it to look through before a round.
-//   { key, act: 'comment', model, comment, dry }   the model's comment of the day (or a study of the desk, model 'desk'); again on the same day replaces it.
+//   { key, act: 'comment', model, slot, comment, dry }   the model's comment of the day (or a study of the desk, model 'desk'), shown in the Brief; the same slot on the same day replaces it.
 //   { key, act: 'history', market }  the desk's own daily closes of a market for which Yahoo has no long history (`desk` in MARKETS).
 //   { key, act: 'news', model, since }   Grok's live mails since a moment, as text, for the New York round.
 // The key opens only this; its SHA-256 and end date stand in dash.trade_ideas_key. No order is ever sent anywhere.
@@ -142,12 +142,13 @@ Deno.serve(async (req) => {
     }
     if (b.act === 'comment') {
       if (!['fable', 'neon', 'desk', 'test'].includes(b.model)) return json({ error: 'model is fable, neon or desk' }, 400);
-      const own = await sql<{ n: number; status: string; hidden: boolean }[]>`select n, status, s ? 'by' as hidden from dash.trade_ideas where model = ${b.model} order by n`;
-      const c = checkComment(b.comment, own.map((x) => x.n), b.model === 'desk'), d = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+      const own = await sql<{ n: number }[]>`select n from dash.trade_ideas where model = ${b.model}`;
+      const c = checkComment(b.comment, own.map((x) => x.n), b.model === 'desk'), d = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), slot = String(b.slot ?? 'daily');
       if (typeof c === 'string') return json({ said: [`REFUSED comment: ${c}`], dry: !!b.dry });
-      const named = (c.positions ?? []).flatMap((x) => x.n), left = own.filter((x) => ['open', 'waiting'].includes(x.status) && !x.hidden && !named.includes(x.n)).map((x) => x.n);
-      if (!b.dry) await sql`insert into dash.trade_comments (model, d, body) values (${b.model}, ${d}, ${sql.json(c as never)}) on conflict (model, d) do update set body = excluded.body, at = now()`;
-      return json({ said: [`ok comment of ${d}`, ...(left.length ? [`NOTE: open or waiting and not in the comment: ${left.join(', ')}`] : [])], dry: !!b.dry });
+      if (!/^[a-z0-9-]{1,40}$/.test(slot)) return json({ said: ['REFUSED comment: slot is 1 to 40 small letters, digits or dashes'], dry: !!b.dry });
+      if (c.question && slot === 'daily') return json({ said: ['REFUSED comment: an answer to a question needs a slot of its own, such as trump-2200, so that it does not replace the comment of the day'], dry: !!b.dry });
+      if (!b.dry) await sql`insert into dash.trade_comments (model, d, slot, body) values (${b.model}, ${d}, ${slot}, ${sql.json(c as never)}) on conflict (model, d, slot) do update set body = excluded.body, at = now()`;
+      return json({ said: [`ok comment of ${d}, ${slot}`], dry: !!b.dry });
     }
     if (!['fable', 'neon', 'test'].includes(b.model)) return json({ error: 'model is fable or neon' }, 400);
     if (b.act === 'post') return await post(b);
@@ -156,7 +157,7 @@ Deno.serve(async (req) => {
       const all = (await sql<Rec[]>`select * from dash.trade_ideas where model = ${b.model}`).map(row);
       const not_entered = rows.filter((r) => missed(row(r as unknown as Rec), +new Date(r.updated_at), Date.now())).map((r) => ({ n: r.n, why: r.s.void_why, decide: 'post it again with new levels under a new id, or leave it' }));
       // Its own comments only: the two models never see each other's.
-      const comments = await sql`select d::text, at, body from dash.trade_comments where model = ${b.model} order by d desc limit 3`;
+      const comments = await sql`select d::text, slot, at, body from dash.trade_comments where model = ${b.model} order by at desc limit 3`;
       return json({ model: b.model, comments, budget: book(all), not_entered, review_due: rows.filter((r) => reviewDue({ ...row(r as unknown as Rec), log: r.log }, Date.now())).map((r) => r.n), ideas: rows });
     }
     if (b.act === 'news') {

@@ -1,7 +1,7 @@
 -- 077: Comments on the Trades tab (owner's idea, 2 Jan 2027, 18:01 SGT), a trial to 9 Jan 2027: once a day each model says what the last 24 hours
 -- change for its thinking, its ideas and the wider markets. One row a model and day; the same day again replaces it. `desk` is a one-off study of the desk.
 -- Writing goes only through the edge function dash-ideas (act comment). dash_ideas() is 071's with one more list. Only adds; safe to run twice.
--- To end the trial: in site/ideas.js take the view 'comments' out of VIEWS. The rows can stay.
+-- Since 078 they stand in the Brief. To end the trial: head of site/comments.js. The rows can stay.
 create table if not exists dash.trade_comments (
   model text not null check (model in ('fable', 'neon', 'desk', 'test')),
   d     date not null,

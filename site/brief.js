@@ -1,10 +1,11 @@
 // Brief (owner's ask, 1 Jan 2027, 18:07 SGT, a trial): the top tab News is called Brief, and the one page of Opus 5.6 shows in four sub-tabs,
 // News, Shows (YouTube, podcasts), Ahead (the days ahead, his ask of 18:39 SGT; the word is his, 18:40) and Signals (highs and lows, positioning, seasonality, trend, levels).
 // Signals stands last since his ask of 2 Jan 2027, 12:09 SGT: "for other people who are not really looking to trade, they can look at the first 4 tabs". A later Unique goes before it.
+// Comments (his ask of 2 Jan 2027, 18:08 SGT, a trial) is no part of the page: comments.js reads and draws it in #view-comments, also when no page is up.
 // Only the display is split: the page stays one text, this file marks its items after it is drawn, and style.css hides the other parts.
 // Way back: take the #briefSeg row out of index.html and this file out with it; the page then stands whole again.
 (() => {
-  const PARTS = [['news', 'News'], ['shows', 'Shows'], ['ahead', 'Ahead'], ['signals', 'Signals']];
+  const PARTS = [['news', 'News'], ['shows', 'Shows'], ['ahead', 'Ahead'], ['comments', 'Comments'], ['signals', 'Signals']];
   const SIGNALS = /^(?:highs(?:,| and| &) lows\b[^:.]{0,40}|positioning|seasonality|trends?(?:(?:,| and| &) [^:.]{0,40})?|momentum[^:.]{0,40}|technicals?)\s*:/i;
   const SHOWS = /^(?:worth (?:watching|hearing|listening)\b[^:.]{0,40}|youtube\b[^:.]{0,40}|podcasts?\b[^:.]{0,40})\s*:/i;
   const AHEAD = /^(?:the )?days ahead\b[^:.]{0,40}:/i;
@@ -40,7 +41,7 @@
     const items = [...body.querySelectorAll('article.gt-item')]; if (!items.length) return;
     const met = new Set();
     for (const a of items) { const p = a.dataset.briefPart = partOf(a); if (p !== 'news' && !met.has(p)) a.classList.add('brief-first'); met.add(p); }
-    const has = new Set(items.map((a) => a.dataset.briefPart));
+    const has = new Set([...items.map((a) => a.dataset.briefPart), 'comments']);
     for (const g of body.querySelectorAll('.tt-days > *')) {
       const own = new Set([...g.querySelectorAll('article.gt-item')].map((a) => a.dataset.briefPart));
       g.dataset.briefHas = own.size ? [...own].join(' ') : 'news';
@@ -49,7 +50,7 @@
     const after = (i) => PARTS.slice(i + 1).find(([p]) => has.has(p))?.[0]; // the next part that the page has
     body.append(...PARTS.flatMap(([p], i) => [
       ...(has.has(p) ? [] : [step(p, 'news', `This page has no ${name(p)} part of its own. What it says stands under`)]),
-      ...(has.has(p) && after(i) ? [step(p, after(i))] : [])]));
+      ...(p !== 'comments' && has.has(p) && after(i) ? [step(p, after(i))] : [])]));
   }
   const top = () => (document.querySelector('.topbar')?.offsetHeight || 0) + 10;
   function toItem(n) {
@@ -88,9 +89,12 @@
   function sync(on) {
     const seg = document.querySelector('#briefSeg'), body = document.querySelector('#feedBody');
     if (!seg) return;
+    const own = on && part === 'comments'; // stands in the place of the page
+    if (own) for (const v of ['#view-themes', '#view-feed', '#modelSeg']) { const x = document.querySelector(v); if (x) x.hidden = true; }
+    window.MacroDeskComments?.show(own);
     seg.hidden = !on; if (on) body.dataset.brief = part; else delete body.dataset.brief;
     seg.querySelectorAll('button').forEach((b) => { b.classList.toggle('active', b.dataset.part === part); b.setAttribute('aria-pressed', String(b.dataset.part === part)); });
   }
   const forget = () => { for (const k of Object.keys(places)) delete places[k]; };
-  window.MacroDeskBrief = { start, sync, dress, show, forget, part: () => part };
+  window.MacroDeskBrief = { start, sync, dress, show, forget, part: () => part, open: (p) => pick?.(p, 0) };
 })();

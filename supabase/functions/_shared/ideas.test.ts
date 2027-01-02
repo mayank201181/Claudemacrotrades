@@ -389,6 +389,7 @@ test('one price a day (USD/IDR): entry, stop and target at the price of 16:00 to
 test('a comment of the day: short is enough, parts are checked, nothing is cut', () => {
   assert.deepEqual(checkComment({ short: ' Quiet. ', news: '', positions: [] }, [1]), { short: 'Quiet.' });
   assert.deepEqual((checkComment({ short: 'x', positions: [{ n: 1, say: 'holds' }, { n: [2, 3], say: 'no change' }] }, [1, 2, 3]) as { positions: unknown }).positions, [{ n: [1], say: 'holds' }, { n: [2, 3], say: 'no change' }]);
+  assert.equal((checkComment({ question: ' What now? ', short: 'x' }, []) as { question: string }).question, 'What now?');
   const bad = (c: unknown, say: RegExp, desk = false) => assert.match(String(checkComment(c, [1], desk)), say);
   bad(null, /object/); bad({}, /short is empty/); bad({ short: 'x', view: 'y' }, /comment has view/); bad({ short: 'x', news: 3 }, /news is a text/); bad({ short: 'x', watch: 'y' }, /watch is a list/);
   bad({ short: 'x', positions: [{ n: 9, say: 'y' }] }, /name 9/); bad({ short: 'x', positions: [{ say: 'y' }] }, /needs n/); bad({ short: 'x', positions: [null] }, /needs n/); bad({ short: 'x', positions: [{ n: 1, say: 'y' }] }, /desk has no/, true);
