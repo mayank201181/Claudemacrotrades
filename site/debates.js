@@ -184,7 +184,9 @@
   const MANY = 10; // a reason this many people give is called crowded (our number)
   const MOST = 20; // cards shown before "Show all"
   const pickTheme = (esc) => (ui.g === 'local' && countries().length ? '' : `<label>Theme <select class="db-only"><option value="">All themes</option>${themesIn().map((t) => `<option value="${esc(t.k)}" ${ui.only === t.k ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>`);
-  const who = (w, esc) => w.map((v) => `<b>${esc(v.n)}</b>${v.a ? ` <span class="db-meta">${esc(v.a)}</span>` : ''} <span class="db-meta">${said(v, esc)}</span>`).join('; ');
+  // A short note on the person, beside the name (his words, 2 Jan 2027, 11:00: bring out that somebody is always a contrarian). Only shown: it never filters, sorts or lowers a view.
+  const aside = (n) => { const x = recent?.who, k = String(n).toLowerCase(); return x && Object.hasOwn(x, k) ? x[k] : ''; };
+  const who = (w, esc) => w.map((v) => `<b>${esc(v.n)}</b>${v.a ? ` <span class="db-meta">${esc(v.a)}</span>` : ''} <span class="db-meta">${said(v, esc)}</span>${aside(v.n) ? ` <span class="db-meta db-person">(${esc(aside(v.n))})</span>` : ''}`).join('; ');
   // With a country `here`: only the chosen arguments, for the country's own page.
   function rareView(esc, here) {
     const few = recent.few || [], name = (k) => data.themes.find((t) => t.k === k)?.name, land = (x) => countries().find((c) => x && x.startsWith(c.c))?.c;
