@@ -96,6 +96,8 @@ def check(job):
             return f"bad {k}"
     if job.get("chat") and not ID.match(str(job["chat"])):
         return "bad chat"
+    if "credits" in job and not (job["credits"] is True and job["engine"] == "agy" and job.get("op", "run") == "run"):
+        return "credits may only be true, for an agy run"
     files = job.get("files", [])
     if not isinstance(files, list) or not all(isinstance(f, str) and NAME.match(f) for f in files):
         return "bad files"
@@ -125,6 +127,8 @@ def command(job, chat_id):
             c += ["--effort", job["effort"]]
         if chat_id:
             c += ["--conversation", chat_id]
+        if job.get("credits"):  # bought AI credits, for this one run only: the program never saves --settings
+            c += ["--settings", '{"useG1Credits": true}']
         return c + ["--print=" + job["prompt"]], None
     if op != "run":
         return ["codex", "login", "status"], None
