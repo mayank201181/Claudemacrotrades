@@ -105,6 +105,8 @@
     if (!d.share) out.push({ tab: 'debates', name: 'Themes', whole: true, load: async () => (await window.MacroDeskDebates.entries(d.rpc)).map((e) => ({
       d: e.d, from: e.theme, head: `${e.n}${e.a ? `, ${e.a}` : ''}: ${e.side}`, text: flat(e.t), words: [e.theme, e.side, e.n, e.a, e.t, ...e.why].join(' '), key: keyOf(e.t),
       go: () => { window.MacroDeskDebates.aim(e.k); d.goTab('debates'); } })) });
+    if (!d.share) out.push({ tab: 'themes', name: 'Comments', whole: true, load: async () => (await window.MacroDeskComments.entries()).map((e) => ({
+      d: e.d, from: e.who, head: e.name, text: flat(e.text), words: [e.name, e.who, e.text].join(' '), key: keyOf(e.name + e.k), go: () => { window.MacroDeskComments.aim(e.k); d.goTab('themes'); window.MacroDeskBrief.open('comments'); } })) });
     if (!d.share) out.push({ tab: 'tradeideas', name: 'Trades', whole: true, load: async () => (await window.MacroDeskIdeas.entries(d.rpc)).map((e) => ({
       d: e.d, from: e.who, head: e.name, text: flat(e.text), words: [e.name, e.who, e.text].join(' '), key: keyOf(e.name + e.k), go: () => { window.MacroDeskIdeas.aim(e.k); d.goTab('tradeideas'); } })) });
     out.push({ tab: 'movers', name: 'Movers', whole: true, load: async () => (await window.MacroDeskMoves.list()).map((x) => ({ ...x, go: () => { window.MacroDeskMoves.aim(x.name); d.goTab('movers'); } })) });

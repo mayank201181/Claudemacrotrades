@@ -65,7 +65,15 @@ button.icon { padding: 4px 8px; }
 #feedBody[data-brief="ahead"] :is([data-brief-part]:not([data-brief-part="ahead"]), [data-brief-has]:not([data-brief-has~="ahead"]), .tt-group > h3),
 #feedBody:not([data-brief]) .brief-next { display: none; }
 #feedBody:is([data-brief="signals"], [data-brief="shows"], [data-brief="ahead"]) .brief-first { border-top: 0; padding-top: 0; }
-@media (max-width: 480px) { #briefSeg button { padding-inline: 7px; } } /* the four stay beside Sign out, one row less */
+@media (max-width: 480px) { #briefSeg button { padding-inline: 7px; } }
+/* Comments in the Brief (comments.js) */
+#view-comments { max-width: 760px; } .cm-who { margin: 2px 0 10px; } .cm-who button { min-height: 34px; }
+.cm-one { padding: 8px 0 14px; font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; } .cm-one + .cm-one { border-top: 1px solid var(--line); padding-top: 14px; }
+.cm-one h3 { margin: 4px 0; font-size: 1.1rem; } .cm-one h4 { margin: 14px 0 2px; font-size: 13px; color: var(--muted); } .cm-one p { margin: 2px 0 8px; } .cm-one ul { margin: 2px 0; padding-left: 18px; } .cm-one li { margin: 4px 0; }
+.cm-short { font-weight: 600; } .cm-pos + .cm-pos { margin-top: 8px; }
+.cm-link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.cm-wide { overflow-x: auto; } .cm-wide table { border-collapse: collapse; font-size: 14px; } .cm-wide :is(th, td) { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); } .cm-wide :is(th, td):first-child { text-align: left; padding-left: 0; }
+.cm-past { border-top: 1px solid var(--line); } .cm-past summary { padding: 12px 0; cursor: pointer; } .cm-past summary span { display: block; font-size: 14px; color: var(--muted); }
 .brief-next { margin: 14px 0 24px; color: var(--muted); }
 .item-ref { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 .bar-tool { border: none; background: transparent; padding: 6px 8px; color: var(--muted); }
@@ -1914,18 +1922,10 @@ button.tt-att { background: var(--accent-soft); color: var(--ink); border-color:
   .ti-c1 { width: 7%; } .ti-c2 { width: 26%; } .ti-c3 { width: 13.5%; } .ti-c4, .ti-c5, .ti-c6 { width: 14.8%; } .ti-c7 { width: 9%; }
   .ti-live { font-size: 12px; } .ti-live td:first-child { white-space: nowrap; } .ti-live small { font-size: 10.5px; } .ti-live th { font-size: 10.5px; } .ti-live :is(th, td) { padding-left: 1px; }
   .ti-live .ti-c1 { width: 5.4%; } .ti-live .ti-c2 { width: 19%; } .ti-live .ti-c3 { width: 11.3%; } .ti-live :is(.ti-c4, .ti-c5, .ti-c6, .ti-c8) { width: 13.8%; } .ti-live .ti-c7 { width: 9.1%; }
-  .ti-bar .seg { max-width: 100%; overflow-x: auto; } .ti-bar .seg button { padding-left: 7px; padding-right: 7px; font-size: 13.5px; } .ti-bar select { flex: 1 1 40%; } .ti-table td:nth-child(3) span { font-size: 11.5px; } .ti-live td:nth-child(3) span { font-size: 11px; } .ti-live .ti-link { font-size: 11.5px; }
+  .ti-bar select { flex: 1 1 40%; } .ti-table td:nth-child(3) span { font-size: 11.5px; } .ti-live td:nth-child(3) span { font-size: 11px; } .ti-live .ti-link { font-size: 11.5px; }
   .ti-events li { grid-template-columns: 5.6rem minmax(0, 1fr); } .ti-in { padding: 12px 14px 20px; }
 }
 @media (max-width: 385px) { .ti-table.ti-live { font-size: 11.5px; } }
-/* Comments of the two models, side by side where there is room (trial, Jan 2027) */
-.ti-day { margin: 6px 0 8px; font-size: 1.1rem; } .ti-day em { font-style: normal; font-size: 12px; font-weight: 400; }
-.ti-remarks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; align-items: start; }
-.ti-remark { min-width: 0; padding: 10px 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
-.ti-remark h3 { margin: 0 0 4px; font-size: 1rem; color: var(--accent); } .ti-remark h3.ti-neon { color: var(--warn); } .ti-remark h3.ti-desk { color: var(--ink); } .ti-remark h3 small { font-size: 12px; font-weight: 400; color: var(--muted); }
-.ti-remark h4 { margin: 12px 0 2px; font-size: 13px; color: var(--muted); } .ti-remark p { margin: 2px 0 6px; } .ti-remark ul { margin: 2px 0; padding-left: 18px; }
-.ti-remark:has(.ti-desk) { grid-column: 1 / -1; } .ti-short { font-weight: 600; } .ti-pos + .ti-pos { margin-top: 6px; } .ti-wide { overflow-x: auto; }
-.ti-past { border-top: 1px solid var(--line); margin-top: 12px; } .ti-past summary { padding: 10px 0; cursor: pointer; } .ti-past summary span { display: block; font-size: 13px; color: var(--muted); }
 
 /* The day of a News page, above it; an earlier morning's page says so in the warning colour (30 Dec 2026). */
 .page-day { margin: 0 0 10px; font-size: 14px; }

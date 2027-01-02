@@ -49,7 +49,7 @@ function load(url, { storage = {}, feeds = FEEDS, now = '2026-12-26T02:30:00Z', 
   const o = load('https://desk.test/', { storage: { model: 'fable' } }), { $ } = o;
   await until(() => /Made-up opus_writer 2026-12-26/.test(o.feedText()), 'Opus 5.6 first');
   assert.match($('#feedBody .page-day').textContent, /^Opus 5.6, today, Sat,? 26 Dec/); assert.equal($('#feedBody .page-day.past'), null);
-  assert.ok($('#modelSeg').hidden, 'one writer, no row of writers'); assert.ok(!$('#briefSeg').hidden); assert.deepEqual([...o.d.querySelectorAll('#briefSeg button')].map((b) => b.textContent + b.classList.contains('active')), ['Newstrue', 'Showsfalse', 'Aheadfalse', 'Signalsfalse']);
+  assert.ok($('#modelSeg').hidden, 'one writer, no row of writers'); assert.ok(!$('#briefSeg').hidden); assert.deepEqual([...o.d.querySelectorAll('#briefSeg button')].map((b) => b.textContent + b.classList.contains('active')), ['Newstrue', 'Showsfalse', 'Aheadfalse', 'Commentsfalse', 'Signalsfalse']);
   assert.equal($('#freshness').textContent, '', 'no book line on Themes');
   // Delivery times and the rest of the small text wait behind one button.
   const about = $('#view-feed .tt-about');

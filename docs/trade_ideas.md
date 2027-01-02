@@ -97,7 +97,7 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 | Live job, :12 and :42, every 2 minutes while something waits, and the upload door | `supabase/functions/dash-ideas` |
 | Tables, read, schedule | `supabase/migrations/071_trade_ideas.sql`, `075_ideas_live_entry.sql` |
 | Page | `site/ideas.js`, `tests/ideas_browser.cjs` |
-| Comments (trial) | `checkComment`, act `comment`, `077_trade_comments.sql`, view `comments` in `site/ideas.js` |
+| Comments (trial), shown in the Brief | `checkComment`, act `comment`, migrations 077 and 078, `site/comments.js`, `tests/comments_browser.cjs` |
 | A round's sheet, odds, check and post | `scripts/trade_ideas/sheet.ts`, `round.ts` |
 | Orders to the models, the key | project files `trade_ideas/` (private) |
 
@@ -127,13 +127,16 @@ Futures are dated contracts with a last day in `MARKETS`. **By mid February 2027
 expects at expiry, in % of the entry price. A hedge adds `"hedge": { "covers": "", "cost": "", "saves": "", "review": "2027-01-13T14:00:00Z", "plan": "" }`. Leave out parts of `why` that say nothing. `id` is yours and never used twice. `size` is the risk in R. `bet`
 names in a few words what the idea is really a bet on; the same words for the same bet, so that the stats can add them up.
 
-## Comments (trial, 2 to 9 Jan 2027)
+## Comments in the Brief (trial, 2 to 9 Jan 2027)
 
-Owner's idea, 2 Jan 2027, 18:01 SGT: each model, as an independent portfolio manager, says once a day what the last 24 hours change for its thinking, its positions, the wider markets and possible trades;
-"if it is just an excess of verbiage and of no use, then maybe we can stop it after 1 week". Fourth view of the Trades tab: both models side by side (one below the other on a phone), older days closed below.
+Owner's idea, 2 Jan 2027, 18:01 SGT, and where it stands, 18:08 SGT: a part of the Brief, before Signals, in which Fable 5.2 Max and Neon say every day what the past 24 hours mean for the macro markets and for their
+own thinking. "If it impacts their trade, they may mention, they may not mention." "If it is just an excess of verbiage and of no use, then maybe we can stop it after 1 week". One sub-tab a model, newest first, days before the
+newest closed. It does not come from the Opus page and shows also when no page is up.
 
-- Written in the Asia round, after the round is posted: `round.ts comment --file=COMMENT.json --key=FILE` (`--dry=1` only checks). The same day again replaces it. `book` gives a model its own last three comments, never the other's.
-- COMMENT.json: `{ "model": "fable", "comment": { "short": "", "changed": "", "news": "", "positions": [ { "n": [1, 3], "say": "" } ], "macro": "", "watch": [ { "what": "level or event", "then": "what I would do" } ], "links": [ { "t": "", "u": "https://" } ] } }`.
-  Only `short` is required; leave out every part that has nothing to say. The answer names open ideas that the comment does not mention.
-- Model `desk`: a one-off study of the desk in the same place, with `title` and, if wanted, `table` (`head`, `rows`, `note`; texts). No positions.
-- To end the trial: take `comments` out of `VIEWS` in `site/ideas.js`. The rows may stay in `dash.trade_comments`.
+- Written in the Asia round on weekdays: `round.ts comment --file=COMMENT.json --key=FILE` (`--dry=1` only checks). `book` gives a model its own last three comments, never the other's.
+- COMMENT.json: `{ "model": "fable", "slot": "daily", "comment": { "short": "", "changed": "", "news": "", "macro": "", "watch": [ { "what": "level or event", "then": "what I would do" } ], "positions": [ { "n": [1, 3], "say": "" } ], "links": [ { "t": "", "u": "https://" } ] } }`.
+  Only `short` is required; leave out every part that has nothing to say. `slot` may be left out for the comment of the day; the same slot on the same day replaces it.
+- A second comment on a day with a big event: a slot of its own, such as `"evening"`.
+- No question box and no answers here (his words, 18:11 SGT: "Only put the model says comments"); his questions stay in the project chat.
+- Model `desk`: a study of the desk, with `title` and, if wanted, `table` (`head`, `rows`, `note`; texts). It gets a third sub-tab while there is one.
+- To end the trial: head of `site/comments.js`.

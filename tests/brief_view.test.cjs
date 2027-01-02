@@ -4,7 +4,7 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const { JSDOM } = require('jsdom');
 const site = path.join(__dirname, '..', 'site'), read = (f) => fs.readFileSync(path.join(site, f), 'utf8');
 function load(part) {
-  const w = new JSDOM(`<style>${read('style.css')}</style><header class="topbar"><div id="briefSeg"><button data-part="news"></button><button data-part="shows"></button><button data-part="ahead"></button><button data-part="signals"></button></div></header><main><div id="feedBody"></div></main>`, { url: 'https://desk.test/', runScripts: 'outside-only', pretendToBeVisual: true }).window;
+  const w = new JSDOM(`<style>${read('style.css')}</style><header class="topbar"><div id="briefSeg"><button data-part="news"></button><button data-part="shows"></button><button data-part="ahead"></button><button data-part="comments"></button><button data-part="signals"></button></div></header><main><div id="feedBody"></div></main>`, { url: 'https://desk.test/', runScripts: 'outside-only', pretendToBeVisual: true }).window;
   if (part) w.sessionStorage.setItem('part', part);
   w.scrolls = []; w.scrollTo = (o) => w.scrolls.push(o.top);
   w.eval(read('gemini-themes.js')); w.eval(read('brief.js')); w.MacroDeskBrief.start({ changed: () => w.MacroDeskBrief.sync(true), asked: null }); return w;
@@ -21,7 +21,7 @@ press('signals'); assert.deepEqual(seen(w), [3, 4, 5, 6]); assert.ok(shut(w, b.q
 press('shows'); assert.deepEqual(seen(w), [7, 8]); press('ahead'); assert.deepEqual(seen(w), [9]);
 // Each part ends with a way to the next; together they hold the whole page.
 press('news'); const next = () => [...b.querySelectorAll('.brief-next')].filter((x) => !shut(w, x));
-assert.equal(next().length, 1); next()[0].querySelector('button').click(); assert.equal(w.MacroDeskBrief.part(), 'shows'); next()[0].querySelector('button').click(); assert.deepEqual(seen(w), [9]); next()[0].querySelector('button').click(); assert.deepEqual(seen(w), [3, 4, 5, 6], 'Signals stands last'); assert.equal(next().length, 0);
+assert.equal(next().length, 1); next()[0].querySelector('button').click(); assert.equal(w.MacroDeskBrief.part(), 'shows'); next()[0].querySelector('button').click(); assert.deepEqual(seen(w), [9]); next()[0].querySelector('button').click(); assert.equal(w.MacroDeskBrief.part(), 'comments'); press('signals'); assert.deepEqual(seen(w), [3, 4, 5, 6], 'Signals stands last'); assert.equal(next().length, 0);
 // References open the item in its sub-tab, also from a card; an item never links to itself.
 assert.deepEqual([...b.querySelectorAll('.item-ref')].map((a) => a.textContent), ['item 3', '1', '4', 'item 9', 'item 2', 'item 1']);
 press('news'); b.querySelector('.item-ref').click(); assert.equal(w.MacroDeskBrief.part(), 'signals');
