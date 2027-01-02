@@ -13,6 +13,7 @@ import io
 import json
 import math
 from statistics import median
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -98,7 +99,14 @@ def _curve(due):
     for year in range(due.year - 2, due.year + 1):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
                f"{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv")
-        for row in csv.DictReader(io.StringIO(get(url).decode("utf-8-sig"))):
+        try:
+            page = get(url)
+        except HTTPError as exc:
+            # A new year's file appears with its first close: until then the years before it stand.
+            if exc.code == 404 and (due.month, due.day) < (1, 6) and year == due.year:
+                continue
+            raise
+        for row in csv.DictReader(io.StringIO(page.decode("utf-8-sig"))):
             out[datetime.strptime(row["Date"], "%m/%d/%Y").date()] = row
     return out
 

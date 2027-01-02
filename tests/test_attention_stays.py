@@ -250,3 +250,20 @@ def test_the_analogs_date_is_the_markets_own_last_close():
     assert stays.last_date(spec) == "2026-01-25"
     with pytest.raises(ValueError):
         stays.last_date(dict(spec, count=9))
+
+
+def test_a_new_year_without_a_treasury_file_keeps_the_years_before_it(monkeypatch):
+    from urllib.error import HTTPError
+
+    def get(url):
+        year = url.split(".csv/")[1][:4]
+        if year == "2027":
+            raise HTTPError(url, 404, "Not Found", None, None)
+        return f"Date,2 Yr,10 Yr\n12/31/{year},4.00,5.00\n".encode()
+    monkeypatch.setattr(stays_feed, "get", get)
+    stays_feed._curve.cache_clear()
+    assert stays_feed.treasury(("10 Yr",), date(2027, 1, 1)).days == ["2025-12-31", "2026-12-31"]
+    stays_feed._curve.cache_clear()
+    with pytest.raises(HTTPError):   # by now the file must be there
+        stays_feed.treasury(("10 Yr",), date(2027, 1, 8))
+    stays_feed._curve.cache_clear()

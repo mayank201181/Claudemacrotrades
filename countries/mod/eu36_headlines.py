@@ -15,7 +15,7 @@ def parse(b,row):
  p=row['params'];kind=p['kind'];o={}
  if kind=='seco':
   for r in csv.DictReader(io.StringIO(b.decode('utf-8-sig'))):
-   if (r['structure'],r['type'],r['seas_adj'])!=('gdp','real',p['adjust']):continue
+   if (r['structure'],r['type'],r['seas_adj'])!=(p.get('structure','gdp'),'real',p['adjust']):continue
    y,m=map(int,r['date'][:7].split('-'));m+=2;o[y*12+m]=(end(y,m),float(r['value']))
   return diff(o,p['months'],'pct')
  if kind=='destatis':
