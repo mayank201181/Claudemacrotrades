@@ -71,6 +71,7 @@ button.icon { padding: 4px 8px; }
 #view-unique { max-width: 760px; } .uq-seg { margin: 2px 0 6px; } .uq-seg button { min-height: 34px; }
 .uq-item { padding: 12px 0; font-size: 15.5px; line-height: 1.5; overflow-wrap: anywhere; } .uq-item + .uq-item { border-top: 1px solid var(--line); } .uq-item h3 { margin: 4px 0; font-size: 1.1rem; line-height: 1.35; } .uq-item p { margin: 4px 0; }
 .uq-top { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; } .uq-who { color: var(--muted); font-size: 14px; } .uq-who b { color: var(--ink); } .uq-item summary { padding: 6px 0; color: var(--muted); font-size: 14px; cursor: pointer; }
+.uq-day { margin: 8px 0 2px; font-size: 1.05rem; }
 /* Comments in the Brief (comments.js) */
 #view-comments { max-width: 760px; } .cm-who { margin: 2px 0 10px; } .cm-who button { min-height: 34px; }
 .cm-one { padding: 8px 0 14px; font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; } .cm-one + .cm-one { border-top: 1px solid var(--line); padding-top: 14px; }
