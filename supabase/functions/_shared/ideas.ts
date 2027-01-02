@@ -646,6 +646,44 @@ export function fixText(i: Idea, c: Change): { text: Partial<Idea>; was: Partial
   return { text: { ...t, ...(t!.why ? { why: { ...i.why, ...t!.why } } : {}) }, was: Object.fromEntries(keys.map((k) => [k, i[k] ?? null])) as Partial<Idea> };
 }
 
+// ---------- the daily comment ----------
+// A model's comment of the day, or a study of the desk. Empty parts are left out; nothing is cut in silence.
+export type Comment = { title?: string; short: string; news?: string; changed?: string; positions?: { n: number[]; say: string }[]; macro?: string; watch?: { what: string; then: string }[];
+  table?: { head: string[]; rows: string[][]; note?: string }; links?: { t: string; u: string }[] };
+// deno-lint-ignore no-explicit-any
+export function checkComment(c: any, own: number[], desk = false): Comment | string {
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return 'comment is an object';
+  const parts = ['title', 'short', 'news', 'changed', 'positions', 'macro', 'watch', 'table', 'links'], odd = Object.keys(c).filter((k) => !parts.includes(k)), out: Record<string, unknown> = {};
+  if (odd.length) return `comment has ${odd.join(', ')}; the parts are ${parts.join(', ')}`;
+  const text = (x: unknown) => typeof x === 'string' && !!x.trim();
+  for (const k of ['title', 'short', 'news', 'changed', 'macro']) {
+    if (c[k] != null && typeof c[k] !== 'string') return `${k} is a text`;
+    if (text(c[k])) out[k] = c[k].trim();
+  }
+  if (!out.short) return 'short is empty: the whole comment in one or two sentences';
+  for (const k of ['positions', 'watch', 'links']) if (c[k] != null && !Array.isArray(c[k])) return `${k} is a list`;
+  if (c.positions?.length) {
+    if (desk) return 'the desk has no positions';
+    // deno-lint-ignore no-explicit-any
+    const p = c.positions.map((x: any) => ({ n: [x?.n].flat(), say: x?.say }));
+    // deno-lint-ignore no-explicit-any
+    if (p.some((x: any) => !x.n.length || !x.n.every(num) || !text(x.say))) return 'each of positions needs n (a number, or a list of numbers for one shared line) and say';
+    // deno-lint-ignore no-explicit-any
+    const no = p.flatMap((x: any) => x.n).filter((n: number) => !own.includes(n));
+    if (no.length) return `positions name ${no.join(', ')}, which is not one of your ideas`;
+    out.positions = p;
+  }
+  if (c.watch?.length) { if (c.watch.some((x: { what?: string; then?: string }) => !text(x?.what) || !text(x?.then))) return 'each of watch needs what (the level or event) and then (what you would do)'; out.watch = c.watch; }
+  if (c.links?.length) { if (c.links.some((x: { u?: string }) => !/^https:\/\//.test(x?.u ?? ''))) return 'each of links needs t and u, an https address'; out.links = c.links; }
+  if (c.table != null) {
+    const t = c.table, cell = (x: unknown) => typeof x === 'string';
+    if (!Array.isArray(t?.head) || !Array.isArray(t?.rows) || !t.head.length || !t.head.every(cell) || !t.rows.every((r: unknown) => Array.isArray(r) && r.length === t.head.length && r.every(cell))) return 'table needs head and rows, all texts, each row as long as head';
+    out.table = t;
+  }
+  if (JSON.stringify(out).length > 40000) return 'too long';
+  return out as Comment;
+}
+
 // ---------- how often it happened ----------
 export type Count = { n: number; apart: number; target: number; stop: number; time: number };
 export type Base = { from: string; all: Count; alike: Count | null; season: Count | null; alike_is: string };

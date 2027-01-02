@@ -97,6 +97,7 @@ and Neon, may put on any idea in any asset class. The old trade books stay froze
 | Live job, :12 and :42, every 2 minutes while something waits, and the upload door | `supabase/functions/dash-ideas` |
 | Tables, read, schedule | `supabase/migrations/071_trade_ideas.sql`, `075_ideas_live_entry.sql` |
 | Page | `site/ideas.js`, `tests/ideas_browser.cjs` |
+| Comments (trial) | `checkComment`, act `comment`, `077_trade_comments.sql`, view `comments` in `site/ideas.js` |
 | A round's sheet, odds, check and post | `scripts/trade_ideas/sheet.ts`, `round.ts` |
 | Orders to the models, the key | project files `trade_ideas/` (private) |
 
@@ -125,3 +126,14 @@ Futures are dated contracts with a last day in `MARKETS`. **By mid February 2027
 `market` is a code of the sheet, a curve (`US2S10S`) or a ratio (`NQH27/ESH27`). `stop` and `target` take `atr` (distance) or `level` (price). `time_r` is the average result in R when time runs out. `ends` are the prices the model
 expects at expiry, in % of the entry price. A hedge adds `"hedge": { "covers": "", "cost": "", "saves": "", "review": "2027-01-13T14:00:00Z", "plan": "" }`. Leave out parts of `why` that say nothing. `id` is yours and never used twice. `size` is the risk in R. `bet`
 names in a few words what the idea is really a bet on; the same words for the same bet, so that the stats can add them up.
+
+## Comments (trial, 2 to 9 Jan 2027)
+
+Owner's idea, 2 Jan 2027, 18:01 SGT: each model, as an independent portfolio manager, says once a day what the last 24 hours change for its thinking, its positions, the wider markets and possible trades;
+"if it is just an excess of verbiage and of no use, then maybe we can stop it after 1 week". Fourth view of the Trades tab: both models side by side (one below the other on a phone), older days closed below.
+
+- Written in the Asia round, after the round is posted: `round.ts comment --file=COMMENT.json --key=FILE` (`--dry=1` only checks). The same day again replaces it. `book` gives a model its own last three comments, never the other's.
+- COMMENT.json: `{ "model": "fable", "comment": { "short": "", "changed": "", "news": "", "positions": [ { "n": [1, 3], "say": "" } ], "macro": "", "watch": [ { "what": "level or event", "then": "what I would do" } ], "links": [ { "t": "", "u": "https://" } ] } }`.
+  Only `short` is required; leave out every part that has nothing to say. The answer names open ideas that the comment does not mention.
+- Model `desk`: a one-off study of the desk in the same place, with `title` and, if wanted, `table` (`head`, `rows`, `note`; texts). No positions.
+- To end the trial: take `comments` out of `VIEWS` in `site/ideas.js`. The rows may stay in `dash.trade_comments`.

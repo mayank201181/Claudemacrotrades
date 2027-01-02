@@ -11,7 +11,10 @@ const body = (x = {}) => ({ size: 1, bet: 'Long zebras', market: 'ZEBRA', name: 
 const st = (x = {}) => ({ entry: 61115, entry_at: ago(50), atr: 1200, rr: 2, ev: .44, lv: [{ at: ago(50), stop: 59315, target: 64715 }], last: 62015, last_at: ago(1), r: .5, ...x });
 const row = (model, n, status, b, s, x = {}) => ({ model, n, d: D(52), round: 'morning', status, body: b, s, log: [], posted: new Date(ago(52)).toISOString(), ...x });
 const fx = { market: 'OKAPIYEN', name: 'OKA/YEN', cls: 'FX', dp: 4 }, fxs = { entry: 1.0626, atr: .006, last: 1.05, lv: [{ at: 1, stop: 1.0716, target: 1.0446 }] };
-const DATA = { ideas: [
+const said = (model, h, b) => ({ model, d: D(h), at: new Date(ago(h)).toISOString(), body: b });
+const COMMENTS = [said('fable', 1, { short: 'Zebras ran.', changed: 'I was calm, now I am not.', news: long, positions: [{ n: [4], say: 'Nothing changes, the bank is the bank.' }], macro: 'Hay is dear.', watch: [{ what: 'A close above 65,000', then: 'I would buy.' }], links: [{ t: 'bad', u: 'javascript:alert(1)' }] }),
+  said('neon', 1, { short: 'A <i>quiet</i> day.' }), said('desk', 1, { title: 'Past stampedes', short: 'They end.', table: { head: ['Day', 'Hay', 'Zebra', 'Horse'], rows: [['3 Jan 2020', '+4%', '−1%', '+12.5%']], note: 'Four cases.' } }), said('fable', 80, { short: 'Old grass.' })];
+const DATA = { comments: COMMENTS, ideas: [
   row('fable', 5, 'waiting', body({ once: true, name: 'Hang Zebra China Enterprises index', dp: 2, order: { when: 'below', level: 7310 } }), { last: 7331.44, last_at: ago(80) }, { posted: new Date(ago(2)).toISOString() }),
   row('fable', 4, 'open', body({ ...fx, side: 'short' }), st({ ...fxs, r: 1.4, read_at: ago(50) + 12 * 6e4, lv: [...fxs.lv, { at: ago(3), stop: 1.0626, target: 1.0446 }] }), { log: [{ at: ago(3), do: 'stop', was: 1.0716, to: 1.0626, why: 'The bank blinked.' }, { at: ago(2), do: 'fix', was: { wrong: 'x' }, to: null, why: 'The date of the meeting was wrong.' }] }),
   row('neon', 3, 'open', body(), st()),
@@ -63,6 +66,12 @@ const DATA = { ideas: [
     await p.click('[data-set="who"][data-to="neon"]'); assert.deepEqual(await ids(), ['N4', 'N1']); await p.click('[data-why="N4"]'); await fits('hedge', '#tiSheet'); assert.match(await p.innerText('#tiSheet'), /Hedge: Long Zebra bonds[\s\S]*Covers: Idea N3[\s\S]*looked at again and kept/i); await p.click('.ti-close'); await p.selectOption('select[data-set="cls"]', 'Bonds'); assert.match(await p.innerText('.ti-empty'), /No closed idea/);
     await p.click('[data-set="who"][data-to=""]'); await p.selectOption('select[data-set="cls"]', ''); await p.click('[data-set="view"][data-to="changes"]'); await fits('changes'); assert.doesNotMatch(await p.innerText('.ideas-tab'), /date of the meeting was wrong/); await shot('changes');
     const c = await p.innerText('.ideas-tab'); assert.match(c, /The bank blinked/); assert.match(c, /Fable 5\.2, New York round: no new idea, 1 changed/); assert.doesNotMatch(c, /59,000/); await p.selectOption('select[data-set="since"]', '3'); assert.match(await p.innerText('.ideas-tab'), /Stopped at 59,000, −1\.2R/);
+    await p.click('[data-set="view"][data-to="comments"]'); await fits('comments'); await shot('comments');
+    const m = await p.innerText('.ideas-tab'); assert.match(m, /Zebras ran\.[\s\S]*My positions\s+F4 Short OKA\/YEN[\s\S]*Nothing changes[\s\S]*Watching[\s\S]*A close above 65,000/); assert.match(m, /The desk[\s\S]*Past stampedes/); assert.match(m, /<i>quiet<\/i>/); assert.doesNotMatch(m, /An idea enters/);
+    assert.equal(await p.locator('.ti-remark a[href^="javascript"]').count(), 0); assert.equal(await p.locator('.ti-bar select').count(), 0);
+    const tops = await p.$$eval('.ti-remarks', (x) => [...x[0].children].map((y) => Math.round(y.getBoundingClientRect().top))); assert.equal(tops[0] === tops[1], w > 800, 'side by side only where there is room');
+    await p.click('.ti-past summary'); assert.match(await p.innerText('.ti-past'), /Old grass/); await p.click('.ti-pos .ti-link'); assert.match(await p.innerText('#tiSheet'), /Short OKA/); await p.click('.ti-close');
+    await p.click('[data-set="who"][data-to="neon"]'); assert.doesNotMatch(await p.innerText('.ideas-tab'), /Zebras ran/);
     assert.deepEqual(errors, []);
   }
   const old = await open(390, 844, { ideas: [row('neon', 1, 'open', body(), st({ last_at: ago(24 * 9) })), row('neon', 2, 'open', body(), st())], rounds: [] }); assert.equal(await old.p.locator('.ti-table em').count(), 2, 'in the row and on the price itself'); assert.match(await old.p.innerText('.ti-table em'), /stale by [67] days/);

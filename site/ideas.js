@@ -1,16 +1,16 @@
 /* Macro Desk — Trades tab (called Trade ideas on its first day; the id stays tradeideas) (owner's ask, 30 Dec 2026, 15:21 SGT). Cash and plain vanilla option ideas of two models, Fable 5.2 and Neon,
-   2 days to 3 months. Three sub-tabs (Open, Closed, Changes), one table of seven columns; the last column opens a card with the reasons.
+   2 days to 3 months. Four sub-tabs (Open, Closed, Changes, Comments: a trial to 9 Jan 2027, migration 077; to end it take it out of VIEWS), one table of seven columns; the last column opens a card with the reasons.
    Entry is the live price after the idea was posted, the close of the first minute if its market was shut, or the level of an order; target on touch, stop on an hourly close.
    Data: rpc dash_ideas (migration 071), rules: supabase/functions/_shared/ideas.ts. app.js calls MacroDeskIdeas.render(el, deps). */
 (() => {
-  const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WHO = { fable: 'Fable 5.2', neon: 'Neon' };
-  const VIEWS = [['open', 'Open'], ['closed', 'Closed'], ['changes', 'Changes today']], CLASSES = ['Equities', 'Bonds', 'Rates', 'Commodities', 'FX'];
+  const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WHO = { fable: 'Fable 5.2', neon: 'Neon', desk: 'The desk' };
+  const VIEWS = [['open', 'Open'], ['closed', 'Closed'], ['changes', 'Changes today'], ['comments', 'Comments']], CLASSES = ['Equities', 'Bonds', 'Rates', 'Commodities', 'FX'];
   const SINCE = [['1', '24 hours'], ['3', '3 days'], ['7', 'A week']], SORT = [['new', 'Newest'], ['best', 'Best first'], ['worst', 'Worst first']], ENDS = { target: 'Target', stop: 'Stopped', time: 'Time ran out', model: 'Closed by the model' };
   const WHY = [['fundamental', 'Fundamental reason'], ['catalyst', 'Catalyst'], ['trigger', 'Trigger'], ['technical', 'Technical level'], ['trend', 'Trend and momentum'], ['positioning', 'Positioning and the crowd'],
     ['priced', 'What is priced'], ['seasonality', 'Seasonality'], ['options', 'Options']];
   const FEW = 20; // below this many closed ideas the card says that a comparison means little
   let data = null, dataAt = 0, gen = 0;
-  const ui = { view: 'open', who: '', cls: '', since: '1', sort: 'new', aim: '' };
+  const ui = { view: 'open', who: '', cls: '', since: '1', sort: 'new', aim: '', days: new Set() };
 
   const sgt = (t) => new Date(new Date(t).getTime() + 8 * 36e5).toISOString();
   const day = (t) => { const s = typeof t === 'string' && t.length === 10 ? t : sgt(t); return `${Number(s.slice(8, 10))} ${MON[s.slice(5, 7) - 1]}`; };
@@ -111,8 +111,30 @@
       ${rounds.length ? `<h3>Rounds</h3><ul class="ti-events">${rounds.map((r) => `<li><small>${when(r.at)}</small><div><b>${WHO[r.model]}, ${r.round === 'night' ? 'New York' : 'Asia'} round:</b> ${r.fresh ? `${r.fresh} new` : 'no new idea'}, ${r.changed ? `${r.changed} changed` : 'no change of mind'}${r.note ? `<div class="muted">${esc(r.note)}</div>` : ''}</div></li>`).join('')}</ul>` : ''}`;
   }
 
-  // ---------- the card behind Why ----------
+  // ---------- the daily comments ----------
   const paras = (t, esc) => String(t).split(/\n+/).filter((p) => p.trim()).map((p) => `<p>${esc(p)}</p>`).join('');
+  function remark(c, all, esc) {
+    const b = c.body, part = (h, t) => (t ? `<h4>${h}</h4>${t}` : ''), links = (b.links || []).filter((l) => safe(l.u));
+    const ref = (n) => { const x = all.find((y) => y.model === c.model && y.n === n); return x ? `<button type="button" class="ti-link" data-why="${id(x)}">${id(x)} ${esc(title(x))}</button>` : `${c.model[0].toUpperCase()}${n}`; };
+    return `<article class="ti-remark"><h3 class="ti-${c.model}">${WHO[c.model]} <small>${when(c.at)}</small></h3>${b.title ? `<p><b>${esc(b.title)}</b></p>` : ''}<div class="ti-short">${paras(b.short, esc)}</div>
+      ${part('Changed since last time', b.changed && paras(b.changed, esc))}${part('The last 24 hours', b.news && paras(b.news, esc))}
+      ${part('My positions', b.positions && b.positions.map((p) => `<div class="ti-pos">${p.n.map(ref).join(', ')}${paras(p.say, esc)}</div>`).join(''))}
+      ${part('Wider markets', b.macro && paras(b.macro, esc))}${part('Watching', b.watch && `<ul>${b.watch.map((w) => `<li><b>${esc(w.what)}:</b> ${esc(w.then)}</li>`).join('')}</ul>`)}
+      ${b.table ? `<div class="ti-wide"><table class="ti-mini"><tr>${b.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>${b.table.rows.map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>${b.table.note ? `<p class="small muted">${esc(b.table.note)}</p>` : ''}` : ''}
+      ${part('Sources', links.length && `<ul>${links.map((l) => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t || l.u)}</a></li>`).join('')}</ul>`)}</article>`;
+  }
+  function comments(all, esc) {
+    const list = (data.comments || []).filter((c) => !ui.who || [ui.who, 'desk'].includes(c.model)), days = [...new Set(list.map((c) => c.d))].sort().reverse();
+    if (!days.length) return '<p class="muted ti-empty">No comment yet.</p>';
+    const ORDER_ = ['fable', 'neon', 'desk'], of = (d) => list.filter((c) => c.d === d).sort((a, b) => ORDER_.indexOf(a.model) - ORDER_.indexOf(b.model));
+    const last = days[0], missing = ['fable', 'neon'].filter((m) => (!ui.who || ui.who === m) && !of(last).some((c) => c.model === m)), old = late(Date.parse(`${last}T04:00:00Z`));
+    const block = (d) => `<div class="ti-remarks">${of(d).map((c) => remark(c, all, esc)).join('')}</div>`;
+    return `<h2 class="ti-day">${day(last)}${old ? ` <em class="warn">no newer comment, ${old} weekday${old > 1 ? 's' : ''} old</em>` : ''}</h2>${missing.length ? `<p class="small muted">${missing.map((m) => WHO[m]).join(' and ')}: no comment for this day yet.</p>` : ''}${block(last)}
+      ${days.slice(1).map((d) => `<details class="ti-past" data-day="${d}"><summary><b>${day(d)}</b>${of(d).map((c) => `<span><b>${WHO[c.model]}:</b> ${esc(c.body.title || c.body.short)}</span>`).join('')}</summary>${block(d)}</details>`).join('')}
+      <p class="small muted">A trial to 9 January 2027. Each model writes once a day, in its Asia round on weekdays, without seeing the other's comment.</p>`;
+  }
+
+  // ---------- the card behind Why ----------
   function odds(x, esc) {
     const b = x.body, o = b.odds, h = b.base;
     if (option(x)) {
@@ -204,11 +226,11 @@
     const { esc } = deps, all = shown(data.ideas).map((x) => ({ ...x, esc })), rows = all.filter((x) => (!ui.who || x.model === ui.who) && (!ui.cls || x.body.cls === ui.cls));
     const order = (a, b) => (ui.sort === 'new' ? 0 : ((b.s.r ?? 0) - (a.s.r ?? 0)) * (ui.sort === 'best' ? 1 : -1)), open = rows.filter((x) => ['open', 'waiting'].includes(x.status)).sort(order);
     const closed = rows.filter((x) => ['closed', 'void'].includes(x.status)).sort((a, b) => (b.s.exit_at ?? +new Date(b.posted)) - (a.s.exit_at ?? +new Date(a.posted))).sort(order), again = () => draw(el, deps);
-    const seen = Math.max(0, ...open.map((x) => x.s.last_at || 0)), body = { open: () => table(open, esc, all.length ? 'No open idea in this selection.' : 'No idea yet. The first round is on Thursday 31 December, by 11:00 in Singapore.', true), closed: () => table(closed, esc, 'No closed idea in this selection.'), changes: () => changes(rows, esc) }[ui.view]();
+    const seen = Math.max(0, ...open.map((x) => x.s.last_at || 0)), body = { open: () => table(open, esc, all.length ? 'No open idea in this selection.' : 'No idea yet. The first round is on Thursday 31 December, by 11:00 in Singapore.', true), closed: () => table(closed, esc, 'No closed idea in this selection.'), changes: () => changes(rows, esc), comments: () => comments(all, esc) }[ui.view]();
     const html = `<div class="ideas-tab"><div class="ti-bar">${picks('view', VIEWS.map(([k, l]) => [k, k === 'open' ? `${l} ${open.length}` : k === 'closed' ? `${l} ${closed.length}` : l]), ui.view)}
-        ${picks('who', [['fable', 'Fable'], ['neon', 'Neon'], ['', 'Both']], ui.who)}${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}</div>
+        ${picks('who', [['fable', 'Fable'], ['neon', 'Neon'], ['', 'Both']], ui.who)}${ui.view === 'comments' ? '' : `${menu('cls', 'Asset class', [['', 'All markets'], ...CLASSES.map((c) => [c, c])], ui.cls)}${ui.view === 'changes' ? menu('since', 'Period', SINCE, ui.since) : menu('sort', 'Order', SORT, ui.sort)}`}</div>
       ${ui.view === 'open' ? `<button type="button" class="ti-stats">${mention(all)} <b>All stats ›</b></button>` : ''}${body}
-      <p class="small muted">An idea enters at the live price after it stands on this page, never an earlier one. If its market is shut, for the night, a weekend or a holiday, it enters at the close of the first minute after the open (a future: the first price we get after that minute), and not at all if that price is already past its stop or target. No stop, target or close counts on a day on which the market is shut. An order enters when its level trades. Times are Singapore time. Futures prices reach us 10 to 20 minutes late, so an entry can show up that much later, with its true time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. For S&P 500 and Nasdaq 100 options outside New York hours the level is an estimate from the future, and says so. Target counts when touched (if the market opens beyond it, at the price after the open), stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p></div>`;
+      ${ui.view === 'comments' ? '' : `<p class="small muted">An idea enters at the live price after it stands on this page, never an earlier one. If its market is shut, for the night, a weekend or a holiday, it enters at the close of the first minute after the open (a future: the first price we get after that minute), and not at all if that price is already past its stop or target. No stop, target or close counts on a day on which the market is shut. An order enters when its level trades. Times are Singapore time. Futures prices reach us 10 to 20 minutes late, so an entry can show up that much later, with its true time. Current is the close of the last full hour of the same contract, or of the underlying for an option, with its time. For S&P 500 and Nasdaq 100 options outside New York hours the level is an estimate from the future, and says so. Target counts when touched (if the market opens beyond it, at the price after the open), stop on an hourly close and booked at that close, so a stopped idea can lose more than 1R. ATR is the average daily range of the last 20 sessions.${seen ? ` Prices to ${when(seen)}.` : ''}</p>`}</div>`;
     if (el.querySelector('.ideas-tab') && el.dataset.ideas === html && !ui.aim) return; // a refresh with nothing new leaves the page alone
     el.innerHTML = html; el.dataset.ideas = html;
     el.querySelectorAll('button[data-set]').forEach((b) => b.addEventListener('click', () => { ui[b.dataset.set] = b.dataset.to; again(); }));
@@ -216,7 +238,9 @@
     const why = (k) => { const x = all.find((y) => id(y) === k); if (x) sheet(card(x, esc)); };
     el.querySelectorAll('[data-why]').forEach((b) => b.addEventListener('click', () => why(b.dataset.why)));
     el.querySelector('.ti-stats')?.addEventListener('click', () => sheet(statCard(all)));
-    if (ui.aim) { why(ui.aim); ui.aim = ''; }
+    el.querySelectorAll('.ti-past').forEach((x) => { x.open = ui.days.has(x.dataset.day); x.addEventListener('toggle', () => ui.days[x.open ? 'add' : 'delete'](x.dataset.day)); });
+    if (ui.aim && !/\d{4}-/.test(ui.aim)) why(ui.aim);
+    ui.aim = '';
   }
   async function load(rpc) {
     if (data && Date.now() - dataAt < 2 * 60000) return data;
@@ -233,7 +257,9 @@
     }
     if (my === gen && deps.active()) draw(el, deps);
   }
-  const entries = async (rpc) => shown((await load(rpc)).ideas).map((x) => ({ k: id(x), d: x.d, name: title(x), who: WHO[x.model], text: [...Object.values(x.body.why || {}), x.body.wrong].join(' ') }));
-  const aim = (k) => { ui.aim = k; };
+  const said = ({ body: b }) => [b.short, b.changed, b.news, ...(b.positions || []).map((p) => p.say), b.macro, ...(b.watch || []).flatMap((w) => [w.what, w.then]), ...(b.table?.rows || []).flat()].filter(Boolean).join(' ');
+  const entries = async (rpc) => { const d = await load(rpc); return [...shown(d.ideas).map((x) => ({ k: id(x), d: x.d, name: title(x), who: WHO[x.model], text: [...Object.values(x.body.why || {}), x.body.wrong].join(' ') })),
+    ...(VIEWS.some(([k]) => k === 'comments') ? d.comments || [] : []).map((c) => ({ k: `${c.model}|${c.d}`, d: c.d, name: c.body.title || `Comment of ${day(c.d)}`, who: WHO[c.model], text: said(c) }))]; };
+  const aim = (k) => { ui.aim = k; if (k.includes('|')) { ui.view = 'comments'; ui.who = ''; ui.days.add(k.split('|')[1]); } };
   window.MacroDeskIdeas = { render, entries, aim, stats };
 })();

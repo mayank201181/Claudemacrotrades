@@ -26,7 +26,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | Dashboard | On demand | Vercel `site/` on main, private Supabase reads, data branches and private Blob. News warning from 10:30. Historical data requires sign-in. |
 | Apps Script | Every 1/5/10/15 min | Access codes / Grok / staged spec edits / mail and Drive. FeedCheck about 06:55. Hourly sleeve loader idle. |
 | `dash-ingest` | On post | v36 at `6e0afa3`. Full editions protected. Gemini book frozen. |
-| [Trades tab](docs/status/160.md) | :12/:42, rounds by 11:00 SGT and 11:00 New York | `dash-ideas`. Fable 5.2 max and Neon, first round Thu 31 Dec. The old books stay frozen. |
+| [Trades tab](docs/status/160.md) | :12/:42, rounds by 11:00 SGT and 11:00 New York | `dash-ideas`. Fable 5.2 max and Neon, first round Thu 31 Dec. The old books stay frozen. Comments of both models since 2 Jan, a trial: on Sat 9 Jan ask him whether it stays. |
 | `dash-mark` | Hourly :07 | v21 at `9be71c3`. Tested ideas and bars only. |
 | `dash-trend` | Tue–Sat 08:30 | TM1 v11 at `998017b` ([58](docs/status/58.md)). Separate from TL1. |
 | Relays | On call | `dash-history` v5 at `998017b`. `dash-gdelt` v4. |
