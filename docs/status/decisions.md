@@ -1,5 +1,6 @@
 # Decisions
 
+- 2 Jan: positions always count options where the exchange or regulator publishes them; futures and options is the main number and the one signals use, futures only stands beside it, with a mark where the sides differ (his words 13:39 and 13:40 SGT; Open items 56).
 - 30 Dec: a fresh Trade ideas tab after Themes: Fable 5.2 max (its only job) and Neon, 2 days to 3 months, cash and plain vanilla options, probability judged and never from the stop and target distances, two rounds a day, no compulsion; 50R a year for each book, 1R a trade as a rule, halved after 25R lost, counted as 2027 from 31 Dec (his words 15:21, 15:22, 15:25, 15:40 SGT; Open items 160). The pause of the old books stands.
 - 29 Dec: `STATUS.md` becomes one short page, everything else stays word for word in `docs/status/`, one file per item (his card yes, 07:49 SGT; PR #1286).
 

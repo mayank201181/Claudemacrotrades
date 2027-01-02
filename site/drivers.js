@@ -115,7 +115,7 @@
     for (const [k, nm] of [['lev', 'leveraged funds'], ['am', 'asset managers']]) {
       const c = cf[k]; if (!c) continue;
       const late = ` <b class="ti-lag" data-dv-cot="${k}"></b>`;
-      L.push(`<b>CFTC net USD</b>, ${nm}: ${s(c.usd_bn, 1)}bn <span class="muted small">(${esc(c.as_of)}, 7 G10 futures)</span>${late} · 1w ${s(c.chg_1w, 1)} · 4w ${s(c.chg_4w, 1)}bn · ${ord(c.pct_3y)} of 3y ${spark(c.spark, 70, 18)}`);
+      L.push(`<b>CFTC net USD</b>, ${nm}: ${s(c.usd_bn, 1)}bn <span class="muted small">(${esc(c.as_of)}, 7 G10 currencies, ${c.fut ? 'futures and options' : 'futures'})</span>${late} · 1w ${s(c.chg_1w, 1)} · 4w ${s(c.chg_4w, 1)}bn · ${ord(c.pct_3y)} of 3y${c.fut ? ` <span class="muted small">· futures only ${s(c.fut.usd_bn, 1)}bn, ${ord(c.fut.pct_3y)}${c.fut.usd_bn * c.usd_bn < 0 ? ' <b>SIDES DIFFER</b>' : ''}</span>` : ''} ${spark(c.spark, 70, 18)}`);
     }
     return `<div class="card dv-box" style="margin-bottom:12px">
       <div class="row"><b>What's driving the dollar</b> <span class="muted small">DXY to ${esc(dxy?.last_date || '—')} · built ${esc(sgt(d.built_at))}</span></div>
@@ -420,7 +420,7 @@
         <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNH uses only offshore Yahoo hourly closes. USDCNY uses the onshore CNY=X series. The paired panel uses exact calendar weeks and excludes all proxy bars.</li>
         <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z.</li>
         <li>Laggards use 5, 21 and 63 weekdays. Earlier marks can carry for one weekday in FX and two in rates. A carried latest mark cannot flag. Thin DTCC days pool up to three report days. The market table counts observed closes, so gaps can change the period. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
-        <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
+        <li>CFTC: net USD of leveraged funds and asset managers against seven G10 currencies, futures and options together (options by their delta), futures only beside it, USD bn at weekly spot.</li>
         <li>Rebuilt by a GitHub job after the New York close (about 06:40 SGT) and after the Asia close (about 18:40 SGT). The October 2026 drivers engine snapshot that failed its holdout is retired.</li>
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.tabIndex = 0, tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));

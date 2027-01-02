@@ -1,7 +1,7 @@
 """COT risk units, category option deltas and USD notionals. No raw quotes leave this module.
 
 Independently check the two cuts against CFTC *_All. A missing supplemental feed
-must never change the futures-only publication. See docs/cftc_exposures.md.
+must never change the main publication. See docs/cftc_exposures.md.
 """
 import csv
 import datetime as dt
@@ -196,8 +196,10 @@ def _units(key, row):
     return row.get(UNITS)
 
 
-def _values(primary, source, key, code, day, fields):
-    """Use one taxonomy throughout. A lagging/revised secondary row cannot reprice the tab."""
+def _values(primary, source, key, code, day, fields, main=None):
+    """Futures-only net and the options wedge. A lagging/revised secondary row cannot reprice the tab.
+
+    Futures plus options is their sum, and must equal the tab's own combined row when `main` is given."""
     fut = source.get((code, day, "FutOnly"))
     combined = source.get((code, day, "Combined"))
     p = _position(fut, fields)
@@ -206,7 +208,8 @@ def _values(primary, source, key, code, day, fields):
         return None, None
     net = p[1]-p[2]
     c = _position(combined, fields)
-    if not c or c[0] < p[0] or combined.get(UNITS) != fut[UNITS]:
+    if (not c or c[0] < p[0] or combined.get(UNITS) != fut[UNITS]
+            or (main is not None and c != _position(main.get((code, day)), fields))):
         return net, None
     return net, c[1]-c[2]-net
 
@@ -246,11 +249,12 @@ def _optional(name, task):
         return {}
 
 
-def exposures(data, rows, groups, spreads, day, now):
+def exposures(data, rows, groups, spreads, day, now, main=None):
+    """`data` = futures-only reports, `main` = the combined reports behind the tab. Risk and USD count both."""
     prior, leg = comparison(day)
     dates = (prior, day)
     active = [r for r in rows if r["d"] == day]
-    primary = {}
+    primary, tab = {}, {}
     with ThreadPoolExecutor(max_workers=3) as pool:
         reports = {}
         for report, frame in data.items():
@@ -264,6 +268,10 @@ def exposures(data, rows, groups, spreads, day, now):
                 continue
             cuts = frame[frame[DATE].isin(dates)]
             primary[report] = {(r[CODE], r[DATE]): r for r in cuts.to_dict("records")}
+            if main is not None:
+                both = main[report]
+                both = both[both[DATE].isin(dates)]
+                tab[report] = {(r[CODE], r[DATE]): r for r in both.to_dict("records")}
             codes = {r["code"] for r in active if report in (r["report"], "legacy")}
             if codes:
                 reports[report] = pool.submit(_supplement, report, codes, dates, cols)
@@ -276,7 +284,7 @@ def exposures(data, rows, groups, spreads, day, now):
         factors = _optional("Treasuries", curve) if curve else {}
         spots = {c: v for c, task in fx.items() if (v := _optional(c, task))}
 
-    nets = {g: {} for g in FINANCIAL}
+    nets, nets_fut = {g: {} for g in FINANCIAL}, {g: {} for g in FINANCIAL}
     wedges = {}
     for row in active:
         key = row["key"]
@@ -285,10 +293,13 @@ def exposures(data, rows, groups, spreads, day, now):
             if rep not in combined:
                 continue
             fields = [OI, long, short] + ([spreads[g]] if g in spreads else [])
-            values = [_values(primary[rep], combined[rep], key, row["code"], d, fields) for d in dates]
+            values = [_values(primary[rep], combined[rep], key, row["code"], d, fields,
+                              tab[rep] if main is not None else None) for d in dates]
             net, wedge = zip(*values)
             if None not in net and g in nets:
-                nets[g][key] = net
+                nets_fut[g][key] = net
+                if None not in wedge:  # never pass futures only off as the full position
+                    nets[g][key] = tuple(a+b for a, b in zip(net, wedge))
             if None not in wedge:
                 # Equity and commodity contract multipliers must also match across dates.
                 units = {combined[rep][row["code"], d, "FutOnly"][UNITS] for d in dates}
@@ -296,4 +307,6 @@ def exposures(data, rows, groups, spreads, day, now):
                     wedges.setdefault(key, {})[g] = dict(net=wedge[1], chg=wedge[1]-wedge[0])
     return {"d": day, "from": prior, "leg": leg, "wedge": wedges,
             "ust": {g: _risk(n, factors) for g, n in nets.items()},
-            "usd": {g: _dollars(n, spots) for g, n in nets.items()}}
+            "usd": {g: _dollars(n, spots) for g, n in nets.items()},
+            "ust_fut": {g: _risk(n, factors) for g, n in nets_fut.items()},
+            "usd_fut": {g: _dollars(n, spots) for g, n in nets_fut.items()}}

@@ -89,7 +89,10 @@ PAIR_CORR = 0.3         # the 60-session correlation must still carry the normal
 
 # CFTC: label, dataset, contract code, group column prefix, price label whose move the position bets on,
 # sign (+1 net long means the price label rises, -1 the opposite, for USDJPY-style quotes)
-TFF, DIS = "gpe5-46if", "72hh-3qpy"
+# Futures and options combined, options by their delta (owner's words, 2 Jan 2027: "include options always for other products
+# too.. wherever available"). Every rank, flag and base rate uses them; the futures-only reports stand beside them in section C.
+TFF, DIS = "yw9f-hn96", "kh3c-gbw2"
+FUT_ONLY = {TFF: "gpe5-46if", DIS: "72hh-3qpy"}
 CFTC = [
     ("EUR (lev funds)", TFF, "099741", "lev_money", "EURUSD", 1), ("JPY (lev funds)", TFF, "097741", "lev_money", "USDJPY", -1),
     ("GBP (lev funds)", TFF, "096742", "lev_money", "GBPUSD", 1), ("AUD (lev funds)", TFF, "232741", "lev_money", "AUDUSD", 1),
@@ -795,16 +798,24 @@ def seasonal(label, s, today, k=20):
 
 
 # ---------------------------------------------------------------- CFTC
+def cftc_fetch_cached(outdir):
+    """Both counts, keyed dataset:code:group. cftc_net.json holds futures and options ONLY: recount.py and pos_odds.py (News
+    tools) take the first key that fits a code and group, so a futures-only key there would be counted in its place."""
+    cache = {}
+    for name in ("cftc_net.json", "cftc_net_fut.json"):
+        path = os.path.join(outdir, "history", name)
+        if os.path.exists(path):
+            with open(path) as f:
+                cache.update(json.load(f))
+    return cache
+
+
 def cftc_fetch(outdir):
     """Weekly net positions per contract and group, cached as JSON; one request per dataset (two with a refresh)."""
-    path = os.path.join(outdir, "history", "cftc_net.json")
-    cache = {}
-    if os.path.exists(path):
-        with open(path) as f:
-            cache = json.load(f)
-    for ds in (TFF, DIS):
-        codes = sorted({c for _, d, c, _, _, _ in CFTC if d == ds})
-        groups = sorted({g for _, d, _, g, _, _ in CFTC if d == ds})
+    cache = cftc_fetch_cached(outdir)
+    for ds, main in [(TFF, TFF), (DIS, DIS)] + [(fut, m) for m, fut in FUT_ONLY.items()]:
+        codes = sorted({c for _, d, c, _, _, _ in CFTC if d == main})
+        groups = sorted({g for _, d, _, g, _, _ in CFTC if d == main})
         cols = ["cftc_contract_market_code", "report_date_as_yyyy_mm_dd", "open_interest_all"]
         for g in groups:
             cols += list(CFTC_COLS[g])
@@ -839,9 +850,11 @@ def cftc_fetch(outdir):
                     continue
                 key = f"{ds}:{code}:{g}"
                 cache.setdefault(key, {})[d] = [float(r[lc]) - float(r[sc]), float(r.get("open_interest_all") or 0)]
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(cache, f)
+    os.makedirs(os.path.join(outdir, "history"), exist_ok=True)
+    fut = tuple(ds + ":" for ds in FUT_ONLY.values())
+    for name, keep in (("cftc_net_fut.json", True), ("cftc_net.json", False)):
+        with open(os.path.join(outdir, "history", name), "w") as f:
+            json.dump({k: v for k, v in cache.items() if k.startswith(fut) == keep}, f)
     return cache
 
 
@@ -905,6 +918,27 @@ def cftc_release(report_date):
     return rel
 
 
+def cftc_weekly(d):
+    """Report dates, one per Monday-Sunday week (the last; the newest report is always the last point)."""
+    dates = []
+    for k in sorted(d):
+        # Twice-weekly COT from 14 Dec 2026 (Monday and Wednesday positions): one a week, so 156 points stay three years.
+        if dates and dt.date.fromisoformat(dates[-1]).isocalendar()[:2] == dt.date.fromisoformat(k).isocalendar()[:2]:
+            dates[-1] = k
+        else:
+            dates.append(k)
+    return dates
+
+
+def cftc_futures_only(d, asof):
+    """Net and 3-year percentile of the futures-only count at the same report date, against its own history."""
+    dates = [k for k in cftc_weekly(d or {}) if k <= asof]
+    if not dates or dates[-1] != asof:
+        return None
+    net = [d[k][0] for k in dates]
+    return {"net": net[-1], "pct": pct_rank(net[-157:], net[-1]) if len(net) > 156 else None}
+
+
 def cftc_scan(cache, series, samples=None):
     out = []
     for label, ds, code, grp, px, sign in CFTC:
@@ -912,14 +946,7 @@ def cftc_scan(cache, series, samples=None):
         if not d:
             out.append({"label": label, "err": "no data"})
             continue
-        dates = []
-        for k in sorted(d):
-            # Twice-weekly COT from 14 Dec 2026 (Monday and Wednesday positions): keep one report per Monday-Sunday
-            # week (the last; the newest report is always the last point), so 156 points stay three years.
-            if dates and dt.date.fromisoformat(dates[-1]).isocalendar()[:2] == dt.date.fromisoformat(k).isocalendar()[:2]:
-                dates[-1] = k
-            else:
-                dates.append(k)
+        dates = cftc_weekly(d)
         net = [d[k][0] for k in dates]
         # extremes through history on a rolling 3-year window (156 weekly reports), event = first week beyond the 5/95 pct
         flags = [0] * len(net)
@@ -952,7 +979,8 @@ def cftc_scan(cache, series, samples=None):
             prior = None
         change = net[-1] - d[prior][0] if prior in d and d[prior][0] is not None else None
         res = {"label": label, "px": px, "asof": dates[-1], "net": net[-1], "oi": d[dates[-1]][1], "pct": pcts[-1],
-               "chg4": change, "chg4_from": prior if change is not None else None, "flag": flags[-1], "evs": 0}
+               "chg4": change, "chg4_from": prior if change is not None else None, "flag": flags[-1], "evs": 0,
+               "fut": cftc_futures_only(cache.get(f"{FUT_ONLY.get(ds)}:{code}:{grp}"), dates[-1])}
         if s and pcts[-1] is not None:
             closes = [r[1] for r in s["rows"]]
             pdates = [r[0] for r in s["rows"]]
@@ -1105,10 +1133,10 @@ def build(outdir, fetch, attention_out=None):
         L.append(f"{r['asset']} | {d} | {r['n']} ({r['years']}) | {r['hit'] * 100:.0f}% vs {r['base'] * 100:.0f}% | {r['med']:+.1f}{unit(r['kind'])} | "
                  f"p={r['p']:.2f} | placebo {pl} | {r['last5']} | {strength}")
     L.append("")
-    L.append("## C. POSITIONING (CFTC net positions, 3-year percentile; extreme = at or beyond the 5th / 95th percentile; base rate = how often the "
+    L.append("## C. POSITIONING (CFTC net positions, futures and options together, options by their delta; 3-year percentile; extreme = at or beyond the 5th / 95th percentile; base rate = how often the "
              "price moved AGAINST the extreme over 5 / 10 / 20 sessions after past extremes at the same end, vs the unconditional rate; "
              "LEAST SHORT / LEAST LONG = at the extreme of the range but still net short / net long: the side is trimmed, not crowded)")
-    L.append("Columns: contract (group) | as-of | net contracts | 4-week change | 3y pct | state | base rate after the same extreme | verdict")
+    L.append("Columns: contract (group) | as-of | net contracts | 4-week change | 3y pct | state | base rate after the same extreme | verdict | futures only, for comparison: net (3y pct against its own history); SIDES DIFFER = long on one count, short on the other")
     for c in cftc:
         if c.get("err"):
             L.append(f"{c['label']} | {c['err']}")
@@ -1129,7 +1157,10 @@ def build(outdir, fetch, attention_out=None):
                 v = verdict(br)
         chg = f"{c['chg4']:+,.0f} vs {c['chg4_from']}" if c["chg4"] is not None else "n/a"
         pct_text = f"{c['pct'] * 100:.0f}" if c['pct'] is not None else "n/a"
-        L.append(f"{c['label']} | {c['asof']} | {fmt_num(c['net'])} | {chg} | {pct_text} | {state} | {brs or '-'} | {v or '-'}")
+        fut = c["fut"]
+        beside = "n/a" if not fut else (f"{fmt_num(fut['net'])} (" + (f"{fut['pct'] * 100:.0f}" if fut["pct"] is not None else "n/a") + ")"
+                                        + (" SIDES DIFFER" if fut["net"] * c["net"] < 0 else ""))
+        L.append(f"{c['label']} | {c['asof']} | {fmt_num(c['net'])} | {chg} | {pct_text} | {state} | {brs or '-'} | {v or '-'} | {beside}")
     L.append("")
     exp_fp = 0.05 * tests
     L.append("## D. METHOD AND HONESTY")
@@ -1154,7 +1185,7 @@ def build(outdir, fetch, attention_out=None):
              "cut at 17:00 New York; older history is Yahoo's daily bar moved to the session it closes (a 00:00 London snapshot, about two hours "
              "after the cut, and after the weekend for a Friday). Dates are New York session dates throughout.")
     L.append("- Not covered: intraday extremes, option skew, single stocks, anything needing a paid source. Positioning here is "
-             "US futures only; the database's 83 positioning series stay under R02.")
+             "US futures and the options on them; the database's 83 positioning series stay under R02.")
     if NOTES:
         L.append("- Build notes: " + "; ".join(NOTES[:12]))
     L.append("")
@@ -1201,14 +1232,6 @@ def build(outdir, fetch, attention_out=None):
     print(f"ok: {os.path.join(outdir, 'extremes_latest.md')} {len(text.encode())} bytes · {len(series)} series · {len(flags)} flags · "
           f"{len(seas)} seasonal · {sum(1 for c in cftc if c.get('flag'))} positioning extremes")
     return 0
-
-
-def cftc_fetch_cached(outdir):
-    path = os.path.join(outdir, "history", "cftc_net.json")
-    if os.path.exists(path):
-        with open(path) as f:
-            return json.load(f)
-    return {}
 
 
 def main():

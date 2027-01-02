@@ -124,7 +124,8 @@ def test_dated_curve_never_carries_or_takes_future():
 
 
 def setup_feeds(monkeypatch, tmp_path):
-    primary = {r: [] for r in e.ALL}
+    primary = {r: [] for r in e.ALL}  # futures only
+    both = {r: [] for r in e.ALL}     # futures and options combined, the main count
     extra = {r: [] for r in e.ALL}
     units = {}
     for key, _, code, _, _, report, _ in build.MARKETS:
@@ -144,7 +145,8 @@ def setup_feeds(monkeypatch, tmp_path):
                 comb = {**fut, e.KIND: "Combined", e.OI: 5300}
                 for g, (rep, long, short, _) in build.GROUPS.items():
                     if rep == kind and g != "am":
-                        comb[short if g in ("lev", "mm", "nc") else long] += amount
+                        comb[short if g in ("lev", "mm", "nc") else long] += 3*amount
+                both[kind].append({k: comb[k] for k in r})
                 extra[kind].extend([fut, comb])
 
     def response(rows):
@@ -171,7 +173,7 @@ def setup_feeds(monkeypatch, tmp_path):
             return cls.when.astimezone(tz)
 
     monkeypatch.setattr(build.dt, "datetime", Clock)
-    monkeypatch.setattr(build, "fetch", lambda r, codes: pd.DataFrame(primary[r]))
+    monkeypatch.setattr(build, "fetch", lambda r, codes, sets=None: pd.DataFrame((both if sets is None else primary)[r]))
     monkeypatch.setattr(e, "_get", get)
 
     def run():
@@ -188,28 +190,34 @@ def test_full_board_and_currency_weights(monkeypatch, tmp_path):
     assert (x["d"], x["from"], x["leg"]) == (TODAY, OLD, "Mon vs Mon")
     assert set(x["wedge"]) == {r["key"] for r in doc["rows"]}
     assert all(len(w) == 5 for w in x["wedge"].values())
-    assert x["wedge"]["JPY"]["lev"] == x["wedge"]["GOLD"]["mm"] == {"net": -3, "chg": -2}
+    assert x["wedge"]["JPY"]["lev"] == x["wedge"]["GOLD"]["mm"] == {"net": -9, "chg": -6}
     assert x["wedge"]["EUR"]["am"] == {"net": 0, "chg": 0}
-    assert x["wedge"]["GOLD"]["pm"] == {"net": 3, "chg": 2}
-    assert x["wedge"]["GOLD"]["nc"] == {"net": -3, "chg": -2}
+    assert x["wedge"]["GOLD"]["pm"] == {"net": 9, "chg": 6}
+    assert x["wedge"]["GOLD"]["nc"] == {"net": -9, "chg": -6}
     assert "mm" not in x["wedge"]["EUR"] and "lev" not in x["wedge"]["GOLD"]
 
     # Independent contract multipliers, inversion and signed valuation dates.
     def g10(rate):
         return (125000+62500+100000+100000)*rate + (12500000+125000+100000)/rate
 
-    for g, sign in (("lev", -1), ("dealer", -1), ("am", -1), ("nc", -1), ("cm", 1)):
-        a, b = sign*g10(2), sign*3*g10(3)
-        assert x["usd"][g] == {
-            "G10": {"usd": round(b), "chg": round(b-a)},
-            "EM": {"usd": sign*1100000, "chg": sign*550000},
-            "total": {"usd": round(b+sign*1100000), "chg": round(b-a+sign*550000)}, "missing": [],
-        }
-        risk = x["ust"][g]
-        assert risk["UST10"]["ty"] == -sign*3 and risk["UST10"]["ty_chg"] == -sign*2
-        assert risk["total"]["dv01"] == pytest.approx(sum(risk[k]["dv01"] for k in e.UST), abs=.04)
-        assert risk["total"]["ty"] == pytest.approx(sum(risk[k]["ty"] for k in e.UST), abs=.04)
-        assert risk["ULTRA10"]["ty"] * -sign > 3
+    # size = contracts of net position per unit of the fixture's amount: futures only, then with options.
+    for g, alone, full in (("lev", 1, -2), ("dealer", 1, 4), ("am", 1, 1), ("nc", 1, -2), ("cm", -1, 2)):
+        for basis, size in (("_fut", alone), ("", full)):
+            a, b = -size*g10(2), -size*3*g10(3)
+            assert x["usd"+basis][g] == {
+                "G10": {"usd": round(b), "chg": round(b-a)},
+                "EM": {"usd": -size*1100000, "chg": -size*550000},
+                "total": {"usd": round(b-size*1100000), "chg": round(b-a-size*550000)}, "missing": [],
+            }
+            risk = x["ust"+basis][g]
+            assert risk["UST10"]["ty"] == size*3 and risk["UST10"]["ty_chg"] == size*2
+            assert risk["total"]["dv01"] == pytest.approx(sum(risk[k]["dv01"] for k in e.UST), abs=.04)
+            assert risk["total"]["ty"] == pytest.approx(sum(risk[k]["ty"] for k in e.UST), abs=.04)
+            assert abs(risk["ULTRA10"]["ty"]) > abs(size)*3
+    eur = next(r for r in doc["rows"] if r["key"] == "EUR")["g"]
+    assert (eur["lev"]["net"], eur["lev"]["fut"]["net"], eur["lev"]["split"]) == (-6, 3, True)
+    assert (eur["am"]["net"], eur["am"]["fut"]["net"], eur["am"]["split"]) == (3, 3, False)
+    assert doc["meta"]["basis"] == "combined" and doc["meta"]["fut_missing"] == []
     assert not any(raw in json.dumps(x) for raw in ("=X", "timestamp", "contract_units", "regularMarketTime"))
 
 
@@ -235,9 +243,11 @@ def test_isolate_partial_conflicting_or_misdated_sources(monkeypatch, tmp_path):
     assert "am" not in x["wedge"]["CAD"] and "lev" in x["wedge"]["CAD"]
     for key in ("JPY", "CHF", "AUD", "BRL", "UST5", "GOLD"):
         assert set(x["wedge"][key]) == {"nc", "cm"}
-    assert x["usd"]["lev"]["missing"] == ["GBP"]
-    assert set(x["usd"]["lev"]) == {"missing", "EM"}
-    assert "total" in x["usd"]["am"] and "total" in x["usd"]["nc"]
+    assert x["usd_fut"]["lev"]["missing"] == ["GBP"]
+    assert set(x["usd_fut"]["lev"]) == {"missing", "EM"}
+    assert "total" in x["usd_fut"]["am"] and "total" in x["usd"]["nc"]
+    # A currency without a verified options leg is missing from the main number, never counted as futures only.
+    assert set(x["usd"]["lev"]["missing"]) == {"EUR", "JPY", "GBP", "CHF", "AUD", "BRL"} and set(x["usd"]["lev"]) == {"missing"}
     assert "total" not in x["ust"]["lev"] and "total" in x["ust"]["cm"]
 
 
@@ -257,6 +267,20 @@ def test_outages_and_release_boundaries_do_not_change_futures(monkeypatch, tmp_p
     assert set(x["usd"]["lev"]) == {"missing", "G10"} and x["usd"]["lev"]["missing"] == ["BRL"]
     assert x["ust"]["am"] == {} and set(x["wedge"]["JPY"]) == {"lev", "am", "dealer"}
     assert partial["rows"] == doc["rows"]
+
+    fetch = build.fetch
+
+    def main_only(r, codes, sets=None):
+        if sets is not None:
+            raise RuntimeError("futures-only feed down")
+        return fetch(r, codes)
+
+    monkeypatch.setattr(build, "fetch", main_only)
+    alone = run()  # the comparison is missing, the main count and its ranks stand
+    assert alone["meta"]["fut_missing"] == ["disagg", "legacy", "tff"]
+    assert [{k: v for k, v in g.items() if k not in ("fut", "split")} for r in doc["rows"] for g in r["g"].values()] == \
+        [g for r in alone["rows"] for g in r["g"].values()]
+    monkeypatch.setattr(build, "fetch", fetch)
     calls = []
 
     def unavailable(*args):

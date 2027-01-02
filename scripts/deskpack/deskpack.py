@@ -333,9 +333,10 @@ def cftc_exposures(data, date):
                 + pair(total, "ty", "ty_chg", 1e3))
         options = " · ".join(k + " " + (pair(x["wedge"].get(k, {}).get("lev", {}), "net") if k in valid else "—")
                              for k in ("EUR", "JPY", "UST10"))
+        cut = "fut+opt" if data["meta"].get("basis") == "combined" else "futures"  # older publications: futures only
         lines = [
-            f"C USD · {stamp} · lev FX futures $bn (+ long USD, NY17, ex DXY) · {usd}",
-            f"C UST · {stamp} · lev 6 futures est. DV01 (+ duration, includes basis) · {risk}",
+            f"C USD · {stamp} · lev FX {cut} $bn (+ long USD, NY17, ex DXY) · {usd}",
+            f"C UST · {stamp} · lev 6 {cut} est. DV01 (+ duration, includes basis) · {risk}",
             f"C WEDGE · {stamp} · lev combined less futures net, delta-equiv contracts · {options}",
         ]
         return "".join(s + "\n" for s in lines) if all(len(s) <= 240 for s in lines) else withheld

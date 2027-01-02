@@ -142,7 +142,7 @@
     sd:'Swap dealers', nc:'Large speculators', cm:'Commercial hedgers'};
   const futures = id => {
     const name = FUTURES[id] || id;
-    return (/^(Brent|Henry Hub|US)/.test(name) || !COMMODITY[id] ? name : name.toLowerCase()) + ' futures';
+    return (/^(Brent|Henry Hub|US)/.test(name) || !COMMODITY[id] ? name : name.toLowerCase()) + ' futures and options';
   };
   const TENTH = {'top decile':'the top tenth', 'bottom decile':'the bottom tenth', middle:'the middle'};
   function cftc(r) {

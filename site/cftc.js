@@ -1,4 +1,5 @@
-/* Macro Desk — CFTC tab (12 Dec 2026; twice-weekly COT from 14 Dec 2026). Commitments of Traders, futures only, from the CFTC public API.
+/* Macro Desk — CFTC tab (12 Dec 2026; twice-weekly COT from 14 Dec 2026). Commitments of Traders, futures and options
+   combined (options in delta equivalents) with the futures-only count beside it, from the CFTC public API.
    The GitHub job cftc_live/build.py publishes derived numbers to the cftc-data branch (cftc.json, hist.json);
    this file only reads and draws them. Financial futures use the TFF report (leveraged funds, asset managers,
    dealers), commodities the Disaggregated report (managed money, producers, swap dealers); every market also
@@ -26,8 +27,12 @@
   const z = (v) => (fin(v) ? `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}` : '—');
   const pc = (v) => (fin(v) ? Math.round(v) : '—');
   const ext = (p) => fin(p) && (p >= 90 || p <= 10);
-  const pcell = (p) => `<td class="num${ext(p) ? ' ext' : ''}"${ext(p) ? ' style="font-weight:700;color:var(--warn)"' : ''}>${pc(p)}</td>`;
+  const pcell = (p, under = '') => `<td class="num${ext(p) ? ' ext' : ''}">${ext(p) ? `<span style="font-weight:700;color:var(--warn)">${pc(p)}</span>` : pc(p)}${under}</td>`;
   const zcell = (v, n) => `<td class="num"${fin(v) && Math.abs(v) >= 2 ? ' style="font-weight:700;color:var(--warn)"' : ''}>${z(v)}${Number.isInteger(n) && fin(v) ? `<div class="muted small">n ${n}</div>` : ''}</td>`;
+  // Futures only, beside the main count: its own net and its own percentile. SIDES DIFFER = long on one count, short on the other.
+  const split = g => g?.split === true && fin(g.fut?.net) ? '<span class="pill missed" title="Long on one count and short on the other">SIDES DIFFER</span>' : '';
+  const futNet = g => fin(g?.fut?.net) ? `<div class="muted small" title="futures only">fut ${fmt(g.fut.net, true)}</div>` : '';
+  const futPct = (g, k) => fin(g?.fut?.[k]) ? `<div class="muted small" title="futures only, against its own history"${ext(g.fut[k]) ? ' style="font-weight:700;color:var(--warn)"' : ''}>fut ${pc(g.fut[k])}</div>` : '';
   const gk = (r, slot) => SLOTS[slot][r.report];
   const legacyFlow = r => r.d >= SEMI && !r.flow_leg;
   const group = (r, k) => {
@@ -188,7 +193,7 @@
   const flowTitle = 'Weekly change minus mean, divided by sample SD of up to 156 matched weekly changes';
   function detail(r, esc, historyError) {
     const order = r.report === 'tff' ? ['lev', 'am', 'dealer', 'nc', 'cm'] : ['mm', 'pm', 'sd', 'nc', 'cm'];
-    const rows = order.filter((k) => r.g[k]).map((k) => { const g = group(r, k); return `<tr><td>${SHORT[k]}${coverage(r, k) ? `<div class="muted small">${esc(coverage(r, k))}</div>` : ""}</td><td class="num">${fmt(g.long)}</td><td class="num">${fmt(g.short)}</td><td class="num"><b>${fmt(g.net, true)}</b></td><td class="num">${fmt(g.chg, true)}</td><td class="num">${fmt(g.chg_last, true)}</td><td class="num">${fin(g.poi) ? g.poi.toFixed(1) + '%' : '—'}</td>${pcell(g.poi_p3y)}${pcell(g.p1y)}${pcell(g.p3y)}${pcell(g.p5y)}${zcell(g.z1y)}${zcell(g.z3y)}${zcell(g.z5y)}${zcell(g.fz, g.flow_n)}</tr>`; }).join('');
+    const rows = order.filter((k) => r.g[k]).map((k) => { const g = group(r, k); return `<tr><td>${SHORT[k]}${coverage(r, k) ? `<div class="muted small">${esc(coverage(r, k))}</div>` : ""}</td><td class="num">${fmt(g.long)}</td><td class="num">${fmt(g.short)}</td><td class="num"><b>${fmt(g.net, true)}</b>${futNet(g)}${split(g)}</td><td class="num">${fmt(g.chg, true)}</td><td class="num">${fmt(g.chg_last, true)}</td><td class="num">${fin(g.poi) ? g.poi.toFixed(1) + '%' : '—'}</td>${pcell(g.poi_p3y)}${pcell(g.p1y, futPct(g, 'p1y'))}${pcell(g.p3y, futPct(g, 'p3y'))}${pcell(g.p5y, futPct(g, 'p5y'))}${zcell(g.z1y)}${zcell(g.z3y)}${zcell(g.z5y)}${zcell(g.fz, g.flow_n)}</tr>`; }).join('');
     const h = hist && hist[r.key];
     return `<div class="tablewrap"><table class="grid"><thead><tr><th>Group</th><th>Long</th><th>Short</th><th>Net</th><th title="change over about one week">Δ wk</th><th title="change since the previous report">Δ last</th><th>Net % OI</th><th title="percentile of net % OI, 3 years">%OI pct 3y</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 1y</th><th>z 3y</th><th>z 5y</th><th title="${flowTitle}">Flow z</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="muted small" style="margin:4px 0 8px">${esc(r.name)} · ${esc(r.d)} · Δ wk ${esc(weeklyLeg(r))} from ${esc(r.wk_ago || "—")} · Δ last ${dow(r.d)} vs ${dow(r.prev)} ${esc(r.prev || "—")} · CFTC code <span class="mono">${esc(r.code)}</span> · ${esc(r.note || 'long = long the contract')} · OI ${fmt(r.oi)} (${fmt(r.oi_chg, true)} wk, ${fmt(r.oi_chg_last, true)} since last report; pct 1y ${pc(r.oi_p1y)}, 3y ${pc(r.oi_p3y)}, 5y ${pc(r.oi_p5y)})${r.key.startsWith('UST') || ['ULTRA', 'BOND', 'ULTRA10'].includes(r.key) ? ' · leveraged funds in Treasury futures are mostly the cash-futures basis trade (short futures against long cash), not a view on yields; asset managers hold the other side' : ''}</div>
@@ -268,6 +273,8 @@
     }
     const label = `${dow(date)} ${esc(date)} vs ${dow(baseline)} ${esc(baseline)}${transition ? ' · transition' : ''}`;
     const group = SLOTS[slot].tff;
+    const both = m.basis === 'combined'; // older editions: futures only
+    const only = (n, unit) => Number.isFinite(n) ? `<div class="muted small">fut ${scaled(n,unit)}</div>` : '';
     const hasNet = (key,k) => rows.some(r => r.key === key && r.d === date && Number.isFinite(r.g[k]?.net));
     const scaled = (n, unit) => n && Math.abs(n/unit) < 0.005 ? (n < 0 ? '−<0.01' : '+<0.01') : signed(n/unit,2);
     const pair = (n, chg, unit) => [n,chg].every(Number.isFinite)
@@ -275,15 +282,15 @@
     const blocks = [];
     if (rows.some(r => r.grp === 'UST')) {
       const keys = ['UST2','UST5','UST10','ULTRA10','BOND','ULTRA'];
-      const risk = x.ust?.[group];
+      const risk = x.ust?.[group], alone = both ? x.ust_fut?.[group] : null;
       const eligible = key => hasNet(key,group) &&
         ['dv01','dv01_chg','ty','ty_chg'].every(field => Number.isFinite(risk?.[key]?.[field]));
       const body = ['total',...keys].map(key => {
         const v = (key === 'total' ? keys.every(eligible) : eligible(key)) ? risk[key] : null;
-        return `<tr><th>${key === 'total' ? 'All six' : key}</th><td>${pair(v?.dv01,v?.dv01_chg,1e6)}</td>
-          <td>${pair(v?.ty,v?.ty_chg,1e3)}</td></tr>`;
+        return `<tr><th>${key === 'total' ? 'All six' : key}</th><td>${pair(v?.dv01,v?.dv01_chg,1e6)}${only(alone?.[key]?.dv01,1e6)}</td>
+          <td>${pair(v?.ty,v?.ty_chg,1e3)}${only(alone?.[key]?.ty,1e3)}</td></tr>`;
       }).join('');
-      blocks.push(`<article id="cf-duration"><b>Treasury futures · estimated</b>
+      blocks.push(`<article id="cf-duration"><b>Treasury futures${both ? ' and options' : ''} · estimated</b>
         <table><thead><tr><th>Net</th><th>DV01 · $m/bp</th><th>TY equiv · k</th></tr></thead><tbody>${body}</tbody></table>
         <div class="muted">Positive gains as yields fall. One TY = one UST10 future (6½y proxy). Includes cash–futures basis exposure.</div>
         <div class="muted">Model uses each day's US Treasury par curve, shortest eligible half-year maturity and a conversion factor priced at 6% yield. Actual cheapest-to-deliver bonds and rolls can differ.</div>
@@ -291,15 +298,15 @@
     }
     if (rows.some(r => r.asset === 'FX')) {
       const g10 = ['EUR','JPY','GBP','CHF','CAD','AUD','NZD'], em = ['MXN','BRL','ZAR'];
-      const usd = x.usd?.[group];
+      const usd = x.usd?.[group], alone = both ? x.usd_fut?.[group] : null;
       const missing = [...g10,...em].filter(k => !hasNet(k,group) || !Array.isArray(usd?.missing) || usd.missing.includes(k));
       const valid = k => ['usd','chg'].every(field => Number.isSafeInteger(usd?.[k]?.[field]));
       const body = [['total','All ten',[...g10,...em]],['G10','G10',g10],['EM','EM',em]].map(([k,name,keys]) => {
         const ok = valid(k) && (k !== 'total' || (valid('G10') && valid('EM'))) && !keys.some(c => missing.includes(c));
         const v = ok ? usd[k] : null;
-        return `<tr><th>${name}</th><td>${pair(v?.usd,v?.chg,1e9)}</td></tr>`;
+        return `<tr><th>${name}</th><td>${pair(v?.usd,v?.chg,1e9)}${only(alone?.[k]?.usd,1e9)}</td></tr>`;
       }).join('');
-      blocks.push(`<article id="cf-usd"><b>Net USD via FX futures · positive = long USD</b>
+      blocks.push(`<article id="cf-usd"><b>Net USD via FX futures${both ? ' and options' : ''} · positive = long USD</b>
         <table><thead><tr><th>Basket</th><th>USD bn</th></tr></thead><tbody>${body}</tbody></table>
         <div class="muted">G10 · ${g10.join(' ')}<br>EM · ${em.join(' ')}<br>DXY excluded. Only complete baskets count.</div>
         ${missing.length ? `<div class="cf-missing">Missing position, units or close on either date · ${missing.join(', ')}</div>` : ''}
@@ -307,7 +314,7 @@
       </article>`);
     }
     const risk = blocks.length ? `<section class="cf-risk"><b>${SHORT[group]}</b> · ${label}
-      <div class="muted small">Changes include revaluation. A dash means an incomplete comparison. Contract counts remain in the table below.</div>
+      <div class="muted small">Changes include revaluation. A dash means an incomplete comparison. ${both ? 'Small grey “fut” = futures only. ' : ''}Contract counts remain in the table below.</div>
       ${cards(blocks.join(''))}</section>` : '';
     const wedges = rows.map(r => {
       const order = Object.keys(SLOTS).map(s => gk(r,s));
@@ -322,7 +329,7 @@
     });
     return risk + `<details class="cf-compare cf-risk" id="cf-options" ${expanded.has('cf-options') ? 'open' : ''}>
       <summary>Options wedge · ${label}</summary>
-      <p class="note">CFTC combined net less futures-only net, in delta-equivalent contracts. Positive adds long exposure.
+      <p class="note">What options add: CFTC combined net less futures-only net, in delta-equivalent contracts. Positive adds long exposure.
       Both reports must match the contract, group and dates. A dash means missing data. Trader classification can shift.
       Legacy overlaps TFF and Disaggregated groups. The selected group is highlighted.</p>
       ${cards(wedges.join(''))}</details>`;
@@ -400,13 +407,14 @@
           ${stat('COT report date', esc(m.report_date), fresh)}
           ${summary('Spec extremes (3y)', specExt)}
           ${summary('Legacy spec extremes (3y)', ncExt)}
+          ${m.basis === 'combined' ? summary('Sides differ from futures only', data.rows.filter(r => [gk(r, 'spec'), 'nc'].some(k => r.d === m.report_date && r.g[k]?.split === true))) : ''}
           ${data.rows.some(r => r.d === m.report_date && legacyFlow(r)) ? stat('Big weekly spec flows', '—', 'awaiting matched flows') : summary('Big weekly spec flows', flows)}
         </div>
         ${m.lagging && m.lagging.length ? `<p class="note"><span class="pill void">LAGGING</span> ${esc(m.lagging.join(', '))} not in the latest report.</p>` : ''}
         ${m.missing?.length ? `<p class="note" role="alert">Missing markets · ${esc(m.missing.join(', '))}</p>` : ''}
         ${unavailable.length ? `<p class="note" role="alert">Incomplete groups or OI · ${names(unavailable)}</p>` : ''}
         ${thin.length ? `<p class="note">Sparse history · ${names(thin)}. Summaries require a current net and 156 consecutive weekly reports for ranks or 157 for flows.</p>` : ''}
-        <p class="note">Futures only. Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Mon and Wed positions since 14 Dec 2026, Tuesdays before. Net ranks and z-scores include the latest report from each observed week. 1y / 3y / 5y mean up to 52 / 156 / 260 reports. Gaps extend the span. Δ wk and Flow z compare Monday with Monday or Wednesday with Wednesday. Up to 156 weekly changes include the old weekly series but exclude gaps and the switch itself. The first Mon and Wed vs Tue are context only. Δ last shows the prior release separately. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for all trader groups, comparison dates and up to 260 reports.</p>
+        <p class="note">${m.basis === 'combined' ? 'Futures and options together, options counted by their delta. Small grey “fut” = futures only, ranked against its own history. SIDES DIFFER = long on one count, short on the other.' : 'Futures only.'} Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Mon and Wed positions since 14 Dec 2026, Tuesdays before. Net ranks and z-scores include the latest report from each observed week. 1y / 3y / 5y mean up to 52 / 156 / 260 reports. Gaps extend the span. Δ wk and Flow z compare Monday with Monday or Wednesday with Wednesday. Up to 156 weekly changes include the old weekly series but exclude gaps and the switch itself. The first Mon and Wed vs Tue are context only. Δ last shows the prior release separately. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for all trader groups, comparison dates and up to 260 reports.</p>
         <div class="toolbar" style="margin-top:10px;flex-wrap:wrap;gap:6px">
           <div class="seg filterseg" id="cfA">${ASSETS.map((a) => `<button data-v="${a}" class="${a === asset ? 'active' : ''}">${a}</button>`).join('')}</div>
           <div class="seg filterseg" id="cfS">${Object.entries(SLOTS).map(([k, s]) => `<button data-v="${k}" class="${k === slot ? 'active' : ''}" title="${esc(s.lbl)}">${esc({ spec: 'Lev funds / MM', inst: 'Asset mgr / Producer', dealer: 'Dealer / Swap', nc: 'Legacy spec', cm: 'Legacy comm' }[k])}</button>`).join('')}</div>
@@ -421,8 +429,8 @@
           ${rows.map((r) => {
             const x = g(r); const id = r.key; const isOpen = open.has(id);
             return `<tr class="click" data-id="${esc(id)}"><td><b>${esc(r.key)}</b> <span class="muted small">${esc(r.grp)}</span><div class="muted small">${esc(r.name)} · ${r.d !== m.report_date ? `<span class="pill void">as of ${esc(r.d)}</span>` : esc(r.d)}${!fin(x.net) ? ' <span class="pill void">unavailable</span>' : ''}${coverage(r, gk(r, slot)) ? `<div>${esc(coverage(r, gk(r, slot)))}</div>` : ''}${slot !== 'nc' && slot !== 'cm' ? ` · ${SHORT[gk(r, slot)]}` : ''}</div></td>
-              <td class="num"><b>${fmt(x.net, true)}</b></td><td class="num">${fmt(x.chg, true)}<div class="muted small">${esc(weeklyLeg(r))}</div></td><td class="num">${fin(x.poi) ? x.poi.toFixed(1) + '%' : '—'}</td>
-              ${pcell(x.p1y)}${pcell(x.p3y)}${pcell(x.p5y)}${zcell(x.z3y)}${zcell(x.fz, x.flow_n)}
+              <td class="num"><b>${fmt(x.net, true)}</b>${futNet(x)}${split(x)}</td><td class="num">${fmt(x.chg, true)}<div class="muted small">${esc(weeklyLeg(r))}</div></td><td class="num">${fin(x.poi) ? x.poi.toFixed(1) + '%' : '—'}</td>
+              ${pcell(x.p1y, futPct(x, 'p1y'))}${pcell(x.p3y, futPct(x, 'p3y'))}${pcell(x.p5y, futPct(x, 'p5y'))}${zcell(x.z3y)}${zcell(x.fz, x.flow_n)}
               <td class="num">${fmt(r.oi)}</td><td class="num">${fmt(r.oi_chg, true)}</td>${pcell(r.oi_p3y)}<td>${sparse(r, gk(r, 'spec')) ? 'Sparse' : spark(r.spark)}</td></tr>
               ${isOpen ? `<tr class="detail"><td colspan="13" id="cfd-${esc(id)}">${detail(r, esc, historyError)}</td></tr>` : ''}`;
           }).join('') || '<tr><td colspan="13" class="muted">No markets.</td></tr>'}

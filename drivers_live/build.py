@@ -5,7 +5,7 @@ five-year history. No backtest, no edge verdict, nothing here moves a card. Publ
 (moves, correlations, betas, percentiles); raw price series are not published.
 
 Sources: Yahoo FX hourly with a fixed historical proxy, daily DXY, equities, oil, gold, VIX, UST 10y, US Treasury par curve (US 2y, with FRED
-DGS2 for history), ECB AAA curve 2y (EUR), Japan MOF JGB 2y (JPY), CFTC TFF (net USD vs 7 G10 futures).
+DGS2 for history), ECB AAA curve 2y (EUR), Japan MOF JGB 2y (JPY), CFTC TFF futures and options combined (net USD vs 7 G10 currencies).
 
 Run: python -m drivers_live.build --out out
 """
@@ -340,14 +340,28 @@ CFTC_FX = [("EUR", "099741", 125000, "EURUSD", True), ("JPY", "097741", 12500000
 
 
 def cftc_usd(px):
-    """Net USD of leveraged funds and asset managers vs the 7 G10 futures, USD bn at weekly spot (as market pack I)."""
+    """Futures and options combined (owner's words, 2 Jan 2027), with the futures-only count beside it in `fut`."""
     extra = {"CHF": yahoo("CHF=X"), "NZD": yahoo("NZDUSD=X")}
+    out = cftc_count(px, extra, "yw9f-hn96")
+    try:  # the comparison can never block the main count
+        alone = cftc_count(px, extra, "gpe5-46if")
+    except Exception as e:  # noqa: BLE001
+        print(f"CFTC futures only unavailable ({type(e).__name__})")
+        return out
+    for k, v in out.items():
+        if alone[k]["as_of"] == v["as_of"]:
+            v["fut"] = {f: alone[k][f] for f in ("usd_bn", "pct_3y")}
+    return out
+
+
+def cftc_count(px, extra, dataset):
+    """Net USD of leveraged funds and asset managers vs the 7 G10 currencies, USD bn at weekly spot (as market pack I)."""
     since = (NOW - timedelta(days=3 * 365 + 60)).strftime("%Y-%m-%d")
     codes = ",".join(f"'{c}'" for _, c, _, _, _ in CFTC_FX)
     cols = ("cftc_contract_market_code,report_date_as_yyyy_mm_dd,lev_money_positions_long,lev_money_positions_short,"
             "asset_mgr_positions_long,asset_mgr_positions_short")
     where = urllib.parse.quote(f"cftc_contract_market_code in({codes}) and report_date_as_yyyy_mm_dd>'{since}'")
-    data = json.loads(get(f"https://publicreporting.cftc.gov/resource/gpe5-46if.json?$select={cols}&$where={where}&$limit=20000", timeout=120, tries=2))
+    data = json.loads(get(f"https://publicreporting.cftc.gov/resource/{dataset}.json?$select={cols}&$where={where}&$limit=20000", timeout=120, tries=2))
     meta = {c: (ccy, size, key, xxxusd) for ccy, c, size, key, xxxusd in CFTC_FX}
     agg, seen, duplicate = {}, set(), set()
     for r in data:

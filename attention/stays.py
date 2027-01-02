@@ -263,10 +263,10 @@ def crowd(market, side, doc):
     own = pct if sign > 0 else 100 - pct
     turn = own <= 10 if side == "low" else own >= 90
     if 10 < pct < 90:
-        words = f"are net {'long' if net > 0 else 'short'} {name} futures, more so than in {round(pct if net > 0 else 100 - pct)}% of weeks in three years"
+        words = f"are net {'long' if net > 0 else 'short'} {name} futures and options, more so than in {round(pct if net > 0 else 100 - pct)}% of weeks in three years"
     else:
         size = ("smallest net long" if net > 0 else "largest net short") if pct <= 10 else ("largest net long" if net > 0 else "smallest net short")
-        words = f"are near their {size} in {name} futures in three years"
+        words = f"are near their {size} in {name} futures and options in three years"
     return dict(words=words, turn=turn, date=row["d"])
 
 

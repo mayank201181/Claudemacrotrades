@@ -37,7 +37,7 @@ Update [what runs](docs/status/what_runs.md) when a job changes and this table i
 | Other data | Daily unless noted | Countries six slots from 01:17, Alt 01:30/06:15/22:30, Asia flows 06:20/09:50/18:20/22:20, foreign flows 06:37/20:37. |
 | Market jobs | Repeated slots | Hybrid 05:10/06:20/12:40, Drivers Tue–Sat 06:40 and Mon–Fri 18:40, 4H :12/:42, Milton Berg Tue–Sat 06:30/07:30. |
 | [Maps](docs/status/159.md) | With the Vol job | Analytics > Maps, Gamma 1M only. Opens on 5-day median vols; box "Vols" shows the latest day. Vega, forward vol and correlation stay off: too few and too jumpy public trades. |
-| CFTC | Thu/Sat 04:45, 07:30 | Daily holiday catch-up 05:15. Separate monitor Tue/Thu/Sat 12:13. |
+| CFTC | Thu/Sat 04:45, 07:30 | Futures and options since 2 Jan, futures only beside it, on every tab ([56](docs/status/56.md)). Daily holiday catch-up 05:15. Separate monitor Tue/Thu/Sat 12:13. |
 | Health | :23/:53 and after jobs | Backup clock, automatic retries and silent repairs 09:37/17:37. Trend flagged 29 Dec for USDINR only. |
 | Watchdogs | 07:43/12:43/23:43 | Schedule checks with 18:47 backstop. Research Radar 19:43 and screen 20:07. |
 | Research | 08:13 daily, Sun 17:41 | Codex scan and three-day check, Sunday week ahead. Deep dives Mon/Thu 16:37. Look-back Tue–Sat 10:23 from 31 Dec on Opus, Codex, Grok and Neon. |

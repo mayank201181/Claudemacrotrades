@@ -18,7 +18,7 @@ res={}
 import bisect
 for ccy,(code,sym,sg) in M.items():
     px=yahoo(sym); ds=sorted(px); 
-    rows=cftc(code,'gpe5-46if')  # TFF
+    rows=cftc(code,'yw9f-hn96')  # TFF, futures and options combined
     ser=[]
     for r in rows:
         d=dt.date.fromisoformat(r['report_date_as_yyyy_mm_dd'][:10])
