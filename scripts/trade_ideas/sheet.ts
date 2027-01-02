@@ -10,13 +10,14 @@ if (!dir) throw new Error('OUT_DIR is missing');
 mkdirSync(dir, { recursive: true });
 const all = await many([...MARKETS, ...CURVES]), at = new Date().toISOString().slice(0, 16) + 'Z', p = (x: number) => String(Math.round(100 * x));
 const COMBOS = [[1, 1], [1, 2], [2, 1], [2, 2], [2, 4], [3, 3]], DAYS = [5, 10, 21, 63];
-const sheet = ['code\tname\tclass\tlast\ttime_utc\tatr20\tatr_%\tlast_full_session\tan_idea_must_end_by\toptions\tvol_index\ttrend_now'];
+const sheet = ['code\tname\tclass\tlast\ttime_utc\tatr20\tatr_%\tlast_full_session\tan_idea_must_end_by\toptions\tvol_index\ttrend_now\tprice_note'];
 const odds = [`side\tcode\tsessions\t${COMBOS.map(([s, t]) => `s${s}_t${t}`).join('\t')}\tcases_apart\tALIKE:\t${COMBOS.map(([s, t]) => `s${s}_t${t}`).join('\t')}\tcases_apart`], gaps: string[] = [];
 for (const x of all) {
   const { m, last, atr } = x;
   if (x.no) { gaps.push(x.no); continue; }
   if (!last || !atr) { gaps.push(`${m.code}: no price`); continue; }
-  sheet.push([m.code, m.name, m.cls, last.c.toFixed(m.dp), new Date(Math.min(last.ts + 3600000, Date.now())).toISOString().slice(5, 16), atr.toPrecision(4), m.curve ? '' : ((100 * atr) / last.c).toFixed(2), x.session, m.last ?? '', m.vol ? 'yes' : '', x.vol?.toFixed(1) ?? '', states(x.hist).at(-1) ?? ''].join('\t'));
+  sheet.push([m.code, m.name, m.cls, last.c.toFixed(m.dp), new Date(Math.min(last.ts + 3600000, Date.now())).toISOString().slice(5, 16), atr.toPrecision(4), m.curve ? '' : ((100 * atr) / last.c).toFixed(2), x.session, m.last ?? '', m.vol ? 'yes' : '', x.vol?.toFixed(1) ?? '', states(x.hist).at(-1) ?? '',
+    last.est ? `last is an estimate from the future, NOT a close${x.hist.length ? `; the last close is ${x.hist.at(-1)!.c.toFixed(m.dp)}` : ''}` : ''].join('\t'));
   if (x.hist.length < 600) { gaps.push(`${m.code}: too little history to count past cases`); continue; }
   for (const side of ['long', 'short'] as const) for (const n of DAYS) {
     const b = COMBOS.map(([s, t]) => baseRate(x.hist, side, s, t, n, m)!), c = (k: 'all' | 'alike') => b.map((y) => (y[k] ? `${p(y[k]!.target)}/${p(y[k]!.stop)}` : '-'));
