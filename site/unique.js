@@ -30,7 +30,7 @@
   function draw() {
     const el = box(); if (!el || !on) return;
     const now = sgt(), today = now.slice(0, 10), fresh = (p) => list(p).filter((x) => x.new === true).length, xs = list(part), n = { global: 'Global', local: 'Local' };
-    const old = data && data.date < today && (now.slice(11, 13) >= '09' || Date.parse(today) - Date.parse(data.date) > 864e5);
+    const old = data?.date && data.date < today && (now.slice(11, 13) >= '09' || Date.parse(today) - Date.parse(data.date) > 864e5);
     const html = `<div class="seg uq-seg" role="group" aria-label="Global or local">${Object.keys(n).map((p) => `<button type="button" data-uq="${p}" aria-pressed="${p === part}" class="${p === part ? 'active' : ''}">${n[p]}${data && fresh(p) && marks() && data.date === today ? ` <small>${fresh(p)} new</small>` : ''}</button>`).join('')}</div>
       ${!data ? `<p class="muted"${failed ? ' role="alert"' : ''}>${failed ? 'Unique views unavailable. Select the tab again to retry.' : 'Loading unique views…'}</p>` : `${old ? `<p class="warn small">Not updated since ${day(data.date)}.</p>` : ''}
       ${data.date === today && !fresh(part) && xs.length ? '<p class="muted small">Nothing new today. The last seven days:</p>' : ''}${xs.some((x) => /\d/.test(x.count || '')) ? '<p class="muted small">Count: how many of the people who spoke on the topic give this reason, in the shows and posts we read over the 30 days before.</p>' : ''}${xs.map(item).join('') || `<p class="muted">No ${n[part].toLowerCase()} views in the last seven days.</p>`}`}
@@ -44,7 +44,7 @@
   async function read() {
     if (data && Date.now() - at < KEEP) return;
     const my = ++gen;
-    try { const got = await deps.load(); if (my !== gen) return; if (!got) throw new Error('nothing stored yet'); data = got; at = Date.now(); failed = false; } catch { if (my === gen) failed = true; }
+    try { const got = await deps.load(); if (my !== gen) return; data = got || { date: '', global: [], local: [] }; at = Date.now(); failed = false; } catch { if (my === gen) failed = true; }
     if (my === gen) draw();
   }
   function show(want) {
