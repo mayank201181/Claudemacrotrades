@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?c90">
+<link rel="stylesheet" href="style.css?c91">
 <link rel="stylesheet" href="maps.css">
 <link rel="stylesheet" href="analogs.css">
 <link rel="stylesheet" href="flows.css">
@@ -70,7 +70,7 @@
     </nav>
     <button id="themeToggle" class="bar-tool" title="Toggle light/dark" aria-label="Toggle light or dark">◐</button>
     <button id="signout" class="bar-tool">Sign out</button>
-    <div class="seg" id="briefSeg" aria-label="Brief" hidden><button data-part="news">News</button><button data-part="shows">Shows</button><button data-part="ahead">Ahead</button><button data-part="comments">Comments</button><button data-part="signals">Signals</button></div>
+    <div class="seg" id="briefSeg" aria-label="Brief" hidden><button data-part="news">News</button><button data-part="shows">Shows</button><button data-part="ahead">Ahead</button><button data-part="signals">Signals</button><button data-part="unique">Unique</button><button data-part="comments">Comments</button></div>
     <div class="seg" id="modelSeg">
       <button data-model="opus_writer" hidden><span>Opus 5.6</span> <small></small></button>
       <button data-model="neon_writer" hidden><span>Neon</span> <small></small></button>
@@ -165,6 +165,7 @@
       <div id="feedBody"></div>
     </section>
 
+    <section id="view-unique" hidden></section>
     <section id="view-comments" hidden></section>
 
     <section id="view-scores" hidden>
@@ -246,7 +247,7 @@
 <script src="studies.js"></script>
 <script src="debates.js"></script>
 <script src="ideas.js"></script>
-<script src="comments.js"></script>
+<script src="comments.js"></script><script src="unique.js"></script>
 <script src="close-health.js"></script>
 <script src="health.js"></script>
 <script src="chart-data.js?c76-close"></script>

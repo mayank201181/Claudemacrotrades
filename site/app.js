@@ -828,6 +828,8 @@
     state.date = null; state.open.clear(); syncChrome(); render();
   }
   window.MacroDeskComments?.start({ esc, load: () => window.MacroDeskIdeas.load(rpc), idea: window.MacroDeskIdeas.named, openIdea: (k) => { window.MacroDeskIdeas.aim(k); goTab('tradeideas'); } });
+  // Unique: the owner's sign-in only, as Recent and Unique views under Themes (migration 076).
+  window.MacroDeskUnique?.start({ esc, usable: !SHARE, load: async () => (await rpc('dash_debates_recent', {}))?.unique || null, openThemes: () => goTab('debates') });
   window.MacroDeskBrief?.start({ changed: syncChrome, asked: askedTab === 'themes' ? qs.get('part') : null });
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => pickModel(b.dataset.model)));
   document.querySelectorAll('.tt-about').forEach((b) => (b.onclick = () => { notesOpen = !notesOpen; syncChrome(); }));

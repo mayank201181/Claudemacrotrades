@@ -129,7 +129,7 @@ names in a few words what the idea is really a bet on; the same words for the sa
 
 ## Comments in the Brief (since 2 Jan 2027)
 
-Owner's idea, 2 Jan 2027, 18:01 SGT, and where it stands, 18:08 SGT: a part of the Brief, before Signals, in which Fable 5.2 Max and Neon say every day what the past 24 hours mean for the macro markets and for their
+Owner's idea, 2 Jan 2027, 18:01 SGT, and where it stands, 18:08 SGT: the last tab of the Brief (his words 2 Jan, 19:30), in which Fable 5.2 Max and Neon say every day what the past 24 hours mean for the macro markets and for their
 own thinking. "If it impacts their trade, they may mention, they may not mention." "If it is just an excess of verbiage and of no use, then maybe we can stop it after 1 week". One sub-tab a model, newest first, days before the
 newest closed. It does not come from the Opus page and shows also when no page is up.
 

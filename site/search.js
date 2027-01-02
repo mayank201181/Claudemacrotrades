@@ -105,8 +105,10 @@
     if (!d.share) out.push({ tab: 'debates', name: 'Themes', whole: true, load: async () => (await window.MacroDeskDebates.entries(d.rpc)).map((e) => ({
       d: e.d, from: e.theme, head: `${e.n}${e.a ? `, ${e.a}` : ''}: ${e.side}`, text: flat(e.t), words: [e.theme, e.side, e.n, e.a, e.t, ...e.why].join(' '), key: keyOf(e.t),
       go: () => { window.MacroDeskDebates.aim(e.k); d.goTab('debates'); } })) });
-    if (!d.share) out.push({ tab: 'themes', name: 'Comments', whole: true, load: async () => (await window.MacroDeskComments.entries()).map((e) => ({
+    if (!d.share) out.push({ tab: 'themes', id: 'comments', name: 'Comments', whole: true, load: async () => (await window.MacroDeskComments.entries()).map((e) => ({
       d: e.d, from: e.who, head: e.name, text: flat(e.text), words: [e.name, e.who, e.text].join(' '), key: keyOf(e.name + e.k), go: () => { window.MacroDeskComments.aim(e.k); d.goTab('themes'); window.MacroDeskBrief.open('comments'); } })) });
+    if (!d.share) out.push({ tab: 'themes', id: 'unique', name: 'Unique', whole: true, load: async () => (await window.MacroDeskUnique.entries()).map((e) => ({
+      d: e.d, from: e.who, head: e.name, text: flat(e.text), words: [e.name, e.who, e.text].join(' '), key: keyOf(e.name + e.k), go: () => { window.MacroDeskUnique.aim(e.k); d.goTab('themes'); window.MacroDeskBrief.open('unique'); } })) });
     if (!d.share) out.push({ tab: 'tradeideas', name: 'Trades', whole: true, load: async () => (await window.MacroDeskIdeas.entries(d.rpc)).map((e) => ({
       d: e.d, from: e.who, head: e.name, text: flat(e.text), words: [e.name, e.who, e.text].join(' '), key: keyOf(e.name + e.k), go: () => { window.MacroDeskIdeas.aim(e.k); d.goTab('tradeideas'); } })) });
     out.push({ tab: 'movers', name: 'Movers', whole: true, load: async () => (await window.MacroDeskMoves.list()).map((x) => ({ ...x, go: () => { window.MacroDeskMoves.aim(x.name); d.goTab('movers'); } })) });
@@ -241,7 +243,8 @@
     const btn = document.querySelector('#searchBtn'), box = document.querySelector('#searchBox');
     if (!btn || !box) return;
     const input = box.querySelector('input'), out = box.querySelector('#searchOut'), foot = box.querySelector('#searchFoot'), pick = box.querySelector('#searchIn');
-    const store = new Map(); // tab -> { rows, at, busy, failed }
+    const store = new Map(); // source -> { rows, at, busy, failed }
+    const key = (s) => s.id || s.tab; // Comments and Unique stand on the Brief's tab but are lists of their own
     let list = [], here = [], picks = [], hits = [], wide = new Set(), timer = 0;
 
     let only = false;
@@ -255,10 +258,10 @@
     async function fill() {
       list = sources(d);
       await Promise.all(list.filter((s) => !only || s.tab === d.tab()).map(async (s) => {
-        const was = store.get(s.tab) || {};
+        const was = store.get(key(s)) || {};
         if (was.busy || (was.rows && Date.now() - was.at < FRESH)) return;
-        store.set(s.tab, { ...was, busy: true, failed: false });
-        try { store.set(s.tab, { rows: await s.load(), at: Date.now() }); } catch { store.set(s.tab, { ...was, busy: false, failed: true }); }
+        store.set(key(s), { ...was, busy: true, failed: false });
+        try { store.set(key(s), { rows: await s.load(), at: Date.now() }); } catch { store.set(key(s), { ...was, busy: false, failed: true }); }
         if (!box.hidden) draw();
       }));
     }
@@ -274,18 +277,18 @@
       const row = (e) => { hits.push(e); const text = typeof e.text === 'function' ? e.text() : e.text;
         return `<button type="button" class="sr-hit" data-hit="${hits.length - 1}"><span class="sr-meta">${[when(e), d.esc(e.from || ''), d.esc(e.head || '')].filter(Boolean).join(' · ')}</span><span>${snippet(text, m, d.esc)}</span></button>`; };
       const groups = list.map((s) => {
-        const mine = s.tab === now, rows = store.get(s.tab)?.rows || [];
+        const mine = s.tab === now, rows = store.get(key(s))?.rows || [];
         let found = rows.filter((e) => m.test(e.words || e.text));
         const place = (e) => (e.head && m.test(e.head) ? 0 : 1);
         // Newest first; lists of one date (Movers, Attention, Countries) keep their own order.
         if (!s.whole) found.sort((a, b) => String(b.d).localeCompare(String(a.d)) || String(b.at || '').localeCompare(String(a.at || '')) || place(a) - place(b));
-        if (mine) { const seen = new Set(rows.map((e) => e.key)); if (!s.whole || !rows.length) found = [...here.filter((e) => m.test(e.text) && !seen.has(e.key)), ...found]; }
-        return { id: s.tab, name: s.name, mine, found };
+        if (mine && !s.id) { const seen = new Set(rows.map((e) => e.key)); if (!s.whole || !rows.length) found = [...here.filter((e) => m.test(e.text) && !seen.has(e.key)), ...found]; }
+        return { id: key(s), name: s.name, mine, found };
       });
       if (!list.some((s) => s.tab === now)) groups.unshift({ id: now, name: d.tabName(now), mine: true, found: here.filter((e) => m.test(e.text)) });
       groups.sort((a, b) => Number(b.mine) - Number(a.mine));
       if (only && !d.oneTab) {
-        groups.splice(1);
+        groups.splice(0, groups.length, ...groups.filter((g) => g.mine));
         groups[list.some((s) => s.tab === now) ? 'push' : 'unshift']({ id: 'picks', name: 'Lists and buttons', found: picks.filter((e) => m.test(e.text)) });
       }
       const own = only && finder(), tabs = d.oneTab || only ? [] : d.tabs().filter((t) => m.test(t.name));
@@ -295,13 +298,13 @@
           return `<section><h3>${d.esc(g.name)}${g.mine ? ' <span class="muted small">this tab</span>' : ''} <span class="muted small">${g.found.length}</span></h3>${g.found.slice(0, n).map(row).join('')}${
             left > 0 ? (n === MANY ? `<p class="muted small">${left} more. Add a word to narrow it.</p>` : `<button type="button" class="linkbtn" data-wide="${d.esc(g.id)}">Show more (${left})</button>`) : ''}</section>`;
         }).join('');
-      if (!hits.length && !tabs.length) out.insertAdjacentHTML('beforeend', `<p class="muted">${list.some((s) => (!only || s.tab === now) && store.get(s.tab)?.busy) ? 'Looking…'
+      if (!hits.length && !tabs.length) out.insertAdjacentHTML('beforeend', `<p class="muted">${list.some((s) => (!only || s.tab === now) && store.get(key(s))?.busy) ? 'Looking…'
         : only && !d.oneTab ? `Nothing found on ${d.esc(d.tabName(now))}. <button type="button" class="linkbtn" data-in="all">Search everything</button>` : 'Nothing found.'}</p>`);
       note();
     }
     function note() {
       const mine = list.find((s) => s.tab === d.tab());
-      const names = (f) => list.filter((s) => (!only || s === mine) && f(store.get(s.tab) || {})).map((s) => s.name).join(', ');
+      const names = (f) => list.filter((s) => (!only || s === mine) && f(store.get(key(s)) || {})).map((s) => s.name).join(', ');
       const busy = names((x) => x.busy), failed = names((x) => x.failed);
       foot.textContent = (busy ? `Still loading: ${busy}. ` : '') + (failed ? `Could not load: ${failed}. ` : '')
         + (d.oneTab ? 'Searches this page.' : only ? (mine ? `Searches ${mine.says ? `${mine.says}, and the page as it is open now` : `all of ${mine.name}`}.${mine.says ? ' For an older day, open it first.' : ''}`
