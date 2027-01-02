@@ -38,16 +38,16 @@ const day = new Date(Date.now() + 288e5).toISOString().slice(0, 10);
 assert.equal(load(`shows ${day}`).MacroDeskBrief.part(), 'shows'); assert.equal(load('shows 2026-12-01').MacroDeskBrief.part(), 'news');
 // Unique: own section, own data, the owner's sign-in only.
 (async () => {
-  const U = { date: '2027-01-01', global: [{ new: true, topic: 'US yields', reason: 'Made-up <b>reason</b> one', detail: 'D', leads_to: 'L', who: 'A Person', role: 'R', said: '2026-12-31', show: 'S', link: 'https://a.test/1', words: 'W', count: '2 of 41 on this topic', stage: 'spreading', others: [{ who: 'B', date: '2026-12-30', link: 'javascript:1' }] }, { reason: 'Two', who: 'C', said: '2026-12-29', link: 'javascript:1' }], local: [{ place: 'India', reason: 'Three', who: 'D', said: '2026-12-29', link: 'https://a.test/3' }] };
+  const U = { date: '2027-01-01', global: [{ first_shown: '2027-01-01', topic: 'US yields', reason: 'Made-up <b>reason</b> one', detail: 'D', leads_to: 'L', who: 'A Person', role: 'R', said: '2026-12-31', show: 'S', link: 'https://a.test/1', words: 'W', count: '2 of 41 on this topic', stage: 'spreading', others: [{ who: 'B', date: '2026-12-30', link: 'javascript:1' }] }, { first_shown: '2026-12-31', reason: 'Two', who: 'C', said: '2026-12-29', link: 'javascript:1' }], local: [{ first_shown: '2027-01-01', place: 'India', reason: 'Three', who: 'D', said: '2026-12-29', link: 'https://a.test/3' }] };
   w = load(); w.document.querySelector('main').insertAdjacentHTML('beforeend', '<section id="view-unique" hidden></section>'); w.eval(read('unique.js'));
   let themes = 0; const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   w.MacroDeskUnique.start({ esc, usable: true, load: async () => U, openThemes: () => themes++ }); b = draw(w, PAGE);
   press('signals'); next()[0].querySelector('button').click(); assert.equal(w.MacroDeskBrief.part(), 'unique'); const v = w.document.querySelector('#view-unique'); assert.ok(!v.hidden);
   await new Promise((r) => setTimeout(r, 20));
-  assert.equal(v.querySelectorAll('.uq-item').length, 2); assert.equal(v.querySelector('h3').textContent, 'Made-up <b>reason</b> one'); assert.match(v.textContent, /Not updated since 1 Jan/); assert.match(v.textContent, /New today[^]*Spreading/); assert.match(v.textContent, /Leads to: L/);
+  assert.equal(v.querySelectorAll('.uq-item').length, 2); assert.equal(v.querySelector('h3').textContent, 'Made-up <b>reason</b> one'); assert.match(v.textContent, /Not updated since 1 Jan/); assert.match(v.textContent, /Spreading/); assert.equal(v.querySelectorAll('.cm-past').length, 1); assert.ok(!v.querySelector('.cm-past').open && /Thu 31 Dec 1/.test(v.querySelector('.cm-past summary').textContent), 'an earlier day is one closed line'); assert.match(v.textContent, /Leads to: L/);
   assert.deepEqual([...v.querySelectorAll('a')].map((a) => a.getAttribute('href')), ['https://a.test/1'], 'only safe links');
   v.querySelector('[data-uq="local"]').click(); assert.deepEqual([...v.querySelectorAll('.tt-n')].map((x) => x.textContent), ['1']); assert.match(v.textContent, /India/);
-  v.querySelector('.uq-all').click(); assert.equal(themes, 1); assert.equal((await w.MacroDeskUnique.entries()).length, 3);
+  v.querySelector('.uq-all').click(); assert.equal(themes, 1); const all = await w.MacroDeskUnique.entries(); assert.equal(all.length, 3); w.MacroDeskUnique.aim(all[1].k); assert.ok(v.querySelector('.cm-past').open, 'a search hit opens its day');
   v.querySelector('[data-go-part]').click(); assert.equal(w.MacroDeskBrief.part(), 'comments'); assert.ok(v.hidden);
   console.log('brief view: ok');
 })().catch((e) => { console.error(e); process.exit(1); });
