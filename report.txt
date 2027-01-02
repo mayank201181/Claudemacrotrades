@@ -1,0 +1,67 @@
+TREND LABELS TL1 run_date 2027-01-02 generated 2027-01-02T03:25:20+00:00
+USDJPY                - 2026-12-31  primary Up   | Trend up    61d | Momentum up        | Trend intact
+EURUSD                - 2026-12-31  primary Down | Trend down  76d | Momentum down      | Trend intact
+GBPUSD                - 2026-12-31  primary Down | Trend down  33d | Momentum down      | Trend intact
+AUDUSD                - 2026-12-31  primary Down | Trend down  73d | Momentum down      | Trend intact
+NZDUSD                - 2026-12-31  primary Down | Trend down  81d | Momentum down      | Trend intact
+USDCAD                - 2026-12-31  primary Up   | Trend up    36d | Momentum up        | Trend intact
+USDCHF                - 2026-12-31  primary Up   | Trend up    33d | Momentum up        | Trend intact
+USDCNH                - 2026-12-31  primary Down | Trend up    14d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+USDKRW                - 2026-12-31  primary Down | Trend up     9d | Momentum softening | Counter-trend move running (momentum softening)
+USDINR                - 2026-12-30* primary Down | Trend down  50d | Momentum softening | Pullback in trend (dip, resumes in trending regimes); momentum turns are mostly noise
+USDSGD                - 2026-12-31  primary Up   | Trend up    73d | Momentum up        | Trend intact
+USDTWD                - 2026-12-31  primary Up   | Trend up    60d | Momentum up        | Trend intact
+USDIDR                - 2026-12-30  primary Up   | Trend up    68d | Momentum up        | Trend intact
+EURJPY                - 2026-12-31  primary Down | Trend down  85d | Momentum down      | Trend intact
+AUDJPY                - 2026-12-31  primary Down | Trend down  82d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+USDMXN                - 2026-12-31  primary Up   | Trend up    75d | Momentum up        | Trend intact
+USDBRL                - 2026-12-31  primary Up   | Trend down   6d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+USDZAR                - 2026-12-31  primary Up   | Trend up    76d | Momentum up        | Trend intact
+DXY                   - 2026-12-31  primary Up   | Trend up    74d | Momentum up        | Trend intact
+UST2Y                 - 2026-12-31  primary Up   | Trend up    21d | Momentum up        | Trend intact
+UST5Y                 - 2026-12-31  primary Up   | Trend up     7d | Momentum up        | Trend intact
+UST10Y                - 2026-12-31  primary Up   | Trend up     7d | Momentum up        | Trend intact
+UST30Y                - 2026-12-31  primary Up   | Trend up     7d | Momentum up        | Trend intact
+EUR10Y_AAA            - 2026-12-29* primary Down | Trend up     1d | Momentum up        | Counter-trend move running
+JGB10Y                - 2026-12-25* primary Down | Trend down  48d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+WTI                   - 2026-12-31  primary Down | Trend down  38d | Momentum softening | Pullback in trend (ranging regime: watch)
+BRENT                 - 2026-12-31  primary Down | Trend down  39d | Momentum softening | Pullback in trend (ranging regime: watch)
+NATGAS                - 2026-12-31  primary Up   | Trend down   3d | Momentum down      | Counter-trend move running
+GOLD                  - 2026-12-31  primary Down | Trend down  75d | Momentum down      | Trend intact
+SILVER                - 2026-12-31  primary Down | Trend down  75d | Momentum turned    | Pullback in trend (dip, resumes in trending regimes)
+COPPER                - 2026-12-31  primary Down | Trend down  51d | Momentum turned    | Pullback in trend (dip, resumes in trending regimes)
+SPX                   - 2026-12-31  primary Down | Trend up     5d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+NDX                   - 2026-12-31  primary Down | Trend up     7d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+SX5E                  - 2026-12-30  primary Down | Trend up     3d | Momentum up        | Counter-trend move running
+NKY                   - 2026-12-30  primary Down | Trend up     7d | Momentum up        | Counter-trend move running
+HSI                   - 2026-12-31  primary Down | Trend down  31d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+HSCEI                 - 2026-12-31  primary Down | Trend up     2d | Momentum up        | Counter-trend move running
+KOSPI                 - 2026-12-30  primary Down | Trend up     5d | Momentum softening | Counter-trend move running (momentum softening)
+TWSE                  - 2026-12-31  primary Down | Trend down  50d | Momentum softening | Pullback in trend (ranging regime: watch)
+AS51                  - 2026-12-31  primary Up   | Trend up     3d | Momentum softening | Pullback in trend (ranging regime: watch)
+NIFTY                 - 2027-01-01  primary Up   | Trend down   5d | Momentum down      | Counter-trend move running
+CSI300                - 2026-12-31  primary Down | Trend down  16d | Momentum turned    | Pullback in trend (dip, resumes in trending regimes)
+US2Y10Y               - 2026-12-31  primary Down | Trend down  50d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+US5Y30Y               - 2026-12-31  primary Down | Trend up     9d | Momentum softening | Counter-trend move running (momentum softening)
+US_DE_10Y             - 2026-12-30* primary Up   | Trend up    19d | Momentum softening | Pullback in trend (ranging regime: watch)
+US_JP_2Y              - 2026-12-24* primary Up   | Trend up    28d | Momentum softening | Pullback in trend (ranging regime: watch)
+US_JP_10Y             - 2026-12-24* primary Up   | Trend up    18d | Momentum softening | Pullback in trend (ranging regime: watch)
+COPPER_GOLD            - 2026-12-31  primary Down | Trend up     2d | Momentum up        | Counter-trend move running
+GOLD_SILVER            - 2026-12-31  primary Up   | Trend up    65d | Momentum turned    | Pullback in trend (dip, resumes in trending regimes)
+NDX_SPX               - 2026-12-31  primary Down | Trend up    12d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+HSI_SPX               - 2026-12-31  primary Down | Trend down   9d | Momentum turned    | Pullback in trend (ranging regime: watch)
+KOSPI_SPX             - 2026-12-30  primary Down | Trend down   1d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+SPX_UTEN              - 2026-12-31  primary Down | Trend up     5d | Momentum softening | Counter-trend move running (momentum softening)
+VIX                   - 2026-12-31  primary Up   | Trend down   8d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+
+REVERSALS TODAY (trend labels TL1, run 2027-01-02T03:25Z)
+- NDX: momentum turned down against the short trend (below the prior 5-day low). Counter-trend move fading: risk of resuming primary trend. (Up = index up.)
+- NDX_SPX: momentum turned down against the short trend (below the prior 5-day low). Counter-trend move fading: risk of resuming primary trend. (Up = Nasdaq 100 outperforms S&P 500.)
+- SPX: momentum turned down against the short trend (below the prior 5-day low). Counter-trend move fading: risk of resuming primary trend. (Up = index up.)
+- VIX: momentum turned up against the short trend (above the prior 5-day high). Counter-trend move fading: risk of resuming primary trend. (Up = cash implied volatility rises.)
+- COPPER: momentum turned up against the short trend (above the prior 5-day high). Pullback in trend (dip, resumes in trending regimes). (Up = price up.)
+- CSI300: momentum turned up against the short trend (above the prior 5-day high). Pullback in trend (dip, resumes in trending regimes). (Up = index up.)
+- GOLD_SILVER: momentum turned down against the short trend (below the prior 5-day low). Pullback in trend (dip, resumes in trending regimes). (Up = gold outperforms silver.)
+- KOSPI_SPX: short trend flipped down (with the down primary trend). Pullback in trend (dip, resumes in trending regimes). (Up = KOSPI outperforms S&P 500 in local terms.)
+- SILVER: momentum turned up against the short trend (above the prior 5-day high). Pullback in trend (dip, resumes in trending regimes). (Up = price up.)
+Behind the latest session: USDINR (2026-12-30), EUR10Y_AAA (2026-12-29), JGB10Y (2026-12-25), US_DE_10Y (2026-12-30), US_JP_2Y (2026-12-24), US_JP_10Y (2026-12-24)
