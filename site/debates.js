@@ -199,11 +199,13 @@
     const cur = (x) => x.w.filter((v) => !old(v)).length, items = few.filter((x) => mine(x.k, x.x)).sort(byDate);
     const size = Object.fromEntries(data.themes.map((t) => [t.k, new Set(now(t.voices).map((v) => v.n)).size]));
     // A count made over all shows (x.m) goes before the names on this page; without either share, the number of people decides alone.
-    const stage = (x) => (x.m && (cur(x) || level(x.m.n, x.m.of) !== 'u') ? level(x.m.n, x.m.of) : cur(x) ? level(cur(x), size[x.k]) : 'old');
-    const many = (x) => (x.m ? x.m.t : `${plural(cur(x), 'person', 'people')}${size[x.k] ? ` of ${size[x.k]} on this theme` : ''}`);
+    // A count older than a week says so, and one older than OLD days no longer decides anything.
+    const count = (x) => (x.m && !old(x.m) ? x.m : null);
+    const stage = (x) => { const m = count(x), g = m && level(m.n, m.of); return m && (cur(x) || g !== 'u') ? g : cur(x) ? level(cur(x), size[x.k]) : 'old'; };
+    const many = (x) => count(x)?.t || `${plural(cur(x), 'person', 'people')}${size[x.k] ? ` of ${size[x.k]} on this theme` : ''}`;
     const card = (x) => `<li class="db-rare" data-rare="${esc(x.id)}"><div class="db-tags"><span class="db-tag">${esc(x.k ? name(x.k) : land(x.x) || `No theme yet: ${x.x}`)}</span> ${x.o === 'none' ? '<span class="db-tag db-turn">Hardly found elsewhere</span>' : x.o === 'open' ? '<span class="db-tag">Not searched elsewhere yet</span>' : ''}${x.w.some((v) => v.was) ? ' <span class="db-tag db-turn">Changed mind</span>' : ''}</div>
       <div class="db-point">${esc(x.t)}</div><div>${who(x.w, esc)}</div>${x.w.filter((v) => v.was).map((v) => `<div class="db-was">Changed${x.w.length > 1 ? `, ${esc(v.n)}` : ''}. Was: ${esc(v.was)}</div>`).join('')}${x.q ? `<details class="db-quote" data-key="${esc(`rare|q|${x.id}`)}" ${open.has(`rare|q|${x.id}`) ? 'open' : ''}><summary>In their words</summary>${esc(x.q)}</details>` : ''}
-      ${x.m ? `<div class="db-because"><b>How many say it:</b> ${esc(x.m.t)} <span class="db-meta">counted ${day(x.m.d)}</span></div>` : ''}<div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
+      ${x.m ? `<div class="db-because"><b>How many say it:</b> ${esc(x.m.t)} <span class="db-meta">counted ${day(x.m.d)}${age(x.m.d) > 7 ? `, not counted again for ${age(x.m.d)} days` : ''}</span></div>` : ''}<div class="db-because"><b>To check:</b> ${esc(x.c)}</div><div class="db-because"><b>Priced?</b> ${esc(x.p)}</div>
       ${x.ot ? `<div class="db-because"><b>Elsewhere:</b> ${esc(x.ot)}${safe(x.ou) ? ` <a href="${esc(x.ou)}" target="_blank" rel="noopener">Source</a>` : ''}</div>` : ''}</li>`;
     const live = items.filter((x) => stage(x) === 'u'), rare = live.filter((x) => x.o !== 'known').sort((a, b) => (a.o === 'open') - (b.o === 'open') || byDate(a, b)), known = live.filter((x) => x.o === 'known'), quiet = items.filter((x) => stage(x) === 'old');
     const reasonsNow = data.themes.filter((t) => mine(t.k)).flatMap((t) => t.sides.flatMap((s, i) => s.why.map(([c, text]) => ({ t, i, c, text, w: now(side(t, i).filter((v) => v.r.includes(c))).sort(newest) }))));
