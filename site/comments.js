@@ -38,8 +38,7 @@
     const old = mine.length && who !== 'desk' ? late(mine[0].at) : 0;
     const html = `<div class="seg cm-who" role="group" aria-label="Whose comments">${tabs.map((m) => `<button type="button" data-who="${m}" aria-pressed="${m === who}" class="${m === who ? 'active' : ''}">${WHO[m]}</button>`).join('')}</div>
       ${!list ? `<p class="muted"${failed ? ' role="alert"' : ''}>${failed ? 'Comments unavailable. Select the tab again to retry.' : 'Loading comments…'}</p>` : !mine.length ? `<p class="muted">No comment of ${WHO[who]} yet.</p>` : `${old ? `<p class="warn small">No newer comment: this one is ${old} weekday${old > 1 ? 's' : ''} old.</p>` : ''}${of(days[0])}
-      ${days.slice(1).map((d) => `<details class="cm-past" data-day="${d}"><summary><b>${day(d)}</b> ${mine.filter((c) => dayOf(c.at) === d).map((c) => `<span>${deps.esc(c.body.title || c.body.short)}</span>`).join('')}</summary>${of(d)}</details>`).join('')}`}
-      <p class="brief-next"><button type="button" class="pill" data-go-part="signals">Next: Signals ›</button></p>`;
+      ${days.slice(1).map((d) => `<details class="cm-past" data-day="${d}"><summary><b>${day(d)}</b> ${mine.filter((c) => dayOf(c.at) === d).map((c) => `<span>${deps.esc(c.body.title || c.body.short)}</span>`).join('')}</summary>${of(d)}</details>`).join('')}`}`;
     if (el.dataset.html === html) return; // a refresh with nothing new leaves the page alone
     el.innerHTML = html; el.dataset.html = html;
     el.querySelectorAll('[data-who]').forEach((b) => (b.onclick = () => { who = b.dataset.who; draw(); window.scrollTo({ top: 0, behavior: 'instant' }); }));
