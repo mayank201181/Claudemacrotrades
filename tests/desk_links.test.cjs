@@ -35,6 +35,12 @@ eq(href, ['tab=attention&at=SILVER.GOLD', 'tab=seasonality&at=GOLD.SILVER', 'tab
   'tab=attention&at=US10Y', 'tab=research&study=C28', 'view=analogs&chart=US10Y', 'https://example.com/?tab=attention']);
 eq([...page.querySelectorAll('[data-gt-go]')].map((b) => b.dataset.at), ['SILVER.GOLD', 'UPCOMING', 'US10Y', 'EURUSD']);
 L.dress(page); eq([...page.querySelectorAll('a')].map((x) => x.getAttribute('href').replace(HOME, '')), href, 'a second pass changes nothing');
+// "Watch tab" under the entry on the days ahead opens the calendar; under any other entry the attention list.
+const ahead = d.createElement('div'); d.body.append(ahead);
+ahead.innerHTML = item('Days ahead: euro inflation and US payrolls.', 'USD/JPY waits.', a('tab=attention', 'Watch tab')) + item('3. Days ahead: euro inflation.', 'USD/JPY waits.', a('tab=attention', 'Watch tab')) + item('Euro slips.', 'Days ahead matter.', a('tab=attention', 'Watch tab'));
+L.dress(ahead); eq([...ahead.querySelectorAll('a')].map((x) => x.getAttribute('href').replace(HOME, '')), ['tab=attention&at=UPCOMING', 'tab=attention&at=UPCOMING', 'tab=attention&at=EURUSD']);
+// A ticker in an address is read as its market; the rows of Asia flows keep their names.
+eq(T.parse('UST10Y'), ['US10Y']); eq(T.parse('XAUUSD.GOLD.EUR'), ['GOLD', 'EURUSD']); eq(T.parse('kr_foreign_kospi.UPCOMING'), ['kr_foreign_kospi', 'UPCOMING']);
 // Sentences never travel in the address.
 eq(T.parse('SILVER.GOLD.SILVER'), ['SILVER', 'GOLD']); eq(T.parse('<b>'), []); eq(T.parse('a b'), []);
 

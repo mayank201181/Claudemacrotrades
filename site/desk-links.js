@@ -237,6 +237,8 @@
       const tab = x.u.searchParams.get('tab'), e = about(entryOf(x.a)), at = e.at.has(x.a) ? e.at.get(x.a) : -1;
       let codes = at < 0 && e.done.get(tab);
       if (tab === 'attention' && /\b(?:upcoming|calendar|next 2 days)\b/i.test(x.a.textContent)) codes = ['UPCOMING'];
+      // "Watch tab" under the entry on the days ahead means the calendar, not the attention list.
+      if (tab === 'attention' && /\bwatch\b/i.test(x.a.textContent) && /^\W*(?:\d+\W+)?days ahead\b/i.test(e.head)) codes = ['UPCOMING'];
       if (!codes) codes = choose(tab, { ...e, at, len: x.a.textContent.length });
       if (at >= 0 && !e.done.has(tab)) e.done.set(tab, codes);
       if (codes.length) { x.u.searchParams.set('at', codes.join('.')); x.a.setAttribute('href', x.u.href); }
@@ -248,7 +250,8 @@
   }
 
   // ---------- landing ----------
-  const parse = (s) => (/^[A-Za-z0-9_.]{1,160}$/.test(s || '') ? uniq(s.split('.')) : []);
+  // A writer may put a tab's own ticker in the address (at=UST10Y): it is read as the market's code.
+  const parse = (s) => (/^[A-Za-z0-9_.]{1,160}$/.test(s || '') ? uniq(s.split('.').map((c) => codeOf(c) || c)) : []);
   // Where each tab keeps its rows, and the markets of one row.
   const attr = (k) => (r) => [codeOf(r.dataset[k])];
   const TABS = {
