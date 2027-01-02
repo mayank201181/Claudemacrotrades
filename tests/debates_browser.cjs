@@ -49,6 +49,11 @@ const RECENT = process.argv[4] ? JSON.parse(fs.readFileSync(process.argv[4], 'ut
     await p.goto(url);
     return { p, errors };
   };
+  if (!real) { // the themes are current but the unique views are five days old: the country page says so
+    const day = RECENT.d; RECENT.d = ago(5); const { p } = await page(390, 844); RECENT.d = day;
+    await p.click('[data-group="local"]'); await p.click('[data-land="@Borneo"]'); await p.waitForSelector('[data-box="few"]');
+    assert.match(await p.innerText('.db-stale'), /Unique views not updated for 5 days/); await p.close();
+  }
   for (const [w, h] of [[390, 844], [1280, 900]]) {
     const { p, errors } = await page(w, h);
     await p.waitForSelector('.db-theme');
