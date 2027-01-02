@@ -1,0 +1,26 @@
+{
+ "built_sgt": "2027-01-02T19:52+08:00",
+ "calendar_as_of": "2027-01-02",
+ "events": [
+  {
+   "date": "2027-01-04",
+   "time_sgt": "13:30",
+   "country": "Australia",
+   "kind": "data",
+   "event": "RBA Balance Sheet \u2013 A1",
+   "period": "2026-12-30",
+   "source": "https://www.rba.gov.au/statistics/tables/frequency-statistical-releases.html",
+   "status": "DUE"
+  },
+  {
+   "date": "2027-01-04",
+   "time_sgt": null,
+   "country": "France",
+   "kind": "data",
+   "event": "Money and the financing of the economy",
+   "period": "2026-11",
+   "source": "https://www.banque-france.fr/en/publications-and-statistics/statistics/calendar?page=1",
+   "status": "TIME NOT HELD, CHECK IF OUT"
+  }
+ ]
+}

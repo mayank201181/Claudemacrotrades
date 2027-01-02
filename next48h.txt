@@ -1,0 +1,13 @@
+MACRO DESK EVENT TRACKER — next 48 hours (Singapore time, SGT = UTC+8)
+Built Sat 02 Jan 2027 19:52 SGT. Window 02 Jan 07:52 to 04 Jan 19:52 SGT. Calendar as of 2027-01-02.
+Dates with a time are Singapore dates; "time?" lines sit on the issuer's local date.
+2 events. CB = central bank decision (tier 1, always report). Prior and consensus are not held here:
+take both from the publisher release and consensus sources at release time.
+Status: DUE = not out yet; CHECK OUTCOME = scheduled time has passed, report actual vs consensus and prior;
+TIME NOT HELD, CHECK IF OUT = due that day (issuer local date) at a time this calendar does not hold: look up the time, report it if already out, else track it.
+
+=== Mon 04 Jan 2027 ===
+13:30 SGT  DATA  Australia: RBA Balance Sheet – A1 [2026-12-30]  | DUE
+time? SGT  DATA  France: Money and the financing of the economy [2026-11]  | TIME NOT HELD, CHECK IF OUT
+
+Source: Macro Desk calendar (publisher release calendars and central bank schedules).
