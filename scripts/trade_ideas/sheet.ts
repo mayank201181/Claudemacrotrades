@@ -17,7 +17,7 @@ for (const x of all) {
   if (x.no) { gaps.push(x.no); continue; }
   if (!last || !atr) { gaps.push(`${m.code}: no price`); continue; }
   sheet.push([m.code, m.name, m.cls, last.c.toFixed(m.dp), new Date(Math.min(last.ts + 3600000, Date.now())).toISOString().slice(5, 16), atr.toPrecision(4), m.curve ? '' : ((100 * atr) / last.c).toFixed(2), x.session, m.last ?? '', m.vol ? 'yes' : '', x.vol?.toFixed(1) ?? '', states(x.hist).at(-1) ?? '',
-    last.est ? `last is an estimate from the future, NOT a close; the last close is ${x.hist.at(-1)!.c.toFixed(m.dp)}` : ''].join('\t'));
+    last.est ? `last is an estimate from the future, NOT a close${x.hist.length ? `; the last close is ${x.hist.at(-1)!.c.toFixed(m.dp)}` : ''}` : ''].join('\t'));
   if (x.hist.length < 600) { gaps.push(`${m.code}: too little history to count past cases`); continue; }
   for (const side of ['long', 'short'] as const) for (const n of DAYS) {
     const b = COMBOS.map(([s, t]) => baseRate(x.hist, side, s, t, n, m)!), c = (k: 'all' | 'alike') => b.map((y) => (y[k] ? `${p(y[k]!.target)}/${p(y[k]!.stop)}` : '-'));
