@@ -1,4 +1,4 @@
-// Comments in the Brief: two models in two sub-tabs, newest first, older days closed, answers under their question, text escaped, fits a phone. Made-up text only.
+// Comments in the Brief: two models in two sub-tabs, newest first, older days closed, text escaped, fits a phone. Made-up text only.
 // Run: node tests/comments_browser.cjs [folder for screenshots]
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), { chromium } = require('playwright');
 const site = path.join(__dirname, '..', 'site'), shots = process.argv[2], iso = (h) => new Date(Date.now() - h * 36e5).toISOString();
@@ -6,7 +6,7 @@ const say = (model, h, body, slot = 'daily') => ({ model, d: iso(h - 8).slice(0,
 const idea = { model: 'fable', n: 4, d: '2027-01-01', round: 'morning', status: 'open', log: [], posted: iso(50), body: { size: 1, bet: 'x', market: 'OKA', name: 'OKA/YEN', cls: 'FX', dp: 4, side: 'short', until: '2027-12-01', stop: { atr: 1 }, target: { atr: 2 }, odds: { target: .5, stop: .4, time: .1, time_r: 0 }, why: { fundamental: long }, wrong: 'Rain.', steps: [], links: [] },
   s: { entry: 1.06, entry_at: Date.now() - 1e8, atr: .006, rr: 2, ev: .2, last: 1.05, last_at: Date.now() - 36e5, r: .5, lv: [{ at: 1, stop: 1.0716, target: 1.0446 }] } };
 const DATA = { ideas: [idea], rounds: [], comments: [
-  say('fable', .1, { question: 'What now, after the stampede?', short: 'Still calm.' }, 'q-1'),
+  say('fable', .1, { short: 'Still calm.' }, 'evening'),
   say('fable', .2, { short: 'Zebras ran.', changed: 'I was calm, now I am not.', news: long, macro: long, watch: [{ what: 'A close above 65,000', then: 'I would buy.' }], positions: [{ n: [4], say: 'Nothing changes.' }], links: [{ t: 'bad', u: 'javascript:alert(1)' }, { t: 'Zoo weekly', u: 'https://example.test/a' }] }),
   say('fable', 24 * 8, { short: 'Old grass.' }), say('neon', 24 * 8, { short: 'A <i>quiet</i> day.' }),
   say('desk', .3, { title: 'Past stampedes', short: 'They end.', table: { head: ['Day', 'Hay', 'Zebra', 'Horse', 'Okapi', 'Gnu'], rows: [['3 Jan 2020', '+4%', '−1%', '+12.5%', '+0.3%', '−11.1%']], note: 'Four cases.' } }, 'stampede')] };
@@ -31,7 +31,7 @@ const DATA = { ideas: [idea], rounds: [], comments: [
     const { p, errors } = await open(w, h, DATA, scheme), text = () => p.innerText('#view-comments');
     const fits = async (what) => { assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits ${w}px`); assert.doesNotMatch(await text(), /undefined|NaN|\[object|null/, what); if (shots) await p.screenshot({ path: path.join(shots, `comments_${what}_${w}.png`) }); };
     await fits('fable');
-    assert.match(await text(), /You asked: What now, after the stampede\?[\s\S]*Still calm\.[\s\S]*Zebras ran\.[\s\S]*Changed since[\s\S]*<b>no<\/b>[\s\S]*A close above 65,000: I would buy[\s\S]*F4 Short OKA\/YEN[\s\S]*Old grass[\s\S]*Next: Signals/);
+    assert.match(await text(), /Still calm\.[\s\S]*Zebras ran\.[\s\S]*Changed since[\s\S]*<b>no<\/b>[\s\S]*A close above 65,000: I would buy[\s\S]*F4 Short OKA\/YEN[\s\S]*Old grass[\s\S]*Next: Signals/);
     assert.equal(await p.locator('#view-comments a[href^="javascript"]').count(), 0); assert.ok(await p.isHidden('#view-feed')); assert.ok(await p.isHidden('#view-themes'));
     await p.click('.cm-past summary'); await p.click('[data-who="neon"]'); assert.match(await text(), /No newer comment: this one is \d+ weekdays old[\s\S]*<i>quiet<\/i>/); await fits('neon');
     await p.click('[data-who="desk"]'); assert.match(await text(), /Past stampedes[\s\S]*Four cases/); await fits('desk');

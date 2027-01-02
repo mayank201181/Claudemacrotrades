@@ -1,4 +1,4 @@
--- 078: Comments stand in the Brief and a model may write more than once a day: the comment of the day (slot daily), an answer to a question, an evening after a big event
+-- 078: Comments stand in the Brief and a model may write more than once a day: the comment of the day (slot daily) and another after a big event
 -- (owner, 2 Jan 2027, 18:08 SGT). The key of 077's table, which then held one test row, becomes model, day and slot. Safe to run twice.
 alter table dash.trade_comments add column if not exists slot text not null default 'daily' check (slot ~ '^[a-z0-9-]{1,40}$');
 alter table dash.trade_comments drop constraint if exists trade_comments_pkey;

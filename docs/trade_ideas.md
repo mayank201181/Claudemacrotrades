@@ -136,6 +136,7 @@ newest closed. It does not come from the Opus page and shows also when no page i
 - Written in the Asia round on weekdays: `round.ts comment --file=COMMENT.json --key=FILE` (`--dry=1` only checks). `book` gives a model its own last three comments, never the other's.
 - COMMENT.json: `{ "model": "fable", "slot": "daily", "comment": { "short": "", "changed": "", "news": "", "macro": "", "watch": [ { "what": "level or event", "then": "what I would do" } ], "positions": [ { "n": [1, 3], "say": "" } ], "links": [ { "t": "", "u": "https://" } ] } }`.
   Only `short` is required; leave out every part that has nothing to say. `slot` may be left out for the comment of the day; the same slot on the same day replaces it.
-- An answer to a question of his: `question` in the comment, his words, and a slot of its own, such as `"trump-2200"`.
+- A second comment on a day with a big event: a slot of its own, such as `"evening"`.
+- No question box and no answers here (his words, 18:11 SGT: "Only put the model says comments"); his questions stay in the project chat.
 - Model `desk`: a study of the desk, with `title` and, if wanted, `table` (`head`, `rows`, `note`; texts). It gets a third sub-tab while there is one.
 - To end the trial: head of `site/comments.js`.

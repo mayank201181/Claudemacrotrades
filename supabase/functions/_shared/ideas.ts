@@ -648,15 +648,15 @@ export function fixText(i: Idea, c: Change): { text: Partial<Idea>; was: Partial
 
 // ---------- the daily comment ----------
 // A model's comment of the day, or a study of the desk. Empty parts are left out; nothing is cut in silence.
-export type Comment = { question?: string; title?: string; short: string; news?: string; changed?: string; positions?: { n: number[]; say: string }[]; macro?: string; watch?: { what: string; then: string }[];
+export type Comment = { title?: string; short: string; news?: string; changed?: string; positions?: { n: number[]; say: string }[]; macro?: string; watch?: { what: string; then: string }[];
   table?: { head: string[]; rows: string[][]; note?: string }; links?: { t: string; u: string }[] };
 // deno-lint-ignore no-explicit-any
 export function checkComment(c: any, own: number[], desk = false): Comment | string {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return 'comment is an object';
-  const parts = ['question', 'title', 'short', 'news', 'changed', 'positions', 'macro', 'watch', 'table', 'links'], odd = Object.keys(c).filter((k) => !parts.includes(k)), out: Record<string, unknown> = {};
+  const parts = ['title', 'short', 'news', 'changed', 'positions', 'macro', 'watch', 'table', 'links'], odd = Object.keys(c).filter((k) => !parts.includes(k)), out: Record<string, unknown> = {};
   if (odd.length) return `comment has ${odd.join(', ')}; the parts are ${parts.join(', ')}`;
   const text = (x: unknown) => typeof x === 'string' && !!x.trim();
-  for (const k of ['question', 'title', 'short', 'news', 'changed', 'macro']) {
+  for (const k of ['title', 'short', 'news', 'changed', 'macro']) {
     if (c[k] != null && typeof c[k] !== 'string') return `${k} is a text`;
     if (text(c[k])) out[k] = c[k].trim();
   }

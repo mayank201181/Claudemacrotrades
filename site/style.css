@@ -70,7 +70,7 @@ button.icon { padding: 4px 8px; }
 #view-comments { max-width: 760px; } .cm-who { margin: 2px 0 10px; } .cm-who button { min-height: 34px; }
 .cm-one { padding: 8px 0 14px; font-size: 15.5px; line-height: 1.55; overflow-wrap: anywhere; } .cm-one + .cm-one { border-top: 1px solid var(--line); padding-top: 14px; }
 .cm-one h3 { margin: 4px 0; font-size: 1.1rem; } .cm-one h4 { margin: 14px 0 2px; font-size: 13px; color: var(--muted); } .cm-one p { margin: 2px 0 8px; } .cm-one ul { margin: 2px 0; padding-left: 18px; } .cm-one li { margin: 4px 0; }
-.cm-short { font-weight: 600; } .cm-q { padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--panel-2); } .cm-pos + .cm-pos { margin-top: 8px; }
+.cm-short { font-weight: 600; } .cm-pos + .cm-pos { margin-top: 8px; }
 .cm-link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
 .cm-wide { overflow-x: auto; } .cm-wide table { border-collapse: collapse; font-size: 14px; } .cm-wide :is(th, td) { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); } .cm-wide :is(th, td):first-child { text-align: left; padding-left: 0; }
 .cm-past { border-top: 1px solid var(--line); } .cm-past summary { padding: 12px 0; cursor: pointer; } .cm-past summary span { display: block; font-size: 14px; color: var(--muted); }

@@ -146,7 +146,6 @@ Deno.serve(async (req) => {
       const c = checkComment(b.comment, own.map((x) => x.n), b.model === 'desk'), d = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), slot = String(b.slot ?? 'daily');
       if (typeof c === 'string') return json({ said: [`REFUSED comment: ${c}`], dry: !!b.dry });
       if (!/^[a-z0-9-]{1,40}$/.test(slot)) return json({ said: ['REFUSED comment: slot is 1 to 40 small letters, digits or dashes'], dry: !!b.dry });
-      if (c.question && slot === 'daily') return json({ said: ['REFUSED comment: an answer to a question needs a slot of its own, such as trump-2200, so that it does not replace the comment of the day'], dry: !!b.dry });
       if (!b.dry) await sql`insert into dash.trade_comments (model, d, slot, body) values (${b.model}, ${d}, ${slot}, ${sql.json(c as never)}) on conflict (model, d, slot) do update set body = excluded.body, at = now()`;
       return json({ said: [`ok comment of ${d}, ${slot}`], dry: !!b.dry });
     }
