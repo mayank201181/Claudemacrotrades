@@ -180,6 +180,7 @@
 | [167](167.md) | Link check of the News pages | live | Every link tapped daily at 08:57 SGT after the pages are up. |
 | [168](168.md) | Latest closes for the morning Brief | open | Interactive Brokers, Tue to Sat 06:08 SGT; futures roll in March. |
 | [169](169.md) | Alt data speakers watch | live | Five series added 2 Jan. First read of the 15 January tax payments on 22 Jan. |
+| [170](170.md) | Library of past shows | open | Back to January 2026, for the unique views collection. |
 
 ## Sections
 
