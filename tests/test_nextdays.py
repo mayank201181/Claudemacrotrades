@@ -726,3 +726,17 @@ def test_the_page_drops_only_dates_shared_with_a_clear_mover():
     listed = re.findall(r"'([^']+)'", page.split("export const BIG = [")[1].split("];")[0])
     types = json.loads((root / "nextdays/study.json").read_text())["types"]
     assert sorted(listed) == sorted(t["name"] for t in types.values() if t["tier"] == "clear")
+
+
+def test_a_history_refresh_that_fails_is_named_in_the_edition(tmp_path, monkeypatch):
+    import multiprocessing
+
+    def broken(_):
+        raise ModuleNotFoundError("holidays")
+    monkeypatch.setattr(multiprocessing, "Pool", broken)
+    (tmp_path / "nextdays.json").write_text('{"sources":{"closes":"ok"}}')
+    H.publish(tmp_path, NOW)
+    assert json.loads((tmp_path / "nextdays.json").read_text())["sources"] == {
+        "closes": "ok", "release histories": "not refreshed"}
+    workflow = (H._HERE.parents[1]/".github/workflows/nextdays.yml").read_text()
+    assert "holidays==0.110" in workflow

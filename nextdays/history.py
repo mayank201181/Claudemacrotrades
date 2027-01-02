@@ -1793,17 +1793,23 @@ def publish(out, now):
         print("::warning::Cannot read previous branch", type(exc).__name__)
         previous = {}
     docs = carry(fixed, previous, now)
+    done = False
     if previous:
         try:
             with multiprocessing.Pool(1) as pool:
                 fresh = pool.apply_async(refresh, (docs, now, previous["edition"])).get(max(0, deadline-time.monotonic()))
             if set(fresh) != set(fixed) or sum(len(_json(d)) for d in fresh.values()) > 5_000_000:
                 raise ValueError("Incomplete or oversized publication")
-            docs = fresh
+            docs, done = fresh, True
         except Exception as exc:
             print("::warning::"+_TIMEOUT, type(exc).__name__)
             docs = {k: dict(d, warning=d.get("warning", _TIMEOUT)) for k, d in docs.items()}
     save(out/"events_history", docs)
+    edition = out/"nextdays.json"
+    if not done and edition.exists():   # named on the page, and so seen by the desk health check
+        doc = json.loads(edition.read_text())
+        doc["sources"]["release histories"] = "not refreshed"
+        edition.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     print(len(docs), "release histories,", sum(len(_json(d)) for d in docs.values()), "bytes")
 
 

@@ -27,7 +27,8 @@ jobs:
         with:
           python-version: '3.12'
       # openpyxl reads the Bank of England's published nominal spot curves.
-      - run: python -m pip install pandas==2.2.3 numpy==2.3.5 exchange-calendars==4.13.4 openpyxl==3.1.5
+      # holidays: the release histories date the futures switches by exchange session (scripts/freshness.py).
+      - run: python -m pip install pandas==2.2.3 numpy==2.3.5 exchange-calendars==4.13.4 openpyxl==3.1.5 holidays==0.110
       - name: Read the calendars and the markets
         run: python -m nextdays.build --out out
       - name: Carry prior release histories and add completed windows
