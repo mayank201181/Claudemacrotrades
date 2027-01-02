@@ -69,6 +69,11 @@ first and send only what they lack to Podwise, which stays as the backup.
   uploads into folder 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (readers take the newest copy of each title).
   `bundle [--upload]` rebuilds and restages the day's files without transcribing.
   `status.csv` has one line per run; `state.json` is the done list.
+- **Packing (2 Jan 2027):** the project's shared folder holds 50,000 files at most, and above that new files are not kept. The 04:20
+  run ends by putting the single texts of each day older than four days into `transcripts/<SGT date>.zip` (names inside
+  `<date>/<file>`), removing a loose text only after it was read back equal from the archive, for at most about 75 seconds;
+  the next night goes on where it stopped. The day's big files and the index stay loose. To rebuild the big files of a packed
+  day, unpack its zip first and move it away: `bundle` stops when it finds one. `backtest/` is packed in `backtest.zip`.
 - **Schedule:** the scheduled task "Feeder: podcast transcripts" (`trig_011ybXd1mZjsDPYWFyu7VtX6`, daily 04:20
   SGT) wakes the Haiku feeder thread with `scripts/feeders/prompts/transcripts.txt`.
 - **First run, 15 Nov 2026 17:18 SGT:** 5 episodes, 225 audio minutes, US$0.45, 4.3 minutes wall.

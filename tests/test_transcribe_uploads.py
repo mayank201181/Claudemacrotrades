@@ -622,3 +622,41 @@ def test_take_keeps_a_drive_answer_and_refuses_another_file(late, tmp_path, caps
     assert late.read_listened() == {V1: "Gold at 4,300.", V2: "Gold at 4,300.", V3: "VIDEO CAST 7. Oil is up."}
     got.write_text("nothing here")
     assert late.main(["take", str(got)]) == 1 and len(list((tmp_path / "listened").iterdir())) == 3
+
+
+def days_of_texts(tr, tmp_path, **days):
+    for d, n in days.items():
+        folder = tmp_path / "transcripts" / d.replace("_", "-")[1:]
+        folder.mkdir(parents=True)
+        for i in range(n):
+            (folder / f"show__{i}.md").write_text(f"text {i} é")
+    tr.PACK_WAIT = 0
+
+
+def test_old_days_are_packed_and_recent_ones_stay(tr, tmp_path):
+    days_of_texts(tr, tmp_path, d2026_12_28=3, d2026_12_29=2, d2027_01_02=2)
+    top = tmp_path / "transcripts"
+    (top / "podcast_transcripts_2026-12-28.md").write_text("big file")
+    assert tr.pack_old("2027-01-02", FAR) == "2026-12-28 3 of 3"
+    assert sorted(p.name for p in top.iterdir()) == ["2026-12-28.zip", "2026-12-29", "2027-01-02", "podcast_transcripts_2026-12-28.md"]
+    with tr.zipfile.ZipFile(top / "2026-12-28.zip") as z:
+        assert z.read("2026-12-28/show__1.md").decode() == "text 1 é"
+    with pytest.raises(RuntimeError):
+        tr.bundle("2026-12-28", [], [], "")
+    assert tr.pack_old("2027-01-02", FAR) == "nothing to do"
+
+
+def test_a_text_that_differs_from_the_archive_stays(tr, tmp_path):
+    days_of_texts(tr, tmp_path, d2026_12_20=3)
+    top = tmp_path / "transcripts"
+    with tr.zipfile.ZipFile(top / "2026-12-20.zip", "w") as z:
+        z.writestr("2026-12-20/show__0.md", "text 0 é")
+        z.writestr("2026-12-20/show__1.md", "cut off")
+    assert tr.pack_old("2027-01-02", FAR) == "2026-12-20 1 of 3"
+    assert sorted(p.name for p in (top / "2026-12-20").iterdir()) == ["show__1.md", "show__2.md"]
+
+
+def test_no_packing_when_the_time_is_up(tr, tmp_path):
+    days_of_texts(tr, tmp_path, d2026_12_20=3)
+    assert tr.pack_old("2027-01-02", 0) == "nothing to do"
+    assert len(list((tmp_path / "transcripts" / "2026-12-20").iterdir())) == 3
