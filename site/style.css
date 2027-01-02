@@ -1592,6 +1592,13 @@ button.mv-cell:hover { box-shadow: inset 0 0 0 1px var(--ink); }
 .nt-after .nt-h:not(:first-child) { margin-top: 10px; }
 .nt-card .nt-src { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 .nt-after a, .nt-src a { overflow-wrap: anywhere; }
+/* the table of past cases inside a card: situation, history, measured after, result (owner's ask, 2 Jan 2027, 11:37 SGT) */
+.nt-card table { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 13px; line-height: 1.35; }
+.nt .nt-card th { font-size: 11px; vertical-align: bottom; }
+.nt .nt-card td { padding: 6px 8px 6px 0; }
+.nt .nt-card td:first-child { width: 29%; min-width: 0; }
+.nt .nt-card td:nth-child(2) { width: 17%; }
+.nt .nt-card td:nth-child(3) { width: 17%; }
 @media (max-width: 600px) { .nt { font-size: 13.5px; } }
 /* The part of a News item that is enough on its own (owner's ask, 1 Jan 2027). Its colour is --read, at the top, and nowhere else. The mail parser keeps <u>, not <mark>. */
 .tt-text mark, .tt-text u { text-decoration: none; background: var(--read); color: inherit; border-radius: 3px; padding: 1px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
