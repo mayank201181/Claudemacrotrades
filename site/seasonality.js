@@ -79,7 +79,7 @@
   const arrow = (sign) => (sign > 0 ? '<span class="pos">▲</span>' : sign < 0 ? '<span class="neg">▼</span>' : '');
   const hitCell = (x, strong) => (x ? `<b${strong ? '' : ' class="muted"'}>${Math.round(x.rate * 100)}%</b> <span class="small muted">${x.hit}/${x.n}</span> ${arrow(x.sign)}` : '<span class="muted">—</span>');
   // Tested odds under a ten-year count (odds.js): how often the next year went the same way, and what is normal.
-  const nextTime = (hit, n) => { const o = window.MacroDeskOdds?.season(hit, n); return o ? `<div class="small muted" title="${o.title}">next time ${o.rate.toFixed(0)}%<br>normal ${o.base.toFixed(0)}%</div>` : ''; };
+  const nextTime = (hit, n) => { const o = window.MacroDeskOdds?.season(hit, n); return o ? `<div class="small muted" title="${o.title}">next time ${o.rate.toFixed(0)}%<br>normal ${o.base.toFixed(0)}%${o.recheck ? '<br>being rechecked' : ''}</div>` : ''; };
   const oddsNote = (any = true) => (any && window.MacroDeskOdds?.season(9, 10) ? '<p class="note"><b>Next time</b>, under ten-year counts of 7 or more: how often the following year really went the same way in our test of past windows. <b>Normal</b>: how often any window of the same markets went that way. A small gap means the count says little.</p>' : '');
   // Rows whose own last close is older than the latest History close: say so on the row (AGENTS.md timeliness).
   const behindDays = (s, meta) => Math.round((Date.parse(meta.asof) - Date.parse(s.last)) / 86400000);

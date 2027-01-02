@@ -139,7 +139,7 @@
     // Tested odds beside the conditional hit rate (odds.js). The test used 10-session windows; the tenors here are longer.
     const tested=(shown,hits)=>{
       const o=window.MacroDeskOdds?.conditional(shown,hits);
-      return o?[['Came true in test','<strong title="'+text(o.title)+'">≈ '+fmt(o.rate,0)+'%</strong>']]:[];
+      return o?[['Came true in test'+(o.recheck?' (being rechecked)':''),'<strong title="'+text(o.title)+'">≈ '+fmt(o.rate,0)+'%</strong>']]:[];
     };
     function summary(r,cand,rank,conditional) {
       const b=bases(r);

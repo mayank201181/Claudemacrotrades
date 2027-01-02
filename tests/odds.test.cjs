@@ -14,6 +14,14 @@ test('looks up by count, history and size; silent without data',async()=>{
   assert.equal(O.conditional(.2,200),null); assert.equal(O.conditional(.7,5),null); assert.equal(O.conditional(null,200),null);
 });
 
+test('says so on every figure while it is being rechecked',async()=>{
+  const O=page().MacroDeskOdds;
+  await O.load(async()=>({calibration:{...CAL,recheck:'old prices.'}}));
+  for(const o of [O.season(9,10),O.conditional(.62,200)]){ assert.equal(o.recheck,true); assert.match(o.title,/^Being rechecked: old prices\. In our test/); }
+  const P=page().MacroDeskOdds; await P.load(async()=>({calibration:CAL}));
+  assert.equal(P.season(9,10).recheck,false); assert.match(P.season(9,10).title,/^In our test/);
+});
+
 for(const share of [false,true])test('hybrid scanner '+(share?'without':'with')+' the figures',async()=>{
   const w=page(), main=w.document.querySelector('main');
   const row={ci:0,ti:0,ki:0,hi:0,n:1000,a:200,c:300,j:124,side:1,move:1,neffC:50,neffJ:50,last:20000,j1:1,a1:2,target:.5};
