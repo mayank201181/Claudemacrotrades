@@ -1,0 +1,16 @@
+SEASONALITY as of 2026-12-31 (entry at that close, per-year windows, own-history only). Top 25 by score = |median| / sample SD of the five annual 5D moves. Zero SD ranks last. Ties by ID.
+USDCHF UP 5D: 5/5 years, median +0.74% (2026-12-31) | threshold 0.40% | score 3.31x
+USDDKK UP 5D: 5/5 years, median +0.64% (2026-12-31) | threshold 0.40% | score 2.12x
+EURUSD DOWN 5D: 5/5 years, median -0.57% (2026-12-31) | threshold 0.40% | score 1.89x
+VIX9D UP 5D: 5/5 years, median +1.03 pts (2026-12-31) | threshold 0.40 pts | score 1.73x
+EURHKD DOWN 5D: 5/5 years, median -0.50% (2026-12-31) | threshold 0.40% | score 1.40x
+USDSEK UP 5D: 5/5 years, median +0.74% (2026-12-31) | threshold 0.40% | score 1.28x
+USDIDR UP 5D: 5/5 years, median +0.46% (2026-12-30, older close) | threshold 0.40% | score 1.09x
+VIX UP 5D: 5/5 years, median +0.50 pts (2026-12-31, mismatch) | threshold 0.40 pts | score 0.99x
+USDMXN DOWN 5D: 5/5 years, median -0.76% (2026-12-31) | threshold 0.40% | score 0.95x
+USDJPY UP 5D: 5/5 years, median +0.73% (2026-12-31) | threshold 0.40% | score 0.86x
+IBEX UP 5D: 5/5 years, median +1.75% (2026-12-31) | threshold 0.40% | score 0.84x
+MIB UP 5D: 5/5 years, median +1.62% (2026-12-30, older close) | threshold 0.40% | score 0.72x
+HKDJPY UP 5D: 5/5 years, median +0.60% (2026-12-31) | threshold 0.40% | score 0.67x
+VXN UP 5D: 5/5 years, median +0.66 pts (2026-12-31, mismatch) | threshold 0.40 pts | score 0.38x
+14 of 364 eligible series pass both filters. Fair signs alone imply ~23 at 5/5 before the magnitude filter.
