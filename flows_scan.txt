@@ -1,0 +1,1 @@
+Background only · Main test 56.2% right vs 54.5% normally (158 of 281) · Thin list test 53.6% right vs 55.2% normally (362 of 676) · Chance alone would give about 0.1 thin rows today · No rows today.
